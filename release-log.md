@@ -1064,3 +1064,13 @@ Window checked: ~2026-11-27 6:30 PM ET through ~2026-11-28 8:20 AM ET. Published
 | 2026-11-28 | Follow ups still open: unchanged from 8 AM run (Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Silberstein Dec 1, Snowflake resale, Anoma A2 close Dec 3, HU-02 Dec 1, Campanola Y520 Dec 3, Tusenö Dec 3, Dec 10 items, Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price) | Prior | none closed |
 
 Window checked: ~2026-11-28 8:20 AM ET through ~2026-11-28 12:25 PM ET. Published: citizen-series-8-831-limited-editions-880-gmt-damascus-news (12:15 PM ET).
+
+## Check run 2026-11-28 ~6:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-28 | Gizmochina Citizen Axiom (8 models) and Promaster Land GMT, forpressrelease G-Shock GM-110BD-1A9 / GM-110D-8A and Edifice Windflow ECB-2200, montre24 Casio LA680WEM-7A | web search | Skipped: logged Nov 26 / covered Nov 15, US khaki logged Nov 24 / India launches logged Nov 21 / logged 8 AM run |
+| 2026-11-28 | X news (7 h): celebrity cars, entertainment; nothing watch relevant | X search_news | Nothing new |
+| 2026-11-28 | Hodinkee, Monochrome, Fratello, W&W, Revolution, SJX, Deployant, aBtW, T+T, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items since 12 PM ET; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-28 | Follow ups still open: unchanged from 12 PM run (Silberstein Dec 1, HU-02 Dec 1, Anoma A2 close Dec 3, Campanola Y520 Dec 3, Tusenö Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Snowflake resale, Dec 10 items, Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price) | Prior | none closed |
+
+Window checked: ~2026-11-28 12:25 PM ET through ~2026-11-28 6:20 PM ET. Published: nothing (holiday weekend, no new releases in any feed).
