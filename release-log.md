@@ -1088,3 +1088,17 @@ Window checked: ~2026-11-28 12:25 PM ET through ~2026-11-28 6:20 PM ET. Publishe
 | 2026-11-29 | Follow ups still open: Silberstein reveal Dec 1, HU-02 Dec 1, Anoma A2 close Dec 3 (T+T Dec 6), Campanola Y520 Dec 3, Tusenö Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Snowflake resale, Mermont / Carl Suchy US prices, Dec 10 items (Dennison x W&W, Bonhams HS C13, Maen, Orient Star Skeleton), Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price | Prior | none closed |
 
 Window checked: ~2026-11-28 6:25 PM ET through ~2026-11-29 8:30 AM ET. Published: nothing (holiday weekend, no new releases in window).
+
+## Check run 2026-11-29 ~12:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-29 | KNIS Kyoto KOKU (KN005, 37 x 9 mm, Miyota 9039, engraved kanji or Breguet numerals, white/black/Kyoto purple, $610 USD leather / $640 USD bracelet brand USD prices; T+T lists 9.5 mm, flagged) | KNIS Kyoto store, Time+Tide | Covered (grouped) |
+| 2026-11-26 | BA111OD Chapter 7 Chronometer Ceramic (40 mm black, 35 mm black/white, Soprod P024, TIMELAB, CHF 1,280 about $1,532 USD Swiss store; EUR 1,650 about $1,808 USD per uhrenkosmos/Horas y Minutos; first 30 per version ship by Dec 4) | BA111OD, Watch Insider, uhrenkosmos | Covered (grouped) |
+| 2026-11-28 | echo/neutra Rivanera Piccolo Green (RN2HGR, 26 x 33 x 6.9 mm Ti, SW1000, date at 6, EUR 1,640 about $1,797 USD incl IT VAT, ships Dec 2) | echo/neutra, montre24 | Covered (grouped) |
+| 2026-11-27 | Franck Muller x Bamford Cintrée Curvex Pink Panther (7880 SC NR BR, 50 pcs, MVT 2536-SC, GBP 20,000 incl VAT about $26,243 USD, sold out at Bamford; FM says titanium, Bamford lists black PVD) | Franck Muller newsroom, Bamford | Covered (grouped) |
+| 2026-11-29 | Revolution JeanRichard history, Deployant GPHG 2026 picks, G-Central Mudman GDG-B100 review, Horas y Minutos weekly list (rest already logged), Hublot Jung Kook BTS shoot | RSS, X search_news, web | Skipped: features / reviews / recaps / ambassador content |
+| 2026-11-29 | Hodinkee, Monochrome, Fratello, W&W, SJX, aBtW, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-29 | Follow ups still open: unchanged from 8 AM run, plus BA111OD US checkout price | Prior | none closed |
+
+Window checked: ~2026-11-29 8:30 AM ET through ~2026-11-29 12:20 PM ET. Published: knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news (12:50 PM ET).
+
