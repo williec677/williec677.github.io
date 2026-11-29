@@ -1074,3 +1074,17 @@ Window checked: ~2026-11-28 8:20 AM ET through ~2026-11-28 12:25 PM ET. Publishe
 | 2026-11-28 | Follow ups still open: unchanged from 12 PM run (Silberstein Dec 1, HU-02 Dec 1, Anoma A2 close Dec 3, Campanola Y520 Dec 3, Tusenö Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Snowflake resale, Dec 10 items, Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price) | Prior | none closed |
 
 Window checked: ~2026-11-28 12:25 PM ET through ~2026-11-28 6:20 PM ET. Published: nothing (holiday weekend, no new releases in any feed).
+
+## Check run 2026-11-29 ~8:30 AM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-29 | T+T Blancpain Carrousel Incliné intro; T+T and WristBuzz weekly recaps (JLC Reverso pink gold, Anoma A2, Holthinrichs, Unimatic Ghost, Hanhart 417 C Panna, PAM01464, Silberstein tribute, Snowflake); webChronos Zenith G.F.J. x J.N. Shapiro and Awake Sơn Mài 38 mm; Hen & Mills Hublot Big Bang Denim | RSS, web search | Skipped: all covered Nov 9 to Nov 26 |
+| 2026-11-29 | Gear Patrol "13 New Watches You Missed" (Nov 29): new to log are Timex x Finisterre Tide Watch (41 mm, 200 m, quartz tide hand, recycled steel bracelet, 500 pcs, £260 Finisterre only, no US shipping, launched Nov 23) and Casio MTP-B225 (36 x 8.3 mm quartz, six colorways, retail listing leak for Jan 2027, no official price) | Gear Patrol, Finisterre, The Gadgeteer, Notebookcheck | Skipped: outside window (Nov 23 to 25), UK only / unconfirmed leak with no price; too thin alone |
+| 2026-11-29 | aBtW Fossil Machine X1 review (ME3285, $495 USD fossil.com, launched Aug 2026); Fratello Watch and Wearer (Navitimer Cosmonaute) and Sunday Showdown (Casio CMK-100 vs Citizen NJ0180); Monochrome extreme dive watch buying guide | RSS | Skipped: review / features / guides, no news |
+| 2026-11-29 | MoonSwatch Silver Snowflake SSX01B701 resale: eBay asks C$940 (1 sold, Vancouver seller) and EUR 649 preorder listings (4 sold); swatch.com US $450; HKET cites StockX data for last year's Cold Moon (avg $685 over 3 months, high $1,163); no verified Silver Snowflake sold data | eBay, HKET, WatchTime | Nothing verified; follow up stays open |
+| 2026-11-29 | Price increase search: no official Jan 2027 Rolex/Tudor/AP/Omega figures; Rolex Forums boutique manager hint on Tudor steel (anecdotal), Fine Watch Guide / Causli speculation | web search | Nothing new (still rumor only) |
+| 2026-11-29 | X news (14 h): Dior/Cartier ambassador content, celebrity cars, Bond rankings; nothing watch news | X search_news | Nothing new |
+| 2026-11-29 | Hodinkee, W&W, Revolution, SJX, Deployant, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-29 | Follow ups still open: Silberstein reveal Dec 1, HU-02 Dec 1, Anoma A2 close Dec 3 (T+T Dec 6), Campanola Y520 Dec 3, Tusenö Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Snowflake resale, Mermont / Carl Suchy US prices, Dec 10 items (Dennison x W&W, Bonhams HS C13, Maen, Orient Star Skeleton), Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price | Prior | none closed |
+
+Window checked: ~2026-11-28 6:25 PM ET through ~2026-11-29 8:30 AM ET. Published: nothing (holiday weekend, no new releases in window).
