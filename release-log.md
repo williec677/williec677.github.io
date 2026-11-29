@@ -1102,3 +1102,13 @@ Window checked: ~2026-11-28 6:25 PM ET through ~2026-11-29 8:30 AM ET. Published
 
 Window checked: ~2026-11-29 8:30 AM ET through ~2026-11-29 12:20 PM ET. Published: knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news (12:20 PM ET).
 
+
+## Check run 2026-11-29 ~6:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-29 | CIGA Design Zodiac Year of the Goat, first CIGA regulator tourbillon (43 mm carbon coated Gr 2 Ti, green MOP dial, three 24K gilded goats, CD-18 hand wound 3 Hz 38 h, 365 pcs, $2,699 USD / EUR 2,799 per Fratello; CIGA page lists 25 jewels vs Fratello CD-18-GR 26 jewels, flagged; Fratello post is paid preferred position, disclosed) | CIGA design reservation page, Fratello | Covered (own post) |
+| 2026-11-29 | X news (7 h): Hublot Jung Kook BTS shoot (logged 12 PM), entertainment; nothing watch news | X search_news | Nothing new |
+| 2026-11-29 | Hodinkee, Monochrome, W&W, Revolution, SJX, Deployant, aBtW, T+T, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-29 | Follow ups still open: unchanged from 12 PM run (Silberstein Dec 1, HU-02 Dec 1, Anoma A2 Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6, Snowflake resale, Dec 10 items, Dec 17 items, BA111OD US price) plus CIGA Goat official price on cigadesign.com | Prior | none closed |
+
+Window checked: ~2026-11-29 12:20 PM ET through ~2026-11-29 6:25 PM ET. Published: ciga-design-year-of-the-goat-regulator-tourbillon-news (6:25 PM ET).
