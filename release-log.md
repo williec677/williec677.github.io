@@ -1111,4 +1111,4 @@ Window checked: ~2026-11-29 8:30 AM ET through ~2026-11-29 12:20 PM ET. Publishe
 | 2026-11-29 | Hodinkee, Monochrome, W&W, Revolution, SJX, Deployant, aBtW, T+T, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
 | 2026-11-29 | Follow ups still open: unchanged from 12 PM run (Silberstein Dec 1, HU-02 Dec 1, Anoma A2 Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6, Snowflake resale, Dec 10 items, Dec 17 items, BA111OD US price) plus CIGA Goat official price on cigadesign.com | Prior | none closed |
 
-Window checked: ~2026-11-29 12:20 PM ET through ~2026-11-29 6:25 PM ET. Published: ciga-design-year-of-the-goat-regulator-tourbillon-news (6:25 PM ET).
+Window checked: ~2026-11-29 12:20 PM ET through ~2026-11-29 6:25 PM ET. Published: ciga-design-year-of-the-goat-regulator-tourbillon-news (6:15 PM ET).

@@ -3,7 +3,7 @@ layout: post
 title: "CIGA Design Year of the Goat: A $2,699 USD Regulator Tourbillon With Gilded Goats, Limited to 365"
 seo_title: "CIGA Design Year of the Goat Regulator Tourbillon Price and Specs"
 description: "CIGA Design's Zodiac Year of the Goat is the brand's first regulator tourbillon: 43 mm black coated titanium, green mother of pearl dial, three 24K gilded goats, hand wound CD-18 caliber, 365 pieces, $2,699 USD (EUR 2,799) per Fratello."
-date: 2026-11-29 18:25:00 -0500
+date: 2026-11-29 18:15:00 -0500
 category_label: News
 cluster: news
 tags: [news, ciga design, year of the goat, zodiac collection, regulator tourbillon, tourbillon, chinese watch, chinese new year, mother of pearl, titanium, limited edition, micro brand]
