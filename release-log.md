@@ -1100,5 +1100,5 @@ Window checked: ~2026-11-28 6:25 PM ET through ~2026-11-29 8:30 AM ET. Published
 | 2026-11-29 | Hodinkee, Monochrome, Fratello, W&W, SJX, aBtW, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
 | 2026-11-29 | Follow ups still open: unchanged from 8 AM run, plus BA111OD US checkout price | Prior | none closed |
 
-Window checked: ~2026-11-29 8:30 AM ET through ~2026-11-29 12:20 PM ET. Published: knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news (12:50 PM ET).
+Window checked: ~2026-11-29 8:30 AM ET through ~2026-11-29 12:20 PM ET. Published: knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news (12:20 PM ET).
 

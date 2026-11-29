@@ -3,7 +3,7 @@ layout: post
 title: "KNIS Kyoto KOKU Puts Kanji on the Dial for $610 USD, Plus BA111OD Goes Ceramic, echo/neutra Piccolo Green and the Franck Muller Pink Panther"
 seo_title: "KNIS Kyoto KOKU Kanji Watch Price, BA111OD Ceramic, Pink Panther"
 description: "KNIS Kyoto's 37 mm KOKU has engraved kanji numerals and a Miyota 9039 for $610 USD on leather or $640 USD on bracelet. Plus the BA111OD Chapter 7 Chronometer Ceramic at CHF 1,280 (about $1,532 USD), the echo/neutra Rivanera Piccolo Green at EUR 1,640 (about $1,797 USD) and the 50 piece Franck Muller x Bamford Cintrée Curvex Pink Panther at GBP 20,000 (about $26,243 USD)."
-date: 2026-11-29 12:50:00 -0500
+date: 2026-11-29 12:20:00 -0500
 category_label: News
 cluster: news
 tags: [news, knis, knis kyoto, koku, kanji dial, japanese watch, miyota 9039, micro brand, dress watch, ba111od, chapter 7, ceramic watch, integrated bracelet, chronometer, soprod p024, echo/neutra, rivanera piccolo, rectangular watch, sellita sw1000, titanium, franck muller, bamford watch department, cintree curvex, pink panther, limited edition]
