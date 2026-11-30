@@ -9,7 +9,6 @@ searchable: true
 ---
 {%- assign market = site.data.market -%}
 {%- assign current_retail = market.retail | where_exp: "item", "item.historical != true" -%}
-{%- assign lead = site.posts | where: "slug", "anoma-a2-moebius-oval-watch-news" | first -%}
 <header class="desk-hero market-hero">
   <div class="market-hero-copy">
     <p class="desk-eyebrow">THE MRTICTOCTALK MARKET DESK</p>
@@ -21,12 +20,10 @@ searchable: true
     </div>
     <a class="method-link" href="#methodology">How we source market information</a>
   </div>
-  {% if lead.image and lead.image_credit %}
-    <figure class="market-hero-photo">
-      <img src="{{ lead.image | relative_url }}" width="800" height="500" fetchpriority="high" alt="{{ lead.image_alt | escape }}">
-      <figcaption>Photo by {{ lead.image_credit | escape }}</figcaption>
-    </figure>
-  {% endif %}
+  <figure class="market-hero-photo">
+    <img src="{{ '/assets/img/watches/mermont-la-parfaite-2027-noir-boreal.webp' | relative_url }}" width="1600" height="1000" fetchpriority="high" alt="Mermont La Parfaite Noir Boréal with a single hand and a black to purple dial">
+    <figcaption>Image: Mermont</figcaption>
+  </figure>
 </header>
 
 <section class="product-section" id="research" aria-labelledby="research-title">
@@ -72,7 +69,7 @@ searchable: true
             <span class="market-price"><strong>MSRP <span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
           </summary>
           <div class="market-details">
-            {% if record.image and record.credit %}<figure><img src="{{ record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ record.brand | escape }} {{ record.model | escape }}"><figcaption>Photo by {{ record.credit | escape }}</figcaption></figure>{% endif %}
+            {% if record.image and record.credit %}<figure><img src="{{ record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ record.brand | escape }} {{ record.model | escape }}"><figcaption>Image: {{ record.credit | escape }}</figcaption></figure>{% endif %}
             <div><p>{{ record.category | escape }}</p>
               <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="manufacturer">View the manufacturer source</a>
               {% if record.article_url %}<a href="{{ record.article_url | relative_url }}">Read related Journal coverage</a>{% endif %}
@@ -161,10 +158,10 @@ searchable: true
 <section class="product-section" aria-labelledby="perspectives-heading">
   <h2 id="perspectives-heading">Market Perspectives</h2>
   <p>Understand the forces behind watch prices through independent reporting, buying guides, reference histories and collector education.</p>
-  <div class="card-grid">{% for article in perspectives limit:6 %}{% include post-card.html post=article %}{% endfor %}</div>
+  <div class="card-grid">{% for article in perspectives limit:6 %}{% include post-card.html post=article hide_images=true %}{% endfor %}</div>
   {% if perspectives.size > 6 %}
     <details class="market-more"><summary>See more articles</summary>
-      <div class="card-grid">{% for article in perspectives offset:6 %}{% include post-card.html post=article %}{% endfor %}</div>
+      <div class="card-grid">{% for article in perspectives offset:6 %}{% include post-card.html post=article hide_images=true %}{% endfor %}</div>
     </details>
   {% endif %}
 </section>
