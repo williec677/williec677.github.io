@@ -22,7 +22,7 @@ Black Friday is supposed to be about doorbusters, but two of the most interestin
 ![Mermont La Parfaite 2027 editions: Éblouissante with a platinum dial, Île d'Yeu with an ice blue dial and Noir Boréal with a black to purple dial]({{ "/assets/img/watches/mermont-la-parfaite-2027-trio.webp" | relative_url }})
 *Image: Mermont (left to right: Éblouissante, Île d'Yeu, Noir Boréal)*
 
-Mermont is a young independent founded by Sébastien Bey-Haut with his business partner Marie. Monochrome points out that neither is a watchmaker by trade, so the watches are finished, assembled and regulated in Geneva by independent watchmaker Nicolas Delaloye. The name comes from the French "MERveilleuse MONTre," marvelous watch, and the only model so far is La Parfaite, "the perfect one," a watch that tells time with a single sculpted hour hand. You read it approximately, on purpose. Mermont's pitch is that it lets you slow down.
+Mermont is a young independent watch brand founded by Sébastien Bey-Haut with his business partner Marie. Monochrome points out that neither is a watchmaker by trade, so the watches are finished, assembled and regulated in Geneva by independent watchmaker Nicolas Delaloye. The name comes from the French "MERveilleuse MONTre," marvelous watch, and the only model so far is La Parfaite, "the perfect one," a watch that tells time with a single sculpted hour hand. You read it approximately, on purpose. Mermont's pitch is that it lets you slow down.
 
 The first La Parfaite was a 10 piece salmon Founders Edition, followed by a 28 piece blue dial, which Hodinkee reported in May at CHF 10,998 (about $13,160 USD at today's ECB rates). For 2027 both are replaced by three new editions, and they now appear on Mermont's own site as the 2027 collection:
 
