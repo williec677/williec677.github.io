@@ -4,4 +4,5 @@ sitemap: false
 ---
 User-agent: *
 Allow: /
+Disallow: /assets/social/
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
