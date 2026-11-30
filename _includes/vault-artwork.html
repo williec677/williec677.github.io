@@ -1,0 +1,14 @@
+{%- assign artwork = '/assets/img/vault/' | append: include.asset -%}
+<figure class="vault-artwork{% if include.class %} {{ include.class }}{% endif %}">
+  <img
+    src="{{ artwork | append: '.webp' | relative_url }}"
+    srcset="{{ artwork | append: '-640w.webp' | relative_url }} 640w,
+            {{ artwork | append: '-1024w.webp' | relative_url }} 1024w,
+            {{ artwork | append: '.webp' | relative_url }} 1586w"
+    sizes="{{ include.sizes }}"
+    width="1586"
+    height="992"
+    {% if include.lazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %}
+    alt="{{ include.alt | escape }}">
+  <figcaption>Illustrative artwork</figcaption>
+</figure>
