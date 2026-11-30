@@ -14,6 +14,9 @@
   {% feed_meta %}
   {% include head-icons.html %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.body_class == "gift-guides" %}
+    <link rel="stylesheet" href="{{ '/assets/css/gift-guides.css' | relative_url }}">
+  {% endif %}
   {% unless page.private_tool %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
   {% if page.body_class == "vault" or page.body_class == "market" %}
     {% include collector-head.html %}

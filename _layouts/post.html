@@ -53,7 +53,7 @@ layout: default
   </aside>
   {% endif %}
   {% if page.affiliate %}
-  <p class="disclosure">This post contains affiliate links. I earn a commission if you buy through them, at no extra cost to you. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.{% if site.affiliates.amazon_tag != "" %} As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>
+  {% include affiliate-disclosure.html %}
   {% endif %}
   <div class="post-body">
     {{ content }}

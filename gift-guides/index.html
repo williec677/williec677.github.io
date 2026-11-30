@@ -1,0 +1,92 @@
+---
+layout: default
+body_class: gift-guides
+title: Holiday Watch Gift Guide
+description: "Browse holiday watch gifts for him and for her, with watch picks, USD prices, and related buying guides from the MrTicTocTalk Journal."
+image: /assets/img/og-default.png
+permalink: /gift-guides/
+---
+{% assign sections = site.data.gift_guides %}
+<header class="gift-hero">
+  <p class="gift-slogan">{{ site.tagline | escape }}</p>
+  <h1>Holiday Watch Gift Guide</h1>
+  <p>Find a watch they’ll want to wear. Explore the picks and read the Journal for a closer look at each one.</p>
+  <nav aria-label="Gift guide sections">
+    {% for section in sections %}
+    <a href="#{{ section.id | escape }}">{{ section.title | escape }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+{% include affiliate-disclosure.html content_type="guide" %}
+
+{% for section in sections %}
+<section class="gift-section" id="{{ section.id | escape }}" aria-labelledby="{{ section.id | escape }}-title">
+  <h2 id="{{ section.id | escape }}-title">{{ section.title | escape }}</h2>
+  <div class="gift-section-grid">
+    <div class="gift-video">
+      {% if section.video_id and section.video_id != "" %}
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ section.video_id | uri_escape | escape }}"
+        title="{{ section.title | escape }} video guide"
+        loading="lazy"
+        allow="encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+      {% else %}
+      <p>Video guide coming soon</p>
+      {% endif %}
+    </div>
+    <ul class="gift-cards">
+      {% for watch in section.watches %}
+      <li class="gift-card" data-gift-brand="{{ watch.brand | escape }}" data-gift-model="{{ watch.model | escape }}">
+        {% assign credit = watch.image_credit | default: "" | strip %}
+        {% if watch.image and watch.image != "" and credit != "" %}
+        <figure>
+          <img src="{{ watch.image | relative_url | escape }}" alt="{{ watch.brand | escape }} {{ watch.model | escape }}" loading="lazy" decoding="async">
+          <figcaption>Image credit {{ credit | escape }}</figcaption>
+        </figure>
+        {% endif %}
+        <div class="gift-card-copy">
+          {% if watch.example %}<p class="gift-example">EXAMPLE</p>{% endif %}
+          <p class="gift-brand">{{ watch.brand | escape }}</p>
+          <h3>{{ watch.model | escape }}</h3>
+          <p class="gift-price"><strong>${{ watch.price | escape }} USD</strong> <span>{{ watch.price_label | escape }}</span></p>
+          <p class="gift-card-links">
+            <a href="{{ watch.post_url | relative_url | escape }}" data-gift-card aria-label="Read about {{ watch.brand | escape }} {{ watch.model | escape }} in the Journal">Read the Journal</a>
+            {% if watch.affiliate_url and watch.affiliate_url != "" %}
+            <a href="{{ watch.affiliate_url | escape }}" target="_blank" rel="sponsored nofollow noopener" data-gift-affiliate aria-label="Shop {{ watch.brand | escape }} {{ watch.model | escape }} in a new tab">Shop</a>
+            {% endif %}
+          </p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": {{ page.title | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "itemListElement": [
+    {%- assign position = 0 -%}
+    {%- for section in sections -%}
+      {%- for watch in section.watches -%}
+        {%- if position > 0 %},{% endif -%}
+        {%- assign position = position | plus: 1 -%}
+        {
+          "@type": "ListItem",
+          "position": {{ position }},
+          "name": {{ watch.brand | append: " " | append: watch.model | jsonify }},
+          "url": {{ watch.post_url | absolute_url | jsonify }}
+        }
+      {%- endfor -%}
+    {%- endfor %}
+  ]
+}
+</script>

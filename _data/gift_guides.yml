@@ -1,0 +1,46 @@
+# Add a YouTube video ID to each section when its video is ready.
+# Example prices illustrate the card layout. Verify prices before replacing these rows.
+- id: gifts-for-him
+  title: Gifts for Him
+  video_id:
+  watches:
+    - brand: Seiko
+      model: 5 Sports SRPD55
+      price: "350"
+      price_label: Example MSRP
+      image:
+      image_credit:
+      post_url: /seiko-5-sports-srpd-buyers-guide/
+      affiliate_url: https://www.amazon.com/s?k=seiko+5+sports+srpd55&tag=mrtictoctalk-20
+      example: true
+    - brand: Hemel
+      model: The Night Passage
+      price: "309"
+      price_label: Example retail price
+      image:
+      image_credit:
+      post_url: /watch-gifts-under-500/
+      affiliate_url: https://blacklandwatchco.com/products/the-night-passage?ref=MRTICTOCTALK
+      example: true
+- id: gifts-for-her
+  title: Gifts for Her
+  video_id:
+  watches:
+    - brand: Favre Leuba
+      model: Deep Raider Ladies Blue Wave
+      price: "1,750"
+      price_label: Example retail price
+      image: /assets/img/watches/favre-leuba-deep-raider-ladies-blue-wave.webp
+      image_credit: Favre Leuba
+      post_url: /favre-leuba-deep-raider-ladies-34mm-news/
+      affiliate_url:
+      example: true
+    - brand: Nivada Grenchen
+      model: Colorama Golden Hour Set
+      price: "695"
+      price_label: Example retail price
+      image: /assets/img/watches/nivada-grenchen-colorama-golden-hour-set.webp
+      image_credit: Nivada Grenchen
+      post_url: /nivada-grenchen-colorama-womens-watch-sets-news/
+      affiliate_url:
+      example: true
