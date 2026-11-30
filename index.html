@@ -5,12 +5,18 @@ title: "MrTicTocTalk Journal: Vintage Watch Buying Guides and Sold Price Researc
 seo_title: "MrTicTocTalk Journal: Rolex and Vintage Watch Guides"
 description: "Vintage watch buying guides, reference histories, and sold price research from the collector behind MrTicTocTalk."
 ---
+{%- assign discovery = site.data.journal_discovery -%}
+{%- assign evergreen_labels = discovery.guide_labels | concat: discovery.review_labels -%}
 {%- assign default_img = "/assets/img/brand/logo-full.png" -%}
 {%- assign featured = nil -%}
 {%- for post in site.posts -%}
   {%- if post.image and post.image != "" and post.image != default_img and post.image != "/assets/img/og-default.png" -%}
-    {%- assign featured = post -%}
-    {%- break -%}
+    {%- if post.featured == true -%}
+      {%- assign featured = post -%}
+      {%- break -%}
+    {%- elsif featured == nil and evergreen_labels contains post.category_label -%}
+      {%- assign featured = post -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
 <section class="cover" aria-labelledby="cover-title">
@@ -45,20 +51,20 @@ description: "Vintage watch buying guides, reference histories, and sold price r
   <a href="{{ '/market-intelligence/' | relative_url }}">Market Intelligence</a>
 </nav>
 
-{%- assign evergreen_count = 0 -%}
+{%- assign evergreen_posts = site.posts | where_exp: "post", "evergreen_labels contains post.category_label" -%}
+{%- assign guide_overrides = site.posts | where_exp: "post", "discovery.guide_urls contains post.url" -%}
+{%- assign candidates = evergreen_posts | concat: guide_overrides | where_exp: "post", "post.url != featured.url" -%}
+{%- assign priority_posts = candidates | where_exp: "post", "discovery.homepage_priority_urls contains post.url" -%}
+{%- assign journal_posts = priority_posts | concat: candidates | uniq | slice: 0, 6 | sort: "date" | reverse -%}
+{%- assign journal_urls = journal_posts | map: "url" -%}
 <section class="section" id="journal">
   <div class="section-head">
     <h2>Guides and reviews</h2>
     <p class="section-links"><a href="{{ '/reviews/' | relative_url }}">All reviews</a> · <a href="{{ '/guides/' | relative_url }}">All guides</a></p>
   </div>
   <div class="card-grid">
-    {% for post in site.posts %}
-      {% if featured and post.url == featured.url %}{% continue %}{% endif %}
-      {% if post.category_label == "Buying Guide" or post.category_label == "Head to Head" or post.category_label == "Reference Guide" or post.category_label == "Collector Basics" or post.category_label == "Market Know How" %}
-        {% include post-card.html post=post %}
-        {% assign evergreen_count = evergreen_count | plus: 1 %}
-        {% if evergreen_count >= 6 %}{% break %}{% endif %}
-      {% endif %}
+    {% for post in journal_posts %}
+      {% include post-card.html post=post %}
     {% endfor %}
   </div>
 </section>
@@ -71,7 +77,7 @@ description: "Vintage watch buying guides, reference histories, and sold price r
   </div>
   <div class="card-grid">
     {% for post in site.posts %}
-      {% if featured and post.url == featured.url %}{% continue %}{% endif %}
+      {% if post.url == featured.url or journal_urls contains post.url %}{% continue %}{% endif %}
       {% if post.category_label == "News" %}
         {% include post-card.html post=post %}
         {% assign news_count = news_count | plus: 1 %}
@@ -81,4 +87,11 @@ description: "Vintage watch buying guides, reference histories, and sold price r
   </div>
 </section>
 
-{% include follow-promo.html %}
+<section class="section" aria-labelledby="homepage-newsletter-title">
+  <div class="section-head">
+    <h2 id="homepage-newsletter-title">Get the Weekly Watch Report</h2>
+  </div>
+  <p>Sign up for free and unsubscribe anytime.</p>
+  {% include newsletter-form.html %}
+  <p><a href="{{ '/newsletter/' | relative_url }}">More ways to follow</a> · <a href="{{ site.instagram_url }}" rel="me noopener" target="_blank">Instagram</a>{% if site.x_url != "" %} · <a href="{{ site.x_url }}" rel="me noopener" target="_blank">X</a>{% endif %}</p>
+</section>

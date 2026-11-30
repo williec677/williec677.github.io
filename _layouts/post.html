@@ -69,7 +69,7 @@ layout: default
     <a href="https://x.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" rel="noopener" target="_blank">X</a>
     <a href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ page.url | absolute_url | url_encode }}">Email</a>
   </p>
-  {%- comment -%} Related posts: a related_urls list in order if present, otherwise same cluster first, then the newest other posts as filler. Posts with no cluster keep the old newest first list. {%- endcomment -%}
+  {%- comment -%} Use curated links in their given order. Otherwise prefer evergreen posts from the same cluster, other evergreen posts, then any remaining articles. {%- endcomment -%}
   {% if page.related_urls %}
     {% for rel_url in page.related_urls %}
       {% assign rel_match = site.posts | where: "url", rel_url %}
@@ -80,14 +80,15 @@ layout: default
       {% endif %}
     {% endfor %}
   {% else %}
-  {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
-  {% if page.cluster %}
-    {% assign same_cluster = others | where: "cluster", page.cluster %}
-    {% assign other_clusters = others | where_exp: "p", "p.cluster != page.cluster" %}
-    {% assign related = same_cluster | concat: other_clusters %}
-  {% else %}
-    {% assign related = others %}
-  {% endif %}
+    {% assign discovery = site.data.journal_discovery %}
+    {% assign evergreen_labels = discovery.guide_labels | concat: discovery.review_labels %}
+    {% assign others = site.posts | where_exp: "post", "post.url != page.url" %}
+    {% assign evergreen = others | where_exp: "post", "evergreen_labels contains post.category_label" %}
+    {% assign related = evergreen | concat: others | uniq %}
+    {% if page.cluster and page.cluster != "" %}
+      {% assign same_cluster = evergreen | where: "cluster", page.cluster %}
+      {% assign related = same_cluster | concat: related | uniq %}
+    {% endif %}
   {% endif %}
   {% if related.size > 0 %}
   <nav class="related" aria-label="More articles">
