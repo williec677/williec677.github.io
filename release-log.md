@@ -1019,3 +1019,96 @@ Will approved in his own words ("U handle it and approve it"). Christie's NY Imp
 | 2026-11-27 | Follow ups still open: Christie's NY Dec 4 results (3452/1, 6264, AP 5504), Phillips NY XV results Dec 5 and 6, Alain Silberstein brand reveal Dec 1, MoonSwatch Silver Snowflake (first snow day sales / resale), Anoma A2 order window close Dec 3 (T+T says Dec 6), Favre Leuba Bivouac (W&W 2027), Akmaev Time Adrift price ($9,800 vs $12,000), Carl Suchy Waltz 39 official US price, SHER Obtuse Founders 50 sell out, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3, Gagà Labormatic Arabia T+T Shop early Dec, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, Bonhams HS C13 result Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date, Blancpain Carrousel Incliné US listing, Hanhart 417 C Panna sell out, Bremont Supernova PC GMT sell out, Holthinrichs movement data, Protocol 001 funding / delivery / warranty, BR-05 Moonphase power reserve, Unimatic Ghost sell out, PAM01464 price, GWR-B3000SC-1A US price/date, Lebois LC-450 jewel count and thickness, Citizen Axiom caliber (E175 vs J165), Anoma A2 official power reserve | Prior | Carl Suchy Waltz 39 US price added; none closed |
 
 Window checked: ~2026-11-27 8:30 AM ET through ~2026-11-27 12:25 PM ET. Published: nothing (no story strong enough on its own and not enough same day minor releases for a roundup; Black Friday slow news window).
+
+## Check run 2026-11-27 ~6:20 PM ET (Black Friday)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-27 | Mermont La Parfaite 2027 editions: Noir Boréal 28 pcs, Île d'Yeu ice blue 18 pcs (CHF 12,498, about $14,955 USD), Éblouissante solid platinum dial 8 pcs (CHF 14,998, about $17,946 USD); 38 x 9.2 mm platinum, tantalum caseback, 30 m, LJP D101 hand wound 18 j 21,600 vph 50 h, regulated by Nicolas Delaloye; replaces salmon Founders (10) and blue (28, CHF 10,998 per Hodinkee May 2026); ECB Nov 27 EUR 1 = $1.0957 / CHF 0.9157 | Monochrome hands on (Nov 27), mermont.ch (2027 editions listed, no price), lug2lug, Hodinkee (May 20) | Grouped (lead): mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news; no brand USD price, strap per Monochrome (leather with rubber lining) vs brand site older textile spec |
+| 2026-11-27 | Carl Suchy & Söhne Waltz 39 (Vienna renamed), new Nocturne and Deep Danube; EUR 18,900 (about $20,709 USD at ECB Nov 27); Exquisite Timepieces US dealer listing $22,500 USD; no brand USD price | carlsuchy.com, Oracle of Time (Nov 27), exquisitetimepieces.com | Grouped (held from 12 PM run); Oracle of Time deployant clasp mention not on brand page, omitted |
+| 2026-11-27 | Ace x Elka N-Series Essence 36 (W&W hands on): 50 pcs, MD09wo-0814/0815/1004, LJP G101 68 h, EUR 2,180 / 2,230 | W&W, Ace Jewelers, Watch Insider (June 30) | Skipped: launched June 30 2026, hands on resurfacing |
+| 2026-11-27 | G-Shock x XG GM-6900XG-8 (JPY 39,600, A$549), Kentex &C x Ghost in the Shell (JPY 42,900, 300 pcs, preorder Nov 27) | casio.co.jp, The Gadgeteer, theghostintheshell.jp | Skipped: Casio Japan release Nov 12 (Japan/Australia only, no US price) / Japan only anime collab |
+| 2026-11-27 | aBtW Monovant giveaway winner, Teddy Baldassarre editors' picks of 2026 | RSS | Skipped: giveaway / list |
+| 2026-11-27 | MoonSwatch Silver Snowflake SSX01B701 launch day: Gulf News, Notebookcheck, Deployant (SGD 650) repeat launch details; still no verified sell out, queue or sold resale data | web search | Nothing new; follow up stays open (first snow day sales / resale) |
+| 2026-11-27 | GWR-B3000SC-1A: Livemint repeats UK £920 "available soon", no US listing | Livemint | Still no US price or date |
+| 2026-11-27 | Hodinkee, Fratello, Revolution, SJX, Deployant, G-Central, Robb Report, Europa Star: nothing new in window; WatchPro 403, T+T/Watchonista/WatchTime/WRB 301, QP 500, Oracle of Time feed empty, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-27 | Follow ups still open: Christie's NY Dec 4 results, Phillips NY XV Dec 5 and 6, Alain Silberstein reveal Dec 1, MoonSwatch Silver Snowflake snow day sales / resale, Anoma A2 order close Dec 3 (T+T Dec 6), Favre Leuba Bivouac, Akmaev price ($9,800 vs $12,000), Carl Suchy Waltz 39 brand USD price, Mermont US price / delivery, HU-02 Dec 1, Campanola Y520 Dec 3, Tusenö Shellback Dec 3, Dennison x W&W Dec 10, Bonhams HS C13 Dec 10, Maen Jump Hour Dec 10, Orient Star Skeleton ~Dec 10, The Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price/date, plus the rest of the 12 PM list | Prior | Mermont added |
+
+Window checked: ~2026-11-27 12:25 PM ET through ~2026-11-27 6:30 PM ET. Published: mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news (6:20 PM ET).
+
+## Check run 2026-11-28 ~8:20 AM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-28 | Atelier Wen Ancestra 百石 (Bǎishí) for TimeForArt 2026: pièce unique 01/01, ref AWANC_TFA; flat hardstone marquetry "disco ball" dial by Atelier Olivier Vaucher (tiger's eye, brown/white/green jasper, cream moonstone on bloodstone); 38 x 46 x 11.3 mm 904L steel, detached Hongshan jade dragon lugs; W11.20 by Pequignet (EPM03 base) auto 4 Hz 65 h 21 j, aventurine lacquer filled bridges; Phillips NY XV Dec 5, est $4,000 to $8,000 USD (estimate, excl. buyer's premium), full hammer to the Swiss Institute | Fratello (Nov 28) | Skipped for now: single one off charity lot, too thin alone; add to Phillips NY XV results follow up (TimeForArt lots incl Anoma A2) |
+| 2026-11-28 | Orient Mako GMT RA-BC0003L hands on (Fratello): F6P22, 42.8 x 49.5 x 13.4 mm, 200 m, EUR 569.99 / GBP 499.99, LE RA-BC0005L 4,000 pcs | Fratello, webChronos (Sept 29), Orient USA ($495 sale / $625) | Skipped: released Sept 25 2026 (US as Kamasu GMT, Oct 21) |
+| 2026-11-28 | Seiko 145th anniversary Edo Purple LEs (T+T video): Alpinist HBC006 $900, Cocktail Time HCB006 $625, Speedtimer HBJ005 $775 | T+T, seikowatches.com US press release (Aug 6) | Skipped: announced Aug 6, released Oct 9 2026 |
+| 2026-11-28 | Vortichron TIMEORB wandering hours (Oracle of Time sponsored review, $399, 500 pcs per color, Miyota 8215 modified) | Oracle of Time | Skipped: sponsored review of existing model (blue already sold out) |
+| 2026-11-28 | Michele Deco Madison Mini + Wolf 1834 jewellery box (aBtW), RZE Vancouver giveaway recap (aBtW), Oracle of Time Movado feature, Monochrome Petrolhead Corner | RSS | Skipped: lifestyle / recap / feature / non watch |
+| 2026-11-28 | Citizen Axiom AU2000 to AU2006 (Gizmochina, Notebookcheck), Casio LA680WEM mesh Japan listing (montre24, Notebookcheck), Panerai PAM01464 (Carry and Wear) | web search | Skipped: logged Nov 26 / Japan listing of a US and EU release from early Nov / covered Nov 25, price still upon request |
+| 2026-11-28 | MoonSwatch Silver Snowflake SSX01B701 day 2: swatch.com still selected stores, snow days only to Mar 20 2027; Le Bon Cadran cites a generic 40% to 120% resale premium without sold data; MGB, menow.fr buyer guides | swatch.com, Le Bon Cadran, MGB, menow.fr | Nothing verified; follow up stays open (first snow day sales / sold resale data) |
+| 2026-11-28 | GWR-B3000SC-1A: still UK £920 only, no Casio America listing | The Gadgeteer, Notebookcheck | Still no US price or date |
+| 2026-11-28 | X news (14 h): Burna Boy watch collection banter, Bvlgari Hanoi store, OPPO Watch 5, celebrity/fashion | X search_news | Skipped: celebrity, retail, smartwatch promo |
+| 2026-11-28 | Hodinkee, W&W, Revolution, SJX, Deployant, Robb Report, Buying Time, Watch Review Blog: nothing new in window; WatchPro 403, G-Central/WatchTime/Teddy 301, QP 500, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-28 | Follow ups still open: Christie's NY Dec 4 results, Phillips NY XV Dec 5 and 6 (incl TimeForArt: Atelier Wen Bǎishí est $4k to $8k, Anoma A2), Alain Silberstein reveal Dec 1, MoonSwatch Silver Snowflake snow day sales / resale, Anoma A2 order close Dec 3 (T+T Dec 6), Favre Leuba Bivouac, Akmaev price ($9,800 vs $12,000), Carl Suchy Waltz 39 brand USD price, Mermont US price / delivery, HU-02 Dec 1, Campanola Y520 Dec 3, Tusenö Shellback Dec 3, Dennison x W&W Dec 10, Bonhams HS C13 Dec 10, Maen Jump Hour Dec 10, Orient Star Skeleton ~Dec 10, The Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price/date, plus the rest of the Nov 27 12 PM list | Prior | Atelier Wen Bǎishí added; none closed |
+
+Window checked: ~2026-11-27 6:30 PM ET through ~2026-11-28 8:20 AM ET. Published: nothing (holiday weekend; only new release was a single one off TimeForArt charity lot, too thin alone; everything else old, sponsored or already covered).
+
+
+## Check run 2026-11-28 ~12:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-28 | Citizen Series 8 831 limited editions (US launch): NB6050-01L blue 700 pcs $1,125, NB6050-19W magenta 600 pcs $1,125, NB6059-06W brown rose gold tone bezel 700 pcs $1,150, NB6052-56W two tone H link bracelet 650 pcs $1,295 (Citizen US prices); 40 x 11.6 mm, sapphire, 100 m, 20 mm lugs, cal 9051 4 Hz 24 j 42 h, -10/+20 s/d, 16,000 A/m; plus Series 8 880 GMT NB6092-01E gold Damascus steel, forged carbon dial, 41 mm, cal 9054 50 h, 1,400 pcs, $2,195 | citizenwatch.com/us (product pages), Monochrome (Nov 27), Notebookcheck, The Gadgeteer (Nov 25), Buying Time #301 | Covered: citizen-series-8-831-limited-editions-880-gmt-damascus-news |
+| 2026-11-28 | AWAKE Sơn Mài Silver Leaf 38 mm (aBtW sponsored post), Bell & Ross BR-05 Moonphase (Deployant) | aBtW, Deployant | Skipped: covered Nov 9 / Nov 25 |
+| 2026-11-28 | T+T last week in watches recap, Monochrome ABCs French watchmaking history, W&W Watches Stories & Gear, Oracle of Time Movado feature, aBtW RZE recap; Buying Time: JLC Miami boutique, Universal Genève at Hamilton Jewelers Palm Beach, SwissWatchExpo collection tracker | RSS, Buying Time #301 | Skipped: recap / feature / retail news |
+| 2026-11-28 | MoonSwatch Silver Snowflake: web synthesis mentions ~$775 resale listings but WatchCharts page timed out (504), no verified sold data | web search | Nothing verified; follow up stays open |
+| 2026-11-28 | X news (10 h): celebrity, smartwatch, F1 rumor; nothing watch relevant. WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, r/Watches 403, Europa Star 0 items | X search_news, RSS | Nothing new / Note |
+| 2026-11-28 | Follow ups still open: unchanged from 8 AM run (Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Silberstein Dec 1, Snowflake resale, Anoma A2 close Dec 3, HU-02 Dec 1, Campanola Y520 Dec 3, Tusenö Dec 3, Dec 10 items, Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price) | Prior | none closed |
+
+Window checked: ~2026-11-28 8:20 AM ET through ~2026-11-28 12:25 PM ET. Published: citizen-series-8-831-limited-editions-880-gmt-damascus-news (12:15 PM ET).
+
+## Check run 2026-11-28 ~6:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-28 | Gizmochina Citizen Axiom (8 models) and Promaster Land GMT, forpressrelease G-Shock GM-110BD-1A9 / GM-110D-8A and Edifice Windflow ECB-2200, montre24 Casio LA680WEM-7A | web search | Skipped: logged Nov 26 / covered Nov 15, US khaki logged Nov 24 / India launches logged Nov 21 / logged 8 AM run |
+| 2026-11-28 | X news (7 h): celebrity cars, entertainment; nothing watch relevant | X search_news | Nothing new |
+| 2026-11-28 | Hodinkee, Monochrome, Fratello, W&W, Revolution, SJX, Deployant, aBtW, T+T, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items since 12 PM ET; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-28 | Follow ups still open: unchanged from 12 PM run (Silberstein Dec 1, HU-02 Dec 1, Anoma A2 close Dec 3, Campanola Y520 Dec 3, Tusenö Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Snowflake resale, Dec 10 items, Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price) | Prior | none closed |
+
+Window checked: ~2026-11-28 12:25 PM ET through ~2026-11-28 6:20 PM ET. Published: nothing (holiday weekend, no new releases in any feed).
+
+## Check run 2026-11-29 ~8:30 AM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-29 | T+T Blancpain Carrousel Incliné intro; T+T and WristBuzz weekly recaps (JLC Reverso pink gold, Anoma A2, Holthinrichs, Unimatic Ghost, Hanhart 417 C Panna, PAM01464, Silberstein tribute, Snowflake); webChronos Zenith G.F.J. x J.N. Shapiro and Awake Sơn Mài 38 mm; Hen & Mills Hublot Big Bang Denim | RSS, web search | Skipped: all covered Nov 9 to Nov 26 |
+| 2026-11-29 | Gear Patrol "13 New Watches You Missed" (Nov 29): new to log are Timex x Finisterre Tide Watch (41 mm, 200 m, quartz tide hand, recycled steel bracelet, 500 pcs, £260 Finisterre only, no US shipping, launched Nov 23) and Casio MTP-B225 (36 x 8.3 mm quartz, six colorways, retail listing leak for Jan 2027, no official price) | Gear Patrol, Finisterre, The Gadgeteer, Notebookcheck | Skipped: outside window (Nov 23 to 25), UK only / unconfirmed leak with no price; too thin alone |
+| 2026-11-29 | aBtW Fossil Machine X1 review (ME3285, $495 USD fossil.com, launched Aug 2026); Fratello Watch and Wearer (Navitimer Cosmonaute) and Sunday Showdown (Casio CMK-100 vs Citizen NJ0180); Monochrome extreme dive watch buying guide | RSS | Skipped: review / features / guides, no news |
+| 2026-11-29 | MoonSwatch Silver Snowflake SSX01B701 resale: eBay asks C$940 (1 sold, Vancouver seller) and EUR 649 preorder listings (4 sold); swatch.com US $450; HKET cites StockX data for last year's Cold Moon (avg $685 over 3 months, high $1,163); no verified Silver Snowflake sold data | eBay, HKET, WatchTime | Nothing verified; follow up stays open |
+| 2026-11-29 | Price increase search: no official Jan 2027 Rolex/Tudor/AP/Omega figures; Rolex Forums boutique manager hint on Tudor steel (anecdotal), Fine Watch Guide / Causli speculation | web search | Nothing new (still rumor only) |
+| 2026-11-29 | X news (14 h): Dior/Cartier ambassador content, celebrity cars, Bond rankings; nothing watch news | X search_news | Nothing new |
+| 2026-11-29 | Hodinkee, W&W, Revolution, SJX, Deployant, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-29 | Follow ups still open: Silberstein reveal Dec 1, HU-02 Dec 1, Anoma A2 close Dec 3 (T+T Dec 6), Campanola Y520 Dec 3, Tusenö Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 incl TimeForArt, Snowflake resale, Mermont / Carl Suchy US prices, Dec 10 items (Dennison x W&W, Bonhams HS C13, Maen, Orient Star Skeleton), Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price | Prior | none closed |
+
+Window checked: ~2026-11-28 6:25 PM ET through ~2026-11-29 8:30 AM ET. Published: nothing (holiday weekend, no new releases in window).
+
+## Check run 2026-11-29 ~12:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-29 | KNIS Kyoto KOKU (KN005, 37 x 9 mm, Miyota 9039, engraved kanji or Breguet numerals, white/black/Kyoto purple, $610 USD leather / $640 USD bracelet brand USD prices; T+T lists 9.5 mm, flagged) | KNIS Kyoto store, Time+Tide | Covered (grouped) |
+| 2026-11-26 | BA111OD Chapter 7 Chronometer Ceramic (40 mm black, 35 mm black/white, Soprod P024, TIMELAB, CHF 1,280 about $1,532 USD Swiss store; EUR 1,650 about $1,808 USD per uhrenkosmos/Horas y Minutos; first 30 per version ship by Dec 4) | BA111OD, Watch Insider, uhrenkosmos | Covered (grouped) |
+| 2026-11-28 | echo/neutra Rivanera Piccolo Green (RN2HGR, 26 x 33 x 6.9 mm Ti, SW1000, date at 6, EUR 1,640 about $1,797 USD incl IT VAT, ships Dec 2) | echo/neutra, montre24 | Covered (grouped) |
+| 2026-11-27 | Franck Muller x Bamford Cintrée Curvex Pink Panther (7880 SC NR BR, 50 pcs, MVT 2536-SC, GBP 20,000 incl VAT about $26,243 USD, sold out at Bamford; FM says titanium, Bamford lists black PVD) | Franck Muller newsroom, Bamford | Covered (grouped) |
+| 2026-11-29 | Revolution JeanRichard history, Deployant GPHG 2026 picks, G-Central Mudman GDG-B100 review, Horas y Minutos weekly list (rest already logged), Hublot Jung Kook BTS shoot | RSS, X search_news, web | Skipped: features / reviews / recaps / ambassador content |
+| 2026-11-29 | Hodinkee, Monochrome, Fratello, W&W, SJX, aBtW, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-29 | Follow ups still open: unchanged from 8 AM run, plus BA111OD US checkout price | Prior | none closed |
+
+Window checked: ~2026-11-29 8:30 AM ET through ~2026-11-29 12:20 PM ET. Published: knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news (12:20 PM ET).
+
+
+## Check run 2026-11-29 ~6:20 PM ET (holiday weekend)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-29 | CIGA Design Zodiac Year of the Goat, first CIGA regulator tourbillon (43 mm carbon coated Gr 2 Ti, green MOP dial, three 24K gilded goats, CD-18 hand wound 3 Hz 38 h, 365 pcs, $2,699 USD / EUR 2,799 per Fratello; CIGA page lists 25 jewels vs Fratello CD-18-GR 26 jewels, flagged; Fratello post is paid preferred position, disclosed) | CIGA design reservation page, Fratello | Covered (own post) |
+| 2026-11-29 | X news (7 h): Hublot Jung Kook BTS shoot (logged 12 PM), entertainment; nothing watch news | X search_news | Nothing new |
+| 2026-11-29 | Hodinkee, Monochrome, W&W, Revolution, SJX, Deployant, aBtW, T+T, Oracle of Time, Robb Report, Buying Time, Watch Review Blog: no new items; WatchPro 403, QP 500, G-Central/WatchTime/Teddy 301, Europa Star 0 items, r/Watches RSS 403 | RSS | Nothing new / Note |
+| 2026-11-29 | Follow ups still open: unchanged from 12 PM run (Silberstein Dec 1, HU-02 Dec 1, Anoma A2 Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6, Snowflake resale, Dec 10 items, Dec 17 items, BA111OD US price) plus CIGA Goat official price on cigadesign.com | Prior | none closed |
+
+Window checked: ~2026-11-29 12:20 PM ET through ~2026-11-29 6:25 PM ET. Published: ciga-design-year-of-the-goat-regulator-tourbillon-news (6:15 PM ET).
