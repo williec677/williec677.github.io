@@ -1,0 +1,11 @@
+<link rel="stylesheet" href="{{ '/assets/css/collector-products.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/collector-charts.css' | relative_url }}">
+{% if page.body_class == "market" %}<link rel="stylesheet" href="{{ '/assets/css/market-explorer.css' | relative_url }}">{% endif %}
+{%- assign product_url = page.url | absolute_url -%}
+{%- if page.body_class == "vault" -%}{%- assign product_name = "Collector Vault" -%}{%- else -%}{%- assign product_name = "Market Intelligence" -%}{%- endif -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ '/' | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ product_name | jsonify }},"item":{{ product_url | jsonify }}}]},
+  {"@type":{% if page.body_class == "vault" %}"WebApplication","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","isAccessibleForFree":true{% else %}"CollectionPage"{% endif %},"name":{{ product_name | jsonify }},"url":{{ product_url | jsonify }},"description":{{ page.description | jsonify }}}
+]}
+</script>

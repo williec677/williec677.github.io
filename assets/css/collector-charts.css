@@ -1,0 +1,148 @@
+.collector-chart {
+  min-width: 0;
+  color: var(--ink);
+}
+.collector-chart-picker {
+  display: grid;
+  max-width: 32rem;
+  gap: .35rem;
+  font: 600 .95rem/1.4 var(--sans);
+}
+.collector-chart-picker select {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background-color: var(--card);
+  color: var(--ink);
+  font: 1rem/1.35 var(--sans);
+}
+.collector-chart-summary {
+  margin: 1rem 0;
+  color: var(--muted);
+}
+.collector-chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font: .95rem/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.collector-chart-table caption {
+  padding: .85rem 0;
+  text-align: left;
+  color: var(--ink);
+  font: 500 1.4rem/1.25 var(--display);
+}
+.collector-chart-table th,
+.collector-chart-table td {
+  padding: .6rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.collector-chart-table th {
+  background: var(--subtle);
+}
+.collector-chart-table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.collector-scatter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .4rem .7rem;
+  margin: 1rem 0;
+  padding: .9rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font: .87rem/1.45 var(--sans);
+}
+.collector-scatter-scale,
+.collector-scatter-dates {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  color: var(--muted);
+}
+.collector-scatter-scale {
+  flex-direction: column;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.collector-scatter-dates {
+  grid-column: 2;
+  flex-wrap: wrap;
+}
+.collector-scatter figcaption {
+  grid-column: 1 / -1;
+  margin-top: .5rem;
+}
+.collector-chart-line {
+  stroke: var(--line);
+}
+.collector-chart-zero {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.collector-sale-point,
+.collector-positive {
+  fill: var(--accent);
+}
+.collector-retail-point {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.collector-negative {
+  fill: var(--ink);
+}
+.collector-chart-amount {
+  min-width: 0;
+}
+.collector-value-bar {
+  display: block;
+  margin-top: .25rem;
+  background: var(--subtle);
+}
+@media (max-width: 42rem) {
+  .collector-chart-table,
+  .collector-chart-table caption,
+  .collector-chart-table tbody {
+    display: block;
+  }
+  .collector-chart-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .collector-chart-table tbody tr {
+    display: block;
+    margin-bottom: .65rem;
+    padding: .5rem .8rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .collector-chart-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: .7rem;
+    align-items: center;
+    padding: .3rem 0;
+  }
+  .collector-chart-table td:last-child {
+    border-bottom: 0;
+  }
+  .collector-chart-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+}

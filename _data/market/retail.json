@@ -1,0 +1,88 @@
+[
+  {
+    "id": "retail-casio-f91w-1",
+    "brand": "Casio",
+    "model": "Classic Digital",
+    "reference": "F-91W-1",
+    "category": "Digital",
+    "source_url": "https://www.casio.com/us/watches/casio/product.F-91W-1/",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 29.95,
+    "price_label": "Listed US price"
+  },
+  {
+    "id": "retail-seiko-srpd51",
+    "brand": "Seiko",
+    "model": "5 Sports SKX series",
+    "reference": "SRPD51",
+    "category": "Sports",
+    "source_url": "https://www.seikowatches.com/us-en/products/5sports/srpd51",
+    "verified": "2026-11-29",
+    "article_url": "/seiko-5-sports-srpd-buyers-guide/",
+    "price": 350,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-hamilton-h69439931",
+    "brand": "Hamilton",
+    "model": "Khaki Field Mechanical 38mm",
+    "reference": "H69439931",
+    "category": "Field",
+    "source_url": "https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html",
+    "verified": "2026-11-29",
+    "article_url": "/hamilton-khaki-field-buyers-guide/",
+    "price": 675,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-lorier-325080",
+    "brand": "Lorier",
+    "model": "Falcon",
+    "reference": "325080",
+    "category": "Field",
+    "source_url": "https://www.lorierwatches.com/products/watch-falcon-black-nodate-bracelet-325080",
+    "verified": "2026-11-29",
+    "article_url": null,
+    "price": 699,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-tissot-t1374071105100",
+    "brand": "Tissot",
+    "model": "PRX 40mm Powermatic 80",
+    "reference": "T137.407.11.051.00",
+    "category": "Sports",
+    "source_url": "https://www.tissotwatches.com/en-us/T1374071105100.html",
+    "verified": "2026-11-29",
+    "article_url": "/tissot-prx-powermatic-80-buyers-guide/",
+    "price": 850,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-grand-seiko-sbga211",
+    "brand": "Grand Seiko",
+    "model": "Heritage Collection Snowflake",
+    "reference": "SBGA211",
+    "category": "Dress",
+    "source_url": "https://www.grand-seiko.com/us-en/collections/sbga211g",
+    "verified": "2026-11-29",
+    "article_url": null,
+    "price": 6900,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-grand-seiko-sbga211-2024-11",
+    "brand": "Grand Seiko",
+    "model": "Heritage Collection Snowflake",
+    "reference": "SBGA211",
+    "category": "Dress",
+    "source_url": "https://www.grand-seiko.com/us-en/-/media/Files/America/GrandSeiko/HOME/news/20241031/Price--Adjustment--Nov--1.pdf",
+    "verified": "2026-11-29",
+    "article_url": null,
+    "price": 6600,
+    "observed": "2024-11-01",
+    "historical": true,
+    "price_label": "Historical official MSRP"
+  }
+]
