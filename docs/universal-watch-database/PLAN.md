@@ -17,7 +17,7 @@ Keep all existing URLs, articles, affiliate disclosures, and protected image fol
 
 ## 2. Audit scope and baseline
 
-The audit uses `main` at `a7310190d3d9c413cd8358c53096c276872c6682`. This includes merged PR #14 and the later Sotheby’s news post. Draft PR #13 at `deef1ac811930c8dc431df1a7ee3b20246fe60f8` is a separate comparison. Its search and data are proposals and remain unmerged. The table reports checked in bytes and reproducible gzip bytes, using Python gzip with a zero timestamp. The numbers are source sizes, not browser transfer measurements.
+The audit uses `main` at `a7310190d3d9c413cd8358c53096c276872c6682`. This includes merged PR #14 and the later Sotheby’s news post. Draft PR #13 at `deef1ac811930c8dc431df1a7ee3b20246fe60f8` is a separate comparison. Its search and data are proposals and remain unmerged. The table reports checked in bytes and reproducible gzip bytes, using Python gzip with a zero timestamp. The numbers describe the checked in files.
 
 | Path or surface | What exists on the audited revision | Consequence for Phase One |
 | --- | --- | --- |
@@ -28,8 +28,8 @@ The audit uses `main` at `a7310190d3d9c413cd8358c53096c276872c6682`. This includ
 | [Draft PR #13](https://github.com/williec677/williec677.github.io/pull/13) | Brand, model field, Search, clear and a live count. Draft retail has 16 observations including the historical row, 6,178 raw and 1,294 gzip. Its 9 alias groups are 1,334 raw and 458 gzip. The script is 10,291 raw and 3,262 gzip. It has typo tolerance, article photo results and a three observation threshold for charts. | Keep useful interaction patterns as a proposal. Replace the family alias resolver and bare reference price association before launch. |
 | [Strap Finder](../../strap-finder/index.html) and [strap data build](../../_tools/build_strap_data.py) | `straps.json` has 76 rows, 83,339 raw and 11,015 gzip. Rows use stable IDs, reference lists, case and lug data, fit type, sources and notes. `strap_sizes.json` is 2,406 raw and 843 gzip, `strap_picks.json` is 27,951 and 1,848, and `strap_styles.json` is 3,160 and 637. | Crosswalk an existing strap ID only to a checked compatible reference or case. Preserve special fits and differing case or bracelet details. |
 | [Ownership Calculator](../../tools/ownership-calculator/index.html) and [script](../../assets/js/ownership-calculator.js) | Uses a one time session storage handoff from the Vault for purchase and one time costs. Computes totals locally using purchase, costs, years and optional resale amounts. Script is 2,082 raw and 849 gzip. | Leave purchase amounts and personal estimates user controlled. The catalogue price cannot fill or replace either automatically. |
-| [Image sources](../../_data/image_sources.json) and [watch image mappings](../../_data/watch_images.json) | Source metadata is 46,320 raw and 8,973 gzip, with 38 watch, 14 strap and 24 post entries. The 29 watch image mappings are 6,848 raw and 1,076 gzip. Several images represent a family, comparison or editorial illustration. | An existing credit or official family photo does not establish an exact match. Preserve the source files and use a separate exact configuration mapping. |
-| [PR checks](../../.github/workflows/pr-checks.yml), [Pages workflow](../../.github/workflows/pages.yml) and [test suite](../../_tools/tests/) | PR checks build base and PR with the Pages builder and compare protected changes, URLs, broken links, output size and accidental indexing changes. Browser and Node suites exist in the repo, but the current PR workflow does not run the proposed nickname fixture check. Production builds and deploys separately. | Add permanent accuracy checks to the PR workflow in Phase One only. Keep the production workflow untouched. |
+| [Image sources](../../_data/image_sources.json) and [watch image mappings](../../_data/watch_images.json) | Source metadata is 46,320 raw and 8,973 gzip, with 38 watch, 14 strap and 24 post entries. The 29 watch image mappings are 6,848 raw and 1,076 gzip. Several images represent a family, comparison or editorial illustration. | Preserve the source files and require separate evidence for an exact configuration mapping. |
+| [PR checks](../../.github/workflows/pr-checks.yml), [Pages workflow](../../.github/workflows/pages.yml) and [test suite](../../_tools/tests/) | PR checks build base and PR with the Pages builder and compare protected changes, URLs, broken links, output size and accidental indexing changes. Browser and Node suites exist in the repo. Phase One adds the proposed nickname fixtures. Production builds and deploys separately. | Add permanent accuracy checks to the PR workflow in Phase One only. Keep the production workflow untouched. |
 
 ## 3. Phase One scope
 
@@ -37,7 +37,7 @@ Use a reviewed collection of modern, discontinued, and vintage examples. Start w
 
 ## 4. Identity and keys
 
-Model family groups references. A reference combines the maker and the maker’s reference string. A configuration belongs to exactly one reference and describes the particular bracelet, bezel, dial, and generation when known. Maker product codes are stored verbatim and indexed separately. Use opaque stable IDs in production, with a separately maintained display name. The readable IDs in the examples illustrate the relationships. Assign aliases to the configuration ID; never join an alias directly to a family. A historical generation or configuration can record partial evidence without inheriting every specification on the family.
+Model family groups references. A reference combines the maker and the maker’s reference string. A configuration belongs to exactly one reference and describes the particular bracelet, bezel, dial, and generation when known. Maker product codes are stored verbatim and indexed separately. Use opaque stable IDs in production, with a separately maintained display name. The readable IDs in the examples illustrate the relationships. Assign aliases directly to the configuration ID. A historical generation or configuration can record partial evidence without inheriting every specification on the family.
 
 User entered text and identification confidence belong to private records. For an unidentified item, use a private ID and an optional search lead. Avoid assigning it a public reference or attaching a price, image, or claim of authenticity based on appearance.
 
@@ -61,7 +61,7 @@ The example records below use a compact field representation of `[status, value,
 
 Use official brand pages and brand documents for current configuration and price. For a historical item, an original manufacturer document or a public primary catalogue for a documented specimen can substantiate only the particular claim it identifies. Where a catalogue describes a manufacturer extract, record the scope of the extract and that the catalogue is reporting it. Do not infer authenticity, production start or end, or an original bracelet from a specimen date. Register editorial leads separately. Record a conflicting date or variant as `needs_source` and keep the public display limited to verified facts.
 
-Keep exact market and currency on every price. Display the maker list price label if the source shows a price without naming it MSRP. Only an explicitly sourced MSRP can use that label. When a listing is unavailable, expired or no longer applies to the configuration, suppress the current price. Never derive a current value from an auction result or from a family member. A bare reference with multiple prices may show configuration choices, with a price shown only alongside the matching configuration. No quote is an offer or inventory status.
+Keep exact market and currency on every price. Display the maker list price label if the source shows a price without naming it MSRP. Only an explicitly sourced MSRP can use that label. When a listing is unavailable, expired or no longer applies to the configuration, suppress the current price. Never derive a current value from an auction result or from a family member. History groups observations by exact configuration and comparable market, currency and observation type. Keep the existing minimum of three dated observations before showing a history chart. A bare reference with multiple prices may show configuration choices, with a price shown only alongside the matching configuration. No quote is an offer or inventory status.
 
 ## 7. Nickname decisions
 
@@ -79,7 +79,7 @@ Keep exact market and currency on every price. Display the maker list price labe
 | Root Beer | 126711CHNR with brown and black bezel and Oyster bracelet, product `m126711chnr-0002`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002) |
 | Bruce Wayne | 126710GRNR with grey and black bezel, with `m126710grnr-0004` Oyster as the first checked configuration. Resolve any specified bracelet separately. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004) |
 
-Collector names express search intent. They are not official Rolex labels. Normalize case, accents, and separator punctuation for matching without replacing the original reference string. If an explicit bracelet, bezel, date or reference conflicts with a nickname, offer a choice or no exact result. For example, a query for a modern Coke never inherits a modern GMT price. Keep broad terms such as Speedy, PRX and Black Bay 58 useful as text queries that can list verified configurations, without mapping those terms to a single one by assumption.
+Collector names express search intent. They are not official Rolex labels. Normalize case, accents, and separator punctuation for matching without replacing the original reference string. If an explicit bracelet, bezel, date or reference conflicts with a nickname, offer a choice or no exact result. Rolex has no current Coke in the US catalogue. A query for Coke shows only historical 16710 coverage. Keep broad terms such as Speedy, PRX and Black Bay 58 useful as text queries that can list verified configurations, without mapping those terms to a single one by assumption.
 
 ## 8. Source register for the examples
 
@@ -91,10 +91,10 @@ Collector names express search intent. They are not official Rolex labels. Norma
 | R4 | [Sotheby’s Coke 16710 circa 1995](https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet), documented specimen and the three bezel choices in the catalogue. |
 | R5 | [Sotheby’s Pepsi 16710 circa 2002](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual), documented specimen. |
 | R6 | [Sotheby’s 16710 circa 2006](https://www.sothebys.com/en/buy/auction/2023/fine-watches-7/gmt-master-ii-reference-16710-a-stainless-steel), later specimen and plain black as a listed bezel choice. |
-| R7 | [Sotheby’s 16710 with calibre 3186](https://www.sothebys.com/en/buy/auction/2026/fine-watches-pf2660/gmt-master-ii-pepsi-reference-16710-montre), catalogue reports the 1989 introduction and records a later movement example. This does not date the full transition. |
+| R7 | [Sotheby’s 16710 with calibre 3186](https://www.sothebys.com/en/buy/auction/2026/fine-watches-pf2660/gmt-master-ii-pepsi-reference-16710-montre), catalogue reports the 1989 introduction and records a later movement example. The full transition dates need more evidence. |
 | O1 | [Phillips 145.022 68](https://www.phillips.com/detail/omega/132534), identifies the transitional steel specimen and reports the 1968 to early 1969 period. |
 | O2 | [Phillips 145.022 69 with archive extract](https://www.phillips.com/detail/omega/CH080221/209), documents the variant and reports delivery in August 1970 for that specimen. |
-| O3 | [Swatch Group Speedmaster anniversary material](https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary), manufacturer group context for a gold BA 145.022. This is not evidence for the steel variant’s production bounds. |
+| O3 | [Swatch Group Speedmaster anniversary material](https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary), manufacturer group context for a gold BA 145.022. Steel production bounds require their own evidence. |
 | O4 | [Christie’s 1954 Seamaster with Omega extract](https://www.christies.com/en/lot/lot-5892866), evidence a Seamaster existed in the decade. Its 2576 reference belongs to that specimen alone. |
 | C1 | [Casio US F-91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), exact US product and design identity. |
 | C2 | [Casio US best sellers](https://www.casio.com/us/watches/best-sellers/), the same F-91W-1 at $29.95 as a listed US price, checked November 30, 2026. |
@@ -107,7 +107,7 @@ No catalogue photos are approved by this planning document. Historical catalogue
 
 ## 9. Complete example records
 
-These examples are review material. Fields marked `needs_source` stay out of verified results. Auction specimen dates are evidence about those specimens. A marking such as `145.022-69` does not establish the date of assembly.
+These examples are review material. Fields marked `needs_source` stay out of verified results. Auction specimen dates are evidence about those specimens. Assembly dates require evidence in addition to a marking such as `145.022-69`.
 
 ```yaml
 examples:
@@ -372,7 +372,7 @@ A verified historical identity can be released with incomplete generations and n
 
 A product card may show an image only if it is cleared and the official maker source identifies that exact configuration. The record includes the credit and reuse evidence. Show a neutral branded placeholder when evidence is missing. Journal article images stay in editorial context.
 
-The following files must never stand in for a different configuration: `rolex-submariner.webp`, `rolex-datejust.webp`, `rolex-daytona.webp`, `tissot-prx-40.webp`, and `seiko-5-sports-srpd-lineup.webp`. An official family photo, comparison or model lineup does not establish an exact card match. The permanent check must reject reuse outside the documented configuration mapping. Leave the protected image folders and existing image provenance intact.
+The following files must never stand in for a different configuration: `rolex-submariner.webp`, `rolex-datejust.webp`, `rolex-daytona.webp`, `tissot-prx-40.webp`, and `seiko-5-sports-srpd-lineup.webp`. Family photos, comparisons, and model lineups stay in their documented editorial context. The permanent check must reject reuse outside the documented configuration mapping. Leave the protected image folders and existing image provenance intact.
 
 ## 12. Static delivery and load plan
 
@@ -386,7 +386,7 @@ Jekyll and segmented static JSON can carry Phase One at no additional infrastruc
 | Provenance detail | 48 KiB per shard | 16 KiB per shard | Load on request when the visitor opens the evidence. |
 | New catalogue JavaScript | 30 KiB | 12 KiB | Defer on relevant pages. Use native controls and avoid dependencies. |
 
-These are planning ceilings. The draft’s 16 retail observations and 9 alias groups total 7,512 raw bytes and 1,752 gzip bytes; the 76 row Strap Finder file is 11,015 gzip bytes. At 150 to 250 raw bytes per compact index entry, 200 entries need roughly 30 to 50 KiB before compression. At 1,000 entries the estimate is roughly 146 to 244 KiB, so split the index by maker or prefix before that volume. Use exact alias pointers to reach the relevant shard. Keep lookup local. Lazy load approved images with dimensions. Track the actual compressed size in CI.
+These are planning ceilings. The draft’s 16 retail observations and 9 alias groups total 7,512 raw bytes and 1,752 gzip bytes. The 76 row Strap Finder file is 11,015 gzip bytes. At 150 to 250 raw bytes per compact index entry, 200 entries need roughly 30 to 50 KiB before compression. At 1,000 entries the estimate is roughly 146 to 244 KiB, so split the index by maker or prefix before that volume. Use exact alias pointers to reach the relevant shard. Keep lookup local. Lazy load approved images with dimensions. Track the actual compressed size in CI.
 
 Measure a cold search at 320px with a throttled phone profile and record bytes, time to first results and errors. Keep private watches usable when the public catalogue is unavailable. If sharding cannot meet the budgets after measurement, bring a separate architecture and cost review to Will before enabling any service.
 
