@@ -12,7 +12,9 @@ related_urls:
   - /mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news/
   - /direnzo-drz-08-cosmonaire-gmt-isotope-on-sale-news/
   - /omega-aqua-terra-teak-new-bracelet-atowak-cosmofleet-ascent-news/
-image: "/assets/img/brand/logo-full.png"
+image: "/assets/img/watches/knis-kyoto-koku-kanji-white.webp"
+image_alt: "KNIS Kyoto KOKU automatic with engraved kanji numerals on a white dial and a steel rice bracelet"
+image_credit: "KNIS Kyoto"
 ig_caption: "Kanji numerals carved right into the dial. Kyoto brand KNIS just dropped the KOKU: 37 x 9 mm steel, 100 m, sapphire, Miyota 9039 automatic, engraved kanji or Breguet numerals on white, black or Kyoto purple. $610 USD on leather, $640 USD on a beads of rice bracelet. Also this week: BA111OD's first ceramic Chapter 7 chronometer in 35 or 40 mm at CHF 1,280 (about $1,532 USD), the echo/neutra Rivanera Piccolo in green guilloché titanium at EUR 1,640 (about $1,797 USD), and a 50 piece Franck Muller x Bamford Pink Panther at GBP 20,000 (about $26,243 USD), already sold out at Bamford. Which one goes on your wrist? Comment below and save this for your next buy. Full story on the Journal, link in bio. #knis #knisKyoto #ba111od #echoneutra #franckmuller #bamford #pinkpanther #microbrand #watchnews #mrtictoctalk"
 ---
 The holiday weekend has been quiet, but the new watches still could not be more different. BA111OD's first ceramic Chapter 7 chronometer arrived on November 26. echo/neutra's green Rivanera Piccolo is up for order now and ships from December 2. Franck Muller and Bamford unveiled a 50 piece Pink Panther Cintrée Curvex on November 27. And Kyoto brand KNIS's KOKU, a sub $700 Japanese dress watch with hand engraved kanji on the dial, opened for preorder on September 30, 2025 and is now on the brand's own store. Let's go.
