@@ -60,6 +60,7 @@
   background: var(--smoke);
   color: var(--ivory);
 }
+.gift-section-grid:not(.gift-section-grid-with-cards) .gift-video { width: 100%; max-width: 48rem; }
 .gift-video p { margin: 1rem; text-align: center; font: 600 1rem/1.5 var(--sans); }
 .gift-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 
@@ -93,14 +94,7 @@
 .gift-card figcaption { padding: .4rem .75rem; text-align: center; font: .875rem/1.4 var(--sans); }
 .gift-card-copy { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
 .gift-card-copy p { margin: 0; }
-.gift-example {
-  align-self: flex-start;
-  padding: .15rem .45rem;
-  color: var(--charcoal);
-  background: var(--gold);
-  font: 700 .875rem/1.4 var(--sans);
-}
-.gift-card-copy .gift-brand { margin-top: .5rem; font: 600 .9rem/1.4 var(--sans); }
+.gift-card-copy .gift-brand { font: 600 .9rem/1.4 var(--sans); }
 .gift-card h3 { margin: .2rem 0 .65rem; color: var(--ink); font: 500 1.55rem/1.15 var(--display); }
 .gift-price { display: flex; flex-wrap: wrap; gap: .125rem .6rem; align-items: baseline; font: 1rem/1.5 var(--sans); }
 .gift-price span { color: var(--muted); font-size: .875rem; }
@@ -119,5 +113,5 @@
 }
 
 @media (min-width: 930px) {
-  .gift-section-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .gift-section-grid-with-cards { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }

@@ -2,15 +2,18 @@
 layout: default
 body_class: gift-guides
 title: Holiday Watch Gift Guide
-description: "Browse holiday watch gifts for him and for her, with watch picks, USD prices, and related buying guides from the MrTicTocTalk Journal."
+description: "Explore the MrTicTocTalk Journal’s holiday watch gift guide for him and for her, with video guides and watch picks as they become available."
 image: /assets/img/og-default.png
 permalink: /gift-guides/
 ---
 {% assign sections = site.data.gift_guides %}
+{% assign image_brands = 'direnzo,omega,mermont' | split: ',' %}
+{% assign empty_watches = '' | split: ',' %}
+{% assign published_watches = empty_watches %}
 <header class="gift-hero">
   <p class="gift-slogan">{{ site.tagline | escape }}</p>
   <h1>Holiday Watch Gift Guide</h1>
-  <p>Find a watch they’ll want to wear. Explore the picks and read the Journal for a closer look at each one.</p>
+  <p>Find a watch they’ll want to wear. Check back for holiday picks and video guides from the Journal.</p>
   <nav aria-label="Gift guide sections">
     {% for section in sections %}
     <a href="#{{ section.id | escape }}">{{ section.title | escape }}</a>
@@ -21,9 +24,11 @@ permalink: /gift-guides/
 {% include affiliate-disclosure.html content_type="guide" %}
 
 {% for section in sections %}
+{% assign watches = section.watches | where_exp: "watch", "watch.example == false" | default: empty_watches %}
+{% assign published_watches = published_watches | concat: watches %}
 <section class="gift-section" id="{{ section.id | escape }}" aria-labelledby="{{ section.id | escape }}-title">
   <h2 id="{{ section.id | escape }}-title">{{ section.title | escape }}</h2>
-  <div class="gift-section-grid">
+  <div class="gift-section-grid{% if watches.size > 0 %} gift-section-grid-with-cards{% endif %}">
     <div class="gift-video">
       {% if section.video_id and section.video_id != "" %}
       <iframe
@@ -38,21 +43,26 @@ permalink: /gift-guides/
       <p>Video guide coming soon</p>
       {% endif %}
     </div>
+    {% if watches.size > 0 %}
     <ul class="gift-cards">
-      {% for watch in section.watches %}
+      {% for watch in watches %}
       <li class="gift-card" data-gift-brand="{{ watch.brand | escape }}" data-gift-model="{{ watch.model | escape }}">
         {% assign credit = watch.image_credit | default: "" | strip %}
-        {% if watch.image and watch.image != "" and credit != "" %}
+        {% assign image_brand = watch.brand | strip | downcase %}
+        {% if image_brands contains image_brand and watch.image and watch.image != "" and credit != "" %}
         <figure>
           <img src="{{ watch.image | relative_url | escape }}" alt="{{ watch.brand | escape }} {{ watch.model | escape }}" loading="lazy" decoding="async">
           <figcaption>Image credit {{ credit | escape }}</figcaption>
         </figure>
         {% endif %}
         <div class="gift-card-copy">
-          {% if watch.example %}<p class="gift-example">EXAMPLE</p>{% endif %}
           <p class="gift-brand">{{ watch.brand | escape }}</p>
           <h3>{{ watch.model | escape }}</h3>
-          <p class="gift-price"><strong>${{ watch.price | escape }} USD</strong> <span>{{ watch.price_label | escape }}</span></p>
+          {% assign price = watch.price | default: "" | strip %}
+          {% assign price_label = watch.price_label | default: "" | strip %}
+          {% if watch.price_verified == true and price != "" and price_label != "" %}
+          <p class="gift-price"><strong>${{ price | escape }} USD</strong> <span>{{ watch.price_label | escape }}</span></p>
+          {% endif %}
           <p class="gift-card-links">
             <a href="{{ watch.post_url | relative_url | escape }}" data-gift-card aria-label="Read about {{ watch.brand | escape }} {{ watch.model | escape }} in the Journal">Read the Journal</a>
             {% if watch.affiliate_url and watch.affiliate_url != "" %}
@@ -63,10 +73,12 @@ permalink: /gift-guides/
       </li>
       {% endfor %}
     </ul>
+    {% endif %}
   </div>
 </section>
 {% endfor %}
 
+{% if published_watches.size > 0 %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,19 +86,15 @@ permalink: /gift-guides/
   "name": {{ page.title | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }},
   "itemListElement": [
-    {%- assign position = 0 -%}
-    {%- for section in sections -%}
-      {%- for watch in section.watches -%}
-        {%- if position > 0 %},{% endif -%}
-        {%- assign position = position | plus: 1 -%}
-        {
-          "@type": "ListItem",
-          "position": {{ position }},
-          "name": {{ watch.brand | append: " " | append: watch.model | jsonify }},
-          "url": {{ watch.post_url | absolute_url | jsonify }}
-        }
-      {%- endfor -%}
+    {%- for watch in published_watches %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "name": {{ watch.brand | append: " " | append: watch.model | jsonify }},
+      "url": {{ watch.post_url | absolute_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
     {%- endfor %}
   ]
 }
 </script>
+{% endif %}
