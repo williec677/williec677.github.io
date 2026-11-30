@@ -69,7 +69,17 @@ layout: default
     <a href="https://x.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" rel="noopener" target="_blank">X</a>
     <a href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ page.url | absolute_url | url_encode }}">Email</a>
   </p>
-  {%- comment -%} Related posts: same cluster first, then the newest other posts as filler. Posts with no cluster keep the old newest first list. {%- endcomment -%}
+  {%- comment -%} Related posts: a related_urls list in order if present, otherwise same cluster first, then the newest other posts as filler. Posts with no cluster keep the old newest first list. {%- endcomment -%}
+  {% if page.related_urls %}
+    {% for rel_url in page.related_urls %}
+      {% assign rel_match = site.posts | where: "url", rel_url %}
+      {% if forloop.first %}
+        {% assign related = rel_match %}
+      {% else %}
+        {% assign related = related | concat: rel_match %}
+      {% endif %}
+    {% endfor %}
+  {% else %}
   {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
   {% if page.cluster %}
     {% assign same_cluster = others | where: "cluster", page.cluster %}
@@ -77,6 +87,7 @@ layout: default
     {% assign related = same_cluster | concat: other_clusters %}
   {% else %}
     {% assign related = others %}
+  {% endif %}
   {% endif %}
   {% if related.size > 0 %}
   <nav class="related" aria-label="More articles">
