@@ -1,48 +1,115 @@
 ---
 layout: default
-body_class: collector-tool
-title: MrTicTocTalk Collector Vault
-description: A browser-based watch collection register with manually entered costs and valuations.
+body_class: vault
+private_tool: true
+title: Free Watch Collection Tracker
+description: Organize your watch collection, record purchases, track service expenses and manage personal value estimates with the free MrTicTocTalk Collector Vault.
 permalink: /collector-vault/
 searchable: true
 ---
-<header class="section-intro">
-  <p class="kicker">MrTicTocTalk</p>
-  <h1>Collector Vault</h1>
-  <p>Keep a register of your watches, what you’ve spent and what you think each piece is worth.</p>
+<header class="desk-hero">
+  <div><p class="desk-eyebrow">YOUR PERSONAL COLLECTOR SPACE</p>
+    <h1>Every Watch. Every Story. <em>One Collection.</em></h1>
+    <p>Organize your watches, track purchase prices, record service expenses and understand the ownership costs of your collection in one convenient place.</p>
+    <div class="desk-actions"><a class="button" href="#manage">Add Your First Watch</a><a href="{{ '/market-intelligence/' | relative_url }}" data-research="hero">Explore Market Intelligence</a></div>
+  </div>
+  <figure><img src="{{ '/assets/img/collector-tools/shellback-gmt-800.webp' | relative_url }}" srcset="{{ '/assets/img/collector-tools/shellback-gmt-480.webp' | relative_url }} 480w, {{ '/assets/img/collector-tools/shellback-gmt-800.webp' | relative_url }} 800w" sizes="(max-width: 759px) 92vw, 45vw" fetchpriority="high" alt="Three Tusenö Shellback GMT watches with blue, green and white dials" width="720" height="480"><figcaption>Image: Tusenö</figcaption></figure>
 </header>
-<p class="local-note"><strong>Saved in this browser.</strong> This prototype stores entries on this device. Clearing site data removes them. All amounts are manually entered in USD.</p>
-<noscript><p>Enable JavaScript to use your local watch register.</p></noscript>
-<section id="vault" hidden data-store="{{ '/collector-vault/' | relative_url }}">
-  <p class="vault-message" id="vault-status" role="status"></p>
-  <div class="vault-totals">
-    <div><span>Watches</span><strong id="watch-count">0</strong></div>
-    <div><span>Purchase plus expenses</span><strong id="collection-cost">$0.00</strong></div>
-    <div><span>Estimated value</span><strong id="collection-value">Not entered</strong><small id="valuation-count"></small></div>
-  </div>
-  <div class="workbench vault-workbench">
-    <section aria-labelledby="register-title">
-      <h2 id="register-title" tabindex="-1">Watch register</h2>
-      <p id="register-empty">Add your first watch to start your register.</p>
-      <ul id="watch-list" class="watch-list"></ul>
-      <template id="watch-template">
-        <li class="watch-record">
-          <h3></h3>
-          <dl class="figures"><div><dt>Purchase price</dt><dd></dd></div><div><dt>Ownership expenses</dt><dd></dd></div><div><dt>Estimated value</dt><dd></dd></div></dl>
-          <div class="record-actions"><button type="button" data-edit>Edit</button><button type="button" data-remove>Remove</button></div>
-        </li>
-      </template>
-    </section>
-    <form id="watch-entry" class="entry-panel" autocomplete="off">
-      <h2 id="entry-title">Add a watch</h2>
+<p class="product-note">Your collection is saved in this browser. No account is required. Export a backup to keep your records safe.</p>
+<noscript><p>Enable JavaScript for the local register, charts and backup controls. You can still explore the Journal and research tools below.</p></noscript>
+<div id="vault" data-store="{{ page.url | relative_url }}" data-base="{{ site.baseurl }}" data-calculator="{{ '/tools/ownership-calculator/' | relative_url }}">
+  <p role="status" id="vault-status" tabindex="-1"></p>
+  <section class="product-section" aria-labelledby="glance"><h2 id="glance">Your Collection at a Glance</h2>
+    <p>Amounts are in USD. Personal estimates are entered by you.</p>
+    <dl class="vault-summary">
+      <div><dt>Number of watches</dt><dd id="watch-count">0</dd></div>
+      <div><dt>Total purchase cost</dt><dd id="purchase-total">Not entered</dd></div>
+      <div><dt>Recorded service expenses</dt><dd id="service-total">Not entered</dd></div>
+      <div><dt>Estimated collection value</dt><dd id="collection-value">Not entered</dd></div>
+      <div><dt>Estimated gain or loss</dt><dd id="gain-total">Not available</dd></div>
+      <div><dt>Estimated percentage gain or loss</dt><dd id="gain-percent">Not available</dd></div>
+    </dl>
+    <p id="coverage"></p>
+    <details><summary>How totals are calculated</summary><p>Purchase and estimate totals use recorded amounts. Gain and loss use only watches with both figures. Percentage change divides that difference by their combined purchase cost. A zero purchase total has no percentage return. Service bills and older undated expenses are shown separately.</p></details>
+  </section>
+  <section class="product-section" id="manage"><h2 tabindex="-1">Manage Your Collection</h2>
+    <p>Enter a brand and model to begin. Other fields are optional. Keep serial numbers and other sensitive information out of your notes.</p>
+    <form id="watch-entry" class="entry-panel" hidden autocomplete="off">
+      <h3 id="entry-title">Add a watch</h3>
       <div class="field-grid">
-        <label class="field-wide">Watch name or reference<input name="watchName" maxlength="120" required placeholder="Brand, model or reference"></label>
-        <label>Purchase price (USD)<input name="purchase" type="number" inputmode="decimal" min="0" max="9999999999" step=".01" required></label>
-        <label>Expenses to date (USD)<input name="expenses" type="number" inputmode="decimal" min="0" max="9999999999" step=".01" placeholder="0"></label>
-        <label class="field-wide">Estimated value (USD, optional)<input name="valuation" type="number" inputmode="decimal" min="0" max="9999999999" step=".01"><small>Use your own estimate. You can update it later.</small></label>
+        <label>Brand (required)<input name="brand" required maxlength="120" list="vault-brands"></label>
+        <label>Model (required)<input name="model" required maxlength="120" list="vault-models"></label>
+        <label>Reference number<input name="reference" maxlength="100"></label>
+        <label>Purchase date<input name="purchaseDate" type="date"></label>
+        <label>Purchase price (USD)<input name="purchase" type="number" inputmode="decimal" min="0" step=".01"></label>
+        <label>Personal estimate (USD)<input name="valuation" type="number" inputmode="decimal" min="0" step=".01"></label>
+        <label>Date of estimate<input name="estimateDate" type="date"></label>
+        <label>Condition<input name="condition" maxlength="80" placeholder="For example, lightly worn"></label>
+        <label>Box and papers<select name="boxPapers"><option value="">Not entered</option><option>Box and papers</option><option>Box only</option><option>Papers only</option><option>Neither</option></select></label>
+        <label>Warranty expiration date<input name="warrantyDate" type="date"></label>
+        <label>Last service date<input name="lastService" type="date"></label>
+        <label>Next planned service date<input name="nextService" type="date"></label>
+        <label class="field-wide">Personal notes<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
       </div>
-      <div class="record-actions"><button type="submit" class="button">Save watch</button><button id="cancel-edit" type="button" hidden>Cancel edit</button></div>
+      <div class="desk-actions"><button class="button" type="submit">Save watch</button><button type="button" id="cancel-edit">Cancel</button></div>
+      <datalist id="vault-brands">{% assign brands = site.data.market.retail | map: "brand" | uniq | sort %}{% for brand in brands %}<option value="{{ brand | escape }}"></option>{% endfor %}</datalist>
+      <datalist id="vault-models">{% for watch in site.data.market.retail %}<option value="{{ watch.model | escape }}"></option>{% endfor %}</datalist>
     </form>
-  </div>
+  </section>
+  <section class="product-section" id="register"><h2 tabindex="-1">My Watches</h2>
+    <div class="product-controls" id="watch-controls" hidden>
+      <label>Search watches<input type="search" id="watch-query" autocomplete="off" placeholder="Brand, model or reference"></label>
+      <label>Brand<select id="brand-filter"><option value="">All brands</option></select></label>
+      <label>Purchased from<input type="date" id="purchase-from"></label><label>Purchased through<input type="date" id="purchase-to"></label>
+      <label>Minimum estimate (USD)<input type="number" min="0" step=".01" id="estimate-min"></label><label>Maximum estimate (USD)<input type="number" min="0" step=".01" id="estimate-max"></label>
+      <label>Service status<select id="status-filter"><option value="">Any status</option><option value="overdue">Overdue</option><option value="soon">Due within 30 days</option><option value="later">Due in 31 to 90 days</option><option value="future">More than 90 days away</option><option value="unset">No date entered</option></select></label>
+      <label>Sort by<select id="watch-sort"><option value="brand">Brand and model</option><option value="purchaseDate">Newest purchase</option><option value="valuation">Highest estimate</option></select></label>
+      <button type="button" id="reset-filters">Reset filters</button>
+    </div>
+    <p id="register-empty">Your collection starts with one watch. Add your first timepiece to begin recording its ownership journey.</p>
+    <p id="register-count" aria-live="polite"></p><ul id="watch-list" class="register-grid"></ul>
+  </section>
+  <section class="product-section"><h2>Understand Your Collection</h2>
+    <p>Compare your recorded costs, personal estimates and the share of watches held in each brand.</p>
+    <div id="vault-charts"></div>
+  </section>
+  <section class="product-section" id="care"><h2>Care for Your Watches</h2>
+    <p>Service and warranty reminders appear when you open the Vault. Add dates that apply to your watch. Check the <a href="{{ '/service-costs/' | relative_url }}">service costs directory</a> or browse the <a href="{{ '/guides/' | relative_url }}">collector guides</a>.</p>
+    <ul id="reminders"></ul><p id="care-empty">Add a service or warranty date to see upcoming reminders.</p>
+    <form class="entry-panel" id="service-entry" hidden autocomplete="off">
+      <h3>Record a service</h3><div class="field-grid">
+      <label>Watch<select name="watchId" required></select></label>
+      <label>Service date<input type="date" name="date" required></label>
+      <label>Service cost (USD)<input type="number" inputmode="decimal" min="0" step=".01" name="cost" required></label>
+      <label>Next planned service date (optional)<input type="date" name="nextDate"></label>
+      <label class="field-wide">Service description<input name="description" maxlength="500" required></label></div>
+      <button type="submit" class="button">Save service</button>
+    </form>
+  </section>
+  <section class="product-section"><h2>Research Your Watches</h2>
+    <p>Open the details of a saved watch to see documented research for its brand and exact reference. Keep these observations separate from your personal estimate.</p>
+    <div class="desk-actions"><a href="{{ '/market-intelligence/' | relative_url }}" data-research="research">Explore Market Intelligence</a><a href="{{ '/strap-finder/' | relative_url }}">Open Strap Finder</a></div>
+  </section>
+  <section class="product-section"><h2>Discover the Real Cost of Ownership</h2>
+    <p>Each watch has a calculator link that carries its purchase price and recorded expenses into this tab. You can also start with a blank estimate.</p>
+    <a class="button" data-collector-link="ownership_calculator" data-placement="ownership" href="{{ '/tools/ownership-calculator/' | relative_url }}">Open ownership calculator</a>
+  </section>
+  <section class="product-section" id="backup"><h2>Your Collection Belongs to You</h2>
+    <p>Your records are stored on this device. Export a backup before clearing your browser data, changing devices or uninstalling your browser. Browser storage is unencrypted and does not sync across devices.</p>
+    <div id="backup-controls" hidden>
+      <div class="desk-actions"><button type="button" id="export-json">Export JSON</button><button type="button" id="export-csv">Export CSV</button></div>
+      <p>Use JSON to restore your collection. Use CSV for a spreadsheet. Merging keeps existing entries when watch identifiers match.</p>
+      <div class="product-controls"><label>JSON backup<input id="import-file" type="file" accept=".json,application/json"></label>
+        <label>Import method<select id="import-mode"><option value="merge">Merge with collection</option><option value="replace">Replace collection</option></select></label>
+        <button type="button" id="import-apply">Import backup</button>
+      </div>
+      <button type="button" id="clear-vault">Clear all Vault data</button>
+    </div>
+  </section>
+</div>
+<section class="product-section newsletter-section"><h2>The Next Chapter of Collecting</h2>
+  <p>Collector Vault is the beginning of a more connected collecting experience. Join our Weekly Watch Report for collector resources, watch news and updates as new tools become available.</p>
+  {% include vault-newsletter.html %}
+  <p><a href="{{ '/newsletter/' | relative_url }}">Visit the newsletter page</a></p>
 </section>
-<script defer src="{{ '/assets/js/collector-vault.js' | relative_url }}"></script>
+<script type="application/json" id="vault-catalog">{"retail":{{ site.data.market.retail | jsonify }},"auctions":{{ site.data.market.auctions | jsonify }},"editorial":{{ site.data.market.editorial | jsonify }}}</script>

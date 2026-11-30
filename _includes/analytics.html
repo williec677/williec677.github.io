@@ -5,11 +5,8 @@ Only runs on mrtictoctalk.com (not on previews or localhost), and is skipped whe
 {%- endcomment -%}
 {%- assign ga_id = site.analytics.ga4_measurement_id | default: "" -%}
 {%- if ga_id != "" -%}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+{% include ga4-loader.html %}
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
   (function () {
     if (location.hostname.replace(/^www\./, '') !== 'mrtictoctalk.com') return;
     gtag('config', '{{ ga_id }}');
