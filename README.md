@@ -8,10 +8,4 @@ Rolex, Omega, Tudor, Seiko and other brand names are trademarks of their owners 
 
 ## Collector platform
 
-The Journal keeps its existing article permalinks. Three directories define the collector experience:
-
-- `tools/` holds standalone lookups and the ownership calculator. Calculator inputs stay in memory. Its net USD cost is purchase plus one-time expenses plus annual expenses over the holding period, less expected resale proceeds.
-- `collector-vault/` is a browser-local prototype. Its script stores one versioned record per watch, keyed by a stable ID and scoped to the site’s base path. Purchase costs, cumulative expenses and optional manual valuations use integer USD cents. Missing estimates are excluded from the valuation subtotal and its coverage is displayed. Clearing site storage deletes the register.
-- `market-intelligence/` brings together published Journal research and existing reference tools. It uses the site's own categories and tags.
-
-Historical valuations and watch comparisons can build on dated observations keyed by watch ID. Service and warranty reminders belong with ownership records. Any future price alerts need a permitted data source and user notification preferences. Membership tiers, cross-device accounts and billing remain future decisions. No external market data is required for the preview.
+Market Intelligence combines sourced retail observations, documented results and the Journal’s editorial research. Collector Vault keeps personal watch records and backups in the visitor’s browser. The ownership calculator can consume a one-time, same-tab handoff. See [_tools/MARKET-VAULT.md](_tools/MARKET-VAULT.md) for data entry, storage and event conventions, tests, and future integration boundaries.

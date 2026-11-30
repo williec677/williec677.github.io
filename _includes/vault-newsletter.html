@@ -1,0 +1,27 @@
+{%- capture signup -%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>body{font:1rem/1.5 system-ui;margin:0;color:#171c20;background:#f4eee3}a{color:#14213d}.newsletter-form{max-width:42rem;margin:auto}input,button{min-height:44px}</style></head><body>
+<script>
+// Kit tracks form state in localStorage. Keep that state in this frame for its lifetime.
+(function () {
+  const values = new Map();
+  Object.defineProperty(window, 'localStorage', { value: {
+    getItem(key) { return values.get(String(key)) ?? null; },
+    setItem(key, value) { values.set(String(key), String(value)); },
+    removeItem(key) { values.delete(String(key)); },
+    clear() { values.clear(); }
+  } });
+}());
+</script>
+{% include newsletter-form.html %}
+<script>
+document.addEventListener('ckjs:submission:complete', function (event) {
+  if (event.target.matches('form[data-sv-form="10249343"]') && event.detail && event.detail.uid === 'ec0751750b') {
+    parent.postMessage('mtt:kit:accepted', '*');
+  }
+});
+new ResizeObserver(function () {
+  parent.postMessage({kitHeight: Math.ceil(document.body.getBoundingClientRect().height)}, '*');
+}).observe(document.body);
+</script></body></html>
+{%- endcapture -%}
+<iframe title="Weekly Watch Report signup" id="vault-newsletter" loading="lazy" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="{{ signup | escape }}"></iframe>
