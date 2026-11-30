@@ -10,13 +10,15 @@
   {%- assign title_full = title_base | append: " | MrTicTocTalk" -%}
   {%- if page.url == "/" or title_base contains "MrTicTocTalk" or title_full.size >= 60 -%}{%- assign title_full = title_base -%}{%- endif %}
   <title>{{ title_full | escape }}</title>
-  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% elsif page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% feed_meta %}
   {% include head-icons.html %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% unless page.private_tool %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
   {% if page.body_class == "vault" or page.body_class == "market" %}
     {% include collector-head.html %}
+  {% elsif page.body_class == "vault-commercial" %}
+    <link rel="stylesheet" href="{{ '/assets/css/collector-products.css' | relative_url }}">
   {% endif %}
   {% if page.private_tool or page.body_class == "market" %}
     <script defer src="{{ '/assets/js/collector-events.js' | relative_url }}"></script>

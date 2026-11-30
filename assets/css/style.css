@@ -325,7 +325,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .cover{background:var(--charcoal);color:var(--ivory);box-shadow:0 0 0 100vmax var(--charcoal);clip-path:inset(0 -100vmax)}
 .cover-inner{display:grid}
 .cover-copy{padding:clamp(2.5rem,6vw,6rem) 0}
-.cover-slogan,.kicker,.desk a,.cover-credit,.cover-caption .kicker,.section-links{font-family:var(--sans)}
+.cover-slogan,.kicker,.cover-credit,.cover-caption .kicker,.section-links{font-family:var(--sans)}
 .cover-slogan,.kicker{text-transform:uppercase;letter-spacing:.14em;font-weight:650;font-size:.77rem}
 .cover-slogan{display:flex;align-items:center;gap:.8rem;color:var(--gold);margin:0 0 1.3rem}
 .cover-slogan::before{content:"";width:2rem;height:1px;background:var(--gold)}
@@ -359,9 +359,59 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .cover-story{aspect-ratio:1.58;margin:0 calc(-1 * clamp(1.15rem,4.5vw,4.5rem))}
   .cover-story figcaption{padding-inline:clamp(1.15rem,4.5vw,4.5rem)}
 }
-.desk{display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(1rem,3vw,3rem);row-gap:.35rem;padding:1.4rem 0;border-bottom:1px solid var(--line);margin-bottom:clamp(2.5rem,5vw,4.8rem)}
-.desk h2{font:italic 400 1.45rem/1.25 var(--display);margin:0 auto 0 0;color:var(--ink)}
-.desk a{font-size:.92rem;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.35em;padding:.4rem 0}
+.desk {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.8rem);
+  border-bottom: 1px solid var(--line);
+}
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.85rem, 2vw, 1.5rem);
+}
+.desk-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--charcoal);
+  color: var(--ivory);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.desk-card:hover { color: var(--ivory); border-color: var(--gold); }
+.desk-card:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
+.desk-card-tool { background: var(--card); color: var(--ink); border-top: 2px solid var(--gold); }
+.desk-card-tool:hover { color: var(--ink); }
+.desk-card-copy { padding: clamp(1rem, 2.5vw, 1.8rem); }
+.desk-card h3 {
+  margin: 0 0 .35rem;
+  color: inherit;
+  font: 400 clamp(1.4rem, 2.6vw, 2.4rem)/1.1 var(--display);
+}
+.desk-card p {
+  margin: 0;
+  font: 1rem/1.55 var(--sans);
+}
+.desk-card .vault-artwork { margin: 0; border-bottom: 1px solid var(--gold); }
+.vault-artwork { position: relative; }
+.vault-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: 90% 55%;
+}
+.vault-artwork figcaption {
+  position: absolute;
+  inset: auto auto .7rem .7rem;
+  padding: .25rem .55rem;
+  color: var(--ivory);
+  background: #171c20e6;
+  font: .8rem/1.4 var(--sans);
+}
+@media (min-width: 43.75rem) {
+  .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .section{margin-bottom:clamp(2.8rem,6vw,5.5rem)}
 .section-head{padding-bottom:.95rem;margin-bottom:1.5rem;border-color:var(--line)}
 .section-head h2,.listing-intro h1,.page h1,.post-header h1,.section-intro h1{font:400 clamp(2.2rem,4.1vw,4.2rem)/1.03 var(--display);letter-spacing:-.048em;color:var(--ink)}
@@ -427,15 +477,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (max-width:749px){
   .workbench,.vault-workbench{grid-template-columns:1fr}
   .vault-workbench .entry-panel{grid-row:1}
-  .desk{display:grid;grid-template-columns:1fr 1fr;align-items:start}
   .vault-totals{grid-template-columns:1fr 1fr;padding:1rem}
   .vault-totals div:first-child{grid-column:1/-1}
 }
 @media (max-width:500px){
-  .field-grid,.desk{grid-template-columns:1fr}
-  .desk{padding-block:1.1rem}
-  .desk h2{margin-bottom:.2rem}
-  .desk a{padding-block:.45rem}
+  .field-grid{grid-template-columns:1fr}
 }
 @media (prefers-color-scheme:dark){
   :root{color-scheme:dark;--paper:var(--charcoal);--card:#242a2e;--ink:var(--ivory);--muted:#c5c3bc;--line:#525851;--subtle:#292f32;--accent:var(--gold)}
