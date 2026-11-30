@@ -12,7 +12,9 @@ related_urls:
   - /knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news/
   - /mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news/
   - /ciga-design-year-of-the-goat-regulator-tourbillon-news/
-image: "/assets/img/brand/logo-full.png"
+image: "/assets/img/watches/formex-essence-39-castle-rock.webp"
+image_alt: "Formex Essence 39 Castle Rock with a dark dolerite stone dial, rose gold hands and markers, and a steel bracelet"
+image_credit: "Formex"
 ig_caption: "A watch dial cut from the volcano under Edinburgh Castle. Formex and Scottish Watches just dropped the Essence 39 Castle Rock: real dolerite stone dial, rose gold plated hands and markers, 39 x 10 mm steel, 100 m, COSC chronometer Sellita SW200-2 Power+ with 65 hours. 100 numbered pieces at $2,490 USD, on sale today for Saint Andrew's Day. Also new: French brand Ukiyo hand makes Grand Feu enamel dials, from EUR 3,600 (about $3,945 USD) before VAT, and Beaubleu adds seven new Ecce and Figura colors from EUR 1,090 (about $1,194 USD). Stone, enamel or Art Deco? Comment your pick and save this for your next buy. Full story on the Journal, link in bio. #formex #scottishwatches #castlerock #ukiyo #enameldial #beaubleu #microbrand #watchnews #mrtictoctalk"
 ---
 Cyber Monday is all about discounts, but three watch brands spent this morning launching something new instead. Formex and the Scottish Watches podcast put a slice of Edinburgh's volcanic Castle Rock on a chronometer dial and opened orders today. A new French watch brand called Ukiyo debuted with hand fired Grand Feu enamel dials, the kind of craft you usually see from big Swiss names at five times the money. And Paris brand Beaubleu added seven new colors to its Ecce and Figura lines. Let's go.

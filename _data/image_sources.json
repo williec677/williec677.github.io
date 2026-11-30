@@ -448,6 +448,45 @@
       "height": 1080,
       "bytes": 114592,
       "src_format": "PNG"
+    },
+    "knis-kyoto-koku-kanji-white": {
+      "credit": "KNIS Kyoto",
+      "alt": "KNIS Kyoto KOKU automatic with engraved kanji numerals on a white dial and a steel rice bracelet",
+      "page": "https://en.knis-kyoto.com/products/kn005-kjwhrc",
+      "source_image": "https://cdn.shopify.com/s/files/1/0822/8195/5632/files/kn005-wh-1_814988d2-0895-4910-918c-853e4d5af898.jpg?v=1787035303",
+      "kind": "official KNIS product photo, primary image on the KN005-KJWHRC product page",
+      "asset": "/assets/img/watches/knis-kyoto-koku-kanji-white.webp",
+      "width": 800,
+      "height": 1200,
+      "bytes": 108792,
+      "src_format": "JPEG",
+      "src_bytes": 142922
+    },
+    "formex-essence-39-castle-rock": {
+      "credit": "Formex",
+      "alt": "Formex Essence 39 Castle Rock with a dark dolerite stone dial, rose gold hands and markers, and a steel bracelet",
+      "page": "https://formexwatch.com/watches/essence-thirtynine-automatic-chronometer-castle-rock-scottish-watches/",
+      "source_image": "https://cdn11.bigcommerce.com/s-uok04hg6nb/images/stencil/original/products/1183/5634/0339.9.6231.101__91792.1795711182.jpg?c=1",
+      "kind": "official Formex product photo from the Castle Rock product page. The official original file is 640 by 738 pixels; it was not upscaled.",
+      "asset": "/assets/img/watches/formex-essence-39-castle-rock.webp",
+      "width": 640,
+      "height": 738,
+      "bytes": 44560,
+      "src_format": "JPEG",
+      "src_bytes": 172707
+    },
+    "seiko-5-sports-ssk023": {
+      "credit": "Seiko",
+      "alt": "Seiko 5 Sports Field GMT SSK023 with a black dial, an orange GMT hand and a steel bracelet",
+      "page": "https://www.seikowatches.com/us-en/products/5sports/ssk023",
+      "source_image": "https://www.seikowatches.com/us-en/-/media/Images/GlobalEn/Seiko/Home/products/5sports/SSK023K1_025K1/SSK023K1_PC.png",
+      "kind": "official Seiko US product photo (SSK023K1_PC.png) from the SSK023 product page",
+      "asset": "/assets/img/watches/seiko-5-sports-ssk023.webp",
+      "width": 1920,
+      "height": 1570,
+      "bytes": 96330,
+      "src_format": "PNG",
+      "src_bytes": 3262245
     }
   },
   "straps": {
@@ -767,6 +806,21 @@
       "watch": "tudor-bb58",
       "note": "Official Tudor press photo of a current Black Bay 58 with snowflake hands, used for a snowflake Submariner guide. The photo is a current BB58, not a vintage Tudor Submariner.",
       "asset": "/assets/img/watches/tudor-bb58.webp"
+    },
+    "2026-11-29-knis-kyoto-koku-ba111od-ceramic-echo-neutra-piccolo-franck-muller-pink-panther-news": {
+      "watch": "knis-kyoto-koku-kanji-white",
+      "asset": "/assets/img/watches/knis-kyoto-koku-kanji-white.webp",
+      "note": "Official KNIS store product photo of the KOKU KN005-KJWHRC (kanji white, steel bracelet), the lead watch in this news roundup."
+    },
+    "2026-11-30-formex-scottish-watches-castle-rock-ukiyo-enamel-beaubleu-vol-2-news": {
+      "watch": "formex-essence-39-castle-rock",
+      "asset": "/assets/img/watches/formex-essence-39-castle-rock.webp",
+      "note": "Official Formex product photo of the Essence 39 Castle Rock, the lead watch in this news roundup. Official source is 640 by 738 pixels."
+    },
+    "2026-11-16-true-cost-breakdown-first-watch-complication": {
+      "watch": "seiko-5-sports-ssk023",
+      "asset": "/assets/img/watches/seiko-5-sports-ssk023.webp",
+      "note": "Official Seiko US photo of the 5 Sports Field GMT SSK023, one of the five watches compared in the article (the GMT complication). Tissot official front photos for T1374101103100 and T1374171105100 include graphic overlays, so they were not used as the hero. The official Hamilton Intra Matic Auto Chrono H38416111 image on hamiltonwatch.com could not be downloaded from this environment."
     }
   },
   "gaps": {
