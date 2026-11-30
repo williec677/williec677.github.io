@@ -9,9 +9,9 @@ cluster: news
 tags: [news, mermont, la parfaite, single hand watch, platinum, tantalum, la joux-perret, d101, nicolas delaloye, independent watchmaking, dress watch, limited edition, carl suchy, carl suchy & sohne, waltz 39, vienna, eric giroud, micro rotor, css-v1]
 affiliate: true
 ig_caption: "One hand, solid platinum, and a dial that flips from black to deep purple in the sun. Swiss indie Mermont just showed three 2027 dials for the La Parfaite: Noir Boréal (28 pieces), ice blue Île d'Yeu (18 pieces) and Éblouissante with a solid platinum dial (8 pieces). 38 x 9.2 mm platinum case, tantalum caseback, hand wound La Joux-Perret D101 regulated by Nicolas Delaloye. CHF 12,498 (about $14,955 USD) for Noir Boréal and Île d'Yeu, CHF 14,998 (about $17,946 USD) for Éblouissante. Also today: Carl Suchy & Söhne renamed the Eric Giroud designed Vienna the Waltz 39 and added all black Nocturne and all blue Deep Danube, 39 x 7.9 mm steel, micro rotor CSS-V1, EUR 18,900 (about $20,709 USD). One hand or two? Tell us in the comments and save this for your dress watch list. Full story on the Journal, link in bio. #mermont #laparfaite #carlsuchy #waltz39 #dresswatch #independentwatchmaking #watchnews #mrtictoctalk"
-image: "/assets/img/watches/mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news.webp"
-image_alt: "Mermont La Parfaite Noir Boréal with a black to purple dial and single hand on a black leather strap, next to the Carl Suchy & Söhne Waltz 39 Nocturne with an all black geometric dial"
-image_credit: "Mermont, Carl Suchy & Söhne"
+image: "/assets/img/watches/mermont-la-parfaite-2027-noir-boreal.webp"
+image_alt: "Mermont La Parfaite Noir Boréal with a black to purple dial and single hand on a black leather strap, photographed on a black and white surface"
+image_credit: "Mermont"
 ---
 Black Friday is supposed to be about doorbusters, but two of the most interesting dress watch stories of the week are the opposite of a deal. A tiny Geneva brand just unveiled three new dials for a solid platinum watch with one hand, and a revived Viennese name whose micro rotor carries the Habsburg crown gave its slimmest watch a new name and two moody new colors. No sales, no hype drops, just serious dress watches. Let's get into it.
 
