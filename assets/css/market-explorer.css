@@ -7,6 +7,7 @@
 .market-hero-photo {
   position: relative;
   margin: 0;
+  width: 100%;
   min-height: 14rem;
   overflow: hidden;
   background: var(--charcoal);

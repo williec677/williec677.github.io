@@ -159,6 +159,13 @@ def responsive_checks(browser, build):
                 assert page.goto(route).status == 200
                 expect(page.get_by_role('heading', name=heading, exact=True)).to_be_visible()
                 assert_layout(page, width)
+                hero = page.locator('.desk-hero')
+                credit = hero.locator('figcaption')
+                expect(credit).to_have_text('Image: Mermont')
+                frame, caption = hero.bounding_box(), credit.bounding_box()
+                for axis, size in (('x', 'width'), ('y', 'height')):
+                    assert frame[axis] <= caption[axis]
+                    assert caption[axis] + caption[size] <= frame[axis] + frame[size], (route, width)
                 if width in (320, 1440):
                     failures = small_controls(page)
                     assert not failures, ('small tap targets', route, width, failures[:12])
