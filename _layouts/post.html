@@ -83,7 +83,7 @@ layout: default
     <h2>Keep reading</h2>
     <div class="card-grid card-grid-related">
       {% for p in related limit: 3 %}
-        {% include post-card.html post=p %}
+        {% include post-card.html post=p hide_images=page.related_hide_images %}
       {% endfor %}
     </div>
   </nav>

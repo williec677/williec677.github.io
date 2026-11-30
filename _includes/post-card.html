@@ -4,6 +4,9 @@
 {%- if p.image and p.image != "" and p.image != default_img and p.image != "/assets/img/og-default.png" -%}
   {%- assign has_photo = true -%}
 {%- endif -%}
+{%- if include.hide_images -%}
+  {%- assign has_photo = false -%}
+{%- endif -%}
 {%- assign kind = "story" -%}
 {%- if p.category_label == "News" -%}{%- assign kind = "news" -%}
 {%- elsif p.category_label == "Buying Guide" or p.category_label == "Head to Head" -%}{%- assign kind = "review" -%}
