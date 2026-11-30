@@ -1,6 +1,6 @@
 # MrTicTocTalk content calendar
 
-Internal planning file. Excluded from the site build in _config.yml. Updated Nov 23, 2026 by Teddy.
+Internal planning file. Excluded from the site build in _config.yml. Updated Nov 30, 2026 by Teddy.
 
 Scheduled guides go live on their own: the site uses `future: false`, and .github/workflows/pages.yml already rebuilds daily at 14:05 UTC (9:05 AM ET while on standard time), so a post dated 8:00 AM ET appears after that morning build.
 
@@ -20,9 +20,10 @@ Scheduled guides go live on their own: the site uses `future: false`, and .githu
 | Nov 21, 8:30 AM | Best Affordable Watch Straps (`best-affordable-watch-straps`) | Live |
 | Nov 22, 8:00 AM | Rolex Jubilee vs Oyster Bracelet (`rolex-jubilee-vs-oyster-bracelet`) | Live |
 | Nov 22, 8:30 AM | Watch Gifts Under $500 USD (`watch-gifts-under-500`) | Live |
-| Nov 23, 8:00 AM | Rolex Sea Dweller vs Submariner (`rolex-sea-dweller-vs-submariner`) | Scheduled, goes live after the 9:05 AM ET rebuild today |
-| Nov 24, 9:00 AM | Rolex Datejust 1601 dial variations | Scheduled |
-| Nov 27, 9:00 AM | Vintage Seiko 6105 buyer's guide | Scheduled |
+| Nov 23, 8:00 AM | Rolex Sea Dweller vs Submariner (`rolex-sea-dweller-vs-submariner`) | Live |
+| Nov 24, 9:00 AM | Rolex Datejust 1601 dial variations | Live |
+| Nov 27, 9:00 AM | Vintage Seiko 6105 buyer's guide | Live |
+| Nov 27, 9:00 PM | The True Cost Breakdown of Your First Watch Complication (`true-cost-breakdown-first-watch-complication`) | Live |
 | Dec 1, 9:00 AM | Original vs service parts on vintage Rolex | Scheduled |
 | Dec 4, 9:00 AM | Tudor Snowflake Submariner guide | Scheduled |
 
@@ -32,16 +33,14 @@ Social share kits for the scheduled guides are in Drive: MrTicTocTalk Ready To P
 
 Weekdays still open in the next two weeks:
 
-* Wed Nov 25
-* Thu Nov 26 (Thanksgiving)
 * Mon Nov 30
 * Wed Dec 2
 * Thu Dec 3
 * Mon Dec 7
-
-## Local unpublished draft
-
-`_posts/2026-11-16-true-cost-breakdown-first-watch-complication.md` is in the local blog folder (dated Nov 16, 6:00 AM ET) but is not in GitHub, so it is not live. Left uncommitted on purpose.
+* Tue Dec 8
+* Wed Dec 9
+* Thu Dec 10
+* Fri Dec 11
 
 ## Waiting on Will
 
@@ -49,17 +48,20 @@ Weekdays still open in the next two weeks:
 
 ## News follow ups
 
-* Protocol 001 Kickstarter, Nov 24 (covered Nov 24 12 PM run)
-* Vulcain Skindiver Mark II on sale, Nov 24
-* G-Shock HIDDEN GM2110HDN-8A on sale, Nov 25 (on sale per Casio, closed Nov 25 8 AM run)
-* MoonSwatch Mission to Earthphase Silver Snowflake launch, Nov 27 (covered Nov 25; check stock and snow days)
+* Alain Silberstein brand reveal, Dec 1
 * HU-02 preorders close, Dec 1
-* Gagà Labormatic Arabia at Time+Tide Shop US, early December
+* Anoma A2 order window closes, Dec 3 (Time+Tide says Dec 6)
 * Campanola Y520, Dec 3
+* Tusenö Shellback GMT preorder, Dec 3
+* Christie's New York Important Watches, Dec 4
+* Phillips New York Watch Auction XV, Dec 5 and 6
+* Gagà Labormatic Arabia at Time+Tide Shop US, early December
 * Citizen Attesa Hazy, December
+* MoonSwatch Mission to Earthphase Silver Snowflake: stock, snow days, and resale
 * Orient Star Skeleton, around Dec 10
 * Maen Grand Tonneau Jump Hour on sale, Dec 10
 * Dennison x W&W LE, Dec 10
+* Bonhams HS C13, Dec 10
 * The Citizen AQ4100-65F, Dec 17 (US price?)
 * Swiss watch exports November, around Dec 17
 
