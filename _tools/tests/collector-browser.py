@@ -161,7 +161,7 @@ def responsive_checks(browser, build):
                 assert_layout(page, width)
                 hero = page.locator('.desk-hero')
                 credit = hero.locator('figcaption')
-                expect(credit).to_have_text('Image: Mermont')
+                expect(credit).to_have_text('Illustrative artwork')
                 frame, caption = hero.bounding_box(), credit.bounding_box()
                 for axis, size in (('x', 'width'), ('y', 'height')):
                     assert frame[axis] <= caption[axis]
