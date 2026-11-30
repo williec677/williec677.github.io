@@ -11,9 +11,10 @@ permalink: /guides/
   <h1>Guides</h1>
   <p>Reference notes, lug widths, serial numbers, and collector basics from the Journal. For lookups, start with the <a href="{{ '/tools/' | relative_url }}">watch tools</a>, including the <a href="{{ '/lug-width/' | relative_url }}">lug width charts</a>, <a href="{{ '/available-now/' | relative_url }}">watches you can buy now</a>, and <a href="{{ '/service-costs/' | relative_url }}">service cost guides</a>.</p>
 </section>
+{% assign discovery = site.data.journal_discovery %}
 <div class="card-grid">
   {% for post in site.posts %}
-    {% if post.category_label == "Reference Guide" or post.category_label == "Collector Basics" or post.category_label == "Market Know How" %}
+    {% if discovery.guide_labels contains post.category_label or discovery.guide_urls contains post.url %}
       {% include post-card.html post=post %}
     {% endif %}
   {% endfor %}
