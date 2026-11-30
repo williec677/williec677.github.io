@@ -1,0 +1,17 @@
+{%- assign ga_id = site.analytics.ga4_measurement_id | default: "" -%}
+{%- if ga_id != "" and site.baseurl == "" -%}
+{%- capture metrics -%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{{ page.title | escape }}</title></head><body>
+{% include ga4-loader.html %}
+<script>
+gtag('config', '{{ ga_id }}', {page_location: {{ page.url | absolute_url | jsonify }}, page_title: {{ page.title | jsonify }}, page_referrer: '', allow_google_signals: false, allow_ad_personalization_signals: false});
+addEventListener('message', function (e) {
+  if (e.source !== parent || !e.data) return;
+  if (e.data === 'mtt:metrics:hello') { parent.postMessage('mtt:metrics:ready', '*'); return; }
+  if (e.data.channel === 'mtt:usage') gtag('event', e.data.name, e.data.params);
+});
+parent.postMessage('mtt:metrics:ready', '*');
+</script></body></html>
+{%- endcapture -%}
+<template id="metrics-document"><iframe id="collector-metrics" title="Anonymous site usage" hidden sandbox="allow-scripts" referrerpolicy="no-referrer" srcdoc="{{ metrics | escape }}"></iframe></template>
+{%- endif -%}

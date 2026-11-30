@@ -1,29 +1,190 @@
 ---
 layout: default
 body_class: market
-title: Market Intelligence
-description: Reporting and reference tools for researching watch prices and ownership costs.
+title: Watch Market Intelligence
+seo_title: "Watch Market Intelligence | MrTicTocTalk"
+description: "Explore verified watch MSRP in USD, documented auction results, collector research and ownership costs across affordable and luxury watch brands."
 permalink: /market-intelligence/
 searchable: true
 ---
-<header class="section-intro">
-  <p class="kicker">Collector research</p>
-  <h1>Market Intelligence</h1>
-  <p>Read the evidence behind a price, from completed sales and auction reporting to brand-published retail and service figures.</p>
-</header>
-<nav class="desk market-desk" aria-label="Market research tools">
-  <h2>Reference desk</h2>
-  <a href="{{ '/available-now/' | relative_url }}">Official retail prices</a>
-  <a href="{{ '/service-costs/' | relative_url }}">Service costs</a>
-  <a href="{{ '/tools/ownership-calculator/' | relative_url }}">Ownership calculator</a>
-</nav>
-<section class="section">
-  <div class="section-head"><h2>From the Journal</h2></div>
-  <div class="card-grid">
-    {% for post in site.posts %}
-      {% if post.category_label == "Market Know How" or post.tags contains "auction" %}
-        {% include post-card.html post=post %}
-      {% endif %}
-    {% endfor %}
+{%- assign market = site.data.market -%}
+{%- assign current_retail = market.retail | where_exp: "item", "item.historical != true" -%}
+{%- assign lead = site.posts | where: "slug", "anoma-a2-moebius-oval-watch-news" | first -%}
+<header class="desk-hero market-hero">
+  <div class="market-hero-copy">
+    <p class="desk-eyebrow">THE MRTICTOCTALK MARKET DESK</p>
+    <h1>Know the Watch. <em>Understand the Value.</em></h1>
+    <p>Explore verified retail prices, documented auction results and independent collector insights. Understand what watches cost, what they have sold for and what ownership really means before making your next purchase.</p>
+    <div class="desk-actions">
+      <a class="button" href="#research">Explore Market Data</a>
+      <a class="button button-secondary" href="{{ '/tools/ownership-calculator/' | relative_url }}" data-collector-link="ownership_calculator" data-placement="hero">Calculate Ownership Costs</a>
+    </div>
+    <a class="method-link" href="#methodology">How we source market information</a>
   </div>
+  {% if lead.image and lead.image_credit %}
+    <figure class="market-hero-photo">
+      <img src="{{ lead.image | relative_url }}" width="800" height="500" fetchpriority="high" alt="{{ lead.image_alt | escape }}">
+      <figcaption>Photo by {{ lead.image_credit | escape }}</figcaption>
+    </figure>
+  {% endif %}
+</header>
+
+<section class="product-section" id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Explore the Watch Market</h2>
+  <p>Research watches across brands, budgets and collecting categories using documented pricing information and our independent editorial coverage.</p>
+  <form class="product-controls market-controls" id="market-controls" role="search" aria-label="Market research" hidden>
+    <label for="market-search">Brand, model or reference number</label>
+    <input type="search" id="market-search" autocomplete="off" placeholder="Search the research directory">
+    <details id="market-filters">
+      <summary>Filter and sort records</summary>
+      <div class="market-filter-grid">
+        <label hidden>Brand<select id="market-brand"><option value="">All brands</option></select></label>
+        <label hidden>Watch category<select id="market-category"><option value="">All categories</option></select></label>
+        <label hidden>Price range in USD<select id="market-price"><option value="">All prices</option></select></label>
+        <label hidden>Data type<select id="market-type"><option value="">All data types</option></select></label>
+        <label hidden>Observation or publication year<select id="market-year"><option value="">All years</option></select></label>
+        <label>Sort within each section
+          <select id="market-sort">
+            <option value="brand">Brand</option>
+            <option value="price-low">Price, lowest first</option>
+            <option value="price-high">Price, highest first</option>
+            <option value="verified">Most recently verified</option>
+          </select>
+        </label>
+      </div>
+    </details>
+    <div class="market-control-foot">
+      <output id="market-count" for="market-search market-brand market-category market-price market-type market-year" aria-live="polite"></output>
+      <button class="button button-secondary" type="reset">Reset filters</button>
+    </div>
+  </form>
+  <noscript><p>Browse the records below. Enable JavaScript to search, filter and sort them.</p></noscript>
+  <p class="product-note" id="market-empty" hidden>No verified records match your selection. Try another brand or broaden your price range.</p>
+
+  <section class="market-group" aria-labelledby="retail-heading" data-market-group="retail">
+    <h3 id="retail-heading">Official Retail Prices</h3>
+    <p>Compare documented US retail prices across watch brands and price categories. Every listed MSRP is supported by an official manufacturer source.</p>
+    <div class="record-grid market-records">
+      {% for record in current_retail %}
+        <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="retail" data-year="{{ record.verified | date: '%Y' }}">
+          <summary>
+            <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
+            <span class="market-price"><strong>MSRP <span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
+          </summary>
+          <div class="market-details">
+            {% if record.image and record.credit %}<figure><img src="{{ record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ record.brand | escape }} {{ record.model | escape }}"><figcaption>Photo by {{ record.credit | escape }}</figcaption></figure>{% endif %}
+            <div><p>{{ record.category | escape }}</p>
+              <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="manufacturer">View the manufacturer source</a>
+              {% if record.article_url %}<a href="{{ record.article_url | relative_url }}">Read related Journal coverage</a>{% endif %}
+            </div>
+          </div>
+        </details>
+      {% else %}
+        <p>Verified US MSRP records will appear here as manufacturer prices are confirmed.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="market-group" aria-labelledby="auction-heading" data-market-group="auction">
+    <h3 id="auction-heading">What Watches Have Actually Sold For</h3>
+    <p>Explore documented transactions from public auction results. These historical sales provide useful context for understanding individual watches, collector demand and realized prices.</p>
+    <div class="record-grid market-records">
+      {% for record in market.auctions %}
+        <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="auction" data-year="{{ record.date | date: '%Y' }}">
+          <summary>
+            <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}<span>{{ record.house | escape }}, <time datetime="{{ record.date }}">{{ record.date | date: "%b %-d, %Y" }}</time></span></span>
+            <span class="market-price"><strong><span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Published realized price</span></span>
+          </summary>
+          <div class="market-details"><div>
+            <p>Lot {{ record.lot | escape }}. {{ record.premium | escape }}</p>
+            {% if record.condition %}<p>{{ record.condition | escape }}</p>{% endif %}
+            <p>Source verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%B %-d, %Y" }}</time>.</p>
+            <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="auction_house">View the auction house lot</a>
+            {% if record.article_url %}<a href="{{ record.article_url | relative_url }}">Read related Journal coverage</a>{% endif %}
+          </div></div>
+        </details>
+      {% else %}
+        <p class="product-note">The directory currently contains no auction lots with both a verified public USD result and confirmed reuse permission.</p>
+      {% endfor %}
+    </div>
+    <p class="product-note">Auction results reflect individual historical transactions. Condition, rarity, provenance, accessories and selling expenses can materially affect value. These results are not personalized appraisals or guarantees of future resale prices.</p>
+  </section>
+
+  <section class="market-group" aria-labelledby="editorial-heading" data-market-group="editorial">
+    <h3 id="editorial-heading">Editorial Research Directory</h3>
+    <div class="record-grid market-records">
+      {% for record in market.editorial %}
+        {% assign story = site.posts | where: "url", record.article_url | first %}
+        {% if story %}
+          <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="editorial" data-year="{{ story.date | date: '%Y' }}">
+            <summary><span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
+              <span class="market-price"><strong>{{ record.category | escape }}</strong><span>Published <time datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%b %-d, %Y" }}</time></span></span></summary>
+            <div class="market-details"><div>
+              <p>{{ story.description | escape }}</p>
+              <a href="{{ story.url | relative_url }}" data-market-source="{{ record.id | escape }}" data-source-type="journal">{{ story.title | escape }}</a>
+            </div></div>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
 </section>
+
+<section class="product-section" aria-labelledby="history-heading">
+  <h2 id="history-heading">Explore Historical Transactions</h2>
+  <div id="market-history"><p>Compare observations for the same reference. Each retail price is a separate manufacturer observation. Each auction price represents an individual watch.</p></div>
+</section>
+
+<section class="product-section" id="methodology" aria-labelledby="methodology-heading">
+  <h2 id="methodology-heading">Our Research Method</h2>
+  <p>Retail records use a manufacturer’s documented US price on the verification date. Each auction record links to a published result for one lot, identifies the reported currency and describes the buyer’s premium. We include a sale only when its reuse is permitted. Estimates, dealer listings and currency conversions are excluded.</p>
+  <p>Editorial links provide context. A published retail price, an auction transaction and your own estimate each answer a different question. <a href="{{ '/how-to-find-real-sold-prices-for-vintage-watches/' | relative_url }}">Read our guide to researching sold prices</a>.</p>
+</section>
+
+{%- assign perspectives = '' | split: '|' -%}
+{%- assign seen_urls = '|' -%}
+{%- for reference in market.editorial -%}
+  {%- assign article = site.posts | where: "url", reference.article_url | first -%}
+  {%- assign key = reference.article_url | prepend: '|' | append: '|' -%}
+  {%- unless seen_urls contains key -%}
+    {%- if article -%}{%- assign perspectives = perspectives | push: article -%}{%- assign seen_urls = seen_urls | append: reference.article_url | append: '|' -%}{%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- for article in site.posts -%}
+  {%- assign key = article.url | prepend: '|' | append: '|' -%}
+  {%- unless seen_urls contains key -%}
+    {%- if article.category_label == "Market Know How" or article.category_label == "Buying Guide" or article.tags contains "auction" or article.tags contains "service costs" or article.tags contains "depreciation" -%}
+      {%- assign perspectives = perspectives | push: article -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+<section class="product-section" aria-labelledby="perspectives-heading">
+  <h2 id="perspectives-heading">Market Perspectives</h2>
+  <p>Understand the forces behind watch prices through independent reporting, buying guides, reference histories and collector education.</p>
+  <div class="card-grid">{% for article in perspectives limit:6 %}{% include post-card.html post=article %}{% endfor %}</div>
+  {% if perspectives.size > 6 %}
+    <details class="market-more"><summary>See more articles</summary>
+      <div class="card-grid">{% for article in perspectives offset:6 %}{% include post-card.html post=article %}{% endfor %}</div>
+    </details>
+  {% endif %}
+</section>
+
+<section class="product-section market-economics" aria-labelledby="economics-heading">
+  <h2 id="economics-heading">The Purchase Price Is Only the Beginning</h2>
+  <p>A watch can cost considerably more to own than its original purchase price suggests. Explore servicing expenses, selling fees and potential resale scenarios before making a decision.</p>
+  <nav class="market-resources" aria-label="Ownership resources">
+    <a href="{{ '/tools/ownership-calculator/' | relative_url }}" data-collector-link="ownership_calculator" data-placement="ownership">Calculate ownership costs</a>
+    <a href="{{ '/service-costs/' | relative_url }}">Look up service costs</a>
+    <a href="{{ '/reviews/' | relative_url }}">Browse buying guides</a>
+    <a href="{{ '/collector-vault/' | relative_url }}" data-collector-link="collector_vault" data-placement="ownership">Open Collector Vault</a>
+  </nav>
+</section>
+
+<section class="product-section market-newsletter" aria-labelledby="newsletter-heading">
+  <h2 id="newsletter-heading">Stay Informed. Buy With Confidence.</h2>
+  <p>Join the MrTicTocTalk Weekly Watch Report for independent watch news, collector insights, market research and buying opportunities.</p>
+  {% include newsletter-form.html %}
+  <a href="{{ '/newsletter/' | relative_url }}">More ways to follow the Journal</a>
+</section>
+
+<script id="market-data" type="application/json">{{ site.data.market | jsonify | replace: '<', '\u003c' }}</script>

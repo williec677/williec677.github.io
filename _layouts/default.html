@@ -14,8 +14,13 @@
   {% feed_meta %}
   {% include head-icons.html %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% include adsense-head.html %}
-  {% include analytics.html %}
+  {% unless page.private_tool %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
+  {% if page.body_class == "vault" or page.body_class == "market" %}
+    {% include collector-head.html %}
+  {% endif %}
+  {% if page.private_tool or page.body_class == "market" %}
+    <script defer src="{{ '/assets/js/collector-events.js' | relative_url }}"></script>
+  {% endif %}
   {% include org-jsonld.html %}
   {% include product-review-jsonld.html %}
 </head>
@@ -32,7 +37,7 @@
 {%- if page.url == "/strap-finder/" or page.layout == "strap-model" -%}{%- assign nav_strap = true -%}{%- endif -%}
 {%- if page.url contains "/tools/" or page.url == "/lug-width/" or page.url contains "/lug-width/" or page.url == "/available-now/" or page.url contains "/available-now/" or page.url == "/service-costs/" or page.url contains "/service-costs/" -%}{%- assign nav_tools = true -%}{%- endif -%}
 {%- if page.url == "/about/" -%}{%- assign nav_about = true -%}{%- endif %}
-<body class="page-{{ body_class }}">
+<body class="page-{{ body_class }}"{% if page.private_tool %} data-private-tool{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -64,7 +69,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      {% include ad.html slot=site.adsense.slot_footer %}
+      {% unless page.private_tool %}{% include ad.html slot=site.adsense.slot_footer %}{% endunless %}
       <a class="footer-brand" href="{{ '/' | relative_url }}">
         <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="40" height="40">
         <span>MrTicTocTalk <em>Journal</em></span>
@@ -91,5 +96,16 @@
     </div>
   </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% if page.private_tool %}{% include collector-metrics.html %}{% endif %}
+  {% if page.body_class == "market" or page.body_class == "vault" %}
+    <script defer src="{{ '/assets/js/collector-charts.js' | relative_url }}"></script>
+    {% if page.body_class == "vault" %}
+      <script defer src="{{ '/assets/js/vault-store.js' | relative_url }}"></script>
+      <script defer src="{{ '/assets/js/vault-register.js' | relative_url }}"></script>
+      <script defer src="{{ '/assets/js/collector-vault.js' | relative_url }}"></script>
+    {% else %}
+      <script defer src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
+    {% endif %}
+  {% endif %}
 </body>
 </html>
