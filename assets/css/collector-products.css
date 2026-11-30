@@ -1,4 +1,4 @@
-:is(.page-market,.page-vault) main.wrap {padding-block-start:0}
+:is(.page-market,.page-vault,.page-vault-commercial) main.wrap {padding-block-start:0}
 :is(.page-market,.page-vault) :is(.nav a,.vault-link,.header-search,.nav-toggle,.footer-links a) {
   display:inline-flex;align-items:center;min-height:44px
 }
@@ -57,4 +57,18 @@
 @media (max-width:759px){.desk-hero figure{aspect-ratio:2.1}.desk-hero>div{padding-inline-end:0}}
 :is(.page-market,.page-vault) :is(.brand,.footer-brand,.footer-links a,.nav a,.header-search,.vault-link,.nav-toggle) {
   display:inline-flex;min-inline-size:44px;min-block-size:44px;align-items:center;justify-content:center
+}
+
+/* Keep the approved compositions intact in both the stacked and split layouts. */
+.desk-hero figure.vault-artwork {
+  align-self: center;
+  aspect-ratio: 1586 / 992;
+  min-height: 0;
+}
+.desk-hero .vault-artwork img {
+  max-height: none;
+  object-position: 90% 55%;
+}
+.desk-hero .vault-artwork figcaption {
+  inset: auto auto .7rem .7rem;
 }

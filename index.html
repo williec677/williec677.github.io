@@ -43,12 +43,38 @@ description: "Vintage watch buying guides, reference histories, and sold price r
   </div>
 </section>
 
-<nav class="desk" aria-label="Collector resources">
-  <h2>Collector’s desk</h2>
-  <a href="{{ '/collector-vault/' | relative_url }}">Collector Vault</a>
-  <a href="{{ '/tools/ownership-calculator/' | relative_url }}">Ownership calculator</a>
-  <a href="{{ '/strap-finder/' | relative_url }}">Strap Finder</a>
-  <a href="{{ '/market-intelligence/' | relative_url }}">Market Intelligence</a>
+<nav class="desk" aria-labelledby="collector-desk-title">
+  <div class="section-head">
+    <h2 id="collector-desk-title">Collector’s desk</h2>
+  </div>
+  <div class="desk-grid">
+    <a class="desk-card" href="{{ '/collector-vault/' | relative_url }}" aria-labelledby="desk-vault">
+      {% include vault-artwork.html asset="vault-watch-collection" sizes="(min-width: 82rem) 37rem, (min-width: 43.75rem) 45vw, 92vw" lazy=true alt="A leather travel case with four illustrated watches on a desk" %}
+      <div class="desk-card-copy">
+        <h3 id="desk-vault">Collector Vault</h3>
+        <p>Keep track of your watches, purchases and service records in one place.</p>
+      </div>
+    </a>
+    <a class="desk-card" href="{{ '/market-intelligence/' | relative_url }}" aria-labelledby="desk-market">
+      {% include vault-artwork.html asset="vault-research-desk" sizes="(min-width: 82rem) 37rem, (min-width: 43.75rem) 45vw, 92vw" lazy=true alt="An illustrated diver style watch on a cushion beside a loupe and a notebook of charts" %}
+      <div class="desk-card-copy">
+        <h3 id="desk-market">Market Intelligence</h3>
+        <p>Explore documented retail prices, auction results and collector research.</p>
+      </div>
+    </a>
+    <a class="desk-card desk-card-tool" href="{{ '/tools/ownership-calculator/' | relative_url }}" aria-labelledby="desk-ownership">
+      <div class="desk-card-copy">
+        <h3 id="desk-ownership">Ownership calculator</h3>
+        <p>Estimate the cost of buying and caring for a watch over time.</p>
+      </div>
+    </a>
+    <a class="desk-card desk-card-tool" href="{{ '/strap-finder/' | relative_url }}" aria-labelledby="desk-strap">
+      <div class="desk-card-copy">
+        <h3 id="desk-strap">Strap Finder</h3>
+        <p>Look up lug widths and find straps that fit your watch.</p>
+      </div>
+    </a>
+  </div>
 </nav>
 
 {%- assign evergreen_posts = site.posts | where_exp: "post", "evergreen_labels contains post.category_label" -%}
