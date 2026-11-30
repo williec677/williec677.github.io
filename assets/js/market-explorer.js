@@ -4,11 +4,14 @@
   if (!form) return;
   const data = JSON.parse(document.getElementById('market-data').textContent);
   const announce = (name, fields) => window.collectorEvent?.(name, fields);
-  const typeNames = {retail: 'Official MSRP', auction: 'Documented auction results', editorial: 'Editorial research'};
+  const typeNames = {retail: 'Official MSRP', listed: 'Listed US price', auction: 'Documented auction results', editorial: 'Editorial research'};
   const typeData = {retail: data.retail, auction: data.auctions, editorial: data.editorial};
   const catalog = new Map();
   for (const [type, rows] of Object.entries(typeData)) {
-    for (const row of rows) catalog.set(row.id, {...row, type});
+    for (const row of rows) {
+      const filterType = row.price_label === typeNames.listed ? 'listed' : type;
+      catalog.set(row.id, {...row, type, filterType});
+    }
   }
   const groups = [...document.querySelectorAll('[data-market-group]')];
   const records = [...document.querySelectorAll('details.data-record')].map(node => {
@@ -44,7 +47,7 @@
   }
   options('brand', available('brand').map(value => [value, value]));
   options('category', available('category').map(value => [value, value]));
-  options('type', Object.entries(typeNames).filter(([key]) => records.some(row => row.record.type === key)));
+  options('type', Object.entries(typeNames).filter(([key]) => records.some(row => row.record.filterType === key)));
   options('price', bands.filter(band => records.some(row => inBand(row.record.price, band))));
   const years = [...new Set(records.map(row => row.year).filter(Boolean))].sort().reverse();
   options('year', years.map(value => [value, value]));
@@ -80,7 +83,7 @@
     let count = 0;
     for (const {node, record, year, index} of records) {
       const visible = terms.every(term => index.includes(term)) &&
-        (!filters.type.value || record.type === filters.type.value) &&
+        (!filters.type.value || record.filterType === filters.type.value) &&
         (!filters.brand.value || record.brand === filters.brand.value) &&
         (!filters.year.value || year === filters.year.value) &&
         (!filters.category.value || record.category === filters.category.value) &&

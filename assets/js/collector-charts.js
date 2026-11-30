@@ -114,7 +114,7 @@
         link.dataset.recordId = record.id;
         link.dataset.sourceType = isSale ? 'auction_house' : 'manufacturer';
         link.dataset.sourceDomain = new URL(link.href).hostname;
-        const type = isSale ? 'Auction result' : (record.historical ? 'Historical official MSRP' : 'Official MSRP');
+        const type = isSale ? 'Auction result' : record.price_label;
         return [dateText(date), type, usd.format(record.price), link];
       });
       output.append(dataTable('Documented observations in USD', ['Date', 'Data type', 'Amount', 'Source'], rows));
@@ -151,7 +151,7 @@
     const dates = element('div', null, 'collector-scatter-dates');
     dates.append(element('span', dateText(items[0].date)));
     if (minimumTime !== maximumTime) dates.append(element('span', dateText(items[items.length-1].date)));
-    figure.append(axis, svg, dates, element('figcaption', 'Squares mark official MSRP observations. Circles mark individual auction results. Overlapping observations are listed separately below.'));
+    figure.append(axis, svg, dates, element('figcaption', 'Squares mark manufacturer retail prices. Circles mark individual auction results. Overlapping observations are listed separately below.'));
     return figure;
   }
 

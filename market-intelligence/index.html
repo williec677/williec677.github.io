@@ -60,13 +60,13 @@ searchable: true
 
   <section class="market-group" aria-labelledby="retail-heading" data-market-group="retail">
     <h3 id="retail-heading">Official Retail Prices</h3>
-    <p>Compare documented US retail prices across watch brands and price categories. Every listed MSRP is supported by an official manufacturer source.</p>
+    <p>Compare US retail prices from the manufacturers. MSRP means the manufacturer identifies the amount as its suggested retail price. For other watches, we show the price listed on the manufacturer’s US site.</p>
     <div class="record-grid market-records">
       {% for record in current_retail %}
         <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="retail" data-year="{{ record.verified | date: '%Y' }}">
           <summary>
             <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
-            <span class="market-price"><strong>MSRP <span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
+            <span class="market-price"><strong>{% if record.price_label == "Official MSRP" %}MSRP {% endif %}<span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
           </summary>
           <div class="market-details">
             {% if record.image and record.credit %}<figure><img src="{{ record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ record.brand | escape }} {{ record.model | escape }}"><figcaption>Image: {{ record.credit | escape }}</figcaption></figure>{% endif %}
@@ -77,7 +77,7 @@ searchable: true
           </div>
         </details>
       {% else %}
-        <p>Verified US MSRP records will appear here as manufacturer prices are confirmed.</p>
+        <p>Verified US retail prices will appear here as manufacturer prices are confirmed.</p>
       {% endfor %}
     </div>
   </section>
