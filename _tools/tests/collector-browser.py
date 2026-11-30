@@ -185,57 +185,59 @@ def check_market(browser, build):
     context, page = context_page(browser, build, 390)
     page.goto(MARKET)
     controls = page.locator('#market-controls')
-    search = page.locator('#market-search')
-    visible = page.locator('details.data-record[data-record-id]:visible')
-    total = visible.count()
-    assert total > 0, 'The published market dataset must have verified records'
+    brand = page.get_by_label('Brand', exact=True)
+    search = page.get_by_label('Model number or name', exact=True)
+    search_button = controls.get_by_role('button', name='Search', exact=True)
+    clear = page.get_by_role('button', name='Clear search', exact=True)
+    prices = page.locator('.market-price-card:visible')
+    total = prices.count()
+    assert total > 0
+    expect(controls.locator('input, select, button')).to_have_count(3)
+    options = brand.locator('option').all_inner_texts()
+    assert options == ['All brands', *sorted(options[1:])]
+    assert 'Casio' not in options
+    assert_layout(page, 390)
+
     secret_query = 'Unrecorded private search 57f'
     search.fill(secret_query)
+    expect(prices).to_have_count(total)
+    search.press('Enter')
     expect(page.locator('#market-empty')).to_be_visible()
-    expect(visible).to_have_count(0)
+    expect(prices).to_have_count(0)
+    expect(page.locator('#market-suggestions li')).to_have_count(3)
     assert_layout(page, 390)
-    # On phones the selectors and reset live inside an expandable panel.
-    details = controls.locator('details').first
-    if details.count() and not details.evaluate('(details) => details.open'):
-        details.locator('summary').click()
-    reset = controls.locator('[type=reset]')
-    reset.click()
-    expect(visible).to_have_count(total)
-    casio = page.locator('[data-record-id="retail-casio-f91w-1"]')
-    price_type = page.locator('#market-type')
-    price_type.select_option(label='Listed US price')
-    expect(casio).to_be_visible()
-    expect(casio.locator('.market-price strong')).to_have_text('$29.95 USD')
-    price_type.select_option(label='Official MSRP')
-    expect(casio).to_be_hidden()
-    expect(page.locator('[data-record-id="retail-grand-seiko-sbga211"] .market-price strong')).to_have_text('MSRP $6,900 USD')
-    reset.click()
-    history = page.locator('#market-history')
-    for ref, expected_label in [('F-91W-1', 'Listed US price'), ('SBGA211', 'Historical official MSRP')]:
-        option = history.locator('option').filter(has_text=ref)
-        history.locator('select').select_option(option.get_attribute('value'))
-        expect(history.locator('td').filter(has_text=re.compile('^' + expected_label + '$'))).to_be_visible()
-    brand = page.locator('#market-brand')
-    selected = brand.locator('option').nth(1).get_attribute('value')
-    brand.select_option(selected)
-    assert 0 < visible.count() <= total
-    reset.click()
-    expect(visible).to_have_count(total)
-    if page.locator('#market-price option').count() > 1:
-        price_filter = page.locator('#market-price')
-        price_filter.select_option(price_filter.locator('option').nth(1).get_attribute('value'))
-        assert visible.count() > 0
-        expect(page.locator('details.data-record[data-type=editorial]:visible')).to_have_count(0)
-        reset.click()
-    page.locator('#market-sort').select_option('price-low')
-    retail = page.locator('details.data-record[data-type=retail]:visible')
-    assert retail.count() > 0
-    prices = retail.locator('summary [data-usd]').evaluate_all('(nodes) => nodes.map(node=>Number(node.dataset.usd))')
-    assert prices == sorted(prices), prices
-    record = retail.first
-    record.locator('summary').click()
-    expect(record).to_have_js_property('open', True)
-    source = record.locator('a[data-market-source]').first
+    clear.click()
+    expect(brand).to_be_focused()
+    expect(search).to_have_value('')
+    expect(prices).to_have_count(total)
+    expect(page.locator('#market-history-section')).to_be_hidden()
+
+    for choice, term, record in (
+        ('', 'Rolex coke gmt', 'retail-rolex-126710blnr'),
+        ('Rolex', '', 'retail-rolex-126710blnr'),
+        ('Rolex', 'submarner', 'retail-rolex-126610ln'),
+        ('Omega', 'speedy', 'retail-omega-31030425001002'),
+        ('Tudor', 'bb58', 'retail-tudor-m7939a1a0nu-0001'),
+    ):
+        brand.select_option(choice)
+        search.fill(term)
+        search_button.click()
+        expect(page.locator(f'[data-record-id="{record}"]')).to_be_visible()
+        expect(page.locator('#market-count')).to_have_text(re.compile(r'^We found [1-9]\d* prices? and \d+ articles?\.$'))
+    brand.select_option('')
+    search.fill('Rolex coke gmt')
+    search.press('Enter')
+    expect(page.locator('#market-alias-note')).to_contain_text('vintage GMT Master II')
+    expect(page.locator('[data-article-url="/rolex-gmt-master-ii-16710-buyers-guide/"] img')).to_be_visible()
+    search.fill('xyz123')
+    search.press('Enter')
+    expect(page.locator('#market-count')).to_have_text('We found 0 prices and 0 articles.')
+    expect(page.locator('#market-empty')).to_contain_text('No matches yet.')
+    page.get_by_role('button', name='Rolex 126710BLNR').click()
+    expect(page.locator('#market-empty')).to_be_hidden()
+    expect(prices).to_have_count(1)
+    expect(prices.locator('.market-price')).to_have_text('$11,800 MSRP')
+    source = prices.get_by_role('link', name='View on the brand’s website')
     assert source.get_attribute('href').startswith('https://')
     source.evaluate("el=>el.addEventListener('click',e=>e.preventDefault(),{once:true})")
     source.click()
@@ -251,7 +253,7 @@ def check_market(browser, build):
     assert secret_query.lower() not in unquote(str(build.requests)).lower()
     assert build.event_count('market_filter') > 0
     assert build.event_count('newsletter_signup') == 0
-    print('PASS market query, empty/reset, brand, sort, record, source, and attribution', flush=True)
+    print('PASS market search, brand, suggestions, clear, article photos, source, and attribution', flush=True)
     context.close()
 
 

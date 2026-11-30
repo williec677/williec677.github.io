@@ -84,5 +84,113 @@
     "observed": "2024-11-01",
     "historical": true,
     "price_label": "Historical official MSRP"
+  },
+  {
+    "id": "retail-rolex-126710blnr",
+    "brand": "Rolex",
+    "model": "GMT Master II Oyster",
+    "reference": "126710BLNR",
+    "category": "Travel",
+    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003",
+    "verified": "2026-11-30",
+    "article_url": "/rolex-gmt-master-ii-16710-buyers-guide/",
+    "price": 11800,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-rolex-126710grnr",
+    "brand": "Rolex",
+    "model": "GMT Master II",
+    "reference": "126710GRNR",
+    "category": "Travel",
+    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+    "verified": "2026-11-30",
+    "article_url": "/rolex-gmt-master-ii-16710-buyers-guide/",
+    "price": 11800,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-rolex-126610ln",
+    "brand": "Rolex",
+    "model": "Submariner Date",
+    "reference": "126610LN",
+    "category": "Dive",
+    "source_url": "https://www.rolex.com/en-us/watches/submariner/m126610ln-0001",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 11350,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-rolex-124060",
+    "brand": "Rolex",
+    "model": "Submariner",
+    "reference": "124060",
+    "category": "Dive",
+    "source_url": "https://www.rolex.com/en-us/watches/submariner/m124060-0001",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 10050,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-rolex-126500ln",
+    "brand": "Rolex",
+    "model": "Cosmograph Daytona",
+    "reference": "126500LN",
+    "category": "Chronograph",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0001",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 16900,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-rolex-126300",
+    "brand": "Rolex",
+    "model": "Datejust 41",
+    "reference": "126300",
+    "category": "Dress",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0001",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 8950,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-omega-31030425001002",
+    "brand": "Omega",
+    "model": "Speedmaster Moonwatch Professional",
+    "reference": "310.30.42.50.01.002",
+    "category": "Chronograph",
+    "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+    "verified": "2026-11-30",
+    "article_url": "/omega-speedmaster-145-022-buyers-guide/",
+    "price": 9000,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-omega-21030422001001",
+    "brand": "Omega",
+    "model": "Seamaster Diver 300M",
+    "reference": "210.30.42.20.01.001",
+    "category": "Dive",
+    "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422001001",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 6700,
+    "price_label": "Official MSRP"
+  },
+  {
+    "id": "retail-tudor-m7939a1a0nu-0001",
+    "brand": "Tudor",
+    "model": "Black Bay 58",
+    "reference": "M7939A1A0NU-0001",
+    "category": "Dive",
+    "source_url": "https://www.tudorwatch.com/en/watches/black-bay-58/m7939a1a0nu-0001",
+    "verified": "2026-11-30",
+    "article_url": null,
+    "price": 5350,
+    "price_label": "Official MSRP"
   }
 ]
