@@ -155,10 +155,10 @@ searchable: true
 <section class="product-section" aria-labelledby="perspectives-heading">
   <h2 id="perspectives-heading">Market Perspectives</h2>
   <p>Understand the forces behind watch prices through independent reporting, buying guides, reference histories and collector education.</p>
-  <div class="card-grid">{% for article in perspectives limit:6 %}{% include post-card.html post=article hide_images=true %}{% endfor %}</div>
+  <div class="card-grid">{% for article in perspectives limit:6 %}{% include post-card.html post=article %}{% endfor %}</div>
   {% if perspectives.size > 6 %}
     <details class="market-more"><summary>See more articles</summary>
-      <div class="card-grid">{% for article in perspectives offset:6 %}{% include post-card.html post=article hide_images=true %}{% endfor %}</div>
+      <div class="card-grid">{% for article in perspectives offset:6 %}{% include post-card.html post=article %}{% endfor %}</div>
     </details>
   {% endif %}
 </section>

@@ -6,6 +6,9 @@ description: "Official US retail and official service prices for five first comp
 date: 2026-11-27 21:00:00 -0500
 permalink: /true-cost-breakdown-first-watch-complication/
 category_label: Market Know How
+image: "/assets/img/watches/seiko-5-sports-ssk023.webp"
+image_alt: "Seiko 5 Sports Field GMT SSK023 with a black dial, an orange GMT hand and a steel bracelet, one of the five watches compared in this article"
+image_credit: "Seiko"
 tags: [prices, affordable, complications, service, tissot, seiko, hamilton]
 searchable: true
 ---
