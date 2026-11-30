@@ -166,7 +166,7 @@
       const rows = el('ul');
       for (const r of retail) {
         const observed = r.historical && r.observed ? ' observed ' + dayText(r.observed) + '.' : '.';
-        const item = el('li',(r.historical ? 'Historical official MSRP ' : 'Official MSRP ') + usd.format(r.price) +
+        const item = el('li',r.price_label + ' ' + usd.format(r.price) +
           ' USD' + observed + ' Verified ' + dayText(r.verified) + '. ');
         item.append(link('Manufacturer source',r.source_url));
         rows.append(item);

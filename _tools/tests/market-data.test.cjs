@@ -52,6 +52,7 @@ test('retail records carry manufacturer sources, one current observation per ref
     link(row.source_url, row.id);
     text(row.reference, row.id);
     price(row);
+    assert.ok(['Listed US price', row.historical ? 'Historical official MSRP' : 'Official MSRP'].includes(row.price_label), row.id);
     if (row.historical) { date(row.observed, row.id); continue; }
     const key = row.brand.toLowerCase() + '/' + row.reference.toUpperCase();
     assert.ok(!current.has(key), key);
