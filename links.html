@@ -17,10 +17,6 @@ body_class: links
     <h2 id="links-shop-title" class="links-shop-title">This week's watch deals</h2>
     <p class="links-disclosure">#ad These are affiliate links, including Blackland Watch Co, Tsar Bomba, Northwest Straps, and STYX Watch Protection. If you buy through them or use my coupon code, MrTicTocTalk earns a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. As an eBay Partner Network Affiliate, I earn from qualifying purchases. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.</p>
     <nav class="links-nav" aria-label="This week's watch deals">
-      <a class="links-btn links-btn-feature links-btn-shop" href="https://tsarbomba.com/pages/black-friday?ref=gwjrjgeb" rel="sponsored nofollow noopener" target="_blank">
-        <span class="links-kicker">Black Friday</span>
-        <span class="links-title">Tsar Bomba 5% off, applied at checkout, thru Nov 30</span>
-      </a>
       {%- assign gift_post = site.posts | where: "slug", "watch-gifts-under-500" | first -%}
       {%- if gift_post %}
       <a class="links-btn links-btn-feature" href="{{ gift_post.url | relative_url }}">
