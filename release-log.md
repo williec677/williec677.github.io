@@ -1224,3 +1224,17 @@ Window checked: ~2026-12-01 12:30 PM ET through ~2026-12-01 6:25 PM ET. Publishe
 
 Window checked: ~2026-12-01 6:25 PM ET through ~2026-12-02 8:30 AM ET. Published: dan-henry-1943-calculator-chronograph-meistersinger-pangaea-burgundy-news (8:15 AM ET).
 
+
+## Check run 2026-12-02 ~12:30 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-02 | Lebois & Co Heritage Atelier Chronograph Grain d'Orge (OWN POST): ref 324.553, hand guilloché barleycorn dial by Jochen Benzinger (Pforzheim), further dial making and finishing by Cador; 39 mm steel, 14.3 mm with double domed sapphire (10.9 without), 47.35 mm L2L, sapphire back, 50 m; La Joux-Perret LC-450 hand wound column wheel (modified 7750 base), 30 x 7.3 mm, 24 j, 28,800 vph, 60 h; leather strap, 20 mm lugs, quick release; USD 9,300 per Monochrome, EUR 8,200 on lebois.com (brand store EUR only); preorders Dec 3 2026 (2027 production), initial 25 pieces first batch (not a numbered LE, more depends on demand), delivery mid 2027 | lebois.com product page, Monochrome | Covered: lebois-heritage-atelier-chronograph-grain-dorge-jochen-benzinger-guilloche-news |
+| 2026-12-02 | Luminox Master Carbon SEAL Automatic Chronograph 3880 / XS.3881 ($3,195 USD, Sellita SW 500, 45 mm Carbonox+; EIN Presswire Dec 2) | EIN Presswire, luminox.com, A Timely Perspective (Nov 5), Hourstriker (Oct 26) | Skipped: launched Oct/Nov, not new this week |
+| 2026-12-02 | Ferragamo F-80 Manufacture regulator (two LE executions, 28,800 vph, 41 h) and Entrelacé (Hypebeast Dec 1, staged shoot) | Hypebeast | Skipped: no price, no reference or edition size, fashion brand partnership style feature |
+| 2026-12-02 | aBtW Chronoswiss ReSec Final Edition (covered Nov 19); T+T Tusenö Shellback GMT hands on (covered Nov 23, preorder Dec 3 follow up stays); Deployant / IMBOLDN Alain Silberstein 40th set (covered Dec 1); Monochrome LV Watch Prize 2027 2028 applications (logged 8 AM) | RSS, web | Skipped: already covered / logged |
+| 2026-12-02 | Hodinkee Business of Watches podcast (James Bond); Fratello x Omega event Dec 15; W&W Retromobile New York; Fratello Campanola, G-5600UE, Roger Dubuis video, Constant Girard (logged 8 AM); WatchPro Alexander Shorokhoff Fire Horse design award; T3 GWR-B3000SC-1A UK (covered Nov 26); Timex Trendline Round India only (INR) | RSS, web | Skipped: podcast / event / feature / award / covered / India only pricing |
+| 2026-12-02 | X search_news (5 h, "watch"): Apple Watch AI privacy, Claude Apple Watch app, entertainment items; nothing watch industry. Revolution, SJX, Teddy no new in window; WatchPro RSS 403; r/Watches RSS blocked | X, RSS | Note |
+| 2026-12-02 | Follow ups still open: Anoma A2 Dec 3 (T+T Dec 6), Tusenö preorder Dec 3, Campanola Y520 Japan sale Dec 3, Baltic deliveries Dec 3, J.Crew x Timex timex.com price Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 (incl UJ Ref 2 lot 57), Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Dec 17 Swiss exports, Dan Henry 1943 automatic sell through, MeisterSinger Pangaea US price, plus prior open items; new: Lebois Grain d'Orge preorder Dec 3 (first batch of 25 sell through, lebois.com USD price) | Prior | none closed |
+
+Window checked: ~2026-12-02 8:30 AM ET through ~2026-12-02 12:30 PM ET. Published: lebois-heritage-atelier-chronograph-grain-dorge-jochen-benzinger-guilloche-news (12:12 PM ET).
