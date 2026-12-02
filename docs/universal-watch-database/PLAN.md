@@ -92,7 +92,7 @@ The examples use `[status, value, source_ids]`. The production representation ca
 | --- | --- |
 | `verified` | A cited source supports the claim at the stated scope, such as one configuration, market, dated price or specimen event. |
 | `editorial_approved` | Will approved a nickname binding or lifecycle label. It can govern search or display but carries no manufacturer assurance. |
-| `assigned` | The catalogue assigns an identifier, schema version, record type or internal publication state. `PLAN` records its system origin. |
+| `assigned` | The catalogue assigns an identifier, schema version, record type, internal publication state or display grouping. `PLAN` records its system origin. |
 | `unknown` | No value is asserted. |
 | `needs_source` | The value or its scope still needs supporting evidence. Keep it out of verified specifications and exact price matches. |
 
@@ -114,7 +114,7 @@ Use official brand pages and brand documents for current configuration and price
 
 Keep exact market and currency on every price. Display the maker list price label if the source shows a price without naming it MSRP. Only an explicitly sourced MSRP can use that label. When a listing is unavailable, expired or no longer applies to the configuration, suppress the current price. Never derive a current value from an auction result or from a family member. History groups observations by exact configuration and comparable market, currency and observation type. Keep the existing minimum of three dated observations before showing a history chart. A bare reference with multiple prices may show configuration choices, with a price shown only alongside the matching configuration. No quote is an offer or inventory status.
 
-The Rolex US product pages R1 and R2, the four Rolex US product pages for Starbucks, Sprite, Root Beer and Bruce Wayne, the Rolex US GMT collection page, the Rolex newsroom brochure R3, Casio C1 and C2, and the Swatch Group maker page O3 were last read on December 2, 2026. This source read leaves the November 30, 2026 example price check dates intact. The plan cites no direct Omega maker page and records no successful read date for one. Rolex.com and Omega pages return access blocks to automated tools in some sessions. A person using a US browser must recheck every live price page before any price card goes live. Stop when access is blocked and never obtain material by getting around a block.
+The recorded Rolex price checks for R1 and R2 are dated November 30, 2026. Neither price has been rechecked by a person using a US browser. The plan reviewer retrieved Casio C1 and C2 and Swatch Group O3 by automated HTTP request on December 2, 2026. This retrieval leaves Casio’s November 30, 2026 price check date intact. The plan cites no direct Omega maker page and records no successful read date for one. Rolex.com and Omega pages return access blocks to automated tools in some sessions. A person using a US browser must recheck every live price page before any price card goes live. Stop when access is blocked and never obtain material by getting around a block.
 
 ### Data sourcing and licensing
 
@@ -131,28 +131,30 @@ For each source, log the canonical URL, publisher, read date, reviewer, exact cl
 
 ## 7. Nickname decisions
 
-| Query | Required exact result or review behavior | Evidence and limits |
+| Query | Result or choice for review | Evidence and limits |
 | --- | --- | --- |
 | Coke | Rolex 16710 with red and black bezel. Historical coverage only. | R4, the Sotheby’s 2024 lot for a circa 1995 specimen. |
 | Pepsi | Rolex 16710 with red and blue bezel. Historical coverage only. Will’s approved lifecycle label for steel 126710BLRO is discontinued in the US. Neither it nor a current watch appears as the price result for Pepsi. | [Documented Pepsi lot](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual) · [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) |
 | Batman | 126710BLNR Oyster, product `m126710blnr-0003`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003) |
 | Batgirl | 126710BLNR Jubilee, product `m126710blnr-0002`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002) |
-| Hulk | 116610LV with green bezel and green dial. Discontinued. No current price. | [Documented Hulk lot](https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-116610lv-submariner-hulk-a-stainless) |
-| Kermit | 16610LV with green bezel and black dial. Discontinued. No current price. | [Sotheby’s reference evidence](https://www.sothebys.com/en/articles/how-to-start-collecting-the-rolex-submariner) |
+| Hulk | 116610LV with green bezel and green dial. Historical coverage only. No current price. | [Documented Hulk lot](https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-116610lv-submariner-hulk-a-stainless) |
+| Kermit | 16610LV with green bezel and black dial. Historical coverage only. No current price. | [Sotheby’s reference evidence](https://www.sothebys.com/en/articles/how-to-start-collecting-the-rolex-submariner) |
 | Paul Newman | Historical exotic dial coverage only. An individually documented 6239 exotic dial is a seed. Other verified variants require explicit choices. No present Daytona price. | [Documented 6239 lot](https://www.phillips.com/detail/rolex/218255) |
 | Starbucks | 126610LV with green bezel, black dial and Oyster bracelet, product `m126610lv-0002`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/submariner/m126610lv-0002) |
 | Sprite | 126720VTNR with green and black bezel, left side crown, and the exact Oyster configuration `m126720vtnr-0001` as the first checked candidate. If the visitor specifies a different bracelet, require an exact checked configuration. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0001) |
 | Root Beer | 126711CHNR with brown and black bezel and Oyster bracelet, product `m126711chnr-0002`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002) |
 | Bruce Wayne | 126710GRNR with grey and black bezel, with `m126710grnr-0004` Oyster as the first checked configuration. Resolve any specified bracelet separately. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004) |
 
-Will’s nickname bindings in this table, and any historical or discontinued labels assigned by Will, are `editorial_approved`. The cited sources verify only the configuration, specimen or other fact they support. Collector names express search intent and are distinct from official Rolex labels. Normalize case, accents, and separator punctuation for matching without replacing the original reference string. If an explicit bracelet, bezel, date or reference conflicts with a nickname, offer a choice or no exact result. Will approved historical coverage only for Coke. A query for Coke shows only historical 16710 coverage. Keep broad terms such as Speedy, PRX and Black Bay 58 useful as text queries that can list verified configurations, without mapping those terms to a single one by assumption.
+W records Will’s decisions to bind Coke and Pepsi to their historical 16710 bezel configurations, Batman to 126710BLNR on Oyster, and Batgirl to 126710BLNR on Jubilee. W also records the reference numbers Will supplied for Hulk, Kermit, Starbucks, Sprite, Root Beer and Bruce Wayne, the historical only search rule for Hulk, Kermit and Paul Newman, and the US discontinued label for steel 126710BLRO. Use `editorial_approved` only for those decisions at that scope. The specific 6239 Paul Newman seed and the exact product code and bracelet choices for Starbucks, Sprite, Root Beer and Bruce Wayne are plan proposals based on the linked evidence. Those choices need review before they become exact nickname bindings. The 16710 production lifecycle labels also need sources. The Omega 68 and 69 vintage labels are display groupings assigned in the plan.
+
+Collector names express search intent and are distinct from official Rolex labels. Normalize case, accents, and separator punctuation for matching without replacing the original reference string. If an explicit bracelet, bezel, date or reference conflicts with a nickname, offer a choice or no exact result. A query for Coke shows only historical 16710 coverage. Keep broad terms such as Speedy, PRX and Black Bay 58 useful as text queries that can list verified configurations, without mapping those terms to a single one by assumption.
 
 ## 8. Source register for the examples
 
 | ID | Source and scope |
 | --- | --- |
-| R1 | [Rolex US Oyster 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003), exact watch and bracelet, USD list price checked November 30, 2026. |
-| R2 | [Rolex US Jubilee 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002), exact watch and bracelet, USD list price checked November 30, 2026. The page’s title uses Oyster as a case designation. Its bracelet specification says Jubilee. |
+| R1 | [Rolex US Oyster 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003), exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser. |
+| R2 | [Rolex US Jubilee 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002), exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser. The page’s title uses Oyster as a case designation. Its bracelet specification says Jubilee. |
 | R3 | [Rolex GMT history brochure](https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36), family timeline context. Exact 16710 configuration boundary dates still need scoped factory evidence. |
 | R4 | [Sotheby’s Coke 16710 circa 1995](https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet), 2024 auction lot for a circa 1995 specimen and the three bezel choices listed in the catalogue. |
 | R5 | [Sotheby’s Pepsi 16710 circa 2002](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual), documented specimen. |
@@ -162,11 +164,11 @@ Will’s nickname bindings in this table, and any historical or discontinued lab
 | O2 | [Phillips 145.022 69 with Omega archive extract](https://www.phillips.com/detail/omega/CH080221/209). The reference field prints `145.022-69`. The essay prints `145.022-69ST`, whose scope as a maker code still needs a source. The lot details report that the extract records the sale of this specimen in the Virgin Islands on August 26, 1970. |
 | O3 | [Swatch Group Speedmaster anniversary material](https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary), manufacturer group context for a gold BA 145.022. Steel production bounds require their own evidence. |
 | O4 | [Christie’s 1954 Omega Seamaster reference 2576 in an 18K white gold case](https://www.christies.com/en/lot/lot-5892866). Christie’s reports an Omega archive extract documenting manufacture of this specimen on April 7, 1954 and its subsequent delivery to Cuba. The extract applies to the lot specimen. |
-| C1 | [Casio US F-91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), exact US product and design identity. Its US listing showed $29.95 on December 2, 2026. |
-| C2 | [Casio US best sellers](https://www.casio.com/us/watches/best-sellers/), source recorded for the November 30, 2026 US list price of $29.95. The December 2, 2026 read found the price on C1. |
+| C1 | [Casio US F-91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), exact US product and design identity. The page returned $29.95 in the December 2, 2026 automated retrieval. The example price record uses C2 for its November 30 check. |
+| C2 | [Casio US best sellers](https://www.casio.com/us/watches/best-sellers/), source recorded for the November 30, 2026 US list price of $29.95. A recheck by a person using a US browser is pending. |
 | J1 | [Journal 16710 guide](../../_posts/2026-11-02-rolex-gmt-master-ii-16710-buyers-guide.md), a lead for the final transition dates. |
 | J2 | [Journal 145.022 guide](../../_posts/2026-11-17-omega-speedmaster-145-022-buyers-guide.md), a lead for the later caseback markings and generation details. |
-| W | Will’s editorial decisions on nickname bindings and lifecycle labels, and his direction on Phase One scope. |
+| W | Will’s documented nickname decisions and the US lifecycle label specifically identified in section 7. |
 | PLAN | Catalogue assignments and proposed presentation policy. |
 
 No catalogue photos are approved by this planning document. Historical catalogue images and manufacturer artwork may have different reuse terms. Record permission separately from identity evidence. The Omega examples use the parent group, public primary auction records and any described archive extract only within its stated scope.
@@ -194,9 +196,9 @@ examples:
         lifecycle: ["verified", "current", ["R1"]]
         market: ["verified", "US", ["R1"]]
         production_coverage: ["unknown", null, []]
-        aliases: ["editorial_approved", ["Batman"], ["W", "R1"]]
+        aliases: ["editorial_approved", ["Batman"], ["W"]]
         image: ["needs_source", null, ["R1"]]
-        price: ["verified", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 1180000, "checked_on": "2026-11-30"}, ["R1"]]
+        price: ["needs_source", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 1180000, "checked_on": "2026-11-30"}, ["R1"]]
       - id: ["assigned", "rolex-126710blnr-jubilee", ["PLAN"]]
         maker_product_code: ["verified", "m126710blnr-0002", ["R2"]]
         bracelet: ["verified", "Jubilee", ["R2"]]
@@ -207,9 +209,9 @@ examples:
         lifecycle: ["verified", "current", ["R2"]]
         market: ["verified", "US", ["R2"]]
         production_coverage: ["unknown", null, []]
-        aliases: ["editorial_approved", ["Batgirl"], ["W", "R2"]]
+        aliases: ["editorial_approved", ["Batgirl"], ["W"]]
         image: ["needs_source", null, ["R2"]]
-        price: ["verified", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 1200000, "checked_on": "2026-11-30"}, ["R2"]]
+        price: ["needs_source", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 1200000, "checked_on": "2026-11-30"}, ["R2"]]
     generations: ["assigned", [], ["PLAN"]]
     publication: ["assigned", "seed_after_approval", ["PLAN"]]
     article_paths: ["assigned", ["/rolex-gmt-master-ii-16710-buyers-guide/"], ["PLAN"]]
@@ -227,10 +229,10 @@ examples:
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["editorial_approved", "discontinued", ["W"]]
+        lifecycle: ["needs_source", "discontinued", []]
         market: ["unknown", null, []]
         production_coverage: ["verified", {"specimen_year": 1995, "precision": "circa"}, ["R4"]]
-        aliases: ["editorial_approved", ["Coke"], ["W", "R4"]]
+        aliases: ["editorial_approved", ["Coke"], ["W"]]
         image: ["needs_source", null, ["R4"]]
         price: ["unknown", null, []]
       - id: ["assigned", "rolex-16710-red-blue", ["PLAN"]]
@@ -240,10 +242,10 @@ examples:
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["editorial_approved", "discontinued", ["W"]]
+        lifecycle: ["needs_source", "discontinued", []]
         market: ["unknown", null, []]
         production_coverage: ["verified", {"specimen_year": 2002, "precision": "circa"}, ["R5"]]
-        aliases: ["editorial_approved", ["Pepsi"], ["W", "R5"]]
+        aliases: ["editorial_approved", ["Pepsi"], ["W"]]
         image: ["needs_source", null, ["R5"]]
         price: ["unknown", null, []]
       - id: ["assigned", "rolex-16710-black", ["PLAN"]]
@@ -253,7 +255,7 @@ examples:
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["editorial_approved", "discontinued", ["W"]]
+        lifecycle: ["needs_source", "discontinued", []]
         market: ["unknown", null, []]
         production_coverage: ["unknown", null, []]
         aliases: ["assigned", [], ["PLAN"]]
@@ -286,7 +288,7 @@ examples:
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["editorial_approved", "vintage", ["W"]]
+        lifecycle: ["assigned", "vintage", ["PLAN"]]
         market: ["unknown", null, []]
         production_coverage: ["needs_source", {"start": 1968, "end": 1969, "end_precision": "early"}, ["O1"]]
         aliases: ["unknown", null, []]
@@ -300,7 +302,7 @@ examples:
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["editorial_approved", "vintage", ["W"]]
+        lifecycle: ["assigned", "vintage", ["PLAN"]]
         market: ["unknown", null, []]
         production_coverage: ["verified", {"specimen_sale": {"date": "1970-08-26", "place": "Virgin Islands"}}, ["O2"]]
         aliases: ["unknown", null, []]
@@ -373,8 +375,8 @@ examples:
   - schema_version: ["assigned", 1, ["PLAN"]]
     id: ["assigned", "sample-omega-seamaster-unknown", ["PLAN"]]
     entry_type: ["assigned", "private_identification_example", ["PLAN"]]
-    maker: ["needs_source", "Omega", ["W"]]
-    family: ["needs_source", "Seamaster", ["W"]]
+    maker: ["needs_source", "Omega", []]
+    family: ["needs_source", "Seamaster", []]
     reference: ["unknown", null, []]
     configurations:
       - id: ["assigned", "sample-unidentified-configuration", ["PLAN"]]
@@ -386,7 +388,7 @@ examples:
         case_diameter_mm: ["unknown", null, []]
         lifecycle: ["unknown", null, []]
         market: ["unknown", null, []]
-        production_coverage: ["needs_source", {"decade": "1950s", "basis": "owner estimate"}, ["W"]]
+        production_coverage: ["needs_source", {"decade": "1950s", "basis": "owner estimate"}, []]
         aliases: ["unknown", null, []]
         image: ["unknown", null, []]
         price: ["unknown", null, []]
@@ -412,7 +414,7 @@ examples:
         production_coverage: ["unknown", null, []]
         aliases: ["assigned", [], ["PLAN"]]
         image: ["needs_source", null, ["C1"]]
-        price: ["verified", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 2995, "checked_on": "2026-11-30"}, ["C2"]]
+        price: ["needs_source", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 2995, "checked_on": "2026-11-30"}, ["C2"]]
     generations: ["assigned", [], ["PLAN"]]
     publication: ["assigned", "seed_after_approval", ["PLAN"]]
     article_paths: ["assigned", [], ["PLAN"]]
@@ -426,11 +428,11 @@ A verified historical identity can be released with incomplete generations and n
 
 | Cohort | First entries and coverage | Official or primary source |
 | --- | --- | --- |
-| Modern | Rolex 126710BLNR Oyster and Jubilee. Two current US observations, $11,800 and $12,000 respectively. | R1, R2 |
+| Modern | Rolex 126710BLNR Oyster and Jubilee. The US list prices of $11,800 and $12,000 respectively were checked November 30, 2026 and are pending a recheck by a person using a US browser. | R1, R2 |
 | Modern | Rolex 126710GRNR Oyster, 126610LV Oyster, 126720VTNR Oyster and 126711CHNR Oyster. Configuration identity verified. Price requires its own reviewed observation. | Exact Rolex product pages in the nickname decisions table |
-| Modern | Casio F-91W-1. Exact digital watch identity and $29.95 maker list price. | C1, C2 |
-| Discontinued | Rolex 16710 Coke, Pepsi and black bezel options. Catalogue evidence supports the options. Factory dates remain pending where specified. | R3 to R7 |
-| Discontinued | Rolex 116610LV Hulk and 16610LV Kermit. Exact historical identities with the green bezel and the appropriate dial. | Primary reference evidence in the nickname decisions table |
+| Modern | Casio F-91W-1. The US list price of $29.95 was checked November 30, 2026 and is pending a recheck by a person using a US browser. | C1 for product identity. C2 for the November 30 price. |
+| Historical only | Rolex 16710 Coke, Pepsi and black bezel options. Catalogue evidence supports the options. Production lifecycle and factory dates need sources. | R3 to R7 |
+| Historical only | Rolex 116610LV Hulk and 16610LV Kermit. Exact historical identities with the green bezel and the appropriate dial. | Primary reference evidence in the nickname decisions table |
 | Historical catalogue status | Steel 126710BLRO stays out of current US price cards. The display rule uses Will’s `editorial_approved` lifecycle label. The catalogue is a dated listing snapshot. Its discontinuation date needs manufacturer evidence. | [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) · W |
 | Vintage | Steel Omega Speedmaster specimens with documented 68 and 69 references. The wider Speedmaster Professional family label, factory suffix scope and later references remain in review. | O1, O2, O3 |
 | Vintage | The 1954 Omega Seamaster reference 2576 with an 18K white gold case and an Omega archive extract reported by Christie’s can seed a separate specimen record. The unidentified 1950s Seamaster stays a manual example. | O4 |
@@ -529,7 +531,7 @@ In Phase One, add a Node fixture step to `.github/workflows/pr-checks.yml`. Chec
 | Maker list price, withdrawn listing, auction estimate and duplicate ID | No MSRP label for list price. No current cards for withdrawn listings or auction estimates. Reject duplicate IDs. |
 | Old backup, clear, export and privacy | Same key and restorable records. Confirm destructive actions. Keep CSV safe and private data out of requests and events. |
 
-Keep the expected configuration ID for each nickname in the fixture. Load each expected amount and checked date from that configuration’s reviewed source record and compare these with the compiled card. The fixture never stores a second price constant. The dated November 30, 2026 example records supply $11,800 for Batman and $12,000 for Batgirl. For current observations, use a proposed freshness limit of 30 calendar days. Fail if the checked date is missing, is in the future, or is older than 30 UTC calendar days, or if the output amount, currency or check date differs from the source record. Suppress stale current prices on the page even between builds. Run the boundary and stale tests with a fixed date, and check release records against the UTC date of the build.
+Keep the expected configuration ID for each nickname in the fixture. Load each expected amount and checked date from that configuration’s reviewed source record and compare these with the compiled card. The fixture never stores a second price constant. The November 30, 2026 examples record $11,800 for Batman and $12,000 for Batgirl. While a record is awaiting its US browser recheck, assert that it shows no price. Once the observation is approved, use its recorded amount and date in the price comparison. For current observations, use a proposed freshness limit of 30 calendar days. Fail if the checked date is missing, is in the future, or is older than 30 UTC calendar days, or if the output amount, currency or check date differs from the source record. Suppress stale current prices on the page even between builds. Run the boundary and stale tests with a fixed date, and check release records against the UTC date of the build.
 
 For a price change, a person with a US browser checks the exact product page, configuration, currency and price label. The reviewer records the evidence, old and new amount, and new checked date. A second reviewer checks the record and its source before the maintainer appends the new observation and regenerates the output. The fixture reads the newly approved observation without a hand edit. Retain the prior observation as dated history. If the source cannot be checked, leave the new amount out and suppress any expired price.
 
@@ -557,12 +559,12 @@ Keep the previous catalogue manifest available. If a reviewed field is wrong, su
 **Open evidence**
 
 - A person using a US browser must recheck the exact configuration and current amount on every live price page, including both Rolex 126710BLNR bracelets and Casio. Keep the dates of those human checks with the observations.
-- Seek scoped maker evidence for the 16710 production boundaries, the full Speedmaster Professional family name, the scope of the `145.022-69ST` form, later suffixes and the steel 126710BLRO discontinuation date. Keep the unidentified Seamaster separate from any documented specimen.
+- Seek scoped maker evidence for the 16710 production boundaries and lifecycle labels, the full Speedmaster Professional family name, the scope of the `145.022-69ST` form, later suffixes and the steel 126710BLRO discontinuation date. Keep the unidentified Seamaster separate from any documented specimen.
 - Obtain documented reuse permission and exact configuration matches before approving product images.
 
 **Open items for Will**
 
-1. Approve the seed limits and the treatment of ambiguous historical queries.
+1. Approve the seed limits, the treatment of ambiguous historical queries and the proposed exact nickname bindings.
 2. Approve or revise the proposed 30 calendar day freshness limit and confirm who will review source claims and price changes.
 3. Confirm the outcome of design review and whether a restricted shared preview is needed, who should have access and how long it should be retained.
 
