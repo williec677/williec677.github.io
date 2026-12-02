@@ -1207,3 +1207,20 @@ Window checked: ~2026-12-01 8:20 AM ET through ~2026-12-01 12:30 PM ET. Publishe
 | 2026-12-01 | Follow ups still open: Anoma A2 Dec 3 (T+T Dec 6), Tusenö preorder Dec 3, Campanola Y520 Dec 3, Baltic deliveries Dec 3, J.Crew x Timex timex.com price Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 (incl UJ Ref 2 lot 57), Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, Dec 17 Swiss exports, plus prior open items; new: GM5600JB-9 Dec 11 launch / casio.com product page specs, Spinnaker Snoopy US availability | Prior | none closed |
 
 Window checked: ~2026-12-01 12:30 PM ET through ~2026-12-01 6:25 PM ET. Published: g-shock-j-balvin-gm5600jb-9-spinnaker-peanuts-snoopy-aqua-antics-news (6:20 PM ET).
+
+
+## Check run 2026-12-02 ~8:30 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-02 | Dan Henry 1943 Calculator Chronograph (LEAD): listed on brand store Dec 1 (Shopify published 2026-12-01 10:14 -03:00); 41 mm 316L, 47 mm L2L, 22 mm lugs, rotating slide rule bezel, double domed sapphire, screw crown and back; Seiko VK63 meca quartz 13.9 mm, 60 min counter at 9, first 1,943 numbered, US$380 (DH43-41M-Q-A1 silver / Q-B1 gilt); Seiko NE88 auto column wheel, 4 Hz, 45+ h, date, 15.1 mm, 250 per dial, US$1,280 (DH43-41M-A-A2 / A-B2); brand store prices; T+T spec table says VK64 (text and brand say VK63, used VK63); 50 m per T+T | danhenrywatches.com product .js + user guide, T+T, Uhren Nerd | Covered (grouped): dan-henry-1943-calculator-chronograph-meistersinger-pangaea-burgundy-news |
+| 2026-12-02 | MeisterSinger Edition Pangaea 2026 burgundy: ED-PDS911G, 40 mm steel or steel with gold PVD bezel, 11.7 mm per brand (11.5 per Monochrome), 20 mm lugs, 5 bar, Sellita SW261 38 h, fermata stamped burgundy dial, 50 + 50 pcs; EUR 2,690 / 2,790 per Monochrome = about $2,934 / $3,043 USD at ECB Dec 1 1.0907; no US price found | meistersinger.com product page, Monochrome | Covered (grouped): same post |
+| 2026-12-02 | Campanola Small Second Mechanical NZ4000-56E / 56N (Fratello Dec 2) | Fratello | Skipped: covered Nov 10; Japan sale Dec 3 follow up stays |
+| 2026-12-02 | CVSTOS Challenge Purity Sapphire (aBtW hands on, 10 pcs per color, CVS610) | aBtW | Skipped: earlier 2026 novelty, aBtW price text contradictory ($62,000 for all four vs colored cost more) |
+| 2026-12-02 | CH24 Watch of the Year 2026 results (Zenith G.F.J. x Naoya Hida, JLC Master Control Chronometer, FC Moneta, Dennison ALD Mini Dual Time, Rexhep Rexhepi RRCHF, Dubai Watch Week special prize); LV Watch Prize 2027 2028 applications open | Monochrome | Skipped: regional award / prize call, minor |
+| 2026-12-02 | Fratello G-5600UE story, Roger Dubuis video, Constant Girard history; Revolution Accutron feature, MB&F LM101 Colliard (covered Nov 10), HSNY event; SJX FM Pink Panther (covered Nov 29) | RSS | Skipped: features / already covered |
+| 2026-12-02 | Hodinkee, W&W, Deployant, Teddy no new in window; WatchPro RSS 403; X search_news returned nothing | RSS, X | Note |
+| 2026-12-02 | Follow ups still open: Anoma A2 Dec 3 (T+T Dec 6), Tusenö preorder Dec 3, Campanola Y520 Japan sale Dec 3, Baltic deliveries Dec 3, J.Crew x Timex timex.com price Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 (incl UJ Ref 2 lot 57), Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Dec 17 Swiss exports, plus prior open items; new: Dan Henry 1943 automatic sell through, MeisterSinger Pangaea US price | Prior | none closed |
+
+Window checked: ~2026-12-01 6:25 PM ET through ~2026-12-02 8:30 AM ET. Published: dan-henry-1943-calculator-chronograph-meistersinger-pangaea-burgundy-news (8:25 AM ET).
+
