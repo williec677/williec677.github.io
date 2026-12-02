@@ -118,7 +118,7 @@ Use official brand pages and brand documents for current configuration and price
 
 Keep exact market and currency on every price. Display the maker list price label if the source shows a price without naming it MSRP. Only an explicitly sourced MSRP can use that label. When a listing is unavailable, expired or no longer applies to the configuration, suppress the current price. Never derive a current value from an auction result or from a family member. History groups observations by exact configuration and comparable market, currency and observation type. Keep the existing minimum of three dated observations before showing a history chart. A bare reference with multiple prices may show configuration choices, with a price shown only alongside the matching configuration. No quote is an offer or inventory status.
 
-The recorded Rolex price checks for R1 and R2 are dated November 30, 2026. Neither price has been rechecked by a person using a US browser. The plan reviewer retrieved Casio C1 and C2 and Swatch Group O3 by automated HTTP request on December 2, 2026. This retrieval leaves Casio’s November 30, 2026 price check date intact. The plan cites no direct Omega maker page and records no successful read date for one. Rolex.com and Omega pages return access blocks to automated tools in some sessions. A person using a US browser must recheck every live price page before any price card goes live. Stop when access is blocked and never obtain material by getting around a block.
+The recorded Rolex price checks for R1 and R2 are dated November 30, 2026. Neither price has been rechecked by a person using a US browser. An automated request returned the pages for Casio C1, Casio C2 and Swatch Group O3 on December 2, 2026. No independent reviewer has reproduced that retrieval. This retrieval leaves Casio’s November 30, 2026 price check date intact. The plan cites no direct Omega maker page and records no successful read date for one. Rolex.com and Omega pages return access blocks to automated tools in some sessions. A person using a US browser must recheck every live price page before any price card goes live. Stop when access is blocked and never obtain material by getting around a block.
 
 ### Data sourcing and licensing
 
@@ -139,8 +139,8 @@ Build the proper title from maker, official name and exact reference number. Put
 
 | Maker | Official name | Reference number | Distinguishing feature | Collector nickname | Evidence and limits |
 | --- | --- | --- | --- | --- | --- |
-| Rolex | GMT-Master II | 16710 | Red and black bezel | Coke | R3 and R4 support the name and specimen. Historical coverage only. |
-| Rolex | GMT-Master II | 16710 | Red and blue bezel | Pepsi | R3 and R5 support the name and specimen. Historical coverage only. The steel 126710BLRO is outside this binding and excluded from current US price results. |
+| Rolex | GMT-Master II | 16710 | Red and black bezel | Coke | R4 identifies its specimen as GMT-Master II reference 16710 with this bezel. R3 supports the family name from 1982 only. Historical coverage only. |
+| Rolex | GMT-Master II | 16710 | Red and blue bezel | Pepsi | R5 identifies its specimen as GMT-Master II reference 16710 with this bezel. R3 supports the family name from 1982 only. Historical coverage only. The steel 126710BLRO is outside this binding and excluded from current US price results. |
 | Rolex | GMT-Master II | 126710BLNR | Oyster bracelet | Batman | R1 gives product code `m126710blnr-0003`. The dated price is pending a US browser recheck. |
 | Rolex | GMT-Master II | 126710BLNR | Jubilee bracelet | Batgirl | R2 gives product code `m126710blnr-0002`. The dated price is pending a US browser recheck. |
 | Rolex | `needs_source` | 116610LV | Green bezel and green dial | Hulk | R15 documents the specimen. Hold the record until a maker source confirms the official name. |
@@ -149,11 +149,11 @@ Build the proper title from maker, official name and exact reference number. Put
 | Rolex | GMT-Master II | 126720VTNR | Green and black bezel, crown on the left and Oyster bracelet | Sprite | R10 confirms the name and product code `m126720vtnr-0001`. The exact binding is a proposal. |
 | Rolex | GMT-Master II | 126711CHNR | Brown and black bezel and Oyster bracelet | Root Beer | R11 confirms the name and product code `m126711chnr-0002`. The exact binding is a proposal. |
 | Rolex | GMT-Master II | 126710GRNR | Grey and black bezel and Oyster bracelet | Bruce Wayne | R12 confirms the name and product code `m126710grnr-0004`. The exact binding is a proposal. |
-| Rolex | Cosmograph | 6239 | Exotic dial on a documented specimen | Paul Newman | R13 gives the maker name and exact reference. R14 documents the dial. The exact binding is a proposal for historical search only. |
+| Rolex | Cosmograph | 6239 | Exotic dial on a documented specimen | Paul Newman | R13 lists 6239 under Cosmograph. R14 names the specimen Cosmograph Daytona and documents the dial. The public title needs Will’s approval. The exact binding is a proposal for historical search only. |
 
 W records Will’s decisions to bind Coke and Pepsi to their historical 16710 bezel configurations, Batman to 126710BLNR on Oyster, and Batgirl to 126710BLNR on Jubilee. W also records the reference numbers Will supplied for Hulk, Kermit, Starbucks, Sprite, Root Beer and Bruce Wayne, the historical only search rule for Hulk, Kermit and Paul Newman, and the US discontinued label for steel 126710BLRO. Use `editorial_approved` only for those decisions at that scope. The exact 6239 dial binding and the product code and bracelet choices for Starbucks, Sprite, Root Beer and Bruce Wayne are plan proposals. The 16710 production lifecycle labels still need sources. The Omega 68 and 69 vintage labels are display groupings assigned in the plan.
 
-Paul Newman describes a dial type found across several references. Use it only as an alias or dial note. It never serves as a title or a record of its own. Before showing the 6239 seed, require its own confirmed official name and reference 6239 from a cited source. R13 documents the name Cosmograph and the reference. R14 supplies specimen evidence for the dial. Each other reference needs its own confirmed identity and configuration evidence.
+Paul Newman describes a dial type found across several references. Use it only as an alias or dial note. It never serves as a title or a record of its own. R13 verifies Cosmograph and reference 6239 in the maker’s servicing list. R14 prints Cosmograph Daytona as the model name and documents the specimen’s dial. The seed stays `seed_after_approval` while Will decides which title to use. Each other reference needs its own confirmed identity and configuration evidence.
 
 Normalize case, accents and separator punctuation for matching while preserving the maker’s original spelling. When the query supplies a bracelet, bezel, date or reference that conflicts with an alias, show an eligible choice or no exact result. Broad terms can be ordinary text queries without assuming an exact binding.
 
@@ -163,7 +163,7 @@ Normalize case, accents and separator punctuation for matching while preserving 
 | --- | --- |
 | R1 | [Rolex US Oyster 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003), exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser. |
 | R2 | [Rolex US Jubilee 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002), exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser. The page’s title uses Oyster as a case designation. Its bracelet specification says Jubilee. |
-| R3 | [Rolex GMT history brochure](https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36), family timeline context. Exact 16710 configuration boundary dates still need scoped factory evidence. |
+| R3 | [Rolex GMT history brochure](https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36), page 36 uses GMT-Master II for the family from 1982. It does not list 16710 or establish its configurations. |
 | R4 | [Auction catalogue for Rolex GMT-Master II 16710 circa 1995](https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet), 2024 auction lot for a circa 1995 specimen and the three bezel choices listed in the catalogue. |
 | R5 | [Auction catalogue for Rolex GMT-Master II 16710 circa 2002](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual), documented specimen. |
 | R6 | [Auction catalogue for Rolex GMT-Master II 16710 circa 2006](https://www.sothebys.com/en/buy/auction/2023/fine-watches-7/gmt-master-ii-reference-16710-a-stainless-steel), later specimen and plain black as a listed bezel choice. |
@@ -174,15 +174,15 @@ Normalize case, accents and separator punctuation for matching while preserving 
 | R11 | [Rolex GMT-Master II 126711CHNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002), official name and the specific Oyster configuration. |
 | R12 | [Rolex GMT-Master II 126710GRNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004), official name and the specific Oyster configuration. |
 | R13 | [Rolex reference list for servicing](https://www.rolex.com/en-us/watch-care-and-service/servicing-prices), the maker lists reference 6239 under Cosmograph. |
-| R14 | [Auction catalogue for Rolex reference 6239](https://www.phillips.com/detail/rolex/218255), specimen evidence for the exotic dial. |
+| R14 | [Auction catalogue for Rolex reference 6239](https://www.phillips.com/detail/rolex/218255), the catalogue prints Cosmograph Daytona followed by the dial nickname in the model name field and documents the specimen’s exotic dial. |
 | R15 | [Auction catalogue for Rolex reference 116610LV](https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-116610lv-submariner-hulk-a-stainless), specimen evidence only. The official maker name still needs a maker source. |
 | O1 | [Auction catalogue for Omega reference ST 145.022-68](https://www.phillips.com/detail/omega/132534), identifies the transitional steel specimen and reports the 1968 to early 1969 period. |
 | O2 | [Auction catalogue for Omega reference 145.022-69 with archive extract](https://www.phillips.com/detail/omega/CH080221/209). The reference field prints `145.022-69`. The essay prints `145.022-69ST`, whose scope as a maker code still needs a source. The lot details report that the extract records the sale of this specimen in the Virgin Islands on August 26, 1970. |
 | O3 | [Swatch Group Speedmaster anniversary material](https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary), manufacturer group context for a gold BA 145.022. Steel production bounds require their own evidence. |
 | O4 | [1954 Omega Seamaster reference 2576 in an 18K white gold case](https://www.christies.com/en/lot/lot-5892866). The auction catalogue reports an Omega archive extract documenting manufacture of this specimen on April 7, 1954 and its subsequent delivery to Cuba. The extract applies to the lot specimen. |
-| C1 | [Casio US F-91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), exact US product and design identity. The page returned $29.95 in the December 2, 2026 automated retrieval. The example price record uses C2 for its November 30 check. |
+| C1 | [Casio US F91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), the returned page title prints `F91W-1`, while the address uses `F-91W-1`. A person using a US browser still needs to confirm the printed name. The page returned $29.95 in the December 2, 2026 automated retrieval. The example price record uses C2 for its November 30 check. |
 | C2 | [Casio US best sellers](https://www.casio.com/us/watches/best-sellers/), source recorded for the November 30, 2026 US list price of $29.95. A recheck by a person using a US browser is pending. |
-| C3 | [Casio F91W series and model lineup](https://www.casio.com/us/watches/casio/about/f-91w/), maker’s spelling F91W and model number `F-91W-1` in the lineup. |
+| C3 | [Casio F91W series and model lineup](https://www.casio.com/us/watches/casio/about/f-91w/), the automated request could not open this page. Use it only as a lead for a person using a US browser to confirm the exact name. |
 | J1 | [Journal 16710 guide](../../_posts/2026-11-02-rolex-gmt-master-ii-16710-buyers-guide.md), a lead for the final transition dates. |
 | J2 | [Journal 145.022 guide](../../_posts/2026-11-17-omega-speedmaster-145-022-buyers-guide.md), a lead for the later caseback markings and generation details. |
 | W | Will’s documented nickname decisions and the US lifecycle label specifically identified in section 7. |
@@ -241,12 +241,12 @@ examples:
     id: ["assigned", "rolex-16710", ["PLAN"]]
     entry_type: ["assigned", "reference", ["PLAN"]]
     maker: ["verified", "Rolex", ["R4", "R5", "R6"]]
-    family: ["verified", "GMT-Master II", ["R4", "R5", "R6"]]
-    official_name: ["verified", "GMT-Master II", ["R3", "R4", "R5", "R6"]]
+    family: ["verified", "GMT-Master II", ["R3"]]
+    official_name: ["verified", "GMT-Master II", ["R4", "R5", "R6"]]
     reference_number: ["verified", "16710", ["R4", "R5", "R6"]]
     configurations:
       - id: ["assigned", "rolex-16710-red-black", ["PLAN"]]
-        official_name: ["verified", "GMT-Master II", ["R3", "R4"]]
+        official_name: ["verified", "GMT-Master II", ["R4"]]
         reference_number: ["verified", "16710", ["R4"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
@@ -261,7 +261,7 @@ examples:
         image: ["needs_source", null, ["R4"]]
         price: ["unknown", null, []]
       - id: ["assigned", "rolex-16710-red-blue", ["PLAN"]]
-        official_name: ["verified", "GMT-Master II", ["R3", "R5"]]
+        official_name: ["verified", "GMT-Master II", ["R5"]]
         reference_number: ["verified", "16710", ["R5"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
@@ -276,7 +276,7 @@ examples:
         image: ["needs_source", null, ["R5"]]
         price: ["unknown", null, []]
       - id: ["assigned", "rolex-16710-black", ["PLAN"]]
-        official_name: ["verified", "GMT-Master II", ["R3", "R4", "R6"]]
+        official_name: ["verified", "GMT-Master II", ["R4", "R6"]]
         reference_number: ["verified", "16710", ["R4", "R6"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
@@ -292,7 +292,7 @@ examples:
         price: ["unknown", null, []]
     generations:
       - period_id: ["assigned", "16710-introduction", ["PLAN"]]
-        proposed_years: ["needs_source", {"start": 1989, "end": null}, ["R3", "R7"]]
+        proposed_years: ["needs_source", {"start": 1989, "end": null}, ["R7"]]
         observed_evidence: ["verified", "Catalogue reports introduction in 1989", ["R7"]]
       - period_id: ["assigned", "16710-earlier-and-middle-samples", ["PLAN"]]
         proposed_years: ["unknown", null, []]
@@ -446,13 +446,13 @@ examples:
     id: ["assigned", "casio-f91w", ["PLAN"]]
     entry_type: ["assigned", "reference", ["PLAN"]]
     maker: ["verified", "Casio", ["C1"]]
-    family: ["verified", "F-91W", ["C1"]]
-    official_name: ["verified", "F91W", ["C3"]]
-    reference_number: ["verified", "F-91W-1", ["C1"]]
+    official_name: ["needs_source", "F91W-1", ["C1", "C3"]]
+    reference_number: ["verified", "F91W-1", ["C1"]]
     configurations:
       - id: ["assigned", "casio-f91w-1", ["PLAN"]]
-        official_name: ["verified", "F91W", ["C3"]]
-        reference_number: ["verified", "F-91W-1", ["C1", "C3"]]
+        official_name: ["needs_source", "F91W-1", ["C1", "C3"]]
+        reference_number: ["verified", "F91W-1", ["C1"]]
+        search_variants: ["assigned", ["F-91W-1"], ["PLAN"]]
         maker_product_code: ["verified", "F-91W-1", ["C1"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -466,7 +466,7 @@ examples:
         image: ["needs_source", null, ["C1"]]
         price: ["needs_source", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 2995, "checked_on": "2026-11-30"}, ["C2"]]
     generations: ["assigned", [], ["PLAN"]]
-    publication: ["assigned", "seed_after_approval", ["PLAN"]]
+    publication: ["assigned", "held_for_official_name", ["PLAN"]]
     article_paths: ["assigned", [], ["PLAN"]]
   - schema_version: ["assigned", 1, ["PLAN"]]
     id: ["assigned", "rolex-116610lv", ["PLAN"]]
@@ -562,13 +562,13 @@ A verified historical identity can be released with incomplete generations and n
 | --- | --- | --- |
 | Modern | Rolex GMT-Master II 126710BLNR with Oyster or Jubilee bracelet. The US list prices of $11,800 and $12,000 respectively were checked November 30, 2026 and are pending a recheck by a person using a US browser. | R1, R2 |
 | Modern | Rolex GMT-Master II 126710GRNR, 126720VTNR and 126711CHNR with Oyster bracelets, and Rolex Submariner Date 126610LV with an Oyster bracelet. Configuration identity verified. Price requires its own reviewed observation. | R9 to R12 |
-| Modern | Casio F91W F-91W-1. The US list price of $29.95 was checked November 30, 2026 and is pending a recheck by a person using a US browser. | C1 and C3 for product identity. C2 for the November 30 price. |
-| Historical only | Rolex GMT-Master II 16710 with red and black, red and blue, or plain black bezel. Catalogue evidence supports these options. Production lifecycle and factory dates need sources. | R3 to R7 |
+| Modern | Casio F91W-1 is held from public display until a person using a US browser confirms the printed name on C1 or C3. Normalize the spelling variant `F-91W-1` to the same search key. The US list price of $29.95 was checked November 30, 2026 and is pending a US browser recheck. | C1 for the spelling in the returned US product title. C3 awaits a human read. C2 for the November 30 price. |
+| Historical only | Rolex GMT-Master II 16710. The catalogues verify the name and reference for their documented specimens. They describe red and black and red and blue specimens and list plain black as a bezel option. This evidence does not establish factory configurations, production dates or lifecycle. | R4 to R6 for specimen identity and catalogue descriptions. R3 for the family name from 1982 only. |
 | Historical only | Rolex Submariner Date 16610LV with a green bezel and black dial. Rolex reference 116610LV stays held pending its official name from the maker. | R8 and R15 |
 | Historical catalogue status | Rolex GMT-Master II 126710BLRO in steel stays out of current US price cards. The display rule uses Will’s `editorial_approved` lifecycle label. The catalogue is a dated listing snapshot. Its discontinuation date needs manufacturer evidence. | R3 · [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) · W |
 | Vintage | Omega Speedmaster `ST 145.022-68` and Omega Speedmaster `145.022-69` steel specimens. The wider Speedmaster Professional family label, factory suffix scope and later references remain in review. | O1, O2, O3 |
 | Vintage | The 1954 Omega Seamaster reference 2576 with an 18K white gold case and an Omega archive extract reported in the auction catalogue can seed a separate specimen record. The unidentified 1950s Seamaster stays a manual example. | O4 |
-| Vintage | Rolex Cosmograph 6239 with the exotic dial as a historical seed. Review its maker name and exact reference before display. | R13 and R14 |
+| Vintage | Rolex Cosmograph 6239 with the exotic dial as a historical seed. The maker’s servicing list verifies Cosmograph and reference 6239. The auction catalogue prints Cosmograph Daytona for the specimen. Keep the seed at `seed_after_approval` until Will approves the public title. | R13 and R14 |
 
 Admit records field by field. Start with exact identity and maker or specimen evidence, then add supported factory configurations, approved nickname bindings and Journal paths. Add images and current prices only after their separate reviews. Give each record a reviewer, evidence status and next action. A candidate with an unconfirmed official name or reference stays out of all compiled public output, including search results, cards, choices and counts. A verified specimen can appear without a current price, full production dates or a product image.
 
@@ -703,7 +703,7 @@ Keep the previous catalogue manifest available. If a reviewed field is wrong, su
 
 - A person using a US browser must recheck the exact configuration and current amount on every live price page, including both Rolex 126710BLNR bracelets and Casio. Keep the dates of those human checks with the observations.
 - Seek scoped maker evidence for the 16710 production boundaries and lifecycle labels, the full Speedmaster Professional family name, the scope of the `145.022-69ST` form, later suffixes and the steel 126710BLRO discontinuation date. Keep the unidentified Seamaster separate from any documented specimen.
-- Obtain a maker source for the official name of Rolex reference 116610LV and confirm both identity fields for other held public candidates.
+- Obtain a maker source for the official name of Rolex reference 116610LV and confirm both identity fields for other held public candidates. Have a person using a US browser confirm that Casio C1 or C3 prints `F91W-1` before releasing the Casio record.
 - Obtain documented reuse permission and exact configuration matches before approving product images.
 
 **Open items for Will**
@@ -712,5 +712,6 @@ Keep the previous catalogue manifest available. If a reviewed field is wrong, su
 2. Confirm the official names after their sources are cited and approve the proposed title format of maker, official name and reference number, with the distinguishing feature shown beside it.
 3. Approve or revise the proposed 30 calendar day freshness limit and confirm who will review source claims and price changes.
 4. Confirm the outcome of design review and whether a restricted shared preview is needed, who should have access and how long it should be retained.
+5. Approve the proper title for reference 6239. The maker’s servicing list supports “Rolex Cosmograph 6239”. The auction model name supports “Rolex Cosmograph Daytona 6239”.
 
 Implementation starts only after Will approves in his own words. Nothing merges until that approval is given.
