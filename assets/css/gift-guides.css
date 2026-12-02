@@ -12,7 +12,7 @@
 .gift-hero h1 {
   margin: 0;
   color: inherit;
-  font: 400 clamp(2.75rem, 7vw, 5.75rem)/1 var(--display);
+  font: 400 clamp(2.75rem, 7vw, 5.75rem)/1.05 var(--display);
   letter-spacing: -.045em;
 }
 
@@ -25,24 +25,36 @@
   text-transform: uppercase;
 }
 
-.gift-hero nav { display: flex; flex-wrap: wrap; gap: .6rem; }
+.gift-hero nav,
+.gift-handles { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+
+.page-gift-guides main a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+.page-gift-guides main a:focus-visible,
+.gift-video iframe:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
 .gift-hero nav a {
-  padding: .65rem .9rem;
+  padding: .55rem .8rem;
   border: 1px solid var(--gold);
   color: var(--gold);
-  font: 600 .9rem/1.4 var(--sans);
+  font: 600 1rem/1.4 var(--sans);
   text-decoration: none;
 }
 
 .gift-hero nav a:hover { color: var(--charcoal); background: var(--gold); }
-
-.page-gift-guides .disclosure {
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  font-size: .9rem;
-}
+.gift-hero nav a:focus-visible,
+.gift-video iframe:focus-visible { outline-color: var(--gold); }
 
 .gift-section { margin-block: 0 clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 6rem; }
-.gift-section:last-of-type { margin-bottom: 0; }
 .gift-section h2 {
   margin: 0 0 1rem;
   padding-bottom: .65rem;
@@ -51,17 +63,13 @@
   font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--display);
 }
 
-.gift-section-grid { display: grid; align-items: start; gap: 1rem; }
 .gift-video {
-  display: grid;
-  place-items: center;
+  max-width: 48rem;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--gold);
-  background: var(--smoke);
-  color: var(--ivory);
+  background: var(--charcoal);
 }
-.gift-section-grid:not(.gift-section-grid-with-cards) .gift-video { width: 100%; max-width: 48rem; }
-.gift-video p { margin: 1rem; text-align: center; font: 600 1rem/1.5 var(--sans); }
+
 .gift-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .gift-cards {
@@ -83,35 +91,28 @@
 }
 
 .gift-card figure { margin: 0; background: var(--smoke); color: var(--ivory); }
-.gift-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  object-position: center;
-}
-.gift-card figcaption { padding: .4rem .75rem; text-align: center; font: .875rem/1.4 var(--sans); }
-.gift-card-copy { display: flex; flex: 1; flex-direction: column; padding: 1rem; }
+.gift-card img { display: block; width: 100%; height: auto; }
+.gift-card figcaption { padding: .4rem .75rem; text-align: center; font: .9rem/1.4 var(--sans); }
+.gift-card-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(1rem, 2vw, 1.5rem); }
 .gift-card-copy p { margin: 0; }
-.gift-card-copy .gift-brand { font: 600 .9rem/1.4 var(--sans); }
-.gift-card h3 { margin: .2rem 0 .65rem; color: var(--ink); font: 500 1.55rem/1.15 var(--display); }
-.gift-price { display: flex; flex-wrap: wrap; gap: .125rem .6rem; align-items: baseline; font: 1rem/1.5 var(--sans); }
-.gift-price span { color: var(--muted); font-size: .875rem; }
+.gift-card h3 { margin: 0 0 .55rem; color: var(--ink); font: 500 clamp(1.55rem, 2.4vw, 2rem)/1.18 var(--display); }
+.gift-reference, .gift-checked { color: var(--muted); font: 1rem/1.5 var(--sans); }
+.gift-card-copy .gift-price { margin: .65rem 0 .1rem; font: 1.2rem/1.4 var(--sans); }
+.gift-card-copy .gift-note { margin-block: .85rem; font-size: 1.125rem; line-height: 1.5; }
 .gift-card-copy .gift-card-links {
   display: flex;
   flex-wrap: wrap;
-  gap: .2rem 1rem;
+  gap: 0 1.1rem;
   margin-top: auto;
-  padding-top: .65rem;
-  font: 600 .9rem/1.5 var(--sans);
+  font: 1rem/1.5 var(--sans);
 }
-.gift-card-links a { display: flex; align-items: center; min-height: 44px; }
+
+.gift-reading ul, .gift-checklist ul { padding-left: 1.3rem; }
+.gift-checklist li + li { margin-top: .5rem; }
+.gift-straps { margin-bottom: 1rem; }
+.gift-handles { padding: 0; margin: 0; list-style: none; font: 1rem/1.5 var(--sans); }
+.gift-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (min-width: 650px) {
   .gift-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 930px) {
-  .gift-section-grid-with-cards { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
