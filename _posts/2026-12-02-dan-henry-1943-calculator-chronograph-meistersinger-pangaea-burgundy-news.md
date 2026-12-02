@@ -3,7 +3,7 @@ layout: post
 title: "Dan Henry 1943 Calculator Chronograph Brings a Slide Rule Bezel From $380 USD, Plus MeisterSinger's Burgundy Pangaea"
 seo_title: "Dan Henry 1943 Calculator Chronograph Price and Specs, MeisterSinger Pangaea Burgundy"
 description: "Dan Henry's new 1943 Calculator Chronograph puts a working slide rule bezel on a 41 mm steel chronograph for $380 USD (Seiko VK63 meca quartz) or $1,280 USD (Seiko NE88 automatic, 250 per dial). Plus MeisterSinger's burgundy Edition Pangaea 2026 single hand watch, 50 pieces each, about $2,934 USD (EUR 2,690)."
-date: 2026-12-02 08:25:00 -0500
+date: 2026-12-02 08:15:00 -0500
 category_label: News
 cluster: news
 tags: [news, dan henry, 1943 calculator chronograph, slide rule, pilot chronograph, seiko ne88, seiko vk63, meca quartz, micro brand, affordable watch, meistersinger, pangaea, single hand watch, sellita sw261, limited edition]

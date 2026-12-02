@@ -1222,5 +1222,5 @@ Window checked: ~2026-12-01 12:30 PM ET through ~2026-12-01 6:25 PM ET. Publishe
 | 2026-12-02 | Hodinkee, W&W, Deployant, Teddy no new in window; WatchPro RSS 403; X search_news returned nothing | RSS, X | Note |
 | 2026-12-02 | Follow ups still open: Anoma A2 Dec 3 (T+T Dec 6), Tusenö preorder Dec 3, Campanola Y520 Japan sale Dec 3, Baltic deliveries Dec 3, J.Crew x Timex timex.com price Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 (incl UJ Ref 2 lot 57), Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Dec 17 Swiss exports, plus prior open items; new: Dan Henry 1943 automatic sell through, MeisterSinger Pangaea US price | Prior | none closed |
 
-Window checked: ~2026-12-01 6:25 PM ET through ~2026-12-02 8:30 AM ET. Published: dan-henry-1943-calculator-chronograph-meistersinger-pangaea-burgundy-news (8:25 AM ET).
+Window checked: ~2026-12-01 6:25 PM ET through ~2026-12-02 8:30 AM ET. Published: dan-henry-1943-calculator-chronograph-meistersinger-pangaea-burgundy-news (8:15 AM ET).
 
