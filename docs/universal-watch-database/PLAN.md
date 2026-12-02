@@ -5,9 +5,34 @@ sitemap: false
 
 # Universal Watch Database
 
-Phase 0 · Discovery and implementation plan · November 30, 2026
+## Section 30 deliverable map
 
-**Review status.** This draft covers the coordination note and the repository evidence available for review. The full Executive Product Development Directive and its Section 30 checklist were not included in that note. The numbered topics below are proposed planning topics. Mapping and checking the 20 official deliverables requires the directive itself. HYAN reviews and reports to Will. Implementation starts only after Will approves. ChatGPT owns visual design.
+| Deliverable number and exact title | Where it is answered | Status |
+| --- | --- | --- |
+| 1. Complete audit of the existing Collector Vault and relevant website data. | [2. Audit scope and baseline](#2-audit-scope-and-baseline) | Complete |
+| 2. Proposed universal watch database schema. | [5. Versioned schema](#5-versioned-schema) · [9. Complete example records](#9-complete-example-records) | Complete |
+| 3. Modern and vintage reference architecture. | [Modern and vintage references](#modern-and-vintage-references) | Complete |
+| 4. Historical production generation architecture. | [Historical production generations](#historical-production-generations) · [9. Complete example records](#9-complete-example-records) | Complete |
+| 5. Factory configuration and nickname architecture. | [4. Identity and keys](#4-identity-and-keys) · [7. Nickname decisions](#7-nickname-decisions) | Complete |
+| 6. Vintage originality and condition architecture. | [Vintage originality and condition](#vintage-originality-and-condition) | Complete |
+| 7. Universal search architecture. | [13. Universal search interaction](#13-universal-search-interaction) · [12. Static delivery and load plan](#12-static-delivery-and-load-plan) | Complete |
+| 8. Progressive watch selection architecture. | [Progressive watch selection](#progressive-watch-selection) | Complete |
+| 9. Proposed guided vintage identification experience. | [Guided vintage identification](#guided-vintage-identification) | Complete |
+| 10. Initial verified modern and vintage catalog development plan. | [10. First verified seed coverage](#10-first-verified-seed-coverage) | Open. The seed and review plan is specified. US browser price checks, vintage evidence and image rights remain pending. |
+| 11. Historical manufacturer coverage plan. | [Historical manufacturer coverage](#historical-manufacturer-coverage) | Complete |
+| 12. Data sourcing and licensing strategy. | [6. Evidence rules](#6-evidence-rules) · [Data sourcing and licensing](#data-sourcing-and-licensing) | Complete |
+| 13. Database research team workflow. | [Database research team workflow](#database-research-team-workflow) | Complete |
+| 14. Existing collection migration strategy. | [16. Vault compatibility and privacy](#16-vault-compatibility-and-privacy) | Complete |
+| 15. Mobile user experience proposal. | [14. Mobile wireframe for design review](#14-mobile-wireframe-for-design-review) | Complete |
+| 16. Image asset and licensing strategy. | [11. Images and protected assets](#11-images-and-protected-assets) | Complete |
+| 17. Data validation and automated testing strategy. | [17. Permanent accuracy gate](#17-permanent-accuracy-gate) | Complete |
+| 18. Performance and scalability assessment. | [12. Static delivery and load plan](#12-static-delivery-and-load-plan) | Complete |
+| 19. Implementation phases and technical dependencies. | [18. Implementation order and validation](#18-implementation-order-and-validation) | Complete |
+| 20. Preview deployment plan. | [Preview deployment plan](#preview-deployment-plan) | Complete |
+
+This plan covers the existing site, the proposed catalogue and watch identification experience, how to collect and verify evidence, and how to test and review the work before implementation. Complete means the plan answers the deliverable. Open evidence and review decisions are listed at the end.
+
+Phase 0 · Discovery and implementation plan · Updated December 2, 2026
 
 ## 1. Purpose and boundaries
 
@@ -41,20 +66,46 @@ Model family groups references. A reference combines the maker and the maker’s
 
 User entered text and identification confidence belong to private records. For an unidentified item, use a private ID and an optional search lead. Avoid assigning it a public reference or attaching a price, image, or claim of authenticity based on appearance.
 
+### Modern and vintage references
+
+A modern reference can have multiple maker product codes by bracelet, dial, or territory. Index both the base reference and each full code. Keep the maker spelling, punctuation and variant suffix in the display value. Put market availability and price on the exact configuration. An unrecognized variant can remain a lead without borrowing the specifications of a known variant.
+
+A vintage reference can have multiple periods and factory options and may lack a unique code for each. Assign a configuration ID only to a supported factory combination. Link catalogued specimens separately. Store a marking as observed, including where it was read, and keep alternate transcriptions as separate claims. A specimen with a replaced part can still help identify a reference, but does not establish a factory configuration. Keep unidentified watches in the private register until the owner confirms a supported match.
+
+### Historical production generations
+
+Each generation has an assigned period ID, parent reference, supported configuration links and evidence fields for start, end and precision. Leave either boundary unknown if the source only gives a specimen date. Keep overlapping date estimates and disputed transitions as leads. Record an approximate year as approximate, without converting it to a January date. Publish only date ranges supported at the factory or generation level. An observed manufacture, sale or catalogue date belongs to its own specimen and event type.
+
+### Vintage originality and condition
+
+Separate the factory specification, the observed specimen and any assessment. A specimen assessment records the component, what was observed, who assessed it, when, which evidence supports it, and what remains unknown. Track the dial, hands, bezel, movement, case and bracelet separately. Use plain states such as Originality not assessed, Documented original, Documented replacement, and Conflicting evidence. Documented original requires evidence that the part was originally fitted to that specimen. Matching a period specification only supports Period consistent.
+
+Describe wear, damage or restoration as observations with a date and source. Do not transfer an auction description into a site assessment or aggregate component observations into an authenticity verdict. Owner observations and photos remain private. Do not give a condition grade, authentication or valuation when the evidence is incomplete.
+
 ## 5. Versioned schema
 
 Use a manifest with `schema_version`, `catalog_version`, a UTC publication timestamp, file paths, content hashes and byte sizes. Increase the schema major version for incompatible changes and give a visible fallback for unsupported versions. Publish the manifest last after validating every file. Keep the preceding catalogue release available for rollback.
 
-The example records below use a compact field representation of `[status, value, source_ids]`. The production representation can use named properties `status`, `value` and `source_ids`. `verified` means the cited source supports the stated fact at the stated scope. `unknown` means no value is asserted. `needs_source` is a review lead and must never appear as a verified specification. `PLAN` marks proposed system identifiers or policy, never a manufacturer claim. An observation or date range in one field is treated as a single claim. Exact date, approximate year, and observed delivery are different kinds of evidence.
+The examples use `[status, value, source_ids]`. The production representation can use named properties `status`, `value` and `source_ids`. Use a separate field for each independently reviewed claim.
+
+| Status | Meaning |
+| --- | --- |
+| `verified` | A cited source supports the claim at the stated scope, such as one configuration, market, dated price or specimen event. |
+| `editorial_approved` | Will approved a nickname binding or lifecycle label. It can govern search or display but carries no manufacturer assurance. |
+| `assigned` | The catalogue assigns an identifier, schema version, record type or internal publication state. `PLAN` records its system origin. |
+| `unknown` | No value is asserted. |
+| `needs_source` | The value or its scope still needs supporting evidence. Keep it out of verified specifications and exact price matches. |
 
 | Record | Required fields |
 | --- | --- |
-| Watch entry | Entry type, identity and family, maker reference, configurations, generations, publication state, and optional editorial paths. |
-| Configuration | Configuration ID, maker product code, bracelet, bezel, dial, movement, case size, lifecycle and market, production coverage, aliases, images and prices. Unknown fields stay explicit. |
-| Source | ID, public URL or controlled reference, publisher, evidence type, date reviewed, permissions for reuse, scope, notes on conflicts, and review decision. |
-| Price observation | Configuration ID, type, market, ISO currency, integer minor units, date checked or observed, source, and verified state. Distinguish manufacturer list price, explicit MSRP and historical observations. |
-| Asset | Configuration ID, exact maker evidence, local path, credit, permission evidence, alt text and review state. A family image remains an editorial asset. |
-| Alias | Normalized text, original text, explicit configuration ID, evidence and review state. An ambiguous phrase is a prompt to choose among individually checked configurations, with no direct price card. |
+| Watch entry | Assigned ID and entry type, identity and family, maker reference, optional product or model names as printed, configurations, generations, publication state, and optional editorial paths. |
+| Configuration | Assigned ID and parent reference, maker product code or reference as printed, optional alternative code with its own evidence status, bracelet, bezel, dial, movement, case size, lifecycle and market, production coverage, aliases, images and prices. Unknown fields stay explicit. |
+| Production generation | Assigned period ID, parent reference, supported configurations, start and end with precision and evidence for each, and linked specimen events. |
+| Specimen and assessment | Assigned specimen ID, optional configuration, exact markings, type and scope of each dated event, observed component and condition, originality assessment, assessor, evidence and date. Separate a reported manufacture date from a `specimen_sale`. |
+| Source | Assigned ID, public URL or controlled reference, publisher, evidence type, exact date last read, reviewer, permissions for reuse, scope, notes on conflicts, and review decision. |
+| Price observation | Configuration ID, type, market, ISO currency, integer minor units, date checked or observed, source, and evidence status. Distinguish manufacturer list price, explicit MSRP and historical observations. |
+| Asset | Configuration ID, exact maker evidence, local path, credit, rights holder, allowed use, permission evidence, expiry if any, alt text and review state. A family image remains an editorial asset. |
+| Alias | Normalized text, original text, explicit configuration ID, evidence and review state. Use `editorial_approved` when Will sets the binding. An ambiguous phrase is a prompt to choose among individually checked configurations, with no direct price card. |
 | Fit or article association | Existing tool or post ID and URL, relationship type, supported reference or configuration, evidence, and review state. |
 
 ## 6. Evidence rules
@@ -63,12 +114,27 @@ Use official brand pages and brand documents for current configuration and price
 
 Keep exact market and currency on every price. Display the maker list price label if the source shows a price without naming it MSRP. Only an explicitly sourced MSRP can use that label. When a listing is unavailable, expired or no longer applies to the configuration, suppress the current price. Never derive a current value from an auction result or from a family member. History groups observations by exact configuration and comparable market, currency and observation type. Keep the existing minimum of three dated observations before showing a history chart. A bare reference with multiple prices may show configuration choices, with a price shown only alongside the matching configuration. No quote is an offer or inventory status.
 
+The Rolex US product pages R1 and R2, the four Rolex US product pages for Starbucks, Sprite, Root Beer and Bruce Wayne, the Rolex US GMT collection page, the Rolex newsroom brochure R3, Casio C1 and C2, and the Swatch Group maker page O3 were last read on December 2, 2026. This source read leaves the November 30, 2026 example price check dates intact. The plan cites no direct Omega maker page and records no successful read date for one. Rolex.com and Omega pages return access blocks to automated tools in some sessions. A person using a US browser must recheck every live price page before any price card goes live. Stop when access is blocked and never obtain material by getting around a block.
+
+### Data sourcing and licensing
+
+Start with maker product pages, official catalogues and technical documents. Use a primary auction lot or a reported manufacturer archive extract to establish the lot's own evidence. A Journal article or collector report can suggest a source to review. Verify each claim against its scope and retain disagreements without choosing a winner when the evidence is insufficient. Only human reviewed, attributable source evidence can make a specification `verified`.
+
+For each source, log the canonical URL, publisher, read date, reviewer, exact claim and territory, and whether text, images or other media may be reused. A source can support reporting a fact while granting no permission to reproduce its text, records or images. Write factual summaries in your own words. Store only permitted excerpts and document any terms, expiry, credit and takedown contact. Unclear or blocked sources stay in the review queue. Do not scrape restricted sites, acquire material by circumventing access restrictions, or use commercial price feeds.
+
+### Database research team workflow
+
+1. A researcher records a candidate, identifies the exact reference and configuration, attaches scoped evidence, and records what is still unknown.
+2. A second reviewer checks the source against the claim, territory, and exact configuration. The reviewer checks rights separately and flags conflicting evidence for resolution. Keep the original claim and correction in the review history.
+3. The catalogue maintainer prepares the small data change, records who reviewed it and when, and checks the generated search index, card and fixture output. A record without required evidence stays in the queue.
+4. Will resolves editorial nickname or lifecycle decisions. The maintainer records approved changes with the release and can withdraw an individual claim without removing the underlying reference.
+
 ## 7. Nickname decisions
 
 | Query | Required exact result or review behavior | Evidence and limits |
 | --- | --- | --- |
-| Coke | Rolex 16710 with red and black bezel. Historical coverage only. | [Documented Coke lot](https://www.sothebys.com/en/buy/auction/2023/fine-watches-10/gmt-master-ii-coke-reference-16710-a-stainless) |
-| Pepsi | Rolex 16710 with red and blue bezel. Historical coverage only. Steel 126710BLRO is discontinued from the US catalogue under the directive. Neither it nor a current watch appears as the price result for Pepsi. | [Documented Pepsi lot](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual) · [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) |
+| Coke | Rolex 16710 with red and black bezel. Historical coverage only. | R4, the Sotheby’s 2024 lot for a circa 1995 specimen. |
+| Pepsi | Rolex 16710 with red and blue bezel. Historical coverage only. Will’s approved lifecycle label for steel 126710BLRO is discontinued in the US. Neither it nor a current watch appears as the price result for Pepsi. | [Documented Pepsi lot](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual) · [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) |
 | Batman | 126710BLNR Oyster, product `m126710blnr-0003`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003) |
 | Batgirl | 126710BLNR Jubilee, product `m126710blnr-0002`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002) |
 | Hulk | 116610LV with green bezel and green dial. Discontinued. No current price. | [Documented Hulk lot](https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-116610lv-submariner-hulk-a-stainless) |
@@ -79,7 +145,7 @@ Keep exact market and currency on every price. Display the maker list price labe
 | Root Beer | 126711CHNR with brown and black bezel and Oyster bracelet, product `m126711chnr-0002`. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002) |
 | Bruce Wayne | 126710GRNR with grey and black bezel, with `m126710grnr-0004` Oyster as the first checked configuration. Resolve any specified bracelet separately. | [Exact Rolex US page](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004) |
 
-Collector names express search intent. They are not official Rolex labels. Normalize case, accents, and separator punctuation for matching without replacing the original reference string. If an explicit bracelet, bezel, date or reference conflicts with a nickname, offer a choice or no exact result. Rolex has no current Coke in the US catalogue. A query for Coke shows only historical 16710 coverage. Keep broad terms such as Speedy, PRX and Black Bay 58 useful as text queries that can list verified configurations, without mapping those terms to a single one by assumption.
+Will’s nickname bindings in this table, and any historical or discontinued labels assigned by Will, are `editorial_approved`. The cited sources verify only the configuration, specimen or other fact they support. Collector names express search intent and are distinct from official Rolex labels. Normalize case, accents, and separator punctuation for matching without replacing the original reference string. If an explicit bracelet, bezel, date or reference conflicts with a nickname, offer a choice or no exact result. Will approved historical coverage only for Coke. A query for Coke shows only historical 16710 coverage. Keep broad terms such as Speedy, PRX and Black Bay 58 useful as text queries that can list verified configurations, without mapping those terms to a single one by assumption.
 
 ## 8. Source register for the examples
 
@@ -88,22 +154,22 @@ Collector names express search intent. They are not official Rolex labels. Norma
 | R1 | [Rolex US Oyster 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003), exact watch and bracelet, USD list price checked November 30, 2026. |
 | R2 | [Rolex US Jubilee 126710BLNR](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002), exact watch and bracelet, USD list price checked November 30, 2026. The page’s title uses Oyster as a case designation. Its bracelet specification says Jubilee. |
 | R3 | [Rolex GMT history brochure](https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36), family timeline context. Exact 16710 configuration boundary dates still need scoped factory evidence. |
-| R4 | [Sotheby’s Coke 16710 circa 1995](https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet), documented specimen and the three bezel choices in the catalogue. |
+| R4 | [Sotheby’s Coke 16710 circa 1995](https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet), 2024 auction lot for a circa 1995 specimen and the three bezel choices listed in the catalogue. |
 | R5 | [Sotheby’s Pepsi 16710 circa 2002](https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual), documented specimen. |
 | R6 | [Sotheby’s 16710 circa 2006](https://www.sothebys.com/en/buy/auction/2023/fine-watches-7/gmt-master-ii-reference-16710-a-stainless-steel), later specimen and plain black as a listed bezel choice. |
 | R7 | [Sotheby’s 16710 with calibre 3186](https://www.sothebys.com/en/buy/auction/2026/fine-watches-pf2660/gmt-master-ii-pepsi-reference-16710-montre), catalogue reports the 1989 introduction and records a later movement example. The full transition dates need more evidence. |
 | O1 | [Phillips 145.022 68](https://www.phillips.com/detail/omega/132534), identifies the transitional steel specimen and reports the 1968 to early 1969 period. |
-| O2 | [Phillips 145.022 69 with archive extract](https://www.phillips.com/detail/omega/CH080221/209), documents the variant and reports delivery in August 1970 for that specimen. |
+| O2 | [Phillips 145.022 69 with Omega archive extract](https://www.phillips.com/detail/omega/CH080221/209). The reference field prints `145.022-69`. The essay prints `145.022-69ST`, whose scope as a maker code still needs a source. The lot details report that the extract records the sale of this specimen in the Virgin Islands on August 26, 1970. |
 | O3 | [Swatch Group Speedmaster anniversary material](https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary), manufacturer group context for a gold BA 145.022. Steel production bounds require their own evidence. |
-| O4 | [Christie’s 1954 Seamaster with Omega extract](https://www.christies.com/en/lot/lot-5892866), evidence a Seamaster existed in the decade. Its 2576 reference belongs to that specimen alone. |
-| C1 | [Casio US F-91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), exact US product and design identity. |
-| C2 | [Casio US best sellers](https://www.casio.com/us/watches/best-sellers/), the same F-91W-1 at $29.95 as a listed US price, checked November 30, 2026. |
+| O4 | [Christie’s 1954 Omega Seamaster reference 2576 in an 18K white gold case](https://www.christies.com/en/lot/lot-5892866). Christie’s reports an Omega archive extract documenting manufacture of this specimen on April 7, 1954 and its subsequent delivery to Cuba. The extract applies to the lot specimen. |
+| C1 | [Casio US F-91W-1](https://www.casio.com/us/watches/casio/product.F-91W-1/), exact US product and design identity. Its US listing showed $29.95 on December 2, 2026. |
+| C2 | [Casio US best sellers](https://www.casio.com/us/watches/best-sellers/), source recorded for the November 30, 2026 US list price of $29.95. The December 2, 2026 read found the price on C1. |
 | J1 | [Journal 16710 guide](../../_posts/2026-11-02-rolex-gmt-master-ii-16710-buyers-guide.md), a lead for the final transition dates. |
 | J2 | [Journal 145.022 guide](../../_posts/2026-11-17-omega-speedmaster-145-022-buyers-guide.md), a lead for the later caseback markings and generation details. |
-| W | Will’s coordination note, authoritative for the required nickname mappings and the Phase One scope. |
-| PLAN | Proposed catalogue identifiers and presentation policy. |
+| W | Will’s editorial decisions on nickname bindings and lifecycle labels, and his direction on Phase One scope. |
+| PLAN | Catalogue assignments and proposed presentation policy. |
 
-No catalogue photos are approved by this planning document. Historical catalogue images and manufacturer artwork may have different reuse terms. Record permission separately from identity evidence. Do not obtain restricted material by bypassing a block. The Omega brand site was access restricted during this audit, so the plan uses the parent group, public primary auction records and any described archive extract only within its stated scope.
+No catalogue photos are approved by this planning document. Historical catalogue images and manufacturer artwork may have different reuse terms. Record permission separately from identity evidence. The Omega examples use the parent group, public primary auction records and any described archive extract only within its stated scope.
 
 ## 9. Complete example records
 
@@ -111,14 +177,14 @@ These examples are review material. Fields marked `needs_source` stay out of ver
 
 ```yaml
 examples:
-  - schema_version: ["verified", 1, ["PLAN"]]
-    id: ["verified", "rolex-126710blnr", ["PLAN"]]
-    entry_type: ["verified", "reference", ["PLAN"]]
+  - schema_version: ["assigned", 1, ["PLAN"]]
+    id: ["assigned", "rolex-126710blnr", ["PLAN"]]
+    entry_type: ["assigned", "reference", ["PLAN"]]
     maker: ["verified", "Rolex", ["R1", "R2"]]
     family: ["verified", "GMT Master II", ["R1", "R2"]]
     reference: ["verified", "126710BLNR", ["R1", "R2"]]
     configurations:
-      - id: ["verified", "rolex-126710blnr-oyster", ["PLAN"]]
+      - id: ["assigned", "rolex-126710blnr-oyster", ["PLAN"]]
         maker_product_code: ["verified", "m126710blnr-0003", ["R1"]]
         bracelet: ["verified", "Oyster", ["R1"]]
         bezel: ["verified", "Blue and black ceramic", ["R1"]]
@@ -128,10 +194,10 @@ examples:
         lifecycle: ["verified", "current", ["R1"]]
         market: ["verified", "US", ["R1"]]
         production_coverage: ["unknown", null, []]
-        aliases: ["verified", ["Batman"], ["W", "R1"]]
+        aliases: ["editorial_approved", ["Batman"], ["W", "R1"]]
         image: ["needs_source", null, ["R1"]]
         price: ["verified", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 1180000, "checked_on": "2026-11-30"}, ["R1"]]
-      - id: ["verified", "rolex-126710blnr-jubilee", ["PLAN"]]
+      - id: ["assigned", "rolex-126710blnr-jubilee", ["PLAN"]]
         maker_product_code: ["verified", "m126710blnr-0002", ["R2"]]
         bracelet: ["verified", "Jubilee", ["R2"]]
         bezel: ["verified", "Blue and black ceramic", ["R2"]]
@@ -141,104 +207,106 @@ examples:
         lifecycle: ["verified", "current", ["R2"]]
         market: ["verified", "US", ["R2"]]
         production_coverage: ["unknown", null, []]
-        aliases: ["verified", ["Batgirl"], ["W", "R2"]]
+        aliases: ["editorial_approved", ["Batgirl"], ["W", "R2"]]
         image: ["needs_source", null, ["R2"]]
         price: ["verified", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 1200000, "checked_on": "2026-11-30"}, ["R2"]]
-    generations: ["verified", [], ["PLAN"]]
-    publication: ["verified", "seed_after_approval", ["PLAN"]]
-    article_paths: ["verified", ["/rolex-gmt-master-ii-16710-buyers-guide/"], ["PLAN"]]
-  - schema_version: ["verified", 1, ["PLAN"]]
-    id: ["verified", "rolex-16710", ["PLAN"]]
-    entry_type: ["verified", "reference", ["PLAN"]]
+    generations: ["assigned", [], ["PLAN"]]
+    publication: ["assigned", "seed_after_approval", ["PLAN"]]
+    article_paths: ["assigned", ["/rolex-gmt-master-ii-16710-buyers-guide/"], ["PLAN"]]
+  - schema_version: ["assigned", 1, ["PLAN"]]
+    id: ["assigned", "rolex-16710", ["PLAN"]]
+    entry_type: ["assigned", "reference", ["PLAN"]]
     maker: ["verified", "Rolex", ["R4", "R5", "R6"]]
     family: ["verified", "GMT Master II", ["R4", "R5", "R6"]]
     reference: ["verified", "16710", ["R4", "R5", "R6"]]
     configurations:
-      - id: ["verified", "rolex-16710-red-black", ["PLAN"]]
+      - id: ["assigned", "rolex-16710-red-black", ["PLAN"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
         bezel: ["verified", "Red and black", ["R4"]]
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["verified", "discontinued", ["W"]]
+        lifecycle: ["editorial_approved", "discontinued", ["W"]]
         market: ["unknown", null, []]
         production_coverage: ["verified", {"specimen_year": 1995, "precision": "circa"}, ["R4"]]
-        aliases: ["verified", ["Coke"], ["W", "R4"]]
+        aliases: ["editorial_approved", ["Coke"], ["W", "R4"]]
         image: ["needs_source", null, ["R4"]]
         price: ["unknown", null, []]
-      - id: ["verified", "rolex-16710-red-blue", ["PLAN"]]
+      - id: ["assigned", "rolex-16710-red-blue", ["PLAN"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
         bezel: ["verified", "Red and blue", ["R5"]]
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["verified", "discontinued", ["W"]]
+        lifecycle: ["editorial_approved", "discontinued", ["W"]]
         market: ["unknown", null, []]
         production_coverage: ["verified", {"specimen_year": 2002, "precision": "circa"}, ["R5"]]
-        aliases: ["verified", ["Pepsi"], ["W", "R5"]]
+        aliases: ["editorial_approved", ["Pepsi"], ["W", "R5"]]
         image: ["needs_source", null, ["R5"]]
         price: ["unknown", null, []]
-      - id: ["verified", "rolex-16710-black", ["PLAN"]]
+      - id: ["assigned", "rolex-16710-black", ["PLAN"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
         bezel: ["verified", "Plain black option", ["R4", "R6"]]
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["verified", "discontinued", ["W"]]
+        lifecycle: ["editorial_approved", "discontinued", ["W"]]
         market: ["unknown", null, []]
         production_coverage: ["unknown", null, []]
-        aliases: ["verified", [], ["PLAN"]]
+        aliases: ["assigned", [], ["PLAN"]]
         image: ["needs_source", null, ["R6"]]
         price: ["unknown", null, []]
     generations:
-      - period_id: ["verified", "16710-introduction", ["PLAN"]]
+      - period_id: ["assigned", "16710-introduction", ["PLAN"]]
         proposed_years: ["needs_source", {"start": 1989, "end": null}, ["R3", "R7"]]
         observed_evidence: ["verified", "Catalogue reports introduction in 1989", ["R7"]]
-      - period_id: ["verified", "16710-earlier-and-middle-samples", ["PLAN"]]
+      - period_id: ["assigned", "16710-earlier-and-middle-samples", ["PLAN"]]
         proposed_years: ["unknown", null, []]
         observed_evidence: ["verified", {"sample_years": [1995, 2002], "precision": "circa"}, ["R4", "R5"]]
-      - period_id: ["verified", "16710-final-transition", ["PLAN"]]
+      - period_id: ["assigned", "16710-final-transition", ["PLAN"]]
         proposed_years: ["needs_source", {"start": 2007, "end": 2008}, ["J1"]]
         observed_evidence: ["verified", "Catalogue documents a circa 2006 specimen and a separate later movement example", ["R6", "R7"]]
-    publication: ["verified", "seed_verified_identity_only", ["PLAN"]]
-    article_paths: ["verified", ["/rolex-gmt-master-ii-16710-buyers-guide/"], ["PLAN"]]
-  - schema_version: ["verified", 1, ["PLAN"]]
-    id: ["verified", "omega-st-145022", ["PLAN"]]
-    entry_type: ["verified", "reference", ["PLAN"]]
+    publication: ["assigned", "seed_verified_identity_only", ["PLAN"]]
+    article_paths: ["assigned", ["/rolex-gmt-master-ii-16710-buyers-guide/"], ["PLAN"]]
+  - schema_version: ["assigned", 1, ["PLAN"]]
+    id: ["assigned", "omega-st-145022", ["PLAN"]]
+    entry_type: ["assigned", "reference", ["PLAN"]]
     maker: ["verified", "Omega", ["O1", "O2"]]
-    family: ["verified", "Speedmaster Professional", ["O1", "O2"]]
-    reference: ["verified", "ST 145.022", ["O1", "O2"]]
+    family: ["needs_source", "Speedmaster Professional", ["O1", "O2"]]
+    source_model_name: ["verified", "Speedmaster", ["O1", "O2"]]
+    reference: ["needs_source", "ST 145.022", ["O1", "O2"]]
     configurations:
-      - id: ["verified", "omega-st-145022-68", ["PLAN"]]
+      - id: ["assigned", "omega-st-145022-68", ["PLAN"]]
         maker_product_code: ["verified", "ST 145.022-68", ["O1"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["verified", "vintage", ["W"]]
+        lifecycle: ["editorial_approved", "vintage", ["W"]]
         market: ["unknown", null, []]
         production_coverage: ["needs_source", {"start": 1968, "end": 1969, "end_precision": "early"}, ["O1"]]
         aliases: ["unknown", null, []]
         image: ["needs_source", null, ["O1"]]
         price: ["unknown", null, []]
-      - id: ["verified", "omega-st-145022-69", ["PLAN"]]
-        maker_product_code: ["verified", "ST 145.022-69", ["O2"]]
+      - id: ["assigned", "omega-st-145022-69", ["PLAN"]]
+        maker_product_code: ["verified", "145.022-69", ["O2"]]
+        alternate_product_code: ["needs_source", "145.022-69ST", ["O2"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
         dial: ["unknown", null, []]
         movement: ["unknown", null, []]
         case_diameter_mm: ["unknown", null, []]
-        lifecycle: ["verified", "vintage", ["W"]]
+        lifecycle: ["editorial_approved", "vintage", ["W"]]
         market: ["unknown", null, []]
-        production_coverage: ["verified", {"specimen_delivery": "1970-08-26"}, ["O2"]]
+        production_coverage: ["verified", {"specimen_sale": {"date": "1970-08-26", "place": "Virgin Islands"}}, ["O2"]]
         aliases: ["unknown", null, []]
         image: ["needs_source", null, ["O2"]]
         price: ["unknown", null, []]
-      - id: ["verified", "omega-st-145022-71", ["PLAN"]]
+      - id: ["assigned", "omega-st-145022-71", ["PLAN"]]
         maker_product_code: ["needs_source", "ST 145.022-71", ["J2"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -251,7 +319,7 @@ examples:
         aliases: ["unknown", null, []]
         image: ["needs_source", null, ["J2"]]
         price: ["unknown", null, []]
-      - id: ["verified", "omega-st-145022-74", ["PLAN"]]
+      - id: ["assigned", "omega-st-145022-74", ["PLAN"]]
         maker_product_code: ["needs_source", "ST 145.022-74", ["J2"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -264,7 +332,7 @@ examples:
         aliases: ["unknown", null, []]
         image: ["needs_source", null, ["J2"]]
         price: ["unknown", null, []]
-      - id: ["verified", "omega-st-145022-76", ["PLAN"]]
+      - id: ["assigned", "omega-st-145022-76", ["PLAN"]]
         maker_product_code: ["needs_source", "ST 145.022-76", ["J2"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -277,7 +345,7 @@ examples:
         aliases: ["unknown", null, []]
         image: ["needs_source", null, ["J2"]]
         price: ["unknown", null, []]
-      - id: ["verified", "omega-st-145022-78", ["PLAN"]]
+      - id: ["assigned", "omega-st-145022-78", ["PLAN"]]
         maker_product_code: ["needs_source", "ST 145.022-78", ["J2"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -291,25 +359,25 @@ examples:
         image: ["needs_source", null, ["J2"]]
         price: ["unknown", null, []]
     generations:
-      - period_id: ["verified", "145022-transitional", ["PLAN"]]
+      - period_id: ["assigned", "145022-transitional", ["PLAN"]]
         proposed_years: ["needs_source", {"start": 1968, "end": 1969, "end_precision": "early"}, ["O1"]]
         observed_evidence: ["verified", "Documented steel 68 configuration", ["O1"]]
-      - period_id: ["verified", "145022-69-variants", ["PLAN"]]
+      - period_id: ["assigned", "145022-69-variants", ["PLAN"]]
         proposed_years: ["unknown", null, []]
-        observed_evidence: ["verified", "Archive extract reported for one August 1970 delivery", ["O2"]]
-      - period_id: ["verified", "145022-later-variants", ["PLAN"]]
+        observed_evidence: ["verified", "Archive extract reports sale of one specimen in the Virgin Islands on August 26, 1970", ["O2"]]
+      - period_id: ["assigned", "145022-later-variants", ["PLAN"]]
         proposed_years: ["needs_source", null, ["J2"]]
         observed_evidence: ["needs_source", "71, 74, 76 and 78 markings are research leads", ["J2"]]
-    publication: ["verified", "seed_verified_identity_only", ["PLAN"]]
-    article_paths: ["verified", ["/omega-speedmaster-145-022-buyers-guide/"], ["PLAN"]]
-  - schema_version: ["verified", 1, ["PLAN"]]
-    id: ["verified", "sample-omega-seamaster-unknown", ["PLAN"]]
-    entry_type: ["verified", "private_identification_example", ["PLAN"]]
+    publication: ["assigned", "seed_verified_identity_only", ["PLAN"]]
+    article_paths: ["assigned", ["/omega-speedmaster-145-022-buyers-guide/"], ["PLAN"]]
+  - schema_version: ["assigned", 1, ["PLAN"]]
+    id: ["assigned", "sample-omega-seamaster-unknown", ["PLAN"]]
+    entry_type: ["assigned", "private_identification_example", ["PLAN"]]
     maker: ["needs_source", "Omega", ["W"]]
     family: ["needs_source", "Seamaster", ["W"]]
     reference: ["unknown", null, []]
     configurations:
-      - id: ["verified", "sample-unidentified-configuration", ["PLAN"]]
+      - id: ["assigned", "sample-unidentified-configuration", ["PLAN"]]
         maker_product_code: ["unknown", null, []]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -322,17 +390,17 @@ examples:
         aliases: ["unknown", null, []]
         image: ["unknown", null, []]
         price: ["unknown", null, []]
-    generations: ["verified", [], ["PLAN"]]
-    publication: ["verified", "private_only", ["PLAN"]]
-    article_paths: ["verified", [], ["PLAN"]]
-  - schema_version: ["verified", 1, ["PLAN"]]
-    id: ["verified", "casio-f91w", ["PLAN"]]
-    entry_type: ["verified", "reference", ["PLAN"]]
+    generations: ["assigned", [], ["PLAN"]]
+    publication: ["assigned", "private_only", ["PLAN"]]
+    article_paths: ["assigned", [], ["PLAN"]]
+  - schema_version: ["assigned", 1, ["PLAN"]]
+    id: ["assigned", "casio-f91w", ["PLAN"]]
+    entry_type: ["assigned", "reference", ["PLAN"]]
     maker: ["verified", "Casio", ["C1"]]
     family: ["verified", "F-91W", ["C1"]]
     reference: ["verified", "F-91W-1", ["C1"]]
     configurations:
-      - id: ["verified", "casio-f91w-1", ["PLAN"]]
+      - id: ["assigned", "casio-f91w-1", ["PLAN"]]
         maker_product_code: ["verified", "F-91W-1", ["C1"]]
         bracelet: ["unknown", null, []]
         bezel: ["unknown", null, []]
@@ -342,15 +410,15 @@ examples:
         lifecycle: ["verified", "current", ["C1", "C2"]]
         market: ["verified", "US", ["C1", "C2"]]
         production_coverage: ["unknown", null, []]
-        aliases: ["verified", [], ["PLAN"]]
+        aliases: ["assigned", [], ["PLAN"]]
         image: ["needs_source", null, ["C1"]]
         price: ["verified", {"type": "maker_list_price", "market": "US", "currency": "USD", "amount_minor": 2995, "checked_on": "2026-11-30"}, ["C2"]]
-    generations: ["verified", [], ["PLAN"]]
-    publication: ["verified", "seed_after_approval", ["PLAN"]]
-    article_paths: ["verified", [], ["PLAN"]]
+    generations: ["assigned", [], ["PLAN"]]
+    publication: ["assigned", "seed_after_approval", ["PLAN"]]
+    article_paths: ["assigned", [], ["PLAN"]]
 ```
 
-An unidentified 1950s Seamaster stays a private example. The 1954 reference 2576 in O4 can be a separate public catalogue candidate, but the example never inherits its reference, price or image. For the 16710, the proposed final transition dates are research leads alongside the observed specimens. For the Speedmaster, later suffixes are separate records so each can be reviewed independently.
+An unidentified 1950s Seamaster stays a private example. The 1954 Omega Seamaster reference 2576 in O4, with an 18K white gold case and an Omega archive extract reported by Christie’s, can be a separate public candidate. That lot supplies no reference, case material, price or image for the unidentified example. For the 16710, the proposed final transition dates are research leads alongside the observed specimens. For the Speedmaster, later suffixes are separate records so each can be reviewed independently.
 
 ## 10. First verified seed coverage
 
@@ -363,14 +431,24 @@ A verified historical identity can be released with incomplete generations and n
 | Modern | Casio F-91W-1. Exact digital watch identity and $29.95 maker list price. | C1, C2 |
 | Discontinued | Rolex 16710 Coke, Pepsi and black bezel options. Catalogue evidence supports the options. Factory dates remain pending where specified. | R3 to R7 |
 | Discontinued | Rolex 116610LV Hulk and 16610LV Kermit. Exact historical identities with the green bezel and the appropriate dial. | Primary reference evidence in the nickname decisions table |
-| Historical catalogue status | Steel 126710BLRO stays out of current US price cards. The catalogue and directive establish the current display rule. Its discontinuation date needs manufacturer evidence. | [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) · W |
-| Vintage | Steel Omega Speedmaster Professional 145.022 with documented 68 and 69 configurations. Hold later suffixes in review until their identities and individual facts are sourced. | O1, O2, O3 |
-| Vintage | Documented Omega Seamaster 2576 specimen from 1954 can seed a separately reviewed identity. The general 1950s Seamaster stays a manual example. | O4 |
+| Historical catalogue status | Steel 126710BLRO stays out of current US price cards. The display rule uses Will’s `editorial_approved` lifecycle label. The catalogue is a dated listing snapshot. Its discontinuation date needs manufacturer evidence. | [Rolex US catalogue](https://www.rolex.com/en-us/watches/gmt-master-ii/all-models) · W |
+| Vintage | Steel Omega Speedmaster specimens with documented 68 and 69 references. The wider Speedmaster Professional family label, factory suffix scope and later references remain in review. | O1, O2, O3 |
+| Vintage | The 1954 Omega Seamaster reference 2576 with an 18K white gold case and an Omega archive extract reported by Christie’s can seed a separate specimen record. The unidentified 1950s Seamaster stays a manual example. | O4 |
 | Vintage | Rolex Daytona 6239 with the exotic dial as an explicit historical alias seed. | [Phillips 6239 catalogue](https://www.phillips.com/detail/rolex/218255) |
+
+Admit records field by field. Start with exact identity and maker or specimen evidence, then add supported factory configurations, approved nickname bindings and Journal paths. Add images and current prices only after their separate reviews. Give each record a reviewer, evidence status and next action. A candidate with unresolved identity stays out of published search. A verified specimen can appear without a current price, full production dates or a product image.
+
+### Historical manufacturer coverage
+
+Start the historical queue with the Rolex 16710 and documented earlier Rolex configurations in the seed list, and with the documented Omega Speedmaster and Seamaster specimens listed there. Track coverage by maker, family, reference, approximate era and available evidence. For each maker, look first for dated catalogues, manuals, technical bulletins and archive documentation. Use scoped public primary lot records for known specimens when maker sources are limited.
+
+Add another historical maker only when reviewers identify sources and can describe what those sources cover. Keep distinct entries for earlier maker names and for regional references when the sources distinguish them. Record gaps for missing years, movements, factory combinations, or permitted images. Report those gaps in the review queue instead of assigning estimates. Casio starts in modern coverage. Its earlier generations remain outside this seed until period evidence is reviewed.
 
 ## 11. Images and protected assets
 
-A product card may show an image only if it is cleared and the official maker source identifies that exact configuration. The record includes the credit and reuse evidence. Show a neutral branded placeholder when evidence is missing. Journal article images stay in editorial context.
+A product card may show an image only if it is cleared and the official maker source identifies that exact configuration. Record the rights holder, permission evidence, permitted use, any crop or resize limits, expiry if applicable, required credit and exact configuration ID. Store a local copy only when the terms allow it. Prepare accessible alt text and publish the required credit wherever the image appears. Show a neutral branded placeholder when rights or the exact match are missing. Journal article images stay in editorial context.
+
+A reviewer checks the pictured bracelet, bezel, dial and product code against the evidence before approving the binding. If permission expires or the rights holder withdraws it, remove the catalogue binding and fall back to the placeholder. Preserve the existing protected image folders and source records.
 
 The following files must never stand in for a different configuration: `rolex-submariner.webp`, `rolex-datejust.webp`, `rolex-daytona.webp`, `tissot-prx-40.webp`, and `seiko-5-sports-srpd-lineup.webp`. Family photos, comparisons, and model lineups stay in their documented editorial context. The permanent check must reject reuse outside the documented configuration mapping. Leave the protected image folders and existing image provenance intact.
 
@@ -392,21 +470,33 @@ Measure a cold search at 320px with a throttled phone profile and record bytes, 
 
 ## 13. Universal search interaction
 
-Keep PR #13’s three controls as the proposed Phase One shell. Port the shell into approved work without merging the draft. Replace family aliases with the exact configuration resolver. Rank checked references and exact aliases above ordinary name matches. Typo tolerance can rank suggestions. It cannot identify an exact watch by itself. Show the source and check date alongside a verified price. Label historical records and unknown evidence plainly.
+Keep PR #13’s three controls as the proposed Phase One shell. Port the shell into approved work without merging the draft. Use a small index of maker names, literal references, approved exact nickname pointers and Journal titles. Normalize a copy of the query for lookup while retaining the maker's literal display code. Use the same matching order on the catalogue and in Add a Watch.
+
+Match an explicit maker and full product code first. Then check exact approved aliases and bare references. If a bare reference returns multiple configurations or an alias conflicts with details in the query, ask the visitor to choose. After exact matches, search maker and model text. Use typo tolerance to rank suggestions only. Fetch the detail shard after identifying a candidate or choice, and show source and check date with any verified price. Label historical records and unknown evidence plainly.
 
 Keep Journal articles under their own heading. When no current match exists, show historical entries or ask the visitor to choose a configuration. Do not substitute a current family price. The announced result count distinguishes what was found. Keep explicit submit and clear actions, keyboard navigation and visible focus. Analytics may include aggregate counts without typed text.
 
-## 14. Mobile wireframe for ChatGPT design review
+## 14. Mobile wireframe for design review
 
-**For ChatGPT design review.** This brief describes order, content and interaction. ChatGPT owns visual design and imagery.
+**For design review.** This brief specifies the order of controls, the information shown and how people move through each step.
 
 **Universal search.** Stack Brand, Model number or name, and Search on a phone. If the reference has two bracelets, the results make that choice clear. Batman shows Oyster. Batgirl shows Jubilee. Coke shows historical 16710 coverage and matching articles. An unclear result offers a short explanation, a few tappable choices and a way to clear the search.
+
+### Progressive watch selection
 
 **Add a Watch, step 1.** Start in Collector Vault. Ask for a maker, name or model number. Offer Add manually immediately. The manual form still works when the visitor is offline or has no match.
 
 **Add a Watch, step 2.** Show a few exact matches. Read out the maker, reference and the feature that differs, such as Oyster or Jubilee. Give the visitor an I am not sure choice. Never tell them to open a watch themselves. A vintage Seamaster with no visible reference can be saved as Omega Seamaster with the reference blank.
 
 **Add a Watch, step 3.** Show what will be saved. Purchase amount, dates and notes remain optional and private. Keep Back, Cancel and Save predictable with a keyboard and screen reader. After saving, announce completion and return to the new record.
+
+Keep the form entries while a visitor goes back to change a choice. Show which fields come from a catalogue match and which the visitor entered. Require a confirmation before saving a suggested maker code. Unknown, multiple and unavailable results all keep Add manually reachable. Use single column order on a phone, plainly labelled controls, visible focus and readable text. Keep the form and help available without requiring images.
+
+### Guided vintage identification
+
+Start with what the visitor knows. Begin with an optional maker or name, then ask for visible wording, approximate era and any number they can already see or find in their papers. Invite them to skip a question. Explain where to look without opening a case. A watchmaker can read internal marks if the owner later decides to get help.
+
+Show a few candidates with the specific observation that supports each and the detail that would distinguish it. A visible match gives a possible lead. It does not confirm the factory configuration or originality. If only Omega Seamaster and an estimated decade are known, offer Save without a reference. Keep the entered notes and any owner photos private. Never transfer material, generation, pricing, images or an assessment from a candidate to the saved watch without the required evidence and confirmation.
 
 ## 15. Data migration from PR #13
 
@@ -422,6 +512,8 @@ Leave the Version 2 key, backup format and record IDs unchanged. The validator r
 
 Keep purchases, notes, dates, values, IDs and selections local. Public catalogue lookups use public file names and local matching. Requests, analytics and errors must exclude private text and identifiers. Keep clear and replace confirmations, CSV safety and the calculator handoff. Manual saving and exports remain available independently of catalogue availability.
 
+Before offering matches for existing collections, test restore using a sample Version 2 backup in a separate browser profile. Compare watch count, IDs and fields before and after the lookup. A cancelled or failed lookup leaves the stored record byte for byte intact. After an owner confirms a supported edit, save using the normal Vault path and verify that JSON restore and CSV export still preserve the existing fields. A later schema change would need its own reviewed migration, reversible backup and decision from Will.
+
 ## 17. Permanent accuracy gate
 
 In Phase One, add a Node fixture step to `.github/workflows/pr-checks.yml`. Check both source and compiled catalogue. Run fixtures offline. Review rights and source availability separately. A failure must print the configuration, field and reason. Keep the production workflow intact.
@@ -429,7 +521,7 @@ In Phase One, add a Node fixture step to `.github/workflows/pr-checks.yml`. Chec
 | Fixture | Expected outcome |
 | --- | --- |
 | Coke, Pepsi, Hulk, Kermit and Paul Newman | Exact supported historical records only. Zero current price cards, even if a family tag also matches. |
-| Batman, Batgirl and bare 126710BLNR | Oyster at $11,800 and Jubilee at $12,000 for the dated fixtures. The bare reference offers both choices. |
+| Batman, Batgirl and bare 126710BLNR | Batman resolves only to the Oyster configuration ID. Batgirl resolves only to the Jubilee configuration ID. Assert the displayed amount, currency and check date against each resolved record’s own approved US price observation. The bare reference offers both choices. |
 | Starbucks, Sprite, Root Beer and Bruce Wayne | Exact reference and approved configuration. Unknown bracelet combinations produce a choice or no exact price. |
 | Case, spacing and dash variants | Match for lookup while keeping the maker display code. Coke plus 126710BLNR yields no current match. |
 | Unknown Seamaster, ambiguous alias and typo | Offer a choice or manual entry. A typo cannot identify, price or replace a private entry. |
@@ -437,17 +529,41 @@ In Phase One, add a Node fixture step to `.github/workflows/pr-checks.yml`. Chec
 | Maker list price, withdrawn listing, auction estimate and duplicate ID | No MSRP label for list price. No current cards for withdrawn listings or auction estimates. Reject duplicate IDs. |
 | Old backup, clear, export and privacy | Same key and restorable records. Confirm destructive actions. Keep CSV safe and private data out of requests and events. |
 
+Keep the expected configuration ID for each nickname in the fixture. Load each expected amount and checked date from that configuration’s reviewed source record and compare these with the compiled card. The fixture never stores a second price constant. The dated November 30, 2026 example records supply $11,800 for Batman and $12,000 for Batgirl. For current observations, use a proposed freshness limit of 30 calendar days. Fail if the checked date is missing, is in the future, or is older than 30 UTC calendar days, or if the output amount, currency or check date differs from the source record. Suppress stale current prices on the page even between builds. Run the boundary and stale tests with a fixed date, and check release records against the UTC date of the build.
+
+For a price change, a person with a US browser checks the exact product page, configuration, currency and price label. The reviewer records the evidence, old and new amount, and new checked date. A second reviewer checks the record and its source before the maintainer appends the new observation and regenerates the output. The fixture reads the newly approved observation without a hand edit. Retain the prior observation as dated history. If the source cannot be checked, leave the new amount out and suppress any expired price.
+
 ## 18. Implementation order and validation
 
-After approval, submit data and fixtures first, then the catalogue renderer, then optional Vault assistance. Keep each change independently reviewable and reversible. Run a production equivalent build, Node and browser suites. Include 320, 390, 768 and 1280px widths, keyboard and screen reader review, no horizontal scroll, accessible counts, and checks that private information never leaves the browser. Confirm no regression in search, images, history, Strap Finder, Ownership Calculator or the Vault. Check published URLs and protected paths using the existing workflow.
+1. Phase 0 ends at plan review. Implementation starts only after Will approves.
+2. Phase One starts with the schema, reviewed source records and offline fixtures. It depends on the evidence queue, exact configuration IDs and the existing Jekyll build and Node test setup. Hold any seed field that lacks evidence or rights.
+3. Add the segmented output and catalogue renderer once the compiled records and fixtures agree. Test search, preview output, privacy and performance before proposing Vault assistance.
+4. Offer optional Vault assistance only after the local search works and Version 2 restore, export and manual entry pass. Treat broader historical coverage or a new backup format as separate decisions with their own evidence, cost and compatibility review.
+
+Keep each change independently reviewable and reversible. Run a production equivalent build, Node and browser suites. Include 320, 390, 768 and 1280 px widths, keyboard and screen reader review, no horizontal scroll, accessible counts, and checks that private information never leaves the browser. Confirm no regression in search, images, history, Strap Finder, Ownership Calculator or the Vault. Check published URLs and protected paths using the existing workflow.
+
+### Preview deployment plan
+
+After Will approves implementation, first use a production equivalent Jekyll build served on loopback. Use synthetic collection data in a separate browser profile. Record the commit, catalogue version, fixture results and screenshots. Do not copy an actual collection into the preview.
+
+If Will approves a shared preview, use the built output as a temporary draft PR artifact only if access is limited to the approved reviewers. Verify who can fetch it and for how long. If access cannot be limited, use the local preview with screenshots in the review instead of publishing a shared URL. Leave the production Pages workflow, domain and public URLs untouched. The preview checklist covers search, choice and manual save, stale price suppression, indexing and unchanged URLs. Remove the temporary artifact after review under the agreed retention terms. Keep all implementation PRs as drafts until Will approves in his own words.
 
 ## 19. Rollback and ownership
 
-Keep the previous catalogue manifest available. If a reviewed field is wrong, suppress that particular price, image or alias and preserve the reference, article paths and private watches. Fall back to ordinary search or manual entry if the catalogue or schema is unavailable. Record who reviewed each source and when. HYAN summarizes the findings and review gaps for Will.
+Keep the previous catalogue manifest available. If a reviewed field is wrong, suppress that particular price, image or alias and preserve the reference, article paths and private watches. Fall back to ordinary search or manual entry if the catalogue or schema is unavailable. Record who reviewed each source and when. Include the findings and unresolved evidence in the review for Will.
 
 ## 20. Decisions awaiting review
 
-- Reconcile these planning topics with each entry in the missing Section 30 checklist and any additional permanent rules in Will’s directive.
-- Approve the seed limits, historical current price rule and how ambiguous historical queries present their choices.
-- Obtain factory evidence for pending production boundaries, and approved sources for any example with an image awaiting clearance.
-- Have ChatGPT review the mobile interaction brief. Obtain Will’s approval before implementation.
+**Open evidence**
+
+- A person using a US browser must recheck the exact configuration and current amount on every live price page, including both Rolex 126710BLNR bracelets and Casio. Keep the dates of those human checks with the observations.
+- Seek scoped maker evidence for the 16710 production boundaries, the full Speedmaster Professional family name, the scope of the `145.022-69ST` form, later suffixes and the steel 126710BLRO discontinuation date. Keep the unidentified Seamaster separate from any documented specimen.
+- Obtain documented reuse permission and exact configuration matches before approving product images.
+
+**Open items for Will**
+
+1. Approve the seed limits and the treatment of ambiguous historical queries.
+2. Approve or revise the proposed 30 calendar day freshness limit and confirm who will review source claims and price changes.
+3. Confirm the outcome of design review and whether a restricted shared preview is needed, who should have access and how long it should be retained.
+
+Implementation starts only after Will approves in his own words. Nothing merges until that approval is given.
