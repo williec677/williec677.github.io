@@ -43,6 +43,15 @@ jobs:
         with:
           source: ./pr
           destination: ./pr_site
+      - name: Check catalogue fixtures and payload sizes
+        working-directory: pr
+        run: |
+          node --test _tools/tests/*.test.cjs _catalogue_preview/catalogue.test.mjs
+          output="$(mktemp -d)"
+          trap 'rm -rf "$output"' EXIT
+          node _catalogue_preview/compile.mjs "$output"
+          test ! -e ../pr_site/_catalogue_preview
+          test ! -e ../pr_site/_preview
       - name: Compare and check
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

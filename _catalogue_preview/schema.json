@@ -1,0 +1,14 @@
+{
+  "title": "Watch catalogue identity",
+  "schema_version": 1,
+  "type": "object",
+  "required": ["id", "maker", "official_name", "reference_number"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "maker": { "type": "string", "minLength": 1 },
+    "official_name": { "type": "string", "minLength": 1 },
+    "reference_number": { "type": "string", "minLength": 1 },
+    "maker_product_code": { "type": "string", "minLength": 1 },
+    "distinguishing_feature": { "type": "string", "minLength": 1 }
+  }
+}

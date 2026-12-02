@@ -1,0 +1,94 @@
+import { PROPOSED_PRICE_FRESHNESS_DAYS } from './policy.mjs';
+
+export const normalize = value => String(value ?? '').normalize('NFD')
+  .replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const compact = value => normalize(value).replaceAll(' ', '');
+
+export function titleFor(record) {
+  const base = [record.maker, record.official_name, record.reference_number].join(' ');
+  return record.distinguishing_feature ? base + ', ' + record.distinguishing_feature : base;
+}
+
+export const placeholderFor = record => 'Illustration unavailable for ' + titleFor(record);
+
+function distance(left, right) {
+  let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+  for (let i = 0; i < left.length; i++) {
+    const row = [i + 1];
+    for (let j = 0; j < right.length; j++) {
+      row.push(Math.min(previous[j + 1] + 1, row[j] + 1, previous[j] + Number(left[i] !== right[j])));
+    }
+    previous = row;
+  }
+  return previous.at(-1);
+}
+
+export function findWatches(index, brand, query, options = {}) {
+  const input = normalize(query);
+  const brandKey = normalize(brand);
+  const makers = [...new Set(index.records.map(record => normalize(record.maker)))];
+  const explicit = makers.find(maker => input === maker || input.startsWith(maker + ' '));
+  const key = explicit ? input.slice(explicit.length).trim() : input;
+  const scope = index.records.filter(record =>
+    (!brandKey || normalize(record.maker) === brandKey) &&
+    (!explicit || normalize(record.maker) === explicit));
+  const finish = (records, mode, alias = null) => ({ records, mode, alias });
+  if (!key) return finish(scope, 'browse');
+
+  const code = scope.filter(record => record.maker_product_code && compact(record.maker_product_code) === compact(key));
+  if (code.length) return finish(code, 'exact');
+
+  const alias = index.aliases.find(binding => compact(binding.label) === compact(key));
+  if (alias) return finish(scope.filter(record => record.id === alias.configuration_id), 'exact', alias.label);
+
+  const references = scope.filter(record => [record.reference_number, ...(record.search_variants ?? [])]
+    .some(value => compact(value) === compact(key)));
+  if (references.length) {
+    const ambiguousHistory = references.length > 1 && references.every(record => record.historical);
+    if (ambiguousHistory && options.ambiguousHistoricalQueries !== 'choices') return finish([], 'ambiguous');
+    return finish(references, references.length > 1 ? 'choices' : 'exact');
+  }
+
+  if (/^(?:[a-z]{1,3} )?\d{3,}(?: ?[a-z0-9]+)*$/.test(key)) return finish([], 'none');
+
+  const terms = key.split(' ');
+  const text = record => normalize([record.maker, record.official_name, record.reference_number, record.distinguishing_feature].join(' '));
+  const matches = scope.filter(record => terms.every(term => text(record).includes(term)));
+  if (matches.length) return finish(matches, 'browse');
+
+  if (terms.length !== 1 || key.length <= 4) return finish([], 'none');
+  const suggestions = scope.filter(record => text(record).split(' ').some(word => distance(key, word) === 1));
+  return finish(suggestions.slice(0, 3), suggestions.length ? 'suggestions' : 'none');
+}
+
+const DAY = 86400000;
+function utcDay(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return NaN;
+  const millis = Date.parse(value + 'T00:00:00Z');
+  return Number.isFinite(millis) && new Date(millis).toISOString().slice(0, 10) === value ? millis / DAY : NaN;
+}
+
+export function priceRejection(price, configurationId, asOf, limit = PROPOSED_PRICE_FRESHNESS_DAYS) {
+  if (!price || price.status !== 'verified') return 'Awaiting human review';
+  if (price.configuration_id !== configurationId) return 'Wrong configuration';
+  if (price.market !== 'US' || price.currency !== 'USD') return 'Wrong market or currency';
+  if (!['maker_list_price', 'msrp'].includes(price.type) || (price.type === 'msrp' && !price.explicit_msrp)) return 'Unsupported price label';
+  if (price.withdrawn) return 'Withdrawn listing';
+  if (!Number.isSafeInteger(price.amount_minor) || price.amount_minor < 0 || !price.source_id) return 'Missing amount or source';
+  if (!price.us_browser_review || !price.second_review || price.us_browser_review === price.second_review) return 'Missing independent review';
+  const age = utcDay(asOf) - utcDay(price.checked_on);
+  if (!Number.isFinite(age)) return 'Missing or invalid check date';
+  if (age < 0) return 'Future check date';
+  if (age > limit) return 'Expired check date';
+  return null;
+}
+
+export function visiblePrice(price, configurationId, asOf, enabled = false) {
+  if (!enabled || priceRejection(price, configurationId, asOf)) return null;
+  return {
+    amount_minor: price.amount_minor,
+    currency: price.currency,
+    checked_on: price.checked_on,
+    label: price.type === 'msrp' ? 'MSRP' : 'Maker list price'
+  };
+}
