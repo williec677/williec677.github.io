@@ -9,7 +9,7 @@ const VERIFICATION_FIELDS = ['status', 'source_url', 'extracted_on', 'checked_on
 // A documented human review: who-readable file name and calendar date of the page-by-page read. PASS, or UNSURE only for the
 // accepted blank-model case where the maker page prints just the collection name.
 const REVIEW_FIELDS = ['status', 'verdict', 'source_file', 'reviewed_on'];
-export const REVIEW_VERDICTS = ['PASS', 'UNSURE'];
+export const REVIEW_VERDICTS = ['PASS'];
 // Any key that looks like money is refused everywhere in public data.
 export const PRICE_KEY = /price|msrp|retail|cost|valuation|amount|currency|usd|eur|chf|gbp|estimate|purchase/i;
 // Catches amounts written in words, with no currency symbol: "9,000 dollars", "retail price 9,000 USD", "priced at 9000".
@@ -68,7 +68,7 @@ export function assertVerified(record, { allowFixture = false } = {}) {
     const rExtra = Object.keys(r).find(key => !REVIEW_FIELDS.includes(key));
     if (rExtra) fail(id, 'human_review.' + rExtra, 'Field is not allowed');
     if (r.status !== 'reviewed') fail(id, 'human_review.status', 'Only a reviewed record counts as human reviewed');
-    if (!REVIEW_VERDICTS.includes(r.verdict)) fail(id, 'human_review.verdict', 'Expected PASS or UNSURE');
+    if (!REVIEW_VERDICTS.includes(r.verdict)) fail(id, 'human_review.verdict', 'Only an explicit PASS verdict qualifies');
     if (!text(r.source_file, 120) || !r.source_file) fail(id, 'human_review.source_file', 'Expected the review file name');
     if (!calendar(r.reviewed_on)) fail(id, 'human_review.reviewed_on', 'Expected a calendar date');
   }

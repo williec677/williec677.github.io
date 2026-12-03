@@ -46,14 +46,20 @@ function verdict(row) {
   return '';
 }
 
-// reviews: documented human reviews as { id, verdict, model_official, source_file, reviewed_on }. When supplied, a record needs a
-// PASS row (or an UNSURE row for the accepted blank-model case); without one it is held. Left out only by the unit tests.
+// reviews: documented human reviews as { id, verdict, model_official, source_file, reviewed_on }. When supplied, a record needs an explicit
+// PASS row; UNSURE, FAIL, anything else and a missing review are all held. If the same watch has several rows, the last one wins, so a
+// later re-check replaces an earlier one. Left out only by the unit tests.
 export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], straps = [], reviews, today, allowFixture = false }) {
-  const reviewById = new Map((reviews ?? []).map(review => [review.id, review]));
+  // The last review of a watch decides the verdict, the file and the date; a model the earlier reviewer read stays unless the later one gives its own.
+  const reviewById = new Map();
+  for (const review of reviews ?? []) {
+    const before = reviewById.get(review.id);
+    reviewById.set(review.id, before && !review.model_official && before.model_official ? { ...review, model_official: before.model_official } : review);
+  }
+  const rejected = [];
   const marker = review => ({ status: 'reviewed', verdict: review.verdict, source_file: review.source_file, reviewed_on: review.reviewed_on });
   const byUrl = new Map();
   for (const row of extracts) byUrl.set(row.source_url, row);
-  const rejected = [];
   const seen = new Set();
   const overlaps = [];
   const notes = [];
@@ -68,11 +74,17 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
   }
   // Records from an earlier pass are kept only if this file does not cover them.
   const incoming = new Set(verification.map(row => { try { return idFor(row.source_url || row.url || ''); } catch { return ''; } }).filter(Boolean));
-  const accepted = new Map(previous.filter(record => !incoming.has(record.id)).map(record => {
-    // Earlier records keep any review they have; one without a review gets it from the supplied review files.
+  const accepted = new Map();
+  for (const record of previous.filter(record => !incoming.has(record.id))) {
+    // Earlier records keep the review they have; a later review file replaces it, and one without a review gets it from the files.
     const review = reviewById.get(record.id);
-    return [record.id, !record.human_review && review ? { ...record, human_review: marker(review) } : record];
-  }));
+    const current = review ? marker(review) : record.human_review;
+    if (reviews && current?.verdict !== 'PASS') {
+      rejected.push({ line: '', source_url: record.verification.source_url, reference: record.reference, reason: 'Earlier record held: ' + (current ? 'human review verdict is ' + current.verdict : 'no documented human review') });
+      continue;
+    }
+    accepted.set(record.id, current && current !== record.human_review ? { ...record, human_review: current } : record);
+  }
   for (const row of verification) {
     const url = row.source_url || row.url || '';
     const reject = reason => rejected.push({ line: row._line, source_url: url, reference: row.reference ?? '', reason });
@@ -96,15 +108,12 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     const review = reviewById.get(id);
     if (reviews) {
       if (!review) { reject('No documented human review'); continue; }
-      if (!['PASS', 'UNSURE'].includes(review.verdict)) { reject('Human review verdict is ' + (review.verdict || 'missing')); continue; }
+      if (review.verdict !== 'PASS') { reject('Human review verdict is ' + (review.verdict || 'missing')); continue; }
     }
     // The model the reviewer read on the official page, used when the extract left it blank.
     if (review?.model_official) {
       if (source.model && source.model !== review.model_official) { reject('Model differs between the extract and the human review'); continue; }
       model = review.model_official;
-    }
-    if (review?.verdict === 'UNSURE' && !(model && model === source.collection && !source.model)) {
-      reject('UNSURE is accepted only when the page prints just the collection name as the model'); continue;
     }
     if (source.model && !model) notes.push({ id, note: 'Model name left out: the page shows "' + row.model_page + '"' });
     const record = {

@@ -15,18 +15,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m124060-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -379,18 +379,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/explorer/m124270-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -405,18 +405,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/explorer/m124273-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -717,18 +717,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "RLX titanium",
       "case_size_mm": 50,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/deepsea/m126067-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -743,18 +743,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/sea-dweller/m126600-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -769,18 +769,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
       "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/sea-dweller/m126603-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -795,18 +795,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m126610ln-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -821,18 +821,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m126610lv-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -847,18 +847,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m126613lb-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -873,18 +873,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m126613ln-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -899,18 +899,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m126618lb-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -925,18 +925,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/submariner/m126618ln-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -951,18 +951,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126621-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -977,18 +977,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126621-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1003,18 +1003,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Rolesium - combination of Oystersteel and platinum",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126622-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1029,18 +1029,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Rolesium - combination of Oystersteel and platinum",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126622-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1055,18 +1055,18 @@
       "bracelet": "Oysterflex",
       "metal": "18 kt Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126655-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1081,18 +1081,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "unsure5_decision.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master-ii/m126680-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "UNSURE",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1107,18 +1107,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "unsure5_decision.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master-ii/m126688-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "UNSURE",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1133,18 +1133,18 @@
       "bracelet": "Jubilee, five-piece links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1159,18 +1159,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1185,18 +1185,18 @@
       "bracelet": "Jubilee, five-piece links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0003",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1211,18 +1211,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1237,18 +1237,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1263,18 +1263,18 @@
       "bracelet": "Jubilee, five-piece links",
       "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126713grnr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1289,18 +1289,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126715chnr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1315,18 +1315,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126715chnr-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1341,18 +1341,18 @@
       "bracelet": "Jubilee, five-piece links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126718grnr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1367,18 +1367,18 @@
       "bracelet": "Jubilee, five-piece links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126718grnr-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1393,18 +1393,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1419,18 +1419,18 @@
       "bracelet": "Jubilee, five-piece links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1445,18 +1445,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt white gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126729vtnr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1471,18 +1471,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/air-king/m126900-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1497,18 +1497,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "White Rolesor - combination of Oystersteel and white gold",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127234-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1523,18 +1523,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127235-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1549,18 +1549,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "Platinum",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127236-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1575,18 +1575,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127285tbr-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1601,18 +1601,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "Platinum",
       "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127286tbr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1627,18 +1627,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "White Rolesor - combination of Oystersteel and white gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127334-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1653,18 +1653,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127335-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1679,18 +1679,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "Platinum",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127336-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1705,18 +1705,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127385tbr-0003",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1731,18 +1731,18 @@
       "bracelet": "Flat Jubilee, five-piece solid links",
       "metal": "Platinum",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127386tbr-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2017,18 +2017,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136660-0005",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2043,18 +2043,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136660-0006",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2069,18 +2069,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136668lb-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2095,18 +2095,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/explorer/m224270-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2121,18 +2121,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/explorer-ii/m226570-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2147,18 +2147,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Oystersteel",
       "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/explorer-ii/m226570-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2173,18 +2173,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "RLX titanium",
       "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226627-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2199,18 +2199,18 @@
       "bracelet": "Oysterflex",
       "metal": "18 kt yellow gold",
       "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226658-0001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2225,18 +2225,18 @@
       "bracelet": "Oysterflex",
       "metal": "18 kt white gold",
       "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226659-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2251,18 +2251,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
       "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268621-0003",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2277,18 +2277,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
       "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268621-0004",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2303,18 +2303,18 @@
       "bracelet": "Oyster, three-piece solid links",
       "metal": "Rolesium - combination of Oystersteel and platinum",
       "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268622-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2329,18 +2329,18 @@
       "bracelet": "Oysterflex",
       "metal": "18 kt Everose gold",
       "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268655-0017",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2772,18 +2772,18 @@
       "metal": "Platinum",
       "case_size_mm": 39,
       "strap_text": "Matt black alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52506-0003",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2799,18 +2799,18 @@
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
       "strap_text": "Matt black alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2826,18 +2826,18 @@
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
       "strap_text": "Matt black alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0005",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2853,18 +2853,18 @@
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
       "strap_text": "Matt brown alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0006",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2879,18 +2879,18 @@
       "bracelet": "Settimo, seven-piece solid links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0007",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2905,18 +2905,18 @@
       "bracelet": "Settimo, seven-piece solid links",
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0008",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2932,18 +2932,18 @@
       "metal": "18 kt white gold",
       "case_size_mm": 39,
       "strap_text": "Matt black alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52509-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2959,18 +2959,18 @@
       "metal": "18 kt white gold",
       "case_size_mm": 39,
       "strap_text": "Matt black alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52509-0005",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -2986,18 +2986,18 @@
       "metal": "18 kt Everose gold",
       "case_size_mm": 39,
       "strap_text": "Matt brown alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "unsure5_decision.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/padellone/m53505-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "UNSURE",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -3012,18 +3012,18 @@
       "bracelet": "Settimo, seven-piece solid links",
       "metal": "18 kt Everose gold",
       "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "unsure5_decision.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/padellone/m53505-0003",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "UNSURE",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -3039,18 +3039,18 @@
       "metal": "Platinum",
       "case_size_mm": 39,
       "strap_text": "Matt black alligator leather",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "unsure5_decision.csv",
+        "reviewed_on": "2026-12-03"
+      },
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/padellone/m53506-0002",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
-      },
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "UNSURE",
-        "source_file": "human_review_67.csv",
-        "reviewed_on": "2026-12-03"
       }
     }
   ]

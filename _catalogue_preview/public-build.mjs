@@ -51,8 +51,10 @@ export function plan(files) {
   const byMaker = new Map();
   for (const { name, data } of files) {
     for (const record of readVerifiedFile(data, name)) {
-      // Verified is not enough: a documented human review must be on file before a record can be public.
+      // Verified is not enough: a documented human review with an explicit PASS verdict must be on file before a record can be public.
+      // A review marker alone never qualifies a record; UNSURE, FAIL and a missing review are all refused.
       if (!record.human_review) fail(record.id, 'A documented human review is required before a record is public');
+      if (record.human_review.verdict !== 'PASS') fail(record.id, 'An explicit PASS human review verdict is required before a record is public');
       if (allowed.has(record.id)) fail(record.id, 'Duplicate ID across verified files');
       allowed.set(record.id, record);
       if (!byMaker.has(record.maker)) byMaker.set(record.maker, []);
