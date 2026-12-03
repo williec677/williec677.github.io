@@ -13,6 +13,10 @@ from playwright.sync_api import expect, sync_playwright
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4190/watch-search/"
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
 # A reference that is, and will always be, absent from the catalogue, so later batches never change the not-found check.
+BATCH_CHECKS = [
+    ("277200", 6, ["277200", "Oyster Perpetual 31"], "batch2a-reference-277200"),
+    ("Datejust 31", 30, ["Datejust 31"], "batch2a-model-datejust-31"),
+]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
 MINE = "Added by you. Not verified against manufacturer information."
@@ -90,6 +94,16 @@ def check(browser, width):
     assert model.count() >= 1
     assert all("Oyster Perpetual 36" in t for t in model.all_inner_texts())
     shot("6-batch1-model-name")
+
+    # Later batches: each is a reference or a model name, the exact count, and text every card must contain.
+    for n, (query, count, words, name) in enumerate(BATCH_CHECKS, start=7):
+        page.locator("#query").fill(query)
+        page.locator("#query").press("Enter")
+        expect(page.locator("#status")).to_have_text(f"We found {count} watches.")
+        cards = page.locator("#results .find-card")
+        expect(cards).to_have_count(count)
+        assert all(all(w in t for w in words) for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
+        shot(f"{n}-{name}")
 
     page.locator("#query").fill(FAKE)
     page.locator("#query").press("Enter")

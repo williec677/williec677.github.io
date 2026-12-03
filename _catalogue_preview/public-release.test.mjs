@@ -137,17 +137,20 @@ test('the committed verified Rolex file is exactly what the ingestion tool makes
   const source = '/workspace/open-db/enrichment/rolex';
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
-  const files = ['verification_pass1.csv', 'batch1_second_pass.csv', 'batch1_verification.csv', 'human_review_67.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
+  // The chain, in order: the first 67, then one second-pass file per batch. Review files are read in order and the last review of a watch wins.
+  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv'];
+  const reviewFiles = ['human_review_67.csv', 'batch1_verification.csv', 'batch2_3_verification.csv', 'batch4_6_verification.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
+  const files = ['verification_pass1.csv', ...passes, ...reviewFiles];
   if (!files.every(name => existsSync(join(source, name)))) return;
   const read = async name => parseCsv(await readFile(join(source, name), 'utf8'));
   let straps = [];
   if (existsSync(join(source, 'strap_details.csv'))) straps = await read('strap_details.csv');
-  const reviews = [...readReviews(await read('human_review_67.csv'), 'human_review_67.csv', '2026-12-03'), ...readReviews(await read('batch1_verification.csv'), 'batch1_verification.csv', '2026-12-03'),
-    ...readReviews(await read('unsure5_decision.csv'), 'unsure5_decision.csv', '2026-12-03'),
-    ...readReviews(await read('corrected29_result.csv'), 'corrected29_result.csv', '2026-12-03')];
+  const reviews = [];
+  for (const name of reviewFiles) reviews.push(...readReviews(await read(name), name, '2026-12-03'));
   const extracts = await readExtracts(source);
-  const first = ingest({ extracts, verification: await read('verification_pass1.csv'), known: await existing(), straps, reviews, today: '2026-12-03' });
-  const result = ingest({ extracts, verification: await read('batch1_second_pass.csv'), known: await existing(), previous: first.records, straps, reviews, today: '2026-12-03' });
+  const known = await existing();
+  let result = ingest({ extracts, verification: await read('verification_pass1.csv'), known, straps, reviews, today: '2026-12-03' });
+  for (const name of passes) result = ingest({ extracts, verification: await read(name), known, previous: result.records, straps, reviews, today: '2026-12-03' });
   assert.deepEqual(result.records, committed);
 });
 
@@ -343,9 +346,9 @@ test('ingestion with human reviews: PASS is kept and marked, anything else is he
 
 test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without creating duplicates', async () => {
   const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
-  const op = records.filter(record => record.collection === 'Oyster Perpetual');
+  const op = records.filter(record => record.collection === 'Oyster Perpetual' && record.reference !== '277200');
   assert.equal(op.length, 50);
-  assert.equal(records.length - op.length, 67);
+  assert.equal(records.filter(record => ['human_review_67.csv', 'unsure5_decision.csv'].includes(record.human_review.source_file)).length, 67);
   assert.equal(new Set(records.map(record => record.id)).size, records.length);
   assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
   assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
@@ -369,4 +372,34 @@ test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without cr
   assert.equal(found('52508 intense white leather').length, 2);
   assert.equal(found('Zzzz 000000').length, 0, 'the not-found example stays absent');
   assert.equal(found('12420').length, 0, 'a partial number is not a match');
+});
+
+// Batches 2 to 6 are added as stacked draft pull requests of at most 50 configurations each. This table is the running total after the latest one.
+const TOTALS = { 'Oyster Perpetual': 56, Datejust: 30 };
+
+test('Batch 2A: the 277200 family and the 31 mm Datejust family were added with printed model names, nothing held and no duplicates', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
+  const byCollection = {};
+  for (const record of records) byCollection[record.collection] = (byCollection[record.collection] ?? 0) + 1;
+  for (const [collection, count] of Object.entries(TOTALS)) assert.equal(byCollection[collection], count, collection);
+  const added = records.filter(record => record.human_review.source_file === 'batch2_3_verification.csv' || (record.human_review.source_file === 'corrected29_result.csv' && /^Datejust/.test(record.model)));
+  const family = records.filter(record => record.reference === '277200');
+  assert.equal(family.length, 6);
+  assert.ok(family.every(record => record.model === 'Oyster Perpetual 31' && record.case_size_mm === 31 && record.collection === 'Oyster Perpetual'));
+  const datejust = records.filter(record => record.collection === 'Datejust');
+  assert.equal(datejust.length, 30);
+  assert.ok(datejust.every(record => record.model === 'Datejust 31' && record.case_size_mm === 31));
+  assert.equal(added.length, 36, 'the 36 configurations of this pull request');
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+  assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
+  assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
+  assert.ok(records.every(record => record.human_review.verdict === 'PASS' && record.id === 'rolex-m' + record.product_code.slice(1).toLowerCase()));
+  assert.ok(records.every(record => !('nickname' in record) && !('movement' in record)));
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('277200').length, 6);
+  assert.equal(found('Oyster Perpetual 31').length, 7, 'the six 277200 rows and 277203');
+  assert.equal(found('Datejust 31').length, 30);
+  assert.equal(found('278274').length, records.filter(record => record.reference === '278274').length);
+  assert.ok(found('278274').length > 0);
+  assert.equal(found('Zzzz 000000').length, 0);
 });

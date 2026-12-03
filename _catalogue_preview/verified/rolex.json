@@ -2734,6 +2734,162 @@
       }
     },
     {
+      "id": "rolex-m277200-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277200",
+      "product_code": "M277200-0001",
+      "dial": "Silver",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m277200-0006",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277200",
+      "product_code": "M277200-0006",
+      "dial": "Green",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m277200-0009",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277200",
+      "product_code": "M277200-0009",
+      "dial": "Candy pink",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m277200-0014",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277200",
+      "product_code": "M277200-0014",
+      "dial": "Lavender",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0014",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m277200-0016",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277200",
+      "product_code": "M277200-0016",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m277200-0017",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277200",
+      "product_code": "M277200-0017",
+      "dial": "Med blue",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0017",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m277203-0001",
       "maker": "Rolex",
       "collection": "Oyster Perpetual",
@@ -2754,6 +2910,786 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277203-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278240-0014",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278240",
+      "product_code": "M278240-0014",
+      "dial": "Pink",
+      "bezel": "Domed",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278240-0014",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278240-0018",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278240",
+      "product_code": "M278240-0018",
+      "dial": "Bright blue",
+      "bezel": "Domed",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Oystersteel",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278240-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278241-0018",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278241",
+      "product_code": "M278241-0018",
+      "dial": "Slate",
+      "bezel": "Domed",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278241-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278241-0026",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278241",
+      "product_code": "M278241-0026",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Domed",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278241-0026",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278243-0003",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278243",
+      "product_code": "M278243-0003",
+      "dial": "Silver set with diamonds",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278243-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278243-0013",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278243",
+      "product_code": "M278243-0013",
+      "dial": "Champagne-colour",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278243-0013",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278243-0027",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278243",
+      "product_code": "M278243-0027",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278243-0027",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278273-0013",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278273",
+      "product_code": "M278273-0013",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278273-0013",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278274-0016",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278274",
+      "product_code": "M278274-0016",
+      "dial": "Dark grey",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278274-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278274-0018",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278274",
+      "product_code": "M278274-0018",
+      "dial": "Mint green",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278274-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278274-0027",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278274",
+      "product_code": "M278274-0027",
+      "dial": "Dark grey set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278274-0027",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278274-0029",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278274",
+      "product_code": "M278274-0029",
+      "dial": "Silver set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278274-0029",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278278-0030",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278278",
+      "product_code": "M278278-0030",
+      "dial": "Olive green set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278278-0030",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278285rbr-0025",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278285RBR",
+      "product_code": "M278285RBR-0025",
+      "dial": "Rosé-colour set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278285rbr-0025",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278288rbr-0041",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278288RBR",
+      "product_code": "M278288RBR-0041",
+      "dial": "Red ombré set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278288rbr-0041",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278341rbr-0016",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278341RBR",
+      "product_code": "M278341RBR-0016",
+      "dial": "Silver set with diamonds",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278341rbr-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278341rbr-0028",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278341RBR",
+      "product_code": "M278341RBR-0028",
+      "dial": "Chocolate set with diamonds",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278341rbr-0028",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278343rbr-0015",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278343RBR",
+      "product_code": "M278343RBR-0015",
+      "dial": "Olive green set with diamonds",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278343rbr-0015",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278344rbr-0017",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278344RBR",
+      "product_code": "M278344RBR-0017",
+      "dial": "Dark grey",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278344rbr-0017",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278344rbr-0021",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278344RBR",
+      "product_code": "M278344RBR-0021",
+      "dial": "Pink",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278344rbr-0021",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278344rbr-0029",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278344RBR",
+      "product_code": "M278344RBR-0029",
+      "dial": "Dark grey set with diamonds",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278344rbr-0029",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278344rbr-0031",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278344RBR",
+      "product_code": "M278344RBR-0031",
+      "dial": "Silver set with diamonds",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278344rbr-0031",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278344rbr-0032",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278344RBR",
+      "product_code": "M278344RBR-0032",
+      "dial": "Silver set with diamonds",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278344rbr-0032",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278344rbr-0036",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278344RBR",
+      "product_code": "M278344RBR-0036",
+      "dial": "Bright blue",
+      "bezel": "Domed, set with diamonds",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278344rbr-0036",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278383rbr-0016",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278383RBR",
+      "product_code": "M278383RBR-0016",
+      "dial": "Olive green set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278383rbr-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278383rbr-0017",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278383RBR",
+      "product_code": "M278383RBR-0017",
+      "dial": "Dark grey set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278383rbr-0017",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278383rbr-0022",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278383RBR",
+      "product_code": "M278383RBR-0022",
+      "dial": "Dark grey set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278383rbr-0022",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278383rbr-0026",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278383RBR",
+      "product_code": "M278383RBR-0026",
+      "dial": "Champagne-colour set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278383rbr-0026",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278383rbr-0027",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278383RBR",
+      "product_code": "M278383RBR-0027",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278383rbr-0027",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m278384rbr-0008",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 31",
+      "reference": "278384RBR",
+      "product_code": "M278384RBR-0008",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m278384rbr-0008",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "hands-on page-by-page read"
