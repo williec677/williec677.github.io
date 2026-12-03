@@ -21,6 +21,350 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      }
+    },
+    {
+      "id": "rolex-m124200-0007",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124200",
+      "product_code": "M124200-0007",
+      "dial": "Beige",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124200-0008",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124200",
+      "product_code": "M124200-0008",
+      "dial": "Lavender",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124200-0009",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124200",
+      "product_code": "M124200-0009",
+      "dial": "Candy pink",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124200-0010",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124200",
+      "product_code": "M124200-0010",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124200-0011",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124200",
+      "product_code": "M124200-0011",
+      "dial": "Med blue",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0011",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124205-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124205",
+      "product_code": "M124205-0001",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124205-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124205-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124205",
+      "product_code": "M124205-0002",
+      "dial": "Blue stone",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124205-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124208-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124208",
+      "product_code": "M124208-0001",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124208-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124208-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124208",
+      "product_code": "M124208-0002",
+      "dial": "White",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124208-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124245rbr-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124245RBR",
+      "product_code": "M124245RBR-0001",
+      "dial": "Brown stone set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124245rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124245rbr-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124245RBR",
+      "product_code": "M124245RBR-0002",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124245rbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124248rbr-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124248RBR",
+      "product_code": "M124248RBR-0001",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124248rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m124248rbr-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 34",
+      "reference": "124248RBR",
+      "product_code": "M124248RBR-0002",
+      "dial": "Turquoise blue set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124248rbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
       }
     },
     {
@@ -41,6 +385,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -61,6 +411,298 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      }
+    },
+    {
+      "id": "rolex-m126000-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0001",
+      "dial": "Silver",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0005",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0005",
+      "dial": "Green",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0006",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0006",
+      "dial": "Turquoise blue",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0008",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0008",
+      "dial": "Candy pink",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0011",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0011",
+      "dial": "Pistachio",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0011",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0012",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0012",
+      "dial": "Beige",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0012",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0013",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0013",
+      "dial": "Lavender",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0013",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0014",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0014",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0014",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0015",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0015",
+      "dial": "Med blue",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0015",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126000-0016",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "product_code": "M126000-0016",
+      "dial": "Multicoloured, Jubilee motif",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126003-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126003",
+      "product_code": "M126003-0001",
+      "dial": "Slate",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126003-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
       }
     },
     {
@@ -81,6 +723,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -101,6 +749,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -121,6 +775,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -141,6 +801,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -161,6 +827,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -181,6 +853,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -201,6 +879,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -221,6 +905,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -241,6 +931,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -261,6 +957,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -281,6 +983,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -301,6 +1009,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -321,6 +1035,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -341,6 +1061,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -361,6 +1087,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "UNSURE",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -381,6 +1113,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "UNSURE",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -401,6 +1139,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -421,6 +1165,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -441,6 +1191,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -461,6 +1217,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -481,6 +1243,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -501,6 +1269,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -521,6 +1295,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -541,6 +1321,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -561,6 +1347,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -581,6 +1373,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -601,6 +1399,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -621,6 +1425,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -641,6 +1451,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -661,6 +1477,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -681,6 +1503,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -701,6 +1529,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -721,6 +1555,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -741,6 +1581,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -761,6 +1607,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -781,6 +1633,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -801,6 +1659,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -821,6 +1685,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -841,6 +1711,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -861,6 +1737,272 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      }
+    },
+    {
+      "id": "rolex-m134300-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0001",
+      "dial": "Silver",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0004",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0004",
+      "dial": "Green",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0006",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0006",
+      "dial": "Pistachio",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0007",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0007",
+      "dial": "Beige",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0008",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0008",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0009",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0009",
+      "dial": "Med blue",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0010",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0010",
+      "dial": "Multicoloured, Jubilee motif",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0012",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0012",
+      "dial": "Lavender",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0012",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134300-0013",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "product_code": "M134300-0013",
+      "dial": "Candy pink",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0013",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m134303-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134303",
+      "product_code": "M134303-0001",
+      "dial": "Slate",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134303-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
       }
     },
     {
@@ -881,6 +2023,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -901,6 +2049,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -921,6 +2075,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -941,6 +2101,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -961,6 +2127,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -981,6 +2153,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1001,6 +2179,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1021,6 +2205,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1041,6 +2231,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1061,6 +2257,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1081,6 +2283,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1101,6 +2309,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1121,6 +2335,428 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
+      }
+    },
+    {
+      "id": "rolex-m276200-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0001",
+      "dial": "Silver",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276200-0006",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0006",
+      "dial": "Pistachio",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276200-0007",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0007",
+      "dial": "Beige",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276200-0008",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0008",
+      "dial": "Lavender",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276200-0009",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0009",
+      "dial": "Candy pink",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276200-0010",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0010",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276200-0011",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276200",
+      "product_code": "M276200-0011",
+      "dial": "Med blue",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0011",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276205-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276205",
+      "product_code": "M276205-0001",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276205-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276205-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276205",
+      "product_code": "M276205-0002",
+      "dial": "White",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276205-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276208-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276208",
+      "product_code": "M276208-0001",
+      "dial": "Black",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276208-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276208-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276208",
+      "product_code": "M276208-0002",
+      "dial": "Green stone",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276208-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276245rbr-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276245RBR",
+      "product_code": "M276245RBR-0001",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276245rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276245rbr-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276245RBR",
+      "product_code": "M276245RBR-0002",
+      "dial": "Brown stone set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276245rbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276248rbr-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276248RBR",
+      "product_code": "M276248RBR-0001",
+      "dial": "Turquoise blue set with diamonds",
+      "bezel": "Set with 44 brilliant-cut diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276248rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m276248rbr-0002",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 28",
+      "reference": "276248RBR",
+      "product_code": "M276248RBR-0002",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Set with 44 brilliant-cut diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276248rbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m277203-0001",
+      "maker": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 31",
+      "reference": "277203",
+      "product_code": "M277203-0001",
+      "dial": "Slate",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch1_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277203-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
       }
     },
     {
@@ -1142,6 +2778,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1163,6 +2805,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1184,6 +2832,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1205,6 +2859,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1225,6 +2885,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1245,6 +2911,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1266,6 +2938,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1287,6 +2965,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1308,6 +2992,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "UNSURE",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1328,6 +3018,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "UNSURE",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     },
     {
@@ -1349,6 +3045,12 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "second-pass browser read"
+      },
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "UNSURE",
+        "source_file": "human_review_67.csv",
+        "reviewed_on": "2026-12-03"
       }
     }
   ]

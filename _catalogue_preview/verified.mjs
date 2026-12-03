@@ -4,8 +4,12 @@ export const FORMAT = 'mrtictoctalk.verified-catalogue';
 export const VERSION = 1;
 export const PUBLIC_FIELDS = ['id', 'maker', 'collection', 'model', 'reference', 'product_code', 'dial', 'bezel', 'bracelet',
   'case_size_mm', 'metal', 'source_url', 'checked_on'];
-const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked_on'].includes(field)), 'strap_text', 'verification'];
+const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked_on'].includes(field)), 'strap_text', 'verification', 'human_review'];
 const VERIFICATION_FIELDS = ['status', 'source_url', 'extracted_on', 'checked_on', 'checker'];
+// A documented human review: who-readable file name and calendar date of the page-by-page read. PASS, or UNSURE only for the
+// accepted blank-model case where the maker page prints just the collection name.
+const REVIEW_FIELDS = ['status', 'verdict', 'source_file', 'reviewed_on'];
+export const REVIEW_VERDICTS = ['PASS', 'UNSURE'];
 // Any key that looks like money is refused everywhere in public data.
 export const PRICE_KEY = /price|msrp|retail|cost|valuation|amount|currency|usd|eur|chf|gbp|estimate|purchase/i;
 // Catches amounts written in words, with no currency symbol: "9,000 dollars", "retail price 9,000 USD", "priced at 9000".
@@ -58,6 +62,16 @@ export function assertVerified(record, { allowFixture = false } = {}) {
   if (!v || typeof v !== 'object' || v.status !== 'verified') fail(id, 'verification.status', 'Only verified records may be published');
   const vExtra = Object.keys(v).find(key => !VERIFICATION_FIELDS.includes(key));
   if (vExtra) fail(id, 'verification.' + vExtra, 'Field is not allowed');
+  if (record.human_review !== undefined) {
+    const r = record.human_review;
+    if (!r || typeof r !== 'object' || Array.isArray(r)) fail(id, 'human_review', 'Expected an object');
+    const rExtra = Object.keys(r).find(key => !REVIEW_FIELDS.includes(key));
+    if (rExtra) fail(id, 'human_review.' + rExtra, 'Field is not allowed');
+    if (r.status !== 'reviewed') fail(id, 'human_review.status', 'Only a reviewed record counts as human reviewed');
+    if (!REVIEW_VERDICTS.includes(r.verdict)) fail(id, 'human_review.verdict', 'Expected PASS or UNSURE');
+    if (!text(r.source_file, 120) || !r.source_file) fail(id, 'human_review.source_file', 'Expected the review file name');
+    if (!calendar(r.reviewed_on)) fail(id, 'human_review.reviewed_on', 'Expected a calendar date');
+  }
   makerAddress(id, record.maker, v.source_url, allowFixture);
   for (const field of ['extracted_on', 'checked_on']) if (!calendar(v[field])) fail(id, 'verification.' + field, 'Expected a calendar date');
   if (v.checked_on < v.extracted_on) fail(id, 'verification.checked_on', 'Checked before it was read');

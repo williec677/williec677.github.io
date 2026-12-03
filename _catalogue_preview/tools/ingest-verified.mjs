@@ -1,5 +1,5 @@
 // Turns official maker extracts into verified records, but only where a second pass matched every compared field.
-// Usage: node _catalogue_preview/tools/ingest-verified.mjs <extract dir> <verification csv> [out json] [report md] [rejects csv]
+// Usage: node _catalogue_preview/tools/ingest-verified.mjs <extract dir> <verification csv> [out json] [report md] [rejects csv] --review=<csv>@<date> ...
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +46,11 @@ function verdict(row) {
   return '';
 }
 
-export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], straps = [], today, allowFixture = false }) {
+// reviews: documented human reviews as { id, verdict, model_official, source_file, reviewed_on }. When supplied, a record needs a
+// PASS row (or an UNSURE row for the accepted blank-model case); without one it is held. Left out only by the unit tests.
+export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], straps = [], reviews, today, allowFixture = false }) {
+  const reviewById = new Map((reviews ?? []).map(review => [review.id, review]));
+  const marker = review => ({ status: 'reviewed', verdict: review.verdict, source_file: review.source_file, reviewed_on: review.reviewed_on });
   const byUrl = new Map();
   for (const row of extracts) byUrl.set(row.source_url, row);
   const rejected = [];
@@ -64,7 +68,11 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
   }
   // Records from an earlier pass are kept only if this file does not cover them.
   const incoming = new Set(verification.map(row => { try { return idFor(row.source_url || row.url || ''); } catch { return ''; } }).filter(Boolean));
-  const accepted = new Map(previous.filter(record => !incoming.has(record.id)).map(record => [record.id, record]));
+  const accepted = new Map(previous.filter(record => !incoming.has(record.id)).map(record => {
+    // Earlier records keep any review they have; one without a review gets it from the supplied review files.
+    const review = reviewById.get(record.id);
+    return [record.id, !record.human_review && review ? { ...record, human_review: marker(review) } : record];
+  }));
   for (const row of verification) {
     const url = row.source_url || row.url || '';
     const reject = reason => rejected.push({ line: row._line, source_url: url, reference: row.reference ?? '', reason });
@@ -85,6 +93,19 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     // The model name is published only when the page shows it, or when the page prints only the collection name as the model.
     let model = source.model && (row.model_page === undefined || row.model_page === source.model) ? source.model : '';
     if (!model && !source.model && row.model_page && row.model_page === source.collection) model = source.collection;
+    const review = reviewById.get(id);
+    if (reviews) {
+      if (!review) { reject('No documented human review'); continue; }
+      if (!['PASS', 'UNSURE'].includes(review.verdict)) { reject('Human review verdict is ' + (review.verdict || 'missing')); continue; }
+    }
+    // The model the reviewer read on the official page, used when the extract left it blank.
+    if (review?.model_official) {
+      if (source.model && source.model !== review.model_official) { reject('Model differs between the extract and the human review'); continue; }
+      model = review.model_official;
+    }
+    if (review?.verdict === 'UNSURE' && !(model && model === source.collection && !source.model)) {
+      reject('UNSURE is accepted only when the page prints just the collection name as the model'); continue;
+    }
     if (source.model && !model) notes.push({ id, note: 'Model name left out: the page shows "' + row.model_page + '"' });
     const record = {
       id, maker: 'Rolex', collection: source.collection, ...(model ? { model } : {}), reference,
@@ -92,6 +113,7 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
       ...Object.fromEntries(['dial', 'bezel', 'bracelet', 'metal'].filter(field => source[field]).map(field => [field, source[field]])),
       ...(size !== undefined ? { case_size_mm: size } : {}),
       ...(strapByUrl.has(url) ? { strap_text: strapByUrl.get(url) } : {}),
+      ...(review ? { human_review: marker(review) } : {}),
       verification: {
         status: 'verified', source_url: url, extracted_on: source.extracted_on,
         checked_on: row.checked_on || row.verified_on || today, checker: row.checker || row.checked_by || row.verifier || ''
@@ -119,6 +141,15 @@ export async function readExtracts(dir) {
   return rows;
 }
 
+// Reads one human review file. Accepts an id column or an official address, and a verdict or result column.
+export function readReviews(rows, sourceFile, reviewedOn) {
+  return rows.map(row => {
+    let id = row.id || '';
+    if (!id) { try { id = idFor(row.source_url || row.url || ''); } catch { id = ''; } }
+    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || '').trim(), source_file: sourceFile, reviewed_on: reviewedOn };
+  });
+}
+
 export function reportText({ records, rejected, overlaps = [], notes = [], straps = 0, verificationRows, extractRows, source }) {
   const counts = new Map();
   for (const record of records) counts.set(record.collection, (counts.get(record.collection) ?? 0) + 1);
@@ -129,7 +160,8 @@ export function reportText({ records, rejected, overlaps = [], notes = [], strap
     '| Official extract rows read | ' + extractRows + ' |', '| Second-pass rows read | ' + verificationRows + ' |',
     '| Verified records | ' + records.length + ' |', '| Rejected or held rows | ' + rejected.length + ' |',
     '| Verified records that also exist as an internal unverified record (left unchanged, still internal) | ' + overlaps.length + ' |',
-    '| Official strap texts applied | ' + straps + ' |', '',
+    '| Official strap texts applied | ' + straps + ' |',
+    '| Records with a documented human review | ' + records.filter(record => record.human_review).length + ' |', '',
     '## Verified records by collection', '', '| Collection | Records |', '| --- | ---: |',
     ...[...counts].sort().map(([name, count]) => '| ' + name + ' | ' + count + ' |'), '',
     '## Verified records that also exist internally', '', overlaps.length ? 'The internal record stays unverified and internal; the verified record has its own new ID.' : 'None.', '',
@@ -140,9 +172,18 @@ export function reportText({ records, rejected, overlaps = [], notes = [], strap
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  // --review=<csv>@<YYYY-MM-DD> (repeatable) names each documented human review file and the day it was done.
+  const flags = process.argv.slice(2).filter(arg => arg.startsWith('--review='));
   const [dir, file, out = join(root, 'verified', 'rolex.json'), report = join(root, 'reports', 'verified-rolex.md'),
-    rejects = join(root, 'reports', 'verified-rolex-rejected.csv')] = process.argv.slice(2);
+    rejects = join(root, 'reports', 'verified-rolex-rejected.csv')] = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
   if (!dir || !file) throw new Error('Supply the extract folder and the verification CSV');
+  if (!flags.length) throw new Error('Supply at least one documented human review: --review=<csv>@<YYYY-MM-DD>');
+  const reviews = [];
+  for (const flag of flags) {
+    const [path, day] = flag.slice('--review='.length).split('@');
+    if (!path || !/^\d{4}-\d{2}-\d{2}$/.test(day ?? '')) throw new Error('Expected --review=<csv>@<YYYY-MM-DD>');
+    reviews.push(...readReviews(parseCsv(await readFile(path, 'utf8')), basename(path), day));
+  }
   const extracts = await readExtracts(dir);
   const verification = parseCsv(await readFile(file, 'utf8'));
   let straps = [];
@@ -151,7 +192,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try { previous = JSON.parse(await readFile(out, 'utf8')).records; } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
-  const result = ingest({ extracts, verification, known: await existing(), previous, straps, today });
+  const result = ingest({ extracts, verification, known: await existing(), previous, straps, reviews, today });
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, JSON.stringify({ format: FORMAT, version: VERSION, maker: 'Rolex', records: result.records }, null, 2) + '\n');
   await writeFile(report, reportText({ ...result, verificationRows: verification.length, extractRows: extracts.length, source: basename(file) }));
