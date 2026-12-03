@@ -61,7 +61,7 @@ button:hover { background: var(--gold-soft); }
 a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 :focus-visible, [role="option"][aria-selected="true"] {
-  outline: 3px solid #96794c;
+  outline: 3px solid var(--charcoal);
   outline-offset: 3px;
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

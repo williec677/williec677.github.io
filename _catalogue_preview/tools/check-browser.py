@@ -289,10 +289,21 @@ def open_catalogue(browser):
     assert len(shards) > 1 and len({key.split("_")[1] for key in shards}) == 1, shards
     assert measurements(page)["width"] == 320
     query.press("Enter")
+    expect(page.locator("#status")).to_contain_text("Which model do you mean?")
+    expect(page.locator("#status")).to_contain_text("We found 975 watches in 2 models.")
+    expect(page.locator("#status")).not_to_contain_text("Try a more specific search")
+    expect(page.locator("#results h3")).to_have_count(2)
+    expect(page.get_by_role("button", name="Choose Constellation", exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="Choose Constellation Observatory", exact=True)).to_be_visible()
+    assert measurements(page)["width"] == 320
+    page.get_by_role("button", name="Choose Constellation", exact=True).click()
     expect(page.locator("#status")).to_contain_text("Which reference do you mean?")
+    expect(page.locator("#status")).to_contain_text("We found 966 watches in 966 references.")
     expect(page.locator("#status")).to_contain_text("Showing 20.")
+    expect(page.locator("#status")).not_to_contain_text("Try a more specific search")
     expect(page.locator("#results h3")).to_have_count(20)
-    expect(page.locator("#results button")).to_have_count(20)
+    expect(page.get_by_role("button", name="Show more")).to_be_visible()
+    expect(page.get_by_role("link", name="Back")).to_be_visible()
     assert measurements(page)["width"] == 320
     page.locator("#results button").first.click()
     expect(page.locator("#results h3")).to_have_count(1)

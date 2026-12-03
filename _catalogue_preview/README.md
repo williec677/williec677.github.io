@@ -8,7 +8,7 @@ node _catalogue_preview/serve.mjs /path/to/built/site
 
 Open `http://127.0.0.1:4173/_preview/catalogue/`. The preview is unpublished and stays on loopback.
 
-The page has one Brand dropdown, one Model name or number box and one Search button. When more than one match exists, selection continues one step at a time: Brand, then Model, then Reference, then Configuration. Only the next step is shown, with one clear button for each choice.
+The page has one Brand dropdown, one Model name or number box and one Search button. When more than one match exists, selection continues one step at a time: Brand, then Model, then Reference, then Configuration. Choice lists are built from every match, not just the first page of hits. Only the next step is shown, with one clear button for each choice. A long list shows a page of choices at a time, with Show more, Back and Start over. The status names the number of watches and models or references, and does not ask for a narrower search when the full choice list is available.
 
 ## Evidence
 

@@ -1,6 +1,6 @@
 import {
-  matchOpen, nicknameNote, normalize, nextSelection, openEntries, placeholderFor, searchWatches,
-  suggestWatches, titleFor, watchCount, WATCH_MESSAGES
+  CHOICE_PAGE_SIZE, matchOpen, nicknameNote, normalize, nextSelection, openEntries, placeholderFor,
+  searchWatches, selectionCount, suggestWatches, titleFor, WATCH_MESSAGES
 } from './model.mjs';
 import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
 
@@ -263,36 +263,64 @@ function clearResults() {
   byId('journal').hidden = true;
 }
 
-function announce(result, items, message) {
-  const shown = result.records?.length ?? items.length;
-  const count = watchCount(result.total ?? shown) +
-    (result.total > shown ? ' Showing ' + shown + '. Try a more specific search.' : '');
-  const announcement = make('span', ' First result ' + (result.records[0] ? titleFor(result.records[0]) : items[0]) + '.');
+const back = byId('back');
+let trail = [];
+
+function announce(message, count, first) {
+  const announcement = make('span', first ? ' First result ' + first + '.' : '');
   announcement.className = 'sr-only';
   status.replaceChildren();
   if (message) status.append(make('span', message + ' '));
   status.append(make('span', count), announcement);
 }
 
+function choiceCard(group, action) {
+  const card = make('li');
+  card.append(make('h3', group.label));
+  card.append(button('Choose ' + group.label, action));
+  return card;
+}
+
+function setBack(result, release, index, text, sequence) {
+  back.hidden = !trail.length;
+  back.onclick = trail.length ? event => {
+    event.preventDefault();
+    const previous = trail.pop();
+    renderMatches(previous, release, index, text, sequence);
+  } : null;
+}
+
+function paintChoices(result, fork, release, index, text, sequence, visible) {
+  if (sequence !== searchSequence) return;
+  const shown = Math.min(visible, fork.groups.length);
+  results.replaceChildren(...fork.groups.slice(0, shown).map(group => choiceCard(group, () => {
+    trail.push(result);
+    renderMatches({
+      ...result,
+      records: group.records,
+      mode: group.records.length > 1 ? result.mode : 'exact',
+      total: group.records.length
+    }, release, index, text, sequence);
+  })));
+  if (shown < fork.groups.length) {
+    const more = make('li');
+    more.append(button('Show more', () => {
+      paintChoices(result, fork, release, index, text, sequence, shown + CHOICE_PAGE_SIZE);
+    }));
+    results.append(more);
+  }
+  displayArticles(index, result, text);
+  const count = selectionCount(fork.step, result.records.length, fork.groups.length)
+    + (shown < fork.groups.length ? ' Showing ' + shown + '.' : '');
+  announce(WATCH_MESSAGES[fork.step] ?? WATCH_MESSAGES.choices, count, fork.groups[0]?.label);
+}
+
 async function renderMatches(result, release, index, text, sequence) {
   if (sequence !== searchSequence) return;
+  setBack(result, release, index, text, sequence);
   const fork = nextSelection(result.records);
   if (result.records.length > 1 && fork.step !== 'result') {
-    results.replaceChildren(...fork.groups.map(group => {
-      const card = make('li');
-      card.append(make('h3', group.label));
-      card.append(button('Choose ' + group.label, () => {
-        renderMatches({
-          ...result,
-          records: group.records,
-          mode: group.records.length > 1 ? result.mode : 'exact',
-          total: group.records.length
-        }, release, index, text, sequence);
-      }));
-      return card;
-    }));
-    displayArticles(index, result, text);
-    announce(result, fork.groups.map(group => group.label), WATCH_MESSAGES[fork.step] ?? WATCH_MESSAGES.choices);
+    paintChoices(result, fork, release, index, text, sequence, CHOICE_PAGE_SIZE);
     return;
   }
   const names = [...new Set(result.records.flatMap(record => record.shard ? [record.shard] : []))];
@@ -303,13 +331,20 @@ async function renderMatches(result, release, index, text, sequence) {
   results.replaceChildren(...items);
   displayArticles(index, result, text);
   if (!items.length) status.textContent = WATCH_MESSAGES.none;
-  else announce(result, items, result.mode === 'choices' && items.length > 1 ? WATCH_MESSAGES.choices : '');
+  else announce('', selectionCount('result', result.records.length), items[0] ? titleFor(result.records[0]) : '');
+}
+
+function clearTrail() {
+  trail = [];
+  back.hidden = true;
+  back.onclick = null;
 }
 
 async function search() {
   const sequence = ++searchSequence;
   closeSuggestions();
   clearResults();
+  clearTrail();
   const text = query.value;
   const maker = brand.value;
   const selection = chosen;
@@ -329,11 +364,13 @@ async function search() {
     if (selection?.record.evidence && selection.record.maker === maker) {
       result = { records: [selection.record], mode: 'exact' };
     } else if (text.trim() && !['exact', 'choices'].includes(result.mode)) {
-      const open = matchOpen(await getOpen(maker), text, 20);
+      const open = matchOpen(await getOpen(maker), text);
       if (open.mode !== 'none') {
-        result = open.mode === 'browse' && result.mode === 'browse'
-          ? { ...open, records: result.records.concat(open.records).slice(0, 20), total: open.total + result.records.length }
-          : open;
+        if (open.mode === 'browse' && result.mode === 'browse') {
+          const seen = new Set(result.records.map(record => record.id));
+          const records = result.records.concat(open.records.filter(record => !seen.has(record.id)));
+          result = { ...open, records, total: records.length };
+        } else result = open;
       }
     }
     await renderMatches(result, release, index, text, sequence);
@@ -350,6 +387,7 @@ startOver.addEventListener('click', event => {
   chosen = undefined;
   byId('search').reset();
   clearResults();
+  clearTrail();
   closeSuggestions();
   startOver.hidden = true;
   brand.focus();

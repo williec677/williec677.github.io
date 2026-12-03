@@ -96,7 +96,10 @@ export function nextSelection(records) {
       }
       group.records.push(record);
     }
-    if (groups.length > 1) return { step, groups };
+    if (groups.length > 1) {
+      groups.sort((a, b) => a.label.localeCompare(b.label, 'en'));
+      return { step, groups };
+    }
   }
   return {
     step: 'result',
@@ -104,7 +107,18 @@ export function nextSelection(records) {
   };
 }
 
-export const watchCount = count => 'We found ' + count + (count === 1 ? ' watch.' : ' watches.');
+export const CHOICE_PAGE_SIZE = 20;
+const countText = value => Number(value).toLocaleString('en-US');
+export const watchCount = count => 'We found ' + countText(count) + (count === 1 ? ' watch.' : ' watches.');
+
+export function selectionCount(step, watches, groups) {
+  if (step === 'result' || !groups) return watchCount(watches);
+  const unit = step === 'model' ? (groups === 1 ? 'model' : 'models')
+    : step === 'reference' ? (groups === 1 ? 'reference' : 'references')
+    : (groups === 1 ? 'version' : 'versions');
+  return 'We found ' + countText(watches) + (watches === 1 ? ' watch in ' : ' watches in ')
+    + countText(groups) + ' ' + unit + '.';
+}
 export const nicknameNote = alias => 'Matched your search for ' + alias;
 
 export function searchWatches(index, brand, query, selection, policy) {
@@ -152,10 +166,11 @@ export function openEntries(maker, { records, evidence, reviewer }) {
   });
 }
 
-export function matchOpen(entries, query, limit) {
+export function matchOpen(entries, query, limit = Number.POSITIVE_INFINITY) {
   const words = normalize(query).split(' ').filter(Boolean);
   const key = words.join('');
   if (!key) return { records: [], mode: 'none' };
+  const cap = Number.isFinite(limit) ? limit : Number.POSITIVE_INFINITY;
   const exact = [];
   const matches = [];
   let total = 0;
@@ -169,11 +184,12 @@ export function matchOpen(entries, query, limit) {
       if (exact.length < PROPOSED_AMBIGUOUS_CHOICE_LIMIT) exact.push(record);
     } else if (references.some(ref => ref.startsWith(key)) || words.every(word => text.includes(word))) {
       total++;
-      if (matches.length < limit) matches.push(record);
+      if (matches.length < cap) matches.push(record);
     }
   }
   if (exact.length) {
-    return { records: exact.concat(limit === 8 ? matches : []).slice(0, limit),
+    const records = exact.concat(cap === 8 ? matches : []);
+    return { records: Number.isFinite(limit) ? records.slice(0, limit) : records,
       mode: exactCount > 1 ? 'choices' : 'exact', total: exactCount };
   }
   return { records: matches, mode: matches.length ? 'browse' : 'none', total };

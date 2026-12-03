@@ -9,7 +9,10 @@ import {
   configurationId, emptyFoundation, emptyPrivateStores, fact, foundationSchema, identityPayload,
   importedEntriesAreUnreviewed, modelId, referenceId, slugId
 } from './foundation.mjs';
-import { nextSelection, searchWatches, titleFor } from './model.mjs';
+import { identityDirectory } from './maker-identities.mjs';
+import {
+  CHOICE_PAGE_SIZE, matchOpen, nextSelection, openEntries, searchWatches, selectionCount, titleFor
+} from './model.mjs';
 import { previewPolicy } from './policy.mjs';
 
 const { index } = project(seed);
@@ -132,4 +135,88 @@ test('selection narrows from model to reference to configuration when several ma
   const refs = nextSelection(models.groups.find(group => group.key === 'Submariner').records);
   assert.equal(refs.step, 'reference');
   assert.deepEqual(refs.groups.map(group => group.key).sort(), ['124060', '126610LN']);
+});
+
+const openDatabase = JSON.parse(await readFile(new URL('./open_database/catalogue.json', import.meta.url)));
+const makerDatabase = JSON.parse(await readFile(new URL('./maker_identities.json', import.meta.url)));
+
+function importedEntries(maker) {
+  const found = identityDirectory(openDatabase, makerDatabase, seed).find(([name]) => name === maker);
+  const groups = new Map();
+  for (const item of found[1]) {
+    if (!groups.has(item.evidence)) groups.set(item.evidence, []);
+    groups.get(item.evidence).push(item.row);
+  }
+  return [...groups].flatMap(([evidence, records]) => openEntries(maker, { evidence, reviewer: null, records }));
+}
+
+const contrast = (a, b) => {
+  const channel = hex => {
+    const value = parseInt(hex, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = colour => {
+    const hex = colour.replace('#', '');
+    return 0.2126 * channel(hex.slice(0, 2)) + 0.7152 * channel(hex.slice(2, 4)) + 0.0722 * channel(hex.slice(4, 6));
+  };
+  const values = [lum(a), lum(b)].sort((left, right) => right - left);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+};
+
+test('the focus outline is a dark site colour with at least 3:1 contrast on ivory and gold', async () => {
+  const css = await readFile(new URL('./preview.css', import.meta.url), 'utf8');
+  const tokens = Object.fromEntries([...css.matchAll(/--([a-z-]+):\s*(#[0-9A-Fa-f]{3,8})/g)].map(match => [match[1], match[2]]));
+  const rule = css.match(/:focus-visible[^{]*\{([^}]+)\}/);
+  assert.ok(rule);
+  const outline = rule[1].match(/outline:\s*3px\s+solid\s+([^;]+)/);
+  assert.ok(outline);
+  let colour = outline[1].trim();
+  const token = colour.match(/^var\(--([a-z-]+)\)$/);
+  if (token) colour = tokens[token[1]];
+  assert.equal(colour.toLowerCase(), tokens.charcoal.toLowerCase());
+  assert.ok(contrast(colour, tokens.ivory) >= 4.5, contrast(colour, tokens.ivory));
+  assert.ok(contrast(colour, tokens.gold) >= 4.5, contrast(colour, tokens.gold));
+});
+
+test('Omega seamaster groups every match into all 12 families', () => {
+  const limited = matchOpen(importedEntries('Omega'), 'seamaster', 20);
+  const all = matchOpen(importedEntries('Omega'), 'seamaster');
+  assert.equal(limited.records.length, 20);
+  assert.equal(limited.total, 1276);
+  assert.equal(all.records.length, 1276);
+  assert.equal(all.total, 1276);
+  const narrow = nextSelection(limited.records);
+  assert.equal(narrow.step, 'model');
+  assert.equal(narrow.groups.length, 2);
+  const fork = nextSelection(all.records);
+  assert.equal(fork.step, 'model');
+  const labels = fork.groups.map(group => group.label);
+  assert.deepEqual(labels, [
+    'Aqua Terra', 'Miscellaneous', 'Museum Collection', 'Railmaster', 'Seamaster', 'Seamaster 120M',
+    'Seamaster 300', 'Seamaster Bullhead', 'Seamaster Diver 300M', 'Seamaster Planet Ocean',
+    'Seamaster PloProf', 'X-33 / Z-33'
+  ]);
+  assert.equal(fork.groups.reduce((sum, group) => sum + group.records.length, 0), 1276);
+  for (const name of ['Aqua Terra', 'Seamaster Diver 300M', 'Seamaster Planet Ocean', 'Seamaster 300']) {
+    assert.ok(labels.includes(name), name);
+  }
+  const message = selectionCount(fork.step, all.records.length, fork.groups.length);
+  assert.equal(message, 'We found 1,276 watches in 12 models.');
+  assert.doesNotMatch(message, /try a more specific search/i);
+  assert.equal(CHOICE_PAGE_SIZE, 20);
+});
+
+test('Christopher Ward C1 grouping uses the full 48 matches, not the first 20', () => {
+  const limited = matchOpen(importedEntries('Christopher Ward'), 'C1', 20);
+  const all = matchOpen(importedEntries('Christopher Ward'), 'C1');
+  assert.equal(limited.records.length, 20);
+  assert.equal(all.records.length, 48);
+  assert.equal(all.total, 48);
+  assert.equal(nextSelection(limited.records).groups.length, 10);
+  const fork = nextSelection(all.records);
+  assert.equal(fork.step, 'model');
+  assert.equal(fork.groups.length, 17);
+  assert.equal(fork.groups.reduce((sum, group) => sum + group.records.length, 0), 48);
+  assert.equal(selectionCount(fork.step, all.records.length, fork.groups.length),
+    'We found 48 watches in 17 models.');
 });
