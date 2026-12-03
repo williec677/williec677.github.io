@@ -313,6 +313,7 @@ export async function compile(output, input = seed) {
     if (includeOpen) {
       const directory = [];
       for (const [maker, rows] of Object.entries(openDatabase.brands)) {
+        if (!rows.length) continue;
         const parts = [];
         let group = [];
         let raw = 0;

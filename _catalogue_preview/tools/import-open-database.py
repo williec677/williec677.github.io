@@ -21,9 +21,16 @@ MISSING = re.compile(r"^(?:n/?a|none|unknown|undefined|no reference|[-–—?]+)
 DASH = re.compile(r"\s+[-–—]\s+|[–—]")
 MATERIAL = re.compile(
     r"\s+(?:stainless steel|(?:(?:white|pink|rose|yellow|red|sedna|moonshine|everose)\s+gold)"
-    r"|steel|titanium|platinum|bronze|ceramic|carbon fiber|silver plated)(?=\s|$)", re.I
+    r"|gold(?=\s*/)|steel|titanium|platinum|bronze|ceramic|carbon fiber|silver plated)(?=\s|/|$)", re.I
 )
-UNIT = re.compile(r"\s+\d+(?:[.,]\d+)?\s*(?:mm|bar|atm)(?=\s|$)", re.I)
+UNIT = re.compile(r"\d+(?:[.,]\d+)?\s*(?:mm|bar|atm)", re.I)
+SPEC_TEXT = re.compile(
+    r"(?<!\w)(?:gold[\s-]+plated|two[\s-]+tone|mother[\s-]+of[\s-]+pearl|pvd|rolesor|"
+    r"tantalum|dlc|ros[ée]gold|rotgold|gelbgold|wei(?:ß|ss)gold|edelstahl|stahl|platin|titane|nacre|"
+    r"stainless[\s-]+steel|(?:white|pink|rose|yellow|red|sedna|moonshine|everose|honey|gr[ae]y)[\s-]+gold|"
+    r"steel|gold|titanium|platinum|bronze|ceramic|carbon[\s-]+fiber|silver[\s-]+plated|"
+    + UNIT.pattern + r")(?!\w)", re.I
+)
 SIZE_TAIL = re.compile(r"\s+\d{2}(?:[.,]\d+)?$")
 WEB_ADDRESS = re.compile(r"(?:https?://|www\.)", re.I)
 CONTROL = re.compile(r"[\x00-\x1f\x7f]")
@@ -80,12 +87,15 @@ def trim_name(value, nicknames):
     stem, separator, _ = value.partition(" / ")
     material = MATERIAL.search(stem)
     stem = stem[:material.start()] if material else stem
-    unit = UNIT.search(stem)
+    unit = re.search(r"\s+(?:" + UNIT.pattern + r")(?=\s|/|$)", stem, re.I)
     stem = stem[:unit.start()] if unit else stem
     if material or separator:
         stem = SIZE_TAIL.sub("", stem)
+    stem = SPEC_TEXT.sub(" ", stem)
     stem = nicknames.sub("", stem)
-    return DASH.sub(" ", stem).strip(" ,/\"'").strip()
+    stem = re.sub(r"\(\s*\)", "", stem)
+    stem = " ".join(DASH.sub(" ", stem).split()).strip(" ,/\"'-")
+    return "" if stem.casefold() in {"sapphire", "acrylic"} else stem
 
 
 def overlaps_seed(brand, reference, aliases, reservations):
@@ -172,6 +182,9 @@ def write_report(rows, spellings, counts, database):
     metrics = ("source", "duplicate", "empty", "placeholder", "blank_name", "held_name", "trimmed", "seed", "conflicts")
     totals = sum(counts.values(), Counter())
     total = sum(map(len, database.values()))
+    empty_brands = [brand for brand, identities in database.items() if not identities]
+    leftovers = sum(bool(SPEC_TEXT.search(name)) for identities in database.values()
+                    for _, name, _, _ in identities)
     lines = [
         "# Timepiecepedia identity review", "",
         f"Snapshot {COMMIT}. The CSV contains {len(rows):,} rows and {len(spellings)} brand spellings. "
@@ -182,6 +195,11 @@ def write_report(rows, spellings, counts, database):
         "material or explicit unit is removed from compound names. Known collector nicknames are excluded from identity labels. "
         "The remaining names are source labels and still need maker review. Blank names, unusable identity text, and "
         "missing or placeholder references are held. The original seeds and review records take priority on overlap.", "",
+        f"The display name audit found {leftovers:,} names with a targeted specification term remaining. "
+        "The audit covers material and finish terms, slash suffix terms, and measurements with explicit units.", "",
+        f"The open index supplies {len(database) - len(empty_brands)} brands with identities. "
+        "The dropdown also includes brands with eligible original preview records.", "",
+        "Brands without open identities are " + ", ".join(empty_brands) + ".", "",
         "Duplicate counts are extra rows after the first appearance of a case normalized brand and primary reference. "
         "Punctuation in the reference is preserved. For usable conflicts the first eligible source name is retained and "
         "up to four distinct aliases are kept. Known collector nicknames in the source alias field stay inactive. "

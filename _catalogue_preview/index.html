@@ -24,7 +24,7 @@ sitemap: false
       <p>Pick a brand, type a model name or number, then press Search.</p>
       <form id="search" class="search">
         <label for="brand">Brand</label>
-        <select id="brand"><option value="">Choose a brand</option></select>
+        <select id="brand" aria-required="true"><option value="">Choose a brand</option></select>
         <label for="query">Model name or number</label>
         <div class="model">
           <input id="query" type="text" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">

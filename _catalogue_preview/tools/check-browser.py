@@ -70,10 +70,12 @@ def layout(context, page, width, font, keyboard):
     assert response.headers["x-robots-tag"] == "noindex, nofollow, noarchive"
     assert response.headers["cache-control"] == "no-store"
     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,nofollow,noarchive"
-    expect(page.locator("#brand option")).to_have_count(228)
-    assert page.locator("#brand option").first.text_content() == "All brands"
-    for name in ["Omega", "Rolex", "Casio", "Bulova", "Mermont", "Direnzo"]:
+    expect(page.locator("#brand option")).to_have_count(207)
+    assert page.locator("#brand option").first.text_content() == "Choose a brand"
+    for name in ["Omega", "Rolex", "Casio", "Christopher Ward"]:
         expect(page.locator("#brand option").filter(has_text=re.compile("^" + name + "$"))).to_have_count(1)
+    for name in ["Baltic", "Bulova", "Mermont", "Direnzo"]:
+        expect(page.locator("#brand option").filter(has_text=re.compile("^" + name + "$"))).to_have_count(0)
     brand = page.get_by_role("combobox", name="Brand", exact=True)
     query = page.get_by_role("combobox", name="Model name or number")
     search = page.get_by_role("button", name="Search", exact=True)
@@ -149,8 +151,14 @@ def layout(context, page, width, font, keyboard):
     expect(page.locator("#results li")).to_have_count(0)
     expect(page.get_by_role("link", name="Start over")).to_be_hidden()
     search.click()
-    live_status(page, session, "#status", "Please pick a brand or type a model first.")
+    live_status(page, session, "#status", "Please pick a brand.")
+    query.fill("16710")
+    query.press("Enter")
+    live_status(page, session, "#status", "Please pick a brand.")
+    expect(brand).to_be_focused()
+    expect(page.locator("#results h3")).to_have_count(0)
 
+    brand.select_option("Rolex")
     query.fill("16710")
     query.press("Enter")
     live_status(page, session, "#status", "Which one do you mean?")
@@ -206,7 +214,7 @@ def cold(browser):
     page.on("response", lambda response: sizes.update({response.url.rsplit("/", 1)[-1]: int(response.headers["content-length"])})
             if response.url.endswith(".json") and response.ok else None)
     page.goto(URL)
-    expect(page.locator("#brand option")).to_have_count(228)
+    expect(page.locator("#brand option")).to_have_count(207)
     page.locator("#brand").select_option("Rolex")
     page.locator("#query").evaluate("(input) => input.value = 'Batman'")
     page.evaluate("""() => {
@@ -252,7 +260,7 @@ def open_catalogue(browser):
 
     page.on("response", response_size)
     page.goto(URL)
-    expect(page.locator("#brand option")).to_have_count(228)
+    expect(page.locator("#brand option")).to_have_count(207)
     assert not shards
     page.locator("#brand").select_option("Omega")
     query = page.locator("#query")
@@ -284,10 +292,10 @@ def open_catalogue(browser):
     expect(page.locator("#status")).to_contain_text("Showing 20.")
     assert measurements(page)["width"] == 320
     ids = set(shards)
-    page.locator("#brand").select_option("Bulova")
+    page.locator("#brand").select_option("")
     query.fill("watch")
     query.press("Enter")
-    expect(page.locator("#status")).to_contain_text("We could not find that watch yet.")
+    expect(page.locator("#status")).to_have_text("Please pick a brand.")
     assert set(shards) == ids
     print(f"PASS open catalogue at 320px. {len(shards)} Omega shards and {sum(shards.values()):,} gzip bytes. "
           f"Directory {sizes['open_directory.json']:,} gzip bytes. "

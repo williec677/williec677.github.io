@@ -91,12 +91,11 @@ let directory = [];
 const openCache = new Map();
 const brandsReady = manifest().then(async info => {
   checkRelease(info);
-  if (info.files['open_directory.json']) directory = await readPayload(info, 'open_directory.json');
+  if (info.files['open_directory.json']) directory = await readPayload(info, 'open_directory.json').catch(() => []);
   const names = new Set([...info.brands.map(item => item.name), ...directory.map(([name]) => name)]);
-  brand.options[0].textContent = info.all_brands ? 'All brands' : 'Choose a brand';
   brand.append(...[...names].sort((a, b) => a.localeCompare(b, 'en')).map(name => make('option', name)));
-  return info.all_brands;
-}).catch(() => null);
+  return true;
+}).catch(() => false);
 
 async function getOpen(maker) {
   const slot = directory.findIndex(([name]) => name === maker);
@@ -222,11 +221,10 @@ async function updateSuggestions() {
   closeSuggestions();
   const sequence = suggestionSequence;
   const text = query.value;
-  if (!text.trim()) return;
+  const maker = brand.value;
+  if (!maker || !text.trim()) return;
   try {
-    const allBrands = await brandsReady;
-    if (allBrands === null || (!allBrands && !brand.value) || sequence !== suggestionSequence) return;
-    const maker = brand.value;
+    if (!await brandsReady || sequence !== suggestionSequence) return;
     const [{ index }, entries] = await Promise.all([getIndex(maker), getOpen(maker)]);
     if (sequence !== suggestionSequence) return;
     suggestions = suggestWatches(index, maker, text, previewPolicy);
@@ -287,21 +285,25 @@ async function search() {
   const sequence = ++searchSequence;
   closeSuggestions();
   clearResults();
-  startOver.hidden = !previewPolicy.proposedStartOver;
   const text = query.value;
   const maker = brand.value;
   const selection = chosen;
-  if (!maker && !text.trim()) { status.textContent = WATCH_MESSAGES.empty; return; }
   status.textContent = 'Looking up watches.';
   try {
-    const allBrands = await brandsReady;
+    const ready = await brandsReady;
     if (sequence !== searchSequence) return;
-    if (allBrands === false && !maker) { status.textContent = 'Please pick a brand.'; return; }
+    if (!ready) throw new Error('Preview unavailable');
+    if (!maker) {
+      status.textContent = 'Please pick a brand.';
+      brand.focus();
+      return;
+    }
+    startOver.hidden = !previewPolicy.proposedStartOver;
     const { index, release } = await getIndex(maker);
     let result = searchWatches(index, maker, text, selection, previewPolicy);
     if (selection?.record.evidence === OPEN_EVIDENCE && selection.record.maker === maker) {
       result = { records: [selection.record], mode: 'exact' };
-    } else if (maker && text.trim() && !['exact', 'choices'].includes(result.mode)) {
+    } else if (text.trim() && !['exact', 'choices'].includes(result.mode)) {
       const open = matchOpen(await getOpen(maker), text, 20);
       if (open.mode !== 'none') {
         result = open.mode === 'browse' && result.mode === 'browse'

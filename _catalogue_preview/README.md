@@ -25,7 +25,7 @@ The maintenance reader accepts a brand and one or more HTTPS page addresses from
 
 The local preview includes a CC0 identity snapshot. The [data review](reports/open-database.md) links the pinned CSV and records the import counts and exclusions. To reproduce the snapshot, download that exact CSV and run `python _catalogue_preview/tools/import-open-database.py /path/to/references.csv`. The importer checks its SHA256 before generating the snapshot and report. Compilation and tests use the checked in snapshot offline.
 
-Choose a brand to search its imported references. All brands searches the small original preview index. The open dataset appears with its evidence flag and a null reviewer. The original preview records take priority. The sample collection and vintage flows continue to search the original preview index.
+Choose a brand to search its imported references and eligible original records. The dropdown includes brands with at least one eligible identity. The open dataset appears with its evidence flag and a null reviewer. The original preview records take priority. The sample collection and vintage flows continue to search the original preview index.
 
 ## Preview release
 
