@@ -4,7 +4,7 @@ export const normalize = value => String(value ?? '').normalize('NFD')
   .replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const compact = value => normalize(value).replaceAll(' ', '');
 const digit = char => char >= '0' && char <= '9';
-// Identifiers stop only where letters and digits meet, so C1 never reaches C12.
+// Stop where letters meet digits: C1 never reaches C12.
 export const identifierPrefix = (value, key) => value.startsWith(key) &&
   (value.length === key.length || digit(value[key.length]) !== digit(key.at(-1)));
 const startsAs = (value, key) => /\d/.test(key) ? identifierPrefix(value, key) : value.startsWith(key);

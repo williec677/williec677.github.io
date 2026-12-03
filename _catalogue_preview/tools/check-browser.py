@@ -1,6 +1,8 @@
 """Exercise the local preview using Chromium and Playwright."""
 
+import datetime
 import json
+import os
 import re
 import shutil
 import sys
@@ -390,8 +392,10 @@ def collection(browser, width):
     expect(page.locator("#mine")).to_have_text("My Collection (2)")
     page.get_by_role("button", name="In My Collection \u2713 (View)").tap()
     expect(page.get_by_role("heading", name="My Collection")).to_be_focused()
-    page.locator(".vault-list > li").nth(1).get_by_role("button", name="Delete").tap()
+    page.locator(".vault-list > li").nth(1).get_by_role("button").tap()
+    page.get_by_role("button", name="Delete").tap()
     page.get_by_role("button", name="Yes, delete").tap()
+    expect(page.locator("#vault [role=status]").first).to_have_text("Watch deleted.")
     expect(page.locator("#mine")).to_have_text("My Collection (1)")
     page.reload()
 
@@ -412,20 +416,24 @@ def collection(browser, width):
     expect(page.get_by_role("heading", name="My Collection")).to_be_focused()
     cards = page.locator(".vault-list > li")
     expect(cards).to_have_count(3)
-    expect(cards.nth(1).locator("h3")).to_have_text("Unidentified watch")
-    expect(cards.nth(2)).to_contain_text("Vintage")
-    cards.nth(1).get_by_role("button", name="Edit").tap()
+    expect(cards.nth(1)).to_have_text("Unidentified watch")
+    cards.nth(2).get_by_role("button").tap()
+    expect(page.locator(".vault-facts")).to_contain_text("Vintage (older)")
+    page.get_by_role("button", name="Back to My Collection").tap()
+    cards.nth(1).get_by_role("button").tap()
+    page.get_by_role("button", name="Edit").tap()
     page.locator("#vault").get_by_label("Model or name").fill("Pocket watch from grandpa")
     page.get_by_role("button", name="Save changes").tap()
     expect(page.locator("#vault [role=status]").first).to_have_text("Changes saved.")
-    expect(cards.nth(1).locator("h3")).to_have_text("Pocket watch from grandpa")
+    expect(cards.nth(1)).to_have_text("Pocket watch from grandpa")
 
     with page.expect_download() as info:
         page.get_by_role("button", name="Download a backup").tap()
     backup = Path(tempfile.mkdtemp()) / "backup.json"
     info.value.save_as(backup)
     assert json.loads(backup.read_text())["format"] == "mrtictoctalk.my-collection"
-    cards.nth(0).get_by_role("button", name="Delete").tap()
+    cards.nth(0).get_by_role("button").tap()
+    page.get_by_role("button", name="Delete").tap()
     page.get_by_role("button", name="Yes, delete").tap()
     expect(cards).to_have_count(2)
     with page.expect_file_chooser() as chooser:
@@ -450,6 +458,109 @@ def collection(browser, width):
           f"backup and restore, minimum target {min(min(w, h) for w, h, _ in sizes):.0f}px", flush=True)
 
 
+def dashboard(browser, width):
+    """The collection dashboard: empty state, totals with and without typed amounts, reminders, one watch, plain text only."""
+    context = browser.new_context(viewport={"width": width, "height": 844}, has_touch=True, reduced_motion="reduce")
+    page = context.new_page()
+    requests = []
+    errors = []
+    page.on("request", lambda request: requests.append(request.url))
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("dialog", lambda dialog: errors.append("dialog " + dialog.message))
+    shots = os.environ.get("SHOTS")
+    shot = lambda name: shots and page.screenshot(path=f"{shots}/dashboard-dec3-{width}-{name}.png", full_page=True)
+    page.goto(URL)
+    vault = page.locator("#vault")
+    page.locator("#mine").tap()
+    expect(vault.get_by_text("You have no watches saved yet. Tap Add a Watch to save your first one.")).to_be_visible()
+    expect(vault.get_by_role("button", name="Add a Watch")).to_have_count(1)
+    expect(vault.get_by_text("Total you paid")).to_have_count(0)
+    expect(page.locator(".vault-note")).to_contain_text("Clearing browser data")
+    shot("1-empty")
+    requests.clear()
+
+    def add(brand, model, details=None):
+        page.locator("#mine").tap()
+        vault.get_by_role("button", name="Add a Watch").tap()
+        expect(page.get_by_role("heading", name="Add a Watch")).to_be_focused()
+        vault.get_by_label("Brand").fill(brand)
+        vault.get_by_label("Model or name").fill(model)
+        if details:
+            page.get_by_text("Add optional details").tap()
+            for label, value in details.items():
+                control = vault.get_by_label(label, exact=True)
+                if label == "Age of the watch":
+                    control.select_option(value)
+                else:
+                    control.fill(value)
+        save = vault.get_by_role("button", name="Save", exact=True)
+        save.dblclick()
+        expect(page.locator(".vault-done")).to_be_visible()
+
+    add("Tudor", "Black Bay")
+    page.locator("#mine").tap()
+    expect(page.locator(".vault-stat").nth(0)).to_contain_text("1")
+    expect(page.locator(".vault-stat").nth(1)).to_have_text("Total you paid" + "Not entered")
+    expect(page.locator(".vault-stat").nth(2)).to_have_text("Your own estimate" + "Not entered")
+    expect(page.locator(".vault-due")).to_have_text("Nothing due")
+    soon = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+    far = (datetime.date.today() + datetime.timedelta(days=400)).isoformat()
+    add("Rolex", "Submariner", {"Price you paid in US dollars": "9,000", "What you think it is worth": "11000",
+                                "Next service date": soon, "Last service date": "2021-06-01"})
+    hostile = '<img src=x onerror=alert(1)> "Grandpa\'s" & <b>'
+    add("Longines", hostile, {"Age of the watch": "vintage", "Price you paid in US dollars": "1200.50", "Next service date": far,
+                              "Notes": "<script>alert(1)</script>\nSecond line"})
+    expect(page.locator("#mine")).to_have_text("My Collection (3)")
+    page.locator("#mine").tap()
+    stats = page.locator(".vault-stat")
+    expect(stats.nth(0)).to_have_text("Watches3")
+    expect(stats.nth(1)).to_have_text("Total you paid$10,200.50From 2 of 3 watches.")
+    expect(stats.nth(2)).to_have_text("Your own estimate$11,000From 1 of 3 watches.")
+    due = page.locator(".vault-due li")
+    expect(due).to_have_count(1)
+    expect(due.first).to_contain_text("Rolex Submariner: service due ")
+    items = page.locator(".vault-list > li")
+    expect(items).to_have_count(3)
+    expect(items.nth(2)).to_have_text("Longines " + hostile)
+    assert page.locator("#vault img, #vault script, #vault b").count() == 0
+    expect(vault.get_by_role("button", name="Add a Watch")).to_have_count(1)
+    expect(page.locator(".vault-note")).to_contain_text("Clearing browser data")
+    expect(vault.get_by_text("Price you paid")).to_have_count(0)
+    shot("2-three-watches")
+    sizes = page.evaluate("""() => [...document.querySelectorAll('#vault button, #vault input, #vault select, .vault-links button')]
+      .filter(element => element.offsetParent).map(element => {
+        const rect = element.getBoundingClientRect();
+        return [rect.width, rect.height, parseFloat(getComputedStyle(element).fontSize)];
+      })""")
+    assert sizes and all(w >= 48 and h >= 48 and f >= 18 for w, h, f in sizes), sizes
+    texts = page.evaluate("[...document.querySelectorAll('#vault p, #vault li, #vault span, #vault strong')].filter(e => e.offsetParent).map(e => parseFloat(getComputedStyle(e).fontSize))")
+    assert texts and min(texts) >= 18, texts
+    assert page.evaluate("document.documentElement.scrollWidth") == width
+
+    items.nth(2).get_by_role("button").tap()
+    expect(page.get_by_role("heading", name="Longines " + hostile)).to_be_focused()
+    facts = page.locator(".vault-facts")
+    expect(facts).to_contain_text("Vintage (older)")
+    expect(facts).to_contain_text("$1,200.50")
+    expect(facts).to_contain_text("<script>alert(1)</script>")
+    expect(facts).not_to_contain_text("Your own estimate")
+    assert page.locator("#vault img, #vault script, #vault b").count() == 0
+    page.get_by_role("button", name="Back to My Collection").tap()
+    items.nth(1).get_by_role("button").tap()
+    expect(facts).to_contain_text("Price you paid$9,000")
+    expect(facts).to_contain_text("Your own estimate$11,000")
+    expect(facts).to_contain_text("Last serviceJune 1, 2021")
+    shot("3-one-watch")
+    assert page.evaluate("document.documentElement.scrollWidth") == width
+    page.get_by_role("button", name="Back to My Collection").tap()
+    expect(page.get_by_role("heading", name="My Collection")).to_be_focused()
+    assert requests == [], requests
+    assert not errors, errors
+    context.close()
+    print(f"PASS dashboard at {width}px: empty state, totals with and without amounts, reminders, one watch, "
+          f"plain text only, no requests, minimum target {min(min(w, h) for w, h, _ in sizes):.0f}px", flush=True)
+
+
 def vault_user(browser):
     """A Collector Vault user with long notes and one broken record still gets a working collection."""
     context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
@@ -464,19 +575,24 @@ def vault_user(browser):
         {"id": "w3", "brand": "Tudor", "model": "Black Bay", "notes": "m" * 5000}]}
     page.evaluate("data => localStorage.setItem('mrtictoctalk:/collector-vault/:v2', JSON.stringify(data))", vault)
     page.reload()
-    expect(page.locator("#mine")).to_have_text("My Collection (3)")
+    expect(page.locator("#mine")).to_have_text("My Collection (2)")
     page.locator("#mine").tap()
     expect(page.locator(".vault-list > li")).to_have_count(2)
     expect(page.locator("#vault")).to_contain_text("1 saved watch could not be read (Omega Speedmaster). It is still safe in the Collector Vault")
     expect(page.locator("#mine")).to_have_text("My Collection (2)")
-    page.locator("#vault").get_by_role("button", name="Add a watch by hand").tap()
+    page.locator("#vault").get_by_role("button", name="Add a Watch").tap()
     assert page.locator("#vault datalist option").count() == 208
     page.get_by_role("button", name="Save", exact=True).tap()
     expect(page.locator("#mine")).to_have_text("My Collection (3)")
     assert len(json.loads(page.evaluate("localStorage.getItem('mrtictoctalk:/collector-vault/:v2')"))["watches"]) == 3
+    page.reload()
+    expect(page.locator("#mine")).to_have_text("My Collection (3)")
+    page.locator("#mine").tap()
+    expect(page.locator(".vault-list > li")).to_have_count(3)
+    expect(page.locator("#vault")).to_contain_text("1 saved watch could not be read (Omega Speedmaster). It is kept aside unchanged")
     assert not errors, errors
     context.close()
-    print("PASS Collector Vault user: long notes migrate, broken record skipped and reported, saves still work", flush=True)
+    print("PASS Collector Vault user: long notes migrate, broken record kept aside and still reported after saving, counter matches the list", flush=True)
 
 
 def numbers(browser):
@@ -532,6 +648,8 @@ with sync_playwright() as playwright:
     unavailable(browser)
     for width in (320, 390):
         collection(browser, width)
+    for width in (320, 390):
+        dashboard(browser, width)
     vault_user(browser)
     numbers(browser)
     browser.close()

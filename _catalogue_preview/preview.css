@@ -96,3 +96,14 @@ button.quiet:hover { background: var(--subtle); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+.vault-add { width: 100%; min-height: 64px; font-size: 1.25rem; margin-block: .5rem 1rem; }
+.vault-stats { display: grid; gap: .6rem; margin-block: 1rem; }
+.vault-stat { display: grid; gap: .15rem; padding: .75rem; border: 2px solid var(--gold); background: var(--card); }
+.vault-stat strong { font-size: 1.5rem; }
+.vault-due, .vault-list { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.vault-due li { padding: .6rem .75rem; border-left: 6px solid var(--gold); background: var(--card); }
+.vault-due li.late { font-weight: 700; }
+.vault-watch { width: 100%; min-height: 56px; text-align: left; overflow-wrap: anywhere; }
+.vault-facts { display: grid; gap: .2rem; margin-block: 1rem; }
+.vault-facts dt { font-weight: 700; margin-top: .6rem; }
+.vault-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }

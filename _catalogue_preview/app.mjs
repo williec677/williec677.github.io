@@ -59,12 +59,13 @@ const status = byId('status');
 const results = byId('results');
 const startOver = byId('clear');
 const mine = byId('mine');
-// Collection code loads only when used. It sends nothing anywhere.
+// Collection code loads only when used and sends nothing.
 const use = (name, ...args) => import('./collection.mjs').then(module => module[name](...args));
 const keep = (host, item, trigger) => use('addPanel', host, item, trigger);
 const key = 'mrtictoctalk:';
 const saved = () => { try { return JSON.parse(localStorage[key + 'my-collection'] ?? localStorage[key + '/collector-vault/:v2']).watches || []; } catch { return []; } };
 mine.textContent = 'My Collection (' + saved().length + ')';
+saved()[0] && use('setCount');
 mine.onclick = () => use('showCollection');
 const byHand = preset => use('manualPanel', undefined, undefined, preset);
 byId('by-hand').onclick = () => byHand({ brand: brand.value });

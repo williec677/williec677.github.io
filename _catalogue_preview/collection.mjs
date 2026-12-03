@@ -1,5 +1,5 @@
 import { modelLabel } from './model.mjs';
-import { backupText, dollarsToCents, has, MAX_FILE, needsBackup, openCollection, skippedNote, titleOf, today } from './collection-store.mjs';
+import { backupText, dollars, dollarsToCents, has, longDate, MAX_FILE, needsBackup, openCollection, skippedNote, summary, titleOf, today } from './collection-store.mjs';
 
 const store = openCollection();
 const make = (tag, text, cls) => {
@@ -82,11 +82,12 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
   guess.inputMode = 'decimal';
   field(more, 'Condition', select('condition', CONDITION, item.condition));
   field(more, 'Box and papers', select('box_papers', BOX, item.box_papers));
-  field(more, 'Next service date', input('next_service', item.next_service, 'date'));
+  field(more, 'Last service date', input('last_service', item.last_service, 'date'));
+  field(more, 'Next service date', input('next_service', item.next_service, 'date'), 'We remind you when it is close.');
   const notes = make('textarea');
   notes.name = 'notes';
   notes.value = item.notes ?? '';
-  notes.maxLength = 2000;
+  notes.maxLength = 5000;
   field(more, 'Notes', notes);
   const save = make('button', saveLabel, 'primary');
   save.type = 'submit';
@@ -111,7 +112,8 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
 }
 
 const counter = () => document.getElementById('mine');
-function setCount(state) {
+export function setCount(state) {
+  try { state ??= store.load(); } catch { return; }
   const mine = counter();
   if (mine) mine.textContent = 'My Collection (' + state.watches.length + ')';
 }
@@ -189,71 +191,103 @@ export function addPanel(host, item, trigger) {
   return panel;
 }
 
-export function manualPanel(host = document.getElementById('vault'), brands = allBrands(), preset = {}) {
+export function manualPanel(host = document.getElementById('vault'), brands = allBrands(), preset = {}, fromDashboard = false) {
   host.hidden = false;
-  const heading = make('h2', 'Add a watch by hand');
+  const heading = make('h2', fromDashboard ? 'Add a Watch' : 'Add a watch by hand');
   heading.tabIndex = -1;
   const panel = make('div', undefined, 'vault-panel');
-  const intro = make('p', 'For vintage, rare or unknown watches. Fill in only what you know, then press Save.');
+  const intro = make('p', 'Fill in only what you know, then press Save. Vintage, rare and unknown watches are fine.');
   const { form } = watchForm({ era: 'unknown', ...preset, source: 'manual' }, {
     identity: true, brands,
     onSave(next) { saved(panel, store.add({ ...next, source: preset.source ?? 'manual' })); },
-    onCancel: () => { host.replaceChildren(); host.hidden = true; }
+    onCancel: () => fromDashboard ? showCollection(host, brands) : (host.replaceChildren(), host.hidden = true)
   });
-  panel.append(intro, form);
+  panel.append(intro);
+  const query = document.getElementById('query');
+  if (fromDashboard && query) panel.append(make('p', 'Know the model or number? You can search for it instead.', 'hint'),
+    button('Search for it instead', () => { host.replaceChildren(); host.hidden = true; query.focus(); }, 'quiet'));
+  panel.append(form);
   host.replaceChildren(heading, panel);
   heading.focus();
 }
 
-function card(item, refresh, brands) {
-  const li = make('li');
-  const show = () => {
-    const facts = [item.era === 'vintage' ? 'Vintage' : item.era === 'modern' ? 'Modern' : '',
-      item.purchase_date && 'Got it ' + item.purchase_date, item.condition, item.box_papers,
-      item.next_service && 'Next service ' + item.next_service].filter(Boolean);
-    li.replaceChildren(make('h3', titleOf(item)));
-    if (!item.catalogue_id) li.append(make('p', 'Added by hand', 'hint'));
-    if (facts.length) li.append(make('p', facts.join(' · ')));
-    if (item.notes) li.append(make('p', item.notes, 'hint'));
-    const actions = make('div', undefined, 'vault-actions');
-    actions.append(button('Edit', edit), button('Delete', confirm, 'quiet'));
-    li.append(actions);
-  };
+const ERA = { vintage: 'Vintage (older)', modern: 'Modern (made recently)' };
+
+// One watch, with every detail the owner saved. Edit and Delete live here, not on the dashboard.
+function watchView(host, item, brands, back) {
+  const heading = make('h2', titleOf(item));
+  heading.tabIndex = -1;
+  const rows = [['Brand', item.brand], ['Model', item.model], ['Reference number', item.reference],
+    ['Age', ERA[item.era] ?? 'Not sure'], ['Date you got it', longDate(item.purchase_date)],
+    ['Price you paid', item.purchase != null && dollars(item.purchase)], ['Your own estimate', item.estimate != null && dollars(item.estimate)],
+    ['Condition', item.condition], ['Box and papers', item.box_papers], ['Last service', longDate(item.last_service)],
+    ['Next service', longDate(item.next_service)], ['Added', item.catalogue_id ? 'From the catalogue' : 'By hand'], ['Notes', item.notes]];
+  const facts = make('dl', undefined, 'vault-facts');
+  for (const [label, value] of rows) if (value) facts.append(make('dt', label), make('dd', value));
+  const actions = make('div', undefined, 'vault-actions');
   const edit = () => {
     const { form } = watchForm(item, {
       identity: !item.catalogue_id, brands, saveLabel: 'Save changes', editing: true,
-      onSave(next) { refresh(store.update(next), 'Changes saved.'); },
-      onCancel: show
+      onSave(next) { back(store.update(next), 'Changes saved.'); },
+      onCancel: () => watchView(host, item, brands, back)
     });
-    li.replaceChildren(make('h3', 'Edit ' + titleOf(item)), form);
+    host.replaceChildren(make('h2', 'Edit ' + titleOf(item)), form);
     form.querySelector('input, select')?.focus();
   };
   const confirm = () => {
-    const ask = make('p', 'Delete ' + titleOf(item) + ' from My Collection? This cannot be undone unless you have a backup.');
-    const actions = make('div', undefined, 'vault-actions');
-    actions.append(button('Yes, delete', () => refresh(store.remove(item.id), 'Watch deleted.')), button('Keep it', show, 'quiet'));
-    li.replaceChildren(ask, actions);
-    actions.firstChild.focus();
+    const ask = make('p', 'Delete ' + titleOf(item) + ' from My Collection? This cannot be undone unless you have a backup.', 'vault-title');
+    const sure = make('div', undefined, 'vault-actions');
+    sure.append(button('Yes, delete', () => back(store.remove(item.id), 'Watch deleted.')), button('Keep it', () => watchView(host, item, brands, back), 'quiet'));
+    actions.replaceWith(ask, sure);
+    sure.firstChild.focus();
   };
-  show();
-  return li;
+  actions.append(button('Edit', edit), button('Delete', confirm, 'quiet'));
+  host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, facts, actions);
+  heading.focus();
 }
 
-export function showCollection(host = document.getElementById('vault'), brands = allBrands()) {
+function line(label, value, hint) {
+  const row = make('div', undefined, 'vault-stat');
+  row.append(make('span', label), make('strong', value));
+  if (hint) row.append(make('span', hint, 'hint'));
+  return row;
+}
+
+// The dashboard: My Watches, how many, what was paid, the owner's own estimate, services due and one Add a Watch button.
+export function showCollection(host = document.getElementById('vault'), brands = allBrands(), message = '') {
   host.hidden = false;
   const heading = make('h2', 'My Collection');
   heading.tabIndex = -1;
   const status = make('p', '', 'vault-status');
   status.setAttribute('role', 'status');
-  const list = make('ul', undefined, 'results vault-list');
-  list.setAttribute('aria-label', 'My watches');
-  const count = make('p');
-  const refresh = (state, message = '') => {
+  const add = button('Add a Watch', () => manualPanel(host, brands, {}, true), 'primary vault-add');
+  const body = make('div');
+  const back = (state, note = '') => showCollection(host, brands, note);
+  const refresh = (state, note = '') => {
     setCount(state);
-    count.textContent = state.watches.length ? 'You have ' + state.watches.length + (state.watches.length === 1 ? ' watch.' : ' watches.')
-      : 'No watches yet. Search for one above, or add one by hand.';
-    list.replaceChildren(...state.watches.map(item => card(item, refresh, brands)));
-    status.textContent = [message, skippedNote(state)].filter(Boolean).join(' ');
+    status.textContent = [note, skippedNote(state)].filter(Boolean).join(' ');
+    if (!state.watches.length) {
+      body.replaceChildren(make('p', 'You have no watches saved yet. Tap Add a Watch to save your first one.', 'vault-title'));
+      return;
+    }
+    const sum = summary(state);
+    const part = total => total.of && total.of < sum.count ? 'From ' + total.of + ' of ' + sum.count + ' watches.' : '';
+    const stats = make('div', undefined, 'vault-stats');
+    stats.append(line('Watches', String(sum.count)), line('Total you paid', dollars(sum.paid.cents), part(sum.paid)),
+      line('Your own estimate', dollars(sum.estimate.cents), part(sum.estimate)));
+    const service = make('ul', undefined, 'vault-due');
+    service.append(...(sum.due.length ? sum.due.map(({ item, date, late }) =>
+      make('li', titleOf(item) + ': ' + (late ? 'service was due ' : 'service due ') + longDate(date), late ? 'late' : ''))
+      : [make('li', 'Nothing due')]));
+    const list = make('ul', undefined, 'vault-list');
+    list.setAttribute('aria-label', 'My Watches');
+    for (const item of state.watches) {
+      const li = make('li');
+      li.append(button(titleOf(item), () => watchView(host, item, brands, back), 'vault-watch'));
+      list.append(li);
+    }
+    body.replaceChildren(make('p', 'Prices are only what you typed. They stay private on this device.', 'hint'), stats,
+      make('h3', 'Service reminders'), service, make('h3', 'My Watches'), list);
   };
   const file = make('input');
   Object.assign(file, { type: 'file', accept: '.json,application/json', hidden: true });
@@ -269,10 +303,9 @@ export function showCollection(host = document.getElementById('vault'), brands =
     } catch (error) { status.textContent = error.message; }
   });
   const tools = make('div', undefined, 'vault-actions');
-  tools.append(button('Download a backup', () => { try { const before = store.load(); const after = download(before, status); if (after !== before) refresh(after, status.textContent); } catch (error) { status.textContent = error.message; } }, 'primary'),
-    button('Restore from a backup', () => file.click()), file);
-  host.replaceChildren(heading, make('p', REMINDER, 'vault-note'), count, status, tools, list,
-    button('Add a watch by hand', () => manualPanel(host, brands)));
-  try { refresh(store.load()); } catch (error) { count.textContent = ''; status.textContent = error.message; tools.hidden = true; }
+  tools.append(button('Download a backup', () => { try { const before = store.load(); const after = download(before, status); if (after !== before) refresh(after, status.textContent); } catch (error) { status.textContent = error.message; } }, 'quiet'),
+    button('Restore from a backup', () => file.click(), 'quiet'), file);
+  host.replaceChildren(heading, add, status, body, make('p', REMINDER, 'vault-note'), tools);
+  try { refresh(store.load(), message); } catch (error) { status.textContent = error.message; tools.hidden = add.hidden = true; }
   heading.focus();
 }

@@ -12,7 +12,7 @@ export const ERAS = ['modern', 'vintage', 'unknown'];
 export const UNIDENTIFIED = 'Unidentified watch';
 // Text limits match the site's Collector Vault so every Vault record fits.
 const TEXT = { brand: 120, model: 160, reference: 120, condition: 120, box_papers: 120, notes: 5000 };
-const DATES = ['purchase_date', 'next_service'];
+const DATES = ['purchase_date', 'last_service', 'next_service'];
 const MONEY = ['purchase', 'estimate'];
 const FIELDS = ['id', 'catalogue_id', 'brand', 'model', 'reference', 'era', 'source', 'added_on',
   ...DATES, ...MONEY, 'condition', 'box_papers', 'notes', 'vault'];
@@ -81,7 +81,7 @@ export function fromVault(record) {
   return watch({
     id, brand: record.brand ?? '', model: record.model || record.legacyName || '', reference: record.reference ?? '',
     source: 'manual', purchase_date: record.purchaseDate ?? '', purchase: record.purchase ?? null, estimate: record.valuation ?? null,
-    condition: record.condition ?? '', box_papers: record.boxPapers ?? '', next_service: record.nextService ?? '',
+    condition: record.condition ?? '', box_papers: record.boxPapers ?? '', last_service: record.lastService ?? '', next_service: record.nextService ?? '',
     notes: record.notes ?? '', added_on: today(), vault: vaultCopy(record)
   });
 }
@@ -140,7 +140,8 @@ export function openCollection(storage = globalThis.localStorage) {
     const state = read();
     const next = change(state);
     // Unreadable records from this store are carried forward untouched, never dropped.
-    const held = [...state.held, ...(state.from === 'mine' ? state.skipped.map(item => item.raw) : [])];
+    // Unreadable Vault records are kept too, so the note about them never disappears. The Vault itself is untouched.
+    const held = [...state.held, ...state.skipped.map(item => item.raw)];
     const watches = next.watches ?? state.watches;
     const payload = JSON.stringify({ format: FORMAT, version: VERSION, revision: newId(),
       backed_up_on: next.backed_up_on ?? state.backed_up_on, watches, ...(held.length ? { held } : {}) });
@@ -186,9 +187,10 @@ export function backupText(state) {
 export const has = (state, id) => !!id && state.watches.some(w => w.catalogue_id === id);
 
 export function skippedNote(state) {
-  const count = (state.skipped?.length ?? 0) + (state.from === 'mine' ? state.held?.length ?? 0 : 0);
+  const list = [...(state.from === 'mine' ? state.held ?? [] : []).map(raw => nameOf(raw) || 'A watch'), ...(state.skipped ?? []).map(item => item.name)];
+  const count = list.length;
   if (!count) return '';
-  const names = (state.skipped ?? []).slice(0, 3).map(item => item.name).join(', ');
+  const names = list.slice(0, 3).join(', ');
   const one = count === 1;
   return (one ? '1 saved watch could not be read' : count + ' saved watches could not be read') + (names ? ' (' + names + ')' : '') +
     (state.from === 'vault' ? '. ' + (one ? 'It is' : 'They are') + ' still safe in the Collector Vault, and everything else was copied.'
@@ -197,3 +199,21 @@ export function skippedNote(state) {
 
 export const needsBackup = (state, now = today()) => state.watches.length > 0 &&
   (!state.backed_up_on || (Date.parse(now) - Date.parse(state.backed_up_on)) / 864e5 > 30);
+
+// Dashboard numbers come only from what the owner typed. Nothing is looked up or guessed.
+const DAY = 864e5;
+export const SOON = 90;
+export function summary(state, now = today()) {
+  const total = field => {
+    const typed = state.watches.filter(w => w[field] != null);
+    return { cents: typed.length ? typed.reduce((sum, w) => sum + w[field], 0) : null, of: typed.length };
+  };
+  const due = state.watches.filter(w => w.next_service && (Date.parse(w.next_service) - Date.parse(now)) / DAY <= SOON)
+    .map(item => ({ item, date: item.next_service, late: item.next_service < now }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  return { count: state.watches.length, paid: total('purchase'), estimate: total('estimate'), due };
+}
+export const dollars = cents => cents == null ? 'Not entered' : new Intl.NumberFormat('en-US',
+  { style: 'currency', currency: 'USD', minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+export const longDate = value => value ? new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  .format(new Date(value + 'T00:00:00Z')) : '';

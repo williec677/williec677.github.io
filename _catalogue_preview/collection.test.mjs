@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { backupText, dollarsToCents, FORMAT, has, KEY, MAX_FILE, migrate, needsBackup, openCollection, skippedNote, titleOf, UNIDENTIFIED, VAULT_KEY } from './collection-store.mjs';
+import { backupText, dollars, dollarsToCents, longDate, summary, FORMAT, has, KEY, MAX_FILE, migrate, needsBackup, openCollection, skippedNote, titleOf, UNIDENTIFIED, VAULT_KEY } from './collection-store.mjs';
 
 function memory(seed = {}) {
   const data = new Map(Object.entries(seed));
@@ -127,6 +127,8 @@ test('collection code sends nothing over the network and uses the site colours a
     const code = await readFile(new URL('./' + name, import.meta.url), 'utf8');
     assert.doesNotMatch(code, /\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|indexedDB)\b/, name);
     assert.doesNotMatch(code, /https?:\/\//, name);
+    assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/, name);
+    assert.doesNotMatch(code, /market|marketplace|appraisal/i, name);
   }
   const css = await readFile(new URL('./preview.css', import.meta.url), 'utf8');
   for (const colour of ['#171C20', '#C5AD84', '#F4EEE3']) assert.ok(css.includes(colour), colour);
@@ -140,6 +142,7 @@ test('collection code sends nothing over the network and uses the site colours a
   assert.match(ui, /<details>|make\('details'\)/);
   assert.match(ui, /'Not sure'/);
   assert.match(ui, /'Skip'/);
+  for (const words of ['Add a Watch', 'Nothing due', 'Total you paid', 'Your own estimate', 'Service reminders', 'My Watches', 'Last service date']) assert.ok(ui.includes(words), words);
 });
 
 const vaultRecord = (over = {}) => ({ id: 'abc-123', brand: 'Rolex', model: 'Submariner', reference: '124060', purchaseDate: '2020-01-01',
@@ -161,7 +164,13 @@ test('Vault records with long notes and conditions migrate, and one broken recor
   const saved = box.add(catalogueWatch);
   assert.equal(saved.watches.length, 4);
   assert.equal(storage.getItem(VAULT_KEY), raw);
-  assert.equal(openCollection(storage).load().watches.length, 4);
+  const after = openCollection(storage).load();
+  assert.equal(after.watches.length, 4);
+  // The skipped Vault record is kept aside after the first save, so the note never disappears.
+  assert.equal(after.held.length, 1);
+  assert.match(skippedNote(after), /^1 saved watch could not be read \(Rolex Submariner\)\. It is kept aside/);
+  assert.equal(JSON.parse(backupText(after)).held[0].id, 'broken');
+  assert.equal(box.add(catalogueWatch).held.length, 1);
 });
 
 test('a broken record in My Collection is kept aside, never dropped, and saves still work', () => {
@@ -178,7 +187,7 @@ test('a broken record in My Collection is kept aside, never dropped, and saves s
   box.add({ brand: 'Tudor', model: 'Pelagos' });
   assert.deepEqual(JSON.parse(storage.getItem(KEY)).held, [bad]);
   assert.deepEqual(JSON.parse(backupText(box.load())).held, [bad]);
-  assert.match(skippedNote(box.load()), /^1 saved watch could not be read\. It is kept aside/);
+  assert.match(skippedNote(box.load()), /^1 saved watch could not be read \(Seiko Alpinist\)\. It is kept aside/);
 });
 
 test('restoring a Vault backup skips only the broken record and reports it', () => {
@@ -221,4 +230,57 @@ test('has() finds a catalogue watch already saved', () => {
   assert.equal(has(state, catalogueWatch.catalogue_id), true);
   assert.equal(has(state, 'Other:1'), false);
   assert.equal(has(state, null), false);
+});
+
+test('dashboard empty state has no totals and nothing due', () => {
+  const sum = summary(openCollection(memory()).load(), '2026-12-03');
+  assert.deepEqual(sum, { count: 0, paid: { cents: null, of: 0 }, estimate: { cents: null, of: 0 }, due: [] });
+  assert.equal(dollars(sum.paid.cents), 'Not entered');
+});
+
+test('dashboard totals use only typed amounts and never guess the rest', () => {
+  const box = openCollection(memory());
+  box.add({ brand: 'Rolex', model: 'Submariner' });
+  let sum = summary(box.load(), '2026-12-03');
+  assert.equal(sum.count, 1);
+  assert.equal(dollars(sum.paid.cents), 'Not entered');
+  assert.equal(dollars(sum.estimate.cents), 'Not entered');
+  box.add({ brand: 'Omega', model: 'Speedmaster', purchase: dollarsToCents('4,500'), estimate: dollarsToCents('6000.50') });
+  box.add({ brand: 'Seiko', model: 'Pocket watch', era: 'vintage', purchase: dollarsToCents('$1200.25') });
+  sum = summary(box.load(), '2026-12-03');
+  assert.equal(sum.count, 3);
+  assert.deepEqual(sum.paid, { cents: 570025, of: 2 });
+  assert.deepEqual(sum.estimate, { cents: 600050, of: 1 });
+  assert.equal(dollars(sum.paid.cents), '$5,700.25');
+  assert.equal(dollars(sum.estimate.cents), '$6,000.50');
+});
+
+test('currency is plain US dollars with commas and cents only when needed', () => {
+  assert.equal(dollars(0), '$0');
+  assert.equal(dollars(5), '$0.05');
+  assert.equal(dollars(123456789), '$1,234,567.89');
+  assert.equal(dollars(1230000), '$12,300');
+  assert.equal(dollars(99999999999), '$999,999,999.99');
+  assert.equal(dollars(null), 'Not entered');
+});
+
+test('service reminders show late and soon services, not far ones, oldest first', () => {
+  const box = openCollection(memory());
+  box.add({ brand: 'Far', model: 'A', next_service: '2027-12-01', last_service: '2022-01-01' });
+  box.add({ brand: 'Soon', model: 'B', next_service: '2027-02-15' });
+  box.add({ brand: 'Late', model: 'C', next_service: '2026-11-01' });
+  box.add({ brand: 'None', model: 'D', last_service: '2010-05-05' });
+  const due = summary(box.load(), '2026-12-03').due;
+  assert.deepEqual(due.map(d => [d.item.brand, d.late]), [['Late', true], ['Soon', false]]);
+  assert.equal(longDate('2027-02-15'), 'February 15, 2027');
+  assert.equal(box.load().watches[0].last_service, '2022-01-01');
+  assert.deepEqual(summary(box.load(), '2020-01-01').due, []);
+  assert.throws(() => box.add({ brand: 'X', last_service: '2026-02-30' }), /real date for last service/);
+});
+
+test('Vault last and next service dates come across', () => {
+  const box = openCollection(memory({ [VAULT_KEY]: JSON.stringify({ version: 2, watches: [vaultRecord({ lastService: '2024-03-01', nextService: '2026-12-20' })] }) }));
+  const [item] = box.load().watches;
+  assert.equal(item.last_service, '2024-03-01');
+  assert.equal(summary(box.load(), '2026-12-03').due.length, 1);
 });
