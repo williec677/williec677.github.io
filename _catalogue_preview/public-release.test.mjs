@@ -138,7 +138,7 @@ test('the committed verified Rolex file is exactly what the ingestion tool makes
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
   // The chain, in order: the first 67, then one second-pass file per batch. Review files are read in order and the last review of a watch wins.
-  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv'];
+  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv', 'batch2b_second_pass.csv'];
   const reviewFiles = ['human_review_67.csv', 'batch1_verification.csv', 'batch2_3_verification.csv', 'batch4_6_verification.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
   const files = ['verification_pass1.csv', ...passes, ...reviewFiles];
   if (!files.every(name => existsSync(join(source, name)))) return;
@@ -375,21 +375,25 @@ test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without cr
 });
 
 // Batches 2 to 6 are added as stacked draft pull requests of at most 50 configurations each. This table is the running total after the latest one.
-const TOTALS = { 'Oyster Perpetual': 56, Datejust: 30 };
+const TOTALS = { 'Oyster Perpetual': 56, Datejust: 56 };
 
-test('Batch 2A: the 277200 family and the 31 mm Datejust family were added with printed model names, nothing held and no duplicates', async () => {
+test('the running total by collection matches the latest batch', async () => {
   const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   const byCollection = {};
   for (const record of records) byCollection[record.collection] = (byCollection[record.collection] ?? 0) + 1;
   for (const [collection, count] of Object.entries(TOTALS)) assert.equal(byCollection[collection], count, collection);
-  const added = records.filter(record => record.human_review.source_file === 'batch2_3_verification.csv' || (record.human_review.source_file === 'corrected29_result.csv' && /^Datejust/.test(record.model)));
+  assert.equal(records.length, 117 + 36 + 26);
+});
+
+test('Batch 2A: the 277200 family and the 31 mm Datejust family were added with printed model names, nothing held and no duplicates', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   const family = records.filter(record => record.reference === '277200');
   assert.equal(family.length, 6);
   assert.ok(family.every(record => record.model === 'Oyster Perpetual 31' && record.case_size_mm === 31 && record.collection === 'Oyster Perpetual'));
-  const datejust = records.filter(record => record.collection === 'Datejust');
+  const datejust = records.filter(record => record.collection === 'Datejust' && record.case_size_mm === 31);
   assert.equal(datejust.length, 30);
   assert.ok(datejust.every(record => record.model === 'Datejust 31' && record.case_size_mm === 31));
-  assert.equal(added.length, 36, 'the 36 configurations of this pull request');
+  assert.equal(family.length + datejust.length, 36, 'the 36 configurations of this pull request');
   assert.equal(new Set(records.map(record => record.id)).size, records.length);
   assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
   assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
@@ -401,5 +405,26 @@ test('Batch 2A: the 277200 family and the 31 mm Datejust family were added with 
   assert.equal(found('Datejust 31').length, 30);
   assert.equal(found('278274').length, records.filter(record => record.reference === '278274').length);
   assert.ok(found('278274').length > 0);
+  assert.equal(found('Zzzz 000000').length, 0);
+});
+
+test('Batch 2B: the 36 mm and 41 mm Datejust families were added with printed model names, nothing held and no duplicates', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
+  const datejust = records.filter(record => record.collection === 'Datejust');
+  const small = datejust.filter(record => record.case_size_mm === 31), mid = datejust.filter(record => record.case_size_mm === 36), large = datejust.filter(record => record.case_size_mm === 41);
+  assert.deepEqual([small.length, mid.length, large.length], [30, 18, 8]);
+  assert.ok(mid.every(record => record.model === 'Datejust 36') && large.every(record => record.model === 'Datejust 41'));
+  assert.deepEqual([...new Set(large.map(record => record.reference))].sort(), ['126300', '126331', '126333', '126334']);
+  assert.deepEqual([...new Set(mid.map(record => record.reference))].sort(), ['126200', '126201', '126203', '126231', '126233', '126234', '126284RBR']);
+  assert.ok([...mid, ...large].every(record => ['batch2_3_verification.csv', 'batch4_6_verification.csv', 'corrected29_result.csv'].includes(record.human_review.source_file) && record.human_review.verdict === 'PASS'));
+  assert.equal(datejust.filter(record => record.human_review.source_file === 'corrected29_result.csv').length, 8, 'the 8 filled-in models were read a second time');
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+  assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
+  assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('Datejust 36').length, 18);
+  assert.equal(found('Datejust 41').length, 8);
+  assert.equal(found('126334').length, 3, 'the reference that used to be the not-found example');
+  assert.ok(found('126334').every(record => record.model === 'Datejust 41'));
   assert.equal(found('Zzzz 000000').length, 0);
 });

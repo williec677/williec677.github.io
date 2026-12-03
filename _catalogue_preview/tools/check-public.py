@@ -16,6 +16,8 @@ SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
 BATCH_CHECKS = [
     ("277200", 6, ["277200", "Oyster Perpetual 31"], "batch2a-reference-277200"),
     ("Datejust 31", 30, ["Datejust 31"], "batch2a-model-datejust-31"),
+    ("Datejust 36", 18, ["Datejust 36"], "batch2b-model-datejust-36"),
+    ("126334", 3, ["126334", "Datejust 41"], "batch2b-reference-126334"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
