@@ -155,7 +155,7 @@ export function readReviews(rows, sourceFile, reviewedOn) {
   return rows.map(row => {
     let id = row.id || '';
     if (!id) { try { id = idFor(row.source_url || row.url || ''); } catch { id = ''; } }
-    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || '').trim(), source_file: sourceFile, reviewed_on: reviewedOn };
+    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || row.printed_model_verbatim || '').trim(), source_file: sourceFile, reviewed_on: reviewedOn };
   });
 }
 

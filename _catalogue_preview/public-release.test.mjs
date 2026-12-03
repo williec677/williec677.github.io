@@ -137,13 +137,14 @@ test('the committed verified Rolex file is exactly what the ingestion tool makes
   const source = '/workspace/open-db/enrichment/rolex';
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
-  const files = ['verification_pass1.csv', 'batch1_second_pass.csv', 'batch1_verification.csv', 'human_review_67.csv', 'unsure5_decision.csv'];
+  const files = ['verification_pass1.csv', 'batch1_second_pass.csv', 'batch1_verification.csv', 'human_review_67.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
   if (!files.every(name => existsSync(join(source, name)))) return;
   const read = async name => parseCsv(await readFile(join(source, name), 'utf8'));
   let straps = [];
   if (existsSync(join(source, 'strap_details.csv'))) straps = await read('strap_details.csv');
   const reviews = [...readReviews(await read('human_review_67.csv'), 'human_review_67.csv', '2026-12-03'), ...readReviews(await read('batch1_verification.csv'), 'batch1_verification.csv', '2026-12-03'),
-    ...readReviews(await read('unsure5_decision.csv'), 'unsure5_decision.csv', '2026-12-03')];
+    ...readReviews(await read('unsure5_decision.csv'), 'unsure5_decision.csv', '2026-12-03'),
+    ...readReviews(await read('corrected29_result.csv'), 'corrected29_result.csv', '2026-12-03')];
   const extracts = await readExtracts(source);
   const first = ingest({ extracts, verification: await read('verification_pass1.csv'), known: await existing(), straps, reviews, today: '2026-12-03' });
   const result = ingest({ extracts, verification: await read('batch1_second_pass.csv'), known: await existing(), previous: first.records, straps, reviews, today: '2026-12-03' });
@@ -335,6 +336,7 @@ test('ingestion with human reviews: PASS is kept and marked, anything else is he
   const lateRecheck = ingest({ extracts: [], verification: [], previous: [held], today: '2026-12-03',
     reviews: [{ ...review(1, 'UNSURE'), id: before.id }, { ...review(1, 'PASS'), id: before.id, source_file: 'recheck.csv' }] });
   assert.deepEqual(lateRecheck.records.map(record => record.human_review), [{ ...REVIEW, source_file: 'recheck.csv' }]);
+  assert.equal(readReviews([{ id: 'x', result: 'PASS', printed_model_verbatim: 'Datejust 36' }], 'f.csv', '2026-12-03')[0].model_official, 'Datejust 36');
   assert.deepEqual(readReviews([{ id: '', source_url: url(1), result: 'pass', model_official: 'X' }], 'f.csv', '2026-12-03'),
     [{ id: 'rolex-m124200-0001', verdict: 'PASS', model_official: 'X', source_file: 'f.csv', reviewed_on: '2026-12-03' }]);
 });
@@ -348,7 +350,8 @@ test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without cr
   assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
   assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
   assert.ok(op.every(record => /^Oyster Perpetual (28|31|34|36|41)$/.test(record.model) && record.model.endsWith(String(record.case_size_mm))), 'model names are the printed ones');
-  assert.ok(op.every(record => record.human_review.source_file === 'batch1_verification.csv' && record.human_review.verdict === 'PASS' && record.human_review.reviewed_on === '2026-12-03'));
+  assert.ok(op.every(record => ['batch1_verification.csv', 'corrected29_result.csv'].includes(record.human_review.source_file) && record.human_review.verdict === 'PASS' && record.human_review.reviewed_on === '2026-12-03'));
+  assert.equal(op.filter(record => record.human_review.source_file === 'corrected29_result.csv').length, 18, 'the 18 blank-model rows were read a second time');
   assert.ok(op.every(record => !('nickname' in record) && !('movement' in record) && !('strap_text' in record)));
   assert.ok(records.every(record => record.human_review?.status === 'reviewed' && record.human_review.verdict === 'PASS'), 'every public record has a documented human review with an explicit PASS');
   for (const [id, model] of [['rolex-m53505-0002', 'Padellone'], ['rolex-m53505-0003', 'Padellone'], ['rolex-m53506-0002', 'Padellone'], ['rolex-m126680-0001', 'Yacht-Master II'], ['rolex-m126688-0001', 'Yacht-Master II']]) {
