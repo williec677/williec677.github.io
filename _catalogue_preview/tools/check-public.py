@@ -23,6 +23,8 @@ BATCH_CHECKS = [
     ("279381RBR", 4, ["279381RBR", "Lady-Datejust"], "batch2d-reference-279381rbr"),
     ("128235", 2, ["128235", "Day-Date 36"], "batch3a-reference-128235"),
     ("Day-Date 36", 32, ["Day-Date 36"], "batch3a-model-day-date-36"),
+    ("228235", 4, ["228235", "Day-Date 40"], "batch3b-reference-228235"),
+    ("Day-Date 40", 24, ["Day-Date 40"], "batch3b-model-day-date-40"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
