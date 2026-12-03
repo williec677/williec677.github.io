@@ -136,6 +136,13 @@ function resultCard(record, alias, detail, choose, heading = 'h3') {
 }
 
 async function cards(result, release) {
+  if (result.mode === 'choices') {
+    return result.records.map(record => resultCard(record, result.alias, null, () => {
+      chooseSuggestion({ record, alias: result.alias });
+      query.focus();
+      search();
+    }));
+  }
   const names = [...new Set(result.records.map(record => record.shard))];
   const shards = await Promise.all(names.map(async name => [name, await readPayload(release, name + '.json')]));
   const details = new Map(shards);

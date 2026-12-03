@@ -31,9 +31,10 @@ const sitemap = await get(previewSite, 'sitemap.xml');
 const locationCount = xml => (xml.match(/<loc>/g) ?? []).length;
 assert.equal(locationCount(sitemap), locationCount(await get(baseSite, 'sitemap.xml')));
 assert.doesNotMatch(sitemap, overlay);
-assert.equal(await get(previewSite, 'search.json'), await get(baseSite, 'search.json'));
+const entries = async root => JSON.parse(await get(root, 'search.json')).sort((a, b) => a.url.localeCompare(b.url));
+assert.ok(JSON.stringify(await entries(previewSite)) === JSON.stringify(await entries(baseSite)), 'Production search records changed');
 const collector = /^(?:collector-vault(?:-commercial)?\/|market-intelligence\/|tools\/ownership-calculator\/|assets\/js\/(?:vault-|collector-|market-|ownership-calculator))/;
 for (const path of built.filter(path => collector.test(path) && /\.[a-z]+$/.test(path))) {
-  assert.deepEqual(await readFile(join(previewSite, path)), await readFile(join(baseSite, path)), path);
+  assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
 }
 console.log('Production safety passed with ' + locationCount(sitemap) + ' sitemap URLs.');

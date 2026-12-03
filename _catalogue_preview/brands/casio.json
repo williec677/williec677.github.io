@@ -184,13 +184,209 @@
           },
           "review": {
             "reviewer": null,
-            "next_action": "Resolve the held identity, configuration or publication approval before release."
+            "next_action": "Check both identity fields and the printed spelling on the US product page.",
+            "status": "needs_source",
+            "source_url": "https://www.casio.com/us/watches/casio/product.F-91W-1/"
           },
           "aliases": []
         }
       ]
     }
   ],
-  "blocked_pages": [],
-  "leads": []
+  "blocked_pages": [
+    {
+      "source_url": "https://www.casio.com/robots.txt",
+      "attempted_on": "2026-12-02",
+      "reason": "The network proxy rejected the connection with HTTP 403 before Casio responded.",
+      "next_action": "Confirm permitted access to the US product pages, starting with the seeded model."
+    }
+  ],
+  "leads": [
+    {
+      "text": "CMK-100",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TC-1A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TCC-8A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TD-1A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TL-1A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TCL-5A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600RBG-1",
+      "journal": "/g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600RBG-1JR",
+      "journal": "/g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GAC-2500",
+      "journal": "/omega-seamaster-ceramic-yema-senans-gshock-2500-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GMC-2500",
+      "journal": "/omega-seamaster-ceramic-yema-senans-gshock-2500-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GMC-2500D",
+      "journal": "/omega-seamaster-ceramic-yema-senans-gshock-2500-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GW-9503KJ-2JR",
+      "journal": "/timex-atelier-marine-gmt24-m1a-gshock-mudman-earthwatch-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5900MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-6900MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DWE-5600MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GDGB100-1",
+      "journal": "/robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GDGB100-1A3",
+      "journal": "/robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GDGB100-1A5",
+      "journal": "/robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW6900SP26-6",
+      "journal": "/union-glashutte-averin-date-g-shock-sneaker-politics-oyster-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GM2110HDN-8A",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GA-2100SSH-4A",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600SSH-4",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-6900SSH-1",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "AE-1200WH-1AV",
+      "journal": "/same-complication-name-different-watch/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "LF-40W-1A",
+      "journal": "/paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "LF-40W-2A",
+      "journal": "/paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "LF-40W-8A",
+      "journal": "/paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GBM-2100LXB-1A2",
+      "journal": "/bell-ross-br-05-moonphase-unimatic-massena-ghost-g-shock-casioak-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GWR-B3000SC-1A",
+      "journal": "/lebois-heritage-chronograph-frosted-forest-hamilton-jazzmaster-auto-40-casio-gravitymaster-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GM5600JB-9",
+      "journal": "/g-shock-j-balvin-gm5600jb-9-spinnaker-peanuts-snoopy-aqua-antics-news/",
+      "status": "needs_source",
+      "reviewer": null
+    }
+  ]
 }

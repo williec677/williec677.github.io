@@ -158,7 +158,8 @@ export function project(input) {
         fail(id, 'review', 'New identities cannot carry price observations or nicknames');
       }
       if (value(entry.publication) === 'private_only' || value(source.publication) !== 'local_sample' ||
-          review.status === 'needs_source') continue;
+          review.status === 'needs_source' ||
+          (value(entry.id) === 'rolex-6239' && previewPolicy.proposedReference6239 === 'seed_after_approval')) continue;
       if (!makerRead && !phaseOneSamples.has(id)) fail(id, 'review', 'Local sample requires a qualifying maker read');
       for (const field of ['official_name', 'reference_number']) {
         if (!makerRead && !confirmed(source[field])) fail(id, field, 'Local sample identity requires confirmed evidence in the plan');
@@ -172,7 +173,8 @@ export function project(input) {
         }
       }
       if (Array.isArray(value(source.search_variants))) record.search_variants = value(source.search_variants);
-      record.historical = phaseOneSamples.has(id) && /^(?:rolex-(?:16710|16610lv)-|omega-)/.test(id);
+      record.historical = (phaseOneSamples.has(id) && /^(?:rolex-(?:16710|16610lv)-|omega-)/.test(id)) ||
+        (maker === 'Rolex' && previewPolicy.proposedHistoricalReferences.includes(record.reference_number));
       if (record.historical && previewPolicy.proposedHistoricalReferences.includes(record.reference_number)) record.reference_only = true;
       record.shard = normalize(maker).replaceAll(' ', '_');
       assertIdentity(record, labels);

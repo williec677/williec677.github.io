@@ -90,7 +90,7 @@ export function suggestWatches(index, brand, query, policy) {
   const add = (record, alias = null) => {
     if (record && !hits.has(record.id)) hits.set(record.id, { record, alias });
   };
-  if (exact.mode !== 'suggestions') exact.records.forEach(record => add(record, exact.alias));
+  if (['exact', 'choices'].includes(exact.mode)) exact.records.forEach(record => add(record, exact.alias));
   const scope = index.records.filter(record => !brand || record.maker === brand);
   for (const binding of index.aliases) {
     if (compact(binding.label).startsWith(key)) add(scope.find(record => record.id === binding.configuration_id), binding.label);
@@ -100,7 +100,7 @@ export function suggestWatches(index, brand, query, policy) {
       : [record.reference_number, record.maker_product_code, record.official_name, titleFor(record)];
     if (fields.some(field => compact(field).startsWith(key))) add(record);
   }
-  if (exact.mode === 'suggestions') exact.records.forEach(record => add(record));
+  if (['browse', 'suggestions'].includes(exact.mode)) exact.records.forEach(record => add(record));
   return [...hits.values()].slice(0, 8);
 }
 

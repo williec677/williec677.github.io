@@ -1,0 +1,259 @@
+"""Exercise the local preview using Chromium and Playwright."""
+
+import json
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4173/_preview/catalogue/"
+assert urlsplit(URL).hostname == "127.0.0.1"
+OYSTER = "Rolex GMT-Master II 126710BLNR, Oyster bracelet"
+SECRET = "Synthetic notes kept within the tab"
+
+
+def measurements(page):
+    return page.evaluate("""() => {
+      const colors = value => value.match(/\\d+/g).slice(0, 3).map(Number);
+      const luminance = value => colors(value).map((component, i) => {
+        const x = component / 255;
+        return (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][i];
+      }).reduce((sum, channel) => sum + channel, 0);
+      const ratio = (a, b) => {
+        const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return (values[0] + .05) / (values[1] + .05);
+      };
+      const root = getComputedStyle(document.documentElement);
+      const white = root.backgroundColor;
+      const targets = [...document.querySelectorAll('#brand, #query, #search button, #suggestions li, #results a, #clear:not([hidden])')];
+      return {
+        width: document.documentElement.scrollWidth,
+        font: parseFloat(root.fontSize),
+        text: ratio(root.color, white),
+        controls: targets.map(element => {
+          const style = getComputedStyle(element);
+          const rect = element.getBoundingClientRect();
+          const background = style.backgroundColor === 'rgba(0, 0, 0, 0)' ? white : style.backgroundColor;
+          return [rect.width, rect.height, parseFloat(style.fontSize), ratio(style.color, background),
+            style.borderTopWidth === '0px' ? null : ratio(style.borderTopColor, white)];
+        })
+      };
+    }""")
+
+
+def accessible(session, name, role):
+    nodes = session.send("Accessibility.getFullAXTree")["nodes"]
+    return [node for node in nodes if not node.get("ignored") and node.get("role", {}).get("value") == role
+            and name in node.get("name", {}).get("value", "")]
+
+
+def live_status(page, session, selector, message):
+    status = page.locator(selector)
+    expect(status).to_contain_text(message)
+    expect(status).to_have_attribute("aria-live", "polite")
+    assert accessible(session, message, "StaticText")
+    assert any(item["name"] == "live" and item["value"]["value"] == "polite"
+               for node in accessible(session, "", "status") for item in node.get("properties", []))
+
+
+def layout(context, page, width, font, keyboard):
+    requests = []
+    errors = []
+    page.on("request", lambda request: requests.append((request.method, request.url, request.post_data)))
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    response = page.goto(URL)
+    assert response.headers["x-robots-tag"] == "noindex, nofollow, noarchive"
+    assert response.headers["cache-control"] == "no-store"
+    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,nofollow,noarchive"
+    expect(page.locator("#brand option")).to_have_text(["All brands", "Omega", "Rolex"])
+    brand = page.get_by_role("combobox", name="Brand", exact=True)
+    query = page.get_by_role("combobox", name="Model name or number")
+    search = page.get_by_role("button", name="Search", exact=True)
+    session = context.new_cdp_session(page)
+    session.send("Accessibility.enable")
+    assert accessible(session, "Brand", "combobox")
+    assert accessible(session, "Model name or number", "combobox")
+    assert accessible(session, "Search", "button")
+
+    if keyboard:
+        page.keyboard.press("Tab")
+        expect(brand).to_be_focused()
+        page.keyboard.press("End")
+        expect(brand).to_have_value("Rolex")
+        assert brand.evaluate("element => getComputedStyle(element).outlineWidth") == "3px"
+        page.keyboard.press("Tab")
+        expect(query).to_be_focused()
+        page.keyboard.type("b")
+    else:
+        brand.select_option("Rolex")
+        query.fill("b")
+    options = page.get_by_role("option").filter(has_text="Matched your search for")
+    expect(options).to_have_count(2)
+    assert accessible(session, OYSTER, "option")
+    live_status(page, session, "#suggestion-status", re.compile(r"\d suggestions\.").search(
+        page.locator("#suggestion-status").text_content())[0])
+    suggestion_sizes = measurements(page)
+    if keyboard:
+        page.keyboard.press("ArrowDown")
+        expect(query).to_have_attribute("aria-activedescendant", "suggestion-0")
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("ArrowUp")
+        page.keyboard.press("Escape")
+        expect(query).to_have_attribute("aria-expanded", "false")
+        assert query.get_attribute("aria-activedescendant") is None
+        page.keyboard.type("atman")
+        expect(page.get_by_role("option", name=re.compile(OYSTER))).to_be_visible()
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Enter")
+        expect(query).to_have_value(OYSTER)
+        page.keyboard.press("Tab")
+        expect(search).to_be_focused()
+        page.keyboard.press("Enter")
+    else:
+        option = page.get_by_role("option", name=re.compile(OYSTER))
+        if page.evaluate("navigator.maxTouchPoints"):
+            option.tap()
+        else:
+            option.click()
+        expect(query).to_have_value(OYSTER)
+        search.click()
+    expect(page.locator("#results h3")).to_have_text(OYSTER)
+    live_status(page, session, "#status", "We found 1 watch.")
+    assert accessible(session, OYSTER, "heading")
+    assert accessible(session, OYSTER, "image")
+    assert page.locator("#results img").count() == 0
+    assert all("index_omega.json" not in url and not url.endswith("/index.json") for _, url, _ in requests)
+    result_sizes = measurements(page)
+
+    if keyboard:
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("link", name="Start over")).to_be_focused()
+        page.keyboard.press("Enter")
+    else:
+        page.get_by_role("link", name="Start over").click()
+    expect(brand).to_be_focused()
+    expect(brand).to_have_value("")
+    expect(query).to_have_value("")
+    expect(page.locator("#results li")).to_have_count(0)
+    expect(page.get_by_role("link", name="Start over")).to_be_hidden()
+    search.click()
+    live_status(page, session, "#status", "Please pick a brand or type a model first.")
+
+    query.fill("16710")
+    query.press("Enter")
+    live_status(page, session, "#status", "Which one do you mean?")
+    expect(page.locator("#results h3")).to_have_count(2)
+    expect(page.get_by_text("Older model, no longer sold")).to_have_count(2)
+    expect(page.get_by_role("heading", name="Journal articles")).to_be_visible()
+    page.get_by_role("button", name=re.compile("Choose Rolex GMT-Master II 16710")).first.click()
+    expect(page.locator("#results h3")).to_have_count(1)
+    query.fill("Kermit")
+    query.press("Enter")
+    expected = "We could not find that watch yet. Try a shorter name, or the number printed on the watch papers."
+    live_status(page, session, "#status", expected)
+    page.get_by_role("link", name="Add the watch yourself").click()
+    page.get_by_label("Private notes, optional").fill(SECRET)
+    page.get_by_role("button", name="Review sample").click()
+    page.get_by_role("button", name="Save sample").click()
+    expect(page.get_by_text(SECRET)).to_be_visible()
+    expect(page.get_by_text("Reference not identified")).to_be_visible()
+    page.get_by_role("button", name="Try vintage identification").click()
+    page.get_by_label("Visible wording or number").fill(SECRET)
+    page.get_by_role("button", name="Find matches").click()
+    expect(page.locator("#flow-status")).to_have_text("We found 0 watches.")
+    assert all(method == "GET" and SECRET not in url and body is None for method, url, body in requests)
+    assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0 && !location.hash")
+    assert context.cookies() == []
+    assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches && document.getAnimations().length === 0")
+    assert not errors, errors
+
+    for measured in (suggestion_sizes, result_sizes):
+        assert measured["width"] == width, measured
+        assert measured["font"] == font, measured
+        assert measured["text"] >= 7, measured
+        for w, h, size, text, border in measured["controls"]:
+            assert w >= 48 and h >= 48 and size >= font and text >= 7, measured
+            assert border is None or border >= 4.5, measured
+    controls = suggestion_sizes["controls"] + result_sizes["controls"]
+    print(f"PASS {width}px, {font}px text, minimum target {min(min(w, h) for w, h, *_ in controls):.0f}px, "
+          f"text contrast {min(target[3] for target in controls):.2f}, "
+          f"border contrast {min(target[4] for target in controls if target[4] is not None):.2f}", flush=True)
+
+
+def cold(browser):
+    context = browser.new_context(viewport={"width": 320, "height": 800})
+    page = context.new_page()
+    session = context.new_cdp_session(page)
+    session.send("Network.enable")
+    session.send("Network.setCacheDisabled", {"cacheDisabled": True})
+    session.send("Network.emulateNetworkConditions", {
+        "offline": False, "latency": 150, "downloadThroughput": 200000, "uploadThroughput": 200000
+    })
+    session.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+    sizes = {}
+    page.on("response", lambda response: sizes.update({response.url.rsplit("/", 1)[-1]: int(response.headers["content-length"])})
+            if response.url.endswith(".json") and response.ok else None)
+    page.goto(URL)
+    expect(page.locator("#brand option")).to_have_count(3)
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").evaluate("(input) => input.value = 'Batman'")
+    page.evaluate("""() => {
+      document.getElementById('search').addEventListener('submit', () => {
+        const start = performance.now();
+        const results = document.getElementById('results');
+        const observer = new MutationObserver(() => {
+          if (results.querySelector('h3')) {
+            window.firstResultMilliseconds = performance.now() - start;
+            observer.disconnect();
+          }
+        });
+        observer.observe(results, { childList: true });
+      }, { capture: true, once: true });
+    }""")
+    page.get_by_role("button", name="Search", exact=True).click()
+    expect(page.locator("#results h3")).to_have_text(OYSTER)
+    elapsed = page.evaluate("window.firstResultMilliseconds")
+    print(f"COLD 320px: {elapsed:.0f} ms. JSON bytes {sizes}", flush=True)
+    context.close()
+
+
+def unavailable(browser):
+    for version, publication in [(100, "local_sample"), (1, "public")]:
+        page = browser.new_page()
+        page.route("**/manifest.json", lambda route: route.fulfill(
+            json={"schema_version": version, "publication": publication, "brands": []}))
+        page.goto(URL)
+        page.locator("#query").fill("Rolex")
+        page.locator("#query").press("Enter")
+        expect(page.locator("#status")).to_contain_text("catalogue version is unavailable")
+        page.get_by_role("link", name="Add the watch yourself").click()
+        expect(page.get_by_role("heading", name="Sample watch details")).to_be_visible()
+        page.close()
+    print("PASS unsupported schema, public manifest rejection and manual entry", flush=True)
+
+
+with sync_playwright() as playwright:
+    executable = shutil.which("chromium")
+    browser = playwright.chromium.launch(executable_path=executable)
+    for width in (320, 390, 768, 1280):
+        context = browser.new_context(viewport={"width": width, "height": 820}, has_touch=width == 390,
+                                      reduced_motion="reduce")
+        layout(context, context.new_page(), width, 18, width == 320)
+        context.close()
+    cold(browser)
+    unavailable(browser)
+    browser.close()
+
+    with tempfile.TemporaryDirectory() as directory:
+        default = Path(directory) / "Default"
+        default.mkdir()
+        (default / "Preferences").write_text(json.dumps({"webkit": {"webprefs": {"default_font_size": 32}}}))
+        context = playwright.chromium.launch_persistent_context(
+            directory, executable_path=executable, viewport={"width": 320, "height": 820}, reduced_motion="reduce")
+        layout(context, context.pages[0], 320, 36, False)
+        context.close()
