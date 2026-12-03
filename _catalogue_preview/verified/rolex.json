@@ -732,6 +732,682 @@
       }
     },
     {
+      "id": "rolex-m126200-0002",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126200",
+      "product_code": "M126200-0002",
+      "dial": "Silver",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126200-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126201-0044",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126201",
+      "product_code": "M126201-0044",
+      "dial": "Chocolate",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126201-0044",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126203-0018",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126203",
+      "product_code": "M126203-0018",
+      "dial": "Champagne-colour set with diamonds",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126203-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126203-0058",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126203",
+      "product_code": "M126203-0058",
+      "dial": "Olive green",
+      "bezel": "Domed",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126203-0058",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126231-0020",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126231",
+      "product_code": "M126231-0020",
+      "dial": "Bright black set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126231-0020",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126231-0045",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126231",
+      "product_code": "M126231-0045",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126231-0045",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126231-0047",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126231",
+      "product_code": "M126231-0047",
+      "dial": "Slate set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126231-0047",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126231-0053",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126231",
+      "product_code": "M126231-0053",
+      "dial": "Chocolate set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126231-0053",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126233-0016",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126233",
+      "product_code": "M126233-0016",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126233-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126233-0019",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126233",
+      "product_code": "M126233-0019",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126233-0019",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126233-0024",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126233",
+      "product_code": "M126233-0024",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126233-0024",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126234-0013",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126234",
+      "product_code": "M126234-0013",
+      "dial": "Silver",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126234-0013",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126234-0045",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126234",
+      "product_code": "M126234-0045",
+      "dial": "Slate",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126234-0045",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126234-0051",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126234",
+      "product_code": "M126234-0051",
+      "dial": "Mint green",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126234-0051",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126234-0066",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126234",
+      "product_code": "M126234-0066",
+      "dial": "Pink set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126234-0066",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126234-0071",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126234",
+      "product_code": "M126234-0071",
+      "dial": "Dark grey set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126234-0071",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126284rbr-0006",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126284RBR",
+      "product_code": "M126284RBR-0006",
+      "dial": "Silver",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126284rbr-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126284rbr-0011",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126284RBR",
+      "product_code": "M126284RBR-0011",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126284rbr-0011",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126300-0005",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126300",
+      "product_code": "M126300-0005",
+      "dial": "White",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126300-0029",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126300",
+      "product_code": "M126300-0029",
+      "dial": "Bright blue",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0029",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126331-0007",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126331",
+      "product_code": "M126331-0007",
+      "dial": "Sundust set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126331-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126333-0010",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126333",
+      "product_code": "M126333-0010",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126333-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126333-0019",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126333",
+      "product_code": "M126333-0019",
+      "dial": "Slate",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126333-0019",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126334-0014",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126334",
+      "product_code": "M126334-0014",
+      "dial": "Slate",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126334-0014",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126334-0018",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126334",
+      "product_code": "M126334-0018",
+      "dial": "Bright black",
+      "bezel": "Fluted",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126334-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126334-0033",
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126334",
+      "product_code": "M126334-0033",
+      "dial": "Green ombré",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "corrected29_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/datejust/m126334-0033",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m126600-0002",
       "maker": "Rolex",
       "collection": "Sea-Dweller",
