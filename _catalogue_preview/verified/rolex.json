@@ -3748,6 +3748,630 @@
       }
     },
     {
+      "id": "rolex-m228235-0025",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228235",
+      "product_code": "M228235-0025",
+      "dial": "Olive green",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228235-0025",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228235-0032",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228235",
+      "product_code": "M228235-0032",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228235-0032",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228235-0053",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228235",
+      "product_code": "M228235-0053",
+      "dial": "Chocolate",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228235-0053",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228235-0055",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228235",
+      "product_code": "M228235-0055",
+      "dial": "Slate ombré",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228235-0055",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228236-0002",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228236",
+      "product_code": "M228236-0002",
+      "dial": "Silver set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228236-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228236-0004",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228236",
+      "product_code": "M228236-0004",
+      "dial": "Bright black set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228236-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228236-0009",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228236",
+      "product_code": "M228236-0009",
+      "dial": "Paved with diamonds and sapphires",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228236-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228236-0018",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228236",
+      "product_code": "M228236-0018",
+      "dial": "Ice blue",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228236-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228238-0005",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228238",
+      "product_code": "M228238-0005",
+      "dial": "Champagne-colour set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228238-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228238-0006",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228238",
+      "product_code": "M228238-0006",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228238-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228238-0042",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228238",
+      "product_code": "M228238-0042",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228238-0042",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228238-0069",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228238",
+      "product_code": "M228238-0069",
+      "dial": "Green ombré",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228238-0069",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228238-0071",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228238",
+      "product_code": "M228238-0071",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228238-0071",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228239-0007",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228239",
+      "product_code": "M228239-0007",
+      "dial": "Bright blue",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228239-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228239-0033",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228239",
+      "product_code": "M228239-0033",
+      "dial": "Olive green",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228239-0033",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228239-0055",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228239",
+      "product_code": "M228239-0055",
+      "dial": "Meteorite set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228239-0055",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228345rbr-0016",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228345RBR",
+      "product_code": "M228345RBR-0016",
+      "dial": "Eisenkiesel set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228345rbr-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228345rbr-0025",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228345RBR",
+      "product_code": "M228345RBR-0025",
+      "dial": "Slate ombré",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228345rbr-0025",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228348rbr-0042",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228348RBR",
+      "product_code": "M228348RBR-0042",
+      "dial": "Silver",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228348rbr-0042",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228348rbr-0046",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228348RBR",
+      "product_code": "M228348RBR-0046",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228348rbr-0046",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228349rbr-0036",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228349RBR",
+      "product_code": "M228349RBR-0036",
+      "dial": "Paved with diamonds and sapphires",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228349rbr-0036",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228396tbr-0020",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228396TBR",
+      "product_code": "M228396TBR-0020",
+      "dial": "Olive green",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228396tbr-0020",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228396tbr-0039",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228396TBR",
+      "product_code": "M228396TBR-0039",
+      "dial": "Ice blue",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228396tbr-0039",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m228398tbr-0041",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 40",
+      "reference": "228398TBR",
+      "product_code": "M228398TBR-0041",
+      "dial": "Bright black",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m228398tbr-0041",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m268621-0003",
       "maker": "Rolex",
       "collection": "Yacht-Master",
