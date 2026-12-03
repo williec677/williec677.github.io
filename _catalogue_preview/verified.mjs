@@ -8,6 +8,14 @@ const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked
 const VERIFICATION_FIELDS = ['status', 'source_url', 'extracted_on', 'checked_on', 'checker'];
 // Any key that looks like money is refused everywhere in public data.
 export const PRICE_KEY = /price|msrp|retail|cost|valuation|amount|currency|usd|eur|chf|gbp|estimate|purchase/i;
+// Catches amounts written in words, with no currency symbol: "9,000 dollars", "retail price 9,000 USD", "priced at 9000".
+const MONEY = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?`;
+const CURRENCY = String.raw`(?:usd|eur|chf|gbp|dollars?|euros?|francs?)`;
+const LABEL = String.raw`(?:prices?|priced|retail|msrp|list)`;
+export const PRICE_TEXT = new RegExp(
+  String.raw`(?:(?:^|[^A-Za-z])${CURRENCY}\s*(?:of\s+)?${MONEY}\b|\b${MONEY}\s*${CURRENCY}\b|\b${LABEL}\b(?:[^\dA-Za-z]+(?:at|of|is|was|from|to|in))?,?[^\dA-Za-z]*${MONEY})`,
+  'i');
+export const hasPriceText = value => typeof value === 'string' && PRICE_TEXT.test(value);
 export const MAKER_HOSTS = { Rolex: ['www.rolex.com'] };
 
 const fail = (id, field, reason) => { throw new Error(id + ' · ' + field + ' · ' + reason); };
@@ -25,7 +33,7 @@ export function assertNoPrice(value, where = 'value') {
       if (PRICE_KEY.test(key)) fail(where, key, 'Price fields are never public');
       assertNoPrice(item, where + '.' + key);
     }
-  } else if (typeof value === 'string' && /[$€£¥]\s?\d/.test(value)) fail(where, 'text', 'Price text is never public');
+  } else if (typeof value === 'string' && (/[$€£¥]\s?\d/.test(value) || hasPriceText(value))) fail(where, 'text', 'Price text is never public');
 }
 
 export function makerAddress(id, maker, url, allowFixture = false) {

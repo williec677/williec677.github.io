@@ -5,7 +5,7 @@ import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { assertNoPrice, PUBLIC_FIELDS, publicRecord, readVerifiedFile } from './verified.mjs';
+import { assertNoPrice, hasPriceText, PUBLIC_FIELDS, publicRecord, readVerifiedFile } from './verified.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const PUBLIC_DIR = join(here, '..', 'watch-search');
@@ -113,7 +113,7 @@ export async function build(output = PUBLIC_DIR, files) {
   for (const [path, data] of written) {
     const text = data.toString('utf8');
     if (INTERNAL.test(text)) fail(path, 'Internal-only wording would be public: ' + text.match(INTERNAL)[0]);
-    if (/[$€£¥]\s?\d/.test(text)) fail(path, 'Price text would be public');
+    if (/[$€£¥]\s?\d/.test(text) || hasPriceText(text)) fail(path, 'Price text would be public');
     if (path.endsWith('.json')) {
       const object = JSON.parse(text);
       assertNoPrice(object, path);

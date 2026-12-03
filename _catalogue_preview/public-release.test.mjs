@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { build, plan, readVerified, INTERNAL, PUBLIC_DIR } from './public-build.mjs';
-import { assertVerified, FORMAT, PUBLIC_FIELDS, VERSION } from './verified.mjs';
+import { assertVerified, FORMAT, hasPriceText, PUBLIC_FIELDS, VERSION } from './verified.mjs';
 import { existing, ingest, readExtracts, idFor } from './tools/ingest-verified.mjs';
 import { parseCsv } from './tools/csv.mjs';
 import { search, titleOf } from './public/find.mjs';
@@ -106,6 +106,9 @@ test('the public build refuses anything unverified, internal, priced or from out
     [good({ price: { amount_minor: 1 } }), /not allowed|Price/],
     [good({ msrp: 100 }), /not allowed|Price/],
     [good({ dial: 'Black $9,500' }), /Price text/],
+    [good({ dial: 'retail price 9,000 USD' }), /Price text/],
+    [good({ metal: '9,000 dollars' }), /Price text/],
+    [good({ bezel: 'priced at 9000' }), /Price text/],
     [good({ human_review: 'unreviewed' }), /not allowed/],
     [good({ verification: { ...good().verification, source_url: 'https://www.timepiecepedia.com/x' } }), /not an official maker page/],
     [good({ verification: { ...good().verification, source_url: 'http://www.rolex.com/x' } }), /not an official maker page/],
@@ -122,6 +125,34 @@ test('the public build refuses anything unverified, internal, priced or from out
   assert.deepEqual(Object.keys(record).filter(key => !PUBLIC_FIELDS.includes(key)), []);
   assert.ok(!('verification' in record) && !('checker' in record) && !('extracted_on' in record));
   assert.throws(() => assertVerified(good({ id: 'Rolex Sub' })), /stable lowercase ID/);
+});
+
+test('symbol-less price wording is refused, and ordinary references and sizes are not', async () => {
+  const refused = ['retail price 9,000 USD', '9,000 dollars', 'priced at 9000', 'EUR 1,200', '12,000 francs', 'MSRP 500',
+    'list 9000', 'price: 100', '9000 usd', 'GBP 2,000', 'CHF500'];
+  for (const text of refused) {
+    assert.equal(hasPriceText(text), true, text);
+    assert.throws(() => plan(file([good({ dial: text })])), /Price text/, text);
+  }
+  const allowed = ['126710BLNR', 'M126710BLNR-0003', '41', '40 mm', 'Case size 41 mm', 'Jubilee, five-piece links',
+    'Submariner Date', 'Oystersteel', '124060', 'From 2 of 3 watches.', 'https://www.rolex.com/en-us/watch-care-and-service/servicing-prices'];
+  for (const text of allowed) assert.equal(hasPriceText(text), false, text);
+  // The 67 committed records, including case sizes and references, still build.
+  const verified = (await readVerified()).flatMap(({ data }) => data.records);
+  assert.equal(plan([{ name: 'rolex.json', data: { format: FORMAT, version: VERSION, maker: 'Rolex', records: verified } }]).count, verified.length);
+  assert.ok(verified.length >= 67);
+});
+
+test('catalogue files have no leftover price wording, except official maker addresses', async () => {
+  const files = ['brands/rolex.json', 'brands/omega.json', 'brands/casio.json', 'sources.json'];
+  for (const name of files) {
+    const text = await readFile(join(here, name), 'utf8');
+    const withoutAddresses = text.replace(/https:\/\/www\.(?:rolex|omegawatches|casio)\.com\/[^"\s]+/g, '');
+    assert.doesNotMatch(withoutAddresses, /\b(?:prices?|priced|msrp|retail|dollars?|euros?|francs?|usd|eur|chf|gbp)\b/i, name);
+  }
+  // The official Rolex service page path is unchanged, because that is the real address.
+  const sources = await readFile(join(here, 'sources.json'), 'utf8');
+  assert.match(sources, /https:\/\/www\.rolex\.com\/en-us\/watch-care-and-service\/servicing-prices/);
 });
 
 test('the committed /watch-search/ folder is exactly a fresh build of verified records only', async () => {
