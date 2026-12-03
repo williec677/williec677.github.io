@@ -1,0 +1,3190 @@
+{
+  "schema_version": 1,
+  "scope": "Unpublished review material. Local examples reproduce the identity and evidence classifications in the plan. They do not constitute a new source review.",
+  "sources": {
+    "R1": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R2": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser. The page’s title uses Oyster as a case designation. Its bracelet specification says Jubilee.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R3": {
+      "url": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "page 36 uses GMT-Master II for the family from 1982. It does not list 16710 or establish its configurations.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "R4": {
+      "url": "https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "2024 auction lot for a circa 1995 specimen and the three bezel choices listed in the catalogue.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R5": {
+      "url": "https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "documented specimen.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R6": {
+      "url": "https://www.sothebys.com/en/buy/auction/2023/fine-watches-7/gmt-master-ii-reference-16710-a-stainless-steel",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "later specimen and plain black as a listed bezel choice.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R7": {
+      "url": "https://www.sothebys.com/en/buy/auction/2026/fine-watches-pf2660/gmt-master-ii-pepsi-reference-16710-montre",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "catalogue reports the 1989 introduction and records a later movement example. The full transition dates need more evidence.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "R8": {
+      "url": "https://www.rolex.com/watches/submariner/from-tool-watch-to-icon",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "the 2003 entry pairs Submariner Date with reference 16610LV and describes the green bezel and black dial.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R9": {
+      "url": "https://www.rolex.com/en-us/watches/submariner/m126610lv-0002",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R10": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0001",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R11": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R12": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R13": {
+      "url": "https://www.rolex.com/en-us/watch-care-and-service/servicing-prices",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "the maker lists reference 6239 under Cosmograph.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R14": {
+      "url": "https://www.phillips.com/detail/rolex/218255",
+      "publisher": "Phillips",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "the catalogue prints Cosmograph Daytona followed by the dial nickname in the model name field and documents the specimen’s exotic dial.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R15": {
+      "url": "https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-116610lv-submariner-hulk-a-stainless",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "specimen evidence only. The official maker name still needs a maker source.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "O1": {
+      "url": "https://www.phillips.com/detail/omega/132534",
+      "publisher": "Phillips",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "identifies the transitional steel specimen and reports the 1968 to early 1969 period.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "O2": {
+      "url": "https://www.phillips.com/detail/omega/CH080221/209",
+      "publisher": "Phillips",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "The reference field prints `145.022-69`. The essay prints `145.022-69ST`, whose scope as a maker code still needs a source. The lot details report that the extract records the sale of this specimen in the Virgin Islands on August 26, 1970.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "O3": {
+      "url": "https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary",
+      "publisher": "Swatch Group",
+      "read_on": "2026-12-02",
+      "reviewer": null,
+      "method": "Automated request recorded in the plan. No independent reproduction recorded.",
+      "claim": "manufacturer group context for a gold BA 145.022. Steel production bounds require their own evidence.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "O4": {
+      "url": "https://www.christies.com/en/lot/lot-5892866",
+      "publisher": "Christie’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "The auction catalogue reports an Omega archive extract documenting manufacture of this specimen on April 7, 1954 and its subsequent delivery to Cuba. The extract applies to the lot specimen.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "C1": {
+      "url": "https://www.casio.com/us/watches/casio/product.F-91W-1/",
+      "publisher": "Casio",
+      "read_on": "2026-12-02",
+      "reviewer": null,
+      "method": "Automated request recorded in the plan. No independent reproduction recorded.",
+      "claim": "the returned page title prints `F91W-1`, while the address uses `F-91W-1`. A person using a US browser still needs to confirm the printed name. The page returned $29.95 in the December 2, 2026 automated retrieval. The example price record uses C2 for its November 30 check.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "C2": {
+      "url": "https://www.casio.com/us/watches/best-sellers/",
+      "publisher": "Casio",
+      "read_on": "2026-12-02",
+      "reviewer": null,
+      "method": "Automated request recorded in the plan. No independent reproduction recorded.",
+      "claim": "source recorded for the November 30, 2026 US list price of $29.95. A recheck by a person using a US browser is pending.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "C3": {
+      "url": "https://www.casio.com/us/watches/casio/about/f-91w/",
+      "publisher": "Casio",
+      "read_on": null,
+      "reviewer": null,
+      "method": "Automated access block recorded in the plan.",
+      "claim": "the automated request could not open this page. Use it only as a lead for a person using a US browser to confirm the exact name.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "blocked",
+      "next_action": "Stop automated access. Request a human US browser check."
+    },
+    "J1": {
+      "url": "/rolex-gmt-master-ii-16710-buyers-guide/",
+      "publisher": "MrTicTocTalk Journal",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "a lead for the final transition dates.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "J2": {
+      "url": "/omega-speedmaster-145-022-buyers-guide/",
+      "publisher": "MrTicTocTalk Journal",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "a lead for the later caseback markings and generation details.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "W": {
+      "url": null,
+      "publisher": "Editorial decision",
+      "read_on": null,
+      "reviewer": "Will",
+      "method": "Documented editorial decisions in section 7.",
+      "claim": "Will’s documented nickname decisions and the US lifecycle label specifically identified in section 7.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "editorial_record",
+      "next_action": "Keep the existing scope of the decision."
+    },
+    "PLAN": {
+      "url": null,
+      "publisher": "Plan assignment",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "Catalogue assignments and proposed presentation policy.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "assignment",
+      "next_action": "Use as a system assignment only."
+    }
+  },
+  "entries": [
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126710blnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "family": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126710BLNR",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [
+          "/rolex-gmt-master-ii-16710-buyers-guide/"
+        ],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126710blnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126710BLNR",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126710blnr-0003",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "bracelet": {
+            "status": "verified",
+            "value": "Oyster",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Blue and black ceramic",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Black",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "movement": {
+            "status": "verified",
+            "value": "3285",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "case_diameter_mm": {
+            "status": "verified",
+            "value": 40,
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 1180000,
+              "checked_on": "2026-11-30",
+              "configuration_id": "rolex-126710blnr-oyster",
+              "source_id": "R1",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Batman",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-126710blnr-oyster"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "Oyster bracelet",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126710blnr-jubilee",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126710BLNR",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126710blnr-0002",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "bracelet": {
+            "status": "verified",
+            "value": "Jubilee",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Blue and black ceramic",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Black",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "movement": {
+            "status": "verified",
+            "value": "3285",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "case_diameter_mm": {
+            "status": "verified",
+            "value": 40,
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 1200000,
+              "checked_on": "2026-11-30",
+              "configuration_id": "rolex-126710blnr-jubilee",
+              "source_id": "R2",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Batgirl",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-126710blnr-jubilee"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "Jubilee bracelet",
+            "source_ids": [
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-16710",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "family": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "16710",
+        "source_ids": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_verified_identity_only",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [
+          "/rolex-gmt-master-ii-16710-buyers-guide/"
+        ],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "generations": [
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "16710-introduction",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": {
+              "start": 1989,
+              "end": null
+            },
+            "source_ids": [
+              "R7"
+            ]
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Catalogue reports introduction in 1989",
+            "source_ids": [
+              "R7"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "16710-earlier-and-middle-samples",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": {
+              "sample_years": [
+                1995,
+                2002
+              ],
+              "precision": "circa"
+            },
+            "source_ids": [
+              "R4",
+              "R5"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "16710-final-transition",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": {
+              "start": 2007,
+              "end": 2008
+            },
+            "source_ids": [
+              "J1"
+            ]
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Catalogue documents a circa 2006 specimen and a separate later movement example",
+            "source_ids": [
+              "R6",
+              "R7"
+            ]
+          }
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16710-red-black",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16710",
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "maker_product_code": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Red and black",
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "discontinued",
+            "source_ids": []
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "verified",
+            "value": {
+              "specimen_year": 1995,
+              "precision": "circa"
+            },
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Coke",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-16710-red-black"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "red and black bezel",
+            "source_ids": [
+              "R4"
+            ]
+          }
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16710-red-blue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16710",
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "maker_product_code": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Red and blue",
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "discontinued",
+            "source_ids": []
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "verified",
+            "value": {
+              "specimen_year": 2002,
+              "precision": "circa"
+            },
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Pepsi",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-16710-red-blue"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "red and blue bezel",
+            "source_ids": [
+              "R5"
+            ]
+          }
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16710-black",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16710",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          },
+          "maker_product_code": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Plain black option",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "discontinued",
+            "source_ids": []
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R6"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": [],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "plain black bezel listed in the catalogue",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "omega-st-145022",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Omega",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "family": {
+        "status": "needs_source",
+        "value": "Speedmaster Professional",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "source_model_name": {
+        "status": "verified",
+        "value": "Speedmaster",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Speedmaster",
+        "source_ids": [
+          "O1",
+          "O2",
+          "O3"
+        ]
+      },
+      "reference_number": {
+        "status": "needs_source",
+        "value": "ST 145.022",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_parent_reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [
+          "/omega-speedmaster-145-022-buyers-guide/"
+        ],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "generations": [
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "145022-transitional",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": {
+              "start": 1968,
+              "end": 1969,
+              "end_precision": "early"
+            },
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Documented steel 68 configuration",
+            "source_ids": [
+              "O1"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "145022-69-variants",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Archive extract reports sale of one specimen in the Virgin Islands on August 26, 1970",
+            "source_ids": [
+              "O2"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "145022-later-variants",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "observed_evidence": {
+            "status": "needs_source",
+            "value": "71, 74, 76 and 78 markings are research leads",
+            "source_ids": [
+              "J2"
+            ]
+          }
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-68",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Speedmaster",
+            "source_ids": [
+              "O1",
+              "O3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "ST 145.022-68",
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "ST 145.022-68",
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "assigned",
+            "value": "vintage",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": {
+              "start": 1968,
+              "end": 1969,
+              "end_precision": "early"
+            },
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-69",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Speedmaster",
+            "source_ids": [
+              "O2",
+              "O3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "145.022-69",
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "145.022-69",
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "alternate_product_code": {
+            "status": "needs_source",
+            "value": "145.022-69ST",
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "assigned",
+            "value": "vintage",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "verified",
+            "value": {
+              "specimen_sale": {
+                "date": "1970-08-26",
+                "place": "Virgin Islands"
+              }
+            },
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-71",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-71",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-74",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-74",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-76",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-76",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-78",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-78",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "casio-f91w",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Casio",
+        "source_ids": [
+          "C1"
+        ]
+      },
+      "official_name": {
+        "status": "needs_source",
+        "value": "F91W-1",
+        "source_ids": [
+          "C1",
+          "C3"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "F91W-1",
+        "source_ids": [
+          "C1"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_for_official_name",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "casio-f91w-1",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": "F91W-1",
+            "source_ids": [
+              "C1",
+              "C3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "F91W-1",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "search_variants": {
+            "status": "assigned",
+            "value": [
+              "F-91W-1"
+            ],
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "F-91W-1",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Digital display",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "C1",
+              "C2"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "C1",
+              "C2"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 2995,
+              "checked_on": "2026-11-30",
+              "configuration_id": "casio-f91w-1",
+              "source_id": "C2",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "C2"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-116610lv",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R15"
+        ]
+      },
+      "official_name": {
+        "status": "needs_source",
+        "value": null,
+        "source_ids": []
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "116610LV",
+        "source_ids": [
+          "R15"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_for_official_name",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-116610lv-green-bezel-green-dial",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "116610LV",
+            "source_ids": [
+              "R15"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Hulk",
+              "source_ids": [
+                "W",
+                "R15"
+              ],
+              "configuration_id": "rolex-116610lv-green-bezel-green-dial"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-16610lv",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R8"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Submariner Date",
+        "source_ids": [
+          "R8"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "16610LV",
+        "source_ids": [
+          "R8"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16610lv-green-bezel-black-dial",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Submariner Date",
+            "source_ids": [
+              "R8"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16610LV",
+            "source_ids": [
+              "R8"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Kermit",
+              "source_ids": [
+                "W",
+                "R8"
+              ],
+              "configuration_id": "rolex-16610lv-green-bezel-black-dial"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126610lv",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R9"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Submariner Date",
+        "source_ids": [
+          "R9"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126610LV",
+        "source_ids": [
+          "R9"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126610lv-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Submariner Date",
+            "source_ids": [
+              "R9"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126610LV",
+            "source_ids": [
+              "R9"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126610lv-0002",
+            "source_ids": [
+              "R9"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Starbucks",
+              "source_ids": [
+                "W",
+                "R9"
+              ],
+              "configuration_id": "rolex-126610lv-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126720vtnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R10"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R10"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126720VTNR",
+        "source_ids": [
+          "R10"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126720vtnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R10"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126720VTNR",
+            "source_ids": [
+              "R10"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126720vtnr-0001",
+            "source_ids": [
+              "R10"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Sprite",
+              "source_ids": [
+                "W",
+                "R10"
+              ],
+              "configuration_id": "rolex-126720vtnr-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126711chnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R11"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R11"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126711CHNR",
+        "source_ids": [
+          "R11"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126711chnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R11"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126711CHNR",
+            "source_ids": [
+              "R11"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126711chnr-0002",
+            "source_ids": [
+              "R11"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Root Beer",
+              "source_ids": [
+                "W",
+                "R11"
+              ],
+              "configuration_id": "rolex-126711chnr-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126710grnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R12"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R12"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126710GRNR",
+        "source_ids": [
+          "R12"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126710grnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R12"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126710GRNR",
+            "source_ids": [
+              "R12"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126710grnr-0004",
+            "source_ids": [
+              "R12"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Bruce Wayne",
+              "source_ids": [
+                "W",
+                "R12"
+              ],
+              "configuration_id": "rolex-126710grnr-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-6239",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R13"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Cosmograph",
+        "source_ids": [
+          "R13"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "6239",
+        "source_ids": [
+          "R13"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-6239-exotic-dial",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Cosmograph",
+            "source_ids": [
+              "R13"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "6239",
+            "source_ids": [
+              "R13"
+            ]
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Exotic dial on the documented specimen",
+            "source_ids": [
+              "R14"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Paul Newman",
+              "source_ids": [
+                "R14"
+              ],
+              "configuration_id": "rolex-6239-exotic-dial"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126710blro",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126710BLRO",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "lifecycle": {
+        "status": "editorial_approved",
+        "value": "US discontinued",
+        "source_ids": [
+          "W"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "review_queue",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "configurations": [],
+      "review": {
+        "reviewer": null,
+        "next_action": "Keep current US prices off. Obtain exact configuration and discontinuation evidence."
+      }
+    },
+    {
+      "id": {
+        "status": "assigned",
+        "value": "omega-2576",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "specimen",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Omega",
+        "source_ids": [
+          "O4"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Seamaster",
+        "source_ids": [
+          "O4"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "2576",
+        "source_ids": [
+          "O4"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "review_queue",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-2576-white-gold-specimen",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Seamaster",
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "2576",
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "case_material": {
+            "status": "verified",
+            "value": "18K white gold",
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "specimen_production": {
+            "status": "verified",
+            "value": {
+              "date": "1954-04-07",
+              "scope": "This specimen only"
+            },
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          },
+          "aliases": [],
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Review the archive extract at specimen scope before display."
+          }
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "next_action": "Keep this specimen separate from unidentified private watches."
+      }
+    }
+  ]
+}
