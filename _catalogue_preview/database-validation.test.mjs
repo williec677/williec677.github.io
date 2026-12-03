@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { project, seed } from './compile.mjs';
 import { MAKER_EVIDENCE, OPEN_EVIDENCE } from './model.mjs';
-import { CHECKS, INFORMATIONAL, loadInputs, questionableCsv, reportMarkdown, validateDatabase } from './validate.mjs';
+import { CHECKS, INFORMATIONAL, SEED_LABEL, loadInputs, questionableCsv, reportMarkdown, validateDatabase } from './validate.mjs';
 
 const inputs = await loadInputs();
 const result = validateDatabase(inputs);
@@ -16,6 +16,14 @@ test('every one of the 41,249 searchable records goes through validation', () =>
   assert.equal(result.counts.duplicate_id, 0);
   assert.equal(result.counts.missing_name + result.counts.missing_reference + result.counts.missing_source, 0);
   assert.equal(result.counts.invalid_evidence, 0);
+});
+
+test('Phase One seeds are labelled unreviewed and seed configurations are not duplicates', () => {
+  const seeds = result.issues.filter(issue => issue.record.origin === 'seed');
+  assert.ok(seeds.every(issue => issue.check !== 'duplicate_code'), JSON.stringify(seeds.map(issue => issue.record.id)));
+  assert.ok(result.questionable.every(issue => !['rolex-126710blnr-oyster', 'rolex-16710-red-blue'].includes(issue.record.id)));
+  assert.equal(SEED_LABEL, 'Phase One seed (unreviewed)');
+  assert.match(reportMarkdown(result), /Phase One seed records \(unreviewed\) \| 11/);
 });
 
 test('the committed validation report and questionable list match a fresh run', async () => {

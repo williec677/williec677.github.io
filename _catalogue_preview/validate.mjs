@@ -7,6 +7,7 @@ import { MAKER_EVIDENCE, OPEN_EVIDENCE, normalize, identifierPrefix } from './mo
 const compact = value => normalize(value).replaceAll(' ', '');
 const PLACEHOLDER = /^(?:|n a|na|none|null|unknown|tbd|tba|ref|reference|various|other|misc|x+|0+)$/;
 const REFERENCE_CHARS = /^[\p{L}\p{N}][\p{L}\p{N} .\-\/()+#&*_]*$/u;
+export const SEED_LABEL = 'Phase One seed (unreviewed)';
 const STOP = new Set(['the', 'and', 'of', 'de', 'la', 'le', 'du', 'des', 'a', 'for', 'by', 'mens', 'ladies', 'watch']);
 
 export const CHECKS = Object.freeze({
@@ -74,8 +75,8 @@ export function validateDatabase({ seed, project, openDatabase, makerDatabase, m
   const { index } = project(seed);
   for (const record of index.records) {
     records.push({ id: record.id, maker: record.maker, family: record.family ?? '', official_name: record.official_name,
-      reference_number: record.reference_number, aliases: record.search_variants ?? [], evidence: 'reviewed seed',
-      reviewer: 'seed', origin: 'seed' });
+      reference_number: record.reference_number, aliases: record.search_variants ?? [], evidence: SEED_LABEL,
+      reviewer: null, origin: 'seed' });
   }
 
   const [header, ...rows] = csvRows(makerCsv);
@@ -98,8 +99,10 @@ export function validateDatabase({ seed, project, openDatabase, makerDatabase, m
     else ids.set(record.id, record);
     const reference = record.reference_number ?? '';
     const code = normalize(record.maker) + ':' + compact(reference);
-    if (codes.has(code)) flag(record, 'duplicate_code', 'same as ' + codes.get(code).reference_number);
-    else codes.set(code, record);
+    // Seed configurations of one reference, such as Oyster and Jubilee bracelets, are not duplicates.
+    const first = codes.get(code);
+    if (!first) codes.set(code, record);
+    else if (!(first.origin === 'seed' && record.origin === 'seed')) flag(record, 'duplicate_code', 'same as ' + first.reference_number);
     if (!String(record.official_name ?? '').trim()) flag(record, 'missing_name');
     if (!reference.trim()) flag(record, 'missing_reference');
     if (!String(record.family ?? '').trim() && record.origin !== 'seed') flag(record, 'missing_family');
@@ -188,7 +191,7 @@ export function validateDatabase({ seed, project, openDatabase, makerDatabase, m
     origins: { open: records.filter(r => r.origin === 'open' && r.evidence === OPEN_EVIDENCE).length,
       maker: records.filter(r => r.evidence === MAKER_EVIDENCE).length, seed: records.filter(r => r.origin === 'seed').length },
     brands: new Set(records.map(record => record.maker)).size,
-    verifiedChanged: records.filter(r => r.origin === 'open' && r.reviewer !== null).length,
+    verifiedChanged: records.filter(r => r.reviewer !== null).length,
     counts, issues, questionable, questionableRecords: questionableIds.size
   };
 }
@@ -229,7 +232,7 @@ export function reportMarkdown(result) {
     '| Records checked | ' + n(result.total) + ' |',
     '| Open database records | ' + n(result.origins.open) + ' |',
     "| Maker-page records | " + n(result.origins.maker) + ' |',
-    '| Reviewed seed records | ' + n(result.origins.seed) + ' |',
+    '| Phase One seed records (unreviewed) | ' + n(result.origins.seed) + ' |',
     '| Brands | ' + n(result.brands) + ' |',
     '| Duplicate identities (same ID, same reference ignoring punctuation, alias equal to another reference) | ' + n(sum(['duplicate_id', 'duplicate_code', 'alias_collision'])) + ' |',
     '| Missing required fields (name, reference, maker source) | ' + n(sum(['missing_name', 'missing_reference', 'missing_source'])) + ' |',
@@ -255,6 +258,7 @@ export function reportMarkdown(result) {
     '',
     '## Notes',
     '',
+    '- The 11 Phase One seed records are labelled "' + SEED_LABEL + '". Seed configurations of one reference, such as Oyster and Jubilee bracelets, are not counted as duplicates.',
     '- Stable IDs are brand plus reference, as the preview builds them. Source addresses and review status are not changed.',
     '- Open database records cite the Timepiecepedia snapshot as a whole; they carry no per-record maker address and remain labelled "' + OPEN_EVIDENCE + '".',
     '- `prefix_neighbour` pairs such as C1 and C12 were the cause of loose matches. Search now matches identifiers exactly, so these pairs no longer mix.',

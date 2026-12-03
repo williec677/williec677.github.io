@@ -11,15 +11,15 @@ and are listed one issue per line in [questionable-records.csv](questionable-rec
 | Records checked | 41,249 |
 | Open database records | 40,337 |
 | Maker-page records | 901 |
-| Reviewed seed records | 11 |
+| Phase One seed records (unreviewed) | 11 |
 | Brands | 207 |
-| Duplicate identities (same ID, same reference ignoring punctuation, alias equal to another reference) | 67 |
+| Duplicate identities (same ID, same reference ignoring punctuation, alias equal to another reference) | 65 |
 | Missing required fields (name, reference, maker source) | 0 |
 | Invalid references (placeholder, characters, length, year only) | 57 |
 | Model grouping concerns (one name in several families, family is the brand) | 2,420 |
 | Configuration concerns (another brand in the name, bad evidence label) | 43 |
-| Questionable issues listed for review | 2,587 |
-| Distinct questionable records | 2,579 |
+| Questionable issues listed for review | 2,585 |
+| Distinct questionable records | 2,577 |
 | Records changed to verified by this audit | 0 |
 
 ## Every check
@@ -27,7 +27,7 @@ and are listed one issue per line in [questionable-records.csv](questionable-rec
 | Check | Meaning | Count | Questionable | Examples |
 | --- | --- | ---: | --- | --- |
 | `duplicate_id` | Two records share one stable ID | 0 | Yes | None |
-| `duplicate_code` | Same brand and same reference once punctuation is ignored | 20 | Yes | Audemars Piguet 26215BC.ZZ.A101CR.01 (same as 26215.BC.ZZ.A101CR.01); Audemars Piguet 26571IO.OO.A002CA.01 (same as 26571.IO.OO.A002CA.01); Audemars Piguet 26571OR.OO.A002CA.01 (same as 26571.OR.OO.A002CA.01); Audemars Piguet 26571BC.OO.A002CA.01 (same as 26571.BC.OO.A002CA.01); Certina C0016472205700 (same as C001.647.22.057.00) |
+| `duplicate_code` | Same brand and same reference once punctuation is ignored | 18 | Yes | Audemars Piguet 26215BC.ZZ.A101CR.01 (same as 26215.BC.ZZ.A101CR.01); Audemars Piguet 26571IO.OO.A002CA.01 (same as 26571.IO.OO.A002CA.01); Audemars Piguet 26571OR.OO.A002CA.01 (same as 26571.OR.OO.A002CA.01); Audemars Piguet 26571BC.OO.A002CA.01 (same as 26571.BC.OO.A002CA.01); Certina C0016472205700 (same as C001.647.22.057.00) |
 | `alias_collision` | An alias or alternate format equals another record's reference | 47 | Yes | Breitling A1731310.F584.113X (A17313101F1X1 is the reference of Breitling:A17313101F1X1); Breitling A74389111A1X1 (A7438911/A771/216X/A16BA.1 is the reference of Breitling:A7438911/A771/216X/A16BA.1); Breitling A17312D21A1A1 (A17312D2/A775/179A is the reference of Breitling:A17312D2/A775/179A); Glashütte Original 1-37-01-03-02-35 (1-37-01-03-02-55 is the reference of Glashütte Original:1-37-01-03-02-55); Glashütte Original 1-37-01-03-02-35 (1-37-01-03-02-07 is the reference of Glashütte Original:1-37-01-03-02-07) |
 | `missing_name` | Missing model name | 0 | Yes | None |
 | `missing_reference` | Missing reference | 0 | Yes | None |
@@ -49,7 +49,7 @@ and are listed one issue per line in [questionable-records.csv](questionable-rec
 
 | Brand | Issues |
 | --- | ---: |
-| Rolex | 2,275 |
+| Rolex | 2,273 |
 | Tudor | 53 |
 | Omega | 37 |
 | Zeitwinkel | 28 |
@@ -67,6 +67,7 @@ and are listed one issue per line in [questionable-records.csv](questionable-rec
 
 ## Notes
 
+- The 11 Phase One seed records are labelled "Phase One seed (unreviewed)". Seed configurations of one reference, such as Oyster and Jubilee bracelets, are not counted as duplicates.
 - Stable IDs are brand plus reference, as the preview builds them. Source addresses and review status are not changed.
 - Open database records cite the Timepiecepedia snapshot as a whole; they carry no per-record maker address and remain labelled "open database, not yet checked against the maker".
 - `prefix_neighbour` pairs such as C1 and C12 were the cause of loose matches. Search now matches identifiers exactly, so these pairs no longer mix.

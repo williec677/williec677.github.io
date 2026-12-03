@@ -368,12 +368,32 @@ def collection(browser, width):
     save = page.get_by_role("button", name="Save", exact=True)
     expect(save).to_be_focused()
     expect(page.locator(".vault-panel details")).not_to_have_attribute("open", "")
-    save.tap()
+    save.dblclick()
     expect(page.locator(".vault-done")).to_contain_text("Saved to My Collection. You have 1 watch.")
     expect(page.locator(".vault-note")).to_contain_text("Clearing browser data")
     expect(page.locator("#mine")).to_have_text("My Collection (1)")
+    expect(page.get_by_role("button", name="Add to My Collection")).to_have_count(0)
+    expect(page.get_by_role("button", name="In My Collection \u2713 (View)")).to_have_count(1)
+    page.get_by_role("button", name="Add another").tap()
+    expect(page.get_by_text("Already in your collection. Add another?")).to_be_visible()
+    page.get_by_role("button", name="Cancel").tap()
+    expect(page.locator("#mine")).to_have_text("My Collection (1)")
     page.reload()
     expect(page.locator("#mine")).to_have_text("My Collection (1)")
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").fill("126710BLNR")
+    page.locator("#query").press("Enter")
+    page.get_by_role("button", name=re.compile("^Choose .*Oyster bracelet")).tap()
+    expect(page.get_by_role("button", name="In My Collection \u2713 (View)")).to_have_count(1)
+    page.get_by_role("button", name="Add another").tap()
+    page.get_by_role("button", name="Yes, add another").tap()
+    expect(page.locator("#mine")).to_have_text("My Collection (2)")
+    page.get_by_role("button", name="In My Collection \u2713 (View)").tap()
+    expect(page.get_by_role("heading", name="My Collection")).to_be_focused()
+    page.locator(".vault-list > li").nth(1).get_by_role("button", name="Delete").tap()
+    page.get_by_role("button", name="Yes, delete").tap()
+    expect(page.locator("#mine")).to_have_text("My Collection (1)")
+    page.reload()
 
     page.locator("#by-hand").tap()
     expect(page.get_by_role("heading", name="Add a watch by hand")).to_be_focused()
@@ -430,6 +450,59 @@ def collection(browser, width):
           f"backup and restore, minimum target {min(min(w, h) for w, h, _ in sizes):.0f}px", flush=True)
 
 
+def vault_user(browser):
+    """A Collector Vault user with long notes and one broken record still gets a working collection."""
+    context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(URL)
+    vault = {"version": 2, "revision": "r", "watches": [
+        {"id": "w1", "brand": "Rolex", "model": "Submariner", "reference": "124060", "notes": "n" * 2500, "condition": "c" * 100,
+         "services": [], "legacyName": "", "legacyExpenses": 0},
+        {"id": "w2", "brand": "Omega", "model": "Speedmaster", "purchaseDate": "not a date"},
+        {"id": "w3", "brand": "Tudor", "model": "Black Bay", "notes": "m" * 5000}]}
+    page.evaluate("data => localStorage.setItem('mrtictoctalk:/collector-vault/:v2', JSON.stringify(data))", vault)
+    page.reload()
+    expect(page.locator("#mine")).to_have_text("My Collection (3)")
+    page.locator("#mine").tap()
+    expect(page.locator(".vault-list > li")).to_have_count(2)
+    expect(page.locator("#vault")).to_contain_text("1 saved watch could not be read (Omega Speedmaster). It is still safe in the Collector Vault")
+    expect(page.locator("#mine")).to_have_text("My Collection (2)")
+    page.locator("#vault").get_by_role("button", name="Add a watch by hand").tap()
+    assert page.locator("#vault datalist option").count() == 208
+    page.get_by_role("button", name="Save", exact=True).tap()
+    expect(page.locator("#mine")).to_have_text("My Collection (3)")
+    assert len(json.loads(page.evaluate("localStorage.getItem('mrtictoctalk:/collector-vault/:v2')"))["watches"]) == 3
+    assert not errors, errors
+    context.close()
+    print("PASS Collector Vault user: long notes migrate, broken record skipped and reported, saves still work", flush=True)
+
+
+def numbers(browser):
+    """C 1 and C-1 mean C1, partial numbers suggest while typing, and a missing number gets a number message."""
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.goto(URL)
+    for text in ("C1", "C 1", "C-1"):
+        page.locator("#brand").select_option("Christopher Ward")
+        page.locator("#query").fill(text)
+        page.locator("#query").press("Escape")
+        page.locator("#query").press("Enter")
+        expect(page.locator("#status")).to_contain_text("We found 20 watches in 10 models.")
+        assert "C12" not in page.locator("#results").inner_text()
+    for brand, text in (("Rolex", "1267"), ("Seiko", "srpd5"), ("Tudor", "m79"), ("Grand Seiko", "sbgm22")):
+        page.locator("#brand").select_option(brand)
+        page.locator("#query").fill(text)
+        expect(page.locator("#suggestions li").first).to_be_visible()
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").fill("1267")
+    page.locator("#query").press("Escape")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text("We could not find that exact number. Type it all, as on the papers, or pick a suggestion.")
+    page.close()
+    print("PASS number searches: C 1 and C-1 mean C1, partial numbers suggest while typing, number message", flush=True)
+
+
 def unavailable(browser):
     for version, publication in [(100, "local_sample"), (1, "public")]:
         page = browser.new_page()
@@ -459,6 +532,8 @@ with sync_playwright() as playwright:
     unavailable(browser)
     for width in (320, 390):
         collection(browser, width)
+    vault_user(browser)
+    numbers(browser)
     browser.close()
 
     with tempfile.TemporaryDirectory() as directory:

@@ -59,16 +59,15 @@ const status = byId('status');
 const results = byId('results');
 const startOver = byId('clear');
 const mine = byId('mine');
-const vaultHost = byId('vault');
-// My Collection code loads only when it is used. It never sends collection data anywhere.
-const vault = () => import('./collection.mjs');
-const brandNames = () => [...brand.options].slice(1).map(option => option.value);
-const keep = (host, item) => vault().then(module => module.addPanel(host, item));
-try { mine.textContent = 'My Collection (' + (JSON.parse(localStorage.getItem('mrtictoctalk:my-collection'))?.watches?.length ?? 0) + ')'; } catch {}
-mine.onclick = () => vault().then(module => module.showCollection(vaultHost, brandNames()));
-byId('by-hand').onclick = () => vault().then(module => module.manualPanel(vaultHost, brandNames(), { brand: brand.value }));
-const owned = record => ({ catalogue_id: record.id, brand: record.maker, model: modelLabel(record),
-  reference: record.reference_number, era: record.historical ? 'vintage' : 'unknown', source: 'catalogue' });
+// Collection code loads only when used. It sends nothing anywhere.
+const use = (name, ...args) => import('./collection.mjs').then(module => module[name](...args));
+const keep = (host, item, trigger) => use('addPanel', host, item, trigger);
+const key = 'mrtictoctalk:';
+const saved = () => { try { return JSON.parse(localStorage[key + 'my-collection'] ?? localStorage[key + '/collector-vault/:v2']).watches || []; } catch { return []; } };
+mine.textContent = 'My Collection (' + saved().length + ')';
+mine.onclick = () => use('showCollection');
+const byHand = preset => use('manualPanel', undefined, undefined, preset);
+byId('by-hand').onclick = () => byHand({ brand: brand.value });
 
 function checkRelease(info) {
   if (info.publication !== 'local_sample' || info.schema_version !== SCHEMA_VERSION) throw new Error('Preview unavailable');
@@ -147,7 +146,9 @@ function resultCard(record, alias, detail) {
   if (alias) card.append(make('p', nicknameNote(alias)));
   if (record.historical) card.append(make('p', 'Older model, no longer sold'));
   if (record.evidence) card.append(make('p', record.evidence));
-  card.append(placeholder, button('Add to My Collection', () => keep(card, owned(record))));
+  const add = button('Add to My Collection', () => keep(card, record, add));
+  card.append(placeholder, add);
+  if (saved().some(watch => watch.catalogue_id === record.id)) use('markSaved', add, record, card);
   if (detail?.maker_read) {
     const { url, read_on } = detail.maker_read;
     const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(read_on));
@@ -349,10 +350,9 @@ async function renderMatches(result, release, index, text, sequence) {
   results.replaceChildren(...items);
   displayArticles(index, result, text);
   if (!items.length) {
-    status.textContent = WATCH_MESSAGES.none;
+    status.textContent = /\d/.test(text) ? WATCH_MESSAGES.number : WATCH_MESSAGES.none;
     const hand = make('li');
-    hand.append(button('Add it by hand', () => vault().then(module =>
-      module.manualPanel(vaultHost, brandNames(), { brand: brand.value, model: text.trim() }))));
+    hand.append(button('Add it by hand', () => byHand({ brand: brand.value, model: text.trim() })));
     results.append(hand);
   }
   else announce('', selectionCount('result', result.records.length), items[0] ? titleFor(result.records[0]) : '');

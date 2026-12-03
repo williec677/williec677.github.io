@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { backupText, dollarsToCents, FORMAT, KEY, migrate, needsBackup, openCollection, titleOf, UNIDENTIFIED } from './collection-store.mjs';
+import { backupText, dollarsToCents, FORMAT, has, KEY, MAX_FILE, migrate, needsBackup, openCollection, skippedNote, titleOf, UNIDENTIFIED, VAULT_KEY } from './collection-store.mjs';
 
 function memory(seed = {}) {
   const data = new Map(Object.entries(seed));
@@ -140,4 +140,85 @@ test('collection code sends nothing over the network and uses the site colours a
   assert.match(ui, /<details>|make\('details'\)/);
   assert.match(ui, /'Not sure'/);
   assert.match(ui, /'Skip'/);
+});
+
+const vaultRecord = (over = {}) => ({ id: 'abc-123', brand: 'Rolex', model: 'Submariner', reference: '124060', purchaseDate: '2020-01-01',
+  purchase: 900000, valuation: 1100000, estimateDate: '', condition: 'Very good', boxPapers: 'Box and papers', warrantyDate: '',
+  lastService: '', nextService: '', notes: 'hi', services: [], legacyName: '', legacyExpenses: 0, ...over });
+
+test('Vault records with long notes and conditions migrate, and one broken record never blocks the rest', () => {
+  const watches = [vaultRecord({ id: 'long', notes: 'n'.repeat(2500) }), vaultRecord({ id: 'cond', condition: 'c'.repeat(100), boxPapers: 'b'.repeat(100) }),
+    vaultRecord({ id: 'broken', purchaseDate: 'not a date' }), vaultRecord({ id: 'max', notes: 'm'.repeat(5000) })];
+  const raw = JSON.stringify({ version: 2, revision: 'r1', watches });
+  const storage = memory({ [VAULT_KEY]: raw });
+  const box = openCollection(storage);
+  const loaded = box.load();
+  assert.deepEqual(loaded.watches.map(w => w.id), ['long', 'cond', 'max']);
+  assert.equal(loaded.watches[0].notes.length, 2500);
+  assert.equal(loaded.watches[1].condition.length, 100);
+  assert.equal(loaded.skipped.length, 1);
+  assert.match(skippedNote(loaded), /^1 saved watch could not be read \(Rolex Submariner\)\. It is still safe in the Collector Vault/);
+  const saved = box.add(catalogueWatch);
+  assert.equal(saved.watches.length, 4);
+  assert.equal(storage.getItem(VAULT_KEY), raw);
+  assert.equal(openCollection(storage).load().watches.length, 4);
+});
+
+test('a broken record in My Collection is kept aside, never dropped, and saves still work', () => {
+  const good = { id: 'good', brand: 'Seiko', model: 'SKX007' };
+  const bad = { id: 'bad', brand: 'Seiko', model: 'Alpinist', purchase_date: '2020-13-45' };
+  const storage = memory({ [KEY]: JSON.stringify({ format: FORMAT, version: 1, revision: 'r', watches: [good, bad] }) });
+  const box = openCollection(storage);
+  assert.deepEqual(box.load().watches.map(w => w.id), ['good']);
+  assert.match(skippedNote(box.load()), /kept aside unchanged/);
+  const state = box.add({ brand: 'Omega', model: 'Seamaster' });
+  assert.equal(state.watches.length, 2);
+  const stored = JSON.parse(storage.getItem(KEY));
+  assert.deepEqual(stored.held, [bad]);
+  box.add({ brand: 'Tudor', model: 'Pelagos' });
+  assert.deepEqual(JSON.parse(storage.getItem(KEY)).held, [bad]);
+  assert.deepEqual(JSON.parse(backupText(box.load())).held, [bad]);
+  assert.match(skippedNote(box.load()), /^1 saved watch could not be read\. It is kept aside/);
+});
+
+test('restoring a Vault backup skips only the broken record and reports it', () => {
+  const box = openCollection(memory());
+  box.add(catalogueWatch);
+  const file = JSON.stringify({ format: 'mrtictoctalk.collector-vault', version: 2,
+    watches: [vaultRecord({ id: 'a', notes: 'n'.repeat(2500) }), vaultRecord({ id: 'b', purchase: -5 }), vaultRecord({ id: 'c', model: 'GMT' })] });
+  const result = box.restore(file);
+  assert.equal(result.added, 2);
+  assert.equal(result.skipped.length, 1);
+  assert.equal(result.state.watches.length, 3);
+});
+
+test('malformed, oversized or hostile backups give a plain message and change nothing', () => {
+  const storage = memory();
+  const box = openCollection(storage);
+  box.add(catalogueWatch);
+  const before = storage.getItem(KEY);
+  for (const text of ['[1,2,3]', '["a"]', 'null', '', 'hello', '{"format":"x","watches":[]}',
+    JSON.stringify({ format: FORMAT, version: 1, watches: [{ id: 'z', brand: 'b', vault: { junk: 'x' } }] }),
+    JSON.stringify({ format: FORMAT, version: 1, watches: [{ id: 'z', brand: 'b', vault: { notes: 'x'.repeat(300000) } }] })]) {
+    assert.throws(() => box.restore(text), error => /not a My Collection backup|Nothing was changed/.test(error.message) &&
+      !/Cannot use|in operator|undefined/.test(error.message), text.slice(0, 40));
+    assert.equal(storage.getItem(KEY), before);
+  }
+  assert.throws(() => box.restore(' '.repeat(MAX_FILE + 1)), /16 MB or less/);
+  assert.equal(storage.getItem(KEY), before);
+});
+
+test('a Vault record with an unusual ID keeps the same ID on every load', () => {
+  const storage = memory({ [VAULT_KEY]: JSON.stringify({ version: 2, revision: 'r', watches: [vaultRecord({ id: 'bad id!' })] }) });
+  const box = openCollection(storage);
+  assert.equal(box.load().watches[0].id, box.load().watches[0].id);
+  assert.equal(box.load().watches[0].id, 'v-bad_id_');
+});
+
+test('has() finds a catalogue watch already saved', () => {
+  const box = openCollection(memory());
+  const state = box.add(catalogueWatch);
+  assert.equal(has(state, catalogueWatch.catalogue_id), true);
+  assert.equal(has(state, 'Other:1'), false);
+  assert.equal(has(state, null), false);
 });

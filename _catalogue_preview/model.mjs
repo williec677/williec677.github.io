@@ -4,13 +4,18 @@ export const normalize = value => String(value ?? '').normalize('NFD')
   .replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const compact = value => normalize(value).replaceAll(' ', '');
 const digit = char => char >= '0' && char <= '9';
-// An identifier prefix may stop only where letters change to digits or back, so C1 never reaches C12.
+// Identifiers stop only where letters and digits meet, so C1 never reaches C12.
 export const identifierPrefix = (value, key) => value.startsWith(key) &&
   (value.length === key.length || digit(value[key.length]) !== digit(key.at(-1)));
-// Only a term with a digit is an identifier. Plain words keep matching as before.
 const startsAs = (value, key) => /\d/.test(key) ? identifierPrefix(value, key) : value.startsWith(key);
 export const hasTerm = (text, term) => /\d/.test(term)
   ? text.split(' ').some(word => identifierPrefix(word, term)) : text.includes(term);
+// C 1 and C-1 mean C1.
+export const queryWords = query => normalize(query).split(' ').filter(Boolean).reduce((out, word) => {
+  if (/^[a-z]{1,2}$/.test(out.at(-1)) && /^\d/.test(word)) out[out.length - 1] += word;
+  else out.push(word);
+  return out;
+}, []);
 
 export function titleFor(record) {
   const name = record.official_name;
@@ -35,7 +40,7 @@ function distance(left, right) {
 }
 
 export function findWatches(index, brand, query, options = {}) {
-  const input = normalize(query);
+  const input = queryWords(query).join(' ');
   const brandKey = normalize(brand);
   const makers = [...new Set(index.records.map(record => normalize(record.maker)))];
   const explicit = makers.find(maker => input === maker || input.startsWith(maker + ' '));
@@ -62,6 +67,9 @@ export function findWatches(index, brand, query, options = {}) {
 
   if (code.length) return finish(code.slice(0, PROPOSED_AMBIGUOUS_CHOICE_LIMIT), code.length > 1 ? 'choices' : 'exact');
 
+  const prefixed = /\d/.test(key) ? scope.filter(record => !record.reference_only &&
+    [record.reference_number, ...(record.search_variants ?? [])].some(value => identifierPrefix(compact(value), compact(key)))) : [];
+  if (prefixed.length) return finish(prefixed, 'browse');
   if (/^(?:[a-z]{1,3} )?\d{3,}(?: ?[a-z0-9]+)*$/.test(key)) return finish([], 'none');
 
   const terms = key.split(' ');
@@ -77,6 +85,7 @@ export function findWatches(index, brand, query, options = {}) {
 export const WATCH_MESSAGES = {
   empty: 'Please pick a brand or type a model first.',
   none: 'We could not find that watch yet. Try a shorter name, or the number printed on the watch papers.',
+  number: 'We could not find that exact number. Type it all, as on the papers, or pick a suggestion.',
   choices: 'Which one do you mean?',
   model: 'Which model do you mean?',
   reference: 'Which reference do you mean?',
@@ -140,7 +149,7 @@ export function searchWatches(index, brand, query, selection, policy) {
 }
 
 export function suggestWatches(index, brand, query, policy) {
-  const key = compact(query);
+  const key = queryWords(query).join('');
   if (!key) return [];
   const exact = findWatches(index, brand, query, policy);
   const hits = new Map();
@@ -152,12 +161,15 @@ export function suggestWatches(index, brand, query, policy) {
   for (const binding of index.aliases) {
     if (compact(binding.label).startsWith(key)) add(scope.find(record => record.id === binding.configuration_id), binding.label);
   }
+  const later = [];
   for (const record of scope) {
     const fields = record.reference_only ? [record.reference_number]
       : [record.reference_number, record.maker_product_code, record.official_name, titleFor(record)];
     if (fields.some(field => startsAs(compact(field), key))) add(record);
+    else if (fields.some(field => compact(field).startsWith(key))) later.push(record);
   }
   if (['browse', 'suggestions'].includes(exact.mode)) exact.records.forEach(record => add(record));
+  later.forEach(record => add(record));
   return [...hits.values()].slice(0, 8);
 }
 
@@ -174,13 +186,15 @@ export function openEntries(maker, { records, evidence, reviewer }) {
   });
 }
 
-export function matchOpen(entries, query, limit = Number.POSITIVE_INFINITY) {
-  const words = normalize(query).split(' ').filter(Boolean);
+// Search needs whole identifiers; typing also offers partial numbers.
+export function matchOpen(entries, query, limit = Number.POSITIVE_INFINITY, typing = limit === 8) {
+  const words = queryWords(query);
   const key = words.join('');
   if (!key) return { records: [], mode: 'none' };
   const cap = Number.isFinite(limit) ? limit : Number.POSITIVE_INFINITY;
   const exact = [];
   const matches = [];
+  const partial = [];
   let total = 0;
   let exactCount = 0;
   let direct = false;
@@ -193,14 +207,19 @@ export function matchOpen(entries, query, limit = Number.POSITIVE_INFINITY) {
     } else if (references.some(ref => startsAs(ref, key)) || words.every(word => hasTerm(text, word))) {
       total++;
       if (matches.length < cap) matches.push(record);
+    } else if (typing && partial.length < cap &&
+      (references.some(ref => ref.startsWith(key)) || words.every(word => text.includes(word)))) {
+      partial.push(record);
     }
   }
+  const extra = typing ? matches.concat(partial) : [];
   if (exact.length) {
-    const records = exact.concat(cap === 8 ? matches : []);
+    const records = exact.concat(extra);
     return { records: Number.isFinite(limit) ? records.slice(0, limit) : records,
       mode: exactCount > 1 ? 'choices' : 'exact', total: exactCount };
   }
-  return { records: matches, mode: matches.length ? 'browse' : 'none', total };
+  const records = typing ? extra.slice(0, cap) : matches;
+  return { records, mode: records.length ? 'browse' : 'none', total: typing ? records.length : total };
 }
 
 const DAY = 86400000;
