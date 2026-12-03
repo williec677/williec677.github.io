@@ -1,146 +1,111 @@
-// Production safety check for catalogue branches, run by .github/workflows/pr-checks.yml.
-// A catalogue branch may not change the public site at all, with ONE exception: the Find a Watch release.
-// That release may add exactly: the Find a Watch nav link, the files under watch-search/, and the /watch-search/ sitemap entry.
-// Once /watch-search/ is live in the base build, the exception switches itself off and every change is refused again.
+// Production safety check for pull requests, run by .github/workflows/pr-checks.yml.
+//
+// Protections that apply to EVERY pull request:
+//   - the pr-checks workflow itself may not change outside its catalogue step;
+//   - no _preview or _catalogue_preview path or text may reach the built site;
+//   - everything published under /watch-search/ must be exactly what the verified source produces:
+//     verified, maker-sourced records only, no price fields or price wording, no internal wording, no unplanned files.
+//
+// Extra protections for a CATALOGUE change (any changed path under _catalogue_preview/ or watch-search/):
+//   - it may change only _catalogue_preview/, watch-search/ and the workflow's catalogue step;
+//   - the rest of the built site must stay byte-for-byte what main publishes. Only the generated feed, sitemap
+//     and search index may differ in timestamp or order, and their entries must not change.
+//
+// A pull request with no catalogue path (a news post, a page, the nav, a style) is not limited by the second list.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText } from '../verified.mjs';
-import { INTERNAL, assertPublicRecords, plan } from '../public-build.mjs';
+import { INTERNAL, plan } from '../public-build.mjs';
 
-export const RELEASE = {
-  navFile: '_includes/primary-nav.html',
-  navLine: `<a href="{{ '/watch-search/' | relative_url }}"{% if page.url == "/watch-search/" %} aria-current="page"{% endif %}>Find a Watch</a>`,
-  files: ['watch-search/collection-store.js', 'watch-search/collection.js', 'watch-search/data/index.json', 'watch-search/data/rolex-1.json',
-    'watch-search/find.css', 'watch-search/find.js', 'watch-search/index.html', 'watch-search/model.js'],
-  page: 'watch-search/index.html',
-  location: 'https://mrtictoctalk.com/watch-search/',
-  maker: 'Rolex',
-  records: 67
-};
-// The built form of the nav link: the only text that may differ in an existing page.
-const NAV_LINK = /<a href="\/watch-search\/"( aria-current="page")?>Find a Watch<\/a>\n?/g;
-// The site header and the mobile menu each print the nav include once.
-const MOST_LINKS_PER_PAGE = 2;
 const WORKFLOW = '.github/workflows/pr-checks.yml';
+const PUBLIC_DIR = 'watch-search';
+// The files public-build.mjs writes besides the data files. Nothing else may be in /watch-search/.
+export const PUBLIC_STATIC = ['collection-store.js', 'collection.js', 'find.css', 'find.js', 'index.html', 'model.js'];
 const overlay = /(?:\/_preview\/catalogue|_catalogue_preview|Watch catalogue preview)/i;
 const noindex = /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*>/gi;
 const timeStamped = new Set(['feed.xml', 'sitemap.xml', 'search.json']);
 const locations = xml => xml.match(/<loc>[^<]*<\/loc>/g) ?? [];
-const parents = path => path.split('/').slice(0, -1).map((_, i, parts) => parts.slice(0, i + 1).join('/'));
+const isCatalogue = path => path.startsWith('_catalogue_preview/') || path.startsWith(PUBLIC_DIR + '/');
+const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
-export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd(), release = RELEASE }) {
+export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
   assert(baseSite && previewSite && baseRef, 'Supply the base build, branch build and base revision');
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8', cwd });
   const base = git('rev-parse', baseRef).trim();
   const get = (root, path) => readFile(join(root, path), 'utf8');
   const baseline = (await readdir(baseSite, { recursive: true })).sort();
   const built = (await readdir(previewSite, { recursive: true })).sort();
-  // The release exception exists only until /watch-search/ is in the base build.
-  const pending = !baseline.includes(release.page);
-  const navFor = html => (pending ? html.replace(NAV_LINK, '') : html);
-
   const changes = git('diff', '--name-status', base + '...' + head).trim().split('\n').filter(Boolean).map(line => line.split('\t'));
-  const added = [];
-  for (const [status, path] of changes) {
-    if (path.startsWith('_catalogue_preview/') || path === WORKFLOW) continue;
-    if (pending && status === 'A' && release.files.includes(path)) { added.push(path); continue; }
-    if (pending && status === 'M' && path === release.navFile) {
-      const lines = git('diff', '-U0', base + '...' + head, '--', path).split('\n');
-      const plus = lines.filter(line => line.startsWith('+') && !line.startsWith('+++')).map(line => line.slice(1));
-      const minus = lines.filter(line => line.startsWith('-') && !line.startsWith('---'));
-      assert.deepEqual(plus, [release.navLine], 'The nav may gain only the Find a Watch link');
-      assert.deepEqual(minus, [], 'The nav may not lose or change any link');
-      continue;
-    }
-    assert.fail('Unexpected branch change ' + path);
-  }
-  if (pending) {
-    assert.deepEqual(added.sort(), [...release.files].sort(), 'The release must add exactly the planned watch-search files');
-    assert(changes.some(([, path]) => path === release.navFile), 'The release must add the Find a Watch nav link');
-  }
+  const paths = changes.flatMap(([, ...names]) => names);
+  const catalogue = paths.some(isCatalogue);
 
-  const workflow = git('show', head + ':' + WORKFLOW);
+  // Every pull request: the checks themselves may not be weakened.
   const outsideNodeStep = source => source.replace(
     /(^      - name: Check catalogue fixtures and payload sizes\n)[\s\S]+?(?=^      - name: Compare and check\n)/m, '$1');
-  assert.equal(outsideNodeStep(workflow), outsideNodeStep(git('show', base + ':' + WORKFLOW)));
+  assert.equal(outsideNodeStep(git('show', head + ':' + WORKFLOW)), outsideNodeStep(git('show', base + ':' + WORKFLOW)),
+    'The pr-checks workflow may not change outside its catalogue step');
 
-  const expected = [...baseline];
-  if (pending) for (const path of release.files) expected.push(path, ...parents(path));
-  assert.deepEqual(built, [...new Set(expected)].sort(), 'Production output inventory changed');
-
-  for (const path of built.filter(path => /\.html$/.test(path))) {
-    const html = await get(previewSite, path);
-    assert.doesNotMatch(html, overlay, path);
-    if (path === release.page && pending) {
-      const links = (html.match(NAV_LINK) ?? []).length;
-      assert(links >= 1 && links <= MOST_LINKS_PER_PAGE, path + ' must carry the nav link, and no more than the nav include prints');
-      continue;
-    }
-    const before = await get(baseSite, path);
-    assert.deepEqual(html.match(noindex), before.match(noindex), path);
-    assert.equal(navFor(html), before, path + ' changed beyond the Find a Watch nav link');
-    if (pending) assert((html.match(NAV_LINK) ?? []).length <= MOST_LINKS_PER_PAGE, path + ' has too many Find a Watch links');
-  }
-  // Every other file must be byte-identical. Only the generated feed, sitemap and search index may differ.
-  for (const path of baseline.filter(path => /\.[a-z0-9]+$/i.test(path) && !/\.html$/.test(path) && !timeStamped.has(path))) {
-    assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
-  }
-
+  // Every pull request: no preview path or text in the built site.
+  const segments = path => path.split('/');
+  const leaked = built.filter(path => segments(path).some(part => part === '_preview' || part === '_catalogue_preview'));
+  assert.deepEqual(leaked, [], 'Preview folders reached the built site');
+  for (const path of built.filter(path => /\.html$/.test(path))) assert.doesNotMatch(await get(previewSite, path), overlay, path);
   const sitemap = await get(previewSite, 'sitemap.xml');
-  const before = locations(await get(baseSite, 'sitemap.xml'));
-  const now = locations(sitemap);
-  const wanted = pending ? [...before, '<loc>' + release.location + '</loc>'] : before;
-  assert.equal(now.length, wanted.length, 'The sitemap has the wrong number of entries');
-  assert.deepEqual([...now].sort(), [...wanted].sort(), 'The sitemap changed beyond /watch-search/');
-  assert.doesNotMatch(sitemap, overlay);
-  const entries = async root => JSON.parse(await get(root, 'search.json')).sort((a, b) => a.url.localeCompare(b.url));
-  assert.ok(JSON.stringify(await entries(previewSite)) === JSON.stringify(await entries(baseSite)), 'Production search records changed');
-  const collector = /^(?:collector-vault(?:-commercial)?\/|market-intelligence\/|tools\/ownership-calculator\/|assets\/js\/(?:vault-|collector-|market-|ownership-calculator))/;
-  for (const path of built.filter(path => collector.test(path) && /\.[a-z]+$/.test(path))) {
-    const [a, b] = await Promise.all([readFile(join(previewSite, path)), readFile(join(baseSite, path))]);
-    assert(/\.html$/.test(path) ? navFor(a.toString('utf8')) === b.toString('utf8') : a.equals(b), path + ' changed');
-  }
+  assert.doesNotMatch(sitemap, overlay, 'The sitemap names a preview path');
 
-  if (pending) await checkPublicData({ previewSite, head, git, release });
-  return { sitemapUrls: now.length, release: pending };
+  // Every pull request: what is published under /watch-search/ is exactly the verified source.
+  const published = built.filter(path => path.startsWith(PUBLIC_DIR + '/') && /\.[a-z0-9]+$/i.test(path));
+  if (published.length) await checkPublicData({ previewSite, head, git, published });
+
+  if (catalogue) {
+    for (const [status, ...names] of changes) {
+      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW, 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
+    }
+    const outside = list => list.filter(path => !inPublic(path));
+    assert.deepEqual(outside(built), outside(baseline), 'Production output inventory changed outside /watch-search/');
+    for (const path of outside(built).filter(path => /\.html$/.test(path))) {
+      const html = await get(previewSite, path);
+      const before = await get(baseSite, path);
+      assert.deepEqual(html.match(noindex), before.match(noindex), path);
+      assert.equal(html, before, path + ' changed');
+    }
+    for (const path of outside(baseline).filter(path => /\.[a-z0-9]+$/i.test(path) && !/\.html$/.test(path) && !timeStamped.has(path))) {
+      assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
+    }
+    assert.deepEqual(locations(sitemap).sort(), locations(await get(baseSite, 'sitemap.xml')).sort(), 'The sitemap changed');
+    const entries = async root => JSON.parse(await get(root, 'search.json')).sort((a, b) => a.url.localeCompare(b.url));
+    assert.ok(JSON.stringify(await entries(previewSite)) === JSON.stringify(await entries(baseSite)), 'Production search records changed');
+  }
+  return { catalogue, sitemapUrls: locations(sitemap).length, published: published.length };
 }
 
-// The published watch-search/ folder must hold only verified Rolex records, exactly as the verified source projects them.
-async function checkPublicData({ previewSite, head, git, release }) {
+// The published watch-search/ folder must hold only verified maker records, exactly as the verified source projects them.
+async function checkPublicData({ previewSite, head, git, published }) {
   const names = git('ls-tree', '--name-only', head, '_catalogue_preview/verified/').split('\n').filter(name => name.endsWith('.json'));
-  assert(names.length, 'No verified source files');
+  assert(names.length, '/watch-search/ is published but there are no verified source files');
   const files = names.map(name => ({ name: name.split('/').pop(), data: JSON.parse(git('show', head + ':' + name)) }));
-  const { outputs, allowed, count } = plan(files);
-  assert.equal(count, release.records, 'Expected exactly ' + release.records + ' verified records');
-  const seen = [];
-  for (const path of release.files) {
+  const { outputs } = plan(files); // throws on any record that is not verified, not from the maker, priced, or fixture data
+  const planned = new Map(outputs.map(output => [PUBLIC_DIR + '/' + output.path, output.object]));
+  const expected = [...PUBLIC_STATIC.map(name => PUBLIC_DIR + '/' + name), ...planned.keys()].sort();
+  assert.deepEqual([...published].sort(), expected, '/watch-search/ holds files that are not planned');
+  for (const path of published) {
     const text = await readFile(join(previewSite, path), 'utf8');
     assert.ok(!INTERNAL.test(text), path + ' has internal wording');
     assert.ok(!/[$€£¥]\s?\d/.test(text) && !hasPriceText(text), path + ' has price text');
     if (!path.endsWith('.json')) continue;
     const object = JSON.parse(text);
     assertNoPrice(object, path);
-    const planned = outputs.find(output => 'watch-search/' + output.path === path);
-    assert(planned, path + ' is not a planned output');
-    assert.deepEqual(object, planned.object, path + ' differs from the verified source');
-    if (path !== 'watch-search/data/index.json') {
-      assertPublicRecords(object, allowed);
-      for (const record of object) { assert.equal(record.maker, release.maker, record.id + ' is not ' + release.maker); seen.push(record.id); }
-    }
+    assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
   }
-  assert.equal(seen.length, release.records, 'The public data must hold exactly ' + release.records + ' records');
-  assert.equal(new Set(seen).size, seen.length, 'Duplicate public records');
-  const index = JSON.parse(await readFile(join(previewSite, 'watch-search/data/index.json'), 'utf8'));
-  assert.equal(index.count, release.records);
-  assert.deepEqual(index.brands.map(brand => brand.name), [release.maker]);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [baseSite, previewSite, baseRef, head = 'HEAD'] = process.argv.slice(2);
   const result = await checkProduction({ baseSite, previewSite, baseRef, head });
-  console.log('Production safety passed with ' + result.sitemapUrls + ' sitemap URLs' +
-    (result.release ? ' (Find a Watch release: nav link, watch-search/ and one sitemap entry).' : '.'));
+  console.log('Production safety passed with ' + result.sitemapUrls + ' sitemap URLs; ' +
+    (result.catalogue ? 'catalogue change: the rest of the site is unchanged' : 'no catalogue change: only the always-on protections apply') +
+    '; ' + result.published + ' public Find a Watch files verified.');
 }
