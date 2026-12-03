@@ -1,5 +1,5 @@
 import {
-  findWatches, matchOpen, nicknameNote, normalize, openEntries, placeholderFor, searchWatches,
+  matchOpen, nicknameNote, normalize, nextSelection, openEntries, placeholderFor, searchWatches,
   suggestWatches, titleFor, watchCount, WATCH_MESSAGES
 } from './model.mjs';
 import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
@@ -58,7 +58,6 @@ const suggestionStatus = byId('suggestion-status');
 const status = byId('status');
 const results = byId('results');
 const startOver = byId('clear');
-const manualLink = byId('no-match-manual');
 
 function checkRelease(info) {
   if (info.publication !== 'local_sample' || info.schema_version !== SCHEMA_VERSION) throw new Error('Preview unavailable');
@@ -125,22 +124,20 @@ function sourceLink(text, url) {
   return link;
 }
 
-function resultCard(record, alias, detail, choose, heading = 'h3') {
+function resultCard(record, alias, detail) {
   const title = titleFor(record);
   const card = make('li');
   const placeholder = make('div', 'MrTicTocTalk');
   placeholder.className = 'placeholder';
   placeholder.setAttribute('role', 'img');
   placeholder.setAttribute('aria-label', placeholderFor(record));
-  card.append(make(heading, title));
+  card.append(make('h3', title));
   if (record.distinguishing_feature) card.append(make('p', record.distinguishing_feature));
   if (alias) card.append(make('p', nicknameNote(alias)));
   if (record.historical) card.append(make('p', 'Older model, no longer sold'));
   if (record.evidence) card.append(make('p', record.evidence));
   card.append(placeholder);
-  if (choose) {
-    card.append(button('Choose ' + title, () => choose(record)));
-  } else if (detail?.maker_read) {
+  if (detail?.maker_read) {
     const { url, read_on } = detail.maker_read;
     const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(read_on));
     card.append(make('p', "Checked against the maker's own page on " + date), sourceLink("View the maker's page", url));
@@ -151,20 +148,6 @@ function resultCard(record, alias, detail, choose, heading = 'h3') {
     }
   }
   return card;
-}
-
-async function cards(result, release) {
-  if (result.mode === 'choices') {
-    return result.records.map(record => resultCard(record, result.alias, null, () => {
-      chooseSuggestion({ record, alias: result.alias });
-      query.focus();
-      search();
-    }));
-  }
-  const names = [...new Set(result.records.flatMap(record => record.shard ? [record.shard] : []))];
-  const shards = await Promise.all(names.map(async name => [name, await readPayload(release, name + '.json')]));
-  const details = new Map(shards);
-  return result.records.map(record => resultCard(record, result.alias, details.get(record.shard)?.[record.id]));
 }
 
 function displayArticles(index, result, query) {
@@ -278,7 +261,49 @@ function clearResults() {
   results.replaceChildren();
   byId('articles').replaceChildren();
   byId('journal').hidden = true;
-  manualLink.hidden = true;
+}
+
+function announce(result, items, message) {
+  const shown = result.records?.length ?? items.length;
+  const count = watchCount(result.total ?? shown) +
+    (result.total > shown ? ' Showing ' + shown + '. Try a more specific search.' : '');
+  const announcement = make('span', ' First result ' + (result.records[0] ? titleFor(result.records[0]) : items[0]) + '.');
+  announcement.className = 'sr-only';
+  status.replaceChildren();
+  if (message) status.append(make('span', message + ' '));
+  status.append(make('span', count), announcement);
+}
+
+async function renderMatches(result, release, index, text, sequence) {
+  if (sequence !== searchSequence) return;
+  const fork = nextSelection(result.records);
+  if (result.records.length > 1 && fork.step !== 'result') {
+    results.replaceChildren(...fork.groups.map(group => {
+      const card = make('li');
+      card.append(make('h3', group.label));
+      card.append(button('Choose ' + group.label, () => {
+        renderMatches({
+          ...result,
+          records: group.records,
+          mode: group.records.length > 1 ? result.mode : 'exact',
+          total: group.records.length
+        }, release, index, text, sequence);
+      }));
+      return card;
+    }));
+    displayArticles(index, result, text);
+    announce(result, fork.groups.map(group => group.label), WATCH_MESSAGES[fork.step] ?? WATCH_MESSAGES.choices);
+    return;
+  }
+  const names = [...new Set(result.records.flatMap(record => record.shard ? [record.shard] : []))];
+  const shards = await Promise.all(names.map(async name => [name, await readPayload(release, name + '.json')]));
+  if (sequence !== searchSequence) return;
+  const details = new Map(shards);
+  const items = result.records.map(record => resultCard(record, result.alias, details.get(record.shard)?.[record.id]));
+  results.replaceChildren(...items);
+  displayArticles(index, result, text);
+  if (!items.length) status.textContent = WATCH_MESSAGES.none;
+  else announce(result, items, result.mode === 'choices' && items.length > 1 ? WATCH_MESSAGES.choices : '');
 }
 
 async function search() {
@@ -311,25 +336,10 @@ async function search() {
           : open;
       }
     }
-    const items = await cards(result, release);
-    if (sequence !== searchSequence) return;
-    results.replaceChildren(...items);
-    displayArticles(index, result, text);
-    manualLink.hidden = Boolean(items.length);
-    if (!items.length) status.textContent = WATCH_MESSAGES.none;
-    else {
-      const count = watchCount(result.total ?? items.length) +
-        (result.total > items.length ? ' Showing ' + items.length + '. Try a more specific search.' : '');
-      const announcement = make('span', ' First result ' + titleFor(result.records[0]) + '.');
-      announcement.className = 'sr-only';
-      status.replaceChildren();
-      if (result.mode === 'choices') status.append(make('span', WATCH_MESSAGES.choices + ' '));
-      status.append(make('span', count), announcement);
-    }
+    await renderMatches(result, release, index, text, sequence);
   } catch {
     if (sequence !== searchSequence) return;
-    manualLink.hidden = false;
-    status.textContent = 'This catalogue version is unavailable. You can still add a sample manually.';
+    status.textContent = 'This catalogue version is unavailable.';
   }
 }
 
@@ -344,175 +354,3 @@ startOver.addEventListener('click', event => {
   startOver.hidden = true;
   brand.focus();
 });
-manualLink.addEventListener('click', event => {
-  event.preventDefault();
-  start('manual');
-});
-
-let selection;
-let draft;
-let lookupStep;
-const savedSamples = [];
-const initialDraft = () => ({ reference: '', notes: '', amount: '', date: '' });
-const flow = byId('flow');
-const flowStatus = byId('flow-status');
-let flowSequence = 0;
-
-function field(label, type, preset = '') {
-  const wrap = make('label', label);
-  const control = make(type === 'textarea' ? 'textarea' : 'input');
-  if (control.tagName === 'INPUT') control.type = type;
-  control.autocomplete = 'off';
-  control.maxLength = type === 'textarea' ? 600 : 120;
-  control.value = preset;
-  wrap.append(control);
-  return { wrap, control };
-}
-
-function panel(title) {
-  flow.replaceChildren();
-  const heading = make('h3', title);
-  heading.tabIndex = -1;
-  flow.append(heading);
-  heading.focus();
-}
-
-function controls(...items) {
-  const row = make('div');
-  row.className = 'buttons';
-  row.append(...items);
-  return row;
-}
-
-function cancelFlow() {
-  flowSequence++;
-  selection = null;
-  draft = null;
-  flow.replaceChildren();
-  flowStatus.textContent = 'Sample entry cancelled.';
-  byId('add').focus();
-}
-
-function openLookup(vintage) {
-  const token = ++flowSequence;
-  lookupStep = vintage;
-  draft ??= initialDraft();
-  panel(vintage ? 'Guided vintage identification' : 'Find a watch to add');
-  flowStatus.textContent = '';
-  if (vintage) flow.append(make('p', 'Use visible markings or papers with the watch. You can skip any question. Leave the case closed.'));
-  const form = make('form');
-  const fields = make('div');
-  fields.className = 'fields';
-  const maker = field('Maker', 'text', draft.maker);
-  const query = field(vintage ? 'Visible wording or number' : 'Model name or number', 'text', draft.query);
-  const era = field('Approximate era', 'text', draft.era);
-  fields.append(maker.wrap, query.wrap);
-  if (vintage) fields.append(era.wrap);
-  form.append(fields, controls(button('Find matches', null, 'submit'), button('Add manually', () => {
-    remember();
-    selection = null;
-    openEdit();
-  }), button('Cancel', cancelFlow)));
-  const results = make('ul');
-  results.className = 'results';
-  results.setAttribute('aria-label', 'Sample matches');
-  const manual = button('I am not sure', () => {
-    remember();
-    selection = null;
-    openEdit();
-  });
-  flow.append(form, results, manual);
-
-  function remember() {
-    Object.assign(draft, { maker: maker.control.value, query: query.control.value, era: era.control.value });
-  }
-  let attempt = 0;
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    const active = ++attempt;
-    remember();
-    flowStatus.textContent = 'Looking for sample matches.';
-    try {
-      const { index } = await getIndex();
-      if (token !== flowSequence || active !== attempt) return;
-      const result = findWatches(index, draft.maker, draft.query, previewPolicy);
-      const eligible = result.mode === 'exact' || result.mode === 'choices';
-      results.replaceChildren(...result.records.map(record => resultCard(record, result.alias, null, eligible ? match => {
-        selection = match;
-        draft.reference = match.reference_number;
-        openEdit();
-      } : null, 'h4')));
-      flowStatus.textContent = result.mode === 'suggestions' ? 'Here are possible leads.' : watchCount(result.records.length);
-      if (vintage && result.records.length) flowStatus.textContent += eligible
-        ? ' The visible reference or approved nickname matches. Compare the details. A match does not confirm originality.'
-        : ' These are possible leads only. Compare the visible details. A match does not confirm originality.';
-    } catch {
-      if (token === flowSequence && active === attempt) {
-        results.replaceChildren();
-        flowStatus.textContent = 'Matches are unavailable. You can add a sample manually.';
-      }
-    }
-  });
-}
-
-function openEdit() {
-  flowSequence++;
-  panel('Sample watch details');
-  flowStatus.textContent = '';
-  if (selection) flow.append(make('p', 'Catalogue match: ' + titleFor(selection)));
-  const form = make('form');
-  const fields = make('div');
-  fields.className = 'fields';
-  const reference = field('Reference number, optional', 'text', draft.reference);
-  const amount = field('Purchase amount, optional', 'number', draft.amount);
-  amount.control.min = '0';
-  amount.control.step = '0.01';
-  const date = field('Purchase date, optional', 'date', draft.date);
-  const notes = field('Private notes, optional', 'textarea', draft.notes);
-  fields.append(reference.wrap, amount.wrap, date.wrap, notes.wrap);
-  form.append(fields, controls(button('Review sample', null, 'submit'), button('Back', () => {
-    remember();
-    openLookup(lookupStep);
-  }), button('Cancel', cancelFlow)));
-  flow.append(form);
-
-  function remember() {
-    Object.assign(draft, { reference: reference.control.value.trim(), amount: amount.control.value, date: date.control.value, notes: notes.control.value });
-    if (selection && selection.reference_number !== draft.reference) selection = null;
-  }
-  form.addEventListener('submit', event => { event.preventDefault(); remember(); openReview(); });
-}
-
-function showPrivateRecord(record) {
-  flow.append(make('p', record.title));
-  if (record.notes) flow.append(make('p', record.notes));
-  if (record.era) flow.append(make('p', 'Era supplied: ' + record.era));
-  if (record.date) flow.append(make('p', 'Date entered: ' + record.date));
-  if (record.amount) flow.append(make('p', 'Purchase amount entered: ' + record.amount));
-}
-
-function openReview() {
-  panel('Review sample entry');
-  const title = selection ? titleFor(selection) : (draft.reference ? 'Reference ' + draft.reference : 'Reference not identified');
-  const record = { title, reference: draft.reference, notes: draft.notes, era: draft.era, date: draft.date, amount: draft.amount };
-  showPrivateRecord(record);
-  flow.append(controls(button('Save sample', () => {
-    savedSamples.push(record);
-    panel('Saved sample entry');
-    showPrivateRecord(savedSamples.at(-1));
-    flowStatus.textContent = 'Sample saved in this tab.';
-    selection = null;
-    draft = null;
-  }), button('Back', openEdit), button('Cancel', cancelFlow)));
-}
-
-function start(mode) {
-  selection = null;
-  draft = initialDraft();
-  lookupStep = mode === 'vintage';
-  if (mode === 'manual') openEdit();
-  else openLookup(lookupStep);
-}
-byId('add').addEventListener('click', () => start('lookup'));
-byId('vintage').addEventListener('click', () => start('vintage'));
-byId('manual').addEventListener('click', () => start('manual'));

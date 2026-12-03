@@ -69,8 +69,40 @@ export function findWatches(index, brand, query, options = {}) {
 export const WATCH_MESSAGES = {
   empty: 'Please pick a brand or type a model first.',
   none: 'We could not find that watch yet. Try a shorter name, or the number printed on the watch papers.',
-  choices: 'Which one do you mean?'
+  choices: 'Which one do you mean?',
+  model: 'Which model do you mean?',
+  reference: 'Which reference do you mean?',
+  configuration: 'Which one do you mean?'
 };
+
+export const modelLabel = record => (record.family && String(record.family).trim()) || record.official_name;
+
+export function nextSelection(records) {
+  const steps = [
+    ['model', record => modelLabel(record)],
+    ['reference', record => record.reference_number],
+    ['configuration', record => record.id]
+  ];
+  for (const [step, keyFor] of steps) {
+    const groups = [];
+    const index = new Map();
+    for (const record of records) {
+      const key = keyFor(record);
+      let group = index.get(key);
+      if (!group) {
+        group = { key, label: step === 'configuration' ? titleFor(record) : key, records: [] };
+        index.set(key, group);
+        groups.push(group);
+      }
+      group.records.push(record);
+    }
+    if (groups.length > 1) return { step, groups };
+  }
+  return {
+    step: 'result',
+    groups: records.map(record => ({ key: record.id, label: titleFor(record), records: [record] }))
+  };
+}
 
 export const watchCount = count => 'We found ' + count + (count === 1 ? ' watch.' : ' watches.');
 export const nicknameNote = alias => 'Matched your search for ' + alias;

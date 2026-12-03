@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { MAKER_EVIDENCE, normalize, OPEN_EVIDENCE, priceRejection, titleFor, visiblePrice } from './model.mjs';
 import { identityDirectory } from './maker-identities.mjs';
+import { assertPublicPreviewPayload } from './foundation.mjs';
 import { SCHEMA_VERSION, PROPOSED_SEED_LIMITS, previewPolicy } from './policy.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -275,6 +276,7 @@ export async function compile(output, input = seed, makerData = makerDatabase) {
     const { index, details, collections } = catalogue;
     const files = {};
     async function put(name, object, category) {
+      assertPublicPreviewPayload(name, object);
       const data = encode(object);
       const path = 'releases/' + version + '/' + name;
       const size = verifyBudget(category, data, path);

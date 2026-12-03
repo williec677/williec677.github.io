@@ -30,7 +30,7 @@ def measurements(page):
       };
       const root = getComputedStyle(document.documentElement);
       const white = root.backgroundColor;
-      const targets = [...document.querySelectorAll('#brand, #query, #search button, #suggestions li, #results a, #clear:not([hidden])')];
+      const targets = [...document.querySelectorAll('#brand, #query, #search button, #suggestions li, #results a, #results button, #clear:not([hidden])')];
       return {
         width: document.documentElement.scrollWidth,
         font: parseFloat(root.fontSize),
@@ -171,16 +171,14 @@ def layout(context, page, width, font, keyboard):
     query.press("Enter")
     expected = "We could not find that watch yet. Try a shorter name, or the number printed on the watch papers."
     live_status(page, session, "#status", expected)
-    page.get_by_role("link", name="Add the watch yourself").click()
-    page.get_by_label("Private notes, optional").fill(SECRET)
-    page.get_by_role("button", name="Review sample").click()
-    page.get_by_role("button", name="Save sample").click()
-    expect(page.get_by_text(SECRET)).to_be_visible()
-    expect(page.get_by_text("Reference not identified")).to_be_visible()
-    page.get_by_role("button", name="Try vintage identification").click()
-    page.get_by_label("Visible wording or number").fill(SECRET)
-    page.get_by_role("button", name="Find matches").click()
-    expect(page.locator("#flow-status")).to_have_text("We found 0 watches.")
+    expect(page.get_by_role("heading", name="Add a Watch")).to_have_count(0)
+    expect(page.get_by_role("button", name="Find a match")).to_have_count(0)
+    expect(page.get_by_role("button", name="Add manually")).to_have_count(0)
+    expect(page.get_by_role("button", name="Try vintage identification")).to_have_count(0)
+    expect(page.get_by_role("link", name="Add the watch yourself")).to_have_count(0)
+    query.fill(SECRET)
+    query.press("Enter")
+    live_status(page, session, "#status", expected)
     assert all(method == "GET" and SECRET not in url and body is None for method, url, body in requests)
     assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0 && !location.hash")
     assert context.cookies() == []
@@ -291,9 +289,14 @@ def open_catalogue(browser):
     assert len(shards) > 1 and len({key.split("_")[1] for key in shards}) == 1, shards
     assert measurements(page)["width"] == 320
     query.press("Enter")
-    expect(page.locator("#results h3")).to_have_count(20)
-    expect(page.get_by_text("open database, not yet checked against the maker")).to_have_count(20)
+    expect(page.locator("#status")).to_contain_text("Which reference do you mean?")
     expect(page.locator("#status")).to_contain_text("Showing 20.")
+    expect(page.locator("#results h3")).to_have_count(20)
+    expect(page.locator("#results button")).to_have_count(20)
+    assert measurements(page)["width"] == 320
+    page.locator("#results button").first.click()
+    expect(page.locator("#results h3")).to_have_count(1)
+    expect(page.get_by_text("open database, not yet checked against the maker")).to_have_count(1)
     assert measurements(page)["width"] == 320
     ids = set(shards)
     page.locator("#brand").select_option("")
@@ -339,11 +342,11 @@ def unavailable(browser):
         page.goto(URL)
         page.locator("#query").fill("Rolex")
         page.locator("#query").press("Enter")
-        expect(page.locator("#status")).to_contain_text("catalogue version is unavailable")
-        page.get_by_role("link", name="Add the watch yourself").click()
-        expect(page.get_by_role("heading", name="Sample watch details")).to_be_visible()
+        expect(page.locator("#status")).to_have_text("This catalogue version is unavailable.")
+        expect(page.get_by_role("link", name="Add the watch yourself")).to_have_count(0)
+        expect(page.get_by_role("heading", name="Add a Watch")).to_have_count(0)
         page.close()
-    print("PASS unsupported schema, public manifest rejection and manual entry", flush=True)
+    print("PASS unsupported schema and public manifest rejection", flush=True)
 
 
 with sync_playwright() as playwright:
