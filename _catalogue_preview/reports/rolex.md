@@ -16,7 +16,7 @@ The flag records evidence read for this batch. Earlier eligible examples retain 
 | rolex-126711chnr-oyster | Rolex | Rolex GMT-Master II 126711CHNR | GMT-Master II | 126711CHNR | needs check | https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002 |  | Original preview entry. Confirm the source review and obtain release approval. |
 | rolex-126710grnr-oyster | Rolex | Rolex GMT-Master II 126710GRNR | GMT-Master II | 126710GRNR | needs check | https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004 |  | Original preview entry. Confirm the source review and obtain release approval. |
 | rolex-6239-exotic-dial | Rolex | Rolex Cosmograph 6239 | Cosmograph | 6239 | needs check | https://www.rolex.com/en-us/watch-care-and-service/servicing-prices |  | Hold at seed after approval while Will decides the proper title. |
-| rolex-126710blro | Rolex | Rolex GMT-Master II 126710BLRO | GMT-Master II | 126710BLRO | needs check | https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36 |  | Keep current US prices off. Obtain exact configuration and discontinuation evidence. |
+| rolex-126710blro | Rolex | Rolex GMT-Master II 126710BLRO | GMT-Master II | 126710BLRO | needs check | https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36 |  | Do not record a selling figure. Obtain exact configuration and discontinuation evidence. |
 
 ## Blocked requests
 

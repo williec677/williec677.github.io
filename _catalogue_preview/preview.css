@@ -107,3 +107,4 @@ button.quiet:hover { background: var(--subtle); }
 .vault-facts { display: grid; gap: .2rem; margin-block: 1rem; }
 .vault-facts dt { font-weight: 700; margin-top: .6rem; }
 .vault-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.vault-mine { margin: .2rem 0 0; }

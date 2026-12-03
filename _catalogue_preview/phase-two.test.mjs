@@ -97,6 +97,6 @@ test('displayed source identities and the local projection stay within scope', (
       assert.ok(!Object.hasOwn(details[record.shard][record.id], field), record.id + ' ' + field);
     }
   }
-  const prices = [...configurations.values()].filter(config => config.price?.status === 'needs_source');
-  assert.equal(prices.length, 3);
+  // Maker list prices were removed from the repository; none may come back.
+  assert.equal([...configurations.values()].filter(config => Object.hasOwn(config, 'price')).length, 0);
 });

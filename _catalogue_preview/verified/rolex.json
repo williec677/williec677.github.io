@@ -1,0 +1,1355 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Rolex",
+  "records": [
+    {
+      "id": "rolex-m124060-0001",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner",
+      "reference": "124060",
+      "product_code": "M124060-0001",
+      "dial": "Black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m124060-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m124270-0001",
+      "maker": "Rolex",
+      "collection": "Explorer",
+      "model": "Explorer 36",
+      "reference": "124270",
+      "product_code": "M124270-0001",
+      "dial": "Black",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/explorer/m124270-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m124273-0001",
+      "maker": "Rolex",
+      "collection": "Explorer",
+      "model": "Explorer 36",
+      "reference": "124273",
+      "product_code": "M124273-0001",
+      "dial": "Black",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/explorer/m124273-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126067-0002",
+      "maker": "Rolex",
+      "collection": "Deepsea",
+      "model": "Deepsea Challenge",
+      "reference": "126067",
+      "product_code": "M126067-0002",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "RLX titanium",
+      "case_size_mm": 50,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/deepsea/m126067-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126600-0002",
+      "maker": "Rolex",
+      "collection": "Sea-Dweller",
+      "model": "Sea-Dweller",
+      "reference": "126600",
+      "product_code": "M126600-0002",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 43,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sea-dweller/m126600-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126603-0001",
+      "maker": "Rolex",
+      "collection": "Sea-Dweller",
+      "model": "Sea-Dweller",
+      "reference": "126603",
+      "product_code": "M126603-0001",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 43,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sea-dweller/m126603-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126610ln-0001",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126610LN",
+      "product_code": "M126610LN-0001",
+      "dial": "Black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m126610ln-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126610lv-0002",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126610LV",
+      "product_code": "M126610LV-0002",
+      "dial": "Black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in green ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m126610lv-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126613lb-0002",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126613LB",
+      "product_code": "M126613LB-0002",
+      "dial": "Royal blue",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in blue ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m126613lb-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126613ln-0002",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126613LN",
+      "product_code": "M126613LN-0002",
+      "dial": "Black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m126613ln-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126618lb-0002",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126618LB",
+      "product_code": "M126618LB-0002",
+      "dial": "Royal blue",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in blue ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m126618lb-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126618ln-0002",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126618LN",
+      "product_code": "M126618LN-0002",
+      "dial": "Black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 41,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/submariner/m126618ln-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126621-0001",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 40",
+      "reference": "126621",
+      "product_code": "M126621-0001",
+      "dial": "Chocolate",
+      "bezel": "Everose gold bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126621-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126621-0002",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 40",
+      "reference": "126621",
+      "product_code": "M126621-0002",
+      "dial": "Intense black",
+      "bezel": "Everose gold bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126621-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126622-0001",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 40",
+      "reference": "126622",
+      "product_code": "M126622-0001",
+      "dial": "Slate",
+      "bezel": "950 platinum bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Rolesium - combination of Oystersteel and platinum",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126622-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126622-0002",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 40",
+      "reference": "126622",
+      "product_code": "M126622-0002",
+      "dial": "Bright blue",
+      "bezel": "950 platinum bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Rolesium - combination of Oystersteel and platinum",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126622-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126655-0002",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 40",
+      "reference": "126655",
+      "product_code": "M126655-0002",
+      "dial": "Intense black",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126655-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126680-0001",
+      "maker": "Rolex",
+      "collection": "Yacht-Master II",
+      "model": "Yacht-Master II",
+      "reference": "126680",
+      "product_code": "M126680-0001",
+      "dial": "White",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with blue Cerachrom insert in ceramic. Moulded, recessed graduations and numerals coated with platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 44,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master-ii/m126680-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126688-0001",
+      "maker": "Rolex",
+      "collection": "Yacht-Master II",
+      "model": "Yacht-Master II",
+      "reference": "126688",
+      "product_code": "M126688-0001",
+      "dial": "White",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with blue Cerachrom insert in ceramic. Moulded, recessed graduations and numerals coated with gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 44,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master-ii/m126688-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126710blnr-0002",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710BLNR",
+      "product_code": "M126710BLNR-0002",
+      "dial": "Black",
+      "bezel": "Two-colour blue and black Cerachrom insert in ceramic",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126710blnr-0003",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710BLNR",
+      "product_code": "M126710BLNR-0003",
+      "dial": "Black",
+      "bezel": "Two-colour blue and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126710grnr-0003",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710GRNR",
+      "product_code": "M126710GRNR-0003",
+      "dial": "Black",
+      "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126710grnr-0004",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710GRNR",
+      "product_code": "M126710GRNR-0004",
+      "dial": "Black",
+      "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126711chnr-0002",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126711CHNR",
+      "product_code": "M126711CHNR-0002",
+      "dial": "Black",
+      "bezel": "Two-colour brown and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126713grnr-0001",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126713GRNR",
+      "product_code": "M126713GRNR-0001",
+      "dial": "Black",
+      "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126713grnr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126715chnr-0001",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126715CHNR",
+      "product_code": "M126715CHNR-0001",
+      "dial": "Black",
+      "bezel": "Two-colour brown and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126715chnr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126715chnr-0002",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126715CHNR",
+      "product_code": "M126715CHNR-0002",
+      "dial": "Tiger iron",
+      "bezel": "Two-colour brown and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126715chnr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126718grnr-0001",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126718GRNR",
+      "product_code": "M126718GRNR-0001",
+      "dial": "Black",
+      "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126718grnr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126718grnr-0002",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126718GRNR",
+      "product_code": "M126718GRNR-0002",
+      "dial": "Tiger iron",
+      "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126718grnr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126720vtnr-0001",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126720VTNR",
+      "product_code": "M126720VTNR-0001",
+      "dial": "Black",
+      "bezel": "Two-colour green and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126720vtnr-0002",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126720VTNR",
+      "product_code": "M126720VTNR-0002",
+      "dial": "Black",
+      "bezel": "Two-colour green and black Cerachrom insert in ceramic",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126729vtnr-0001",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126729VTNR",
+      "product_code": "M126729VTNR-0001",
+      "dial": "Green ceramic",
+      "bezel": "Two-colour green and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126729vtnr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m126900-0001",
+      "maker": "Rolex",
+      "collection": "Air-King",
+      "model": "Air-King",
+      "reference": "126900",
+      "product_code": "M126900-0001",
+      "dial": "Black",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/air-king/m126900-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127234-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 36",
+      "reference": "127234",
+      "product_code": "M127234-0001",
+      "dial": "Intense white, honeycomb motif",
+      "bezel": "Fluted",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127234-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127235-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 36",
+      "reference": "127235",
+      "product_code": "M127235-0001",
+      "dial": "Intense white, honeycomb motif",
+      "bezel": "Fluted",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127235-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127236-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 36",
+      "reference": "127236",
+      "product_code": "M127236-0001",
+      "dial": "Ice blue, honeycomb motif",
+      "bezel": "Fluted",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127236-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127285tbr-0002",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 36",
+      "reference": "127285TBR",
+      "product_code": "M127285TBR-0002",
+      "dial": "Intense white, honeycomb motif set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127285tbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127286tbr-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 36",
+      "reference": "127286TBR",
+      "product_code": "M127286TBR-0001",
+      "dial": "Ice blue, honeycomb motif set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127286tbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127334-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 40",
+      "reference": "127334",
+      "product_code": "M127334-0001",
+      "dial": "Intense white, honeycomb motif",
+      "bezel": "Fluted",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127334-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127335-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 40",
+      "reference": "127335",
+      "product_code": "M127335-0001",
+      "dial": "Intense white, honeycomb motif",
+      "bezel": "Fluted",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127335-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127336-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 40",
+      "reference": "127336",
+      "product_code": "M127336-0001",
+      "dial": "Ice blue, honeycomb motif",
+      "bezel": "Fluted",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127336-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127385tbr-0003",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 40",
+      "reference": "127385TBR",
+      "product_code": "M127385TBR-0003",
+      "dial": "Intense white, honeycomb motif set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127385tbr-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m127386tbr-0001",
+      "maker": "Rolex",
+      "collection": "Land-Dweller",
+      "model": "Land-Dweller 40",
+      "reference": "127386TBR",
+      "product_code": "M127386TBR-0001",
+      "dial": "Ice blue, honeycomb motif set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Flat Jubilee, five-piece solid links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127386tbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m136660-0005",
+      "maker": "Rolex",
+      "collection": "Deepsea",
+      "model": "Rolex Deepsea",
+      "reference": "136660",
+      "product_code": "M136660-0005",
+      "dial": "D-blue",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 44,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136660-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m136660-0006",
+      "maker": "Rolex",
+      "collection": "Deepsea",
+      "model": "Rolex Deepsea",
+      "reference": "136660",
+      "product_code": "M136660-0006",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 44,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136660-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m136668lb-0001",
+      "maker": "Rolex",
+      "collection": "Deepsea",
+      "model": "Rolex Deepsea",
+      "reference": "136668LB",
+      "product_code": "M136668LB-0001",
+      "dial": "Blue",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in blue ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 44,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136668lb-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m224270-0001",
+      "maker": "Rolex",
+      "collection": "Explorer",
+      "model": "Explorer 40",
+      "reference": "224270",
+      "product_code": "M224270-0001",
+      "dial": "Black",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/explorer/m224270-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m226570-0001",
+      "maker": "Rolex",
+      "collection": "Explorer II",
+      "model": "Explorer II",
+      "reference": "226570",
+      "product_code": "M226570-0001",
+      "dial": "White",
+      "bezel": "Fixed, 24-hour graduated",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 42,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/explorer-ii/m226570-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m226570-0002",
+      "maker": "Rolex",
+      "collection": "Explorer II",
+      "model": "Explorer II",
+      "reference": "226570",
+      "product_code": "M226570-0002",
+      "dial": "Black",
+      "bezel": "Fixed, 24-hour graduated",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 42,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/explorer-ii/m226570-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m226627-0001",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 42",
+      "reference": "226627",
+      "product_code": "M226627-0001",
+      "dial": "Intense black",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "RLX titanium",
+      "case_size_mm": 42,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226627-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m226658-0001",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 42",
+      "reference": "226658",
+      "product_code": "M226658-0001",
+      "dial": "Black",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226658-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m226659-0002",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 42",
+      "reference": "226659",
+      "product_code": "M226659-0002",
+      "dial": "Black",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 42,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226659-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m268621-0003",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 37",
+      "reference": "268621",
+      "product_code": "M268621-0003",
+      "dial": "Chocolate",
+      "bezel": "Everose gold bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 37,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268621-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m268621-0004",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 37",
+      "reference": "268621",
+      "product_code": "M268621-0004",
+      "dial": "Intense black",
+      "bezel": "Everose gold bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 37,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268621-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m268622-0002",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 37",
+      "reference": "268622",
+      "product_code": "M268622-0002",
+      "dial": "Slate",
+      "bezel": "950 platinum bidirectional rotatable 60-minute graduated with raised numerals",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Rolesium - combination of Oystersteel and platinum",
+      "case_size_mm": 37,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268622-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m268655-0017",
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 37",
+      "reference": "268655",
+      "product_code": "M268655-0017",
+      "dial": "Intense black",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 37,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m268655-0017",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52506-0003",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52506",
+      "product_code": "M52506-0003",
+      "dial": "Ice blue, rice-grain motif",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "Platinum",
+      "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52506-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52508-0002",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52508",
+      "product_code": "M52508-0002",
+      "dial": "Intense black",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52508-0005",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52508",
+      "product_code": "M52508-0005",
+      "dial": "Intense white",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52508-0006",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52508",
+      "product_code": "M52508-0006",
+      "dial": "Intense white",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 39,
+      "strap_text": "Matt brown alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52508-0007",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52508",
+      "product_code": "M52508-0007",
+      "dial": "Intense black",
+      "bezel": "Domed and fluted",
+      "bracelet": "Settimo, seven-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 39,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52508-0008",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52508",
+      "product_code": "M52508-0008",
+      "dial": "Intense white",
+      "bezel": "Domed and fluted",
+      "bracelet": "Settimo, seven-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 39,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52509-0002",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52509",
+      "product_code": "M52509-0002",
+      "dial": "Intense black",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "18 kt white gold",
+      "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52509-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m52509-0005",
+      "maker": "Rolex",
+      "collection": "1908",
+      "model": "1908",
+      "reference": "52509",
+      "product_code": "M52509-0005",
+      "dial": "Intense white",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "18 kt white gold",
+      "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/1908/m52509-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m53505-0002",
+      "maker": "Rolex",
+      "collection": "Padellone",
+      "model": "Padellone",
+      "reference": "53505",
+      "product_code": "M53505-0002",
+      "dial": "Intense white",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 39,
+      "strap_text": "Matt brown alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/padellone/m53505-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m53505-0003",
+      "maker": "Rolex",
+      "collection": "Padellone",
+      "model": "Padellone",
+      "reference": "53505",
+      "product_code": "M53505-0003",
+      "dial": "Intense white",
+      "bezel": "Domed and fluted",
+      "bracelet": "Settimo, seven-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 39,
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/padellone/m53505-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    },
+    {
+      "id": "rolex-m53506-0002",
+      "maker": "Rolex",
+      "collection": "Padellone",
+      "model": "Padellone",
+      "reference": "53506",
+      "product_code": "M53506-0002",
+      "dial": "Ice blue",
+      "bezel": "Domed and fluted",
+      "bracelet": "Leather strap",
+      "metal": "Platinum",
+      "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/padellone/m53506-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "second-pass browser read"
+      }
+    }
+  ]
+}

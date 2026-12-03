@@ -1,0 +1,29 @@
+---
+layout: default
+title: Find a Watch
+description: "Look up a watch checked against the maker's own website, and keep a private list of your collection in this browser."
+permalink: /watch-search/
+private_tool: true
+---
+<link rel="stylesheet" href="{{ '/watch-search/find.css' | relative_url }}">
+<article class="page find">
+  <h1>Find a Watch</h1>
+  <p>Pick a brand, type a model name or number, then press Search. Only watches checked against the maker's own website are listed.</p>
+  <form id="search" class="find-search" role="search" novalidate>
+    <label for="brand">Brand</label>
+    <select id="brand"><option value="">Choose a brand</option></select>
+    <label for="query">Model name or number</label>
+    <input id="query" type="search" autocomplete="off" spellcheck="false">
+    <button type="submit">Search</button>
+  </form>
+  <p id="status" role="status"></p>
+  <ul id="results" class="results" aria-label="Results"></ul>
+  <div class="vault-links">
+    <button id="mine" type="button" class="quiet">My Collection</button>
+    <button id="by-hand" type="button" class="quiet">Add a watch by hand</button>
+  </div>
+  <section id="vault" class="vault" aria-label="My Collection" hidden></section>
+  <p class="hint">Your collection stays in this browser on this device. Nothing you type here is sent anywhere.</p>
+  <noscript><p>This page needs JavaScript to search.</p></noscript>
+</article>
+<script type="module" src="{{ '/watch-search/find.js' | relative_url }}"></script>

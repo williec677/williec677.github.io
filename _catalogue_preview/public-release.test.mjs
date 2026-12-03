@@ -1,0 +1,282 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir, mkdtemp, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import { build, plan, readVerified, INTERNAL, PUBLIC_DIR } from './public-build.mjs';
+import { assertVerified, FORMAT, hasPriceText, PUBLIC_FIELDS, publicBracelet, publicRecord, VERSION } from './verified.mjs';
+import { existing, ingest, readExtracts, idFor } from './tools/ingest-verified.mjs';
+import { parseCsv } from './tools/csv.mjs';
+import { search, titleOf } from './public/find.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = join(here, '..');
+const FIXTURE = join(here, 'fixtures', 'verified-ingest');
+const good = (over = {}) => ({
+  id: 'rolex-m124060-0001', maker: 'Rolex', collection: 'Submariner', model: 'Submariner', reference: '124060', product_code: 'M124060-0001',
+  dial: 'Black', bezel: 'Unidirectional rotatable', bracelet: 'Oyster', case_size_mm: 41, metal: 'Oystersteel',
+  verification: { status: 'verified', source_url: 'https://www.rolex.com/en-us/watches/submariner/m124060-0001', extracted_on: '2026-12-03', checked_on: '2026-12-03', checker: 'Second pass' },
+  ...over
+});
+const file = records => [{ name: 'test.json', data: { format: FORMAT, version: VERSION, maker: 'Rolex', records } }];
+
+async function walk(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...await walk(path)); else out.push(path);
+  }
+  return out;
+}
+
+test('ingestion turns only all-match second-pass rows into verified records and reports the rest (FIXTURE data)', async () => {
+  const extracts = await readExtracts(FIXTURE);
+  const verification = parseCsv(await readFile(join(FIXTURE, 'verification_fixture.csv'), 'utf8'));
+  const result = ingest({ extracts, verification, known: await existing(), today: '2026-12-03', allowFixture: true });
+  assert.deepEqual(result.records.map(record => record.id), ['rolex-m900001ln-0001', 'rolex-m900003-0002']);
+  assert.equal(result.records[0].bezel, 'Unidirectional, "60-minute" scale');
+  assert.equal(result.records[0].case_size_mm, 41);
+  assert.equal(result.records[0].verification.status, 'verified');
+  assert.equal(result.records[0].verification.checker, 'FIXTURE second pass');
+  assert.ok(!('model' in result.records[1]), 'a blank model stays blank and is never invented');
+  assert.deepEqual(result.rejected.map(item => item.reason.split(':')[0]), [
+    'Not every compared field matched', 'Second pass overall is "mismatch"', 'Unreadable', 'Reference does not match the maker address',
+    'No official extract row for this address', 'Unreadable maker address', 'Listed twice in the verification file', 'Not every compared field matched']);
+  // Fixture rows can never be published.
+  assert.throws(() => plan(file(result.records)), /Fixture data is never public/);
+});
+
+test('ingestion never overwrites existing records and keeps earlier verified records', async () => {
+  const extracts = [{ collection: 'GMT-Master II', model: 'GMT-Master II', reference: '126710BLNR', dial: 'Black', bezel: 'Blue and black', bracelet: 'Oyster',
+    case_size_mm: '40', metal: 'Oystersteel', source_url: 'https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003', extracted_on: '2026-12-03' }];
+  const verification = [{ source_url: extracts[0].source_url, overall: 'match', dial_match: 'match', checker: 'Second pass', checked_on: '2026-12-03', _line: 2 }];
+  const known = await existing();
+  assert.ok(known.ids.has('rolex-126710blnr-oyster'));
+  const result = ingest({ extracts, verification, known, today: '2026-12-03' });
+  assert.equal(result.records[0].id, 'rolex-m126710blnr-0003');
+  assert.ok(!known.ids.has(result.records[0].id), 'new stable ID does not collide');
+  assert.deepEqual(result.overlaps, [{ id: 'rolex-m126710blnr-0003', internal: 'rolex-126710blnr-oyster' }]);
+  const blocked = ingest({ extracts, verification, known: { ids: new Set(['rolex-m126710blnr-0003']), codes: new Map() }, today: '2026-12-03' });
+  assert.equal(blocked.records.length, 0);
+  assert.match(blocked.rejected[0].reason, /ID already used/);
+  const previous = [good()];
+  const kept = ingest({ extracts, verification, known, previous, today: '2026-12-03' });
+  assert.deepEqual(kept.records.map(record => record.id), ['rolex-m124060-0001', 'rolex-m126710blnr-0003']);
+  assert.equal(idFor('https://www.rolex.com/en-us/watches/day-date/m228238-0042'), 'rolex-m228238-0042');
+});
+
+test('the real second-pass layout (yes per field, overall match, unscored model text) is read strictly', () => {
+  const url = 'https://www.rolex.com/en-us/watches/yacht-master-ii/m116680-0002';
+  const extracts = [{ collection: 'Yacht-Master II', model: 'Yacht-Master', reference: '116680', dial: 'White', bezel: 'Ring Command', bracelet: 'Oyster',
+    case_size_mm: '44', metal: 'Oystersteel', source_url: url, extracted_on: '2026-12-03' }];
+  const row = { collection: 'Yacht-Master II', source_url: url, model_page: 'Yacht-Master II', reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes',
+    bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match', notes: '', checked_on: '2026-12-03', checker: 'second-pass browser read', _line: 2 };
+  const ok = ingest({ extracts, verification: [row], today: '2026-12-03' });
+  assert.equal(ok.records.length, 1);
+  assert.ok(!('model' in ok.records[0]), 'a model name the page does not show verbatim is left out');
+  assert.match(ok.notes[0].note, /Model name left out/);
+  for (const [change, reason] of [[{ metal_match: 'no' }, /metal_match=no/], [{ size_match: '' }, /size_match=blank/], [{ overall: 'partial' }, /overall is "partial"/],
+    [{ overall: '' }, /overall is missing/], [{ collection: 'Yacht-Master' }, /Collection differs/]]) {
+    const result = ingest({ extracts, verification: [{ ...row, ...change }], today: '2026-12-03' });
+    assert.equal(result.records.length, 0, JSON.stringify(change));
+    assert.match(result.rejected[0].reason, reason);
+  }
+  const bare = { source_url: url, overall: 'match', _line: 2 };
+  assert.match(ingest({ extracts, verification: [bare], today: '2026-12-03' }).rejected[0].reason, /No compared fields/);
+});
+
+test('a blank extract model uses the collection name only when the page prints that name as the model', () => {
+  const url = 'https://www.rolex.com/en-us/watches/padellone/m53505-0002';
+  const extracts = [{ collection: 'Padellone', model: '', reference: '53505', dial: 'Intense white', bezel: 'Smooth', bracelet: 'Leather strap',
+    case_size_mm: '36', metal: '18 kt Everose gold', source_url: url, extracted_on: '2026-12-03' }];
+  const row = { collection: 'Padellone', source_url: url, model_page: 'Padellone', reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes',
+    bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match', checked_on: '2026-12-03', checker: 'second-pass browser read', _line: 2 };
+  const ok = ingest({ extracts, verification: [row], today: '2026-12-03' });
+  assert.equal(ok.records[0].model, 'Padellone');
+  const blank = ingest({ extracts, verification: [{ ...row, model_page: undefined }], today: '2026-12-03' });
+  assert.ok(!('model' in blank.records[0]), 'without a page model, the collection name is not invented');
+});
+
+test('official strap text is applied only from sourced rows and distinguishes otherwise identical watches', () => {
+  const white = 'https://www.rolex.com/en-us/watches/1908/m52508-0005';
+  const brown = 'https://www.rolex.com/en-us/watches/1908/m52508-0006';
+  const unused = 'https://www.rolex.com/en-us/watches/1908/m52508-0099';
+  const extracts = [
+    { collection: '1908', model: '1908', reference: '52508', dial: 'Intense white', bracelet: 'Leather strap', case_size_mm: '39',
+      metal: '18 kt yellow gold', source_url: white, extracted_on: '2026-12-03' },
+    { collection: '1908', model: '1908', reference: '52508', dial: 'Intense white', bracelet: 'Leather strap', case_size_mm: '39',
+      metal: '18 kt yellow gold', source_url: brown, extracted_on: '2026-12-03' }
+  ];
+  const row = (url, line) => ({ collection: '1908', source_url: url, model_page: '1908', reference_csv_match: 'yes', dial_match: 'yes',
+    bezel_match: 'yes', bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match', checked_on: '2026-12-03',
+    checker: 'second-pass browser read', _line: line });
+  const straps = [
+    { id: 'rolex-m52508-0005', source_url: white, product_code: 'M52508-0005', strap_text_as_printed: 'Matt black alligator leather' },
+    { id: 'rolex-m52508-0006', source_url: brown, product_code: 'M52508-0006', strap_text_as_printed: 'Matt brown alligator leather' },
+    { id: 'rolex-m52508-0099', source_url: unused, product_code: 'M52508-0099', strap_text_as_printed: 'Invented pink leather' }
+  ];
+  const result = ingest({ extracts, verification: [row(white, 2), row(brown, 3)], straps, today: '2026-12-03' });
+  assert.equal(result.straps, 2);
+  assert.equal(result.records[0].strap_text, 'Matt black alligator leather');
+  assert.equal(result.records[1].strap_text, 'Matt brown alligator leather');
+  assert.equal(publicBracelet(result.records[0]), 'Leather strap, matt black alligator leather');
+  assert.equal(publicBracelet(result.records[1]), 'Leather strap, matt brown alligator leather');
+  assert.equal(publicRecord(result.records[0]).bracelet, 'Leather strap, matt black alligator leather');
+  assert.ok(!('strap_text' in publicRecord(result.records[0])));
+  assert.ok(result.notes.some(item => item.note.includes('Invented pink leather') && item.note.includes('not used')));
+  const ids = search(result.records.map(publicRecord), '52508 intense white leather').map(record => record.id);
+  assert.deepEqual(ids, ['rolex-m52508-0005', 'rolex-m52508-0006']);
+  assert.deepEqual(search(result.records.map(publicRecord), '52508 brown alligator').map(record => record.id), ['rolex-m52508-0006']);
+});
+
+
+test('the committed verified Rolex file is exactly what the ingestion tool makes from the second-pass file', async () => {
+  const source = '/workspace/open-db/enrichment/rolex';
+  const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
+  for (const record of committed) assertVerified(record);
+  if (!existsSync(join(source, 'verification_pass1.csv'))) return;
+  let straps = [];
+  if (existsSync(join(source, 'strap_details.csv'))) straps = parseCsv(await readFile(join(source, 'strap_details.csv'), 'utf8'));
+  const result = ingest({ extracts: await readExtracts(source), verification: parseCsv(await readFile(join(source, 'verification_pass1.csv'), 'utf8')),
+    known: await existing(), straps, today: '2026-12-03' });
+  assert.deepEqual(result.records, committed);
+});
+
+test('the public build refuses anything unverified, internal, priced or from outside the maker website', () => {
+  assert.equal(plan(file([good()])).count, 1);
+  const refused = [
+    [good({ verification: { ...good().verification, status: 'unverified' } }), /Only verified records/],
+    [good({ verification: undefined }), /Only verified records/],
+    [good({ verification: { ...good().verification, status: 'match' } }), /Only verified records/],
+    [good({ price: { amount_minor: 1 } }), /not allowed|Price/],
+    [good({ msrp: 100 }), /not allowed|Price/],
+    [good({ dial: 'Black $9,500' }), /Price text/],
+    [good({ dial: 'retail price 9,000 USD' }), /Price text/],
+    [good({ metal: '9,000 dollars' }), /Price text/],
+    [good({ bezel: 'priced at 9000' }), /Price text/],
+    [good({ human_review: 'unreviewed' }), /not allowed/],
+    [good({ verification: { ...good().verification, source_url: 'https://www.timepiecepedia.com/x' } }), /not an official maker page/],
+    [good({ verification: { ...good().verification, source_url: 'http://www.rolex.com/x' } }), /not an official maker page/],
+    [good({ verification: { ...good().verification, checked_on: '2026-02-30' } }), /calendar date/],
+    [good({ verification: { ...good().verification, checker: '' } }), /who checked/],
+    [good({ verification: { ...good().verification, listed_price: 5 } }), /Price|not allowed/],
+    [good({ dial: '<img src=x>' }), /plain text/]
+  ];
+  for (const [record, reason] of refused) assert.throws(() => plan(file([record])), reason, JSON.stringify(record).slice(0, 120));
+  assert.throws(() => plan(file([good(), good()])), /Duplicate ID/);
+  assert.throws(() => plan([{ name: 'x', data: { format: 'other', records: [] } }]), /Not a verified catalogue file/);
+  // Public records carry the maker page and check date, never who checked or internal fields.
+  const [record] = plan(file([good()])).outputs[1].object;
+  assert.deepEqual(Object.keys(record).filter(key => !PUBLIC_FIELDS.includes(key)), []);
+  assert.ok(!('verification' in record) && !('checker' in record) && !('extracted_on' in record));
+  assert.throws(() => assertVerified(good({ id: 'Rolex Sub' })), /stable lowercase ID/);
+});
+
+test('symbol-less price wording is refused, and ordinary references and sizes are not', async () => {
+  const refused = ['retail price 9,000 USD', '9,000 dollars', 'priced at 9000', 'EUR 1,200', '12,000 francs', 'MSRP 500',
+    'list 9000', 'price: 100', '9000 usd', 'GBP 2,000', 'CHF500'];
+  for (const text of refused) {
+    assert.equal(hasPriceText(text), true, text);
+    assert.throws(() => plan(file([good({ dial: text })])), /Price text/, text);
+  }
+  const allowed = ['126710BLNR', 'M126710BLNR-0003', '41', '40 mm', 'Case size 41 mm', 'Jubilee, five-piece links',
+    'Submariner Date', 'Oystersteel', '124060', 'From 2 of 3 watches.', 'https://www.rolex.com/en-us/watch-care-and-service/servicing-prices'];
+  for (const text of allowed) assert.equal(hasPriceText(text), false, text);
+  // The 67 committed records, including case sizes and references, still build.
+  const verified = (await readVerified()).flatMap(({ data }) => data.records);
+  assert.equal(plan([{ name: 'rolex.json', data: { format: FORMAT, version: VERSION, maker: 'Rolex', records: verified } }]).count, verified.length);
+  assert.ok(verified.length >= 67);
+});
+
+test('catalogue files have no leftover price wording, except official maker addresses', async () => {
+  const files = ['brands/rolex.json', 'brands/omega.json', 'brands/casio.json', 'sources.json'];
+  for (const name of files) {
+    const text = await readFile(join(here, name), 'utf8');
+    const withoutAddresses = text.replace(/https:\/\/www\.(?:rolex|omegawatches|casio)\.com\/[^"\s]+/g, '');
+    assert.doesNotMatch(withoutAddresses, /\b(?:prices?|priced|msrp|retail|dollars?|euros?|francs?|usd|eur|chf|gbp)\b/i, name);
+  }
+  // The official Rolex service page path is unchanged, because that is the real address.
+  const sources = await readFile(join(here, 'sources.json'), 'utf8');
+  assert.match(sources, /https:\/\/www\.rolex\.com\/en-us\/watch-care-and-service\/servicing-prices/);
+});
+
+test('the committed /watch-search/ folder is exactly a fresh build of verified records only', async () => {
+  const fresh = await mkdtemp(join(tmpdir(), 'watch-search-'));
+  const result = await build(fresh);
+  const verified = (await readVerified()).flatMap(({ data }) => data.records);
+  assert.equal(result.count, verified.length);
+  for (const path of await walk(fresh)) {
+    const name = path.slice(fresh.length + 1);
+    assert.deepEqual(await readFile(join(PUBLIC_DIR, name)), await readFile(path), name + ' is stale; run node _catalogue_preview/public-build.mjs');
+  }
+  assert.deepEqual((await walk(PUBLIC_DIR)).map(path => path.slice(PUBLIC_DIR.length + 1)).sort(), (await walk(fresh)).map(path => path.slice(fresh.length + 1)).sort());
+  const ids = new Set(verified.map(record => record.id));
+  const index = JSON.parse(await readFile(join(PUBLIC_DIR, 'data', 'index.json'), 'utf8'));
+  let count = 0;
+  for (const brand of index.brands) {
+    for (const name of brand.files) {
+      const records = JSON.parse(await readFile(join(PUBLIC_DIR, 'data', name), 'utf8'));
+      for (const record of records) { assert.ok(ids.has(record.id), record.id); count++; }
+      const { size } = await stat(join(PUBLIC_DIR, 'data', name));
+      assert.ok(size <= 64 * 1024, name);
+    }
+  }
+  assert.equal(count, index.count);
+  assert.ok(result.sizes['find.js'].bytes <= 30 * 1024 && result.sizes['find.js'].gzip_bytes <= 12 * 1024);
+});
+
+test('no price, msrp or internal-only data in any public file or catalogue data file', async () => {
+  const priceKey = /"(?:[a-z_]*price[a-z_]*|msrp[a-z_]*|amount_minor|valuation)"\s*:\s*(?!null)/i;
+  const scanned = [];
+  for (const path of await walk(PUBLIC_DIR)) {
+    const text = await readFile(path, 'utf8');
+    assert.ok(!INTERNAL.test(text), path + ' has internal wording');
+    assert.ok(!/[$€£¥]\s?\d/.test(text), path + ' has price text');
+    if (path.endsWith('.json')) assert.ok(!priceKey.test(text), path + ' has a price field');
+    scanned.push(path);
+  }
+  for (const path of (await walk(here)).filter(path => path.endsWith('.json') && !path.endsWith('schema.json'))) {
+    const text = await readFile(path, 'utf8');
+    // Coin-watch model names such as "$20 Double Eagle" are names, not prices, so internal files are checked by field.
+    assert.ok(!priceKey.test(text), path + ' has a price field');
+    scanned.push(path);
+  }
+  assert.ok(scanned.length > 10);
+  // The built site, when a Jekyll build is supplied.
+  const site = process.env.SITE_DIR;
+  if (site && existsSync(site)) {
+    assert.ok(!existsSync(join(site, '_catalogue_preview')) && !existsSync(join(site, '_preview')));
+    for (const path of await walk(join(site, 'watch-search'))) {
+      const text = await readFile(path, 'utf8');
+      assert.doesNotMatch(text, INTERNAL, path);
+      assert.doesNotMatch(text, /[$€£¥]\s?\d/, path);
+    }
+    for (const path of (await walk(site)).filter(path => path.endsWith('.json'))) {
+      assert.doesNotMatch(await readFile(path, 'utf8'), /not yet checked against the maker|timepiecepedia|Phase One seed/i, path);
+    }
+  }
+});
+
+test('the public page keeps the simple search, the exact messages and the private collection', async () => {
+  const page = await readFile(join(here, 'public', 'index.html'), 'utf8');
+  assert.match(page, /permalink: \/watch-search\//);
+  assert.doesNotMatch(page, /noindex|sitemap: false|published: false/);
+  for (const id of ['brand', 'query', 'search', 'mine', 'by-hand', 'vault']) assert.match(page, new RegExp('id="' + id + '"'));
+  const app = await readFile(join(here, 'public', 'find.mjs'), 'utf8');
+  assert.ok(app.includes("We haven't verified this watch yet. You can still add it manually to your collection."));
+  assert.ok(app.includes("'Report an Error'"));
+  assert.doesNotMatch(app, /innerHTML|outerHTML|insertAdjacentHTML|eval\(/);
+  const ui = await readFile(join(here, 'collection.mjs'), 'utf8');
+  assert.ok(ui.includes("'Added by you. Not verified against manufacturer information.'"));
+  const nav = await readFile(join(repo, '_includes', 'primary-nav.html'), 'utf8');
+  assert.match(nav, /<a href="\{\{ '\/watch-search\/' \| relative_url \}\}"[^>]*>Find a Watch<\/a>/);
+  const records = [good(), good({ id: 'rolex-m126710blnr-0003', collection: 'GMT-Master II', model: 'GMT-Master II', reference: '126710BLNR', product_code: 'M126710BLNR-0003' })]
+    .map(record => ({ ...record, verification: undefined }));
+  for (const [text, ids] of [['124060', ['rolex-m124060-0001']], ['126710', ['rolex-m126710blnr-0003']], ['1267', []], ['m124060-0001', ['rolex-m124060-0001']],
+    ['gmt', ['rolex-m126710blnr-0003']], ['submariner 124060', ['rolex-m124060-0001']], ['daytona', []], ['', []]]) {
+    assert.deepEqual(search(records, text).map(record => record.id), ids, text);
+  }
+  assert.equal(titleOf(records[1]), 'Rolex GMT-Master II 126710BLNR');
+});

@@ -158,23 +158,6 @@
               "C1"
             ]
           },
-          "price": {
-            "status": "needs_source",
-            "value": {
-              "type": "maker_list_price",
-              "market": "US",
-              "currency": "USD",
-              "amount_minor": 2995,
-              "checked_on": "2026-11-30",
-              "configuration_id": "casio-f91w-1",
-              "source_id": "C2",
-              "us_browser_review": null,
-              "second_review": null
-            },
-            "source_ids": [
-              "C2"
-            ]
-          },
           "publication": {
             "status": "assigned",
             "value": "review_queue",

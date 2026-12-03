@@ -243,11 +243,6 @@
               "O1"
             ]
           },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
-          },
           "publication": {
             "status": "assigned",
             "value": "local_sample",
@@ -354,11 +349,6 @@
               "O2"
             ]
           },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
-          },
           "publication": {
             "status": "assigned",
             "value": "local_sample",
@@ -451,11 +441,6 @@
             "source_ids": [
               "J2"
             ]
-          },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
           },
           "publication": {
             "status": "assigned",
@@ -551,11 +536,6 @@
               "J2"
             ]
           },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
-          },
           "publication": {
             "status": "assigned",
             "value": "review_queue",
@@ -650,11 +630,6 @@
               "J2"
             ]
           },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
-          },
           "publication": {
             "status": "assigned",
             "value": "review_queue",
@@ -748,11 +723,6 @@
             "source_ids": [
               "J2"
             ]
-          },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
           },
           "publication": {
             "status": "assigned",

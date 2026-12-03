@@ -24,20 +24,26 @@ test('historical nickname matches never fall through to unrelated current refere
   for (const label of ['Coke', 'Pepsi']) assert.ok(lookup(label).records.every(record => record.historical && !record.price));
 });
 
+// A synthetic, made-up observation for testing the price rules. No real price is kept in this repository.
+const samplePrice = id => ({ type: 'maker_list_price', market: 'US', currency: 'USD', amount_minor: 100, checked_on: '2026-11-30',
+  configuration_id: id, source_id: 'R1', us_browser_review: null, second_review: null, status: 'needs_source' });
+
 test('exact configuration aliases, full product codes and bare reference choices have no price', () => {
   for (const [alias, brandCode, id] of [['Batman', 'm126710blnr-0003', oyster], ['Batgirl', 'm126710blnr-0002', jubilee]]) {
     assert.deepEqual(ids(lookup(alias)), [id]);
     assert.deepEqual(ids(lookup('Rolex ' + brandCode)), [id]);
     assert.equal(lookup(alias).records[0].maker_product_code, brandCode);
     assert.ok(!Object.hasOwn(lookup(alias).records[0], 'price'));
-    assert.equal(visiblePrice({ ...source(id).price.value, status: source(id).price.status }, id, '2026-12-02', true), null);
+    assert.ok(!Object.hasOwn(source(id), 'price'));
+    assert.equal(visiblePrice(samplePrice(id), id, '2026-12-02', true), null);
   }
   const bare = lookup('126710BLNR');
   assert.equal(bare.mode, 'choices');
   assert.deepEqual(new Set(ids(bare)), new Set([oyster, jubilee]));
   assert.ok(bare.records.every(record => !Object.hasOwn(record, 'price')));
   const casio = source('casio-f91w-1');
-  assert.equal(visiblePrice({ ...casio.price.value, status: casio.price.status }, casio.id.value, '2026-12-02', true), null);
+  assert.ok(!Object.hasOwn(casio, 'price'));
+  assert.equal(visiblePrice(samplePrice(casio.id.value), casio.id.value, '2026-12-02', true), null);
   for (const spelling of ['F91W-1', 'F-91W-1']) assert.equal(lookup(spelling).records.length, 0, spelling);
 });
 
@@ -138,7 +144,7 @@ test('protected images and undocumented mappings are rejected', () => {
 });
 
 test('future approved price validation applies freshness, exact shape and rendering policy', () => {
-  const original = source(oyster).price.value;
+  const original = samplePrice(oyster);
   const price = {
     ...original, checked_on: '2026-12-01', status: 'verified',
     us_browser_review: 'Sample browser review', second_review: 'Sample independent review'

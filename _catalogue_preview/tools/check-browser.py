@@ -416,7 +416,9 @@ def collection(browser, width):
     expect(page.get_by_role("heading", name="My Collection")).to_be_focused()
     cards = page.locator(".vault-list > li")
     expect(cards).to_have_count(3)
-    expect(cards.nth(1)).to_have_text("Unidentified watch")
+    expect(cards.nth(1).get_by_role("button")).to_have_text("Unidentified watch")
+    expect(cards.nth(1)).to_contain_text("Added by you. Not verified against manufacturer information.")
+    expect(cards.nth(0)).not_to_contain_text("Added by you")
     cards.nth(2).get_by_role("button").tap()
     expect(page.locator(".vault-facts")).to_contain_text("Vintage (older)")
     page.get_by_role("button", name="Back to My Collection").tap()
@@ -425,7 +427,7 @@ def collection(browser, width):
     page.locator("#vault").get_by_label("Model or name").fill("Pocket watch from grandpa")
     page.get_by_role("button", name="Save changes").tap()
     expect(page.locator("#vault [role=status]").first).to_have_text("Changes saved.")
-    expect(cards.nth(1)).to_have_text("Pocket watch from grandpa")
+    expect(cards.nth(1).get_by_role("button")).to_have_text("Pocket watch from grandpa")
 
     with page.expect_download() as info:
         page.get_by_role("button", name="Download a backup").tap()
@@ -521,7 +523,7 @@ def dashboard(browser, width):
     expect(due.first).to_contain_text("Rolex Submariner: service due ")
     items = page.locator(".vault-list > li")
     expect(items).to_have_count(3)
-    expect(items.nth(2)).to_have_text("Longines " + hostile)
+    expect(items.nth(2).get_by_role("button")).to_have_text("Longines " + hostile)
     assert page.locator("#vault img, #vault script, #vault b").count() == 0
     expect(vault.get_by_role("button", name="Add a Watch")).to_have_count(1)
     expect(page.locator(".vault-note")).to_contain_text("Clearing browser data")

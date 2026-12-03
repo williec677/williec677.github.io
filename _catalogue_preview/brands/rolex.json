@@ -166,23 +166,6 @@
               "R1"
             ]
           },
-          "price": {
-            "status": "needs_source",
-            "value": {
-              "type": "maker_list_price",
-              "market": "US",
-              "currency": "USD",
-              "amount_minor": 1180000,
-              "checked_on": "2026-11-30",
-              "configuration_id": "rolex-126710blnr-oyster",
-              "source_id": "R1",
-              "us_browser_review": null,
-              "second_review": null
-            },
-            "source_ids": [
-              "R1"
-            ]
-          },
           "publication": {
             "status": "assigned",
             "value": "local_sample",
@@ -298,23 +281,6 @@
           "image": {
             "status": "needs_source",
             "value": null,
-            "source_ids": [
-              "R2"
-            ]
-          },
-          "price": {
-            "status": "needs_source",
-            "value": {
-              "type": "maker_list_price",
-              "market": "US",
-              "currency": "USD",
-              "amount_minor": 1200000,
-              "checked_on": "2026-11-30",
-              "configuration_id": "rolex-126710blnr-jubilee",
-              "source_id": "R2",
-              "us_browser_review": null,
-              "second_review": null
-            },
             "source_ids": [
               "R2"
             ]
@@ -591,11 +557,6 @@
               "R4"
             ]
           },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
-          },
           "publication": {
             "status": "assigned",
             "value": "local_sample",
@@ -706,11 +667,6 @@
               "R5"
             ]
           },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
-          },
           "publication": {
             "status": "assigned",
             "value": "local_sample",
@@ -818,11 +774,6 @@
             "source_ids": [
               "R6"
             ]
-          },
-          "price": {
-            "status": "unknown",
-            "value": null,
-            "source_ids": []
           },
           "publication": {
             "status": "assigned",
@@ -1682,7 +1633,7 @@
       "configurations": [],
       "review": {
         "reviewer": null,
-        "next_action": "Keep current US prices off. Obtain exact configuration and discontinuation evidence."
+        "next_action": "Do not record a selling figure. Obtain exact configuration and discontinuation evidence."
       }
     }
   ],

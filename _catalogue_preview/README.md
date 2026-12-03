@@ -90,3 +90,7 @@ This audits all 41,249 searchable records and writes `reports/database-validatio
 ## Exact identifiers
 
 When Search is pressed, a term with a digit must match a whole identifier, or stop where letters change to digits or back. C1, C 1 and C-1 find C1 watches and never C12 watches; 126710 still finds 126710BLNR. While typing, suggestions also show partial numbers (1267, SRPD5, M79, SBGM22) after any exact ones. A number that is not found gets a number message, not a shorter-name hint.
+
+## Public release (draft)
+
+Only records verified against the maker's own page can be published. `verified/rolex.json` holds them; `node _catalogue_preview/tools/ingest-verified.mjs <extract folder> <verification csv>` creates it from the official extracts and a second pass, keeping only rows where every compared field matched (`reports/verified-rolex.md` lists the rest). `node _catalogue_preview/public-build.mjs` then writes the public page to `/watch-search/` (Find a Watch). The build stops with an error, rather than skipping, if a record is not verified, comes from outside the maker's website, carries any price or internal field, or mentions fixture data. Everything else in this folder stays internal: Jekyll does not publish folders that start with an underscore, and the preview compiler still refuses a public release. Test fixtures live in `fixtures/verified-ingest/` and are never published. `tools/check-public.py` checks the built page in a browser and `tools/compare-sites.py` compares two Jekyll builds.

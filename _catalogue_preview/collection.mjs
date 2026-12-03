@@ -211,6 +211,9 @@ export function manualPanel(host = document.getElementById('vault'), brands = al
   heading.focus();
 }
 
+// Watches typed in by the owner say so plainly.
+export const MINE = 'Added by you. Not verified against manufacturer information.';
+const mine = item => item.catalogue_id ? [] : [make('p', MINE, 'hint vault-mine')];
 const ERA = { vintage: 'Vintage (older)', modern: 'Modern (made recently)' };
 
 // One watch, with every detail the owner saved. Edit and Delete live here, not on the dashboard.
@@ -221,7 +224,7 @@ function watchView(host, item, brands, back) {
     ['Age', ERA[item.era] ?? 'Not sure'], ['Date you got it', longDate(item.purchase_date)],
     ['Price you paid', item.purchase != null && dollars(item.purchase)], ['Your own estimate', item.estimate != null && dollars(item.estimate)],
     ['Condition', item.condition], ['Box and papers', item.box_papers], ['Last service', longDate(item.last_service)],
-    ['Next service', longDate(item.next_service)], ['Added', item.catalogue_id ? 'From the catalogue' : 'By hand'], ['Notes', item.notes]];
+    ['Next service', longDate(item.next_service)], ['Notes', item.notes]];
   const facts = make('dl', undefined, 'vault-facts');
   for (const [label, value] of rows) if (value) facts.append(make('dt', label), make('dd', value));
   const actions = make('div', undefined, 'vault-actions');
@@ -242,7 +245,7 @@ function watchView(host, item, brands, back) {
     sure.firstChild.focus();
   };
   actions.append(button('Edit', edit), button('Delete', confirm, 'quiet'));
-  host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, facts, actions);
+  host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, ...mine(item), facts, actions);
   heading.focus();
 }
 
@@ -283,7 +286,7 @@ export function showCollection(host = document.getElementById('vault'), brands =
     list.setAttribute('aria-label', 'My Watches');
     for (const item of state.watches) {
       const li = make('li');
-      li.append(button(titleOf(item), () => watchView(host, item, brands, back), 'vault-watch'));
+      li.append(button(titleOf(item), () => watchView(host, item, brands, back), 'vault-watch'), ...mine(item));
       list.append(li);
     }
     body.replaceChildren(make('p', 'Prices are only what you typed. They stay private on this device.', 'hint'), stats,
