@@ -3,13 +3,14 @@ import { readFile, readdir, mkdir, writeFile, rename, copyFile } from 'node:fs/p
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { normalize, priceRejection, titleFor, visiblePrice } from './model.mjs';
+import { normalize, OPEN_EVIDENCE, priceRejection, titleFor, visiblePrice } from './model.mjs';
 import { SCHEMA_VERSION, PROPOSED_SEED_LIMITS, previewPolicy } from './policy.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const schema = JSON.parse(await readFile(join(here, 'schema.json'), 'utf8'));
 const readJson = async (...parts) => JSON.parse(await readFile(join(here, ...parts), 'utf8'));
 export const brandSources = await readJson('brand_sources.json');
+const openDatabase = await readJson('open_database', 'catalogue.json');
 export const batches = await Promise.all((await readdir(join(here, 'brands')))
   .filter(name => name.endsWith('.json')).sort().map(name => readJson('brands', name)));
 for (const { maker, entries } of batches) {
@@ -236,11 +237,36 @@ function byCollection(records, collections) {
   return [...groups.values()];
 }
 
+export function checkOpenDatabase(data) {
+  if (Object.keys(data).sort().join() !== 'brands,evidence,reviewer' ||
+      data.evidence !== OPEN_EVIDENCE || data.reviewer !== null) {
+    fail('Timepiecepedia', 'evidence', 'Expected an open source flag and null reviewer');
+  }
+  for (const [maker, rows] of Object.entries(data.brands)) {
+    const refs = new Set();
+    for (const row of rows) {
+      const [family, name, reference, aliases] = row;
+      if (row.length !== 4 || [family, name, reference].some(value => typeof value !== 'string') ||
+          !name.trim() || !reference.trim() || !Array.isArray(aliases) || aliases.length > 4 ||
+          aliases.some(alias => !(typeof alias === 'string' && alias.trim()) &&
+            !(Array.isArray(alias) && alias.length === 1 && typeof alias[0] === 'string' && alias[0].trim()))) {
+        fail(maker, reference, 'Invalid identity row');
+      }
+      const key = reference.normalize('NFC').toLowerCase();
+      if (refs.has(key)) fail(maker, reference, 'Duplicate open reference');
+      refs.add(key);
+    }
+  }
+}
+
+checkOpenDatabase(openDatabase);
+const openDigest = digest(encode(openDatabase));
+
 export async function compile(output, input = seed) {
   const compiled = project(input);
   await mkdir(output, { recursive: true });
   const sizes = {};
-  async function release(version, catalogue) {
+  async function release(version, catalogue, includeOpen = false) {
     const { index, details, collections } = catalogue;
     const files = {};
     async function put(name, object, category) {
@@ -284,9 +310,46 @@ export async function compile(output, input = seed) {
     const full = { ...index, records: index.records.map(record => ({ ...record, shard: routing.get(record.id) })) };
     const all_brands = previewPolicy.proposedAllBrandsWhenWithinBudget && fits('index', full);
     if (all_brands) await put('index.json', full, 'index');
+    if (includeOpen) {
+      const directory = [];
+      for (const [maker, rows] of Object.entries(openDatabase.brands)) {
+        const parts = [];
+        let group = [];
+        let raw = 0;
+        async function writeGroup(records) {
+          const payload = { evidence: openDatabase.evidence, reviewer: null, records };
+          if (!fits('index', payload) && records.length > 1) {
+            const half = Math.floor(records.length / 2);
+            await writeGroup(records.slice(0, half));
+            await writeGroup(records.slice(half));
+            return;
+          }
+          const file = 'open_' + directory.length + '_' + parts.length + '.json';
+          await put(file, payload, 'index');
+          const { bytes, sha256, path } = files[file];
+          await writeFile(join(output, path + '.gz'), gzipSync(encode(payload), { level: 9 }));
+          parts.push([bytes, sha256]);
+          delete files[file];
+        }
+        for (const row of rows) {
+          const size = encode(row).length;
+          if (raw + size > 60 * KB && group.length) {
+            await writeGroup(group);
+            group = [];
+            raw = 0;
+          }
+          group.push(row);
+          raw += size;
+        }
+        if (group.length) await writeGroup(group);
+        directory.push([maker, parts]);
+      }
+      const key = await put('open_directory.json', directory, 'index');
+      await writeFile(join(output, files[key].path + '.gz'), gzipSync(encode(directory), { level: 9 }));
+    }
     return { schema_version: SCHEMA_VERSION, catalog_version: version, files, brands, all_brands };
   }
-  const version = 'sample-' + digest(Buffer.from(JSON.stringify(compiled))).slice(0, 16);
+  const version = 'sample-' + digest(encode([compiled, openDigest])).slice(0, 16);
   let prior = null;
   try {
     prior = JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'));
@@ -296,7 +359,7 @@ export async function compile(output, input = seed) {
   const previous = prior?.catalog_version === version ? prior.previous
     : prior ? { schema_version: prior.schema_version, catalog_version: prior.catalog_version, files: prior.files, brands: prior.brands, all_brands: prior.all_brands }
       : await release('sample-0', { index: { records: [], aliases: [], articles: [] }, details: {}, collections: {} });
-  const current = await release(version, compiled);
+  const current = await release(version, compiled, true);
   const parts = [];
   for (const name of ['model.mjs', 'policy.mjs', 'app.mjs']) {
     const data = await readFile(join(here, name));

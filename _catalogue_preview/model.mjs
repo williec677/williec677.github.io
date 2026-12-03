@@ -1,11 +1,14 @@
 import { PROPOSED_PRICE_FRESHNESS_DAYS, PROPOSED_AMBIGUOUS_CHOICE_LIMIT } from './policy.mjs';
 
 export const normalize = value => String(value ?? '').normalize('NFD')
-  .replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  .replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const compact = value => normalize(value).replaceAll(' ', '');
 
 export function titleFor(record) {
-  const base = [record.maker, record.official_name, record.reference_number].join(' ');
+  const name = record.official_name;
+  const reference = record.reference_number;
+  const base = record.evidence === OPEN_EVIDENCE && (name === reference || name.endsWith(' ' + reference))
+    ? record.maker + ' ' + name : [record.maker, name, reference].join(' ');
   return record.distinguishing_feature ? base + ', ' + record.distinguishing_feature : base;
 }
 
@@ -102,6 +105,42 @@ export function suggestWatches(index, brand, query, policy) {
   }
   if (['browse', 'suggestions'].includes(exact.mode)) exact.records.forEach(record => add(record));
   return [...hits.values()].slice(0, 8);
+}
+
+export const OPEN_EVIDENCE = 'open database, not yet checked against the maker';
+
+export function openEntries(maker, { records, evidence, reviewer }) {
+  if (evidence !== OPEN_EVIDENCE || reviewer !== null) throw new Error('Invalid open database evidence');
+  return records.map(([family, official_name, reference_number, aliases]) => {
+    const search_variants = aliases.filter(alias => typeof alias === 'string');
+    const record = { id: maker + ':' + reference_number, maker, family, official_name, reference_number,
+      search_variants, evidence, reviewer };
+    return [record, [reference_number, ...search_variants].map(compact), normalize(titleFor(record) + ' ' + family)];
+  });
+}
+
+export function matchOpen(entries, query, limit) {
+  const words = normalize(query).split(' ').filter(Boolean);
+  const key = words.join('');
+  if (!key) return { records: [], mode: 'none' };
+  const exact = [];
+  const matches = [];
+  let total = 0;
+  let exactCount = 0;
+  for (const [record, references, text] of entries) {
+    if (references.includes(key)) {
+      exactCount++;
+      if (exact.length < PROPOSED_AMBIGUOUS_CHOICE_LIMIT) exact.push(record);
+    } else if (references.some(ref => ref.startsWith(key)) || words.every(word => text.includes(word))) {
+      total++;
+      if (matches.length < limit) matches.push(record);
+    }
+  }
+  if (exact.length) {
+    return { records: exact.concat(limit === 8 ? matches : []).slice(0, limit),
+      mode: exactCount > 1 ? 'choices' : 'exact', total: exactCount };
+  }
+  return { records: matches, mode: matches.length ? 'browse' : 'none', total };
 }
 
 const DAY = 86400000;

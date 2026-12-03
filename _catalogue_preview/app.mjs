@@ -1,5 +1,6 @@
 import {
-  findWatches, nicknameNote, normalize, placeholderFor, searchWatches, suggestWatches, titleFor, watchCount, WATCH_MESSAGES
+  findWatches, matchOpen, nicknameNote, normalize, OPEN_EVIDENCE, openEntries, placeholderFor, searchWatches,
+  suggestWatches, titleFor, watchCount, WATCH_MESSAGES
 } from './model.mjs';
 import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
 
@@ -33,9 +34,8 @@ async function manifest() {
   return manifestRequest;
 }
 
-async function readPayload(release, key) {
+async function readPayload(release, key, file = release.files[key]) {
   if (release.schema_version !== SCHEMA_VERSION) throw new Error('Unsupported schema');
-  const file = release.files[key];
   if (!file || !/^releases\/[a-z0-9-]+\/[a-z0-9_]+\.json$/.test(file.path)) throw new Error('Catalogue file unavailable');
   if (cache.has(file.sha256)) return cache.get(file.sha256);
   const request = transfer(async () => {
@@ -87,12 +87,30 @@ async function getIndex(brandName = '') {
   return { index, release };
 }
 
-const brandsReady = manifest().then(info => {
+let directory = [];
+const openCache = new Map();
+const brandsReady = manifest().then(async info => {
   checkRelease(info);
+  if (info.files['open_directory.json']) directory = await readPayload(info, 'open_directory.json');
+  const names = new Set([...info.brands.map(item => item.name), ...directory.map(([name]) => name)]);
   brand.options[0].textContent = info.all_brands ? 'All brands' : 'Choose a brand';
-  brand.append(...info.brands.map(item => make('option', item.name)));
+  brand.append(...[...names].sort((a, b) => a.localeCompare(b, 'en')).map(name => make('option', name)));
   return info.all_brands;
 }).catch(() => null);
+
+async function getOpen(maker) {
+  const slot = directory.findIndex(([name]) => name === maker);
+  if (slot < 0) return [];
+  if (!openCache.has(maker)) {
+    const entries = manifest().then(release => Promise.all(directory[slot][1].map(([bytes, sha256], part) =>
+      readPayload(release, '', { bytes, sha256, path: 'releases/' + release.catalog_version + '/open_' +
+        slot + '_' + part + '.json' }))))
+      .then(parts => parts.flatMap(part => openEntries(maker, part)))
+      .catch(error => { openCache.delete(maker); throw error; });
+    openCache.set(maker, entries);
+  }
+  return openCache.get(maker);
+}
 
 function button(label, action, type = 'button') {
   const control = make('button', label);
@@ -119,6 +137,7 @@ function resultCard(record, alias, detail, choose, heading = 'h3') {
   if (record.distinguishing_feature) card.append(make('p', record.distinguishing_feature));
   if (alias) card.append(make('p', nicknameNote(alias)));
   if (record.historical) card.append(make('p', 'Older model, no longer sold'));
+  if (record.evidence === OPEN_EVIDENCE) card.append(make('p', record.evidence));
   card.append(placeholder);
   if (choose) {
     card.append(button('Choose ' + title, () => choose(record)));
@@ -143,7 +162,7 @@ async function cards(result, release) {
       search();
     }));
   }
-  const names = [...new Set(result.records.map(record => record.shard))];
+  const names = [...new Set(result.records.flatMap(record => record.shard ? [record.shard] : []))];
   const shards = await Promise.all(names.map(async name => [name, await readPayload(release, name + '.json')]));
   const details = new Map(shards);
   return result.records.map(record => resultCard(record, result.alias, details.get(record.shard)?.[record.id]));
@@ -164,7 +183,6 @@ function displayArticles(index, result, query) {
     li.append(link);
     return li;
   }));
-  return articles.length;
 }
 
 let suggestions = [];
@@ -208,16 +226,20 @@ async function updateSuggestions() {
   try {
     const allBrands = await brandsReady;
     if (allBrands === null || (!allBrands && !brand.value) || sequence !== suggestionSequence) return;
-    const { index } = await getIndex(brand.value);
+    const maker = brand.value;
+    const [{ index }, entries] = await Promise.all([getIndex(maker), getOpen(maker)]);
     if (sequence !== suggestionSequence) return;
-    suggestions = suggestWatches(index, brand.value, text, previewPolicy);
+    suggestions = suggestWatches(index, maker, text, previewPolicy);
+    const open = matchOpen(entries, text, 8).records.map(record => ({ record }));
+    suggestions = suggestions.concat(open).slice(0, 8);
     for (const [position, item] of suggestions.entries()) {
       const row = make('li');
       row.id = 'suggestion-' + position;
       row.setAttribute('role', 'option');
       row.setAttribute('aria-selected', 'false');
       row.append(make('span', titleFor(item.record)));
-      if (item.alias) row.append(make('span', nicknameNote(item.alias)));
+      const note = item.alias ? nicknameNote(item.alias) : item.record.evidence;
+      if (note) row.append(make('span', note));
       row.addEventListener('pointerdown', event => event.preventDefault());
       row.addEventListener('click', () => chooseSuggestion(item));
       list.append(row);
@@ -232,7 +254,13 @@ async function updateSuggestions() {
 
 query.addEventListener('input', () => { chosen = undefined; updateSuggestions(); });
 query.addEventListener('blur', closeSuggestions);
-brand.addEventListener('change', () => { chosen = undefined; closeSuggestions(); });
+brand.addEventListener('change', () => {
+  searchSequence++;
+  chosen = undefined;
+  clearResults();
+  closeSuggestions();
+});
+query.addEventListener('focus', () => getOpen(brand.value).catch(() => {}));
 query.addEventListener('keydown', event => {
   if (event.isComposing) return;
   if (event.key === 'Escape') { closeSuggestions(); return; }
@@ -248,6 +276,7 @@ query.addEventListener('keydown', event => {
 });
 
 function clearResults() {
+  status.textContent = '';
   results.replaceChildren();
   byId('articles').replaceChildren();
   byId('journal').hidden = true;
@@ -269,7 +298,17 @@ async function search() {
     if (sequence !== searchSequence) return;
     if (allBrands === false && !maker) { status.textContent = 'Please pick a brand.'; return; }
     const { index, release } = await getIndex(maker);
-    const result = searchWatches(index, maker, text, selection, previewPolicy);
+    let result = searchWatches(index, maker, text, selection, previewPolicy);
+    if (selection?.record.evidence === OPEN_EVIDENCE && selection.record.maker === maker) {
+      result = { records: [selection.record], mode: 'exact' };
+    } else if (maker && text.trim() && !['exact', 'choices'].includes(result.mode)) {
+      const open = matchOpen(await getOpen(maker), text, 20);
+      if (open.mode !== 'none') {
+        result = open.mode === 'browse' && result.mode === 'browse'
+          ? { ...open, records: result.records.concat(open.records).slice(0, 20), total: open.total + result.records.length }
+          : open;
+      }
+    }
     const items = await cards(result, release);
     if (sequence !== searchSequence) return;
     results.replaceChildren(...items);
@@ -277,7 +316,8 @@ async function search() {
     manualLink.hidden = Boolean(items.length);
     if (!items.length) status.textContent = WATCH_MESSAGES.none;
     else {
-      const count = watchCount(items.length);
+      const count = watchCount(result.total ?? items.length) +
+        (result.total > items.length ? ' Showing ' + items.length + '. Try a more specific search.' : '');
       const announcement = make('span', ' First result ' + titleFor(result.records[0]) + '.');
       announcement.className = 'sr-only';
       status.replaceChildren();
@@ -300,7 +340,6 @@ startOver.addEventListener('click', event => {
   clearResults();
   closeSuggestions();
   startOver.hidden = true;
-  status.textContent = '';
   brand.focus();
 });
 manualLink.addEventListener('click', event => {

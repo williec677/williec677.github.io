@@ -70,7 +70,10 @@ def layout(context, page, width, font, keyboard):
     assert response.headers["x-robots-tag"] == "noindex, nofollow, noarchive"
     assert response.headers["cache-control"] == "no-store"
     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,nofollow,noarchive"
-    expect(page.locator("#brand option")).to_have_text(["All brands", "Omega", "Rolex"])
+    expect(page.locator("#brand option")).to_have_count(228)
+    assert page.locator("#brand option").first.text_content() == "All brands"
+    for name in ["Omega", "Rolex", "Casio", "Bulova", "Mermont", "Direnzo"]:
+        expect(page.locator("#brand option").filter(has_text=re.compile("^" + name + "$"))).to_have_count(1)
     brand = page.get_by_role("combobox", name="Brand", exact=True)
     query = page.get_by_role("combobox", name="Model name or number")
     search = page.get_by_role("button", name="Search", exact=True)
@@ -83,7 +86,11 @@ def layout(context, page, width, font, keyboard):
     if keyboard:
         page.keyboard.press("Tab")
         expect(brand).to_be_focused()
-        page.keyboard.press("End")
+        page.keyboard.press("r")
+        for _ in range(20):
+            if brand.input_value() == "Rolex":
+                break
+            page.keyboard.press("ArrowDown")
         expect(brand).to_have_value("Rolex")
         assert brand.evaluate("element => getComputedStyle(element).outlineWidth") == "3px"
         page.keyboard.press("Tab")
@@ -199,7 +206,7 @@ def cold(browser):
     page.on("response", lambda response: sizes.update({response.url.rsplit("/", 1)[-1]: int(response.headers["content-length"])})
             if response.url.endswith(".json") and response.ok else None)
     page.goto(URL)
-    expect(page.locator("#brand option")).to_have_count(3)
+    expect(page.locator("#brand option")).to_have_count(228)
     page.locator("#brand").select_option("Rolex")
     page.locator("#query").evaluate("(input) => input.value = 'Batman'")
     page.evaluate("""() => {
@@ -219,6 +226,72 @@ def cold(browser):
     expect(page.locator("#results h3")).to_have_text(OYSTER)
     elapsed = page.evaluate("window.firstResultMilliseconds")
     print(f"COLD 320px: {elapsed:.0f} ms. JSON bytes {sizes}", flush=True)
+    context.close()
+
+
+def open_catalogue(browser):
+    context = browser.new_context(viewport={"width": 320, "height": 800})
+    page = context.new_page()
+    session = context.new_cdp_session(page)
+    session.send("Network.enable")
+    session.send("Network.setCacheDisabled", {"cacheDisabled": True})
+    session.send("Network.emulateNetworkConditions", {
+        "offline": False, "latency": 150, "downloadThroughput": 200000, "uploadThroughput": 200000
+    })
+    session.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+    shards = {}
+    sizes = {}
+
+    def response_size(response):
+        name = response.url.rsplit("/", 1)[-1]
+        if re.fullmatch(r"open_\d+_\d+\.json", name):
+            assert response.headers.get("content-encoding") == "gzip"
+            shards[name] = int(response.headers["content-length"])
+        if name == "open_directory.json":
+            sizes[name] = int(response.headers["content-length"])
+
+    page.on("response", response_size)
+    page.goto(URL)
+    expect(page.locator("#brand option")).to_have_count(228)
+    assert not shards
+    page.locator("#brand").select_option("Omega")
+    query = page.locator("#query")
+    options = page.locator("#suggestions [role=option]")
+    for term in ("seamaster", "constellation"):
+        query.evaluate("""element => {
+          element.addEventListener('input', () => {
+            const start = performance.now();
+            const list = document.getElementById('suggestions');
+            const observer = new MutationObserver(() => {
+              if (list.children.length === 8) {
+                window.filterMilliseconds = performance.now() - start;
+                observer.disconnect();
+              }
+            });
+            observer.observe(list, { childList: true });
+          }, { capture: true, once: true });
+        }""")
+        query.fill(term)
+        expect(options).to_have_count(8)
+        assert all(term.lower() in title.lower() for title in options.all_text_contents())
+        assert all("open database, not yet checked against the maker" in title for title in options.all_text_contents())
+        sizes[term] = round(page.evaluate("window.filterMilliseconds"))
+    assert len(shards) > 1 and len({key.split("_")[1] for key in shards}) == 1, shards
+    assert measurements(page)["width"] == 320
+    query.press("Enter")
+    expect(page.locator("#results h3")).to_have_count(20)
+    expect(page.get_by_text("open database, not yet checked against the maker")).to_have_count(20)
+    expect(page.locator("#status")).to_contain_text("Showing 20.")
+    assert measurements(page)["width"] == 320
+    ids = set(shards)
+    page.locator("#brand").select_option("Bulova")
+    query.fill("watch")
+    query.press("Enter")
+    expect(page.locator("#status")).to_contain_text("We could not find that watch yet.")
+    assert set(shards) == ids
+    print(f"PASS open catalogue at 320px. {len(shards)} Omega shards and {sum(shards.values()):,} gzip bytes. "
+          f"Directory {sizes['open_directory.json']:,} gzip bytes. "
+          f"Cold suggestions {sizes['seamaster']} ms, warm suggestions {sizes['constellation']} ms.", flush=True)
     context.close()
 
 
@@ -246,6 +319,7 @@ with sync_playwright() as playwright:
         layout(context, context.new_page(), width, 18, width == 320)
         context.close()
     cold(browser)
+    open_catalogue(browser)
     unavailable(browser)
     browser.close()
 
