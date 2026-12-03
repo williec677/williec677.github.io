@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "scope": "Unpublished review material. Local examples reproduce the identity and evidence classifications in the plan. They do not constitute a new source review.",
+  "sources": {
+    "R1": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R2": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "exact watch and bracelet. Its US list price was checked November 30, 2026 and is pending a recheck by a person using a US browser. The page’s title uses Oyster as a case designation. Its bracelet specification says Jubilee.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R3": {
+      "url": "https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex/rolex-newsroom-int/2024-04/gmt-master-ii/documents/brochures/03_gmt-master-ii_brochure_english.pdf#page=36",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "page 36 uses GMT-Master II for the family from 1982. It does not list 16710 or establish its configurations.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "R4": {
+      "url": "https://www.sothebys.com/en/buy/auction/2024/fine-watches/gmt-master-ii-coke-reference-16710-montre-bracelet",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "2024 auction lot for a circa 1995 specimen and the three bezel choices listed in the catalogue.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R5": {
+      "url": "https://www.sothebys.com/en/buy/auction/2021/important-watches-part-ii-2/pepsi-gmt-master-ii-ref-16710-stainless-steel-dual",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "documented specimen.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R6": {
+      "url": "https://www.sothebys.com/en/buy/auction/2023/fine-watches-7/gmt-master-ii-reference-16710-a-stainless-steel",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "later specimen and plain black as a listed bezel choice.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R7": {
+      "url": "https://www.sothebys.com/en/buy/auction/2026/fine-watches-pf2660/gmt-master-ii-pepsi-reference-16710-montre",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "catalogue reports the 1989 introduction and records a later movement example. The full transition dates need more evidence.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "R8": {
+      "url": "https://www.rolex.com/watches/submariner/from-tool-watch-to-icon",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "the 2003 entry pairs Submariner Date with reference 16610LV and describes the green bezel and black dial.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R9": {
+      "url": "https://www.rolex.com/en-us/watches/submariner/m126610lv-0002",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R10": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0001",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R11": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126711chnr-0002",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R12": {
+      "url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "official name and the specific Oyster configuration.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R13": {
+      "url": "https://www.rolex.com/en-us/watch-care-and-service/servicing-prices",
+      "publisher": "Rolex",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "the maker lists reference 6239 under Cosmograph.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R14": {
+      "url": "https://www.phillips.com/detail/rolex/218255",
+      "publisher": "Phillips",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "the catalogue prints Cosmograph Daytona followed by the dial nickname in the model name field and documents the specimen’s exotic dial.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "R15": {
+      "url": "https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-116610lv-submariner-hulk-a-stainless",
+      "publisher": "Sotheby’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "specimen evidence only. The official maker name still needs a maker source.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "O1": {
+      "url": "https://www.phillips.com/detail/omega/132534",
+      "publisher": "Phillips",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "identifies the transitional steel specimen and reports the 1968 to early 1969 period.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "O2": {
+      "url": "https://www.phillips.com/detail/omega/CH080221/209",
+      "publisher": "Phillips",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "The reference field prints `145.022-69`. The essay prints `145.022-69ST`, whose scope as a maker code still needs a source. The lot details report that the extract records the sale of this specimen in the Virgin Islands on August 26, 1970.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "O3": {
+      "url": "https://www.swatchgroup.com/en/services/archive/2019/speedmaster-apollo-11-50th-anniversary",
+      "publisher": "Swatch Group",
+      "read_on": "2026-12-02",
+      "reviewer": null,
+      "method": "Automated request recorded in the plan. No independent reproduction recorded.",
+      "claim": "manufacturer group context for a gold BA 145.022. Steel production bounds require their own evidence.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "O4": {
+      "url": "https://www.christies.com/en/lot/lot-5892866",
+      "publisher": "Christie’s",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "The auction catalogue reports an Omega archive extract documenting manufacture of this specimen on April 7, 1954 and its subsequent delivery to Cuba. The extract applies to the lot specimen.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release.",
+      "reproduction": {
+        "read_on": "2026-12-02",
+        "actor": "Automated implementation check",
+        "method": "Retrieved the cited address and checked for its exact reference or product code in the response.",
+        "http_status": "200",
+        "identity_marker_found": true,
+        "access_block": false
+      }
+    },
+    "C1": {
+      "url": "https://www.casio.com/us/watches/casio/product.F-91W-1/",
+      "publisher": "Casio",
+      "read_on": "2026-12-02",
+      "reviewer": null,
+      "method": "Automated request recorded in the plan. No independent reproduction recorded.",
+      "claim": "the returned page title prints `F91W-1`, while the address uses `F-91W-1`. A person using a US browser still needs to confirm the printed name. The page returned $29.95 in the December 2, 2026 automated retrieval. The example price record uses C2 for its November 30 check.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "C2": {
+      "url": "https://www.casio.com/us/watches/best-sellers/",
+      "publisher": "Casio",
+      "read_on": "2026-12-02",
+      "reviewer": null,
+      "method": "Automated request recorded in the plan. No independent reproduction recorded.",
+      "claim": "source recorded for the November 30, 2026 US list price of $29.95. A recheck by a person using a US browser is pending.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "C3": {
+      "url": "https://www.casio.com/us/watches/casio/about/f-91w/",
+      "publisher": "Casio",
+      "read_on": null,
+      "reviewer": null,
+      "method": "Automated access block recorded in the plan.",
+      "claim": "the automated request could not open this page. Use it only as a lead for a person using a US browser to confirm the exact name.",
+      "territory": "US",
+      "reuse_permission": "unknown",
+      "review_status": "blocked",
+      "next_action": "Stop automated access. Request a human US browser check."
+    },
+    "J1": {
+      "url": "/rolex-gmt-master-ii-16710-buyers-guide/",
+      "publisher": "MrTicTocTalk Journal",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "a lead for the final transition dates.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "J2": {
+      "url": "/omega-speedmaster-145-022-buyers-guide/",
+      "publisher": "MrTicTocTalk Journal",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "a lead for the later caseback markings and generation details.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "reference_from_plan",
+      "next_action": "Record a human reviewer and verify the exact claim before release."
+    },
+    "W": {
+      "url": null,
+      "publisher": "Editorial decision",
+      "read_on": null,
+      "reviewer": "Will",
+      "method": "Documented editorial decisions in section 7.",
+      "claim": "Will’s documented nickname decisions and the US lifecycle label specifically identified in section 7.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "editorial_record",
+      "next_action": "Keep the existing scope of the decision."
+    },
+    "PLAN": {
+      "url": null,
+      "publisher": "Plan assignment",
+      "read_on": null,
+      "reviewer": null,
+      "method": null,
+      "claim": "Catalogue assignments and proposed presentation policy.",
+      "territory": null,
+      "reuse_permission": "unknown",
+      "review_status": "assignment",
+      "next_action": "Use as a system assignment only."
+    }
+  }
+}

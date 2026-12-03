@@ -25,7 +25,11 @@ const server = createServer(async (request, response) => {
     const relative = (preview ? path.slice(route.length) : path.slice(1)) + (path.endsWith('/') ? 'index.html' : '');
     const file = resolve(root, relative);
     if (!file.startsWith(root + sep)) { response.writeHead(404).end(); return; }
-    const info = await stat(file);
+    const gzip = preview && relative.endsWith('.json') &&
+      /\bgzip\b/.test(request.headers['accept-encoding'] ?? '') &&
+      await stat(file + '.gz').catch(() => null);
+    const payload = gzip ? file + '.gz' : file;
+    const info = gzip || await stat(file);
     if (!info.isFile()) { response.writeHead(404).end(); return; }
     const headers = { 'Content-Type': contentTypes[extname(file)] ?? 'application/octet-stream', 'Content-Length': info.size };
     if (preview) Object.assign(headers, {
@@ -34,9 +38,11 @@ const server = createServer(async (request, response) => {
       'Cache-Control': 'no-store',
       'Referrer-Policy': 'no-referrer'
     });
+    if (preview && relative.endsWith('.json')) headers.Vary = 'Accept-Encoding';
+    if (gzip) headers['Content-Encoding'] = 'gzip';
     response.writeHead(200, headers);
     if (request.method === 'HEAD') response.end();
-    else createReadStream(file).on('error', () => response.destroy()).pipe(response);
+    else createReadStream(payload).on('error', () => response.destroy()).pipe(response);
   } catch {
     response.writeHead(404).end();
   }

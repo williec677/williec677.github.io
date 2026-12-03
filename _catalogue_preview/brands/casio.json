@@ -1,0 +1,392 @@
+{
+  "maker": "Casio",
+  "entries": [
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "casio-f91w",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Casio",
+        "source_ids": [
+          "C1"
+        ]
+      },
+      "official_name": {
+        "status": "needs_source",
+        "value": "F91W-1",
+        "source_ids": [
+          "C1",
+          "C3"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "F91W-1",
+        "source_ids": [
+          "C1"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_for_official_name",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "casio-f91w-1",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": "F91W-1",
+            "source_ids": [
+              "C1",
+              "C3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "F91W-1",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "search_variants": {
+            "status": "assigned",
+            "value": [
+              "F-91W-1"
+            ],
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "F-91W-1",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Digital display",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "C1",
+              "C2"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "C1",
+              "C2"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 2995,
+              "checked_on": "2026-11-30",
+              "configuration_id": "casio-f91w-1",
+              "source_id": "C2",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "C2"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Check both identity fields and the printed spelling on the US product page.",
+            "status": "needs_source",
+            "source_url": "https://www.casio.com/us/watches/casio/product.F-91W-1/"
+          },
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "blocked_pages": [
+    {
+      "source_url": "https://www.casio.com/robots.txt",
+      "attempted_on": "2026-12-02",
+      "reason": "The network proxy rejected the connection with HTTP 403 before Casio responded.",
+      "next_action": "Confirm permitted access to the US product pages, starting with the seeded model."
+    }
+  ],
+  "leads": [
+    {
+      "text": "CMK-100",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TC-1A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TCC-8A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TD-1A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TL-1A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "CMK100TCL-5A",
+      "journal": "/casio-cmk-100-omega-x-33-watch-news-roundup/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600RBG-1",
+      "journal": "/g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600RBG-1JR",
+      "journal": "/g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GAC-2500",
+      "journal": "/omega-seamaster-ceramic-yema-senans-gshock-2500-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GMC-2500",
+      "journal": "/omega-seamaster-ceramic-yema-senans-gshock-2500-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GMC-2500D",
+      "journal": "/omega-seamaster-ceramic-yema-senans-gshock-2500-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GW-9503KJ-2JR",
+      "journal": "/timex-atelier-marine-gmt24-m1a-gshock-mudman-earthwatch-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5900MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-6900MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DWE-5600MTM-8",
+      "journal": "/timex-marlin-california-dial-gshock-monochrome-mtm-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GDGB100-1",
+      "journal": "/robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GDGB100-1A3",
+      "journal": "/robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GDGB100-1A5",
+      "journal": "/robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW6900SP26-6",
+      "journal": "/union-glashutte-averin-date-g-shock-sneaker-politics-oyster-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GM2110HDN-8A",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GA-2100SSH-4A",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-5600SSH-4",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "DW-6900SSH-1",
+      "journal": "/g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "AE-1200WH-1AV",
+      "journal": "/same-complication-name-different-watch/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "LF-40W-1A",
+      "journal": "/paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "LF-40W-2A",
+      "journal": "/paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "LF-40W-8A",
+      "journal": "/paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GBM-2100LXB-1A2",
+      "journal": "/bell-ross-br-05-moonphase-unimatic-massena-ghost-g-shock-casioak-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GWR-B3000SC-1A",
+      "journal": "/lebois-heritage-chronograph-frosted-forest-hamilton-jazzmaster-auto-40-casio-gravitymaster-news/",
+      "status": "needs_source",
+      "reviewer": null
+    },
+    {
+      "text": "GM5600JB-9",
+      "journal": "/g-shock-j-balvin-gm5600jb-9-spinnaker-peanuts-snoopy-aqua-antics-news/",
+      "status": "needs_source",
+      "reviewer": null
+    }
+  ]
+}

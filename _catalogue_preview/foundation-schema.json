@@ -1,0 +1,198 @@
+{
+  "title": "Catalogue data foundation",
+  "schema_version": 1,
+  "type": "object",
+  "required": [
+    "schema_version",
+    "brands",
+    "models",
+    "references",
+    "configurations",
+    "price_history",
+    "ownership",
+    "images",
+    "inventory"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "brands": { "type": "array", "items": { "$ref": "#/$defs/brand" } },
+    "models": { "type": "array", "items": { "$ref": "#/$defs/model" } },
+    "references": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+    "configurations": { "type": "array", "items": { "$ref": "#/$defs/configuration" } },
+    "price_history": { "type": "array", "items": { "$ref": "#/$defs/price_record" } },
+    "ownership": { "type": "array", "items": { "$ref": "#/$defs/ownership_record" } },
+    "images": { "type": "array", "items": { "$ref": "#/$defs/image_record" } },
+    "inventory": { "type": "array", "items": { "$ref": "#/$defs/inventory_record" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9]+(?::[a-z0-9-]+)+$" },
+    "provenance": {
+      "type": "object",
+      "required": ["source_url", "verified_on", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "source_url": { "type": ["string", "null"] },
+        "verified_on": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": ["value", "source_url", "verified_on", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {},
+        "source_url": { "type": ["string", "null"] },
+        "verified_on": { "type": ["string", "null"] },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["id", "name", "name_fact"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "name_fact": { "$ref": "#/$defs/fact" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["id", "brand_id", "name", "name_fact", "production"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "brand_id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "name_fact": { "$ref": "#/$defs/fact" },
+        "production": { "$ref": "#/$defs/production" }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "id", "brand_id", "model_id", "reference_number", "reference_number_fact",
+        "aliases", "alternate_formats", "nicknames", "production"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "brand_id": { "$ref": "#/$defs/id" },
+        "model_id": { "$ref": "#/$defs/id" },
+        "reference_number": { "type": "string", "minLength": 1 },
+        "reference_number_fact": { "$ref": "#/$defs/fact" },
+        "aliases": { "type": "array", "items": { "$ref": "#/$defs/named_alias" } },
+        "alternate_formats": { "type": "array", "items": { "$ref": "#/$defs/named_alias" } },
+        "nicknames": { "type": "array", "items": { "$ref": "#/$defs/named_alias" } },
+        "production": { "$ref": "#/$defs/production" }
+      }
+    },
+    "named_alias": {
+      "type": "object",
+      "required": ["label", "source_url", "verified_on", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "source_url": { "type": ["string", "null"] },
+        "verified_on": { "type": ["string", "null"] },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    },
+    "production": {
+      "type": "object",
+      "required": ["years", "generation", "discontinued", "vintage"],
+      "additionalProperties": false,
+      "properties": {
+        "years": { "$ref": "#/$defs/fact" },
+        "generation": { "$ref": "#/$defs/fact" },
+        "discontinued": { "$ref": "#/$defs/fact" },
+        "vintage": { "$ref": "#/$defs/fact" }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "required": ["id", "brand_id", "model_id", "reference_id", "factory"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "brand_id": { "$ref": "#/$defs/id" },
+        "model_id": { "$ref": "#/$defs/id" },
+        "reference_id": { "$ref": "#/$defs/id" },
+        "factory": { "$ref": "#/$defs/factory" }
+      }
+    },
+    "factory": {
+      "type": "object",
+      "required": ["dial", "bezel", "bracelet", "strap", "case_material", "movement"],
+      "additionalProperties": false,
+      "properties": {
+        "dial": { "$ref": "#/$defs/fact" },
+        "bezel": { "$ref": "#/$defs/fact" },
+        "bracelet": { "$ref": "#/$defs/fact" },
+        "strap": { "$ref": "#/$defs/fact" },
+        "case_material": { "$ref": "#/$defs/fact" },
+        "movement": { "$ref": "#/$defs/fact" }
+      }
+    },
+    "price_record": {
+      "type": "object",
+      "required": ["id", "configuration_id", "observed_on", "amount_minor", "currency", "source_url", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "observed_on": { "type": ["string", "null"] },
+        "amount_minor": { "type": ["integer", "null"] },
+        "currency": { "type": ["string", "null"] },
+        "market": { "type": ["string", "null"] },
+        "label": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    },
+    "ownership_record": {
+      "type": "object",
+      "required": ["id", "configuration_id", "purchase_price", "condition", "service_history", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "acquired_on": { "type": ["string", "null"] },
+        "purchase_price": { "type": ["object", "null"] },
+        "condition": { "type": ["string", "null"] },
+        "service_history": { "type": "array" },
+        "notes": { "type": ["string", "null"] },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    },
+    "image_record": {
+      "type": "object",
+      "required": ["id", "configuration_id", "path", "credit", "permission", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "path": { "type": ["string", "null"] },
+        "credit": { "type": ["string", "null"] },
+        "permission": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    },
+    "inventory_record": {
+      "type": "object",
+      "required": ["id", "configuration_id", "status", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "status": { "type": ["string", "null"] },
+        "listed_on": { "type": ["string", "null"] },
+        "asking_price": { "type": ["object", "null"] },
+        "review_status": { "enum": ["unreviewed", "verified", "needs_source"] }
+      }
+    }
+  }
+}

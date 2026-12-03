@@ -17,37 +17,38 @@ sitemap: false
     <div class="wrap">
       <p class="brand">MrTicTocTalk</p>
       <h1>Watch catalogue preview</h1>
-      <p>Search by model name, number or collector nickname. Use sample information only when trying the private watch flows.</p>
     </div>
   </header>
   <main class="wrap">
-    <section aria-labelledby="search-title">
-      <h2 id="search-title">Find a watch</h2>
+    <section aria-label="Find a watch">
+      <p>Pick a brand, type a model name or number, then press Search.</p>
       <form id="search" class="search">
-        <label>Brand<select id="brand"><option value="">All brands</option><option>Omega</option><option>Rolex</option></select></label>
-        <label>Model number or name<input id="query" type="search" maxlength="120" autocomplete="off"></label>
+        <label for="brand">Brand</label>
+        <select id="brand" aria-required="true"><option value="">Choose a brand</option></select>
+        <label for="query">Model name or number</label>
+        <div class="model">
+          <input id="query" type="text" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+          <ul id="suggestions" role="listbox" aria-label="Watch suggestions" hidden></ul>
+        </div>
         <button type="submit">Search</button>
       </form>
-      <button id="clear" class="text-button" type="button">Clear search</button>
-      <button id="rollback" class="text-button" type="button" hidden>Use previous sample</button>
-      <p id="status" role="status" aria-live="polite" aria-atomic="true">Enter a model name or number to look it up.</p>
+      <p id="suggestion-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="search-links">
+        <a id="back" href="#search" hidden>Back</a>
+        <a id="clear" href="#search" hidden>Start over</a>
+      </div>
       <ul id="results" class="results" aria-label="Watch results"></ul>
+      <div class="vault-links">
+        <button id="mine" type="button" class="quiet">My Collection</button>
+        <button id="by-hand" type="button" class="quiet">Add a watch by hand</button>
+      </div>
       <section id="journal" hidden aria-labelledby="journal-title">
-        <h3 id="journal-title">Our articles</h3>
+        <h3 id="journal-title">Journal articles</h3>
         <ul id="articles"></ul>
       </section>
     </section>
-    <section aria-labelledby="add-title">
-      <h2 id="add-title">Add a Watch</h2>
-      <p>Try adding a sample watch. Entries stay in this tab and disappear when you reload.</p>
-      <div id="flow-actions" class="buttons">
-        <button id="add" type="button">Find a match</button>
-        <button id="manual" type="button">Add manually</button>
-        <button id="vintage" type="button">Try vintage identification</button>
-      </div>
-      <p id="flow-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div id="flow"></div>
-    </section>
+    <section id="vault" class="vault" aria-label="My Collection" hidden></section>
   </main>
 </body>
 </html>
