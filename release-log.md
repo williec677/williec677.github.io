@@ -1313,5 +1313,5 @@ Window checked: ~2026-12-03 8:20 AM ET through ~2026-12-03 12:27 PM ET. Publishe
 | 2026-12-03 | WatchPro RSS 403, Hourstriker feed 403 | RSS | Note |
 | 2026-12-03 | Follow ups still open: G-Shock x CLOT Dec 4 (US availability), Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 (Candaux lot 32, UJ Ref 2 lot 57), Anoma A2 T+T Dec 6, Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Baltic Stepgraph deliveries, Nivada stone dial sell through, Lebois sell through, NK0051 green/black US, Casio AMW-920 US price, Armin Strom Tribute² Palladium sell out, Neode USD, plus prior open items; new: Casio EFR-109 price on Casio US, Swatch Soaring Goat sell through | Prior | none closed |
 
-Window checked: ~2026-12-03 12:27 PM ET through ~2026-12-03 6:20 PM ET. Published: swatch-soaring-goat-suoz377-isotope-flyway-its-a-baby-casio-edifice-efr-109-news (6:25 PM ET).
+Window checked: ~2026-12-03 12:27 PM ET through ~2026-12-03 6:20 PM ET. Published: swatch-soaring-goat-suoz377-isotope-flyway-its-a-baby-casio-edifice-efr-109-news (6:15 PM ET).
 

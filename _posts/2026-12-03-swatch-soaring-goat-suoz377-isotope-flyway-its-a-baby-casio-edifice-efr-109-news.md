@@ -3,7 +3,7 @@ layout: post
 title: "Swatch Soaring Goat SUOZ377 Lands at $120 USD, Plus the Isotope Flyway It's a Baby at $1,699 USD and Casio's $135 USD Edifice EFR-109 Hits the US"
 seo_title: "Swatch Soaring Goat SUOZ377 Price and Specs, Isotope Flyway It's a Baby, Casio Edifice EFR-109 US Release"
 description: "Swatch's Year of the Goat watch, the SOARING GOAT SUOZ377 by artist Jess Yu, is on sale now for $120 USD. Plus the Isotope Flyway It's a Baby with an engraved caseback ($1,699 USD) and the slim 38 mm Casio Edifice EFR-109 now sold in the US at $135 USD."
-date: 2026-12-03 18:25:00 -0500
+date: 2026-12-03 18:15:00 -0500
 category_label: News
 cluster: news
 tags: [news, swatch, year of the goat, zodiac watch, suoz377, jess yu, isotope, flyway, la joux perret, micro brand, gift watch, casio, edifice, efr-109, affordable watches]
