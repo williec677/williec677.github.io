@@ -1,14 +1,29 @@
 import { createHash } from 'node:crypto';
-import { readFile, mkdir, writeFile, rename, copyFile } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, rename, copyFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { normalize, priceRejection, titleFor, visiblePrice } from './model.mjs';
-import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
+import { SCHEMA_VERSION, PROPOSED_SEED_LIMITS, previewPolicy } from './policy.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const schema = JSON.parse(await readFile(join(here, 'schema.json'), 'utf8'));
-export const seed = JSON.parse(await readFile(join(here, 'review.json'), 'utf8'));
+const readJson = async (...parts) => JSON.parse(await readFile(join(here, ...parts), 'utf8'));
+export const brandSources = await readJson('brand_sources.json');
+export const batches = await Promise.all((await readdir(join(here, 'brands')))
+  .filter(name => name.endsWith('.json')).sort().map(name => readJson('brands', name)));
+for (const { maker, entries } of batches) {
+  if (!Object.hasOwn(PROPOSED_SEED_LIMITS, maker) ||
+      entries.reduce((sum, entry) => sum + Math.max(1, entry.configurations.length), 0) > PROPOSED_SEED_LIMITS[maker]) {
+    throw new Error(maker + ' exceeds the proposed batch cap');
+  }
+  if (entries.some(entry => entry.maker.value !== maker)) throw new Error(maker + ' file contains another maker');
+}
+export const seed = {
+  ...await readJson('sources.json'),
+  entries: ['Rolex', 'Omega', 'Casio'].flatMap(maker => batches.find(batch => batch.maker === maker)?.entries ?? [])
+};
+
 const statuses = new Set(['verified', 'editorial_approved', 'assigned', 'unknown', 'needs_source']);
 const forbiddenImages = new Set(['rolex-submariner.webp', 'rolex-datejust.webp', 'rolex-daytona.webp', 'tissot-prx-40.webp', 'seiko-5-sports-srpd-lineup.webp']);
 const value = field => field?.value;
@@ -19,6 +34,34 @@ const approvedAliases = new Map([
   ['batman', 'rolex-126710blnr-oyster'], ['batgirl', 'rolex-126710blnr-jubilee'],
   ['coke', 'rolex-16710-red-black'], ['pepsi', 'rolex-16710-red-blue']
 ]);
+
+// The original local sample IDs retain their earlier eligibility.
+const phaseOneSamples = new Set([
+  'rolex-126710blnr-oyster', 'rolex-126710blnr-jubilee', 'rolex-16710-red-black', 'rolex-16710-red-blue',
+  'rolex-16610lv-green-bezel-black-dial', 'rolex-126610lv-oyster', 'rolex-126720vtnr-oyster',
+  'rolex-126711chnr-oyster', 'rolex-126710grnr-oyster', 'omega-st-145022-68', 'omega-st-145022-69'
+]);
+
+export function validateMakerRead(id, maker, source) {
+  const review = source.review;
+  if (review?.reviewer !== null) fail(id, 'reviewer', 'Expected a null reviewer');
+  if (review.status !== 'assigned') fail(id, 'review.status', 'Invalid evidence status');
+  let address;
+  try { address = new URL(review.source_url); } catch { fail(id, 'source_url', 'Expected an HTTPS maker address'); }
+  if (address.protocol !== 'https:' || address.username || address.password || address.port ||
+      !brandSources[maker]?.includes(address.hostname)) fail(id, 'source_url', 'Address is not on the maker allowlist');
+  for (const field of ['publisher', 'territory', 'read_on', 'method', 'evidence_text', 'next_action']) {
+    if (typeof review[field] !== 'string' || !review[field].trim()) fail(id, field, 'Expected source details');
+  }
+  const date = new Date(review.read_on + 'T00:00:00Z');
+  if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== review.read_on) fail(id, 'read_on', 'Expected a calendar date');
+  for (const field of ['official_name', 'reference_number']) {
+    if (!['assigned', 'verified'].includes(source[field]?.status) || typeof value(source[field]) !== 'string' ||
+        !value(source[field]).trim()) fail(id, field, 'Missing maker identity');
+    if (!review.evidence_text.includes(value(source[field]))) fail(id, field, 'Missing verbatim value in maker evidence');
+  }
+  return { url: review.source_url, publisher: review.publisher, read_on: review.read_on };
+}
 
 function checkFact(field, id, name, sources) {
   if (!statuses.has(field?.status) || !Array.isArray(field.source_ids)) fail(id, name, 'Invalid evidence status or source list');
@@ -62,6 +105,7 @@ export function assertPriceProjection(price, output, id, asOf) {
 }
 
 export function project(input) {
+  if (input.publication === 'public' || input.scope === 'public') fail('Catalogue', 'publication', 'Public release is disabled for this draft');
   if (input.schema_version !== SCHEMA_VERSION) fail('Catalogue', 'schema_version', 'Unsupported version');
   const ids = new Set();
   const aliases = [];
@@ -103,23 +147,39 @@ export function project(input) {
         if (alias.configuration_id !== id) fail(id, 'aliases', 'Binding must use its exact configuration');
         if (alias.status === 'editorial_approved' && approvedAliases.get(normalize(alias.value)) !== id) fail(id, 'aliases', 'Binding is not a recorded editorial decision');
       }
-      if (value(entry.publication) === 'private_only' || value(source.publication) !== 'local_sample') continue;
-      for (const field of ['official_name', 'reference_number']) {
-        if (!confirmed(source[field])) fail(id, field, 'Local sample identity requires confirmed evidence in the plan');
-      }
       const maker = value(entry.maker);
+      const review = source.review;
+      if (review?.reviewer !== null) fail(id, 'reviewer', 'Expected a null reviewer');
+      if (review.status !== undefined && !['assigned', 'needs_source'].includes(review.status)) {
+        fail(id, 'review.status', 'Invalid evidence status');
+      }
+      const makerRead = review.status === 'assigned' ? validateMakerRead(id, maker, source) : null;
+      if (makerRead && !phaseOneSamples.has(id) && id !== 'casio-f91w-1' && (source.price || source.aliases.length)) {
+        fail(id, 'review', 'New identities cannot carry price observations or nicknames');
+      }
+      if (value(entry.publication) === 'private_only' || value(source.publication) !== 'local_sample' ||
+          review.status === 'needs_source') continue;
+      if (!makerRead && !phaseOneSamples.has(id)) fail(id, 'review', 'Local sample requires a qualifying maker read');
+      for (const field of ['official_name', 'reference_number']) {
+        if (!makerRead && !confirmed(source[field])) fail(id, field, 'Local sample identity requires confirmed evidence in the plan');
+      }
       const record = {
         id, maker, official_name: value(source.official_name), reference_number: value(source.reference_number)
       };
-      if (confirmed(source.maker_product_code)) record.maker_product_code = value(source.maker_product_code);
-      if (confirmed(source.distinguishing_feature)) record.distinguishing_feature = value(source.distinguishing_feature);
+      for (const field of ['maker_product_code', 'distinguishing_feature']) {
+        if (confirmed(source[field]) || (makerRead && source[field]?.status === 'assigned' && value(source[field]))) {
+          record[field] = value(source[field]);
+        }
+      }
       if (Array.isArray(value(source.search_variants))) record.search_variants = value(source.search_variants);
-      record.historical = id.startsWith('rolex-16710-') || id.startsWith('omega-') || id.startsWith('rolex-16610lv-');
+      record.historical = phaseOneSamples.has(id) && /^(?:rolex-(?:16710|16610lv)-|omega-)/.test(id);
+      if (record.historical && previewPolicy.proposedHistoricalReferences.includes(record.reference_number)) record.reference_only = true;
       record.shard = normalize(maker).replaceAll(' ', '_');
       assertIdentity(record, labels);
       records.push(record);
       details[record.shard] ??= {};
       details[record.shard][id] = {
+        ...(makerRead ? { maker_read: makerRead } : {}),
         sources: [...new Set([...source.official_name.source_ids, ...source.reference_number.source_ids])]
           .map(key => ({ publisher: input.sources[key].publisher, url: input.sources[key].url })),
         article_paths: value(entry.article_paths) ?? []
@@ -139,7 +199,10 @@ export function project(input) {
     assertNicknameFree(article.path, 'link text', article.title, labels);
     if (!/^\/[a-z0-9-]+\/$/.test(article.path)) fail(article.path, 'url', 'Expected a local article path');
   }
-  return { index: { records, aliases, articles }, details };
+  const collections = Object.fromEntries(input.entries.flatMap(entry => entry.configurations
+    .map(config => [value(config.id), value(entry.family) ?? value(entry.official_name) ?? value(entry.maker)])));
+  return { index: { records, aliases, articles }, details, collections };
+
 }
 
 const KB = 1024;
@@ -154,24 +217,72 @@ export function verifyBudget(category, data, name) {
   return size;
 }
 
+const encode = object => Buffer.from(JSON.stringify(object) + '\n');
+function fits(category, object) {
+  const size = bytes(encode(object));
+  const [raw, compressed] = budgets[category];
+  return size.bytes <= raw * KB && size.gzip_bytes <= compressed * KB;
+}
+
+function byCollection(records, collections) {
+  const groups = new Map();
+  for (const record of records) {
+    const name = collections[record.id];
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(record);
+  }
+  return [...groups.values()];
+}
+
 export async function compile(output, input = seed) {
   const compiled = project(input);
   await mkdir(output, { recursive: true });
   const sizes = {};
-  async function release(version, index, details) {
+  async function release(version, catalogue) {
+    const { index, details, collections } = catalogue;
     const files = {};
     async function put(name, object, category) {
-      const data = Buffer.from(JSON.stringify(object) + '\n');
+      const data = encode(object);
       const path = 'releases/' + version + '/' + name;
       const size = verifyBudget(category, data, path);
       await mkdir(dirname(join(output, path)), { recursive: true });
       await writeFile(join(output, path), data);
       files[name] = { path, sha256: digest(data), ...size };
       sizes[path] = size;
+      return name;
     }
-    await put('index.json', index, 'index');
-    for (const [maker, shard] of Object.entries(details)) await put(maker + '.json', shard, 'shard');
-    return { schema_version: SCHEMA_VERSION, catalog_version: version, files };
+    const brands = [];
+    const routing = new Map();
+    for (const [maker, shard] of Object.entries(details)) {
+      const records = index.records.filter(record => record.shard === maker);
+      const selectDetails = group => Object.fromEntries(group.map(record => [record.id, shard[record.id]]));
+      const detailGroups = fits('shard', shard) ? [records] : byCollection(records, collections);
+      for (const [part, group] of detailGroups.entries()) {
+        const name = maker + (part ? '_' + part : '') + '.json';
+        await put(name, selectDetails(group), 'shard');
+        for (const record of group) routing.set(record.id, name.slice(0, -5));
+      }
+      const selectIndex = group => {
+        const ids = new Set(group.map(record => record.id));
+        const references = new Set(group.map(record => record.reference_number));
+        return {
+          records: group.map(record => ({ ...record, shard: routing.get(record.id) })),
+          aliases: index.aliases.filter(alias => ids.has(alias.configuration_id)),
+          articles: index.articles.filter(article => article.references.some(ref => references.has(ref)))
+        };
+      };
+      const groups = fits('index', selectIndex(records)) ? [records] : byCollection(records, collections);
+      const indexes = [];
+      for (const [part, group] of groups.entries()) {
+        indexes.push(await put('index_' + maker + (part ? '_' + part : '') + '.json', selectIndex(group), 'index'));
+      }
+      brands.push({ name: records[0].maker, indexes });
+    }
+    brands.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    const full = { ...index, records: index.records.map(record => ({ ...record, shard: routing.get(record.id) })) };
+    const all_brands = previewPolicy.proposedAllBrandsWhenWithinBudget && fits('index', full);
+    if (all_brands) await put('index.json', full, 'index');
+    return { schema_version: SCHEMA_VERSION, catalog_version: version, files, brands, all_brands };
   }
   const version = 'sample-' + digest(Buffer.from(JSON.stringify(compiled))).slice(0, 16);
   let prior = null;
@@ -181,9 +292,9 @@ export async function compile(output, input = seed) {
     if (error.code !== 'ENOENT') throw error;
   }
   const previous = prior?.catalog_version === version ? prior.previous
-    : prior ? { schema_version: prior.schema_version, catalog_version: prior.catalog_version, files: prior.files }
-      : await release('sample-0', { records: [], aliases: [], articles: [] }, {});
-  const current = await release(version, compiled.index, compiled.details);
+    : prior ? { schema_version: prior.schema_version, catalog_version: prior.catalog_version, files: prior.files, brands: prior.brands, all_brands: prior.all_brands }
+      : await release('sample-0', { index: { records: [], aliases: [], articles: [] }, details: {}, collections: {} });
+  const current = await release(version, compiled);
   const parts = [];
   for (const name of ['model.mjs', 'policy.mjs', 'app.mjs']) {
     const data = await readFile(join(here, name));
@@ -199,8 +310,12 @@ export async function compile(output, input = seed) {
 
   const source = await readFile(join(here, 'index.html'), 'utf8');
   if (!source.startsWith('---\npublished: false\nsitemap: false\n---\n')) fail('Preview page', 'front matter', 'Missing unpublished gate');
-  await writeFile(join(output, 'index.html'), source.split('---\n').slice(2).join('---\n'));
-  await copyFile(join(here, 'preview.css'), join(output, 'preview.css'));
+  const page = source.split('---\n').slice(2).join('---\n');
+  await writeFile(join(output, 'index.html'), page);
+  sizes['index.html'] = bytes(Buffer.from(page));
+  const css = await readFile(join(here, 'preview.css'));
+  await writeFile(join(output, 'preview.css'), css);
+  sizes['preview.css'] = bytes(css);
   const manifest = Buffer.from(JSON.stringify({
     ...current, publication: 'local_sample', published_at: '2026-12-02T00:00:00Z', previous, policy: previewPolicy
   }) + '\n');

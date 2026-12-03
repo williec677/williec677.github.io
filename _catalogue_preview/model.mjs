@@ -1,4 +1,4 @@
-import { PROPOSED_PRICE_FRESHNESS_DAYS } from './policy.mjs';
+import { PROPOSED_PRICE_FRESHNESS_DAYS, PROPOSED_AMBIGUOUS_CHOICE_LIMIT } from './policy.mjs';
 
 export const normalize = value => String(value ?? '').normalize('NFD')
   .replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -33,10 +33,10 @@ export function findWatches(index, brand, query, options = {}) {
     (!brandKey || normalize(record.maker) === brandKey) &&
     (!explicit || normalize(record.maker) === explicit));
   const finish = (records, mode, alias = null) => ({ records, mode, alias });
-  if (!key) return finish(scope, 'browse');
+  if (!key) return finish(scope.filter(record => !record.reference_only), 'browse');
 
-  const code = scope.filter(record => record.maker_product_code && compact(record.maker_product_code) === compact(key));
-  if (code.length) return finish(code, 'exact');
+  const code = scope.filter(record => !record.reference_only && record.maker_product_code && compact(record.maker_product_code) === compact(key));
+  if (explicit && code.length === 1) return finish(code, 'exact');
 
   const alias = index.aliases.find(binding => compact(binding.label) === compact(key));
   if (alias) return finish(scope.filter(record => record.id === alias.configuration_id), 'exact', alias.label);
@@ -46,19 +46,62 @@ export function findWatches(index, brand, query, options = {}) {
   if (references.length) {
     const ambiguousHistory = references.length > 1 && references.every(record => record.historical);
     if (ambiguousHistory && options.ambiguousHistoricalQueries !== 'choices') return finish([], 'ambiguous');
-    return finish(references, references.length > 1 ? 'choices' : 'exact');
+    return finish(references.slice(0, PROPOSED_AMBIGUOUS_CHOICE_LIMIT), references.length > 1 ? 'choices' : 'exact');
   }
+
+  if (code.length) return finish(code.slice(0, PROPOSED_AMBIGUOUS_CHOICE_LIMIT), code.length > 1 ? 'choices' : 'exact');
 
   if (/^(?:[a-z]{1,3} )?\d{3,}(?: ?[a-z0-9]+)*$/.test(key)) return finish([], 'none');
 
   const terms = key.split(' ');
-  const text = record => normalize([record.maker, record.official_name, record.reference_number, record.distinguishing_feature].join(' '));
-  const matches = scope.filter(record => terms.every(term => text(record).includes(term)));
+  const text = record => normalize(titleFor(record));
+  const matches = scope.filter(record => !record.reference_only && terms.every(term => text(record).includes(term)));
   if (matches.length) return finish(matches, 'browse');
 
   if (terms.length !== 1 || key.length <= 4) return finish([], 'none');
-  const suggestions = scope.filter(record => text(record).split(' ').some(word => distance(key, word) === 1));
+  const suggestions = scope.filter(record => !record.reference_only && text(record).split(' ').some(word => distance(key, word) === 1));
   return finish(suggestions.slice(0, 3), suggestions.length ? 'suggestions' : 'none');
+}
+
+export const WATCH_MESSAGES = {
+  empty: 'Please pick a brand or type a model first.',
+  none: 'We could not find that watch yet. Try a shorter name, or the number printed on the watch papers.',
+  choices: 'Which one do you mean?'
+};
+
+export const watchCount = count => 'We found ' + count + (count === 1 ? ' watch.' : ' watches.');
+export const nicknameNote = alias => 'Matched your search for ' + alias;
+
+export function searchWatches(index, brand, query, selection, policy) {
+  if (!brand && !query.trim()) return { records: [], mode: 'empty' };
+  if (selection) {
+    const record = index.records.find(candidate => candidate.id === selection.record.id);
+    if (record && (!brand || record.maker === brand)) return { records: [record], mode: 'exact', alias: selection.alias };
+  }
+  const result = findWatches(index, brand, query, policy);
+  return result.mode === 'suggestions' || !result.records.length ? { records: [], mode: 'none' } : result;
+}
+
+export function suggestWatches(index, brand, query, policy) {
+  const key = compact(query);
+  if (!key) return [];
+  const exact = findWatches(index, brand, query, policy);
+  const hits = new Map();
+  const add = (record, alias = null) => {
+    if (record && !hits.has(record.id)) hits.set(record.id, { record, alias });
+  };
+  if (exact.mode !== 'suggestions') exact.records.forEach(record => add(record, exact.alias));
+  const scope = index.records.filter(record => !brand || record.maker === brand);
+  for (const binding of index.aliases) {
+    if (compact(binding.label).startsWith(key)) add(scope.find(record => record.id === binding.configuration_id), binding.label);
+  }
+  for (const record of scope) {
+    const fields = record.reference_only ? [record.reference_number]
+      : [record.reference_number, record.maker_product_code, record.official_name, titleFor(record)];
+    if (fields.some(field => compact(field).startsWith(key))) add(record);
+  }
+  if (exact.mode === 'suggestions') exact.records.forEach(record => add(record));
+  return [...hits.values()].slice(0, 8);
 }
 
 const DAY = 86400000;

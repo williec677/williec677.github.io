@@ -1,0 +1,879 @@
+{
+  "maker": "Omega",
+  "entries": [
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "omega-st-145022",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Omega",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "family": {
+        "status": "needs_source",
+        "value": "Speedmaster Professional",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "source_model_name": {
+        "status": "verified",
+        "value": "Speedmaster",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Speedmaster",
+        "source_ids": [
+          "O1",
+          "O2",
+          "O3"
+        ]
+      },
+      "reference_number": {
+        "status": "needs_source",
+        "value": "ST 145.022",
+        "source_ids": [
+          "O1",
+          "O2"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_parent_reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [
+          "/omega-speedmaster-145-022-buyers-guide/"
+        ],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "generations": [
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "145022-transitional",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": {
+              "start": 1968,
+              "end": 1969,
+              "end_precision": "early"
+            },
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Documented steel 68 configuration",
+            "source_ids": [
+              "O1"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "145022-69-variants",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Archive extract reports sale of one specimen in the Virgin Islands on August 26, 1970",
+            "source_ids": [
+              "O2"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "145022-later-variants",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "observed_evidence": {
+            "status": "needs_source",
+            "value": "71, 74, 76 and 78 markings are research leads",
+            "source_ids": [
+              "J2"
+            ]
+          }
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-68",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Speedmaster",
+            "source_ids": [
+              "O1",
+              "O3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "ST 145.022-68",
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "ST 145.022-68",
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "assigned",
+            "value": "vintage",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": {
+              "start": 1968,
+              "end": 1969,
+              "end_precision": "early"
+            },
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "O1"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-69",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Speedmaster",
+            "source_ids": [
+              "O2",
+              "O3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "145.022-69",
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "145.022-69",
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "alternate_product_code": {
+            "status": "needs_source",
+            "value": "145.022-69ST",
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "assigned",
+            "value": "vintage",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "verified",
+            "value": {
+              "specimen_sale": {
+                "date": "1970-08-26",
+                "place": "Virgin Islands"
+              }
+            },
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "O2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-71",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-71",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-74",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-74",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-76",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-76",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-st-145022-78",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "reference_number": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "needs_source",
+            "value": "ST 145.022-78",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "vintage",
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "J2"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": {
+        "status": "assigned",
+        "value": "omega-2576",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "specimen",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Omega",
+        "source_ids": [
+          "O4"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Seamaster",
+        "source_ids": [
+          "O4"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "2576",
+        "source_ids": [
+          "O4"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "review_queue",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "omega-2576-white-gold-specimen",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Seamaster",
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "2576",
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "case_material": {
+            "status": "verified",
+            "value": "18K white gold",
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "specimen_production": {
+            "status": "verified",
+            "value": {
+              "date": "1954-04-07",
+              "scope": "This specimen only"
+            },
+            "source_ids": [
+              "O4"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          },
+          "aliases": [],
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Review the archive extract at specimen scope before display."
+          }
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "next_action": "Keep this specimen separate from unidentified private watches."
+      }
+    }
+  ],
+  "blocked_pages": [],
+  "leads": []
+}

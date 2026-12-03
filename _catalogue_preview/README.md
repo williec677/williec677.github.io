@@ -1,27 +1,26 @@
 # Local catalogue preview
 
-This folder is excluded from the production build. The preview page also declares `published: false` and `sitemap: false`. The local server serves the preview only on loopback and provides no shared preview.
-
-## Run locally
-
-Build the site with the same Pages builder used by the pull request checks. Pass the resulting site directory to the loopback server.
+Build the site with the Pages builder, then pass that output to the preview server.
 
 ```sh
 node _catalogue_preview/serve.mjs /path/to/built/site
 ```
 
-Open `http://127.0.0.1:4173/_preview/catalogue/`. Use synthetic notes, purchases and dates. The preview retains them in memory for the life of the tab. It leaves the live Vault, storage key, backups and exports alone.
+Open `http://127.0.0.1:4173/_preview/catalogue/`. Use synthetic notes, purchases and dates. The preview holds them in memory and clears them on reload.
 
-Run the offline fixtures with:
+## Evidence
+
+Brand files contain source records and the review queue. The shared register in `sources.json` preserves the original sources. Each new eligible identity needs a null reviewer, a date, an exact maker address on the allowlist and a short page excerpt with both literal identity fields. Record an automated read as an assigned evidence observation with a `source read` flag in the review sheet. A held observation uses `needs_source` and the review sheet label `needs check`. Human review is still pending. Existing eligible records from Phase One retain their earlier preview status. The preview shows those records with their original source links.
+
+Generate the review sheets or run the offline fixtures with:
 
 ```sh
-node --test _tools/tests/*.test.cjs _catalogue_preview/catalogue.test.mjs
+node _catalogue_preview/tools/review-sheets.mjs
+node --test _tools/tests/*.test.cjs _catalogue_preview/*.test.mjs
 ```
 
-## Evidence and release
+The maintenance reader accepts a brand and one or more HTTPS page addresses from its allowlist. It consults robots.txt, waits between requests and stops on an access error or restriction. It prints text for a local evidence review. After a stop, record the address, date and reason in the brand file. Keep the reader outside the build and CI.
 
-The source file retains the evidence classifications in the supplied plan for local examples only. A cited classification in those examples does not record a new human source review. The review queue retains the missing reviewer and read details and the recorded access block for C3. The compiler rejects public release. It emits only eligible sample identities, approved exact alias bindings and narrow source details. Price observations, owner entries, unapproved alias choices and uncleared images remain out of the projection.
+## Preview release
 
-The compiler checks payload budgets, writes the selected release and its rollback files, then replaces the manifest. The browser checks the selected schema version, bytes and hashes before using a payload. The starting rollback is an empty sample. Later local compilations into the same directory retain the prior sample and its manifest references.
-
-The proposed freshness limit lives in the preview policy. Pending choices about seed limits, ambiguous historical searches, reviewers and design are left unset. Price display and shared preview are off.
+The compiler emits a manifest, search indexes and detail shards under the local preview route. It verifies payload sizes and replaces the manifest last. The browser checks file sizes and hashes. The previous local release supports fallback when a catalogue file fails to load. An unsupported schema leaves manual entry available. The compiler blocks public release. The loopback server retains the unpublished headers and the production build excludes the preview.

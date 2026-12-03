@@ -1,4 +1,6 @@
-import { findWatches, normalize, placeholderFor, titleFor, visiblePrice } from './model.mjs';
+import {
+  findWatches, nicknameNote, normalize, placeholderFor, searchWatches, suggestWatches, titleFor, watchCount, WATCH_MESSAGES
+} from './model.mjs';
 import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
 
 const byId = id => document.getElementById(id);
@@ -20,7 +22,6 @@ function transfer(load) {
     else pending.push(start);
   });
 }
-let selectedRelease;
 let manifestRequest;
 let searchSequence = 0;
 
@@ -50,13 +51,48 @@ async function readPayload(release, key) {
   return request;
 }
 
-async function getIndex() {
-  const info = await manifest();
-  if (info.publication !== 'local_sample') throw new Error('Preview unavailable');
-  byId('rollback').hidden = info.previous?.schema_version !== SCHEMA_VERSION;
-  const release = selectedRelease ?? info;
-  return { index: await readPayload(release, 'index.json'), policy: info.policy, release };
+const brand = byId('brand');
+const query = byId('query');
+const list = byId('suggestions');
+const suggestionStatus = byId('suggestion-status');
+const status = byId('status');
+const results = byId('results');
+const startOver = byId('clear');
+const manualLink = byId('no-match-manual');
+
+function checkRelease(info) {
+  if (info.publication !== 'local_sample' || info.schema_version !== SCHEMA_VERSION) throw new Error('Preview unavailable');
 }
+
+async function getIndex(brandName = '') {
+  const info = await manifest();
+  checkRelease(info);
+  const files = brandName ? info.brands.find(item => item.name === brandName)?.indexes ?? []
+    : info.all_brands ? ['index.json'] : info.brands.flatMap(item => item.indexes);
+  let release = info;
+  let parts;
+  try {
+    parts = await Promise.all(files.map(key => readPayload(release, key)));
+  } catch (error) {
+    if (!info.previous || info.previous.publication === 'public' || !info.previous.files['index.json']) throw error;
+    release = info.previous;
+    parts = [await readPayload(release, 'index.json')];
+  }
+  const index = {
+    records: parts.flatMap(part => part.records).filter(record => !brandName || record.maker === brandName)
+      .sort((a, b) => titleFor(a).localeCompare(titleFor(b), 'en')),
+    aliases: parts.flatMap(part => part.aliases),
+    articles: [...new Map(parts.flatMap(part => part.articles).map(article => [article.path, article])).values()]
+  };
+  return { index, release };
+}
+
+const brandsReady = manifest().then(info => {
+  checkRelease(info);
+  brand.options[0].textContent = info.all_brands ? 'All brands' : 'Choose a brand';
+  brand.append(...info.brands.map(item => make('option', item.name)));
+  return info.all_brands;
+}).catch(() => null);
 
 function button(label, action, type = 'button') {
   const control = make('button', label);
@@ -65,63 +101,45 @@ function button(label, action, type = 'button') {
   return control;
 }
 
-function resultCard(record, alias, release, choose, heading = 'h3') {
+function sourceLink(text, url) {
+  const link = make('a', text);
+  link.href = url;
+  link.rel = 'noreferrer';
+  return link;
+}
+
+function resultCard(record, alias, detail, choose, heading = 'h3') {
   const title = titleFor(record);
   const card = make('li');
-  const placeholder = make('div', placeholderFor(record));
+  const placeholder = make('div', 'MrTicTocTalk');
   placeholder.className = 'placeholder';
   placeholder.setAttribute('role', 'img');
   placeholder.setAttribute('aria-label', placeholderFor(record));
-  card.append(make(heading, title), placeholder);
-  if (alias) card.append(make('p', 'Matched your search for ' + alias + '.'));
-  if (record.historical) card.append(make('p', 'Historical reference evidence'));
-  const price = visiblePrice(record.price, record.id, new Date().toISOString().slice(0, 10), previewPolicy.priceDisplay);
-  if (price) {
-    const amount = new Intl.NumberFormat('en-US', { style: 'currency', currency: price.currency }).format(price.amount_minor / 100);
-    card.append(make('p', price.label + ' ' + amount + '. Checked on ' + price.checked_on + '.'));
-  }
+  card.append(make(heading, title));
+  if (record.distinguishing_feature) card.append(make('p', record.distinguishing_feature));
+  if (alias) card.append(make('p', nicknameNote(alias)));
+  if (record.historical) card.append(make('p', 'Older model, no longer sold'));
+  card.append(placeholder);
   if (choose) {
     card.append(button('Choose ' + title, () => choose(record)));
-    return card;
+  } else if (detail?.maker_read) {
+    const { url, read_on } = detail.maker_read;
+    const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(read_on));
+    card.append(make('p', "Checked against the maker's own page on " + date), sourceLink("View the maker's page", url));
+  } else if (detail) {
+    card.append(make('p', 'Sources from the original preview.'));
+    for (const source of detail.sources.filter(item => item.url?.startsWith('https://'))) {
+      card.append(sourceLink('View source at ' + source.publisher, source.url));
+    }
   }
-  const details = make('div');
-  details.className = 'detail';
-  details.hidden = true;
-  const control = button('View sources for ' + title, async () => {
-    if (!details.hidden) {
-      details.hidden = true;
-      control.setAttribute('aria-expanded', 'false');
-      return;
-    }
-    details.hidden = false;
-    details.textContent = 'Loading sources.';
-    control.setAttribute('aria-expanded', 'true');
-    control.disabled = true;
-    try {
-      const shard = await readPayload(release, record.shard + '.json');
-      const links = shard[record.id]?.sources ?? [];
-      details.replaceChildren(...links.filter(source => /^https:\/\//.test(source.url)).map(source => {
-        const link = make('a', 'View source for ' + title + ' at ' + source.publisher);
-        link.href = source.url;
-        link.rel = 'noreferrer';
-        return link;
-      }));
-      if (!details.childNodes.length) details.textContent = 'Source details are not available.';
-    } catch {
-      details.textContent = 'Source details are not available.';
-    } finally {
-      control.disabled = false;
-    }
-  });
-  control.setAttribute('aria-expanded', 'false');
-  card.append(control, details);
   return card;
 }
 
-function countMessage(result) {
-  if (result.mode === 'ambiguous') return 'Enter a more specific reference or collector nickname.';
-  if (result.mode === 'suggestions') return 'No exact matches. Here are possible leads.';
-  return result.records.length + (result.records.length === 1 ? ' watch found.' : ' watches found.');
+async function cards(result, release) {
+  const names = [...new Set(result.records.map(record => record.shard))];
+  const shards = await Promise.all(names.map(async name => [name, await readPayload(release, name + '.json')]));
+  const details = new Map(shards);
+  return result.records.map(record => resultCard(record, result.alias, details.get(record.shard)?.[record.id]));
 }
 
 function displayArticles(index, result, query) {
@@ -142,42 +160,145 @@ function displayArticles(index, result, query) {
   return articles.length;
 }
 
+let suggestions = [];
+let active = -1;
+let suggestionSequence = 0;
+let chosen;
+
+function setActive(index) {
+  active = index;
+  Array.from(list.children).forEach((row, position) => row.setAttribute('aria-selected', String(position === active)));
+  if (active < 0) query.removeAttribute('aria-activedescendant');
+  else {
+    const row = list.children[active];
+    query.setAttribute('aria-activedescendant', row.id);
+    row.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function closeSuggestions() {
+  suggestionSequence++;
+  suggestions = [];
+  list.replaceChildren();
+  list.hidden = true;
+  query.setAttribute('aria-expanded', 'false');
+  setActive(-1);
+  suggestionStatus.textContent = '';
+}
+
+function chooseSuggestion(item) {
+  chosen = item;
+  query.value = titleFor(item.record);
+  closeSuggestions();
+  suggestionStatus.textContent = query.value + '. Ready to search.';
+}
+
+async function updateSuggestions() {
+  closeSuggestions();
+  const sequence = suggestionSequence;
+  const text = query.value;
+  if (!text.trim()) return;
+  try {
+    const allBrands = await brandsReady;
+    if (allBrands === null || (!allBrands && !brand.value) || sequence !== suggestionSequence) return;
+    const { index } = await getIndex(brand.value);
+    if (sequence !== suggestionSequence) return;
+    suggestions = suggestWatches(index, brand.value, text, previewPolicy);
+    for (const [position, item] of suggestions.entries()) {
+      const row = make('li');
+      row.id = 'suggestion-' + position;
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', 'false');
+      row.append(make('span', titleFor(item.record)));
+      if (item.alias) row.append(make('span', nicknameNote(item.alias)));
+      row.addEventListener('pointerdown', event => event.preventDefault());
+      row.addEventListener('click', () => chooseSuggestion(item));
+      list.append(row);
+    }
+    list.hidden = !suggestions.length;
+    query.setAttribute('aria-expanded', String(!list.hidden));
+    suggestionStatus.textContent = suggestions.length + (suggestions.length === 1 ? ' suggestion.' : ' suggestions.');
+  } catch {
+    if (sequence === suggestionSequence) closeSuggestions();
+  }
+}
+
+query.addEventListener('input', () => { chosen = undefined; updateSuggestions(); });
+query.addEventListener('blur', closeSuggestions);
+brand.addEventListener('change', () => { chosen = undefined; closeSuggestions(); });
+query.addEventListener('keydown', event => {
+  if (event.isComposing) return;
+  if (event.key === 'Escape') { closeSuggestions(); return; }
+  if (event.key === 'Enter' && active >= 0) {
+    event.preventDefault();
+    chooseSuggestion(suggestions[active]);
+  } else if (['ArrowDown', 'ArrowUp'].includes(event.key) && suggestions.length) {
+    event.preventDefault();
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    const next = active < 0 ? (step > 0 ? 0 : suggestions.length - 1) : active + step;
+    setActive(Math.max(0, Math.min(suggestions.length - 1, next)));
+  }
+});
+
+function clearResults() {
+  results.replaceChildren();
+  byId('articles').replaceChildren();
+  byId('journal').hidden = true;
+  manualLink.hidden = true;
+}
+
 async function search() {
   const sequence = ++searchSequence;
-  const query = byId('query').value;
-  const brand = byId('brand').value;
-  byId('status').textContent = 'Looking up watches.';
+  closeSuggestions();
+  clearResults();
+  startOver.hidden = !previewPolicy.proposedStartOver;
+  const text = query.value;
+  const maker = brand.value;
+  const selection = chosen;
+  if (!maker && !text.trim()) { status.textContent = WATCH_MESSAGES.empty; return; }
+  status.textContent = 'Looking up watches.';
   try {
-    const { index, policy, release } = await getIndex();
+    const allBrands = await brandsReady;
     if (sequence !== searchSequence) return;
-    const result = findWatches(index, brand, query, policy);
-    byId('results').replaceChildren(...result.records.map(record => resultCard(record, result.alias, release)));
-    const articles = displayArticles(index, result, query);
-    byId('status').textContent = countMessage(result) + (articles ? ' ' + articles + (articles === 1 ? ' article found.' : ' articles found.') : '');
+    if (allBrands === false && !maker) { status.textContent = 'Please pick a brand.'; return; }
+    const { index, release } = await getIndex(maker);
+    const result = searchWatches(index, maker, text, selection, previewPolicy);
+    const items = await cards(result, release);
+    if (sequence !== searchSequence) return;
+    results.replaceChildren(...items);
+    displayArticles(index, result, text);
+    manualLink.hidden = Boolean(items.length);
+    if (!items.length) status.textContent = WATCH_MESSAGES.none;
+    else {
+      const count = watchCount(items.length);
+      const announcement = make('span', ' First result ' + titleFor(result.records[0]) + '.');
+      announcement.className = 'sr-only';
+      status.replaceChildren();
+      if (result.mode === 'choices') status.append(make('span', WATCH_MESSAGES.choices + ' '));
+      status.append(make('span', count), announcement);
+    }
   } catch {
     if (sequence !== searchSequence) return;
-    byId('results').replaceChildren();
-    byId('journal').hidden = true;
-    byId('status').textContent = 'This catalogue version is unavailable. You can still add a sample manually.';
+    manualLink.hidden = false;
+    status.textContent = 'This catalogue version is unavailable. You can still add a sample manually.';
   }
 }
 
 byId('search').addEventListener('submit', event => { event.preventDefault(); search(); });
-byId('clear').addEventListener('click', () => {
+startOver.addEventListener('click', event => {
+  event.preventDefault();
   searchSequence++;
+  chosen = undefined;
   byId('search').reset();
-  byId('results').replaceChildren();
-  byId('journal').hidden = true;
-  byId('status').textContent = 'Search cleared.';
-  byId('query').focus();
+  clearResults();
+  closeSuggestions();
+  startOver.hidden = true;
+  status.textContent = '';
+  brand.focus();
 });
-byId('rollback').addEventListener('click', async () => {
-  try {
-    selectedRelease = (await manifest()).previous;
-    await search();
-  } catch {
-    byId('status').textContent = 'The previous sample is unavailable.';
-  }
+manualLink.addEventListener('click', event => {
+  event.preventDefault();
+  start('manual');
 });
 
 let selection;
@@ -264,16 +385,16 @@ function openLookup(vintage) {
     remember();
     flowStatus.textContent = 'Looking for sample matches.';
     try {
-      const { index, policy, release } = await getIndex();
+      const { index } = await getIndex();
       if (token !== flowSequence || active !== attempt) return;
-      const result = findWatches(index, draft.maker, draft.query, policy);
+      const result = findWatches(index, draft.maker, draft.query, previewPolicy);
       const eligible = result.mode === 'exact' || result.mode === 'choices';
-      results.replaceChildren(...result.records.map(record => resultCard(record, result.alias, release, eligible ? match => {
+      results.replaceChildren(...result.records.map(record => resultCard(record, result.alias, null, eligible ? match => {
         selection = match;
         draft.reference = match.reference_number;
         openEdit();
       } : null, 'h4')));
-      flowStatus.textContent = countMessage(result);
+      flowStatus.textContent = result.mode === 'suggestions' ? 'Here are possible leads.' : watchCount(result.records.length);
       if (vintage && result.records.length) flowStatus.textContent += eligible
         ? ' The visible reference or approved nickname matches. Compare the details. A match does not confirm originality.'
         : ' These are possible leads only. Compare the visible details. A match does not confirm originality.';

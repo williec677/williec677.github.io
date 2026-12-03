@@ -1,0 +1,196 @@
+{
+  "maker": "Casio",
+  "entries": [
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "casio-f91w",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Casio",
+        "source_ids": [
+          "C1"
+        ]
+      },
+      "official_name": {
+        "status": "needs_source",
+        "value": "F91W-1",
+        "source_ids": [
+          "C1",
+          "C3"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "F91W-1",
+        "source_ids": [
+          "C1"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_for_official_name",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "casio-f91w-1",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": "F91W-1",
+            "source_ids": [
+              "C1",
+              "C3"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "F91W-1",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "search_variants": {
+            "status": "assigned",
+            "value": [
+              "F-91W-1"
+            ],
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "F-91W-1",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Digital display",
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "C1",
+              "C2"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "C1",
+              "C2"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "C1"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 2995,
+              "checked_on": "2026-11-30",
+              "configuration_id": "casio-f91w-1",
+              "source_id": "C2",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "C2"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Resolve the held identity, configuration or publication approval before release."
+          },
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "blocked_pages": [],
+  "leads": []
+}

@@ -1,0 +1,1698 @@
+{
+  "maker": "Rolex",
+  "entries": [
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126710blnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "family": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126710BLNR",
+        "source_ids": [
+          "R1",
+          "R2"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [
+          "/rolex-gmt-master-ii-16710-buyers-guide/"
+        ],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126710blnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126710BLNR",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126710blnr-0003",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "bracelet": {
+            "status": "verified",
+            "value": "Oyster",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Blue and black ceramic",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Black",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "movement": {
+            "status": "verified",
+            "value": "3285",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "case_diameter_mm": {
+            "status": "verified",
+            "value": 40,
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 1180000,
+              "checked_on": "2026-11-30",
+              "configuration_id": "rolex-126710blnr-oyster",
+              "source_id": "R1",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "R1"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Batman",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-126710blnr-oyster"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "Oyster bracelet",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126710blnr-jubilee",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126710BLNR",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126710blnr-0002",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "bracelet": {
+            "status": "verified",
+            "value": "Jubilee",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Blue and black ceramic",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Black",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "movement": {
+            "status": "verified",
+            "value": "3285",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "case_diameter_mm": {
+            "status": "verified",
+            "value": 40,
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "lifecycle": {
+            "status": "verified",
+            "value": "current",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "market": {
+            "status": "verified",
+            "value": "US",
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "price": {
+            "status": "needs_source",
+            "value": {
+              "type": "maker_list_price",
+              "market": "US",
+              "currency": "USD",
+              "amount_minor": 1200000,
+              "checked_on": "2026-11-30",
+              "configuration_id": "rolex-126710blnr-jubilee",
+              "source_id": "R2",
+              "us_browser_review": null,
+              "second_review": null
+            },
+            "source_ids": [
+              "R2"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Batgirl",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-126710blnr-jubilee"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "Jubilee bracelet",
+            "source_ids": [
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-16710",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "family": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "16710",
+        "source_ids": [
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_verified_identity_only",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "article_paths": {
+        "status": "assigned",
+        "value": [
+          "/rolex-gmt-master-ii-16710-buyers-guide/"
+        ],
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "generations": [
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "16710-introduction",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": {
+              "start": 1989,
+              "end": null
+            },
+            "source_ids": [
+              "R7"
+            ]
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Catalogue reports introduction in 1989",
+            "source_ids": [
+              "R7"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "16710-earlier-and-middle-samples",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": {
+              "sample_years": [
+                1995,
+                2002
+              ],
+              "precision": "circa"
+            },
+            "source_ids": [
+              "R4",
+              "R5"
+            ]
+          }
+        },
+        {
+          "period_id": {
+            "status": "assigned",
+            "value": "16710-final-transition",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "proposed_years": {
+            "status": "needs_source",
+            "value": {
+              "start": 2007,
+              "end": 2008
+            },
+            "source_ids": [
+              "J1"
+            ]
+          },
+          "observed_evidence": {
+            "status": "verified",
+            "value": "Catalogue documents a circa 2006 specimen and a separate later movement example",
+            "source_ids": [
+              "R6",
+              "R7"
+            ]
+          }
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16710-red-black",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16710",
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "maker_product_code": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Red and black",
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "discontinued",
+            "source_ids": []
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "verified",
+            "value": {
+              "specimen_year": 1995,
+              "precision": "circa"
+            },
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R4"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Coke",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-16710-red-black"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "red and black bezel",
+            "source_ids": [
+              "R4"
+            ]
+          }
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16710-red-blue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16710",
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "maker_product_code": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Red and blue",
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "discontinued",
+            "source_ids": []
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "verified",
+            "value": {
+              "specimen_year": 2002,
+              "precision": "circa"
+            },
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R5"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "editorial_approved",
+              "value": "Pepsi",
+              "source_ids": [
+                "W"
+              ],
+              "configuration_id": "rolex-16710-red-blue"
+            }
+          ],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "red and blue bezel",
+            "source_ids": [
+              "R5"
+            ]
+          }
+        },
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16710-black",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16710",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          },
+          "maker_product_code": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bracelet": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "bezel": {
+            "status": "verified",
+            "value": "Plain black option",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          },
+          "dial": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "movement": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "case_diameter_mm": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "lifecycle": {
+            "status": "needs_source",
+            "value": "discontinued",
+            "source_ids": []
+          },
+          "market": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "production_coverage": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": [
+              "R6"
+            ]
+          },
+          "price": {
+            "status": "unknown",
+            "value": null,
+            "source_ids": []
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the documented bezel option before any preview display.",
+            "status": "needs_source"
+          },
+          "aliases": [],
+          "distinguishing_feature": {
+            "status": "verified",
+            "value": "plain black bezel listed in the catalogue",
+            "source_ids": [
+              "R4",
+              "R6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-116610lv",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R15"
+        ]
+      },
+      "official_name": {
+        "status": "needs_source",
+        "value": null,
+        "source_ids": []
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "116610LV",
+        "source_ids": [
+          "R15"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "held_for_official_name",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-116610lv-green-bezel-green-dial",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "116610LV",
+            "source_ids": [
+              "R15"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Obtain a Rolex page that prints the official name and reference together.",
+            "status": "needs_source"
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Hulk",
+              "source_ids": [
+                "W",
+                "R15"
+              ],
+              "configuration_id": "rolex-116610lv-green-bezel-green-dial"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-16610lv",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R8"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Submariner Date",
+        "source_ids": [
+          "R8"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "16610LV",
+        "source_ids": [
+          "R8"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-16610lv-green-bezel-black-dial",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Submariner Date",
+            "source_ids": [
+              "R8"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "16610LV",
+            "source_ids": [
+              "R8"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Kermit",
+              "source_ids": [
+                "W",
+                "R8"
+              ],
+              "configuration_id": "rolex-16610lv-green-bezel-black-dial"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126610lv",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R9"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Submariner Date",
+        "source_ids": [
+          "R9"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126610LV",
+        "source_ids": [
+          "R9"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126610lv-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Submariner Date",
+            "source_ids": [
+              "R9"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126610LV",
+            "source_ids": [
+              "R9"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126610lv-0002",
+            "source_ids": [
+              "R9"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Starbucks",
+              "source_ids": [
+                "W",
+                "R9"
+              ],
+              "configuration_id": "rolex-126610lv-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126720vtnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R10"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R10"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126720VTNR",
+        "source_ids": [
+          "R10"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126720vtnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R10"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126720VTNR",
+            "source_ids": [
+              "R10"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126720vtnr-0001",
+            "source_ids": [
+              "R10"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Sprite",
+              "source_ids": [
+                "W",
+                "R10"
+              ],
+              "configuration_id": "rolex-126720vtnr-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126711chnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R11"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R11"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126711CHNR",
+        "source_ids": [
+          "R11"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126711chnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R11"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126711CHNR",
+            "source_ids": [
+              "R11"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126711chnr-0002",
+            "source_ids": [
+              "R11"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Root Beer",
+              "source_ids": [
+                "W",
+                "R11"
+              ],
+              "configuration_id": "rolex-126711chnr-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126710grnr",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R12"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R12"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126710GRNR",
+        "source_ids": [
+          "R12"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-126710grnr-oyster",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "GMT-Master II",
+            "source_ids": [
+              "R12"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "126710GRNR",
+            "source_ids": [
+              "R12"
+            ]
+          },
+          "maker_product_code": {
+            "status": "verified",
+            "value": "m126710grnr-0004",
+            "source_ids": [
+              "R12"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "local_sample",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Confirm the source review and obtain release approval."
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Bruce Wayne",
+              "source_ids": [
+                "W",
+                "R12"
+              ],
+              "configuration_id": "rolex-126710grnr-oyster"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": {
+        "status": "assigned",
+        "value": 1,
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "id": {
+        "status": "assigned",
+        "value": "rolex-6239",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R13"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "Cosmograph",
+        "source_ids": [
+          "R13"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "6239",
+        "source_ids": [
+          "R13"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "seed_after_approval",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "review": {
+        "reviewer": null,
+        "next_action": "Confirm cited evidence and obtain approval before release."
+      },
+      "configurations": [
+        {
+          "id": {
+            "status": "assigned",
+            "value": "rolex-6239-exotic-dial",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "official_name": {
+            "status": "verified",
+            "value": "Cosmograph",
+            "source_ids": [
+              "R13"
+            ]
+          },
+          "reference_number": {
+            "status": "verified",
+            "value": "6239",
+            "source_ids": [
+              "R13"
+            ]
+          },
+          "dial": {
+            "status": "verified",
+            "value": "Exotic dial on the documented specimen",
+            "source_ids": [
+              "R14"
+            ]
+          },
+          "publication": {
+            "status": "assigned",
+            "value": "review_queue",
+            "source_ids": [
+              "PLAN"
+            ]
+          },
+          "review": {
+            "reviewer": null,
+            "next_action": "Hold at seed after approval while Will decides the proper title.",
+            "status": "needs_source"
+          },
+          "aliases": [
+            {
+              "status": "needs_source",
+              "value": "Paul Newman",
+              "source_ids": [
+                "R14"
+              ],
+              "configuration_id": "rolex-6239-exotic-dial"
+            }
+          ],
+          "image": {
+            "status": "needs_source",
+            "value": null,
+            "source_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "id": {
+        "status": "assigned",
+        "value": "rolex-126710blro",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "entry_type": {
+        "status": "assigned",
+        "value": "reference",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "maker": {
+        "status": "verified",
+        "value": "Rolex",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "official_name": {
+        "status": "verified",
+        "value": "GMT-Master II",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "reference_number": {
+        "status": "verified",
+        "value": "126710BLRO",
+        "source_ids": [
+          "R3"
+        ]
+      },
+      "lifecycle": {
+        "status": "editorial_approved",
+        "value": "US discontinued",
+        "source_ids": [
+          "W"
+        ]
+      },
+      "publication": {
+        "status": "assigned",
+        "value": "review_queue",
+        "source_ids": [
+          "PLAN"
+        ]
+      },
+      "configurations": [],
+      "review": {
+        "reviewer": null,
+        "next_action": "Keep current US prices off. Obtain exact configuration and discontinuation evidence."
+      }
+    }
+  ],
+  "blocked_pages": [
+    {
+      "source_url": "https://www.rolex.com/robots.txt",
+      "attempted_on": "2026-12-02",
+      "reason": "The network proxy rejected the connection with HTTP 403 before Rolex responded.",
+      "next_action": "Check access through the approved environment before attempting the US catalogue."
+    }
+  ],
+  "leads": []
+}
