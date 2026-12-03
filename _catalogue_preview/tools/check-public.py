@@ -106,7 +106,8 @@ def check(browser, width):
         page.locator("#query").press("Enter")
         expect(page.locator("#status")).to_have_text(f"We found {count} watches.")
         cards = page.locator("#results .find-card")
-        expect(cards).to_have_count(count)
+        expect(cards).to_have_count(min(count, 50))  # the page shows at most 50 cards and says so
+        if count > 50: expect(page.locator("#results > li.hint")).to_have_text("Showing the first 50. Type more of the name or number to narrow it down.")
         assert all(all(w in t for w in words) for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
         shot(f"{n}-{name}")
 
