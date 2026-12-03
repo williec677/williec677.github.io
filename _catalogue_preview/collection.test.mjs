@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { backupText, dollarsToCents, FORMAT, KEY, migrate, needsBackup, openCollection, titleOf, UNIDENTIFIED } from './collection-store.mjs';
+
+function memory(seed = {}) {
+  const data = new Map(Object.entries(seed));
+  let full = false;
+  return {
+    data, fill: value => { full = value; },
+    getItem: key => data.has(key) ? data.get(key) : null,
+    setItem: (key, value) => { if (full) throw new Error('QuotaExceededError'); data.set(key, String(value)); },
+    removeItem: key => data.delete(key)
+  };
+}
+const catalogueWatch = { catalogue_id: 'Christopher Ward:C01-40AMP2-S00K0-B1', brand: 'Christopher Ward', model: 'C1 Moonglow',
+  reference: 'C01-40AMP2-S00K0-B1', era: 'unknown', source: 'catalogue' };
+
+test('a catalogue watch saves with no optional details and survives a reload', () => {
+  const storage = memory();
+  const state = openCollection(storage).add(catalogueWatch);
+  assert.equal(state.watches.length, 1);
+  const reloaded = openCollection(storage).load();
+  assert.equal(reloaded.watches[0].catalogue_id, catalogueWatch.catalogue_id);
+  assert.equal(titleOf(reloaded.watches[0]), 'Christopher Ward C1 Moonglow C01-40AMP2-S00K0-B1');
+  assert.equal(JSON.parse(storage.getItem(KEY)).format, FORMAT);
+});
+
+test('modern, vintage and unidentified watches can all be saved by hand', () => {
+  const box = openCollection(memory());
+  box.add({ brand: 'Seiko', model: 'SKX007', era: 'modern' });
+  box.add({ brand: 'Omega', model: 'Seamaster', reference: '', era: 'vintage', notes: 'From my grandfather' });
+  const state = box.add({ brand: 'Not sure', model: '', reference: 'Not sure' });
+  assert.deepEqual(state.watches.map(titleOf), ['Seiko SKX007', 'Omega Seamaster', UNIDENTIFIED]);
+  assert.deepEqual(state.watches.map(w => w.era), ['modern', 'vintage', 'unknown']);
+  assert.equal(state.watches[2].brand, '');
+  assert.equal(state.watches[2].reference, '');
+});
+
+test('edit and delete change only the chosen watch, and a backup is kept of the earlier copy', () => {
+  const storage = memory();
+  const box = openCollection(storage);
+  box.add(catalogueWatch);
+  const [first, second] = box.add({ brand: 'Tudor', model: 'Black Bay' }).watches;
+  const edited = box.update({ ...second, condition: 'Very good', purchase: dollarsToCents('$3,200.50') });
+  assert.equal(edited.watches[1].condition, 'Very good');
+  assert.equal(edited.watches[1].purchase, 320050);
+  assert.equal(edited.watches[0].catalogue_id, first.catalogue_id);
+  const removed = box.remove(first.id);
+  assert.deepEqual(removed.watches.map(w => w.model), ['Black Bay']);
+  assert.equal(JSON.parse(storage.getItem(KEY + ':previous')).watches.length, 2);
+  assert.throws(() => box.update({ ...first, notes: 'gone' }), /no longer in your collection/);
+});
+
+test('export and restore round trip, and restore never deletes or overwrites what is already saved', () => {
+  const box = openCollection(memory());
+  box.add(catalogueWatch);
+  const state = box.add({ brand: 'Rolex', model: 'Datejust', era: 'vintage', purchase: 150000 });
+  const backup = backupText(state);
+  const fresh = openCollection(memory());
+  const restored = fresh.restore(backup);
+  assert.equal(restored.added, 2);
+  assert.deepEqual(restored.state.watches, state.watches);
+  fresh.update({ ...restored.state.watches[0], notes: 'Changed after restore' });
+  const again = fresh.restore(backup);
+  assert.equal(again.added, 0);
+  assert.equal(again.kept, 2);
+  assert.equal(again.state.watches[0].notes, 'Changed after restore');
+  assert.throws(() => fresh.restore('not json'), /not a My Collection backup/);
+  assert.equal(fresh.load().watches.length, 2);
+});
+
+test('Collector Vault records migrate with every original field kept, and the Vault copy is untouched', () => {
+  const vault = { version: 2, revision: 'r1', watches: [
+    { id: 'older', brand: '', model: 'My vintage diver', legacyName: 'My vintage diver', purchase: 10005, valuation: null,
+      services: [], legacyExpenses: 501 },
+    { id: 'abc', brand: 'Omega', model: 'Speedmaster', reference: '311.30.42.30.01.005', purchaseDate: '2020-05-01',
+      purchase: 500000, valuation: 650000, condition: 'Good', boxPapers: 'Yes', notes: 'Birthday',
+      services: [{ date: '2024-01-02', cost: 60000, description: 'Full service', nextDate: '' }] }
+  ] };
+  const raw = JSON.stringify(vault);
+  const storage = memory({ 'mrtictoctalk:/collector-vault/:v2': raw });
+  const box = openCollection(storage);
+  const loaded = box.load();
+  assert.equal(loaded.watches.length, 2);
+  assert.equal(loaded.watches[0].model, 'My vintage diver');
+  assert.equal(loaded.watches[1].estimate, 650000);
+  assert.deepEqual(loaded.watches[1].vault.services, vault.watches[1].services);
+  box.add({ brand: 'Casio', model: 'F-91W' });
+  assert.equal(openCollection(storage).load().watches.length, 3);
+  assert.equal(storage.getItem('mrtictoctalk:/collector-vault/:v2'), raw);
+  const fromBackup = migrate({ format: 'mrtictoctalk.collector-vault', version: 2, watches: vault.watches });
+  assert.equal(fromBackup.watches[1].vault.notes, 'Birthday');
+});
+
+test('unreadable, newer or blocked storage is never overwritten', () => {
+  const broken = memory({ [KEY]: '{oops' });
+  const box = openCollection(broken);
+  assert.throws(() => box.load(), /left exactly as it was/);
+  assert.throws(() => box.add(catalogueWatch), /left exactly as it was/);
+  assert.equal(broken.getItem(KEY), '{oops');
+  const future = JSON.stringify({ format: FORMAT, version: 99, watches: [] });
+  const newer = memory({ [KEY]: future });
+  assert.throws(() => openCollection(newer).add(catalogueWatch), /newer version/);
+  assert.equal(newer.getItem(KEY), future);
+  const full = memory();
+  const kept = openCollection(full);
+  kept.add(catalogueWatch);
+  const before = full.getItem(KEY);
+  full.fill(true);
+  assert.throws(() => kept.add({ brand: 'Seiko', model: 'Alpinist' }), /not saved. Nothing was lost/);
+  assert.equal(full.getItem(KEY), before);
+});
+
+test('backup reminders appear until a recent backup exists', () => {
+  const box = openCollection(memory());
+  const state = box.add(catalogueWatch);
+  assert.equal(needsBackup(state), true);
+  const backed = box.markBackedUp('2026-12-03');
+  assert.equal(needsBackup(backed, '2026-12-20'), false);
+  assert.equal(needsBackup(backed, '2027-01-10'), true);
+  assert.equal(needsBackup({ watches: [] }), false);
+});
+
+test('collection code sends nothing over the network and uses the site colours and sizes', async () => {
+  for (const name of ['collection-store.mjs', 'collection.mjs']) {
+    const code = await readFile(new URL('./' + name, import.meta.url), 'utf8');
+    assert.doesNotMatch(code, /\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|indexedDB)\b/, name);
+    assert.doesNotMatch(code, /https?:\/\//, name);
+  }
+  const css = await readFile(new URL('./preview.css', import.meta.url), 'utf8');
+  for (const colour of ['#171C20', '#C5AD84', '#F4EEE3']) assert.ok(css.includes(colour), colour);
+  assert.match(css, /font: 112\.5%/);
+  for (const [, size] of css.matchAll(/\.vault[^{]*\{[^}]*min-height: (\d+)px/g)) assert.ok(Number(size) >= 48, size);
+  const html = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="mine"/);
+  assert.match(html, /id="by-hand"/);
+  const ui = await readFile(new URL('./collection.mjs', import.meta.url), 'utf8');
+  assert.match(ui, /Clearing browser data or using private browsing erases it/);
+  assert.match(ui, /<details>|make\('details'\)/);
+  assert.match(ui, /'Not sure'/);
+  assert.match(ui, /'Skip'/);
+});

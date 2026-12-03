@@ -381,6 +381,19 @@ export async function compile(output, input = seed, makerData = makerDatabase) {
     gzip_bytes: parts.reduce((sum, part) => sum + bytes(part).gzip_bytes, 0)
   };
   if (sizes['script total'].bytes > 30 * KB || sizes['script total'].gzip_bytes > 12 * KB) fail('Catalogue scripts', 'bytes', 'Combined scripts exceed budget');
+  // My Collection scripts load only after a collection button is pressed, so they have their own budget.
+  const later = [];
+  for (const name of ['collection-store.mjs', 'collection.mjs']) {
+    const data = await readFile(join(here, name));
+    later.push(data);
+    sizes[name] = verifyBudget('script', data, name);
+    await copyFile(join(here, name), join(output, name));
+  }
+  sizes['collection script total'] = {
+    bytes: later.reduce((sum, part) => sum + part.length, 0),
+    gzip_bytes: later.reduce((sum, part) => sum + bytes(part).gzip_bytes, 0)
+  };
+  if (sizes['collection script total'].bytes > 30 * KB || sizes['collection script total'].gzip_bytes > 12 * KB) fail('Collection scripts', 'bytes', 'Combined scripts exceed budget');
 
   const source = await readFile(join(here, 'index.html'), 'utf8');
   if (!source.startsWith('---\npublished: false\nsitemap: false\n---\n')) fail('Preview page', 'front matter', 'Missing unpublished gate');

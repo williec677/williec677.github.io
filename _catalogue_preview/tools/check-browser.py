@@ -163,10 +163,11 @@ def layout(context, page, width, font, keyboard):
     query.press("Enter")
     live_status(page, session, "#status", "Which one do you mean?")
     expect(page.locator("#results h3")).to_have_count(2)
-    expect(page.get_by_text("Older model, no longer sold")).to_have_count(2)
     expect(page.get_by_role("heading", name="Journal articles")).to_be_visible()
+    expect(page.get_by_role("button", name="Not sure, save what I know")).to_have_count(1)
     page.get_by_role("button", name=re.compile("Choose Rolex GMT-Master II 16710")).first.click()
     expect(page.locator("#results h3")).to_have_count(1)
+    expect(page.get_by_text("Older model, no longer sold")).to_have_count(1)
     query.fill("Kermit")
     query.press("Enter")
     expected = "We could not find that watch yet. Try a shorter name, or the number printed on the watch papers."
@@ -345,6 +346,90 @@ def maker_identities(browser):
     page.close()
 
 
+def collection(browser, width):
+    """My Collection: two taps to save, reload, edit, delete, by-hand entry, backup and restore."""
+    context = browser.new_context(viewport={"width": width, "height": 844}, has_touch=True, accept_downloads=True,
+                                  reduced_motion="reduce")
+    page = context.new_page()
+    requests = []
+    errors = []
+    page.on("request", lambda request: requests.append((request.method, request.url, request.post_data)))
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(URL)
+    expect(page.locator("#mine")).to_have_text("My Collection (0)")
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").fill("126710BLNR")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_contain_text("We found 2 watches in 2 versions.")
+    page.get_by_role("button", name=re.compile("^Choose .*Oyster bracelet")).tap()
+    add = page.get_by_role("button", name="Add to My Collection")
+    expect(add).to_have_count(1)
+    add.tap()
+    save = page.get_by_role("button", name="Save", exact=True)
+    expect(save).to_be_focused()
+    expect(page.locator(".vault-panel details")).not_to_have_attribute("open", "")
+    save.tap()
+    expect(page.locator(".vault-done")).to_contain_text("Saved to My Collection. You have 1 watch.")
+    expect(page.locator(".vault-note")).to_contain_text("Clearing browser data")
+    expect(page.locator("#mine")).to_have_text("My Collection (1)")
+    page.reload()
+    expect(page.locator("#mine")).to_have_text("My Collection (1)")
+
+    page.locator("#by-hand").tap()
+    expect(page.get_by_role("heading", name="Add a watch by hand")).to_be_focused()
+    page.get_by_role("button", name="Save", exact=True).tap()
+    expect(page.locator(".vault-done")).to_contain_text("You have 2 watches.")
+    page.locator("#by-hand").tap()
+    page.locator("#vault").get_by_label("Brand").fill("Omega")
+    page.locator("#vault").get_by_label("Model or name").fill("Seamaster")
+    page.get_by_text("Add optional details").tap()
+    page.locator("#vault").get_by_label("Age of the watch").select_option("vintage")
+    page.locator("#vault").get_by_label("Notes").fill(SECRET)
+    page.get_by_role("button", name="Save", exact=True).tap()
+    expect(page.locator(".vault-done")).to_contain_text("You have 3 watches.")
+
+    page.locator("#mine").tap()
+    expect(page.get_by_role("heading", name="My Collection")).to_be_focused()
+    cards = page.locator(".vault-list > li")
+    expect(cards).to_have_count(3)
+    expect(cards.nth(1).locator("h3")).to_have_text("Unidentified watch")
+    expect(cards.nth(2)).to_contain_text("Vintage")
+    cards.nth(1).get_by_role("button", name="Edit").tap()
+    page.locator("#vault").get_by_label("Model or name").fill("Pocket watch from grandpa")
+    page.get_by_role("button", name="Save changes").tap()
+    expect(page.locator("#vault [role=status]").first).to_have_text("Changes saved.")
+    expect(cards.nth(1).locator("h3")).to_have_text("Pocket watch from grandpa")
+
+    with page.expect_download() as info:
+        page.get_by_role("button", name="Download a backup").tap()
+    backup = Path(tempfile.mkdtemp()) / "backup.json"
+    info.value.save_as(backup)
+    assert json.loads(backup.read_text())["format"] == "mrtictoctalk.my-collection"
+    cards.nth(0).get_by_role("button", name="Delete").tap()
+    page.get_by_role("button", name="Yes, delete").tap()
+    expect(cards).to_have_count(2)
+    with page.expect_file_chooser() as chooser:
+        page.get_by_role("button", name="Restore from a backup").tap()
+    chooser.value.set_files(str(backup))
+    expect(page.locator("#vault [role=status]").first).to_contain_text("Restored 1 watch. 2 already here were kept")
+    expect(cards).to_have_count(3)
+
+    sizes = page.evaluate("""() => [...document.querySelectorAll('#vault button, #vault input, #vault select, .vault-links button')]
+      .filter(element => element.offsetParent).map(element => {
+        const rect = element.getBoundingClientRect();
+        return [rect.width, rect.height, parseFloat(getComputedStyle(element).fontSize)];
+      })""")
+    assert sizes and all(w >= 48 and h >= 48 and f >= 18 for w, h, f in sizes), sizes
+    assert page.evaluate("document.documentElement.scrollWidth") == width
+    assert all(SECRET not in (url + (body or "")) for _, url, body in requests)
+    assert all(urlsplit(url).hostname == "127.0.0.1" for _, url, _ in requests if url.startswith("http"))
+    assert context.cookies() == []
+    assert not errors, errors
+    context.close()
+    print(f"PASS My Collection at {width}px: two-tap save, reload, by-hand, vintage, unidentified, edit, delete, "
+          f"backup and restore, minimum target {min(min(w, h) for w, h, _ in sizes):.0f}px", flush=True)
+
+
 def unavailable(browser):
     for version, publication in [(100, "local_sample"), (1, "public")]:
         page = browser.new_page()
@@ -361,7 +446,7 @@ def unavailable(browser):
 
 
 with sync_playwright() as playwright:
-    executable = shutil.which("chromium")
+    executable = shutil.which("chromium") or shutil.which("google-chrome")
     browser = playwright.chromium.launch(executable_path=executable)
     for width in (320, 390, 768, 1280):
         context = browser.new_context(viewport={"width": width, "height": 820}, has_touch=width == 390,
@@ -372,6 +457,8 @@ with sync_playwright() as playwright:
     open_catalogue(browser)
     maker_identities(browser)
     unavailable(browser)
+    for width in (320, 390):
+        collection(browser, width)
     browser.close()
 
     with tempfile.TemporaryDirectory() as directory:

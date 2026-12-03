@@ -78,6 +78,21 @@ a:hover { color: var(--accent); }
 .results a, #articles a, .search-links a { display: flex; align-items: center; min-width: 48px; min-height: 48px; padding-block: .3rem; }
 #status:empty { margin: 0; }
 .results:empty { display: none; }
+button.quiet { background: var(--card); }
+button.quiet:hover { background: var(--subtle); }
+.vault-links, .vault-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.vault-links button, .vault-actions button { flex: 1 1 12rem; min-height: 56px; }
+.vault-panel { display: grid; gap: .6rem; padding-top: .6rem; border-top: 2px solid var(--gold); }
+.vault-form, .vault-form details { display: grid; gap: .7rem; }
+.vault-form .field { display: grid; gap: .25rem; }
+.vault-form input, .vault-form select { min-height: 56px; }
+.vault-form textarea { min-height: 6rem; }
+.vault-form summary { display: flex; align-items: center; min-height: 56px; cursor: pointer; font-weight: 650; font-family: var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+.vault-title, .vault-done { font-weight: 700; }
+.vault-note { padding: .75rem; border: 2px solid var(--gold); background: var(--card); }
+.hint { margin: 0; color: var(--muted); }
+.vault-status:empty { display: none; }
+#vault h2 { margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }

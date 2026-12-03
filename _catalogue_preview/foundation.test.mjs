@@ -206,17 +206,19 @@ test('Omega seamaster groups every match into all 12 families', () => {
   assert.equal(CHOICE_PAGE_SIZE, 20);
 });
 
-test('Christopher Ward C1 grouping uses the full 48 matches, not the first 20', () => {
+test('Christopher Ward C1 grouping uses every exact C1 match and never a C12 watch', () => {
+  // Before the exact identifier fix this search returned 48 watches: 20 C1 and 28 C12.
   const limited = matchOpen(importedEntries('Christopher Ward'), 'C1', 20);
   const all = matchOpen(importedEntries('Christopher Ward'), 'C1');
   assert.equal(limited.records.length, 20);
-  assert.equal(all.records.length, 48);
-  assert.equal(all.total, 48);
-  assert.equal(nextSelection(limited.records).groups.length, 10);
+  assert.equal(all.records.length, 20);
+  assert.equal(all.total, 20);
+  assert.ok(all.records.every(record => record.reference_number.startsWith('C01-')));
   const fork = nextSelection(all.records);
   assert.equal(fork.step, 'model');
-  assert.equal(fork.groups.length, 17);
-  assert.equal(fork.groups.reduce((sum, group) => sum + group.records.length, 0), 48);
+  assert.equal(fork.groups.length, 10);
+  assert.ok(fork.groups.every(group => group.label.startsWith('C1 ')));
+  assert.equal(fork.groups.reduce((sum, group) => sum + group.records.length, 0), 20);
   assert.equal(selectionCount(fork.step, all.records.length, fork.groups.length),
-    'We found 48 watches in 17 models.');
+    'We found 20 watches in 10 models.');
 });

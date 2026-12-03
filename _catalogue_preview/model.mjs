@@ -3,6 +3,14 @@ import { PROPOSED_PRICE_FRESHNESS_DAYS, PROPOSED_AMBIGUOUS_CHOICE_LIMIT } from '
 export const normalize = value => String(value ?? '').normalize('NFD')
   .replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const compact = value => normalize(value).replaceAll(' ', '');
+const digit = char => char >= '0' && char <= '9';
+// An identifier prefix may stop only where letters change to digits or back, so C1 never reaches C12.
+export const identifierPrefix = (value, key) => value.startsWith(key) &&
+  (value.length === key.length || digit(value[key.length]) !== digit(key.at(-1)));
+// Only a term with a digit is an identifier. Plain words keep matching as before.
+const startsAs = (value, key) => /\d/.test(key) ? identifierPrefix(value, key) : value.startsWith(key);
+export const hasTerm = (text, term) => /\d/.test(term)
+  ? text.split(' ').some(word => identifierPrefix(word, term)) : text.includes(term);
 
 export function titleFor(record) {
   const name = record.official_name;
@@ -58,7 +66,7 @@ export function findWatches(index, brand, query, options = {}) {
 
   const terms = key.split(' ');
   const text = record => normalize(titleFor(record));
-  const matches = scope.filter(record => !record.reference_only && terms.every(term => text(record).includes(term)));
+  const matches = scope.filter(record => !record.reference_only && terms.every(term => hasTerm(text(record), term)));
   if (matches.length) return finish(matches, 'browse');
 
   if (terms.length !== 1 || key.length <= 4) return finish([], 'none');
@@ -147,7 +155,7 @@ export function suggestWatches(index, brand, query, policy) {
   for (const record of scope) {
     const fields = record.reference_only ? [record.reference_number]
       : [record.reference_number, record.maker_product_code, record.official_name, titleFor(record)];
-    if (fields.some(field => compact(field).startsWith(key))) add(record);
+    if (fields.some(field => startsAs(compact(field), key))) add(record);
   }
   if (['browse', 'suggestions'].includes(exact.mode)) exact.records.forEach(record => add(record));
   return [...hits.values()].slice(0, 8);
@@ -182,7 +190,7 @@ export function matchOpen(entries, query, limit = Number.POSITIVE_INFINITY) {
       if (direct && references[0] !== key) continue;
       exactCount++;
       if (exact.length < PROPOSED_AMBIGUOUS_CHOICE_LIMIT) exact.push(record);
-    } else if (references.some(ref => ref.startsWith(key)) || words.every(word => text.includes(word))) {
+    } else if (references.some(ref => startsAs(ref, key)) || words.every(word => hasTerm(text, word))) {
       total++;
       if (matches.length < cap) matches.push(record);
     }

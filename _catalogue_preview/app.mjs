@@ -1,5 +1,5 @@
 import {
-  CHOICE_PAGE_SIZE, matchOpen, nicknameNote, normalize, nextSelection, openEntries, placeholderFor,
+  CHOICE_PAGE_SIZE, matchOpen, modelLabel, nicknameNote, normalize, nextSelection, openEntries, placeholderFor,
   searchWatches, selectionCount, suggestWatches, titleFor, WATCH_MESSAGES
 } from './model.mjs';
 import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
@@ -58,6 +58,17 @@ const suggestionStatus = byId('suggestion-status');
 const status = byId('status');
 const results = byId('results');
 const startOver = byId('clear');
+const mine = byId('mine');
+const vaultHost = byId('vault');
+// My Collection code loads only when it is used. It never sends collection data anywhere.
+const vault = () => import('./collection.mjs');
+const brandNames = () => [...brand.options].slice(1).map(option => option.value);
+const keep = (host, item) => vault().then(module => module.addPanel(host, item));
+try { mine.textContent = 'My Collection (' + (JSON.parse(localStorage.getItem('mrtictoctalk:my-collection'))?.watches?.length ?? 0) + ')'; } catch {}
+mine.onclick = () => vault().then(module => module.showCollection(vaultHost, brandNames()));
+byId('by-hand').onclick = () => vault().then(module => module.manualPanel(vaultHost, brandNames(), { brand: brand.value }));
+const owned = record => ({ catalogue_id: record.id, brand: record.maker, model: modelLabel(record),
+  reference: record.reference_number, era: record.historical ? 'vintage' : 'unknown', source: 'catalogue' });
 
 function checkRelease(info) {
   if (info.publication !== 'local_sample' || info.schema_version !== SCHEMA_VERSION) throw new Error('Preview unavailable');
@@ -136,7 +147,7 @@ function resultCard(record, alias, detail) {
   if (alias) card.append(make('p', nicknameNote(alias)));
   if (record.historical) card.append(make('p', 'Older model, no longer sold'));
   if (record.evidence) card.append(make('p', record.evidence));
-  card.append(placeholder);
+  card.append(placeholder, button('Add to My Collection', () => keep(card, owned(record))));
   if (detail?.maker_read) {
     const { url, read_on } = detail.maker_read;
     const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(read_on));
@@ -302,6 +313,12 @@ function paintChoices(result, fork, release, index, text, sequence, visible) {
       total: group.records.length
     }, release, index, text, sequence);
   })));
+  const unsure = make('li');
+  const first = result.records[0];
+  unsure.append(make('p', 'Not sure which one?'), button('Not sure, save what I know', () => keep(unsure, {
+    brand: first.maker, model: fork.step === 'model' ? text.trim() : modelLabel(first),
+    reference: fork.step === 'configuration' ? first.reference_number : '', source: 'manual'
+  })));
   if (shown < fork.groups.length) {
     const more = make('li');
     more.append(button('Show more', () => {
@@ -309,6 +326,7 @@ function paintChoices(result, fork, release, index, text, sequence, visible) {
     }));
     results.append(more);
   }
+  results.append(unsure);
   displayArticles(index, result, text);
   const count = selectionCount(fork.step, result.records.length, fork.groups.length)
     + (shown < fork.groups.length ? ' Showing ' + shown + '.' : '');
@@ -330,7 +348,13 @@ async function renderMatches(result, release, index, text, sequence) {
   const items = result.records.map(record => resultCard(record, result.alias, details.get(record.shard)?.[record.id]));
   results.replaceChildren(...items);
   displayArticles(index, result, text);
-  if (!items.length) status.textContent = WATCH_MESSAGES.none;
+  if (!items.length) {
+    status.textContent = WATCH_MESSAGES.none;
+    const hand = make('li');
+    hand.append(button('Add it by hand', () => vault().then(module =>
+      module.manualPanel(vaultHost, brandNames(), { brand: brand.value, model: text.trim() }))));
+    results.append(hand);
+  }
   else announce('', selectionCount('result', result.records.length), items[0] ? titleFor(result.records[0]) : '');
 }
 

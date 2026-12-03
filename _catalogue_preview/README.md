@@ -68,3 +68,23 @@ python3 _catalogue_preview/tools/import-maker-identities.py _catalogue_preview/o
 ```
 
 The CSV needs brand, model name, reference, source URL and read date columns. The importer keeps identity fields only, counts duplicate brand and reference pairs, and records the supplied maker read date with no human reviewer. Run the offline fixtures again after importing. The loopback catalogue prefers maker identities over duplicate open records while preserving the original preview seeds. Matching modern Christopher Ward band variants share one result. Each original reference still finds that result. The importer does not confirm manufacturer facts or enable publication.
+
+## My Collection
+
+After a watch is identified, tap Add to My Collection, then Save. Optional details (age, date, price paid, own estimate, condition, box and papers, next service, notes) stay folded away and can be skipped. Choice steps offer Not sure, save what I know. Add a watch by hand covers vintage, partial and unidentified watches; every field may be left blank or set to Not sure.
+
+The collection is stored only in this browser under `mrtictoctalk:my-collection`, with one earlier copy under `mrtictoctalk:my-collection:previous`. There is no account and nothing is sent over the network. Watches already in the site's Collector Vault (`mrtictoctalk:/collector-vault/:v2`) appear on first open and are copied on the first save; the Vault copy is never changed. Unreadable or newer saved data is left untouched and the page refuses to write over it. Download a backup saves a JSON file; Restore from a backup only adds watches and keeps the ones already saved. Collector Vault backups can be restored too. The page reminds people that clearing browser data erases the collection.
+
+`collection-store.mjs` and `collection.mjs` load only when a collection button is pressed, so they have their own script budget and do not slow the first search.
+
+## Database validation
+
+```sh
+node _catalogue_preview/tools/validate-database.mjs
+```
+
+This audits all 41,249 searchable records and writes `reports/database-validation.md` and `reports/questionable-records.csv`. It never deletes, merges or verifies a record.
+
+## Exact identifiers
+
+A search term with a digit must match a whole identifier, or stop where letters change to digits or back. C1 finds C1 watches and never C12 watches; 126710 still finds 126710BLNR.
