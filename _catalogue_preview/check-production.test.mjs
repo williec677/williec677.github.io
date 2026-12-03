@@ -103,7 +103,7 @@ test('unrelated pull requests are not limited: a news post, a page edit, the nav
     site: async (siteDir, write) => {
       await write(siteDir, 'news/new-post/index.html', html('New post'));
       await write(siteDir, 'about/index.html', html('About, changed'));
-      await write(siteDir, 'index.html', '<p>No nav any more</p>\n');
+      await write(siteDir, 'index.html', html('Home, changed'));
       await write(siteDir, 'assets/site.css', 'body{color:red}\n');
       await write(siteDir, 'search.json', [{ url: '/', title: 'Home' }, { url: '/news/new-post/', title: 'New post' }]);
       await write(siteDir, 'sitemap.xml', baseSite['sitemap.xml'].replace('</urlset>', '<url><loc>https://mrtictoctalk.com/news/new-post/</loc></url></urlset>'));
@@ -112,11 +112,43 @@ test('unrelated pull requests are not limited: a news post, a page edit, the nav
   await passes({ head: async (repo, write) => write(repo, 'about.md', 'Changed\n') }, { catalogue: false });
 });
 
-test('an unrelated pull request that removes Find a Watch is not blocked by this check', async () => {
+test('no pull request may remove /watch-search/, its nav link or its sitemap entry', async () => {
+  const unrelated = async (repo, write) => write(repo, 'about.md', 'Changed\n');
+  const sitemap = (...entries) => '<urlset>' + entries.map(path => '<url><loc>https://mrtictoctalk.com/' + path + '</loc></url>').join('') + '</urlset>\n';
+  await fails({ head: unrelated, site: async siteDir => rm(join(siteDir, 'watch-search'), { recursive: true }) }, /was removed; \/watch-search\/ must stay live/);
+  await fails({ head: unrelated, site: async siteDir => rm(join(siteDir, 'watch-search/index.html')) }, /was removed/);
+  await fails({ head: unrelated, site: async siteDir => rm(join(siteDir, 'watch-search/data/index.json')) }, /was removed/);
+  await fails({ head: unrelated, site: async (s, w) => w(s, 'index.html', '<p>No nav any more</p>\n') }, /index\.html lost its Find a Watch link/);
+  await fails({ head: async (repo, write) => write(repo, '_includes/primary-nav.html', 'x\n'), site: async (s, w) => w(s, 'about/index.html', '<p>About</p>\n') }, /lost its Find a Watch link/);
+  await fails({ head: unrelated, site: async (s, w) => w(s, 'sitemap.xml', sitemap('')) }, /exactly once/);
+  await fails({ head: unrelated, site: async (s, w) => w(s, 'sitemap.xml', sitemap('', 'watch-search/', 'watch-search/')) }, /exactly once/);
+  // A catalogue pull request may not remove it either, only keep the page working.
+  await fails({ head: catalogueEdit, site: async siteDir => rm(join(siteDir, 'watch-search'), { recursive: true }) }, /was removed/);
+  await fails({ head: catalogueEdit, site: async (s, w) => w(s, 'sitemap.xml', sitemap('')) }, /exactly once/);
+});
+
+test('an unrelated pull request that keeps Find a Watch and its link may still change other pages, even the nav', async () => {
   await passes({
-    head: async (repo, write) => write(repo, 'about.md', 'Changed\n'),
-    site: async siteDir => rm(join(siteDir, 'watch-search'), { recursive: true })
-  }, { catalogue: false, published: 0 });
+    head: async (repo, write) => write(repo, '_includes/primary-nav.html', 'x\n'),
+    site: async (s, w) => w(s, 'about/index.html', html('About, changed') + '<p>More</p>\n')
+  }, { catalogue: false });
+});
+
+test('preview paths and text are refused in every public Find a Watch file and in the site search index and feed', async () => {
+  const unrelated = async (repo, write) => write(repo, 'about.md', 'Changed\n');
+  const leaks = ['/_preview/catalogue/', '_catalogue_preview/verified', 'Watch catalogue preview', '/_preview/'];
+  for (const head of [unrelated, catalogueEdit]) {
+    for (const leak of leaks) {
+      await fails({ head, site: async (s, w) => w(s, 'watch-search/find.js', '// loads ' + leak + '\n') }, /watch-search\/find\.js names a preview path/);
+      await fails({ head, site: async (s, w) => w(s, 'watch-search/find.css', '/* ' + leak + ' */\n') }, /watch-search\/find\.css names a preview path/);
+      await fails({ head, site: async (s, w) => w(s, 'watch-search/collection.js', '// ' + leak + '\n') }, /watch-search\/collection\.js names a preview path/);
+    }
+    await fails({ head, site: async (s, w) => w(s, 'watch-search/data/rolex-1.json', [{ ...outputsFor(RECORDS)[1].object[0], dial: '/_preview/catalogue/' }, outputsFor(RECORDS)[1].object[1]]) }, /watch-search\/data\/rolex-1\.json names a preview path/);
+    await fails({ head, site: async (s, w) => w(s, 'watch-search/data/index.json', { ...outputsFor(RECORDS)[0].object, note: '_catalogue_preview' }) }, /watch-search\/data\/index\.json names a preview path/);
+    await fails({ head, site: async (s, w) => w(s, 'watch-search/index.html', html('Find') + '<script src="/_preview/catalogue/app.js"></script>\n') }, /watch-search\/index\.html/);
+    await fails({ head, site: async (s, w) => w(s, 'search.json', [{ url: '/', title: 'Home' }, { url: '/_preview/catalogue/', title: 'Preview' }]) }, /search\.json names a preview path/);
+    await fails({ head, site: async (s, w) => w(s, 'feed.xml', '<feed><link href="https://mrtictoctalk.com/_catalogue_preview/x"/></feed>\n') }, /feed\.xml names a preview path/);
+  }
 });
 
 test('the always-on protections still stop an unrelated pull request: preview paths, preview text, prices, unplanned files, tampered checks', async () => {
@@ -153,9 +185,9 @@ test('a catalogue change may not alter the rest of the built site', async () => 
 test('a catalogue change may not add, remove or duplicate sitemap entries', async () => {
   const sitemap = (...paths) => '<urlset>' + ['', ...paths].map(path => '<url><loc>https://mrtictoctalk.com/' + path + '</loc></url>').join('') + '</urlset>\n';
   const change = text => ({ head: catalogueEdit, site: async (s, w) => w(s, 'sitemap.xml', text) });
-  await fails(change(sitemap('watch-search/', 'extra/')), /sitemap changed/);
-  await fails(change(sitemap('watch-search/', 'watch-search/')), /sitemap changed/);
-  await fails(change(sitemap()), /sitemap changed/);
+  await fails(change(sitemap('watch-search/', 'extra/')), /sitemap changed|exactly once/);
+  await fails(change(sitemap('watch-search/', 'watch-search/')), /sitemap changed|exactly once/);
+  await fails(change(sitemap()), /sitemap changed|exactly once/);
   await fails(change(sitemap('watch-search/', '_preview/catalogue/')), /preview/i);
 });
 

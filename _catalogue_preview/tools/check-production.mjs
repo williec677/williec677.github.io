@@ -4,7 +4,11 @@
 //   - the pr-checks workflow itself may not change outside its catalogue step;
 //   - no _preview or _catalogue_preview path or text may reach the built site;
 //   - everything published under /watch-search/ must be exactly what the verified source produces:
-//     verified, maker-sourced records only, no price fields or price wording, no internal wording, no unplanned files.
+//     verified, maker-sourced records only, no price fields or price wording, no internal wording, no unplanned files,
+//     and no preview path or text in any of its page, script, style or data files;
+//   - the site search index and feed carry no preview path or text either;
+//   - once /watch-search/ is live it may never be removed: the page and its data, its Find a Watch nav link on every page
+//     that has one, and exactly one /watch-search/ sitemap entry must all stay (a rollback is a deliberate bypass).
 //
 // Extra protections for a CATALOGUE change (any changed path under _catalogue_preview/ or watch-search/):
 //   - it may change only _catalogue_preview/, watch-search/ and the workflow's catalogue step;
@@ -25,6 +29,10 @@ const PUBLIC_DIR = 'watch-search';
 // The files public-build.mjs writes besides the data files. Nothing else may be in /watch-search/.
 export const PUBLIC_STATIC = ['collection-store.js', 'collection.js', 'find.css', 'find.js', 'index.html', 'model.js'];
 const overlay = /(?:\/_preview\/catalogue|_catalogue_preview|Watch catalogue preview)/i;
+// Any preview path or text. Wider than `overlay`, used on the public Find a Watch files and the search index.
+const previewText = /_preview|_catalogue_preview|\/preview\/catalogue|catalogue preview/i;
+const NAV_LINK = /<a href="\/watch-search\/"(?: aria-current="page")?>Find a Watch<\/a>/;
+const WATCH_SEARCH_LOC = '<loc>https://mrtictoctalk.com/watch-search/</loc>';
 const noindex = /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*>/gi;
 const timeStamped = new Set(['feed.xml', 'sitemap.xml', 'search.json']);
 const locations = xml => xml.match(/<loc>[^<]*<\/loc>/g) ?? [];
@@ -55,6 +63,18 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   for (const path of built.filter(path => /\.html$/.test(path))) assert.doesNotMatch(await get(previewSite, path), overlay, path);
   const sitemap = await get(previewSite, 'sitemap.xml');
   assert.doesNotMatch(sitemap, overlay, 'The sitemap names a preview path');
+  for (const path of ['search.json', 'feed.xml'].filter(path => built.includes(path))) {
+    assert.doesNotMatch(await get(previewSite, path), previewText, path + ' names a preview path');
+  }
+
+  // Every pull request: once /watch-search/ is live it may not be removed, in whole or in part.
+  if (baseline.includes(PUBLIC_DIR + '/index.html')) {
+    for (const path of [PUBLIC_DIR + '/index.html', PUBLIC_DIR + '/data/index.json']) assert(built.includes(path), path + ' was removed; /watch-search/ must stay live');
+    assert.equal(locations(sitemap).filter(entry => entry === WATCH_SEARCH_LOC).length, 1, 'The sitemap must list /watch-search/ exactly once');
+    for (const path of baseline.filter(path => /\.html$/.test(path) && built.includes(path))) {
+      if (NAV_LINK.test(await get(baseSite, path))) assert.match(await get(previewSite, path), NAV_LINK, path + ' lost its Find a Watch link');
+    }
+  }
 
   // Every pull request: what is published under /watch-search/ is exactly the verified source.
   const published = built.filter(path => path.startsWith(PUBLIC_DIR + '/') && /\.[a-z0-9]+$/i.test(path));
@@ -93,6 +113,7 @@ async function checkPublicData({ previewSite, head, git, published }) {
   assert.deepEqual([...published].sort(), expected, '/watch-search/ holds files that are not planned');
   for (const path of published) {
     const text = await readFile(join(previewSite, path), 'utf8');
+    assert.ok(!previewText.test(text), path + ' names a preview path');
     assert.ok(!INTERNAL.test(text), path + ' has internal wording');
     assert.ok(!/[$€£¥]\s?\d/.test(text) && !hasPriceText(text), path + ' has price text');
     if (!path.endsWith('.json')) continue;
