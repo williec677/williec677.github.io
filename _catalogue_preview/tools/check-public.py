@@ -19,7 +19,8 @@ BATCH_CHECKS = [
     ("Datejust 36", 18, ["Datejust 36"], "batch2b-model-datejust-36"),
     ("126334", 3, ["126334", "Datejust 41"], "batch2b-reference-126334"),
     ("279171", 6, ["279171", "Lady-Datejust"], "batch2c-reference-279171"),
-    ("Lady-Datejust", 48, ["Lady-Datejust"], "batch2c-model-lady-datejust"),
+    ("Lady-Datejust", 56, ["Lady-Datejust"], "batch2d-model-lady-datejust"),
+    ("279381RBR", 4, ["279381RBR", "Lady-Datejust"], "batch2d-reference-279381rbr"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -105,7 +106,8 @@ def check(browser, width):
         page.locator("#query").press("Enter")
         expect(page.locator("#status")).to_have_text(f"We found {count} watches.")
         cards = page.locator("#results .find-card")
-        expect(cards).to_have_count(count)
+        expect(cards).to_have_count(min(count, 50))  # the page shows at most 50 cards and says so
+        if count > 50: expect(page.locator("#results > li.hint")).to_have_text("Showing the first 50. Type more of the name or number to narrow it down.")
         assert all(all(w in t for w in words) for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
         shot(f"{n}-{name}")
 

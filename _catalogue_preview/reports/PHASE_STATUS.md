@@ -4,7 +4,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## What is live
 
-- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 227 Rolex watches (the first 67 plus Batches 1, 2A, 2B and 2C), each checked against the maker's own pages (see Verification standards). The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
+- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 235 Rolex watches (the first 67 plus Batches 1, 2A, 2B, 2C and 2D), each checked against the maker's own pages (see Verification standards). The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
 - **Search:** pick a brand, type a model name or number, press Search. Whole identifiers only, so `C1` never finds `C12`. A watch that is not listed gets this message: "We haven't verified this watch yet. You can still add it manually to your collection."
 - **My Collection:** a private list kept only in the visitor's browser. Two taps to save a found watch, an optional note and dates, a dashboard with the watch count and service reminders, backup to a file and restore from it. Watches added by hand are labelled "Added by you. Not verified against manufacturer information."
 - **Report an Error** on every result links to the contact section of the privacy page.
@@ -31,6 +31,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
    - **Batch 2A (36 configurations: Oyster Perpetual 277200 x6 and Datejust 31 mm x30):** each was read live on its official page in a hands-on, page-by-page review: 36 PASS, 0 FAIL, 0 UNSURE (`batch2_3_verification.csv`). The page prints no nicknames, so none are recorded. The model is the exact printed name (Oyster Perpetual 31, Datejust 31).
    - **Batch 2B (26 configurations: Datejust 36 mm x18 and Datejust 41 mm x8):** each was read live on its official page in a hands-on, page-by-page review: 26 PASS, 0 FAIL, 0 UNSURE (`batch2_3_verification.csv` and `batch4_6_verification.csv`). Eight of them had a blank model in the extract and were read a second time (`corrected29_result.csv`, 8 PASS). The models are the exact printed names (Datejust 36, Datejust 41). No nicknames are recorded.
    - **Batch 2C (48 Lady-Datejust, 28 mm):** each was read live on its official page in a hands-on, page-by-page review (`batch4_6_verification.csv`). These pages print only the collection name, so the model is `Lady-Datejust`, as printed; accepting that was approved by ChatGPT on Will's delegated approval, and the file records each as PASS. No nicknames are recorded.
+   - **Batch 2D (8 Lady-Datejust, 28 mm):** read live and recorded as PASS in the same way as Batch 2C (`batch4_6_verification.csv`), with the printed collection name `Lady-Datejust` as the model. With this batch the Lady-Datejust collection is complete at 56.
    - **For every later batch:** the same steps apply, and a person does the final page-by-page review before anything is public.
 2. The source address must be an official maker page on the allowlist (`www.rolex.com` so far). Third-party and open data are never a source for a public record.
 3. Verified records carry the check date. The page says "Checked against the Rolex website on" that date.
@@ -47,7 +48,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## Remaining work (postponed, not started)
 
-- About 150 remaining Rolex configurations (Lady-Datejust 8, Day-Date, Sky-Dweller, Cosmograph Daytona), in batches of at most 50 per draft pull request.
+- About 142 remaining Rolex configurations (Day-Date, Sky-Dweller, Cosmograph Daytona), in batches of at most 50 per draft pull request.
 - Omega, Cartier, Tudor and TAG Heuer enrichment from official pages, in that order after Rolex.
 - Vintage coverage.
 - A dedicated contact email and contact page for Report an Error (today it links to the privacy page).

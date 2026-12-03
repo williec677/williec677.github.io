@@ -5620,6 +5620,214 @@
       }
     },
     {
+      "id": "rolex-m279381rbr-0004",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279381RBR",
+      "product_code": "M279381RBR-0004",
+      "dial": "Chocolate set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279381rbr-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279381rbr-0007",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279381RBR",
+      "product_code": "M279381RBR-0007",
+      "dial": "Olive green set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279381rbr-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279381rbr-0010",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279381RBR",
+      "product_code": "M279381RBR-0010",
+      "dial": "Chocolate",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279381rbr-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279381rbr-0027",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279381RBR",
+      "product_code": "M279381RBR-0027",
+      "dial": "Rosé-colour set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279381rbr-0027",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279383rbr-0017",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279383RBR",
+      "product_code": "M279383RBR-0017",
+      "dial": "Silver",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279383rbr-0017",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279384rbr-0003",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279384RBR",
+      "product_code": "M279384RBR-0003",
+      "dial": "Pink set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279384rbr-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279384rbr-0011",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279384RBR",
+      "product_code": "M279384RBR-0011",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279384rbr-0011",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m279458rbr-0001",
+      "maker": "Rolex",
+      "collection": "Lady-Datejust",
+      "model": "Lady-Datejust",
+      "reference": "279458RBR",
+      "product_code": "M279458RBR-0001",
+      "dial": "Diamond-paved",
+      "bezel": "Set with 44 brilliant-cut diamonds",
+      "bracelet": "President, three-piece solid links, set with 596 brilliant-cut diamonds",
+      "metal": "18 kt yellow gold with case sides and lugs set with diamonds",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch4_6_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279458rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m52506-0003",
       "maker": "Rolex",
       "collection": "1908",
