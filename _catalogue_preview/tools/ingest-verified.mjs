@@ -46,14 +46,25 @@ function verdict(row) {
   return '';
 }
 
-export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], today, allowFixture = false }) {
+export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], straps = [], today, allowFixture = false }) {
   const byUrl = new Map();
   for (const row of extracts) byUrl.set(row.source_url, row);
-  const accepted = new Map(previous.map(record => [record.id, record]));
   const rejected = [];
   const seen = new Set();
   const overlaps = [];
   const notes = [];
+  const usedStraps = new Set();
+  const strapByUrl = new Map();
+  for (const row of straps) {
+    const url = row.source_url || row.url || '';
+    const printed = (row.strap_text_as_printed || row.strap_text || '').trim();
+    if (!url || !printed) { notes.push({ id: row.id || url || 'strap', note: 'Strap row skipped: missing official address or printed text' }); continue; }
+    if (strapByUrl.has(url)) { notes.push({ id: row.id || url, note: 'Strap row listed twice for the same official page; kept the first' }); continue; }
+    strapByUrl.set(url, printed);
+  }
+  // Records from an earlier pass are kept only if this file does not cover them.
+  const incoming = new Set(verification.map(row => { try { return idFor(row.source_url || row.url || ''); } catch { return ''; } }).filter(Boolean));
+  const accepted = new Map(previous.filter(record => !incoming.has(record.id)).map(record => [record.id, record]));
   for (const row of verification) {
     const url = row.source_url || row.url || '';
     const reject = reason => rejected.push({ line: row._line, source_url: url, reference: row.reference ?? '', reason });
@@ -71,28 +82,33 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     if (!reference || !codeOf(url).startsWith(reference.toLowerCase())) { reject('Reference does not match the maker address'); continue; }
     if (row.collection && row.collection !== source.collection) { reject('Collection differs between the extract and the second pass'); continue; }
     const size = source.case_size_mm === '' ? undefined : Number(source.case_size_mm);
-    // The model name is published only when the second pass read the very same text on the page.
-    const model = source.model && (row.model_page === undefined || row.model_page === source.model) ? source.model : '';
+    // The model name is published only when the page shows it, or when the page prints only the collection name as the model.
+    let model = source.model && (row.model_page === undefined || row.model_page === source.model) ? source.model : '';
+    if (!model && !source.model && row.model_page && row.model_page === source.collection) model = source.collection;
     if (source.model && !model) notes.push({ id, note: 'Model name left out: the page shows "' + row.model_page + '"' });
     const record = {
       id, maker: 'Rolex', collection: source.collection, ...(model ? { model } : {}), reference,
       product_code: 'M' + codeOf(url).toUpperCase(),
       ...Object.fromEntries(['dial', 'bezel', 'bracelet', 'metal'].filter(field => source[field]).map(field => [field, source[field]])),
       ...(size !== undefined ? { case_size_mm: size } : {}),
+      ...(strapByUrl.has(url) ? { strap_text: strapByUrl.get(url) } : {}),
       verification: {
         status: 'verified', source_url: url, extracted_on: source.extracted_on,
         checked_on: row.checked_on || row.verified_on || today, checker: row.checker || row.checked_by || row.verifier || ''
       }
     };
     try { assertVerified(record, { allowFixture }); } catch (error) { reject('Unreadable: ' + error.message); continue; }
-    if (accepted.has(id) && JSON.stringify(accepted.get(id)) !== JSON.stringify(record)) { reject('Already verified with different details; kept the earlier record'); continue; }
     accepted.set(id, record);
+    if (strapByUrl.has(url)) usedStraps.add(url);
     // The internal record for the same watch stays as it is and stays internal.
     const internal = known.codes.get(codeOf(url)) ?? known.open?.get(codeOf(url));
     if (internal) overlaps.push({ id, internal });
   }
+  for (const [url, printed] of strapByUrl) {
+    if (!usedStraps.has(url)) notes.push({ id: url, note: 'Official strap text was not used: no verified record for that page (' + printed + ')' });
+  }
   const records = [...accepted.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
-  return { records, rejected, overlaps, notes };
+  return { records, rejected, overlaps, notes, straps: usedStraps.size };
 }
 
 export async function readExtracts(dir) {
@@ -103,7 +119,7 @@ export async function readExtracts(dir) {
   return rows;
 }
 
-export function reportText({ records, rejected, overlaps = [], notes = [], verificationRows, extractRows, source }) {
+export function reportText({ records, rejected, overlaps = [], notes = [], straps = 0, verificationRows, extractRows, source }) {
   const counts = new Map();
   for (const record of records) counts.set(record.collection, (counts.get(record.collection) ?? 0) + 1);
   return ['# Verified Rolex ingestion report', '',
@@ -112,7 +128,8 @@ export function reportText({ records, rejected, overlaps = [], notes = [], verif
     '| Measure | Count |', '| --- | ---: |',
     '| Official extract rows read | ' + extractRows + ' |', '| Second-pass rows read | ' + verificationRows + ' |',
     '| Verified records | ' + records.length + ' |', '| Rejected or held rows | ' + rejected.length + ' |',
-    '| Verified records that also exist as an internal unverified record (left unchanged, still internal) | ' + overlaps.length + ' |', '',
+    '| Verified records that also exist as an internal unverified record (left unchanged, still internal) | ' + overlaps.length + ' |',
+    '| Official strap texts applied | ' + straps + ' |', '',
     '## Verified records by collection', '', '| Collection | Records |', '| --- | ---: |',
     ...[...counts].sort().map(([name, count]) => '| ' + name + ' | ' + count + ' |'), '',
     '## Verified records that also exist internally', '', overlaps.length ? 'The internal record stays unverified and internal; the verified record has its own new ID.' : 'None.', '',
@@ -128,11 +145,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (!dir || !file) throw new Error('Supply the extract folder and the verification CSV');
   const extracts = await readExtracts(dir);
   const verification = parseCsv(await readFile(file, 'utf8'));
+  let straps = [];
+  try { straps = parseCsv(await readFile(join(dir, 'strap_details.csv'), 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   let previous = [];
   try { previous = JSON.parse(await readFile(out, 'utf8')).records; } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
-  const result = ingest({ extracts, verification, known: await existing(), previous, today });
+  const result = ingest({ extracts, verification, known: await existing(), previous, straps, today });
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, JSON.stringify({ format: FORMAT, version: VERSION, maker: 'Rolex', records: result.records }, null, 2) + '\n');
   await writeFile(report, reportText({ ...result, verificationRows: verification.length, extractRows: extracts.length, source: basename(file) }));

@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { build, plan, readVerified, INTERNAL, PUBLIC_DIR } from './public-build.mjs';
-import { assertVerified, FORMAT, hasPriceText, PUBLIC_FIELDS, VERSION } from './verified.mjs';
+import { assertVerified, FORMAT, hasPriceText, PUBLIC_FIELDS, publicBracelet, publicRecord, VERSION } from './verified.mjs';
 import { existing, ingest, readExtracts, idFor } from './tools/ingest-verified.mjs';
 import { parseCsv } from './tools/csv.mjs';
 import { search, titleOf } from './public/find.mjs';
@@ -87,13 +87,60 @@ test('the real second-pass layout (yes per field, overall match, unscored model 
   assert.match(ingest({ extracts, verification: [bare], today: '2026-12-03' }).rejected[0].reason, /No compared fields/);
 });
 
+test('a blank extract model uses the collection name only when the page prints that name as the model', () => {
+  const url = 'https://www.rolex.com/en-us/watches/padellone/m53505-0002';
+  const extracts = [{ collection: 'Padellone', model: '', reference: '53505', dial: 'Intense white', bezel: 'Smooth', bracelet: 'Leather strap',
+    case_size_mm: '36', metal: '18 kt Everose gold', source_url: url, extracted_on: '2026-12-03' }];
+  const row = { collection: 'Padellone', source_url: url, model_page: 'Padellone', reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes',
+    bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match', checked_on: '2026-12-03', checker: 'second-pass browser read', _line: 2 };
+  const ok = ingest({ extracts, verification: [row], today: '2026-12-03' });
+  assert.equal(ok.records[0].model, 'Padellone');
+  const blank = ingest({ extracts, verification: [{ ...row, model_page: undefined }], today: '2026-12-03' });
+  assert.ok(!('model' in blank.records[0]), 'without a page model, the collection name is not invented');
+});
+
+test('official strap text is applied only from sourced rows and distinguishes otherwise identical watches', () => {
+  const white = 'https://www.rolex.com/en-us/watches/1908/m52508-0005';
+  const brown = 'https://www.rolex.com/en-us/watches/1908/m52508-0006';
+  const unused = 'https://www.rolex.com/en-us/watches/1908/m52508-0099';
+  const extracts = [
+    { collection: '1908', model: '1908', reference: '52508', dial: 'Intense white', bracelet: 'Leather strap', case_size_mm: '39',
+      metal: '18 kt yellow gold', source_url: white, extracted_on: '2026-12-03' },
+    { collection: '1908', model: '1908', reference: '52508', dial: 'Intense white', bracelet: 'Leather strap', case_size_mm: '39',
+      metal: '18 kt yellow gold', source_url: brown, extracted_on: '2026-12-03' }
+  ];
+  const row = (url, line) => ({ collection: '1908', source_url: url, model_page: '1908', reference_csv_match: 'yes', dial_match: 'yes',
+    bezel_match: 'yes', bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match', checked_on: '2026-12-03',
+    checker: 'second-pass browser read', _line: line });
+  const straps = [
+    { id: 'rolex-m52508-0005', source_url: white, product_code: 'M52508-0005', strap_text_as_printed: 'Matt black alligator leather' },
+    { id: 'rolex-m52508-0006', source_url: brown, product_code: 'M52508-0006', strap_text_as_printed: 'Matt brown alligator leather' },
+    { id: 'rolex-m52508-0099', source_url: unused, product_code: 'M52508-0099', strap_text_as_printed: 'Invented pink leather' }
+  ];
+  const result = ingest({ extracts, verification: [row(white, 2), row(brown, 3)], straps, today: '2026-12-03' });
+  assert.equal(result.straps, 2);
+  assert.equal(result.records[0].strap_text, 'Matt black alligator leather');
+  assert.equal(result.records[1].strap_text, 'Matt brown alligator leather');
+  assert.equal(publicBracelet(result.records[0]), 'Leather strap, matt black alligator leather');
+  assert.equal(publicBracelet(result.records[1]), 'Leather strap, matt brown alligator leather');
+  assert.equal(publicRecord(result.records[0]).bracelet, 'Leather strap, matt black alligator leather');
+  assert.ok(!('strap_text' in publicRecord(result.records[0])));
+  assert.ok(result.notes.some(item => item.note.includes('Invented pink leather') && item.note.includes('not used')));
+  const ids = search(result.records.map(publicRecord), '52508 intense white leather').map(record => record.id);
+  assert.deepEqual(ids, ['rolex-m52508-0005', 'rolex-m52508-0006']);
+  assert.deepEqual(search(result.records.map(publicRecord), '52508 brown alligator').map(record => record.id), ['rolex-m52508-0006']);
+});
+
+
 test('the committed verified Rolex file is exactly what the ingestion tool makes from the second-pass file', async () => {
   const source = '/workspace/open-db/enrichment/rolex';
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
   if (!existsSync(join(source, 'verification_pass1.csv'))) return;
+  let straps = [];
+  if (existsSync(join(source, 'strap_details.csv'))) straps = parseCsv(await readFile(join(source, 'strap_details.csv'), 'utf8'));
   const result = ingest({ extracts: await readExtracts(source), verification: parseCsv(await readFile(join(source, 'verification_pass1.csv'), 'utf8')),
-    known: await existing(), today: '2026-12-03' });
+    known: await existing(), straps, today: '2026-12-03' });
   assert.deepEqual(result.records, committed);
 });
 

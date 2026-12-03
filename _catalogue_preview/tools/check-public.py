@@ -61,6 +61,17 @@ def check(browser, width):
     expect(page.locator("#mine")).to_have_text("My Collection (1)")
     expect(page.get_by_role("button", name="In My Collection \u2713 (View)")).to_have_count(1)
 
+    page.locator("#query").fill("52508 intense white leather")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text("We found 2 watches.")
+    pair = page.locator("#results .find-card")
+    expect(pair).to_have_count(2)
+    text = pair.all_inner_texts()
+    assert any("Leather strap, matt black alligator leather" in t for t in text), text
+    assert any("Leather strap, matt brown alligator leather" in t for t in text), text
+    assert all("Intense white" in t and "52508" in t for t in text), text
+    shot("4-52508-two-cards")
+
     page.locator("#query").fill("Datejust 126334")
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)

@@ -10,6 +10,7 @@ Only rows whose second pass says match for every compared field become verified 
 | Verified records | 67 |
 | Rejected or held rows | 0 |
 | Verified records that also exist as an internal unverified record (left unchanged, still internal) | 60 |
+| Official strap texts applied | 8 |
 
 ## Verified records by collection
 

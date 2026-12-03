@@ -4,7 +4,7 @@ export const FORMAT = 'mrtictoctalk.verified-catalogue';
 export const VERSION = 1;
 export const PUBLIC_FIELDS = ['id', 'maker', 'collection', 'model', 'reference', 'product_code', 'dial', 'bezel', 'bracelet',
   'case_size_mm', 'metal', 'source_url', 'checked_on'];
-const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked_on'].includes(field)), 'verification'];
+const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked_on'].includes(field)), 'strap_text', 'verification'];
 const VERIFICATION_FIELDS = ['status', 'source_url', 'extracted_on', 'checked_on', 'checker'];
 // Any key that looks like money is refused everywhere in public data.
 export const PRICE_KEY = /price|msrp|retail|cost|valuation|amount|currency|usd|eur|chf|gbp|estimate|purchase/i;
@@ -63,9 +63,19 @@ export function assertVerified(record, { allowFixture = false } = {}) {
   if (v.checked_on < v.extracted_on) fail(id, 'verification.checked_on', 'Checked before it was read');
   if (!text(v.checker) || !v.checker) fail(id, 'verification.checker', 'Expected who checked it');
   for (const field of ['maker', 'collection', 'reference', 'product_code']) if (!text(record[field]) || !record[field]) fail(id, field, 'Required');
-  for (const field of ['model', 'dial', 'bezel', 'bracelet', 'metal']) if (record[field] !== undefined && !text(record[field], 300)) fail(id, field, 'Expected plain text');
+  for (const field of ['model', 'dial', 'bezel', 'bracelet', 'metal', 'strap_text']) if (record[field] !== undefined && !text(record[field], 300)) fail(id, field, 'Expected plain text');
   if (record.case_size_mm !== undefined && !(Number.isFinite(record.case_size_mm) && record.case_size_mm > 10 && record.case_size_mm < 70)) fail(id, 'case_size_mm', 'Expected a size in millimetres');
   return record;
+}
+
+// Official strap wording is shown after the bracelet name, with the first letter lowered so it reads as one phrase.
+export function publicBracelet(record) {
+  const base = record.bracelet ?? '';
+  const detail = record.strap_text;
+  if (!detail) return base;
+  const tail = detail.charAt(0).toLocaleLowerCase('en-US') + detail.slice(1);
+  if (!base) return tail;
+  return base.endsWith(tail) || base.endsWith(detail) ? base : base + ', ' + tail;
 }
 
 // The public shape: verified identity facts, the maker page and the check date. Nothing internal.
@@ -73,7 +83,8 @@ export function publicRecord(record) {
   assertVerified(record);
   const out = {};
   for (const field of PUBLIC_FIELDS) {
-    const value = field === 'source_url' || field === 'checked_on' ? record.verification[field] : record[field];
+    const value = field === 'bracelet' ? publicBracelet(record)
+      : field === 'source_url' || field === 'checked_on' ? record.verification[field] : record[field];
     if (value !== undefined && value !== '') out[field] = value;
   }
   return out;

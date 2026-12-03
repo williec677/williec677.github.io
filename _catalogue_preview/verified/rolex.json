@@ -347,6 +347,7 @@
       "id": "rolex-m126680-0001",
       "maker": "Rolex",
       "collection": "Yacht-Master II",
+      "model": "Yacht-Master II",
       "reference": "126680",
       "product_code": "M126680-0001",
       "dial": "White",
@@ -366,6 +367,7 @@
       "id": "rolex-m126688-0001",
       "maker": "Rolex",
       "collection": "Yacht-Master II",
+      "model": "Yacht-Master II",
       "reference": "126688",
       "product_code": "M126688-0001",
       "dial": "White",
@@ -1133,6 +1135,7 @@
       "bracelet": "Leather strap",
       "metal": "Platinum",
       "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52506-0003",
@@ -1153,6 +1156,7 @@
       "bracelet": "Leather strap",
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0002",
@@ -1173,6 +1177,7 @@
       "bracelet": "Leather strap",
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0005",
@@ -1193,6 +1198,7 @@
       "bracelet": "Leather strap",
       "metal": "18 kt yellow gold",
       "case_size_mm": 39,
+      "strap_text": "Matt brown alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0006",
@@ -1253,6 +1259,7 @@
       "bracelet": "Leather strap",
       "metal": "18 kt white gold",
       "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52509-0002",
@@ -1273,6 +1280,7 @@
       "bracelet": "Leather strap",
       "metal": "18 kt white gold",
       "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/1908/m52509-0005",
@@ -1285,6 +1293,7 @@
       "id": "rolex-m53505-0002",
       "maker": "Rolex",
       "collection": "Padellone",
+      "model": "Padellone",
       "reference": "53505",
       "product_code": "M53505-0002",
       "dial": "Intense white",
@@ -1292,6 +1301,7 @@
       "bracelet": "Leather strap",
       "metal": "18 kt Everose gold",
       "case_size_mm": 39,
+      "strap_text": "Matt brown alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/padellone/m53505-0002",
@@ -1304,6 +1314,7 @@
       "id": "rolex-m53505-0003",
       "maker": "Rolex",
       "collection": "Padellone",
+      "model": "Padellone",
       "reference": "53505",
       "product_code": "M53505-0003",
       "dial": "Intense white",
@@ -1323,6 +1334,7 @@
       "id": "rolex-m53506-0002",
       "maker": "Rolex",
       "collection": "Padellone",
+      "model": "Padellone",
       "reference": "53506",
       "product_code": "M53506-0002",
       "dial": "Ice blue",
@@ -1330,6 +1342,7 @@
       "bracelet": "Leather strap",
       "metal": "Platinum",
       "case_size_mm": 39,
+      "strap_text": "Matt black alligator leather",
       "verification": {
         "status": "verified",
         "source_url": "https://www.rolex.com/en-us/watches/padellone/m53506-0002",
