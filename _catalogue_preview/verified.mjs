@@ -1,0 +1,86 @@
+// Verified catalogue records: the only records that may ever be published.
+// A record is verified when one person or pass compared every field with the maker's own page and found a match.
+export const FORMAT = 'mrtictoctalk.verified-catalogue';
+export const VERSION = 1;
+export const PUBLIC_FIELDS = ['id', 'maker', 'collection', 'model', 'reference', 'product_code', 'dial', 'bezel', 'bracelet',
+  'case_size_mm', 'metal', 'source_url', 'checked_on'];
+const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked_on'].includes(field)), 'verification'];
+const VERIFICATION_FIELDS = ['status', 'source_url', 'extracted_on', 'checked_on', 'checker'];
+// Any key that looks like money is refused everywhere in public data.
+export const PRICE_KEY = /price|msrp|retail|cost|valuation|amount|currency|usd|eur|chf|gbp|estimate|purchase/i;
+export const MAKER_HOSTS = { Rolex: ['www.rolex.com'] };
+
+const fail = (id, field, reason) => { throw new Error(id + ' · ' + field + ' · ' + reason); };
+const calendar = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && (() => {
+  const [y, m, d] = value.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
+})();
+const text = (value, max = 200) => typeof value === 'string' && value.trim() === value && value.length <= max && !/[\u0000-\u001F<>]/.test(value);
+
+export function assertNoPrice(value, where = 'value') {
+  if (Array.isArray(value)) value.forEach((item, i) => assertNoPrice(item, where + '[' + i + ']'));
+  else if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      if (PRICE_KEY.test(key)) fail(where, key, 'Price fields are never public');
+      assertNoPrice(item, where + '.' + key);
+    }
+  } else if (typeof value === 'string' && /[$€£¥]\s?\d/.test(value)) fail(where, 'text', 'Price text is never public');
+}
+
+export function makerAddress(id, maker, url, allowFixture = false) {
+  let address;
+  try { address = new URL(url); } catch { fail(id, 'source_url', 'Expected an HTTPS maker address'); }
+  if (address.protocol !== 'https:' || address.username || address.password || address.port || address.search || address.hash ||
+      !(MAKER_HOSTS[maker] ?? []).includes(address.hostname)) fail(id, 'source_url', 'Address is not an official maker page');
+  if (!allowFixture && /fixture/i.test(address.pathname)) fail(id, 'source_url', 'Fixture data is never public');
+  return address;
+}
+
+// Checks one verified source record. Anything that is not explicitly verified is refused, never skipped.
+export function assertVerified(record, { allowFixture = false } = {}) {
+  const id = typeof record?.id === 'string' ? record.id : 'Missing ID';
+  if (!record || typeof record !== 'object' || Array.isArray(record)) fail(id, 'record', 'Expected an object');
+  const extra = Object.keys(record).find(key => !SOURCE_FIELDS.includes(key));
+  if (extra) fail(id, extra, 'Field is not allowed in a verified record');
+  assertNoPrice(record, id);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id)) fail(id, 'id', 'Expected a stable lowercase ID');
+  if (!allowFixture && /fixture/i.test(JSON.stringify(record))) fail(id, 'record', 'Fixture data is never public');
+  const v = record.verification;
+  if (!v || typeof v !== 'object' || v.status !== 'verified') fail(id, 'verification.status', 'Only verified records may be published');
+  const vExtra = Object.keys(v).find(key => !VERIFICATION_FIELDS.includes(key));
+  if (vExtra) fail(id, 'verification.' + vExtra, 'Field is not allowed');
+  makerAddress(id, record.maker, v.source_url, allowFixture);
+  for (const field of ['extracted_on', 'checked_on']) if (!calendar(v[field])) fail(id, 'verification.' + field, 'Expected a calendar date');
+  if (v.checked_on < v.extracted_on) fail(id, 'verification.checked_on', 'Checked before it was read');
+  if (!text(v.checker) || !v.checker) fail(id, 'verification.checker', 'Expected who checked it');
+  for (const field of ['maker', 'collection', 'reference', 'product_code']) if (!text(record[field]) || !record[field]) fail(id, field, 'Required');
+  for (const field of ['model', 'dial', 'bezel', 'bracelet', 'metal']) if (record[field] !== undefined && !text(record[field], 300)) fail(id, field, 'Expected plain text');
+  if (record.case_size_mm !== undefined && !(Number.isFinite(record.case_size_mm) && record.case_size_mm > 10 && record.case_size_mm < 70)) fail(id, 'case_size_mm', 'Expected a size in millimetres');
+  return record;
+}
+
+// The public shape: verified identity facts, the maker page and the check date. Nothing internal.
+export function publicRecord(record) {
+  assertVerified(record);
+  const out = {};
+  for (const field of PUBLIC_FIELDS) {
+    const value = field === 'source_url' || field === 'checked_on' ? record.verification[field] : record[field];
+    if (value !== undefined && value !== '') out[field] = value;
+  }
+  return out;
+}
+
+export function readVerifiedFile(data, name = 'verified file') {
+  if (!data || data.format !== FORMAT || data.version !== VERSION || typeof data.maker !== 'string' || !Array.isArray(data.records)) {
+    fail(name, 'format', 'Not a verified catalogue file');
+  }
+  const ids = new Set();
+  for (const record of data.records) {
+    assertVerified(record);
+    if (record.maker !== data.maker) fail(record.id, 'maker', 'Wrong maker for this file');
+    if (ids.has(record.id)) fail(record.id, 'id', 'Duplicate ID');
+    ids.add(record.id);
+  }
+  return data.records;
+}

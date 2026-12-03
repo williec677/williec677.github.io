@@ -1,0 +1,11 @@
+source_url,reference,model_match,dial_match,bezel_match,bracelet_match,case_size_mm_match,metal_match,overall,checked_on,checker
+https://www.rolex.com/en-us/watches/fixture/m900001ln-0001,900001LN,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900002-0001,900002,match,mismatch,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900003-0002,900003,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900004-0001,900004,match,match,match,match,match,match,mismatch,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900005-0001,900005,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900006-0001,999999,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900007-0001,900007,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+not a url,x,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900001ln-0001,900001LN,match,match,match,match,match,match,match,2026-12-03,FIXTURE second pass
+https://www.rolex.com/en-us/watches/fixture/m900008-0001,900008,match,,match,match,match,match,match,2026-12-03,FIXTURE second pass

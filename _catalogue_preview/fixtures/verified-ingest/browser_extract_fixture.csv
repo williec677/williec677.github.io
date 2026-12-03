@@ -1,0 +1,7 @@
+collection,model,reference,dial,bezel,bracelet,case_size_mm,metal,source_url,extracted_on,human_review
+FIXTURE Diver,FIXTURE Diver Date,900001LN,Black,"Unidirectional, ""60-minute"" scale","Oyster, three-piece links",41,Oystersteel,https://www.rolex.com/en-us/watches/fixture/m900001ln-0001,2026-12-03,unreviewed
+FIXTURE Diver,FIXTURE Diver,900002,Black,Rotating,Oyster,40,Oystersteel,https://www.rolex.com/en-us/watches/fixture/m900002-0001,2026-12-03,unreviewed
+FIXTURE Dress,,900003,Silver,Smooth,Jubilee,36,Oystersteel,https://www.rolex.com/en-us/watches/fixture/m900003-0002,2026-12-03,unreviewed
+FIXTURE Dress,FIXTURE Dress,900004,Blue,Fluted,Jubilee,36,White Rolesor,https://www.rolex.com/en-us/watches/fixture/m900004-0001,2026-12-03,unreviewed
+FIXTURE Dress,FIXTURE Dress,900005,Green,Fluted,Jubilee,abc,White Rolesor,https://www.rolex.com/en-us/watches/fixture/m900005-0001,2026-12-03,unreviewed
+FIXTURE Pilot,FIXTURE Pilot,999999,Black,,Oyster,40,Oystersteel,https://www.rolex.com/en-us/watches/fixture/m900006-0001,2026-12-03,unreviewed

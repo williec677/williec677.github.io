@@ -1,0 +1,118 @@
+"""Playwright checks for the public Find a Watch page in a built Jekyll site.
+
+Usage: python check-public.py http://127.0.0.1:4190/watch-search/ [screenshot folder]
+Serve the Jekyll output folder (for example `python -m http.server 4190 -d _site`) first.
+"""
+import re
+import shutil
+import sys
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4190/watch-search/"
+SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
+NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
+MINE = "Added by you. Not verified against manufacturer information."
+SECRET = "Private note kept in this browser"
+
+
+def sizes(page):
+    return page.evaluate("""() => [...document.querySelectorAll('.find button, .find input, .find select, .find a')]
+      .filter(element => element.offsetParent).map(element => {
+        const rect = element.getBoundingClientRect();
+        return [element.tagName, rect.width, rect.height, parseFloat(getComputedStyle(element).fontSize), element.textContent.trim().slice(0, 30)];
+      })""")
+
+
+def check(browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 844}, has_touch=True, reduced_motion="reduce")
+    page = context.new_page()
+    requests = []
+    errors = []
+    page.on("request", lambda request: requests.append((request.url, request.post_data)))
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    # Nothing leaves the local server during the check.
+    page.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda route: route.abort())
+    shot = lambda name: SHOTS and page.screenshot(path=f"{SHOTS}/find-a-watch-{width}-{name}.png", full_page=True)
+    page.goto(URL)
+    expect(page.get_by_role("heading", name="Find a Watch", exact=True)).to_be_visible()
+    assert page.locator('a[href="/watch-search/"]', has_text="Find a Watch").count() >= 1
+    assert page.locator('meta[name="robots"][content*="noindex"]').count() == 0
+    expect(page.locator("#brand option")).to_have_count(2)
+    expect(page.locator("#mine")).to_have_text("My Collection (0)")
+
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").fill("126710BLNR")
+    page.get_by_role("button", name="Search").tap()
+    expect(page.locator("#status")).to_have_text("We found 2 watches.")
+    cards = page.locator("#results .find-card")
+    expect(cards).to_have_count(2)
+    expect(cards.first).to_contain_text("GMT-Master II")
+    expect(cards.first).to_contain_text("Checked against the Rolex website on December 3, 2026.")
+    report = cards.first.get_by_role("link", name="Report an Error")
+    expect(report).to_have_attribute("href", "/privacy/#changes-and-contact")
+    source = cards.first.get_by_role("link", name="See it on the Rolex website")
+    assert source.get_attribute("href").startswith("https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-")
+    shot("1-search-success")
+    cards.first.get_by_role("button", name="Add to My Collection").tap()
+    page.get_by_role("button", name="Save", exact=True).dblclick()
+    expect(page.locator(".vault-done")).to_contain_text("You have 1 watch.")
+    expect(page.locator("#mine")).to_have_text("My Collection (1)")
+    expect(page.get_by_role("button", name="In My Collection \u2713 (View)")).to_have_count(1)
+
+    page.locator("#query").fill("Datejust 126334")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("2-not-found")
+    page.get_by_role("button", name="Add it by hand").tap()
+    vault = page.locator("#vault")
+    expect(vault.get_by_label("Brand")).to_have_value("Rolex")
+    expect(vault.get_by_label("Model or name")).to_have_value("Datejust 126334")
+    page.get_by_text("Add optional details").tap()
+    vault.get_by_label("Notes").fill(SECRET)
+    vault.get_by_role("button", name="Save", exact=True).tap()
+    expect(page.locator(".vault-done")).to_contain_text("You have 2 watches.")
+    page.locator("#mine").tap()
+    items = page.locator(".vault-list > li")
+    expect(items).to_have_count(2)
+    expect(items.nth(0)).not_to_contain_text(MINE)
+    expect(items.nth(1)).to_contain_text(MINE)
+    items.nth(1).get_by_role("button").first.tap()
+    expect(page.get_by_text(MINE, exact=True)).to_be_visible()
+    shot("3-added-by-you")
+    page.get_by_role("button", name="Back to My Collection").tap()
+    items.nth(0).get_by_role("button").first.tap()
+    expect(page.get_by_text(MINE, exact=True)).to_have_count(0)
+    page.reload()
+    expect(page.locator("#mine")).to_have_text("My Collection (2)")
+
+    measured = sizes(page)
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").fill("submariner")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_contain_text("We found")
+    measured += sizes(page)
+    small = [item for item in measured if item[1] < 48 or item[2] < 48 or item[3] < 18]
+    assert not small, small
+    text = page.evaluate("[...document.querySelectorAll('.find p, .find li, .find dd, .find dt, .find label')].filter(e => e.offsetParent).map(e => parseFloat(getComputedStyle(e).fontSize))")
+    assert min(text) >= 18, min(text)
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    local = [url for url, _ in requests if urlsplit(url).hostname == "127.0.0.1"]
+    assert all(SECRET not in url + (body or "") for url, body in requests)
+    data = [url for url in local if url.endswith(".json")]
+    assert data and all("/watch-search/data/" in url for url in data), data
+    assert not any("_preview" in url or "catalogue.json" in url for url in local)
+    outside = sorted({urlsplit(url).hostname for url, _ in requests if urlsplit(url).hostname != "127.0.0.1"})
+    assert not errors, errors
+    context.close()
+    print(f"PASS public Find a Watch at {width}px: search, report link, not-found message, add by hand with the Added by you label, "
+          f"saved state, 18px text, smallest target {min(min(w, h) for _, w, h, _, _ in measured):.0f}px; outside hosts asked for (blocked): {outside or 'none'}", flush=True)
+
+
+with sync_playwright() as playwright:
+    chrome = shutil.which("chromium") or shutil.which("google-chrome")
+    browser = playwright.chromium.launch(executable_path=chrome)
+    for width in (320, 390):
+        check(browser, width)
+    browser.close()
