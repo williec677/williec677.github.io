@@ -29,8 +29,9 @@ const PUBLIC_DIR = 'watch-search';
 // The files public-build.mjs writes besides the data files. Nothing else may be in /watch-search/.
 export const PUBLIC_STATIC = ['collection-store.js', 'collection.js', 'find.css', 'find.js', 'index.html', 'model.js'];
 const overlay = /(?:\/_preview\/catalogue|_catalogue_preview|Watch catalogue preview)/i;
-// Any preview path or text. Wider than `overlay`, used on the public Find a Watch files and the search index.
-const previewText = /_preview|_catalogue_preview|\/preview\/catalogue|catalogue preview/i;
+// Any preview path or text, used on the public Find a Watch files, the search index and the feed.
+// `_preview` counts only as a whole path part, so an ordinary file name such as blue_preview_1080x1920.mp4 is not a leak.
+const previewText = /(?:^|[^A-Za-z0-9])_preview(?![A-Za-z0-9])|_catalogue_preview|\/preview\/catalogue|Watch catalogue preview/i;
 const NAV_LINK = /<a href="\/watch-search\/"(?: aria-current="page")?>Find a Watch<\/a>/;
 const WATCH_SEARCH_LOC = '<loc>https://mrtictoctalk.com/watch-search/</loc>';
 const noindex = /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*>/gi;

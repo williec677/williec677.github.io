@@ -207,6 +207,16 @@ test('a catalogue change cannot publish prices, unverified, non-maker, extra or 
   await fails({ head: catalogueEdit, site: async (s, w) => w(s, 'watch-search/data/extra.json', []) }, /not planned/);
 });
 
+test('ordinary names that merely contain the word preview are not mistaken for a leak', async () => {
+  await passes({
+    head: async (repo, write) => write(repo, 'about.md', 'Changed\n'),
+    site: async (s, w) => {
+      await w(s, 'feed.xml', '<feed><content>assets/social/reels/attesa_grey_vs_blue_preview_1080x1920.mp4, a catalogue preview of the new range</content></feed>\n');
+      await w(s, 'search.json', [{ url: '/', title: 'Home' }]);
+    }
+  }, { catalogue: false });
+});
+
 test('an unverified, non-maker or priced source record stops the check, even for an unrelated pull request', async () => {
   const unrelated = async (repo, write) => write(repo, 'about.md', 'Changed\n');
   const edited = over => ({ head: unrelated, sourceEdit: true, source: [RECORDS[0], over] });
