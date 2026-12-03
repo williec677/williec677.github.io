@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { build, plan, readVerified, INTERNAL, PUBLIC_DIR } from './public-build.mjs';
 import { assertVerified, FORMAT, hasPriceText, PUBLIC_FIELDS, publicBracelet, publicRecord, VERSION } from './verified.mjs';
-import { existing, ingest, readExtracts, idFor } from './tools/ingest-verified.mjs';
+import { existing, ingest, readExtracts, readReviews, idFor } from './tools/ingest-verified.mjs';
 import { parseCsv } from './tools/csv.mjs';
 import { search, titleOf } from './public/find.mjs';
 
@@ -18,6 +18,7 @@ const good = (over = {}) => ({
   id: 'rolex-m124060-0001', maker: 'Rolex', collection: 'Submariner', model: 'Submariner', reference: '124060', product_code: 'M124060-0001',
   dial: 'Black', bezel: 'Unidirectional rotatable', bracelet: 'Oyster', case_size_mm: 41, metal: 'Oystersteel',
   verification: { status: 'verified', source_url: 'https://www.rolex.com/en-us/watches/submariner/m124060-0001', extracted_on: '2026-12-03', checked_on: '2026-12-03', checker: 'Second pass' },
+  human_review: { status: 'reviewed', verdict: 'PASS', source_file: 'review.csv', reviewed_on: '2026-12-03' },
   ...over
 });
 const file = records => [{ name: 'test.json', data: { format: FORMAT, version: VERSION, maker: 'Rolex', records } }];
@@ -132,15 +133,21 @@ test('official strap text is applied only from sourced rows and distinguishes ot
 });
 
 
-test('the committed verified Rolex file is exactly what the ingestion tool makes from the second-pass file', async () => {
+test('the committed verified Rolex file is exactly what the ingestion tool makes from the second-pass files and the human reviews', async () => {
   const source = '/workspace/open-db/enrichment/rolex';
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
-  if (!existsSync(join(source, 'verification_pass1.csv'))) return;
+  const files = ['verification_pass1.csv', 'batch1_second_pass.csv', 'batch1_verification.csv', 'human_review_67.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
+  if (!files.every(name => existsSync(join(source, name)))) return;
+  const read = async name => parseCsv(await readFile(join(source, name), 'utf8'));
   let straps = [];
-  if (existsSync(join(source, 'strap_details.csv'))) straps = parseCsv(await readFile(join(source, 'strap_details.csv'), 'utf8'));
-  const result = ingest({ extracts: await readExtracts(source), verification: parseCsv(await readFile(join(source, 'verification_pass1.csv'), 'utf8')),
-    known: await existing(), straps, today: '2026-12-03' });
+  if (existsSync(join(source, 'strap_details.csv'))) straps = await read('strap_details.csv');
+  const reviews = [...readReviews(await read('human_review_67.csv'), 'human_review_67.csv', '2026-12-03'), ...readReviews(await read('batch1_verification.csv'), 'batch1_verification.csv', '2026-12-03'),
+    ...readReviews(await read('unsure5_decision.csv'), 'unsure5_decision.csv', '2026-12-03'),
+    ...readReviews(await read('corrected29_result.csv'), 'corrected29_result.csv', '2026-12-03')];
+  const extracts = await readExtracts(source);
+  const first = ingest({ extracts, verification: await read('verification_pass1.csv'), known: await existing(), straps, reviews, today: '2026-12-03' });
+  const result = ingest({ extracts, verification: await read('batch1_second_pass.csv'), known: await existing(), previous: first.records, straps, reviews, today: '2026-12-03' });
   assert.deepEqual(result.records, committed);
 });
 
@@ -156,7 +163,7 @@ test('the public build refuses anything unverified, internal, priced or from out
     [good({ dial: 'retail price 9,000 USD' }), /Price text/],
     [good({ metal: '9,000 dollars' }), /Price text/],
     [good({ bezel: 'priced at 9000' }), /Price text/],
-    [good({ human_review: 'unreviewed' }), /not allowed/],
+    [good({ human_review: 'unreviewed' }), /Expected an object/],
     [good({ verification: { ...good().verification, source_url: 'https://www.timepiecepedia.com/x' } }), /not an official maker page/],
     [good({ verification: { ...good().verification, source_url: 'http://www.rolex.com/x' } }), /not an official maker page/],
     [good({ verification: { ...good().verification, checked_on: '2026-02-30' } }), /calendar date/],
@@ -279,4 +286,87 @@ test('the public page keeps the simple search, the exact messages and the privat
     assert.deepEqual(search(records, text).map(record => record.id), ids, text);
   }
   assert.equal(titleOf(records[1]), 'Rolex GMT-Master II 126710BLNR');
+});
+
+const REVIEW = { status: 'reviewed', verdict: 'PASS', source_file: 'review.csv', reviewed_on: '2026-12-03' };
+
+test('a record is public only with a documented human review on file', () => {
+  assert.equal(plan(file([good()])).count, 1);
+  const { human_review, ...bare } = good();
+  assert.throws(() => plan(file([bare])), /documented human review is required/);
+  for (const [review, reason] of [
+    [{ ...REVIEW, status: 'unreviewed' }, /Only a reviewed record counts/], [{ ...REVIEW, verdict: 'FAIL' }, /explicit PASS/],
+    [{ ...REVIEW, verdict: 'UNSURE' }, /explicit PASS/], [{ ...REVIEW, verdict: '' }, /explicit PASS/], [{ ...REVIEW, verdict: 'pass' }, /explicit PASS/], [{ ...REVIEW, reviewed_on: '2026-02-31' }, /calendar date/],
+    [{ ...REVIEW, source_file: '' }, /review file name/], [{ ...REVIEW, notes: 'x' }, /not allowed/], ['reviewed', /Expected an object/]]) {
+    assert.throws(() => plan(file([good({ human_review: review })])), reason, JSON.stringify(review));
+  }
+});
+
+test('ingestion with human reviews: PASS is kept and marked, anything else is held, and the reviewed model fills a blank one', () => {
+  const url = n => 'https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-000' + n;
+  const extract = (n, model = '') => ({ collection: 'Oyster Perpetual', model, reference: '124200', dial: 'Black', bezel: 'Domed', bracelet: 'Oyster', case_size_mm: '34',
+    metal: 'Oystersteel', source_url: url(n), extracted_on: '2026-12-03' });
+  const second = (n, model_page) => ({ collection: 'Oyster Perpetual', source_url: url(n), model_page, reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes',
+    bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match', checked_on: '2026-12-03', checker: 'hands-on read', _line: n + 1 });
+  const review = (n, verdict, model_official = '') => ({ id: 'rolex-m124200-000' + n, verdict, model_official, source_file: 'batch.csv', reviewed_on: '2026-12-03' });
+  const extracts = [extract(1, 'Oyster Perpetual 34'), extract(2), extract(3), extract(4), extract(5, 'Oyster Perpetual 34')];
+  const verification = [second(1, 'Oyster Perpetual 34'), second(2, 'Oyster Perpetual 34'), second(3, 'Oyster Perpetual 34'), second(4, 'Oyster Perpetual 34'), second(5, 'Oyster Perpetual 34')];
+  const result = ingest({ extracts, verification, today: '2026-12-03', reviews: [
+    review(1, 'PASS', 'Oyster Perpetual 34'), review(2, 'PASS', 'Oyster Perpetual 34'), review(3, 'FAIL'), review(4, 'UNSURE', 'Oyster Perpetual 34'),
+    review(5, 'PASS', 'Oyster Perpetual 36')] });
+  assert.deepEqual(result.records.map(record => record.id), ['rolex-m124200-0001', 'rolex-m124200-0002']);
+  assert.deepEqual(result.records[1].human_review, { status: 'reviewed', verdict: 'PASS', source_file: 'batch.csv', reviewed_on: '2026-12-03' });
+  assert.equal(result.records[1].model, 'Oyster Perpetual 34', 'the reviewed model fills a blank extract model');
+  assert.deepEqual(result.rejected.map(item => item.reason.split(' (')[0]), [
+    'Human review verdict is FAIL', 'Human review verdict is UNSURE', 'Model differs between the extract and the human review']);
+  const unreviewed = ingest({ extracts, verification, today: '2026-12-03', reviews: [review(1, 'PASS')] });
+  assert.deepEqual(unreviewed.records.map(record => record.id), ['rolex-m124200-0001']);
+  assert.equal(unreviewed.rejected.filter(item => item.reason === 'No documented human review').length, 4);
+  // An earlier record without a review gets one from the review files; it is not changed otherwise.
+  const { human_review, ...before } = good();
+  const kept = ingest({ extracts: [], verification: [], previous: [before], today: '2026-12-03', reviews: [{ ...review(1, 'PASS'), id: before.id }] });
+  assert.deepEqual(kept.records[0], { ...before, human_review: { ...REVIEW, source_file: 'batch.csv' } });
+  // A review marker alone never qualifies a record: an earlier record whose review is UNSURE, FAIL or missing is held, and only a later explicit PASS restores it.
+  const held = { ...before, human_review: { ...REVIEW, verdict: 'UNSURE' } };
+  for (const reviews of [[], [{ ...review(1, 'UNSURE'), id: before.id }], [{ ...review(1, 'FAIL'), id: before.id }], [{ ...review(1, ''), id: before.id }]]) {
+    const out = ingest({ extracts: [], verification: [], previous: [held], today: '2026-12-03', reviews: [{ ...review(1, 'PASS'), id: 'someone-else' }, ...reviews] });
+    assert.deepEqual(out.records, [], JSON.stringify(reviews));
+    assert.match(out.rejected[0].reason, /^Earlier record held/);
+  }
+  const lateRecheck = ingest({ extracts: [], verification: [], previous: [held], today: '2026-12-03',
+    reviews: [{ ...review(1, 'UNSURE'), id: before.id }, { ...review(1, 'PASS'), id: before.id, source_file: 'recheck.csv' }] });
+  assert.deepEqual(lateRecheck.records.map(record => record.human_review), [{ ...REVIEW, source_file: 'recheck.csv' }]);
+  assert.equal(readReviews([{ id: 'x', result: 'PASS', printed_model_verbatim: 'Datejust 36' }], 'f.csv', '2026-12-03')[0].model_official, 'Datejust 36');
+  assert.deepEqual(readReviews([{ id: '', source_url: url(1), result: 'pass', model_official: 'X' }], 'f.csv', '2026-12-03'),
+    [{ id: 'rolex-m124200-0001', verdict: 'PASS', model_official: 'X', source_file: 'f.csv', reviewed_on: '2026-12-03' }]);
+});
+
+test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without creating duplicates', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
+  const op = records.filter(record => record.collection === 'Oyster Perpetual');
+  assert.equal(op.length, 50);
+  assert.equal(records.length - op.length, 67);
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+  assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
+  assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
+  assert.ok(op.every(record => /^Oyster Perpetual (28|31|34|36|41)$/.test(record.model) && record.model.endsWith(String(record.case_size_mm))), 'model names are the printed ones');
+  assert.ok(op.every(record => ['batch1_verification.csv', 'corrected29_result.csv'].includes(record.human_review.source_file) && record.human_review.verdict === 'PASS' && record.human_review.reviewed_on === '2026-12-03'));
+  assert.equal(op.filter(record => record.human_review.source_file === 'corrected29_result.csv').length, 18, 'the 18 blank-model rows were read a second time');
+  assert.ok(op.every(record => !('nickname' in record) && !('movement' in record) && !('strap_text' in record)));
+  assert.ok(records.every(record => record.human_review?.status === 'reviewed' && record.human_review.verdict === 'PASS'), 'every public record has a documented human review with an explicit PASS');
+  for (const [id, model] of [['rolex-m53505-0002', 'Padellone'], ['rolex-m53505-0003', 'Padellone'], ['rolex-m53506-0002', 'Padellone'], ['rolex-m126680-0001', 'Yacht-Master II'], ['rolex-m126688-0001', 'Yacht-Master II']]) {
+    const record = records.find(item => item.id === id);
+    assert.equal(record.model, model, 'the printed collection name is the model');
+    assert.deepEqual(record.human_review, { status: 'reviewed', verdict: 'PASS', source_file: 'unsure5_decision.csv', reviewed_on: '2026-12-03' });
+  }
+  assert.ok(op.every(record => record.id === 'rolex-m' + record.product_code.slice(1).toLowerCase() && record.verification.source_url.endsWith('/m' + record.product_code.slice(1).toLowerCase())));
+  for (const id of ['rolex-m124060-0001', 'rolex-m126710blnr-0003', 'rolex-m52508-0006']) assert.ok(records.some(record => record.id === id), id);
+  const found = (query) => search(records.map(publicRecord), query);
+  assert.equal(found('124200').length, 5);
+  assert.ok(found('124200').every(record => record.reference === '124200' && record.model === 'Oyster Perpetual 34'));
+  assert.equal(found('Oyster Perpetual 36').length, 11);
+  assert.equal(found('126710BLNR').length, 2);
+  assert.equal(found('52508 intense white leather').length, 2);
+  assert.equal(found('Zzzz 000000').length, 0, 'the not-found example stays absent');
+  assert.equal(found('12420').length, 0, 'a partial number is not a match');
 });

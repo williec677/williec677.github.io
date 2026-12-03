@@ -17,6 +17,7 @@ const verified = (id, over = {}, status = 'verified') => ({
   id, maker: 'Rolex', collection: 'Submariner', model: 'Submariner', reference: id.split('-')[1].replace('m', '').slice(0, 6), product_code: id.split('-')[1].toUpperCase() + '-0001',
   dial: 'Black', bezel: 'Rotatable', bracelet: 'Oyster', case_size_mm: 41, metal: 'Oystersteel',
   verification: { status, source_url: 'https://www.rolex.com/en-us/watches/submariner/' + id.split('-')[1], extracted_on: '2026-12-03', checked_on: '2026-12-03', checker: 'Second pass' },
+  human_review: { status: 'reviewed', verdict: 'PASS', source_file: 'review.csv', reviewed_on: '2026-12-03' },
   ...over
 });
 const RECORDS = [verified('rolex-m124060-0001'), verified('rolex-m126610-0001')];

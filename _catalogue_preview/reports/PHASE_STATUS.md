@@ -4,7 +4,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## What is live
 
-- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 67 Rolex watches, each checked against the maker's own pages (see Verification standards). The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
+- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 117 Rolex watches (the first 67 plus Batch 1, 50 Oyster Perpetual configurations), each checked against the maker's own pages (see Verification standards). The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
 - **Search:** pick a brand, type a model name or number, press Search. Whole identifiers only, so `C1` never finds `C12`. A watch that is not listed gets this message: "We haven't verified this watch yet. You can still add it manually to your collection."
 - **My Collection:** a private list kept only in the visitor's browser. Two taps to save a found watch, an optional note and dates, a dashboard with the watch count and service reminders, backup to a file and restore from it. Watches added by hand are labelled "Added by you. Not verified against manufacturer information."
 - **Report an Error** on every result links to the contact section of the privacy page.
@@ -25,8 +25,9 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## Verification standards
 
-1. A record is public only if it is **verified**: every field was compared with the maker's own product page and matched.
-   - **How the 67 live records were verified:** each had its fields read from the official Rolex page in a browser. A second, separate automated browser pass then compared every field against the same official page. A third, hands-on page-by-page review recorded 62 PASS, 0 FAIL and 5 UNSURE. The 5 UNSURE rows have a blank model because the maker page prints only the collection name (three Padellone, two Yacht-Master II). They were accepted because the collection name matches the official documentation. Independent cross-checks by Claude, Gemini and NotebookLM found no wrong values. Will approved the release.
+1. A record is public only if it is **verified**: every field was compared with the maker's own product page and matched. It also needs a documented human review with an explicit PASS verdict. A review marker alone never qualifies a record; UNSURE, FAIL and a missing review are refused by the ingest tool and the public build.
+   - **How the 67 live records were verified:** each had its fields read from the official Rolex page in a browser. A second, separate automated browser pass then compared every field against the same official page. A third, hands-on page-by-page review recorded 62 PASS, 0 FAIL and 5 UNSURE. The 5 UNSURE rows have a blank model because the maker page prints only the collection name (three Padellone, two Yacht-Master II). A re-check found the same: everything matches and the page prints only the collection name. The collection name is recorded as their model, and the decision to accept that is recorded as PASS in `unsure5_decision.csv`, which keeps the re-check file as its evidence. Independent cross-checks by Claude, Gemini and NotebookLM found no wrong values. Will approved the release.
+   - **Batch 1 (50 Oyster Perpetual):** each configuration was read live on its official page in a hands-on, page-by-page review: 50 PASS, 0 FAIL, 0 UNSURE. The page prints no nicknames, so none are recorded. The model is the exact name printed on each page (Oyster Perpetual 28, 31, 34, 36 or 41). The 18 rows whose model was filled in from the page were then read a second time (18 PASS, `corrected29_result.csv`). Every public record now carries a documented human review (file name, verdict and date). An automated second read of the 50 pages was blocked by rolex.com (HTTP 403) and has not run.
    - **For every later batch:** the same steps apply, and a person does the final page-by-page review before anything is public.
 2. The source address must be an official maker page on the allowlist (`www.rolex.com` so far). Third-party and open data are never a source for a public record.
 3. Verified records carry the check date. The page says "Checked against the Rolex website on" that date.
@@ -43,7 +44,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## Remaining work (postponed, not started)
 
-- About 290 remaining Rolex rows still to be extracted and verified.
+- About 260 remaining Rolex configurations (Oyster Perpetual 277200, Datejust, Lady-Datejust, Day-Date, Sky-Dweller, Cosmograph Daytona), in batches of at most 50 per draft pull request. Batch 1 is the first.
 - Omega, Cartier, Tudor and TAG Heuer enrichment from official pages, in that order after Rolex.
 - Vintage coverage.
 - A dedicated contact email and contact page for Report an Error (today it links to the privacy page).

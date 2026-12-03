@@ -12,6 +12,8 @@ from playwright.sync_api import expect, sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4190/watch-search/"
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
+# A reference that is, and will always be, absent from the catalogue, so later batches never change the not-found check.
+FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
 MINE = "Added by you. Not verified against manufacturer information."
 SECRET = "Private note kept in this browser"
@@ -72,14 +74,31 @@ def check(browser, width):
     assert all("Intense white" in t and "52508" in t for t in text), text
     shot("4-52508-two-cards")
 
-    page.locator("#query").fill("Datejust 126334")
+    # Batch 1: a new reference, then a model name that several references share.
+    page.locator("#query").fill("124200")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text("We found 5 watches.")
+    five = page.locator("#results .find-card")
+    expect(five).to_have_count(5)
+    assert all("124200" in t and "Oyster Perpetual 34" in t for t in five.all_inner_texts()), five.all_inner_texts()
+    expect(five.first.get_by_role("link", name="Report an Error")).to_have_attribute("href", "/privacy/#changes-and-contact")
+    shot("5-batch1-reference-124200")
+    page.locator("#query").fill("Oyster Perpetual 36")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text("We found 11 watches.")
+    model = page.locator("#results .find-card")
+    assert model.count() >= 1
+    assert all("Oyster Perpetual 36" in t for t in model.all_inner_texts())
+    shot("6-batch1-model-name")
+
+    page.locator("#query").fill(FAKE)
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("2-not-found")
     page.get_by_role("button", name="Add it by hand").tap()
     vault = page.locator("#vault")
     expect(vault.get_by_label("Brand")).to_have_value("Rolex")
-    expect(vault.get_by_label("Model or name")).to_have_value("Datejust 126334")
+    expect(vault.get_by_label("Model or name")).to_have_value(FAKE)
     page.get_by_text("Add optional details").tap()
     vault.get_by_label("Notes").fill(SECRET)
     vault.get_by_role("button", name="Save", exact=True).tap()
