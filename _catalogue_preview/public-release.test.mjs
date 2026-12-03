@@ -138,7 +138,7 @@ test('the committed verified Rolex file is exactly what the ingestion tool makes
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
   // The chain, in order: the first 67, then one second-pass file per batch. Review files are read in order and the last review of a watch wins.
-  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv', 'batch2b_second_pass.csv'];
+  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv', 'batch2b_second_pass.csv', 'batch2c_second_pass.csv'];
   const reviewFiles = ['human_review_67.csv', 'batch1_verification.csv', 'batch2_3_verification.csv', 'batch4_6_verification.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
   const files = ['verification_pass1.csv', ...passes, ...reviewFiles];
   if (!files.every(name => existsSync(join(source, name)))) return;
@@ -375,14 +375,14 @@ test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without cr
 });
 
 // Batches 2 to 6 are added as stacked draft pull requests of at most 50 configurations each. This table is the running total after the latest one.
-const TOTALS = { 'Oyster Perpetual': 56, Datejust: 56 };
+const TOTALS = { 'Oyster Perpetual': 56, Datejust: 56, 'Lady-Datejust': 48 };
 
 test('the running total by collection matches the latest batch', async () => {
   const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   const byCollection = {};
   for (const record of records) byCollection[record.collection] = (byCollection[record.collection] ?? 0) + 1;
   for (const [collection, count] of Object.entries(TOTALS)) assert.equal(byCollection[collection], count, collection);
-  assert.equal(records.length, 117 + 36 + 26);
+  assert.equal(records.length, 117 + 36 + 26 + 48);
 });
 
 test('Batch 2A: the 277200 family and the 31 mm Datejust family were added with printed model names, nothing held and no duplicates', async () => {
@@ -426,5 +426,25 @@ test('Batch 2B: the 36 mm and 41 mm Datejust families were added with printed mo
   assert.equal(found('Datejust 41').length, 8);
   assert.equal(found('126334').length, 3, 'the reference that used to be the not-found example');
   assert.ok(found('126334').every(record => record.model === 'Datejust 41'));
+  assert.equal(found('Zzzz 000000').length, 0);
+});
+
+test('Batch 2C: 48 Lady-Datejust configurations keep the printed model name Lady-Datejust, with nothing held and no duplicates', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
+  const lady = records.filter(record => record.collection === 'Lady-Datejust');
+  assert.equal(lady.length, 48);
+  assert.ok(lady.every(record => record.model === 'Lady-Datejust' && record.case_size_mm === 28), 'the pages print only the collection name as the model');
+  assert.deepEqual([...new Set(lady.map(record => record.reference))].sort(),
+    ['279135RBR', '279138RBR', '279139RBR', '279160', '279161', '279163', '279171', '279173', '279174', '279175', '279178']);
+  assert.ok(lady.every(record => record.human_review.source_file === 'batch4_6_verification.csv' && record.human_review.verdict === 'PASS' && record.human_review.reviewed_on === '2026-12-03'));
+  assert.ok(lady.every(record => !('nickname' in record) && !('movement' in record) && record.id === 'rolex-m' + record.product_code.slice(1).toLowerCase()));
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+  assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
+  assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('279171').length, 6);
+  assert.ok(found('279171').every(record => record.model === 'Lady-Datejust'));
+  assert.equal(found('Lady-Datejust').length, 48);
+  assert.equal(found('Datejust 36').length, 18, 'a Lady-Datejust is not a Datejust 36');
   assert.equal(found('Zzzz 000000').length, 0);
 });

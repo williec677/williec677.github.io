@@ -18,6 +18,8 @@ BATCH_CHECKS = [
     ("Datejust 31", 30, ["Datejust 31"], "batch2a-model-datejust-31"),
     ("Datejust 36", 18, ["Datejust 36"], "batch2b-model-datejust-36"),
     ("126334", 3, ["126334", "Datejust 41"], "batch2b-reference-126334"),
+    ("279171", 6, ["279171", "Lady-Datejust"], "batch2c-reference-279171"),
+    ("Lady-Datejust", 48, ["Lady-Datejust"], "batch2c-model-lady-datejust"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
