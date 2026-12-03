@@ -138,7 +138,7 @@ test('the committed verified Rolex file is exactly what the ingestion tool makes
   const committed = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
   for (const record of committed) assertVerified(record);
   // The chain, in order: the first 67, then one second-pass file per batch. Review files are read in order and the last review of a watch wins.
-  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv', 'batch2b_second_pass.csv', 'batch2c_second_pass.csv', 'batch2d_second_pass.csv', 'batch3a_second_pass.csv', 'batch3b_second_pass.csv'];
+  const passes = ['batch1_second_pass.csv', 'batch2a_second_pass.csv', 'batch2b_second_pass.csv', 'batch2c_second_pass.csv', 'batch2d_second_pass.csv', 'batch3a_second_pass.csv', 'batch3b_second_pass.csv', 'batch3c_second_pass.csv'];
   const reviewFiles = ['human_review_67.csv', 'batch1_verification.csv', 'batch2_3_verification.csv', 'batch4_6_verification.csv', 'batch7_daydate_verification.csv', 'batch8_skydweller_verification.csv', 'batch9_daytona_verification.csv', 'unsure5_decision.csv', 'corrected29_result.csv'];
   const files = ['verification_pass1.csv', ...passes, ...reviewFiles];
   if (!files.every(name => existsSync(join(source, name)))) return;
@@ -375,7 +375,7 @@ test('Batch 1: 50 reviewed Oyster Perpetual configurations were added without cr
 });
 
 // Batches 2 to 6 are added as stacked draft pull requests of at most 50 configurations each. This table is the running total after the latest one.
-const TOTALS = { 'Oyster Perpetual': 56, Datejust: 56, 'Lady-Datejust': 56, 'Day-Date': 56};
+const TOTALS = { 'Oyster Perpetual': 56, Datejust: 56, 'Lady-Datejust': 56, 'Day-Date': 56, 'Sky-Dweller': 39};
 
 test('the running total by collection matches the latest batch', async () => {
   const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
@@ -504,5 +504,25 @@ test('Batch 3B: 24 Day-Date 40 configurations were added with the printed model 
   assert.equal(found('Day-Date 40').length, 24);
   assert.equal(found('228235').length, 4);
   assert.ok(found('228235').every(record => record.model === 'Day-Date 40'));
+  assert.equal(found('Zzzz 000000').length, 0);
+});
+
+test('Batch 3C: 39 Sky-Dweller configurations were added with the printed model name, nothing held and no duplicates', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'rolex.json'), 'utf8')).records;
+  const added = records.filter(record => record.model === 'Sky-Dweller');
+  assert.equal(added.length, 39);
+  assert.ok(added.every(record => record.collection === 'Sky-Dweller' && record.case_size_mm === 42 && record.human_review.source_file === 'batch8_skydweller_verification.csv' && record.human_review.verdict === 'PASS' && record.human_review.reviewed_on === '2026-12-03'));
+  assert.deepEqual([...new Set(added.map(record => record.reference))].sort(), ['336235', '336238', '336239', '336933', '336934', '336935', '336938']);
+  assert.deepEqual(['336235', '336238', '336239', '336933', '336934', '336935', '336938'].map(reference => added.filter(record => record.reference === reference).length), [3, 4, 2, 6, 8, 8, 8]);
+  assert.ok(added.every(record => !('nickname' in record) && !('movement' in record) && record.id === 'rolex-m' + record.product_code.slice(1).toLowerCase()));
+  assert.ok(records.length >= 330);
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+  assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
+  assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
+  assert.ok(records.every(record => record.human_review.status === 'reviewed' && record.human_review.verdict === 'PASS'));
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('Sky-Dweller').length, 39);
+  assert.equal(found('336235').length, 3);
+  assert.ok(found('336235').every(record => record.model === 'Sky-Dweller'));
   assert.equal(found('Zzzz 000000').length, 0);
 });
