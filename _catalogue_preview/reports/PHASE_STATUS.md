@@ -4,7 +4,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## What is live
 
-- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 330 Rolex watches (the first 67 plus Batches 1, 2A to 2D and 3A to 3C), each checked against the maker's own pages (see Verification standards). The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
+- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 377 Rolex watches (every Rolex configuration in the official extracts: the first 67 plus Batches 1, 2A to 2D and 3A to 3D), each checked against the maker's own pages (see Verification standards). The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
 - **Search:** pick a brand, type a model name or number, press Search. Whole identifiers only, so `C1` never finds `C12`. A watch that is not listed gets this message: "We haven't verified this watch yet. You can still add it manually to your collection."
 - **My Collection:** a private list kept only in the visitor's browser. Two taps to save a found watch, an optional note and dates, a dashboard with the watch count and service reminders, backup to a file and restore from it. Watches added by hand are labelled "Added by you. Not verified against manufacturer information."
 - **Report an Error** on every result links to the contact section of the privacy page.
@@ -35,6 +35,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
    - **Batch 3A (32 Day-Date 36):** each was read live on its official page in a hands-on, page-by-page review: 32 PASS, 0 FAIL, 0 UNSURE (`batch7_daydate_verification.csv`). The model is the printed name, Day-Date 36. No nicknames are recorded.
    - **Batch 3B (24 Day-Date 40):** each was read live on its official page in a hands-on, page-by-page review: 24 PASS, 0 FAIL, 0 UNSURE (`batch7_daydate_verification.csv`). The model is the printed name, Day-Date 40. No nicknames are recorded.
    - **Batch 3C (39 Sky-Dweller, 42 mm):** each was read live on its official page in a hands-on, page-by-page review: 39 PASS, 0 FAIL, 0 UNSURE (`batch8_skydweller_verification.csv`). The pages print only the collection name as the model, so the model is `Sky-Dweller`, as printed. No nicknames are recorded. This completes the Sky-Dweller collection.
+   - **Batch 3D (47 Cosmograph Daytona, 40 mm):** each was read live on its official page in a hands-on, page-by-page review: 47 PASS, 0 FAIL, 0 UNSURE (`batch9_daytona_verification.csv`). The pages print only the collection name as the model, so the model is `Cosmograph Daytona`, as printed. No nicknames are recorded. A 15-row independent second-review sample across Batches 3A to 3D was 15 PASS.
    - **For every later batch:** the same steps apply, and a person does the final page-by-page review before anything is public.
 2. The source address must be an official maker page on the allowlist (`www.rolex.com` so far). Third-party and open data are never a source for a public record.
 3. Verified records carry the check date. The page says "Checked against the Rolex website on" that date.
@@ -51,7 +52,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## Remaining work (postponed, not started)
 
-- About 47 remaining Rolex configurations (Cosmograph Daytona), in batches of at most 50 per draft pull request.
+- Rolex: no configurations remain in the current official extracts (377 in total). New Rolex configurations, or vintage, would start a new batch (at most 50 per draft pull request).
 - Omega, Cartier, Tudor and TAG Heuer enrichment from official pages, in that order after Rolex.
 - Vintage coverage.
 - A dedicated contact email and contact page for Report an Error (today it links to the privacy page).
