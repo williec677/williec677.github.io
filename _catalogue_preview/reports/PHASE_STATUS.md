@@ -4,7 +4,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## What is live
 
-- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 67 Rolex watches, each checked against the maker's own website by a second human-reviewed pass. The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
+- **Find a Watch** at `/watch-search/`, linked from the main navigation. It lists 67 Rolex watches, each compared field by field with the maker's own website in a second, separate browser read, and approved by Will before release. The catalogue shows no prices (My Collection only keeps amounts the owner types, on that device).
 - **Search:** pick a brand, type a model name or number, press Search. Whole identifiers only, so `C1` never finds `C12`. A watch that is not listed gets this message: "We haven't verified this watch yet. You can still add it manually to your collection."
 - **My Collection:** a private list kept only in the visitor's browser. Two taps to save a found watch, an optional note and dates, a dashboard with the watch count and service reminders, backup to a file and restore from it. Watches added by hand are labelled "Added by you. Not verified against manufacturer information."
 - **Report an Error** on every result links to the contact section of the privacy page.
@@ -25,7 +25,7 @@ Status as of December 3, 2026. Find a Watch (`/watch-search/`) and My Collection
 
 ## Verification standards
 
-1. A record is public only if it is **verified**: every field was compared with the maker's own product page by a second pass and matched.
+1. A record is public only if it is **verified**: every field was compared with the maker's own product page in a second, separate pass and matched, and the batch was approved by Will before release. The 67 live records were verified by a second browser read of each maker page, not by an individual reviewer; the permanent rule below (human review) applies to every batch from now on.
 2. The source address must be an official maker page on the allowlist (`www.rolex.com` so far). Third-party and open data are never a source for a public record.
 3. Verified records carry the check date. The page says "Checked against the Rolex website on" that date.
 4. Records are never invented, merged or silently corrected. Anything that does not match is held and reported, never skipped.
