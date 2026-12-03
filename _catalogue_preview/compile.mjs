@@ -3,7 +3,8 @@ import { readFile, readdir, mkdir, writeFile, rename, copyFile } from 'node:fs/p
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { normalize, OPEN_EVIDENCE, priceRejection, titleFor, visiblePrice } from './model.mjs';
+import { MAKER_EVIDENCE, normalize, OPEN_EVIDENCE, priceRejection, titleFor, visiblePrice } from './model.mjs';
+import { identityDirectory } from './maker-identities.mjs';
 import { SCHEMA_VERSION, PROPOSED_SEED_LIMITS, previewPolicy } from './policy.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -11,6 +12,10 @@ const schema = JSON.parse(await readFile(join(here, 'schema.json'), 'utf8'));
 const readJson = async (...parts) => JSON.parse(await readFile(join(here, ...parts), 'utf8'));
 export const brandSources = await readJson('brand_sources.json');
 const openDatabase = await readJson('open_database', 'catalogue.json');
+const makerDatabase = await readJson('maker_identities.json').catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  return { evidence: MAKER_EVIDENCE, reviewer: null, brands: {} };
+});
 export const batches = await Promise.all((await readdir(join(here, 'brands')))
   .filter(name => name.endsWith('.json')).sort().map(name => readJson('brands', name)));
 for (const { maker, entries } of batches) {
@@ -237,9 +242,9 @@ function byCollection(records, collections) {
   return [...groups.values()];
 }
 
-export function checkOpenDatabase(data) {
+export function checkOpenDatabase(data, evidence = OPEN_EVIDENCE) {
   if (Object.keys(data).sort().join() !== 'brands,evidence,reviewer' ||
-      data.evidence !== OPEN_EVIDENCE || data.reviewer !== null) {
+      data.evidence !== evidence || data.reviewer !== null) {
     fail('Timepiecepedia', 'evidence', 'Expected an open source flag and null reviewer');
   }
   for (const [maker, rows] of Object.entries(data.brands)) {
@@ -260,10 +265,10 @@ export function checkOpenDatabase(data) {
 }
 
 checkOpenDatabase(openDatabase);
-const openDigest = digest(encode(openDatabase));
-
-export async function compile(output, input = seed) {
+export async function compile(output, input = seed, makerData = makerDatabase) {
+  checkOpenDatabase(makerData, MAKER_EVIDENCE);
   const compiled = project(input);
+  const identities = identityDirectory(openDatabase, makerData, input);
   await mkdir(output, { recursive: true });
   const sizes = {};
   async function release(version, catalogue, includeOpen = false) {
@@ -312,13 +317,13 @@ export async function compile(output, input = seed) {
     if (all_brands) await put('index.json', full, 'index');
     if (includeOpen) {
       const directory = [];
-      for (const [maker, rows] of Object.entries(openDatabase.brands)) {
-        if (!rows.length) continue;
+      for (const [maker, items] of identities) {
         const parts = [];
         let group = [];
         let raw = 0;
+        let evidence;
         async function writeGroup(records) {
-          const payload = { evidence: openDatabase.evidence, reviewer: null, records };
+          const payload = { evidence, reviewer: null, records };
           if (!fits('index', payload) && records.length > 1) {
             const half = Math.floor(records.length / 2);
             await writeGroup(records.slice(0, half));
@@ -332,14 +337,15 @@ export async function compile(output, input = seed) {
           parts.push([bytes, sha256]);
           delete files[file];
         }
-        for (const row of rows) {
-          const size = encode(row).length;
-          if (raw + size > 60 * KB && group.length) {
+        for (const item of items) {
+          const size = encode(item.row).length;
+          if (group.length && (raw + size > 60 * KB || evidence !== item.evidence)) {
             await writeGroup(group);
             group = [];
             raw = 0;
           }
-          group.push(row);
+          evidence = item.evidence;
+          group.push(item.row);
           raw += size;
         }
         if (group.length) await writeGroup(group);
@@ -350,7 +356,7 @@ export async function compile(output, input = seed) {
     }
     return { schema_version: SCHEMA_VERSION, catalog_version: version, files, brands, all_brands };
   }
-  const version = 'sample-' + digest(encode([compiled, openDigest])).slice(0, 16);
+  const version = 'sample-' + digest(encode([compiled, identities])).slice(0, 16);
   let prior = null;
   try {
     prior = JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'));

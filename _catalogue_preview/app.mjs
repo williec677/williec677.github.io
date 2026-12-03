@@ -1,5 +1,5 @@
 import {
-  findWatches, matchOpen, nicknameNote, normalize, OPEN_EVIDENCE, openEntries, placeholderFor, searchWatches,
+  findWatches, matchOpen, nicknameNote, normalize, openEntries, placeholderFor, searchWatches,
   suggestWatches, titleFor, watchCount, WATCH_MESSAGES
 } from './model.mjs';
 import { SCHEMA_VERSION, previewPolicy } from './policy.mjs';
@@ -136,7 +136,7 @@ function resultCard(record, alias, detail, choose, heading = 'h3') {
   if (record.distinguishing_feature) card.append(make('p', record.distinguishing_feature));
   if (alias) card.append(make('p', nicknameNote(alias)));
   if (record.historical) card.append(make('p', 'Older model, no longer sold'));
-  if (record.evidence === OPEN_EVIDENCE) card.append(make('p', record.evidence));
+  if (record.evidence) card.append(make('p', record.evidence));
   card.append(placeholder);
   if (choose) {
     card.append(button('Choose ' + title, () => choose(record)));
@@ -301,7 +301,7 @@ async function search() {
     startOver.hidden = !previewPolicy.proposedStartOver;
     const { index, release } = await getIndex(maker);
     let result = searchWatches(index, maker, text, selection, previewPolicy);
-    if (selection?.record.evidence === OPEN_EVIDENCE && selection.record.maker === maker) {
+    if (selection?.record.evidence && selection.record.maker === maker) {
       result = { records: [selection.record], mode: 'exact' };
     } else if (text.trim() && !['exact', 'choices'].includes(result.mode)) {
       const open = matchOpen(await getOpen(maker), text, 20);

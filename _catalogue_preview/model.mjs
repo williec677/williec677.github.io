@@ -7,7 +7,7 @@ const compact = value => normalize(value).replaceAll(' ', '');
 export function titleFor(record) {
   const name = record.official_name;
   const reference = record.reference_number;
-  const base = record.evidence === OPEN_EVIDENCE && (name === reference || name.endsWith(' ' + reference))
+  const base = record.evidence && (name === reference || name.endsWith(' ' + reference))
     ? record.maker + ' ' + name : [record.maker, name, reference].join(' ');
   return record.distinguishing_feature ? base + ', ' + record.distinguishing_feature : base;
 }
@@ -108,9 +108,10 @@ export function suggestWatches(index, brand, query, policy) {
 }
 
 export const OPEN_EVIDENCE = 'open database, not yet checked against the maker';
+export const MAKER_EVIDENCE = "read from the maker's page on 2026-12-02, not yet human-reviewed";
 
 export function openEntries(maker, { records, evidence, reviewer }) {
-  if (evidence !== OPEN_EVIDENCE || reviewer !== null) throw new Error('Invalid open database evidence');
+  if (![OPEN_EVIDENCE, MAKER_EVIDENCE].includes(evidence) || reviewer !== null) throw new Error('Invalid open database evidence');
   return records.map(([family, official_name, reference_number, aliases]) => {
     const search_variants = aliases.filter(alias => typeof alias === 'string');
     const record = { id: maker + ':' + reference_number, maker, family, official_name, reference_number,
@@ -127,8 +128,11 @@ export function matchOpen(entries, query, limit) {
   const matches = [];
   let total = 0;
   let exactCount = 0;
+  let direct = false;
   for (const [record, references, text] of entries) {
     if (references.includes(key)) {
+      if (references[0] === key && !direct) { direct = true; exact.length = exactCount = 0; }
+      if (direct && references[0] !== key) continue;
       exactCount++;
       if (exact.length < PROPOSED_AMBIGUOUS_CHOICE_LIMIT) exact.push(record);
     } else if (references.some(ref => ref.startsWith(key)) || words.every(word => text.includes(word))) {

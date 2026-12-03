@@ -70,11 +70,11 @@ def layout(context, page, width, font, keyboard):
     assert response.headers["x-robots-tag"] == "noindex, nofollow, noarchive"
     assert response.headers["cache-control"] == "no-store"
     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,nofollow,noarchive"
-    expect(page.locator("#brand option")).to_have_count(207)
+    expect(page.locator('#brand option:not([value=""])')).to_have_count(207)
     assert page.locator("#brand option").first.text_content() == "Choose a brand"
-    for name in ["Omega", "Rolex", "Casio", "Christopher Ward"]:
+    for name in ["Omega", "Rolex", "Casio", "Christopher Ward", "Direnzo"]:
         expect(page.locator("#brand option").filter(has_text=re.compile("^" + name + "$"))).to_have_count(1)
-    for name in ["Baltic", "Bulova", "Mermont", "Direnzo"]:
+    for name in ["Baltic", "Bulova", "Mermont"]:
         expect(page.locator("#brand option").filter(has_text=re.compile("^" + name + "$"))).to_have_count(0)
     brand = page.get_by_role("combobox", name="Brand", exact=True)
     query = page.get_by_role("combobox", name="Model name or number")
@@ -194,6 +194,10 @@ def layout(context, page, width, font, keyboard):
         for w, h, size, text, border in measured["controls"]:
             assert w >= 48 and h >= 48 and size >= font and text >= 7, measured
             assert border is None or border >= 4.5, measured
+    search_controls = page.locator("#search :is(select, input, button)")
+    assert search_controls.count() == 3
+    for control in search_controls.all():
+        assert control.bounding_box()["height"] >= 64
     controls = suggestion_sizes["controls"] + result_sizes["controls"]
     print(f"PASS {width}px, {font}px text, minimum target {min(min(w, h) for w, h, *_ in controls):.0f}px, "
           f"text contrast {min(target[3] for target in controls):.2f}, "
@@ -214,7 +218,7 @@ def cold(browser):
     page.on("response", lambda response: sizes.update({response.url.rsplit("/", 1)[-1]: int(response.headers["content-length"])})
             if response.url.endswith(".json") and response.ok else None)
     page.goto(URL)
-    expect(page.locator("#brand option")).to_have_count(207)
+    expect(page.locator('#brand option:not([value=""])')).to_have_count(207)
     page.locator("#brand").select_option("Rolex")
     page.locator("#query").evaluate("(input) => input.value = 'Batman'")
     page.evaluate("""() => {
@@ -260,7 +264,7 @@ def open_catalogue(browser):
 
     page.on("response", response_size)
     page.goto(URL)
-    expect(page.locator("#brand option")).to_have_count(207)
+    expect(page.locator('#brand option:not([value=""])')).to_have_count(207)
     assert not shards
     page.locator("#brand").select_option("Omega")
     query = page.locator("#query")
@@ -303,6 +307,30 @@ def open_catalogue(browser):
     context.close()
 
 
+def maker_identities(browser):
+    page = browser.new_page(viewport={"width": 320, "height": 800}, has_touch=True)
+    page.goto(URL)
+    brand = page.locator("#brand")
+    query = page.locator("#query")
+    results = page.locator("#results")
+    brand.select_option("Christopher Ward")
+    expected = "Christopher Ward C1 Moonphase 37 C01-37AMP2-S00B0-B1"
+    for reference in ["C01-37AMP2-S00B0-B1", "C01-37AMP2-S00B0-MB", "C01-37AMP2-S00B0"]:
+        query.fill(reference)
+        query.press("Enter")
+        expect(results.locator("h3")).to_have_text([expected])
+        expect(results).to_contain_text("read from the maker's page on 2026-12-02, not yet human-reviewed")
+        assert not results.locator("img").count()
+        assert not re.search(r"\$|MSRP|37mm|Automatic|Leather|Bracelet|Aventurine", results.inner_text(), re.I)
+        assert page.evaluate("document.documentElement.scrollWidth") == 320
+    brand.select_option("Direnzo")
+    query.fill("DRZ 02R Blue Date")
+    query.press("Enter")
+    expect(results.locator("h3")).to_have_text(["Direnzo DRZ 02R Blue Date"])
+    print("PASS maker evidence, Christopher Ward variant searches and Direnzo selection at 320px", flush=True)
+    page.close()
+
+
 def unavailable(browser):
     for version, publication in [(100, "local_sample"), (1, "public")]:
         page = browser.new_page()
@@ -328,6 +356,7 @@ with sync_playwright() as playwright:
         context.close()
     cold(browser)
     open_catalogue(browser)
+    maker_identities(browser)
     unavailable(browser)
     browser.close()
 

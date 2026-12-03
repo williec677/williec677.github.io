@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { checkOpenDatabase, compile, seed } from './compile.mjs';
-import { matchOpen, OPEN_EVIDENCE, openEntries } from './model.mjs';
+import { MAKER_EVIDENCE, matchOpen, OPEN_EVIDENCE, openEntries } from './model.mjs';
 
 const residualSpec = /\b(?:steel|gold|titanium|platinum|bronze|ceramic|carbon[\s-]+fiber|silver[\s-]+plated|pvd|two[\s-]+tone|rolesor|mother[\s-]+of[\s-]+pearl|tantalum|dlc|ros[ée]gold|rotgold|gelbgold|wei(?:ß|ss)gold|edelstahl|stahl|platin|titane|nacre|\d+(?:[.,]\d+)?\s*(?:mm|bar|atm))\b/i;
 
@@ -21,6 +21,7 @@ test('the compiled open catalogue carries only flagged identities and alternate 
     const directory = JSON.parse(await readFile(join(root, manifest.files['open_directory.json'].path)));
     const brands = new Map();
     const claimed = new Map();
+    const makerRead = [];
     const legacy = new Set(seed.entries.flatMap(entry => [entry, ...entry.configurations]
       .flatMap(item => [item.reference_number?.value, item.maker_product_code?.value].filter(Boolean))
       .map(reference => entry.maker.value + ':' + reference.toLowerCase())));
@@ -38,7 +39,7 @@ test('the compiled open catalogue carries only flagged identities and alternate 
         assert.ok(gunzipSync(compressed).equals(raw));
         const shard = JSON.parse(raw);
         assert.deepEqual(Object.keys(shard).sort(), ['evidence', 'records', 'reviewer']);
-        assert.equal(shard.evidence, OPEN_EVIDENCE);
+        assert.ok([OPEN_EVIDENCE, MAKER_EVIDENCE].includes(shard.evidence));
         assert.equal(shard.reviewer, null);
         for (const row of shard.records) {
           assert.equal(row.length, 4, maker + ' identity projection');
@@ -46,7 +47,8 @@ test('the compiled open catalogue carries only flagged identities and alternate 
           assert.equal(typeof family, 'string');
           assert.ok(name.trim() && reference.trim(), maker + ' ' + reference);
           assert.doesNotMatch(name, residualSpec, maker + ' ' + reference);
-          assert.ok(Array.isArray(aliases) && aliases.length <= 4);
+          assert.ok(Array.isArray(aliases));
+          if (maker !== 'Christopher Ward') assert.ok(aliases.length <= 4);
           assert.ok(!legacy.has(maker + ':' + reference.toLowerCase()), maker + ' ' + reference + ' overlaps a seed');
         }
         records.push(...openEntries(maker, shard));
@@ -55,7 +57,8 @@ test('the compiled open catalogue carries only flagged identities and alternate 
         assert.deepEqual(Object.keys(record).sort(), [
           'evidence', 'family', 'id', 'maker', 'official_name', 'reference_number', 'reviewer', 'search_variants'
         ]);
-        assert.equal(record.evidence, 'open database, not yet checked against the maker');
+        if (record.evidence === MAKER_EVIDENCE) makerRead.push(record);
+        else assert.equal(record.evidence, OPEN_EVIDENCE);
         assert.equal(record.reviewer, null);
         const id = record.id.toLowerCase();
         assert.ok(!claimed.has(id), id);
@@ -64,13 +67,15 @@ test('the compiled open catalogue carries only flagged identities and alternate 
       brands.set(maker, records);
     }
     const dropdown = new Set([...brands.keys(), ...manifest.brands.map(brand => brand.name)]);
-    assert.equal(dropdown.size, 206);
-    assert.equal(brands.size, 206);
-    assert.equal(claimed.size, 40678);
+    assert.equal(dropdown.size, 207);
+    assert.equal(brands.size, 207);
+    assert.equal(claimed.size, 41238);
+    assert.equal(makerRead.length, 901);
+    assert.equal(claimed.size - makerRead.length, 40337);
     for (const [brand, count] of Object.entries({
-      Casio: 122, Seiko: 138, 'Grand Seiko': 104, 'Christopher Ward': 4, Citizen: 1
+      Casio: 122, Seiko: 360, 'Grand Seiko': 140, 'Christopher Ward': 157, Citizen: 1, Tissot: 2097, Direnzo: 23
     })) assert.equal(brands.get(brand).length, count, brand);
-    for (const brand of ['Autodromo', 'Baltic', 'Bulova', 'Mermont', 'Direnzo']) assert.ok(!dropdown.has(brand), brand);
+    for (const brand of ['Autodromo', 'Baltic', 'Bulova', 'Mermont']) assert.ok(!dropdown.has(brand), brand);
     let seedCount = 0;
     for (const { name, indexes } of manifest.brands) {
       assert.ok(dropdown.has(name), name);
@@ -81,6 +86,17 @@ test('the compiled open catalogue carries only flagged identities and alternate 
       }
     }
     assert.equal(seedCount, 11);
+    const imported = JSON.parse(await readFile(new URL('./maker_identities.json', import.meta.url)));
+    const wardGroups = new Set();
+    for (const [maker, rows] of Object.entries(imported.brands)) {
+      for (const [, , reference] of rows) {
+        const match = matchOpen(brands.get(maker), reference, 20);
+        assert.equal(match.mode, 'exact', maker + ' ' + reference);
+        assert.equal(match.records[0].evidence, MAKER_EVIDENCE, maker + ' ' + reference);
+        if (maker === 'Christopher Ward') wardGroups.add(match.records[0].id);
+      }
+    }
+    assert.equal(wardGroups.size, 153);
     assert.equal(matchOpen(brands.get('Rolex'), 'm126900-0001', 20).records[0].reference_number, '126900-0001');
     assert.equal(matchOpen(brands.get('Rolex'), 'datejust', 8).records.length, 8);
     const broad = matchOpen(brands.get('Omega'), 'seamaster', 20);

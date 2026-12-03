@@ -30,3 +30,13 @@ Choose a brand to search its imported references and eligible original records. 
 ## Preview release
 
 The compiler emits a manifest, search indexes and detail shards under the local preview route. It verifies payload sizes and replaces the manifest last. The browser checks file sizes and hashes. The previous local release supports fallback when a catalogue file fails to load. An unsupported schema leaves manual entry available. The compiler blocks public release. The loopback server retains the unpublished headers and the production build excludes the preview.
+
+## Supplied maker identities
+
+When the maker CSV is available, run:
+
+```sh
+python3 _catalogue_preview/tools/import-maker-identities.py _catalogue_preview/open_database/maker_identities.csv
+```
+
+The CSV needs brand, model name, reference, source URL and read date columns. The importer keeps identity fields only, counts duplicate brand and reference pairs, and records the supplied maker read date with no human reviewer. Run the offline fixtures again after importing. The loopback catalogue prefers maker identities over duplicate open records while preserving the original preview seeds. Matching modern Christopher Ward band variants share one result. Each original reference still finds that result. The importer does not confirm manufacturer facts or enable publication.
