@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { test } from 'node:test';
-import { backupText, dollars, dollarsToCents, longDate, summary, FORMAT, has, KEY, MAX_FILE, migrate, needsBackup, openCollection, skippedNote, titleOf, UNIDENTIFIED, VAULT_KEY } from './collection-store.mjs';
+import { mock, test } from 'node:test';
+import { backupText, dollars, dollarsToCents, longDate, summary, FORMAT, has, KEY, MAX_FILE, migrate, needsBackup, today, openCollection, skippedNote, titleOf, UNIDENTIFIED, VAULT_KEY } from './collection-store.mjs';
 
 function memory(seed = {}) {
   const data = new Map(Object.entries(seed));
@@ -199,6 +200,33 @@ test('restoring a Vault backup skips only the broken record and reports it', () 
   assert.equal(result.added, 2);
   assert.equal(result.skipped.length, 1);
   assert.equal(result.state.watches.length, 3);
+  // The skipped Vault record is kept aside in the new store, shown, and kept in later backups.
+  assert.equal(result.aside, 1);
+  assert.equal(result.state.held.length, 1);
+  assert.match(skippedNote(result.state), /^1 saved watch could not be read \(Rolex Submariner\)\. It is kept aside/);
+  assert.equal(JSON.parse(backupText(box.load())).held[0].id, 'b');
+});
+
+test('restore keeps unreadable and held records from a backup aside, once, and says so', () => {
+  const good = { id: 'good1', brand: 'Rolex', model: 'GMT' };
+  const file = JSON.stringify({ format: FORMAT, version: 1, watches: [good, { id: 'bad1', brand: 'Omega', model: 'Speedmaster', purchase: -1 }],
+    held: [{ id: 'old', brand: 'Seiko', model: 'Alpinist', future: 'field' }, 42] });
+  const storage = memory();
+  const box = openCollection(storage);
+  const result = box.restore(file);
+  assert.equal(result.added, 1);
+  assert.equal(result.aside, 3);
+  assert.equal(result.state.held.length, 3);
+  assert.match(skippedNote(result.state), /^3 saved watches could not be read \(Seiko Alpinist, A watch, Omega Speedmaster\)\. They are kept aside unchanged/);
+  assert.deepEqual(JSON.parse(backupText(result.state)).held.map(h => h.id ?? h), ['old', 42, 'bad1']);
+  // Restoring the same file again does not pile up copies.
+  assert.equal(box.restore(file).state.held.length, 3);
+  // Later saves, reloads and backups still carry them.
+  const later = box.add({ brand: 'Tudor', model: 'Black Bay' });
+  assert.equal(later.held.length, 3);
+  assert.equal(JSON.parse(backupText(openCollection(storage).load())).held.length, 3);
+  // A fresh browser restoring that backup keeps them too.
+  assert.equal(openCollection(memory()).restore(backupText(later)).state.held.length, 3);
 });
 
 test('malformed, oversized or hostile backups give a plain message and change nothing', () => {
@@ -283,4 +311,88 @@ test('Vault last and next service dates come across', () => {
   const [item] = box.load().watches;
   assert.equal(item.last_service, '2024-03-01');
   assert.equal(summary(box.load(), '2026-12-03').due.length, 1);
+});
+
+test('money accepts proper thousands commas only, and refuses a lone dollar sign', () => {
+  const message = error => error.message === 'Enter an amount like 1200 or 1200.50.';
+  for (const text of ['1,2,3', '$', ' $ ', '$$', '1,20', '12,34', '1200,', ',500', '1,2000', '1,200,00', '-5', '1e3', '12.345', '1.', '.5', 'abc', '1,000,000,000', '1 2,3'])
+    assert.throws(() => dollarsToCents(text), message, JSON.stringify(text));
+  const ok = { '1,200': 120000, '1,200.50': 120050, '$1,200': 120000, '$ 1,200.5': 120050, '1200': 120000, '1200.50': 120050, '0': 0, '999,999,999.99': 99999999999,
+    '123456789': 12345678900, '12,345': 1234500, '$1200.25': 120025, '': null, '   ': null, null: null, undefined: null };
+  for (const [text, cents] of Object.entries(ok)) assert.equal(dollarsToCents(text === 'null' ? null : text === 'undefined' ? undefined : text), cents, text);
+});
+
+// Time zones are simulated by setting the process zone and a fake clock.
+function at(zone, iso, run) {
+  const before = process.env.TZ;
+  process.env.TZ = zone;
+  mock.timers.enable({ apis: ['Date'], now: new Date(iso) });
+  try { run(); } finally {
+    mock.timers.reset();
+    if (before === undefined) delete process.env.TZ; else process.env.TZ = before;
+  }
+}
+const addDays = (day, n) => { const d = new Date(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8)) + n); return today(d); };
+
+test('today is the local day: New York 8:30 PM Dec 3 (already Dec 4 in UTC)', () => {
+  at('America/New_York', '2026-12-04T01:30:00Z', () => {
+    assert.equal(new Date().toISOString().slice(0, 10), '2026-12-04');
+    assert.equal(today(), '2026-12-03');
+    const box = openCollection(memory());
+    const state = box.add({ brand: 'Rolex', model: 'Submariner', next_service: '2026-12-03' });
+    assert.equal(state.watches[0].added_on, '2026-12-03');
+    assert.equal(JSON.parse(backupText(state)).exported_on, '2026-12-03');
+    const due = summary(state).due;
+    assert.equal(due.length, 1);
+    assert.equal(due[0].late, false);
+    assert.equal(box.markBackedUp().backed_up_on, '2026-12-03');
+    // Day 90 is the last day listed, day 91 is not.
+    for (const [n, listed] of [[-1, true], [0, true], [90, true], [91, false]]) {
+      const watches = openCollection(memory());
+      watches.add({ brand: 'A', next_service: addDays(today(), n) });
+      const one = summary(watches.load());
+      assert.equal(one.due.length === 1, listed, 'day ' + n);
+      if (listed) assert.equal(one.due[0].late, n < 0);
+    }
+    // The 30 day backup reminder is exact: 30 days is still fine, 31 days asks again.
+    const backed = { watches: [{}], backed_up_on: '2026-11-03' };
+    assert.equal(needsBackup(backed), false);
+    assert.equal(needsBackup({ ...backed, backed_up_on: '2026-11-02' }), true);
+  });
+});
+
+test('today is the local day: Tokyo 8 AM Dec 4 (still Dec 3 in UTC)', () => {
+  at('Asia/Tokyo', '2026-12-03T23:00:00Z', () => {
+    assert.equal(new Date().toISOString().slice(0, 10), '2026-12-03');
+    assert.equal(today(), '2026-12-04');
+    const box = openCollection(memory());
+    const state = box.add({ brand: 'Seiko', model: 'Alpinist', next_service: '2026-12-04' });
+    assert.equal(state.watches[0].added_on, '2026-12-04');
+    assert.equal(summary(state).due[0].late, false);
+    const yesterday = openCollection(memory()).add({ brand: 'B', next_service: '2026-12-03' });
+    assert.equal(summary(yesterday).due[0].late, true);
+    for (const [n, listed] of [[90, true], [91, false]]) {
+      const watches = openCollection(memory());
+      watches.add({ brand: 'A', next_service: addDays('2026-12-04', n) });
+      assert.equal(summary(watches.load()).due.length === 1, listed, 'day ' + n);
+    }
+  });
+});
+
+test('dates are read as calendar days, never as UTC instants, across daylight saving changes', () => {
+  for (const zone of ['America/New_York', 'Asia/Tokyo', 'Pacific/Auckland', 'UTC']) {
+    at(zone, '2026-03-07T12:00:00Z', () => {
+      const day = today();
+      const box = openCollection(memory());
+      // Spans a daylight saving change in New York (Mar 8 2026): still exactly 90 days.
+      box.add({ brand: 'A', next_service: addDays(day, 90) });
+      box.add({ brand: 'B', next_service: addDays(day, 91) });
+      assert.deepEqual(summary(box.load(), day).due.map(d => d.item.brand), ['A'], zone);
+      assert.equal(longDate('2026-12-03'), 'December 3, 2026');
+      assert.equal(longDate('2026-02-30'), '');
+    });
+  }
+  for (const name of ['collection-store.mjs', 'collection.mjs']) {
+    assert.doesNotMatch(readFileSync(new URL('./' + name, import.meta.url), 'utf8'), /toISOString|Date\.parse|new Date\([^)]*['"`]|T00:00|timeZone/, name);
+  }
 });

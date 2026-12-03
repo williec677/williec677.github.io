@@ -561,6 +561,47 @@ def dashboard(browser, width):
           f"plain text only, no requests, minimum target {min(min(w, h) for w, h, _ in sizes):.0f}px", flush=True)
 
 
+def evening_and_money(browser):
+    """New York 8:30 PM Dec 3 is still Dec 3, money typos are refused, and a backup's unreadable records are kept aside."""
+    context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, timezone_id="America/New_York")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.clock.set_fixed_time(datetime.datetime(2026, 12, 4, 1, 30, tzinfo=datetime.timezone.utc))
+    page.goto(URL)
+    vault = page.locator("#vault")
+    page.locator("#mine").tap()
+    vault.get_by_role("button", name="Add a Watch").tap()
+    vault.get_by_label("Brand").fill("Rolex")
+    vault.get_by_label("Model or name").fill("Submariner")
+    page.get_by_text("Add optional details").tap()
+    vault.get_by_label("Next service date").fill("2026-12-03")
+    for bad in ("1,2,3", "$"):
+        vault.get_by_label("Price you paid in US dollars").fill(bad)
+        vault.get_by_role("button", name="Save", exact=True).tap()
+        expect(vault.get_by_text("Enter an amount like 1200 or 1200.50.")).to_be_visible()
+    vault.get_by_label("Price you paid in US dollars").fill("1,200.50")
+    vault.get_by_role("button", name="Save", exact=True).tap()
+    expect(page.locator(".vault-done")).to_be_visible()
+    assert page.evaluate("JSON.parse(localStorage.getItem('mrtictoctalk:my-collection')).watches[0].added_on") == "2026-12-03"
+    page.locator("#mine").tap()
+    expect(page.locator(".vault-due li")).to_have_text("Rolex Submariner: service due December 3, 2026")
+    expect(page.locator(".vault-stat").nth(1)).to_contain_text("$1,200.50")
+    backup = Path(tempfile.mkdtemp()) / "held.json"
+    backup.write_text(json.dumps({"format": "mrtictoctalk.my-collection", "version": 1,
+                                  "watches": [{"id": "ok1", "brand": "Omega", "model": "Speedmaster"}, {"id": "bad1", "brand": "Seiko", "model": "Alpinist", "purchase": -1}],
+                                  "held": [{"id": "old", "brand": "Tudor"}]}))
+    with page.expect_file_chooser() as chooser:
+        page.get_by_role("button", name="Restore from a backup").tap()
+    chooser.value.set_files(str(backup))
+    expect(page.locator("#vault [role=status]").first).to_contain_text("Restored 1 watch. 2 watches in the file could not be read. They are kept aside unchanged and included in your backups.")
+    expect(page.locator("#vault [role=status]").first).to_contain_text("2 saved watches could not be read")
+    assert page.evaluate("JSON.parse(localStorage.getItem('mrtictoctalk:my-collection')).held.length") == 2
+    assert not errors, errors
+    context.close()
+    print("PASS New York evening is still today, money typos refused, restore keeps unreadable records aside", flush=True)
+
+
 def vault_user(browser):
     """A Collector Vault user with long notes and one broken record still gets a working collection."""
     context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
@@ -650,6 +691,7 @@ with sync_playwright() as playwright:
         collection(browser, width)
     for width in (320, 390):
         dashboard(browser, width)
+    evening_and_money(browser)
     vault_user(browser)
     numbers(browser)
     browser.close()

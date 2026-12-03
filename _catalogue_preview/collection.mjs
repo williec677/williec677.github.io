@@ -297,9 +297,9 @@ export function showCollection(host = document.getElementById('vault'), brands =
     if (!chosen) return;
     if (chosen.size > MAX_FILE) { status.textContent = 'Choose a backup file of 16 MB or less.'; return; }
     try {
-      const { state, added, kept, skipped } = store.restore(await chosen.text());
+      const { state, added, kept, aside } = store.restore(await chosen.text());
       refresh(state, 'Restored ' + added + (added === 1 ? ' watch.' : ' watches.') + (kept ? ' ' + kept + ' already here were kept as they are.' : '') +
-        (skipped.length ? ' ' + skipped.length + ' in the file could not be read and were skipped.' : ''));
+        (aside ? ' ' + aside + (aside === 1 ? ' watch' : ' watches') + ' in the file could not be read. ' + (aside === 1 ? 'It is' : 'They are') + ' kept aside unchanged and included in your backups.' : ''));
     } catch (error) { status.textContent = error.message; }
   });
   const tools = make('div', undefined, 'vault-actions');

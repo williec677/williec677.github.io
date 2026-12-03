@@ -27,22 +27,25 @@ const clean = (value, max, field) => {
   const text = value.replace(/[\u0000-\u001F\u007F]+/g, field === 'notes' ? '\n' : ' ').trim();
   return text.length > max ? fail('Keep ' + field + ' under ' + max + ' characters.') : text;
 };
-const day = (value, field) => {
-  if (!value) return '';
-  const ok = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    new Date(value + 'T00:00:00Z').toISOString().startsWith(value);
-  return ok ? value : fail('Enter a real date for ' + field + '.');
-};
+// A date from a date picker is a calendar day, read as year, month and day. It never goes through a time zone.
+const parts = value => /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').map(Number) : null;
+const real = value => { const p = typeof value === 'string' && parts(value); const d = p && new Date(p[0], p[1] - 1, p[2]); return !!d && d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2]; };
+const dayNumber = value => { const [y, m, d] = parts(value); return Math.round((new Date(y, m - 1, d, 12) - new Date(1970, 0, 1, 12)) / 864e5); };
+const day = (value, field) => !value ? '' : real(value) ? value : fail('Enter a real date for ' + field + '.');
 const cents = (value, field) => value == null || value === ''
   ? null : Number.isSafeInteger(value) && value >= 0 ? value : fail('Enter a plain amount for ' + field + '.');
 export const dollarsToCents = text => {
-  const value = String(text ?? '').replace(/[$,\s]/g, '');
-  if (!value) return null;
-  return /^\d{1,9}(?:\.\d{1,2})?$/.test(value) ? Math.round(Number(value) * 100) : fail('Enter an amount like 1200 or 1200.50.');
+  const raw = String(text ?? '').trim();
+  if (!raw) return null;
+  // Commas are only proper thousands separators, as in 1,200 or 1,200.50.
+  const value = raw.replace(/[$\s]/g, '');
+  return /^(?:\d{1,9}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/.test(value) ? Math.round(Number(value.replace(/,/g, '')) * 100) : fail('Enter an amount like 1200 or 1200.50.');
 };
 export const newId = () => globalThis.crypto?.randomUUID?.() ??
   Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
-export const today = (now = new Date()) => now.toISOString().slice(0, 10);
+// Today is the local calendar day, never the UTC day.
+export const today = (now = new Date()) => [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+  .map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
 
 function vaultCopy(value) {
   if (!plain(value) || Object.keys(value).some(key => !VAULT_FIELDS.includes(key))) fail('The saved Collector Vault copy is not in the expected shape.');
@@ -141,7 +144,8 @@ export function openCollection(storage = globalThis.localStorage) {
     const next = change(state);
     // Unreadable records from this store are carried forward untouched, never dropped.
     // Unreadable Vault records are kept too, so the note about them never disappears. The Vault itself is untouched.
-    const held = [...state.held, ...state.skipped.map(item => item.raw)];
+    const held = [...state.held, ...state.skipped.map(item => item.raw), ...(next.held ?? [])]
+      .filter((raw, i, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(raw)) === i);
     const watches = next.watches ?? state.watches;
     const payload = JSON.stringify({ format: FORMAT, version: VERSION, revision: newId(),
       backed_up_on: next.backed_up_on ?? state.backed_up_on, watches, ...(held.length ? { held } : {}) });
@@ -172,9 +176,10 @@ export function openCollection(storage = globalThis.localStorage) {
         const ids = new Set(current.watches.map(w => w.id));
         const fresh = incoming.watches.filter(w => !ids.has(w.id));
         added = fresh.length;
-        return { watches: [...current.watches, ...fresh] };
+        // Anything in the file that cannot be read is kept aside here, never dropped.
+        return { watches: [...current.watches, ...fresh], held: [...incoming.held, ...incoming.skipped.map(item => item.raw)] };
       });
-      return { state, added, kept: incoming.watches.length - added, skipped: incoming.skipped };
+      return { state, added, kept: incoming.watches.length - added, skipped: incoming.skipped, aside: incoming.held.length + incoming.skipped.length };
     }
   };
 }
@@ -198,22 +203,21 @@ export function skippedNote(state) {
 }
 
 export const needsBackup = (state, now = today()) => state.watches.length > 0 &&
-  (!state.backed_up_on || (Date.parse(now) - Date.parse(state.backed_up_on)) / 864e5 > 30);
+  (!state.backed_up_on || (dayNumber(now) - dayNumber(state.backed_up_on)) > 30);
 
 // Dashboard numbers come only from what the owner typed. Nothing is looked up or guessed.
-const DAY = 864e5;
 export const SOON = 90;
 export function summary(state, now = today()) {
   const total = field => {
     const typed = state.watches.filter(w => w[field] != null);
     return { cents: typed.length ? typed.reduce((sum, w) => sum + w[field], 0) : null, of: typed.length };
   };
-  const due = state.watches.filter(w => w.next_service && (Date.parse(w.next_service) - Date.parse(now)) / DAY <= SOON)
+  const due = state.watches.filter(w => w.next_service && dayNumber(w.next_service) - dayNumber(now) <= SOON)
     .map(item => ({ item, date: item.next_service, late: item.next_service < now }))
     .sort((a, b) => a.date.localeCompare(b.date));
   return { count: state.watches.length, paid: total('purchase'), estimate: total('estimate'), due };
 }
 export const dollars = cents => cents == null ? 'Not entered' : new Intl.NumberFormat('en-US',
   { style: 'currency', currency: 'USD', minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
-export const longDate = value => value ? new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-  .format(new Date(value + 'T00:00:00Z')) : '';
+export const longDate = value => real(value) ? new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
+  .format(new Date(...parts(value).map((n, i) => i === 1 ? n - 1 : n))) : '';
