@@ -2422,6 +2422,838 @@
       }
     },
     {
+      "id": "rolex-m128235-0009",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128235",
+      "product_code": "M128235-0009",
+      "dial": "Rosé-colour set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128235-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128235-0075",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128235",
+      "product_code": "M128235-0075",
+      "dial": "Brown ombré",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128235-0075",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128236-0005",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128236",
+      "product_code": "M128236-0005",
+      "dial": "Blue ombré set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128236-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128236-0009",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128236",
+      "product_code": "M128236-0009",
+      "dial": "Ice blue set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128236-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128236-0017",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128236",
+      "product_code": "M128236-0017",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128236-0017",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128236-0018",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128236",
+      "product_code": "M128236-0018",
+      "dial": "Ice blue",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128236-0018",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128236-0021",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128236",
+      "product_code": "M128236-0021",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128236-0021",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128238-0045",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128238",
+      "product_code": "M128238-0045",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128238-0045",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128238-0081",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128238",
+      "product_code": "M128238-0081",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128238-0081",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128238-0113",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128238",
+      "product_code": "M128238-0113",
+      "dial": "White",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128238-0113",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128238-0123",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128238",
+      "product_code": "M128238-0123",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128238-0123",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128238-0132",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128238",
+      "product_code": "M128238-0132",
+      "dial": "Champagne-colour set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128238-0132",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128239-0063",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128239",
+      "product_code": "M128239-0063",
+      "dial": "Blue ombré",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128239-0063",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128239-0071",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128239",
+      "product_code": "M128239-0071",
+      "dial": "Pink set with diamonds",
+      "bezel": "Fluted",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128239-0071",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128345rbr-0020",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128345RBR",
+      "product_code": "M128345RBR-0020",
+      "dial": "Rosé-colour set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Diamond-set President",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128345rbr-0020",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128345rbr-0041",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128345RBR",
+      "product_code": "M128345RBR-0041",
+      "dial": "Brown ombré set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Diamond-set President",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128345rbr-0041",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128345rbr-0044",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128345RBR",
+      "product_code": "M128345RBR-0044",
+      "dial": "Eisenkiesel set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128345rbr-0044",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128348rbr-0047",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128348RBR",
+      "product_code": "M128348RBR-0047",
+      "dial": "White",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128348rbr-0047",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128348rbr-0048",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128348RBR",
+      "product_code": "M128348RBR-0048",
+      "dial": "White",
+      "bezel": "Diamond-set",
+      "bracelet": "Diamond-set President",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128348rbr-0048",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128348rbr-0068",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128348RBR",
+      "product_code": "M128348RBR-0068",
+      "dial": "Green ombré",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128348rbr-0068",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128349rbr-0048",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128349RBR",
+      "product_code": "M128349RBR-0048",
+      "dial": "Blue ombré",
+      "bezel": "Set with diamonds",
+      "bracelet": "Diamond-set President",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128349rbr-0048",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128349rbr-0054",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128349RBR",
+      "product_code": "M128349RBR-0054",
+      "dial": "Pink set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Diamond-set President",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128349rbr-0054",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128349rbr-0081",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128349RBR",
+      "product_code": "M128349RBR-0081",
+      "dial": "Diamond-paved",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128349rbr-0081",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128395tbr-0006",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128395TBR",
+      "product_code": "M128395TBR-0006",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128395tbr-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128395tbr-0026",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128395TBR",
+      "product_code": "M128395TBR-0026",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128395tbr-0026",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128395tbr-0030",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128395TBR",
+      "product_code": "M128395TBR-0030",
+      "dial": "Silver set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128395tbr-0030",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128396tbr-0009",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128396TBR",
+      "product_code": "M128396TBR-0009",
+      "dial": "Pink opal set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "Platinum",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128396tbr-0009",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128398tbr-0004",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128398TBR",
+      "product_code": "M128398TBR-0004",
+      "dial": "White mother-of-pearl set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128398tbr-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128398tbr-0008",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128398TBR",
+      "product_code": "M128398TBR-0008",
+      "dial": "Green ombré set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128398tbr-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128398tbr-0010",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128398TBR",
+      "product_code": "M128398TBR-0010",
+      "dial": "Champagne-colour",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128398tbr-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128399tbr-0027",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128399TBR",
+      "product_code": "M128399TBR-0027",
+      "dial": "Bright blue set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128399tbr-0027",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m128399tbr-0029",
+      "maker": "Rolex",
+      "collection": "Day-Date",
+      "model": "Day-Date 36",
+      "reference": "128399TBR",
+      "product_code": "M128399TBR-0029",
+      "dial": "Pink set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "President, semi-circular three-piece links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_daydate_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/day-date/m128399tbr-0029",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m134300-0001",
       "maker": "Rolex",
       "collection": "Oyster Perpetual",
