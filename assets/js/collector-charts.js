@@ -50,8 +50,6 @@
     return table;
   }
 
-  const sparse = 'There are not yet enough comparable transactions to establish a meaningful historical trend. Explore the documented results below.';
-
   function market(container, {retail, auctions}, onInteraction) {
     const groups = new Map();
     const previous = container.querySelector('select')?.value;
@@ -67,24 +65,18 @@
     retail.forEach(record => add(record, false));
     auctions.forEach(record => add(record, true));
     container.replaceChildren();
-    container.classList.add('collector-chart');
-    if (!groups.size) {
-      container.append(element('p', sparse));
-      return;
+    for (const [key, group] of groups) {
+      if (group.length < 3) groups.delete(key);
     }
+    if (!groups.size) return false;
+    container.classList.add('collector-chart');
     const choices = [...groups].map(([key, group]) => {
       const {brand, model, reference} = group[0].record;
       return [key, [brand, model, reference].filter(Boolean).join(' ')];
     }).sort((a, b) => a[1].localeCompare(b[1]));
-    // Prefer a series with individual sales, then the reference with the most observations.
     let initial = choices[0][0];
-    let mostSales = -1;
     for (const [key] of choices) {
-      const sales = groups.get(key).filter(item => item.isSale).length;
-      if (sales > mostSales || (sales === mostSales && groups.get(key).length > groups.get(initial).length)) {
-        initial = key;
-        mostSales = sales;
-      }
+      if (groups.get(key).length > groups.get(initial).length) initial = key;
     }
     if (groups.has(previous)) initial = previous;
     const label = picker('Watch reference', choices, initial);
@@ -103,7 +95,6 @@
       const total = count + (count === 1 ? ' observation' : ' observations');
       const saleCount = sales + (sales === 1 ? ' auction result' : ' auction results');
       output.replaceChildren(element('p', total + ' including ' + saleCount + '. ' + period + '.', 'collector-chart-summary'));
-      if (sales < 3) output.append(element('p', sparse));
       if (sales > 0 || first !== last) {
         output.append(scatter(observations));
       }
@@ -126,6 +117,7 @@
       if (onInteraction) onInteraction(observations[0].record.reference, observations.length);
     });
     draw();
+    return true;
   }
 
   function scatter(items) {

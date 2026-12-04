@@ -7,16 +7,15 @@ description: "Vintage watch buying guides, reference histories, and sold price r
 ---
 {%- assign discovery = site.data.journal_discovery -%}
 {%- assign evergreen_labels = discovery.guide_labels | concat: discovery.review_labels -%}
-{%- assign default_img = "/assets/img/brand/logo-full.png" -%}
+{%- include post-photo-paths.html -%}
+{%- assign photo_posts = site.posts | where_exp: "post", "post_photo_paths contains post.image" -%}
 {%- assign featured = nil -%}
-{%- for post in site.posts -%}
-  {%- if post.image and post.image != "" and post.image != default_img and post.image != "/assets/img/og-default.png" -%}
-    {%- if post.featured == true -%}
-      {%- assign featured = post -%}
-      {%- break -%}
-    {%- elsif featured == nil and evergreen_labels contains post.category_label -%}
-      {%- assign featured = post -%}
-    {%- endif -%}
+{%- for post in photo_posts -%}
+  {%- if post.featured == true -%}
+    {%- assign featured = post -%}
+    {%- break -%}
+  {%- elsif featured == nil and evergreen_labels contains post.category_label -%}
+    {%- assign featured = post -%}
   {%- endif -%}
 {%- endfor -%}
 <section class="cover" aria-labelledby="cover-title">
@@ -77,8 +76,8 @@ description: "Vintage watch buying guides, reference histories, and sold price r
   </div>
 </nav>
 
-{%- assign evergreen_posts = site.posts | where_exp: "post", "evergreen_labels contains post.category_label" -%}
-{%- assign guide_overrides = site.posts | where_exp: "post", "discovery.guide_urls contains post.url" -%}
+{%- assign evergreen_posts = photo_posts | where_exp: "post", "evergreen_labels contains post.category_label" -%}
+{%- assign guide_overrides = photo_posts | where_exp: "post", "discovery.guide_urls contains post.url" -%}
 {%- assign candidates = evergreen_posts | concat: guide_overrides | where_exp: "post", "post.url != featured.url" -%}
 {%- assign priority_posts = candidates | where_exp: "post", "discovery.homepage_priority_urls contains post.url" -%}
 {%- assign journal_posts = priority_posts | concat: candidates | uniq | slice: 0, 6 | sort: "date" | reverse -%}
@@ -102,7 +101,7 @@ description: "Vintage watch buying guides, reference histories, and sold price r
     <p class="section-links"><a href="{{ '/news/' | relative_url }}">All news</a></p>
   </div>
   <div class="card-grid">
-    {% for post in site.posts %}
+    {% for post in photo_posts %}
       {% if post.url == featured.url or journal_urls contains post.url %}{% continue %}{% endif %}
       {% if post.category_label == "News" %}
         {% include post-card.html post=post %}

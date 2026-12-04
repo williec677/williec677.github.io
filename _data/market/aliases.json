@@ -1,0 +1,84 @@
+[
+  {
+    "brand": "Rolex",
+    "model": "GMT Master II",
+    "terms": [
+      "coke",
+      "pepsi",
+      "batman",
+      "sprite",
+      "root beer",
+      "bruce wayne"
+    ],
+    "notes": {
+      "coke": "The Coke bezel was a vintage GMT Master II option. Today's steel GMT Master II models are listed below."
+    }
+  },
+  {
+    "brand": "Rolex",
+    "model": "Submariner",
+    "terms": [
+      "sub",
+      "hulk",
+      "kermit",
+      "starbucks"
+    ]
+  },
+  {
+    "brand": "Rolex",
+    "model": "Daytona",
+    "terms": [
+      "paul newman",
+      "panda"
+    ],
+    "notes": {
+      "paul newman": "Paul Newman dials are vintage. The prices below are for current Daytona models."
+    }
+  },
+  {
+    "brand": "Omega",
+    "model": "Speedmaster",
+    "terms": [
+      "moonwatch",
+      "speedy"
+    ]
+  },
+  {
+    "brand": "Omega",
+    "model": "Seamaster Diver 300M",
+    "terms": [
+      "bond",
+      "smp"
+    ]
+  },
+  {
+    "brand": "Tudor",
+    "model": "Black Bay 58",
+    "terms": [
+      "bb58",
+      "fifty eight"
+    ]
+  },
+  {
+    "brand": "Tissot",
+    "model": "PRX",
+    "terms": [
+      "prx"
+    ]
+  },
+  {
+    "brand": "Grand Seiko",
+    "model": "SBGA211",
+    "terms": [
+      "snowflake"
+    ]
+  },
+  {
+    "brand": "Seiko",
+    "model": "5 Sports",
+    "terms": [
+      "5kx",
+      "skx"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+{%- if post_photo_paths == nil -%}
+  {%- assign post_photo_paths = site.static_files | where_exp: "file", "file.path contains '/assets/img/'" | map: "path" | where_exp: "path", "path != '/assets/img/brand/logo-full.png'" | where_exp: "path", "path != '/assets/img/og-default.png'" -%}
+{%- endif -%}

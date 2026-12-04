@@ -8,7 +8,9 @@ permalink: /market-intelligence/
 searchable: true
 ---
 {%- assign market = site.data.market -%}
-{%- assign current_retail = market.retail | where_exp: "item", "item.historical != true" -%}
+{%- include post-photo-paths.html -%}
+{%- assign photo_posts = site.posts | where_exp: "post", "post_photo_paths contains post.image" -%}
+{%- assign current_retail = market.retail | where: "price_label", "Official MSRP" | where_exp: "item", "item.historical != true" -%}
 <header class="desk-hero market-hero">
   <div class="market-hero-copy">
     <p class="desk-eyebrow">THE MRTICTOCTALK MARKET DESK</p>
@@ -25,108 +27,84 @@ searchable: true
 
 <section class="product-section" id="research" aria-labelledby="research-title">
   <h2 id="research-title">Explore the Watch Market</h2>
-  <p>Research watches across brands, budgets and collecting categories using documented pricing information and our independent editorial coverage.</p>
-  <form class="product-controls market-controls" id="market-controls" role="search" aria-label="Market research" hidden>
-    <label for="market-search">Brand, model or reference number</label>
-    <input type="search" id="market-search" autocomplete="off" placeholder="Search the research directory">
-    <details id="market-filters">
-      <summary>Filter and sort records</summary>
-      <div class="market-filter-grid">
-        <label hidden>Brand<select id="market-brand"><option value="">All brands</option></select></label>
-        <label hidden>Watch category<select id="market-category"><option value="">All categories</option></select></label>
-        <label hidden>Price range in USD<select id="market-price"><option value="">All prices</option></select></label>
-        <label hidden>Data type<select id="market-type"><option value="">All data types</option></select></label>
-        <label hidden>Observation or publication year<select id="market-year"><option value="">All years</option></select></label>
-        <label>Sort within each section
-          <select id="market-sort">
-            <option value="brand">Brand</option>
-            <option value="price-low">Price, lowest first</option>
-            <option value="price-high">Price, highest first</option>
-            <option value="verified">Most recently verified</option>
-          </select>
-        </label>
-      </div>
-    </details>
-    <div class="market-control-foot">
-      <output id="market-count" for="market-search market-brand market-category market-price market-type market-year" aria-live="polite"></output>
-      <button class="button button-secondary" type="reset">Reset filters</button>
+  <p>Look up what a watch costs new in the US, straight from the brand's own website, and find our articles about it. We add a price only after checking it on the brand site. This is not a valuation of your watch.</p>
+
+  <form class="market-controls" id="market-controls" role="search" aria-label="Search watches" hidden>
+    <div class="market-field">
+      <label for="market-brand">Brand</label>
+      <select id="market-brand" name="brand">
+        <option value="">All brands</option>
+        {% assign brands = current_retail | map: "brand" | uniq | sort_natural %}
+        {% for brand in brands %}<option value="{{ brand | escape }}">{{ brand | escape }}</option>{% endfor %}
+      </select>
     </div>
+    <div class="market-field">
+      <label for="market-search">Model number or name</label>
+      <input type="search" id="market-search" name="model" autocomplete="off" maxlength="120" placeholder="Example: Submariner or 126610LN">
+    </div>
+    <button class="button" id="market-submit" type="submit">Search</button>
   </form>
-  <noscript><p>Browse the records below. Enable JavaScript to search, filter and sort them.</p></noscript>
-  <p class="product-note" id="market-empty" hidden>No verified records match your selection. Try another brand or broaden your price range.</p>
+  <noscript><p>All checked prices are listed below. Enable JavaScript to search prices and articles.</p></noscript>
 
-  <section class="market-group" aria-labelledby="retail-heading" data-market-group="retail">
-    <h3 id="retail-heading">Official Retail Prices</h3>
-    <p>Compare US retail prices from the manufacturers. MSRP means the manufacturer identifies the amount as its suggested retail price. For other watches, we show the price listed on the manufacturer’s US site.</p>
-    <div class="record-grid market-records">
+  <div class="market-result-bar" id="market-result-bar" hidden>
+    <p id="market-count" role="status" aria-live="polite" aria-atomic="true"></p>
+    <button id="market-clear" type="button">Clear search</button>
+  </div>
+  <p class="product-note" id="market-alias-note" hidden></p>
+  <div class="product-note" id="market-empty" hidden>
+    <p>No matches yet. Try a brand from the list or a model name like Submariner.</p>
+    <ul id="market-suggestions" role="list"></ul>
+  </div>
+
+  <section class="market-group" id="market-prices" aria-labelledby="retail-heading">
+    <h3 id="retail-heading">Checked prices</h3>
+    <div class="market-result-grid" id="market-price-results">
       {% for record in current_retail %}
-        <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="retail" data-year="{{ record.verified | date: '%Y' }}">
-          <summary>
-            <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
-            <span class="market-price"><strong>{% if record.price_label == "Official MSRP" %}MSRP {% endif %}<span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
-          </summary>
-          <div class="market-details">
-            {% if record.image and record.credit %}<figure><img src="{{ record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ record.brand | escape }} {{ record.model | escape }}"><figcaption>Image: {{ record.credit | escape }}</figcaption></figure>{% endif %}
-            <div><p>{{ record.category | escape }}</p>
-              <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="manufacturer">View the manufacturer source</a>
-              {% if record.article_url %}<a href="{{ record.article_url | relative_url }}">Read related Journal coverage</a>{% endif %}
-            </div>
+        {% assign photo_key = market.price_photos[record.id] %}
+        {% assign photo = site.data.image_sources.watches[photo_key] %}
+        {% assign photo_path = record.image | default: photo.asset %}
+        {% assign credit = record.credit | default: photo.credit %}
+        <article class="market-price-card" data-record-id="{{ record.id | escape }}">
+          {% if credit and post_photo_paths contains photo_path %}
+          <figure>
+            <img src="{{ photo_path | relative_url }}" alt="{{ record.brand | escape }} {{ record.model | escape }}" width="420" height="420" loading="lazy" decoding="async">
+            <figcaption>Image: {{ credit | escape }}</figcaption>
+          </figure>
+          {% endif %}
+          <div class="market-result-copy">
+            <h4>{{ record.brand | escape }} {{ record.model | escape }}</h4>
+            <p>Model number {{ record.reference | escape }}</p>
+            <p class="market-price"><strong><span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> MSRP</strong></p>
+            <p>Checked on <time datetime="{{ record.verified }}">{{ record.verified | date: "%B %-d, %Y" }}</time></p>
+            <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="manufacturer">View on the brand’s website</a>
           </div>
-        </details>
-      {% else %}
-        <p>Verified US retail prices will appear here as manufacturer prices are confirmed.</p>
+        </article>
       {% endfor %}
     </div>
   </section>
 
-  <section class="market-group" aria-labelledby="auction-heading" data-market-group="auction">
-    <h3 id="auction-heading">What Watches Have Actually Sold For</h3>
-    <p>Explore documented transactions from public auction results. These historical sales provide useful context for understanding individual watches, collector demand and realized prices.</p>
-    <div class="record-grid market-records">
-      {% for record in market.auctions %}
-        <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="auction" data-year="{{ record.date | date: '%Y' }}">
-          <summary>
-            <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}<span>{{ record.house | escape }}, <time datetime="{{ record.date }}">{{ record.date | date: "%b %-d, %Y" }}</time></span></span>
-            <span class="market-price"><strong><span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Published realized price</span></span>
-          </summary>
-          <div class="market-details"><div>
-            <p>Lot {{ record.lot | escape }}. {{ record.premium | escape }}</p>
-            {% if record.condition %}<p>{{ record.condition | escape }}</p>{% endif %}
-            <p>Source verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%B %-d, %Y" }}</time>.</p>
-            <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="auction_house">View the auction house lot</a>
-            {% if record.article_url %}<a href="{{ record.article_url | relative_url }}">Read related Journal coverage</a>{% endif %}
-          </div></div>
-        </details>
-      {% else %}
-        <p class="product-note">The directory currently contains no auction lots with both a verified public USD result and confirmed reuse permission.</p>
-      {% endfor %}
-    </div>
-    <p class="product-note">Auction results reflect individual historical transactions. Condition, rarity, provenance, accessories and selling expenses can materially affect value. These results are not personalized appraisals or guarantees of future resale prices.</p>
+  <section class="market-group" id="market-articles-section" aria-labelledby="editorial-heading" hidden>
+    <h3 id="editorial-heading">Our articles</h3>
+    <div class="market-result-grid" id="market-article-results"></div>
   </section>
 
-  <section class="market-group" aria-labelledby="editorial-heading" data-market-group="editorial">
-    <h3 id="editorial-heading">Editorial Research Directory</h3>
-    <div class="record-grid market-records">
-      {% for record in market.editorial %}
-        {% assign story = site.posts | where: "url", record.article_url | first %}
-        {% if story %}
-          <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="editorial" data-year="{{ story.date | date: '%Y' }}">
-            <summary><span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
-              <span class="market-price"><strong>{{ record.category | escape }}</strong><span>Published <time datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%b %-d, %Y" }}</time></span></span></summary>
-            <div class="market-details"><div>
-              <p>{{ story.description | escape }}</p>
-              <a href="{{ story.url | relative_url }}" data-market-source="{{ record.id | escape }}" data-source-type="journal">{{ story.title | escape }}</a>
-            </div></div>
-          </details>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
+  <template id="market-article-card">
+    <article class="market-article-card">
+      <a>
+        <img alt="" width="420" height="255" loading="lazy" decoding="async">
+        <div class="market-result-copy">
+          <p class="market-article-credit"></p>
+          <h4></h4>
+        </div>
+      </a>
+    </article>
+  </template>
 </section>
 
-<section class="product-section" aria-labelledby="history-heading">
+<p class="product-note" id="market-history-sparse">Price history appears here once we have at least three checked prices or auction results for the same watch.</p>
+<section class="product-section" id="market-history-section" aria-labelledby="history-heading" hidden>
   <h2 id="history-heading">Explore Historical Transactions</h2>
-  <div id="market-history"><p>Compare observations for the same reference. Each retail price is a separate manufacturer observation. Each auction price represents an individual watch.</p></div>
+  <div id="market-history"></div>
 </section>
 
 <section class="product-section" id="methodology" aria-labelledby="methodology-heading">
@@ -138,13 +116,13 @@ searchable: true
 {%- assign perspectives = '' | split: '|' -%}
 {%- assign seen_urls = '|' -%}
 {%- for reference in market.editorial -%}
-  {%- assign article = site.posts | where: "url", reference.article_url | first -%}
+  {%- assign article = photo_posts | where: "url", reference.article_url | first -%}
   {%- assign key = reference.article_url | prepend: '|' | append: '|' -%}
   {%- unless seen_urls contains key -%}
     {%- if article -%}{%- assign perspectives = perspectives | push: article -%}{%- assign seen_urls = seen_urls | append: reference.article_url | append: '|' -%}{%- endif -%}
   {%- endunless -%}
 {%- endfor -%}
-{%- for article in site.posts -%}
+{%- for article in photo_posts -%}
   {%- assign key = article.url | prepend: '|' | append: '|' -%}
   {%- unless seen_urls contains key -%}
     {%- if article.category_label == "Market Know How" or article.category_label == "Buying Guide" or article.tags contains "auction" or article.tags contains "service costs" or article.tags contains "depreciation" -%}
@@ -182,3 +160,10 @@ searchable: true
 </section>
 
 <script id="market-data" type="application/json">{{ site.data.market | jsonify | replace: '<', '\u003c' }}</script>
+<script id="market-articles" type="application/json">
+[
+{%- for post in photo_posts %}
+  {"title":{{ post.title | jsonify | replace: '<', '\u003c' }},"url":{{ post.url | relative_url | jsonify }},"image":{{ post.image | relative_url | jsonify }},"credit":{{ post.image_credit | jsonify | replace: '<', '\u003c' }},"tags":{{ post.tags | jsonify | replace: '<', '\u003c' }}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]
+</script>

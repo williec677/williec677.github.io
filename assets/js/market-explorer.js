@@ -4,153 +4,209 @@
   if (!form) return;
   const data = JSON.parse(document.getElementById('market-data').textContent);
   const announce = (name, fields) => window.collectorEvent?.(name, fields);
-  const typeNames = {retail: 'Official MSRP', listed: 'Listed US price', auction: 'Documented auction results', editorial: 'Editorial research'};
-  const typeData = {retail: data.retail, auction: data.auctions, editorial: data.editorial};
-  const catalog = new Map();
-  for (const [type, rows] of Object.entries(typeData)) {
-    for (const row of rows) {
-      const filterType = row.price_label === typeNames.listed ? 'listed' : type;
-      catalog.set(row.id, {...row, type, filterType});
-    }
-  }
-  const groups = [...document.querySelectorAll('[data-market-group]')];
-  const records = [...document.querySelectorAll('details.data-record')].map(node => {
-    const record = catalog.get(node.dataset.recordId);
-    const index = [record.brand, record.model, record.reference, record.category, node.textContent]
-      .filter(Boolean).join(' ').toLocaleLowerCase().replace(/\s+/g, ' ');
-    return {node, record, index, year: node.dataset.year};
-  });
-  const filters = {};
-  for (const key of ['brand', 'category', 'price', 'type', 'year', 'sort']) {
-    filters[key] = form.querySelector('#market-' + key);
-  }
-  const search = document.getElementById('market-search');
-  const sortText = new Intl.Collator('en', {sensitivity: 'base', numeric: true});
-  const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2});
-  const bands = [
-    ['under-500', 'Under $500', 0, 500], ['500-1000', '$500 to $1,000', 500, 1000],
-    ['1000-2500', '$1,000 to $2,500', 1000, 2500], ['2500-5000', '$2,500 to $5,000', 2500, 5000],
-    ['5000-10000', '$5,000 to $10,000', 5000, 10000], ['10000-25000', '$10,000 to $25,000', 10000, 25000],
-    ['above-25000', 'Above $25,000', 25000, Infinity]
-  ];
-  function inBand(price, band) {
-    if (!Number.isFinite(price)) return false;
-    if (band[0] === 'above-25000') return price > 25000;
-    if (band[0] === '10000-25000') return price >= 10000 && price <= 25000;
-    return price >= band[2] && price < band[3];
-  }
-  const available = field => [...new Set(records.map(({record}) => record[field]).filter(Boolean))].sort(sortText.compare);
-  function options(key, entries) {
-    const select = filters[key];
-    for (const [value, label] of entries) select.add(new Option(label, value));
-    select.closest('label').hidden = !entries.length;
-  }
-  options('brand', available('brand').map(value => [value, value]));
-  options('category', available('category').map(value => [value, value]));
-  options('type', Object.entries(typeNames).filter(([key]) => records.some(row => row.record.filterType === key)));
-  options('price', bands.filter(band => records.some(row => inBand(row.record.price, band))));
-  const years = [...new Set(records.map(row => row.year).filter(Boolean))].sort().reverse();
-  options('year', years.map(value => [value, value]));
-  document.querySelectorAll('[data-usd]').forEach(node => { node.textContent = dollars.format(Number(node.dataset.usd)); });
+  const normalize = value => String(value ?? '').toLowerCase().normalize('NFD')
+    .replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const compact = value => value.replace(/ /g, '');
+  const includesPhrase = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${phrase} `);
+  const articles = JSON.parse(document.getElementById('market-articles').textContent);
+  const aliases = data.aliases.map(alias => ({
+    ...alias, brand: normalize(alias.brand), model: normalize(alias.model)
+  }));
 
-  function sortRecords(a, b) {
-    if (filters.sort.value === 'verified') {
-      const byDate = b.record.verified.localeCompare(a.record.verified);
-      if (byDate) return byDate;
-    }
-    if (filters.sort.value.startsWith('price')) {
-      const lowFirst = filters.sort.value === 'price-low';
-      const missing = lowFirst ? Infinity : -Infinity;
-      const diff = (a.record.price ?? missing) - (b.record.price ?? missing);
-      if (diff) return lowFirst ? diff : -diff;
-    }
-    return sortText.compare(a.record.brand || '', b.record.brand || '') ||
-      sortText.compare(a.record.model, b.record.model) || sortText.compare(a.record.id, b.record.id);
+  function indexRecord(record, article) {
+    const parts = [
+      [record.brand, 4], [record.model, 8], [record.reference, 12],
+      [article?.title, 7], ...(article?.tags || []).map(tag => [tag, 5])
+    ].map(([part, weight]) => [normalize(part), weight]).filter(([part]) => part);
+    const text = parts.map(([part]) => part).join(' ');
+    return {
+      parts, text, reference: compact(normalize(record.reference)),
+      families: aliases.filter(alias => includesPhrase(text, alias.brand) && includesPhrase(text, alias.model))
+    };
   }
-  function sortGroups() {
-    const sorted = [...records].sort(sortRecords);
-    for (const group of groups) {
-      const list = group.querySelector('.market-records');
-      for (const row of sorted) {
-        if (row.record.type === group.dataset.marketGroup) list.append(row.node);
+
+  function oneTypo(term, word) {
+    if (!/^[a-z]{5,}$/.test(term) || !/^[a-z]+$/.test(word) || Math.abs(term.length - word.length) > 1) return false;
+    if (term.length === word.length) {
+      const first = [...term].findIndex((letter, index) => letter !== word[index]);
+      if (first < 0) return false;
+      if (term.slice(first + 1) === word.slice(first + 1)) return true;
+      return term[first] === word[first + 1] && term[first + 1] === word[first] &&
+        term.slice(first + 2) === word.slice(first + 2);
+    }
+    const [short, long] = term.length < word.length ? [term, word] : [word, term];
+    const first = [...short].findIndex((letter, index) => letter !== long[index]);
+    return first < 0 || short.slice(first) === long.slice(first + 1);
+  }
+
+  function score(index, query, aliasHits) {
+    const matchedAliases = aliasHits.filter(({family, term}) =>
+      index.families.includes(family) || includesPhrase(index.text, term));
+    // A recognized nickname is a watch family search. Brand words still rank the
+    // matches, without bringing in every other watch made by that brand.
+    if (aliasHits.length && !matchedAliases.length) return 0;
+    let total = matchedAliases.reduce((total, {family}) => total + (index.families.includes(family) ? 42 : 30), 0);
+    const reference = index.reference;
+    const condensed = compact(query);
+    if (reference && condensed.includes(reference)) total += 48;
+    if (condensed.length > 3 && index.parts.some(([part]) => compact(part).includes(condensed))) total += 18;
+    for (const term of new Set(query.split(' '))) {
+      let best = 0;
+      for (const [part, weight] of index.parts) {
+        if (includesPhrase(part, term)) best = Math.max(best, weight);
+        else if (part.split(' ').some(word => oneTypo(term, word))) best = Math.max(best, weight / 2);
       }
+      total += best;
     }
-  }
-  function apply() {
-    const query = search.value.trim().toLocaleLowerCase();
-    const terms = query.split(/\s+/).filter(Boolean);
-    const band = bands.find(entry => entry[0] === filters.price.value);
-    let count = 0;
-    for (const {node, record, year, index} of records) {
-      const visible = terms.every(term => index.includes(term)) &&
-        (!filters.type.value || record.filterType === filters.type.value) &&
-        (!filters.brand.value || record.brand === filters.brand.value) &&
-        (!filters.year.value || year === filters.year.value) &&
-        (!filters.category.value || record.category === filters.category.value) &&
-        (!band || inBand(record.price, band));
-      node.hidden = !visible;
-      if (visible) count++;
-    }
-    const filtering = query || ['type','brand','year','category','price'].some(key => filters[key].value);
-    for (const group of groups) {
-      group.hidden = Boolean(filtering && !group.querySelector('details.data-record:not([hidden])'));
-    }
-    document.getElementById('market-count').textContent = count + (count === 1 ? ' verified record' : ' verified records');
-    document.getElementById('market-empty').hidden = count > 0;
-    return count;
+    if (total && query.includes(' ') && includesPhrase(index.text, query)) total += 18;
+    return total;
   }
 
-  form.addEventListener('submit', event => event.preventDefault());
-  let searchTimer;
-  let measuredQuery = '';
-  search.addEventListener('input', () => {
-    const count = apply();
-    clearTimeout(searchTimer);
-    const query = search.value.trim().toLocaleLowerCase();
-    if (measuredQuery === query) return;
-    searchTimer = setTimeout(() => {
-      measuredQuery = query;
-      if (query) announce('market_search', {search_category: 'market_directory', results_count: count});
-    }, 300);
+  const byId = id => document.getElementById(id);
+  const brand = byId('market-brand');
+  const search = byId('market-search');
+  const clear = byId('market-clear');
+  const count = byId('market-count');
+  const empty = byId('market-empty');
+  const suggestions = byId('market-suggestions');
+  const aliasNote = byId('market-alias-note');
+  const priceSection = byId('market-prices');
+  const articleSection = byId('market-articles-section');
+  const priceResults = byId('market-price-results');
+  const articleResults = byId('market-article-results');
+  const articleCard = byId('market-article-card');
+  const sortText = new Intl.Collator('en', {sensitivity: 'base', numeric: true});
+  const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 2, minimumFractionDigits: 0});
+  const catalog = new Map(data.retail.map(row => [row.id, {...row, type: 'retail'}]));
+  for (const row of data.auctions) catalog.set(row.id, {...row, type: 'auction'});
+  for (const row of data.editorial) catalog.set(row.id, {...row, type: 'editorial'});
+
+  const prices = [...priceResults.children].map(node => {
+    const record = catalog.get(node.dataset.recordId);
+    node.querySelector('[data-usd]').textContent = usd.format(record.price);
+    return {node, record, index: indexRecord(record)};
   });
-  form.addEventListener('change', event => {
-    const select = event.target;
-    if (select.tagName !== 'SELECT') return;
-    if (select === filters.sort) sortGroups();
-    const count = apply();
-    announce('market_filter', {filter_type: select.id.slice(7), filter_value: select.value || 'all', results_count: count});
+  const editorialByUrl = new Map(data.editorial.map(row => [row.article_url, row]));
+  const indexedArticles = articles.map(article => {
+    const record = editorialByUrl.get(article.url);
+    return {article, record, index: indexRecord(record || {}, article)};
   });
-  form.addEventListener('reset', event => {
+
+  function showArticle(item) {
+    if (item.node) return item.node;
+    const {article, record} = item;
+    const node = articleCard.content.firstElementChild.cloneNode(true);
+    const link = node.querySelector('a');
+    link.href = article.url;
+    node.dataset.articleUrl = article.url;
+    node.querySelector('h4').textContent = article.title;
+    node.querySelector('img').src = article.image;
+    const credit = node.querySelector('.market-article-credit');
+    if (article.credit) credit.textContent = 'Image: ' + article.credit;
+    else credit.hidden = true;
+    if (record) {
+      link.dataset.marketSource = record.id;
+      link.dataset.sourceType = 'journal';
+    }
+    item.node = node;
+    return node;
+  }
+
+  function inBrand(item) {
+    if (!brand.value) return true;
+    if (!item.article) return item.record.brand === brand.value;
+    return item.record?.brand === brand.value || includesPhrase(item.index.text, normalize(brand.value));
+  }
+
+  function findMatches(items, query, hits) {
+    return items.filter(inBrand).map(item => ({item, rank: query ? score(item.index, query, hits) : 1}))
+      .filter(result => result.rank > 0).sort((a,b) => b.rank - a.rank)
+      .map(result => result.item);
+  }
+
+  function suggest(query) {
+    const compactQuery = compact(query);
+    const pairs = new Set([...compactQuery].slice(1).map((letter, i) => compactQuery[i] + letter));
+    const matchesBrand = prices.filter(inBrand);
+    const available = matchesBrand.length >= 3 ? matchesBrand : prices;
+    const similarity = item => [...pairs].filter(pair => compact(item.index.text).includes(pair)).length;
+    const nearest = [...available].sort((a, b) => similarity(b) - similarity(a)).slice(0, 3);
+    suggestions.replaceChildren(...nearest.map(({record}) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = record.brand + ' ' + record.reference;
+      button.addEventListener('click', () => {
+        brand.value = record.brand;
+        search.value = record.reference;
+        runSearch();
+        search.focus();
+      });
+      item.append(button);
+      return item;
+    }));
+  }
+
+  function render() {
+    const query = normalize(search.value);
+    const aliasHits = aliases.flatMap(family => family.terms.filter(term => includesPhrase(query, term))
+      .map(term => ({family, term})));
+    const matchingPrices = findMatches(prices, query, aliasHits);
+    if (!query) matchingPrices.sort((a, b) =>
+      sortText.compare(a.record.brand, b.record.brand) || sortText.compare(a.record.model, b.record.model));
+    const candidates = query || brand.value ? indexedArticles : indexedArticles.filter(item => item.record);
+    const matchingArticles = findMatches(candidates, query, aliasHits);
+    const visiblePrices = new Set(matchingPrices);
+    for (const item of prices) item.node.hidden = !visiblePrices.has(item);
+    for (const item of matchingPrices) priceResults.append(item.node);
+    articleResults.replaceChildren(...matchingArticles.map(showArticle));
+    priceSection.hidden = !matchingPrices.length;
+    articleSection.hidden = !matchingArticles.length;
+    const pricesFound = matchingPrices.length;
+    const articlesFound = matchingArticles.length;
+    count.textContent = `We found ${pricesFound} ${pricesFound === 1 ? 'price' : 'prices'} and ${articlesFound} ${articlesFound === 1 ? 'article' : 'articles'}.`;
+    const notes = aliasHits.map(({family, term}) => family.notes?.[term]).filter(Boolean);
+    aliasNote.textContent = notes.join(' ');
+    aliasNote.hidden = !notes.length || !pricesFound;
+    empty.hidden = pricesFound + articlesFound > 0;
+    if (!empty.hidden) suggest(query);
+    return pricesFound + articlesFound;
+  }
+
+  function runSearch() {
+    const results_count = render();
+    announce('market_search', {search_category: 'market_directory', results_count});
+    if (brand.value) announce('market_filter', {filter_type: 'brand', filter_value: brand.value, results_count});
+  }
+
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    search.value = measuredQuery = '';
-    clearTimeout(searchTimer);
-    for (const [key, select] of Object.entries(filters)) select.value = key === 'sort' ? 'brand' : '';
-    sortGroups();
-    announce('market_filter', {filter_type: 'reset', filter_value: 'all', results_count: apply()});
+    runSearch();
+  });
+  clear.addEventListener('click', () => {
+    form.reset();
+    const results_count = render();
+    announce('market_filter', {filter_type: 'reset', filter_value: 'all', results_count});
+    brand.focus();
   });
 
-  document.getElementById('research').addEventListener('toggle', event => {
-    const card = event.target;
-    if (!card.matches('details.data-record') || !card.open) return;
-    const row = catalog.get(card.dataset.recordId);
-    announce('market_record_view', {record_id: row.id, brand: row.brand || 'Multiple brands', reference: row.reference || 'unspecified', data_type: row.type});
-  }, true);
-  document.getElementById('main').addEventListener('click', event => {
+  byId('main').addEventListener('click', event => {
     const link = event.target.closest('a[data-market-source]');
     if (!link || !catalog.has(link.dataset.marketSource)) return;
-    announce('market_source_click', {record_id: link.dataset.marketSource, source_type: link.dataset.sourceType, source_domain: link.hostname});
+    const row = catalog.get(link.dataset.marketSource);
+    if (link.closest('#research')) {
+      announce('market_record_view', {record_id: row.id, brand: row.brand, reference: row.reference || 'unspecified', data_type: row.type});
+    }
+    announce('market_source_click', {record_id: row.id, source_type: link.dataset.sourceType, source_domain: link.hostname});
   });
 
-  const disclosure = document.getElementById('market-filters');
-  const wideScreen = window.matchMedia('(min-width: 48rem)');
-  const fitFilters = () => { disclosure.open = wideScreen.matches; };
-  fitFilters();
-  wideScreen.addEventListener('change', fitFilters);
-  sortGroups();
-  apply();
+  render();
   form.hidden = false;
-  window.CollectorCharts.market(document.getElementById('market-history'), data, (reference, observationCount) => {
+  byId('market-result-bar').hidden = false;
+  const history = window.CollectorCharts.market(byId('market-history'), data, (reference, observationCount) => {
     announce('market_chart_interaction', {reference, observation_count: observationCount});
   });
+  byId('market-history-section').hidden = !history;
+  byId('market-history-sparse').hidden = history;
   announce('market_intelligence_view', {page_type: 'market_intelligence'});
 })();
