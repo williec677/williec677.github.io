@@ -7,6 +7,7 @@ description: Organize your watch collection, record purchases, track service exp
 permalink: /collector-vault/
 searchable: true
 ---
+<link rel="stylesheet" href="{{ '/assets/css/vault-collection.css' | relative_url }}">
 <header class="desk-hero">
   <div><p class="desk-eyebrow">YOUR PERSONAL COLLECTOR SPACE</p>
     <h1>Every Watch. Every Story. <em>One Collection.</em></h1>
@@ -38,18 +39,18 @@ searchable: true
       <h3 id="entry-title">Add a watch</h3>
       <div class="field-grid">
         <label>Brand (required)<input name="brand" required maxlength="120" list="vault-brands"></label>
-        <label>Model (required)<input name="model" required maxlength="160" list="vault-models"></label>
-        <label>Reference number<input name="reference" maxlength="120"></label>
+        <label>Model (required)<input name="model" required maxlength="120" list="vault-models"></label>
+        <label>Reference number<input name="reference" maxlength="100"></label>
         <label>Purchase date<input name="purchaseDate" type="date"></label>
         <label>Purchase price (USD)<input name="purchase" type="number" inputmode="decimal" min="0" step=".01"></label>
         <label>Personal estimate (USD)<input name="valuation" type="number" inputmode="decimal" min="0" step=".01"></label>
         <label>Date of estimate<input name="estimateDate" type="date"></label>
-        <label>Condition<input name="condition" maxlength="120" placeholder="For example, lightly worn"></label>
+        <label>Condition<input name="condition" maxlength="80" placeholder="For example, lightly worn"></label>
         <label>Box and papers<select name="boxPapers"><option value="">Not entered</option><option>Box and papers</option><option>Box only</option><option>Papers only</option><option>Neither</option></select></label>
         <label>Warranty expiration date<input name="warrantyDate" type="date"></label>
         <label>Last service date<input name="lastService" type="date"></label>
         <label>Next planned service date<input name="nextService" type="date"></label>
-        <label class="field-wide">Personal notes<textarea name="notes" rows="3" maxlength="5000"></textarea></label>
+        <label class="field-wide">Personal notes<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
       </div>
       <div class="desk-actions"><button class="button" type="submit">Save watch</button><button type="button" id="cancel-edit">Cancel</button></div>
       <datalist id="vault-brands">{% assign brands = site.data.market.retail | map: "brand" | uniq | sort %}{% for brand in brands %}<option value="{{ brand | escape }}"></option>{% endfor %}</datalist>

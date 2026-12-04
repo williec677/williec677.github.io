@@ -130,15 +130,73 @@ test('repeated migration does not duplicate or resurrect deleted watches', async
   assert.equal(raw.writes, 1);
 });
 
-test('malformed legacy storage fails closed and can recover from a valid backup', async () => {
-  const { FIND_KEY } = await api;
+test('corrupt legacy envelopes are preserved separately and a readable store stays usable', async () => {
+  const { FIND_KEY, VAULT_KEY } = await api;
   const { s, raw, db } = await setup([vaultWatch], null, { [FIND_KEY]: '{broken' });
   const first = db.load();
-  assert.ok(first.error);
-  await assert.rejects(db.add({}, first.revision), /original data is preserved/);
-  await db.restore(s.parseBackup(JSON.stringify(historicalVault)), 'replace', first.revision);
-  assert.equal(raw.getItem(FIND_KEY), '{broken');
-  assert.deepEqual(db.load().watches[0].vault, vaultWatch);
+  assert.deepEqual(first.watches.map(w => w.id), ['one']);
+  assert.deepEqual(first.held, [{ key: FIND_KEY, raw: '{broken' }]);
+  assert.match(s.collectionNotice(first), /preserved separately/);
+  const fully = await setup(null, null, { [FIND_KEY]: '{broken', [VAULT_KEY]: 'invalid vault' });
+  assert.deepEqual(fully.db.load().watches, []);
+  assert.equal(fully.db.load().held.length, 2);
+  await fully.db.restore(s.parseBackup(JSON.stringify(historicalVault)), 'replace', fully.db.load().revision);
+  assert.equal(fully.db.load().held.length, 2);
+  assert.equal(fully.raw.getItem(FIND_KEY), '{broken');
+  assert.equal(raw.writes, 0);
+});
+
+test('mixed damaged records survive interrupted recovery and later deletion without duplication', async () => {
+  const broken = { ...vaultWatch, id: 'bad', purchase: -1, notes: 'recover these bytes' };
+  const { s, raw, db } = await setup([broken, vaultWatch, broken], [findWatch, { ...findWatch, catalogue_id: 5 }]);
+  const original = [raw.getItem(s.VAULT_KEY), raw.getItem(s.FIND_KEY)];
+  const first = db.load();
+  assert.deepEqual(first.watches.map(w => w.id), ['two', 'one']);
+  assert.equal(first.held.length, 3);
+  assert.deepEqual(s.parseBackup(s.backupText(first)).held, first.held);
+  raw.blocked = true;
+  await assert.rejects(db.remove('one', first.revision), /not saved/);
+  assert.equal(raw.getItem(s.KEY), null);
+  assert.deepEqual(db.load(), first);
+  raw.blocked = false;
+  await db.remove('one', db.load().revision);
+  for (let i = 0; i < 3; i++) {
+    assert.deepEqual(db.load().watches.map(w => w.id), ['two']);
+    assert.deepEqual(db.load().held, first.held);
+  }
+  assert.deepEqual([raw.getItem(s.VAULT_KEY), raw.getItem(s.FIND_KEY)], original);
+});
+
+test('backup generation is read-only and successful download tracking before migration only writes a receipt', async () => {
+  const { s, raw, db } = await setup([vaultWatch], [findWatch]);
+  const first = db.load();
+  assert.equal(s.needsBackup(first), true);
+  s.backupText(first);
+  assert.equal(raw.writes, 0);
+  raw.blocked = true;
+  await assert.rejects(db.markBackedUp(first.revision), /reminder could not be updated/);
+  assert.equal(s.needsBackup(db.load()), true);
+  raw.blocked = false;
+  await db.markBackedUp(first.revision);
+  assert.equal(raw.getItem(s.KEY), null);
+  assert.equal(raw.getItem(s.BACKUP_KEY), s.today());
+  assert.equal(s.needsBackup(db.load()), false);
+  const migrated = await db.update({ id: 'one', estimate: 700 }, first.revision);
+  assert.equal(migrated.backed_up_on, s.today());
+  await assert.rejects(db.markBackedUp(first.revision), /changed in another tab/);
+  assert.equal((await db.markBackedUp(migrated.revision)).backed_up_on, s.today());
+});
+
+test('Vault enforces original limits for new watches and retains longer imported values on edits', async () => {
+  const s = await api;
+  const source = { ...vaultWatch, model: 'M'.repeat(140), reference: 'R'.repeat(115),
+    condition: 'C'.repeat(110), notes: 'N'.repeat(3500) };
+  for (const [field, value] of Object.entries({ model: source.model, reference: source.reference, condition: source.condition, notes: source.notes })) {
+    assert.throws(() => s.vaultEdit({ brand: 'Example', model: 'Watch', [field]: value }), /characters/);
+  }
+  const original = s.fromVault(source);
+  const changed = s.vaultEdit({ ...s.toVault(original), purchase: 234 }, original);
+  for (const field of ['model', 'reference', 'condition', 'notes']) assert.equal(changed[field], source[field]);
 });
 
 for (const [name, operation] of Object.entries({

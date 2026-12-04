@@ -112,15 +112,22 @@ export function toVault(item) {
 
 export const vaultCSV = state => Vault.toCSV(state.watches.map(toVault), values => values);
 
-function validateList(values, convert) {
+function validateList(values, convert, onDamage) {
   if (!Array.isArray(values)) fail(NOT_BACKUP);
   const ids = new Set();
-  return values.map(raw => {
-    const item = convert(raw);
-    if (ids.has(item.id)) fail('Two saved watches share one ownership ID.');
-    ids.add(item.id);
-    return item;
-  });
+  const result = [];
+  for (const [index, raw] of values.entries()) {
+    try {
+      const item = convert(raw);
+      if (ids.has(item.id)) fail('Two saved watches share one ownership ID.');
+      ids.add(item.id);
+      result.push(item);
+    } catch (error) {
+      if (!onDamage) throw error;
+      onDamage(raw, index);
+    }
+  }
+  return result;
 }
 
 const encode = JSON.stringify;
@@ -131,20 +138,20 @@ function stable(value) {
 }
 const equal = (left, right) => encode(stable(left)) === encode(stable(right));
 
-function readPayload(data) {
+function readPayload(data, onDamage) {
   if (Array.isArray(data)) return empty(validateList(data, record =>
     plain(record) && ('purchaseDate' in record || 'valuation' in record || 'legacyName' in record || 'boxPapers' in record)
-      ? fromVault(record) : watch(record)));
+      ? fromVault(record) : watch(record), onDamage));
   if (!plain(data) || data.version !== (data.format === VAULT_FORMAT || !('format' in data) ? 2 : VERSION)) fail(NOT_BACKUP);
   if (data.format === VAULT_FORMAT || !('format' in data)) {
     if (Object.keys(data).some(field => !['format', 'version', 'revision', 'watches'].includes(field))) fail(NOT_BACKUP);
-    return empty(validateList(data.watches, fromVault));
+    return empty(validateList(data.watches, fromVault, onDamage));
   }
   if (![FORMAT, UNIFIED_FORMAT].includes(data.format)) fail(NOT_BACKUP);
   const fields = ['format', 'version', 'watches', 'revision', 'held', 'exported_on', 'backed_up_on'];
   if (data.format === UNIFIED_FORMAT) fields.push('conflicts');
   if (Object.keys(data).some(field => !fields.includes(field))) fail(NOT_BACKUP);
-  const state = empty(validateList(data.watches, watch));
+  const state = empty(validateList(data.watches, watch, onDamage));
   if ('held' in data && !Array.isArray(data.held)) fail(NOT_BACKUP);
   state.held = data.held ?? [];
   if (data.format === UNIFIED_FORMAT) {
@@ -203,8 +210,9 @@ function merge(current, incoming) {
     backed_up_on: current.backed_up_on || incoming.backed_up_on };
 }
 
+export const BACKUP_KEY = KEY + ':legacy-backup';
 const vaultPrefix = VAULT_KEY.replace(/v2$/, 'v1:');
-export const ownsKey = key => key === null || [KEY, VAULT_KEY, FIND_KEY].includes(key) || key?.startsWith(vaultPrefix);
+export const ownsKey = key => key === null || [KEY, VAULT_KEY, FIND_KEY, BACKUP_KEY].includes(key) || key?.startsWith(vaultPrefix);
 const unreadable = 'Saved collection data could not be read. The original data is preserved. Restore a valid backup or recover the original data before editing.';
 const unavailable = 'Browser storage is unavailable. Allow site storage and try again.';
 const stale = 'The collection changed in another tab. Reopen the collection or edit and try again.';
@@ -251,18 +259,44 @@ export function openCollection(storage) {
         return { ...parsed, revision };
       }
       const { vault, find, older } = originals;
-      const oldVault = vault === null ? null : JSON.parse(vault);
-      if (vault !== null && (!plain(oldVault) || oldVault.version !== 2 || 'format' in oldVault ||
-          typeof oldVault.revision !== 'string' || !oldVault.revision)) fail(unreadable);
-      const v = oldVault ? readPayload(oldVault) : empty(validateList(older, ([name, value]) => {
-        const row = JSON.parse(value);
+      const held = [];
+      function recover(key, raw, read) {
+        try { return read((value, index) => held.push({ key, index, record: value })); }
+        catch { held.push({ key, raw }); return empty(); }
+      }
+      const v = vault !== null ? recover(VAULT_KEY, vault, damage => {
+        const data = JSON.parse(vault);
+        if (!plain(data) || data.version !== 2 || 'format' in data) fail(unreadable);
+        if (Object.keys(data).some(field => !['version', 'revision', 'watches'].includes(field))) held.push({ key: VAULT_KEY, raw: vault });
+        return empty(validateList(data.watches, fromVault, damage));
+      }) : empty(older.flatMap(([key, raw]) => recover(key, raw, () => {
+        const row = JSON.parse(raw);
         if (!plain(row) || !row.name || row.purchase == null || row.expenses == null ||
             Object.keys(row).some(field => !['name', 'purchase', 'expenses', 'valuation'].includes(field))) fail(unreadable);
-        return fromVault({ id: name.slice(vaultPrefix.length), model: row.name, legacyName: row.name,
-          purchase: row.purchase, valuation: row.valuation, legacyExpenses: row.expenses });
-      }));
-      const f = find === null ? empty() : readPayload(JSON.parse(find));
-      return { ...merge(f, v), revision };
+        return empty([fromVault({ id: key.slice(vaultPrefix.length), model: row.name, legacyName: row.name,
+          purchase: row.purchase, valuation: row.valuation, legacyExpenses: row.expenses })]);
+      }).watches));
+      const f = find === null ? empty() : recover(FIND_KEY, find, damage => {
+        const data = JSON.parse(find);
+        if (Array.isArray(data)) return readPayload(data, damage);
+        if (data?.format !== FORMAT || data.version !== VERSION) fail(unreadable);
+        const state = empty(validateList(data.watches, watch, damage));
+        if (Array.isArray(data.held)) state.held = data.held;
+        else if ('held' in data) held.push({ key: FIND_KEY, field: 'held', value: data.held });
+        if (real(data.backed_up_on)) state.backed_up_on = data.backed_up_on;
+        else if (data.backed_up_on != null && data.backed_up_on !== '') {
+          held.push({ key: FIND_KEY, field: 'backed_up_on', value: data.backed_up_on });
+        }
+        if (Object.keys(data).some(field => !['format', 'version', 'watches', 'revision', 'held', 'exported_on', 'backed_up_on'].includes(field))) {
+          held.push({ key: FIND_KEY, raw: find });
+        }
+        return state;
+      });
+      const state = merge(f, { ...v, held: [...v.held, ...held] });
+      let receipt;
+      try { receipt = browserStorage().getItem(BACKUP_KEY); } catch { /* The date is optional. */ }
+      if (real(receipt) && receipt > state.backed_up_on) state.backed_up_on = receipt;
+      return { ...state, revision };
     } catch {
       return { ...empty(), revision, error: unreadable, canRecover: raw === null };
     }
@@ -284,6 +318,17 @@ export function openCollection(storage) {
   }
   return {
     load,
+    async markBackedUp(expected) {
+      if (!expected.startsWith('legacy:')) return write(expected, ({ revision, ...state }) => ({ ...state, backed_up_on: today() }));
+      return Vault.locked(KEY, () => {
+        const current = load();
+        if (current.revision !== expected || current.error) fail(stale);
+        const backed_up_on = today();
+        try { browserStorage().setItem(BACKUP_KEY, backed_up_on); }
+        catch { fail('The backup reminder could not be updated in browser storage.'); }
+        return { ...current, backed_up_on };
+      });
+    },
     add: (item, expected) => modify(expected, watches => [...watches, watch({ ...item, id: newId(), added_on: today() })]),
     update: (item, expected) => modify(expected, watches => {
       if (!watches.some(w => w.id === item.id)) fail(stale);
@@ -293,9 +338,9 @@ export function openCollection(storage) {
       if (!watches.some(w => w.id === id)) fail(stale);
       return { watches: watches.filter(w => w.id !== id), conflicts: conflicts.filter(([w]) => w.id !== id), held, backed_up_on };
     }),
-    clear: expected => write(expected, () => empty()),
+    clear: expected => write(expected, state => ({ ...empty(), held: state.held })),
     restore(incoming, mode, expected) {
-      if (mode === 'replace') return write(expected, () => incoming, true);
+      if (mode === 'replace') return write(expected, current => ({ ...incoming, held: distinct([...current.held, ...incoming.held]) }), true);
       if (mode !== 'merge') fail('Choose whether to merge or replace the collection.');
       return write(expected, current => merge(current, incoming));
     }
@@ -306,7 +351,12 @@ export function openCollection(storage) {
 export function vaultEdit(value, original) {
   const id = original?.id ?? newId();
   const { legacyName, legacyExpenses, estimateDate, warrantyDate, services } = original?.vault ?? {};
-  if (!original) return fromVault(Vault.record({ ...value, id }, false));
+  if (!original) {
+    for (const [field, limit] of Object.entries({ brand: 120, model: 120, reference: 100, condition: 80, notes: 2000 })) {
+      if (typeof value[field] === 'string' && value[field].length > limit) fail('Keep ' + field + ' within ' + limit + ' characters.');
+    }
+    return fromVault(Vault.record({ ...value, id }, false));
+  }
   const previous = toVault(original);
   const changes = Object.fromEntries(Object.entries(value).filter(([field, input]) =>
     field !== 'id' && !equal(input, previous[field])));
@@ -340,7 +390,7 @@ export function collectionNotice(state) {
   if (state.error) return state.error;
   const notes = [];
   if (state.conflicts.length) notes.push('Some ownership records have conflicting details. Both versions are included in the JSON backup.');
-  if (state.held.length) notes.push('Earlier unreadable entries are preserved in the JSON backup.');
+  if (state.held.length) notes.push('Some saved collection data could not be read. It is preserved separately and included in JSON backups.');
   return notes.join(' ');
 }
 

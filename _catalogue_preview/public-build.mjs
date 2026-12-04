@@ -99,7 +99,7 @@ export async function build(output = PUBLIC_DIR, files) {
   }
   const page = await readFile(join(here, 'public', 'index.html'));
   written.set('index.html', page);
-  written.set('find.css', await readFile(join(here, 'public', 'find.css')));
+  written.set('find.css', await readFile(join(PUBLIC_DIR, 'find.css')));
   // The production scripts share storage with the Vault. Keep their source in
   // the deployed application so regenerating catalogue data cannot undo that integration.
   const find = await readFile(join(PUBLIC_DIR, 'find.js'));

@@ -43,9 +43,9 @@ const isCatalogue = path => path.startsWith('_catalogue_preview/') || path.start
 const collectionPaths = new Set([
   '_catalogue_preview/tools/check-production.mjs', '_catalogue_preview/check-production.test.mjs', '_catalogue_preview/public-build.mjs',
   '_layouts/default.html', '_tools/COLLECTION-STORAGE.md', '_tools/tests/collection-storage.test.cjs',
-  '_tools/tests/collection-browser.py', '_tools/tests/collector-browser.py',
-  'assets/css/collector-products.css', 'assets/js/collector-vault.js', 'assets/js/vault-store.js',
-  'collector-vault/index.html', 'watch-search/collection-store.js', 'watch-search/collection.js', 'watch-search/find.js'
+  '_tools/tests/collection-browser.py',
+  'assets/css/vault-collection.css', 'assets/js/collector-vault.js', 'assets/js/vault-store.js',
+  'collector-vault/index.html', 'watch-search/collection-store.js', 'watch-search/collection.js', 'watch-search/find.js', 'watch-search/find.css'
 ]);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
@@ -62,11 +62,16 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     paths.every(path => collectionPaths.has(path));
   const catalogue = !collectionOnly && paths.some(isCatalogue);
 
+
   // Every pull request: the checks themselves may not be weakened.
   const outsideNodeStep = source => source.replace(
     /(^      - name: Check catalogue fixtures and payload sizes\n)[\s\S]+?(?=^      - name: Compare and check\n)/m, '$1');
   assert.equal(outsideNodeStep(git('show', head + ':' + WORKFLOW)), outsideNodeStep(git('show', base + ':' + WORKFLOW)),
     'The pr-checks workflow may not change outside its catalogue step');
+  if (paths.includes(WORKFLOW) && paths.includes('watch-search/collection-store.js') &&
+      paths.some(path => !isCatalogue(path) && path !== WORKFLOW)) {
+    assert.fail('Unexpected branch change ' + WORKFLOW + ' in a collection integration');
+  }
 
   // Every pull request: no preview path or text in the built site.
   const segments = path => path.split('/');
@@ -93,10 +98,38 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   if (published.length) await checkPublicData({ previewSite, head, git, published });
 
   if (collectionOnly) {
-    const protectedOutput = path => path.startsWith('watch-search/data/') || path.startsWith('news/') ||
-      path.startsWith('reviews/') || path.startsWith('guides/');
-    for (const path of baseline.filter(path => protectedOutput(path) && /\.[a-z0-9]+$/i.test(path))) {
-      assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
+    // The shared layout may only switch the Vault controller to a module.
+    const layout = '_layouts/default.html';
+    if (paths.includes(layout)) {
+      const before = git('show', base + ':' + layout);
+      const expected = before
+        .replace(/^.*<script defer src=".*vault-store\.js.*<\/script>\n/m, '')
+        .replace(`<script defer src="{{ '/assets/js/collector-vault.js' | relative_url }}">`,
+          `<script type="module" src="{{ '/assets/js/collector-vault.js' | relative_url }}">`);
+      assert.equal(git('show', head + ':' + layout), expected, 'Unexpected shared layout change');
+    }
+    const toolFiles = new Set([...collectionPaths].filter(path => !path.startsWith('_')));
+    const stylesheet = 'assets/css/vault-collection.css';
+    assert.deepEqual(built.filter(path => path !== stylesheet), baseline.filter(path => path !== stylesheet),
+      'Production output inventory changed in the collection integration');
+    for (const path of baseline.filter(path => /\.[a-z0-9]+$/i.test(path) && !toolFiles.has(path))) {
+      if (path === 'feed.xml') {
+        const omitBuildTimestamp = xml => xml.replace(/(<feed[^>]*>[\s\S]*?<updated>)[^<]+/, '$1');
+        assert.equal(omitBuildTimestamp(await get(previewSite, path)), omitBuildTimestamp(await get(baseSite, path)), path + ' changed');
+      } else {
+        assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
+      }
+    }
+    // The only added public asset can select elements of the Vault page.
+    if (built.includes(stylesheet)) {
+      const css = (await get(previewSite, stylesheet)).replace(/\/\*[\s\S]*?\*\//g, '');
+      for (const rule of css.split('}').filter(rule => rule.trim())) {
+        assert.match(rule, /^\s*(?:body)?\.page-vault\b[^{}]*\{[^{}]*$/, 'Vault collection CSS must be scoped to the Vault');
+        // Match only top-level selector separators, ignoring commas inside :is().
+        const selectors = rule.slice(0, rule.indexOf('{')).replace(/\([^()]*\)/g, '');
+        assert(selectors.split(',').every(selector => /^\s*(?:body)?\.page-vault\s/.test(selector)),
+          'Vault collection CSS must be scoped to the Vault');
+      }
     }
   }
 

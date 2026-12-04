@@ -125,7 +125,7 @@ export function setCount(state) {
   } catch { mine.textContent = 'My Collection'; }
 }
 
-function download(state, status) {
+async function download(state, status) {
   let link;
   try {
     const blob = new Blob([backupText(state)], { type: 'application/json' });
@@ -136,12 +136,20 @@ function download(state, status) {
     link.click();
   } catch {
     if (status) status.textContent = 'The backup could not be made in this browser. Nothing was changed.';
-    return;
+    return false;
   } finally {
     link?.remove();
     if (link?.href) setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
-  if (status) status.textContent = 'Your backup is ready to download.';
+  try {
+    const updated = await store.markBackedUp(state.revision);
+    document.dispatchEvent(new Event('collectionchange'));
+    if (status) status.textContent = 'Your backup is ready to download.';
+    return updated;
+  } catch {
+    if (status) status.textContent = 'Your backup is ready to download. The reminder could not be updated.';
+    return false;
+  }
 }
 
 function saved(panel, state) {
@@ -156,9 +164,18 @@ function saved(panel, state) {
   const warning = collectionNotice(state);
   if (warning) panel.append(make('p', warning, 'vault-note'));
   if (needsBackup(state)) {
-    panel.append(make('p', REMINDER, 'vault-note'), button('Download a backup', () => {
-      try { download(store.load(), status); } catch (error) { status.textContent = error.message; }
-    }, 'primary'));
+    const reminder = make('p', REMINDER, 'vault-note');
+    const exportButton = button('Download a backup', async () => {
+      try {
+        if (await download(store.load(), status)) {
+          reminder.remove();
+          exportButton.remove();
+          status.tabIndex = -1;
+          status.focus();
+        }
+      } catch (error) { status.textContent = error.message; }
+    }, 'primary');
+    panel.append(reminder, exportButton);
   }
   panel.append(button('See My Collection', () => showCollection()), status);
   done.tabIndex = -1;
@@ -312,9 +329,11 @@ export function showCollection(host = document.getElementById('vault'), brands =
     showCollection(host, brands, note);
   };
   let snapshot;
+  const reminder = make('p', REMINDER, 'vault-note');
   const refresh = (state, note = '') => {
     setCount(state);
     snapshot = state;
+    reminder.hidden = !needsBackup(state);
     status.textContent = [note, collectionNotice(state)].filter(Boolean).join(' ');
     add.hidden = downloadButton.disabled = !!state.error;
     mergeButton.disabled = !!state.error;
@@ -364,18 +383,21 @@ export function showCollection(host = document.getElementById('vault'), brands =
       refresh(state, mode === 'replace' ? 'Collection restored.' : 'Backup merged into your collection.');
     } catch (error) { status.textContent = error.message; }
   });
-  const downloadButton = button('Download a backup', () => {
-    try { download(store.load(), status); } catch (error) { status.textContent = error.message; }
+  const downloadButton = button('Download a backup', async () => {
+    try {
+      const updated = await download(store.load(), status);
+      if (updated) refresh(updated, 'Your backup is ready to download.');
+    } catch (error) { status.textContent = error.message; }
   }, 'quiet');
   const mergeButton = button('Merge from a backup', () => choose('merge'), 'quiet');
   const replaceButton = button('Restore from a backup', () => choose('replace'), 'quiet');
   const tools = make('div', undefined, 'vault-actions');
   tools.append(downloadButton, mergeButton, replaceButton, file);
-  host.replaceChildren(heading, add, status, body, make('p', REMINDER, 'vault-note'), tools);
+  host.replaceChildren(heading, add, status, body, reminder, tools);
   const reload = (note = '') => {
     try {
       const latest = store.load();
-      if (snapshot?.revision !== latest.revision) refresh(latest, note);
+      if (snapshot?.revision !== latest.revision || snapshot?.backed_up_on !== latest.backed_up_on) refresh(latest, note);
     }
     catch (error) { status.textContent = error.message; tools.hidden = add.hidden = true; }
   };

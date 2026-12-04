@@ -16,6 +16,7 @@ spec.loader.exec_module(support)
 FIND = support.ORIGIN + '/watch-search/'
 VAULT = support.VAULT
 KEY = 'mrtictoctalk:collection:v1'
+BACKUP_KEY = KEY + ':legacy-backup'
 FIND_KEY = 'mrtictoctalk:my-collection'
 VAULT_KEY = 'mrtictoctalk:/collector-vault/:v2'
 PRIVATE = 'Private collection UI fixture 59e3dc'
@@ -94,10 +95,28 @@ def cross_page(context):
     vault.goto(VAULT)
     assert_count(find, vault, 2)
     find.locator('#mine').click()
+    reminder = find.locator('#vault .vault-note')
+    expect(reminder).to_be_visible()
+    assert saved_keys(find) == original
+    find.evaluate('''() => {
+      window.createBackupUrl = URL.createObjectURL;
+      URL.createObjectURL = () => { throw new Error('simulated export failure'); };
+    }''')
+    find.get_by_role('button', name='Download a backup').click()
+    expect(find.locator('#vault .vault-status')).to_contain_text('could not be made')
+    expect(reminder).to_be_visible()
+    assert find.evaluate('key => localStorage.getItem(key)', BACKUP_KEY) is None
+    find.evaluate('() => { URL.createObjectURL = window.createBackupUrl; }')
     before = support.perform_download(find, '#vault button:text-is("Download a backup")')
+    expect(reminder).to_be_hidden()
+    assert find.evaluate('key => localStorage.getItem(key)', BACKUP_KEY)
+    vault.evaluate('key => localStorage.removeItem(key)', BACKUP_KEY)
+    expect(reminder).to_be_visible()
     support.perform_download(vault, '#export-json')
-    assert saved_keys(find) == original, 'reading and downloading are read-only'
-    print('PASS both legacy stores are read on both pages and exports leave every key unchanged', flush=True)
+    expect(vault.locator('#vault-status')).to_contain_text('ready to download')
+    expect(reminder).to_be_hidden()
+    assert saved_keys(find) == original, 'downloads must not create the shared key or change either legacy key'
+    print('PASS successful and failed backup reminders and no migration on download', flush=True)
 
     search(find, 'Rolex', '124060')
     expect(find.locator('#results')).to_contain_text('Submariner')
@@ -170,9 +189,11 @@ def cross_page(context):
     assert_count(find, vault, 2)
     assert saved_keys(find) == raw
     from_vault = support.perform_download(vault, '#export-json')
+    expect(vault.locator('#vault-status')).to_contain_text('ready to download')
     import_find(find, from_vault, replace=True)
     expect(find.locator('#vault .vault-status')).to_contain_text('Collection restored')
     from_find = support.perform_download(find, '#vault button:text-is("Download a backup")')
+    expect(find.locator('#vault .vault-status')).to_contain_text('ready to download')
     import_vault(vault, from_find, replace=True)
     expect(vault.locator('#vault-status')).to_contain_text('Backup imported')
     assert_count(find, vault, 2)
@@ -180,8 +201,8 @@ def cross_page(context):
     print('PASS both historical formats in both interfaces, invalid files, cancellation and cross-page unified round-trips', flush=True)
 
     for width in (320, 390, 1440):
-        measure(find, width, ['#brand', '#query', '#search button', '#mine', '#vault .vault-add'], ['.find > p', '#vault .vault-note'])
-        measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#import-mode'], ['.product-note', '#manage > p'])
+        measure(find, width, ['#brand', '#query', '#search button', '#mine', '#vault .vault-add'], ['.find > p', '#vault .vault-add'])
+        measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#import-mode', '#watch-entry [name=brand]', '#vault summary'], ['.product-note', '#manage > p', '#watch-entry label', '.desk-hero p:not(.desk-eyebrow)'])
     print('PASS rendered mobile at 320 and 390 px and desktop at 1440 px', flush=True)
     return saved_keys(find)
 
@@ -194,17 +215,40 @@ def failure_paths(browser, root):
     site.attach(context)
     page = context.new_page()
     seed(page)
-    page.evaluate('(key) => localStorage.setItem(key, "{broken")', FIND_KEY)
+    page.evaluate('''([find, vault]) => {
+      const data = JSON.parse(localStorage.getItem(vault));
+      data.watches[0].notes = 'n'.repeat(3500);
+      data.watches.push({ id: 'damaged', purchase: -1 });
+      localStorage.setItem(vault, JSON.stringify(data));
+      localStorage.setItem(find, '{broken');
+    }''', [FIND_KEY, VAULT_KEY])
     page.goto(FIND)
     page.locator('#mine').click()
-    expect(page.locator('#vault .vault-status')).to_contain_text('original data is preserved')
-    assert saved_keys(page)[0] is None
-    import_find(page, OLD_VAULT, replace=True)
+    expect(page.locator('#vault .vault-status')).to_contain_text('preserved separately')
     expect(page.locator('#mine')).to_have_text('My Collection (1)')
-    assert saved_keys(page)[1] == '{broken'
+    original = saved_keys(page)
+    assert original[0] is None
     other = context.new_page()
     other.goto(VAULT)
     expect(other.locator('#watch-count')).to_have_text('1')
+    expect(other.locator('#vault-status')).to_contain_text('preserved separately')
+    notes = other.locator('#watch-entry [name=notes]')
+    expect(notes).to_have_attribute('maxlength', '2000')
+    for field, limit in [('brand', '120'), ('model', '120'), ('reference', '100'), ('condition', '80')]:
+        expect(other.locator(f'#watch-entry [name={field}]')).to_have_attribute('maxlength', limit)
+    other.locator('[data-id=old-vault]').get_by_role('button', name='Edit watch').click()
+    expect(notes).to_have_value('n' * 3500)
+    expect(notes).to_have_attribute('maxlength', '3500')
+    other.locator('#watch-entry [name=purchase]').fill('42.10')
+    other.locator('#watch-entry button[type=submit]').click()
+    expect(other.locator('#vault-status')).to_contain_text('Watch saved')
+    expect(notes).to_have_attribute('maxlength', '2000')
+    expect(page.locator('#vault .vault-status')).to_contain_text('preserved separately')
+    persisted = saved_keys(other)
+    assert persisted[1:] == original[1:]
+    assert json.loads(persisted[0])['watches'][0]['notes'] == 'n' * 3500
+    assert len(json.loads(persisted[0])['held']) == 2
+    print('PASS mixed damaged legacy recovery and original limits preserve an existing long note', flush=True)
     commits = page.evaluate('''async () => {
       const { openCollection } = await import('/watch-search/collection-store.js');
       const left = openCollection();

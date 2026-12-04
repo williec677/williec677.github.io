@@ -13,6 +13,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   const textFields = ['brand','model','reference','purchaseDate','estimateDate','condition','boxPapers','warrantyDate','lastService','nextService','notes'];
   const moneyFields = ['purchase','valuation'];
   const controls = byId('watch-controls');
+  const originalLimits = new Map([...form.querySelectorAll('[maxlength]')].map(field => [field, field.maxLength]));
   let snapshot, editing, editRevision, editValues, serviceRevision, busy = false;
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
@@ -46,6 +47,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     editing = null;
     editRevision = editValues = null;
     form.reset();
+    for (const [field, limit] of originalLimits) field.maxLength = limit;
     form.elements.brand.required = form.elements.model.required = true;
     byId('entry-title').textContent = 'Add a watch';
   }
@@ -105,6 +107,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
           form.elements[key].value = watch[key] || '';
           editValues[key] = form.elements[key].value;
         }
+        for (const [field, limit] of originalLimits) field.maxLength = Math.max(limit, field.value.length);
         for (const key of moneyFields) form.elements[key].value = moneyInput(watch[key]);
         byId('entry-title').textContent = 'Edit watch';
         form.elements.brand.focus();
@@ -153,7 +156,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     controls.querySelectorAll('select').forEach(el => { el.selectedIndex = 0; });
     VaultRegister.filter(snapshot.watches, catalog, vault.dataset.base);
   });
-  function download(format) {
+  async function download(format) {
     try {
       const state = db.load();
       if (state.error) throw Error(state.error);
@@ -167,7 +170,12 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      status('Your export is ready to download.');
+      let message = 'Your export is ready to download.';
+      if (format === 'json') {
+        try { snapshot = project(await db.markBackedUp(state.revision)); }
+        catch { message += ' The reminder could not be updated.'; }
+      }
+      status([message, collectionNotice(snapshot)].filter(Boolean).join(' '));
       track('vault_export', {export_format:format});
     } catch (error) { fail(error); }
   }
