@@ -54,6 +54,81 @@
       }
     },
     {
+      "id": "omega-13115256099001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.15.25.60.99.001",
+      "product_code": "13115256099001",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-25-mm-13115256099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13115286099001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.15.28.60.99.001",
+      "product_code": "13115286099001",
+      "dial": "Lavender",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13115286099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13115292099001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.15.29.20.99.001",
+      "product_code": "13115292099001",
+      "dial": "Purple",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-29-mm-13115292099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13120342063001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -79,6 +154,131 @@
       }
     },
     {
+      "id": "omega-13125256099001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.25.60.99.001",
+      "product_code": "13125256099001",
+      "dial": "Lilac",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-25-mm-13125256099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125286099001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.28.60.99.001",
+      "product_code": "13125286099001",
+      "dial": "Blue",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13125286099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125286099002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.28.60.99.002",
+      "product_code": "13125286099002",
+      "dial": "Green",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13125286099002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125292099001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.29.20.99.001",
+      "product_code": "13125292099001",
+      "dial": "Grey",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-29-mm-13125292099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125292099002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.29.20.99.002",
+      "product_code": "13125292099002",
+      "dial": "Yellow",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-29-mm-13125292099002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13128342055001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -98,6 +298,181 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-small-seconds-34-mm-13128342055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13130412199001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.30.41.21.99.001",
+      "product_code": "13130412199001",
+      "dial": "Grey",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13130412199001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13130412199002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.30.41.21.99.002",
+      "product_code": "13130412199002",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13130412199002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13130412199003",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.30.41.21.99.003",
+      "product_code": "13130412199003",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13130412199003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13150412199001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.50.41.21.99.001",
+      "product_code": "13150412199001",
+      "dial": "Yellow",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13150412199001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13155256099003",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.55.25.60.99.003",
+      "product_code": "13155256099003",
+      "dial": "Yellow",
+      "bracelet": "Yellow gold",
+      "metal": "Yellow gold",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-25-mm-13155256099003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13155286099005",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.55.28.60.99.005",
+      "product_code": "13155286099005",
+      "dial": "Grey",
+      "bracelet": "Sedna™ gold",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13155286099005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13155292099006",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.55.29.20.99.006",
+      "product_code": "13155292099006",
+      "dial": "Sedna™ gold",
+      "bracelet": "Sedna™ gold",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-29-mm-13155292099006",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -1098,6 +1473,31 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422006002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422010001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.10.001",
+      "product_code": "21032422010001",
+      "dial": "Green",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_held_row_second_review_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422010001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -5626,6 +6026,656 @@
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-42815266004001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.15.26.60.04.001",
+      "product_code": "42815266004001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42815266004001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42815266004002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.15.26.60.04.002",
+      "product_code": "42815266004002",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42815266004002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42815266004003",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.15.26.60.04.003",
+      "product_code": "42815266004003",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42815266004003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42817266004004",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.17.26.60.04.004",
+      "product_code": "42817266004004",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42817266004004",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42817266004005",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.17.26.60.04.005",
+      "product_code": "42817266004005",
+      "dial": "White",
+      "bracelet": "Leather",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42817266004005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42817266004006",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.17.26.60.04.006",
+      "product_code": "42817266004006",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42817266004006",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42817266004007",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.17.26.60.04.007",
+      "product_code": "42817266004007",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42817266004007",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42817266004008",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.17.26.60.04.008",
+      "product_code": "42817266004008",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42817266004008",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42817266004009",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.17.26.60.04.009",
+      "product_code": "42817266004009",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42817266004009",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42818266004001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.18.26.60.04.001",
+      "product_code": "42818266004001",
+      "dial": "White",
+      "bracelet": "Alligator",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42818266004001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42818266004002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.18.26.60.04.002",
+      "product_code": "42818266004002",
+      "dial": "White",
+      "bracelet": "Alligator",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42818266004002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42818266004003",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.18.26.60.04.003",
+      "product_code": "42818266004003",
+      "dial": "White",
+      "bracelet": "Alligator",
+      "metal": "Steel",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42818266004003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42855266004001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.55.26.60.04.001",
+      "product_code": "42855266004001",
+      "dial": "White",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42855266004001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42855266099001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.55.26.60.99.001",
+      "product_code": "42855266099001",
+      "dial": "Yellow",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42855266099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42857266004004",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.57.26.60.04.004",
+      "product_code": "42857266004004",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42857266004004",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42857266004005",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.57.26.60.04.005",
+      "product_code": "42857266004005",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42857266004005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42857266099001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.57.26.60.99.001",
+      "product_code": "42857266099001",
+      "dial": "Yellow",
+      "bracelet": "Fabric strap",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42857266099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42858266004001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.58.26.60.04.001",
+      "product_code": "42858266004001",
+      "dial": "White",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42858266004001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42858266004002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.58.26.60.04.002",
+      "product_code": "42858266004002",
+      "dial": "White",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42858266004002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42858266004003",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.58.26.60.04.003",
+      "product_code": "42858266004003",
+      "dial": "White",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42858266004003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42858266099001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.58.26.60.99.001",
+      "product_code": "42858266099001",
+      "dial": "Yellow",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42858266099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-42858266099002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Mini Trésor",
+      "reference": "428.58.26.60.99.002",
+      "product_code": "42858266099002",
+      "dial": "Yellow",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 26,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-mini-tresor-quartz-26-mm-42858266099002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43513402103002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Trésor",
+      "reference": "435.13.40.21.03.002",
+      "product_code": "43513402103002",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-tresor-co-axial-master-chronometer-small-seconds-40-mm-43513402103002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43513402201001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Trésor",
+      "reference": "435.13.40.22.01.001",
+      "product_code": "43513402201001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-tresor-co-axial-master-chronometer-power-reserve-40-mm-43513402201001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43553402111002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Trésor",
+      "reference": "435.53.40.21.11.002",
+      "product_code": "43553402111002",
+      "dial": "Red",
+      "bracelet": "Leather strap",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-tresor-co-axial-master-chronometer-small-seconds-40-mm-43553402111002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43553402202001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Trésor",
+      "reference": "435.53.40.22.02.001",
+      "product_code": "43553402202001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch7_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-tresor-co-axial-master-chronometer-power-reserve-40-mm-43553402202001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
       }
     },
     {
