@@ -49,6 +49,10 @@ OMEGA_CHECKS = [
     ("Planet Ocean 6000M", 8, ["Seamaster Planet Ocean 6000M"], "model-planet-ocean-6000m"),
     ("217.32.42.21.01.001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-dotted"),
     ("21732422101001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-compact"),
+    ("Diver 300M", 26, ["Seamaster Diver 300M"], "model-diver-300m"),
+    ("Aqua Terra 150M", 22, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
+    ("210.30.42.20.03.004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-dotted"),
+    ("21030422003004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -179,6 +183,17 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("41-omega-ultra-deep-summer-blue-not-found")
+    page.locator("#query").fill("James Bond Edition")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("42-omega-james-bond-edition-not-found")
+    page.locator("#query").fill("Spectre Edition")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    page.locator("#query").fill("America's Cup")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("43-omega-americas-cup-not-found")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")

@@ -617,9 +617,9 @@ test('Rolex output is byte-identical with Omega added: the same shard files are 
 test('the committed Omega file is exactly what the ingestion tool makes from the second-pass file and the human review', async t => {
   const dir = join(OPEN_DB, 'enrichment', 'omega');
   const inputs = ['batch1_second_pass.csv', 'batch1_verification.csv', 'batch2_second_pass.csv', 'batch2_verification.csv',
-    'batch2_second_review_sample_result.csv', 'batch2_corrected_result.csv', 'batch3_second_pass.csv', 'batch3_verification.csv', 'batch3_second_review_sample_result.csv',
+    'batch2_second_review_sample_result.csv', 'batch2_corrected_result.csv', 'batch3_second_pass.csv', 'batch3_verification.csv', 'batch3_second_review_sample_result.csv', 'batch4_second_pass.csv', 'batch4_verification.csv', 'batch4_browser_verification.csv', 'batch4_second_review_sample_result.csv',
     'browser_extract_speedmaster-moonwatch-professional.csv', 'browser_extract_speedmaster-heritage-models.csv', 'browser_extract_speedmaster-dark-side-of-the-moon.csv',
-    'browser_extract_speedmaster-38-mm.csv', 'browser_extract_constellation-observatory.csv', 'browser_extract_de-ville-ladymatic.csv', 'browser_extract_de-ville-tourbillon.csv', 'browser_extract_seamaster-planet-ocean.csv'];
+    'browser_extract_speedmaster-38-mm.csv', 'browser_extract_constellation-observatory.csv', 'browser_extract_de-ville-ladymatic.csv', 'browser_extract_de-ville-tourbillon.csv', 'browser_extract_seamaster-planet-ocean.csv', 'browser_extract_seamaster-aqua-terra-150m-30-mm.csv', 'browser_extract_seamaster-aqua-terra-150m-small-seconds.csv', 'browser_extract_seamaster-diver-300m-007-edition.csv', 'browser_extract_seamaster-diver-300m-americas-cup-edition.csv', 'browser_extract_seamaster-diver-300m-chronograph-collection.csv', 'browser_extract_seamaster-diver-300m-milano-cortina-2026.csv', 'browser_extract_seamaster-diver-300m-paris-2024.csv'];
   if (needs(t, 'Omega ingestion chain against the private second-pass and review files', inputs.filter(name => !existsSync(join(dir, name))))) return;
   const extracts = await readExtracts(dir);
   const known = await existing();
@@ -629,18 +629,23 @@ test('the committed Omega file is exactly what the ingestion tool makes from the
     ...readReviews(parseCsv(await readFile(join(dir, 'batch2_second_review_sample_result.csv'), 'utf8')), 'batch2_second_review_sample_result.csv', '2026-12-03'),
     ...readReviews(parseCsv(await readFile(join(dir, 'batch2_corrected_result.csv'), 'utf8')), 'batch2_corrected_result.csv', '2026-12-03'),
     ...readReviews(parseCsv(await readFile(join(dir, 'batch3_verification.csv'), 'utf8')), 'batch3_verification.csv', '2026-12-03'),
-    ...readReviews(parseCsv(await readFile(join(dir, 'batch3_second_review_sample_result.csv'), 'utf8')), 'batch3_second_review_sample_result.csv', '2026-12-03')
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch3_second_review_sample_result.csv'), 'utf8')), 'batch3_second_review_sample_result.csv', '2026-12-03'),
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch4_verification.csv'), 'utf8')), 'batch4_verification.csv', '2026-12-04'),
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch4_browser_verification.csv'), 'utf8')), 'batch4_browser_verification.csv', '2026-12-04'),
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch4_second_review_sample_result.csv'), 'utf8')), 'batch4_second_review_sample_result.csv', '2026-12-04')
   ];
   const first = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch1_second_pass.csv'), 'utf8')), known, reviews, today: '2026-12-03', maker: 'Omega' });
   assert.equal(first.rejected.length, 0);
   const second = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch2_second_pass.csv'), 'utf8')), known, previous: first.records, reviews, today: '2026-12-03', maker: 'Omega' });
   assert.equal(second.rejected.length, 1);
   assert.equal(second.rejected[0].source_url.endsWith('14053392199002'), true);
-  const result = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch3_second_pass.csv'), 'utf8')), known, previous: second.records, reviews, today: '2026-12-03', maker: 'Omega' });
+  const third = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch3_second_pass.csv'), 'utf8')), known, previous: second.records, reviews, today: '2026-12-03', maker: 'Omega' });
+  assert.equal(third.rejected.length, 0);
+  const result = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch4_second_pass.csv'), 'utf8')), known, previous: third.records, reviews, today: '2026-12-04', maker: 'Omega' });
   assert.equal(result.rejected.length, 0);
   const committed = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
-  assert.ok(committed.length >= 90);
-  assert.equal(result.records.length, 90);
+  assert.ok(committed.length >= 138);
+  assert.equal(result.records.length, 138);
   assert.deepEqual(result.records, committed);
   assert.ok(!committed.some(record => record.id === 'omega-14053392199002'));
   // The last review of the held row is the corrected-review FAIL; a later PASS is the only thing that could restore it, and it has not been given.
@@ -806,7 +811,7 @@ test('all configurations in the committed verified files and the public data hav
   for (const brand of index.brands) for (const name of brand.files) shown.push(...JSON.parse(await readFile(join(repo, 'watch-search', 'data', name), 'utf8')));
   assert.equal(shown.length, index.count);
   assert.equal(verified.length, shown.length);
-  assert.ok(shown.length >= 467);
+  assert.ok(shown.length >= 515);
   assert.equal(new Set(shown.map(record => record.id)).size, shown.length);
   assert.equal(new Set(shown.map(record => record.source_url)).size, shown.length);
   assert.equal(new Set(verified.map(record => record.id)).size, verified.length);
@@ -951,6 +956,64 @@ test('Omega Batch 3: 17 Seamaster Planet Ocean configurations are public with pr
   assert.deepEqual(found('21732422101001').map(record => record.id), ['omega-21732422101001']);
   assert.equal(found('Ultra Deep').length, 0);
   assert.equal(found('Ultra Deep Summer Blue').length, 0);
+  assert.equal(found('140.53.39.21.99.002').length, 0);
+  assert.equal(found('14053392199002').length, 0);
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+});
+
+test('Omega Batch 4 is public only where both the plain-fetch and the rendered-browser verifications are an explicit PASS', async t => {
+  const dir = join(OPEN_DB, 'enrichment', 'omega');
+  const needed = ['batch4_verification.csv', 'batch4_browser_verification.csv', 'batch4_second_review_sample_result.csv', 'batch4_to_verify.csv'];
+  if (needs(t, 'Omega Batch 4 verification and sample result files', needed.filter(name => !existsSync(join(dir, name))))) return;
+  const plain = readReviews(parseCsv(await readFile(join(dir, 'batch4_verification.csv'), 'utf8')), 'batch4_verification.csv', '2026-12-04');
+  const browser = readReviews(parseCsv(await readFile(join(dir, 'batch4_browser_verification.csv'), 'utf8')), 'batch4_browser_verification.csv', '2026-12-04');
+  const sample = readReviews(parseCsv(await readFile(join(dir, 'batch4_second_review_sample_result.csv'), 'utf8')), 'batch4_second_review_sample_result.csv', '2026-12-04');
+  assert.equal(plain.length, 48);
+  assert.equal(browser.length, 48);
+  assert.equal(sample.length, 12);
+  assert.ok(plain.every(row => row.verdict === 'PASS') && browser.every(row => row.verdict === 'PASS') && sample.every(row => row.verdict === 'PASS'));
+  const plainIds = new Set(plain.map(row => row.id));
+  const browserIds = new Set(browser.map(row => row.id));
+  assert.deepEqual([...plainIds].sort(), [...browserIds].sort());
+  assert.ok([...new Set(sample.map(row => row.id))].every(id => plainIds.has(id)));
+  // The browser file uses a verdict column, not result; the value is stored as written.
+  const rawBrowser = parseCsv(await readFile(join(dir, 'batch4_browser_verification.csv'), 'utf8'));
+  assert.ok(rawBrowser.every(row => 'verdict' in row && !('result' in row)));
+  assert.deepEqual(browser.map(row => row.verdict), rawBrowser.map(row => row.verdict.trim().toUpperCase()));
+  const bothPass = new Set([...plainIds].filter(id => plain.find(row => row.id === id).verdict === 'PASS' && browser.find(row => row.id === id).verdict === 'PASS'));
+  const records = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
+  const batch4 = records.filter(record => record.human_review.source_file.startsWith('batch4_'));
+  assert.equal(batch4.length, 48);
+  assert.ok(batch4.every(record => bothPass.has(record.id) && record.human_review.verdict === 'PASS'));
+  assert.ok(!records.some(record => record.id === 'omega-14053392199002'));
+});
+
+test('Omega Batch 4: 48 Seamaster Diver 300M and Aqua Terra 150M configurations are public with printed model names; nicknames stay internal; the held Observatory stays excluded', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
+  assert.ok(records.length >= 138);
+  const batch4 = records.filter(record => record.human_review.source_file === 'batch4_verification.csv' || record.human_review.source_file === 'batch4_browser_verification.csv' || record.human_review.source_file === 'batch4_second_review_sample_result.csv');
+  assert.equal(batch4.length, 48);
+  assert.equal(batch4.filter(record => record.human_review.source_file === 'batch4_browser_verification.csv').length, 36);
+  assert.equal(batch4.filter(record => record.human_review.source_file === 'batch4_second_review_sample_result.csv').length, 12);
+  const count = name => batch4.filter(record => record.model === name).length;
+  assert.deepEqual(['Seamaster Diver 300M', 'Seamaster Aqua Terra 150M'].map(count), [26, 22]);
+  assert.deepEqual([...new Set(batch4.map(record => record.case_size_mm))].sort((a, b) => a - b), [30, 41, 42, 43.5, 44]);
+  assert.equal(batch4.filter(record => record.model === 'Seamaster Aqua Terra 150M' && record.case_size_mm === 30).length, 17);
+  assert.equal(batch4.filter(record => record.model === 'Seamaster Aqua Terra 150M' && record.case_size_mm === 41).length, 5);
+  assert.equal(batch4.filter(record => record.model === 'Seamaster Diver 300M' && record.case_size_mm === 42).length, 13);
+  assert.ok(batch4.every(record => record.maker === 'Omega' && record.collection === 'Seamaster' && /^omega-\d{14}$/.test(record.id) && record.id === 'omega-' + record.product_code && record.reference.replaceAll('.', '') === record.product_code));
+  assert.ok(batch4.every(record => !('bezel' in record) && !('nickname' in record) && !('movement' in record) && !('price' in record) && !('human_review' in publicRecord(record))));
+  assert.ok(batch4.every(record => record.human_review.status === 'reviewed' && record.human_review.verdict === 'PASS' && record.verification.checked_on === '2026-12-04'));
+  assert.ok(batch4.every(record => new URL(record.verification.source_url).hostname === 'www.omegawatches.com'));
+  assert.ok(!records.some(record => record.id === 'omega-14053392199002'));
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('Diver 300M').length, 26);
+  assert.equal(found('Aqua Terra 150M').length, 22);
+  assert.deepEqual(found('210.30.42.20.03.004').map(record => record.id), ['omega-21030422003004']);
+  assert.deepEqual(found('21030422003004').map(record => record.id), ['omega-21030422003004']);
+  for (const name of ['James Bond Edition', 'Spectre Edition', '007 First Light', '007 Edition', 'James Bond 60th anniversary', 'James Bond Limited Edition Set', 'Spectre Limited Edition Set', "America's Cup", 'Milano Cortina 2026', 'Paris 2024', 'Ultra Deep', 'Ultra Deep Summer Blue']) {
+    assert.equal(found(name).length, 0, name);
+  }
   assert.equal(found('140.53.39.21.99.002').length, 0);
   assert.equal(found('14053392199002').length, 0);
   assert.equal(new Set(records.map(record => record.id)).size, records.length);
