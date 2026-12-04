@@ -94,14 +94,18 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
   const actions = make('div', undefined, 'vault-actions');
   actions.append(save, button('Cancel', onCancel, 'quiet'));
   form.append(more, actions, status);
+  const originalValues = new FormData(form);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     // A double tap must never save twice.
     if (save.disabled) return;
     save.disabled = true;
-    const data = Object.fromEntries(new FormData(form));
+    const next = { ...item };
     try {
-      const next = { ...item, ...data, purchase: dollarsToCents(data.purchase), estimate: dollarsToCents(data.estimate) };
+      for (const [key, value] of new FormData(form)) {
+        if (editing && originalValues.get(key) === value) continue;
+        next[key] = key === 'purchase' || key === 'estimate' ? dollarsToCents(value) : value;
+      }
       await onSave(next, status);
     } catch (error) {
       status.textContent = error.message;

@@ -59,13 +59,13 @@
     return entry;
   }
 
-  function record(value, allowLegacy) {
+  function record(value, allowLegacy, allowIncomplete = false) {
     object(value, watchKeys);
     if (typeof value.id !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(value.id)) throw Error(invalidBackup);
     const brand = text(value.brand, 'brand', 120);
     const model = text(value.model, 'model', 160);
     const legacyName = text(value.legacyName, 'earlier watch name', 120);
-    if (!model || (!brand && !(allowLegacy && legacyName && model === legacyName))) {
+    if (!allowIncomplete && (!model || (!brand && !(allowLegacy && legacyName && model === legacyName)))) {
       throw Error('Enter a brand and model for each watch.');
     }
     if (value.services !== undefined && !Array.isArray(value.services)) throw Error(invalidBackup);

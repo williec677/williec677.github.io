@@ -184,6 +184,8 @@ def cross_page(context):
 
 def failure_paths(browser, root):
     context = browser.new_context()
+    # Exercise the IndexedDB write gate in browsers without Web Locks.
+    context.add_init_script('Object.defineProperty(navigator, "locks", { value: undefined });')
     site = support.LocalBuild(root)
     site.attach(context)
     page = context.new_page()
@@ -196,6 +198,22 @@ def failure_paths(browser, root):
     import_find(page, OLD_VAULT, replace=True)
     expect(page.locator('#mine')).to_have_text('My Collection (1)')
     assert saved_keys(page)[1] == '{broken'
+    other = context.new_page()
+    other.goto(VAULT)
+    expect(other.locator('#watch-count')).to_have_text('1')
+    commits = page.evaluate('''async () => {
+      const { openCollection } = await import('/watch-search/collection-store.js');
+      const left = openCollection();
+      const right = openCollection();
+      const { revision } = left.load();
+      const results = await Promise.allSettled([
+        left.update({ id: 'old-vault', notes: 'First draft' }, revision),
+        right.update({ id: 'old-vault', notes: 'Second draft' }, revision)
+      ]);
+      return results.map(result => result.status).sort();
+    }''')
+    assert commits == ['fulfilled', 'rejected']
+    print('PASS IndexedDB fallback serializes competing writes', flush=True)
 
     page.evaluate('key => { const write = Storage.prototype.setItem; Storage.prototype.setItem = function (name, value) {'
                   ' if (name === key) throw new DOMException("Full", "QuotaExceededError");'

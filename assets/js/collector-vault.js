@@ -13,7 +13,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   const textFields = ['brand','model','reference','purchaseDate','estimateDate','condition','boxPapers','warrantyDate','lastService','nextService','notes'];
   const moneyFields = ['purchase','valuation'];
   const controls = byId('watch-controls');
-  let snapshot, editing, editRevision, serviceRevision, busy = false;
+  let snapshot, editing, editRevision, editValues, serviceRevision, busy = false;
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
   const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(toVault) });
@@ -44,7 +44,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   }
   function reset() {
     editing = null;
-    editRevision = null;
+    editRevision = editValues = null;
     form.reset();
     form.elements.brand.required = form.elements.model.required = true;
     byId('entry-title').textContent = 'Add a watch';
@@ -76,7 +76,10 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   form.addEventListener('submit', event => {
     event.preventDefault();
     const watch = {...editing};
-    for (const key of textFields) watch[key] = form.elements[key].value;
+    for (const key of textFields) {
+      const value = form.elements[key].value;
+      if (value !== editValues?.[key]) watch[key] = value;
+    }
     try {
       for (const key of moneyFields) watch[key] = dollarsToCents(form.elements[key].value);
     } catch (error) { fail(error); return; }
@@ -97,7 +100,11 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
         form.elements.brand.required = form.elements.model.required = false;
         const box = form.elements.boxPapers;
         if (![...box.options].some(option => option.value === watch.boxPapers)) box.add(new Option(watch.boxPapers));
-        for (const key of textFields) form.elements[key].value = watch[key] || '';
+        editValues = {};
+        for (const key of textFields) {
+          form.elements[key].value = watch[key] || '';
+          editValues[key] = form.elements[key].value;
+        }
         for (const key of moneyFields) form.elements[key].value = moneyInput(watch[key]);
         byId('entry-title').textContent = 'Edit watch';
         form.elements.brand.focus();

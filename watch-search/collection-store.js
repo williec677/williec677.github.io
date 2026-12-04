@@ -60,7 +60,7 @@ export const today = (now = new Date()) => [now.getFullYear(), now.getMonth() + 
 
 function vaultCopy(value) {
   if (!plain(value) || Object.keys(value).some(key => !VAULT_FIELDS.includes(key))) fail('The saved Collector Vault copy is not in the expected shape.');
-  Vault.record(value, true);
+  Vault.record(value, true, true);
   return value;
 }
 
@@ -136,8 +136,14 @@ function readPayload(data) {
     plain(record) && ('purchaseDate' in record || 'valuation' in record || 'legacyName' in record || 'boxPapers' in record)
       ? fromVault(record) : watch(record)));
   if (!plain(data) || data.version !== (data.format === VAULT_FORMAT || !('format' in data) ? 2 : VERSION)) fail(NOT_BACKUP);
-  if (data.format === VAULT_FORMAT || !('format' in data)) return empty(validateList(data.watches, fromVault));
+  if (data.format === VAULT_FORMAT || !('format' in data)) {
+    if (Object.keys(data).some(field => !['format', 'version', 'revision', 'watches'].includes(field))) fail(NOT_BACKUP);
+    return empty(validateList(data.watches, fromVault));
+  }
   if (![FORMAT, UNIFIED_FORMAT].includes(data.format)) fail(NOT_BACKUP);
+  const fields = ['format', 'version', 'watches', 'revision', 'held', 'exported_on', 'backed_up_on'];
+  if (data.format === UNIFIED_FORMAT) fields.push('conflicts');
+  if (Object.keys(data).some(field => !fields.includes(field))) fail(NOT_BACKUP);
   const state = empty(validateList(data.watches, watch));
   if ('held' in data && !Array.isArray(data.held)) fail(NOT_BACKUP);
   state.held = data.held ?? [];
@@ -250,7 +256,8 @@ export function openCollection(storage) {
           typeof oldVault.revision !== 'string' || !oldVault.revision)) fail(unreadable);
       const v = oldVault ? readPayload(oldVault) : empty(validateList(older, ([name, value]) => {
         const row = JSON.parse(value);
-        if (!row.name || row.purchase == null || row.expenses == null) fail(unreadable);
+        if (!plain(row) || !row.name || row.purchase == null || row.expenses == null ||
+            Object.keys(row).some(field => !['name', 'purchase', 'expenses', 'valuation'].includes(field))) fail(unreadable);
         return fromVault({ id: name.slice(vaultPrefix.length), model: row.name, legacyName: row.name,
           purchase: row.purchase, valuation: row.valuation, legacyExpenses: row.expenses });
       }));
@@ -305,18 +312,19 @@ export function vaultEdit(value, original) {
     field !== 'id' && !equal(input, previous[field])));
   // An existing Find a Watch record can have an incomplete identity and free-form notes.
   // Validate the Vault metadata separately from the common fields.
-  const metadata = Vault.record({
-    id, brand: 'Watch', model: 'Watch', legacyName, legacyExpenses,
+  const validated = Vault.record({
+    ...changes, id, legacyName, legacyExpenses,
     estimateDate: value.estimateDate ?? estimateDate, warrantyDate: value.warrantyDate ?? warrantyDate,
     services: value.services ?? services
-  }, true);
+  }, true, true);
   const fields = { purchaseDate: 'purchase_date', valuation: 'estimate', boxPapers: 'box_papers',
     lastService: 'last_service', nextService: 'next_service' };
-  const next = { ...original, vault: { ...(original.vault ?? metadata),
-    estimateDate: metadata.estimateDate, warrantyDate: metadata.warrantyDate, services: metadata.services } };
-  for (const [field, input] of Object.entries(changes)) {
+  const next = { ...original, vault: { ...original.vault, id, legacyName: validated.legacyName,
+    legacyExpenses: validated.legacyExpenses, estimateDate: validated.estimateDate,
+    warrantyDate: validated.warrantyDate, services: validated.services } };
+  for (const field of Object.keys(changes)) {
     const name = fields[field] ?? field;
-    if (FIELDS.includes(name)) next[name] = input;
+    if (FIELDS.includes(name)) next[name] = validated[field];
   }
   return watch(next);
 }
