@@ -1315,3 +1315,20 @@ Window checked: ~2026-12-03 8:20 AM ET through ~2026-12-03 12:27 PM ET. Publishe
 
 Window checked: ~2026-12-03 12:27 PM ET through ~2026-12-03 6:20 PM ET. Published: swatch-soaring-goat-suoz377-isotope-flyway-its-a-baby-casio-edifice-efr-109-news (6:15 PM ET).
 
+
+## Check run 2026-12-04 ~8:25 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-04 | Rado Captain Cook Discover (LEAD): no rotating bezel, fixed polished ceramic bezel; high tech ceramic case, crown, three link bracelet and clasp cover (titanium three fold clasp, 3 position quick adjust); 40.7 x 12.3 mm, 47.1 L2L per Monochrome, 128.5 g, curved sapphire, screw down Ti back with sapphire, 150 m; R763 auto 25 j 80 h Nivachron, adjusted 5 positions (Powermatic 80, 3 Hz per Monochrome); refs R32279162 black/black wave, R32278162 white/black wave, R32279312 green gradient (green lume), R32279322 blue gradient rose gold colored markers, R32279332 red gradient yellow gold colored markers; regular collection, available now; $4,250 USD Rado US e-shop (R32279312, R32279322, R32278162 checked), CHF 3,550 RRP rado.com CH, EUR 4,100 per Monochrome | rado.com/en_us, rado.com CH, Monochrome (Dec 4), uhren-nerd.de | Covered (grouped, lead): rado-captain-cook-discover-ceramic-d1-milano-grinch-news |
+| 2026-12-04 | D1 Milano x The Grinch D1-UCNJGR: 39 mm 316L Ultra Thin, beige brass dial, Grinch artwork on moonphase (two illustrations alternate), sapphire AR, Miyota 6P24 quartz, 5 ATM, green nylon strap, 500 numbered pcs, book style box; on sale Dec 1 (press release Dec 3); $395 USD d1milano.com | d1milano.com product page, press release via Gempak Media | Covered (grouped) |
+| 2026-12-04 | Grand Seiko SLGB013 / SLGB015 Lake Suwa hands on (Fratello partnership post) | Fratello | Skipped: existing models, partnership review |
+| 2026-12-04 | Orient Star M45 F8 Moon Phase RE-BW0008B (Fratello Dec 4) | Fratello | Skipped: logged Nov 24 / Dec 1 (Aug 19 launch) |
+| 2026-12-04 | Monochrome WatchAnish interview on The Escapement (Las Vegas Feb 5 to 7 2027, 40+ brands) | Monochrome | Skipped: interview about already announced event; possible Feb 2027 follow up |
+| 2026-12-04 | Fratello Top 5 dive watches 2026; Revolution Zenith G.F.J. x J.N. Shapiro (covered Nov 12); aBtW Chrysler Turbine / Sheffield feature; T+T Marteau auction opinion; Filippo Loreti x Mr. Bean (skipped Dec 3) | RSS | Skipped: feature / already covered |
+| 2026-12-04 | Seiko Prospex Rhino HBC012J1 (Indonesia only, Rp 17,200,000, 1,000 pcs); COROS VERTIX 4 (Japan, smartwatch); Huawei WATCH Air (China, smartwatch); Casio GWR-B3000SC-1A Europe EUR 999 (UK covered Nov 26, no US) | Notebookcheck, ITmedia, IT之家 | Skipped: regional only / smartwatch / covered |
+| 2026-12-04 | G-Shock x CLOT DW-5600CLOT26-2 released Dec 4 10 AM HKT via JUICE and G-Shock channels worldwide per Hypebeast; no US price or US store listing found | Hypebeast | Follow up stays open (US price) |
+| 2026-12-04 | X search_news rate limited (429 until 8:28 AM ET); WatchPro RSS empty/403; WatchTime feed no items; Gear Patrol feed no watch items in window | X, RSS | Note |
+| 2026-12-04 | Follow ups still open: G-Shock x CLOT US price, Christie's NY Dec 4 results, Phillips NY XV Dec 5 and 6 (Candaux lot 32, UJ Ref 2 lot 57), Anoma A2 T+T Dec 6, Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Baltic Stepgraph deliveries, Nivada stone dial sell through, Lebois sell through, Casio EFR-109 / AMW-920 US price, Neode USD, Swatch Soaring Goat sell through, plus prior open items; new: D1 Milano Grinch sell through, Rado Captain Cook Discover US retailer availability | Prior | none closed |
+
+Window checked: ~2026-12-03 6:20 PM ET through ~2026-12-04 8:25 AM ET. Published: rado-captain-cook-discover-ceramic-d1-milano-grinch-news (8:25 AM ET).
