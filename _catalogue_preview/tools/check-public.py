@@ -45,6 +45,10 @@ OMEGA_CHECKS = [
     ("Constellation Observatory", 8, ["Constellation Observatory"], "model-observatory"),
     ("Ladymatic", 4, ["De Ville Ladymatic"], "model-ladymatic"),
     ("Tourbillon", 2, ["De Ville Tourbillon"], "model-tourbillon"),
+    ("Planet Ocean 600M", 9, ["Seamaster Planet Ocean 600M"], "model-planet-ocean-600m"),
+    ("Planet Ocean 6000M", 8, ["Seamaster Planet Ocean 6000M"], "model-planet-ocean-6000m"),
+    ("217.32.42.21.01.001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-dotted"),
+    ("21732422101001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -167,6 +171,14 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("39-omega-numbered-edition-not-found")
+    page.locator("#query").fill("Ultra Deep")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("40-omega-ultra-deep-not-found")
+    page.locator("#query").fill("Ultra Deep Summer Blue")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("41-omega-ultra-deep-summer-blue-not-found")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")
