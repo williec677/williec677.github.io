@@ -1408,6 +1408,1228 @@
       }
     },
     {
+      "id": "rolex-m126500ln-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126500LN",
+      "product_code": "M126500LN-0001",
+      "dial": "White, black counter rings",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126500ln-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126500LN",
+      "product_code": "M126500LN-0002",
+      "dial": "Black, steel counter rings",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126503-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126503",
+      "product_code": "M126503-0001",
+      "dial": "White, golden counter rings",
+      "bezel": "Fixed, with engraved tachymetric scale, in yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126503-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126503-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126503",
+      "product_code": "M126503-0002",
+      "dial": "Bright black and golden set with diamonds",
+      "bezel": "Fixed, with engraved tachymetric scale, in yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126503-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126503-0003",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126503",
+      "product_code": "M126503-0003",
+      "dial": "Black, golden counter rings",
+      "bezel": "Fixed, with engraved tachymetric scale, in yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126503-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126503-0004",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126503",
+      "product_code": "M126503-0004",
+      "dial": "Golden, black counter rings",
+      "bezel": "Fixed, with engraved tachymetric scale, in yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126503-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126505-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126505",
+      "product_code": "M126505-0001",
+      "dial": "Bright black and Sundust",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt Everose gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126505-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126505-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126505",
+      "product_code": "M126505-0002",
+      "dial": "Bright black and Sundust set with diamonds",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt Everose gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126505-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126505-0003",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126505",
+      "product_code": "M126505-0003",
+      "dial": "Sundust and bright black",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt Everose gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126505-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126505-0005",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126505",
+      "product_code": "M126505-0005",
+      "dial": "Bright chocolate and black",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt Everose gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126505-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126506-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126506",
+      "product_code": "M126506-0001",
+      "dial": "Ice blue, chestnut brown counter rings",
+      "bezel": "Chestnut brown monobloc Cerachrom bezel in ceramic with moulded numerals and graduations",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126506-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126506-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126506",
+      "product_code": "M126506-0002",
+      "dial": "Ice blue, chestnut brown counter rings set with diamonds",
+      "bezel": "Chestnut brown monobloc Cerachrom bezel in ceramic with moulded numerals and graduations",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Platinum",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126506-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0001",
+      "dial": "White, golden counter rings",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0002",
+      "dial": "Intense black and champagne-colour",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0003",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0003",
+      "dial": "Bright black and golden set with diamonds",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0004",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0004",
+      "dial": "Black, golden counter rings",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0005",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0005",
+      "dial": "Golden, black counter rings",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0006",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0006",
+      "dial": "Golden and bright black",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126508-0008",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126508",
+      "product_code": "M126508-0008",
+      "dial": "Bright green and golden",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt yellow gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126508-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126509-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126509",
+      "product_code": "M126509-0001",
+      "dial": "Bright black and steel",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt white gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126509-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126509-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126509",
+      "product_code": "M126509-0002",
+      "dial": "Bright black and steel set with diamonds",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt white gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126509-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126509-0003",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126509",
+      "product_code": "M126509-0003",
+      "dial": "Steel and bright black",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt white gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126509-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126509-0005",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126509",
+      "product_code": "M126509-0005",
+      "dial": "Bright blue",
+      "bezel": "Fixed, with engraved tachymetric scale, in 18 kt white gold",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126509-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126515ln-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126515LN",
+      "product_code": "M126515LN-0002",
+      "dial": "Bright black and Sundust",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126515ln-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126515ln-0004",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126515LN",
+      "product_code": "M126515LN-0004",
+      "dial": "Bright black and Sundust set with diamonds",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126515ln-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126515ln-0006",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126515LN",
+      "product_code": "M126515LN-0006",
+      "dial": "Sundust and bright black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126515ln-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126515ln-0008",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126515LN",
+      "product_code": "M126515LN-0008",
+      "dial": "Meteorite and black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126515ln-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126515ln-0010",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126515LN",
+      "product_code": "M126515LN-0010",
+      "dial": "Bright chocolate and black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126515ln-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0002",
+      "dial": "White, golden counter rings",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0004",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0004",
+      "dial": "Intense black and champagne-colour",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0006",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0006",
+      "dial": "Bright black and golden set with diamonds",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0008",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0008",
+      "dial": "Black, golden counter rings",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0010",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0010",
+      "dial": "Golden, black counter rings",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0010",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0012",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0012",
+      "dial": "Golden and bright black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0012",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0014",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0014",
+      "dial": "Turquoise blue and black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0014",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126518ln-0016",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126518LN",
+      "product_code": "M126518LN-0016",
+      "dial": "Meteorite and black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0016",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126519ln-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126519LN",
+      "product_code": "M126519LN-0002",
+      "dial": "Bright black and steel",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126519ln-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126519ln-0004",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126519LN",
+      "product_code": "M126519LN-0004",
+      "dial": "Bright black and steel set with diamonds",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126519ln-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126519ln-0006",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126519LN",
+      "product_code": "M126519LN-0006",
+      "dial": "Steel and bright black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126519ln-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126519ln-0007",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126519LN",
+      "product_code": "M126519LN-0007",
+      "dial": "Meteorite and black",
+      "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126519ln-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126535tbr-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126535TBR",
+      "product_code": "M126535TBR-0002",
+      "dial": "Sundust, bright black counter rings set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold with lugs set with diamonds",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126535tbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126538tbr-0004",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126538TBR",
+      "product_code": "M126538TBR-0004",
+      "dial": "Golden, bright black counter rings set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold with lugs set with diamonds",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126538tbr-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126539tbr-0002",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126539TBR",
+      "product_code": "M126539TBR-0002",
+      "dial": "Steel, bright black counter rings set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold with lugs set with diamonds",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126539tbr-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126579rbr-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126579RBR",
+      "product_code": "M126579RBR-0001",
+      "dial": "Black and white mother-of-pearl set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126579rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126589rbr-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126589RBR",
+      "product_code": "M126589RBR-0001",
+      "dial": "White and black mother-of-pearl set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126589rbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126595tbr-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126595TBR",
+      "product_code": "M126595TBR-0001",
+      "dial": "Sundust set with diamonds",
+      "bezel": "Set with diamonds",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold with lugs set with diamonds",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126595tbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m126598tbr-0001",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126598TBR",
+      "product_code": "M126598TBR-0001",
+      "dial": "Golden set with diamonds",
+      "bezel": "Diamond-set",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold with lugs set with diamonds",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_daytona_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126598tbr-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m126600-0002",
       "maker": "Rolex",
       "collection": "Sea-Dweller",

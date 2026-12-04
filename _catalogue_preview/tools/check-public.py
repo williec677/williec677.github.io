@@ -27,6 +27,8 @@ BATCH_CHECKS = [
     ("Day-Date 40", 24, ["Day-Date 40"], "batch3b-model-day-date-40"),
     ("336235", 3, ["336235", "Sky-Dweller"], "batch3c-reference-336235"),
     ("Sky-Dweller", 39, ["Sky-Dweller"], "batch3c-model-sky-dweller"),
+    ("126500LN", 2, ["126500LN", "Cosmograph Daytona"], "batch3d-reference-126500ln"),
+    ("Cosmograph Daytona", 47, ["Cosmograph Daytona"], "batch3d-model-cosmograph-daytona"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
