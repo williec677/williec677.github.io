@@ -1,5 +1,5 @@
 import { modelLabel } from './model.js';
-import { backupText, dollars, dollarsToCents, has, longDate, MAX_FILE, needsBackup, openCollection, skippedNote, summary, titleOf, today } from './collection-store.js';
+import { backupText, dollars, dollarsToCents, has, longDate, MAX_FILE, moneyInput, needsBackup, openCollection, collectionNotice, parseBackup, summary, titleOf, today } from './collection-store.js';
 
 const store = openCollection();
 const make = (tag, text, cls) => {
@@ -17,7 +17,6 @@ const button = (label, action, cls) => {
 let seq = 0;
 const allBrands = () => [...(document.getElementById('brand')?.options ?? [])].slice(1).map(option => option.value);
 const REMINDER = 'Your collection is saved only in this browser on this device. Clearing browser data or using private browsing erases it. Download a backup now and then.';
-const money = cents => cents == null ? '' : (cents / 100).toFixed(2).replace(/\.00$/, '');
 
 function field(form, label, control, hint) {
   const id = 'f' + ++seq;
@@ -46,6 +45,7 @@ function select(name, options, value = '') {
   const el = make('select');
   el.name = name;
   for (const [text, val = text] of options) el.append(Object.assign(make('option', text), { value: val }));
+  if (value && ![...el.options].some(option => option.value === value)) el.add(new Option(value));
   el.value = value ?? '';
   return el;
 }
@@ -76,9 +76,9 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
   more.append(make('summary', 'Add optional details (you can skip this)'));
   field(more, 'Age of the watch', select('era', ERAS, item.era ?? 'unknown'));
   field(more, 'Date you got it', input('purchase_date', item.purchase_date, 'date'));
-  const price = field(more, 'Price you paid in US dollars', input('purchase', money(item.purchase)), 'Private. Stays on this device.');
+  const price = field(more, 'Price you paid in US dollars', input('purchase', moneyInput(item.purchase)), 'Private. Stays on this device.');
   price.inputMode = 'decimal';
-  const guess = field(more, 'What you think it is worth', input('estimate', money(item.estimate)), 'Your own guess. Private.');
+  const guess = field(more, 'What you think it is worth', input('estimate', moneyInput(item.estimate)), 'Your own guess. Private.');
   guess.inputMode = 'decimal';
   field(more, 'Condition', select('condition', CONDITION, item.condition));
   field(more, 'Box and papers', select('box_papers', BOX, item.box_papers));
@@ -94,7 +94,7 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
   const actions = make('div', undefined, 'vault-actions');
   actions.append(save, button('Cancel', onCancel, 'quiet'));
   form.append(more, actions, status);
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     // A double tap must never save twice.
     if (save.disabled) return;
@@ -102,7 +102,7 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
     const data = Object.fromEntries(new FormData(form));
     try {
       const next = { ...item, ...data, purchase: dollarsToCents(data.purchase), estimate: dollarsToCents(data.estimate) };
-      onSave(next, status);
+      await onSave(next, status);
     } catch (error) {
       status.textContent = error.message;
       save.disabled = false;
@@ -113,9 +113,12 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
 
 const counter = () => document.getElementById('mine');
 export function setCount(state) {
-  try { state ??= store.load(); } catch { return; }
   const mine = counter();
-  if (mine) mine.textContent = 'My Collection (' + state.watches.length + ')';
+  if (!mine) return;
+  try {
+    state ??= store.load();
+    mine.textContent = state.error ? 'My Collection' : 'My Collection (' + state.watches.length + ')';
+  } catch { mine.textContent = 'My Collection'; }
 }
 
 function download(state, status) {
@@ -129,27 +132,29 @@ function download(state, status) {
     link.click();
   } catch {
     if (status) status.textContent = 'The backup could not be made in this browser. Nothing was changed.';
-    return state;
+    return;
   } finally {
     link?.remove();
     if (link?.href) setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
-  // Recorded only once the download has been handed to the browser.
-  const next = store.markBackedUp();
-  if (status) status.textContent = 'Backup downloaded. Keep the file somewhere safe, like your email or cloud drive.';
-  return next;
+  if (status) status.textContent = 'Your backup is ready to download.';
 }
 
 function saved(panel, state) {
   setCount(state);
+  document.dispatchEvent(new Event('collectionchange'));
   const done = make('p', 'Saved to My Collection. You have ' + state.watches.length +
     (state.watches.length === 1 ? ' watch.' : ' watches.'), 'vault-done');
   done.setAttribute('role', 'status');
   panel.replaceChildren(done);
   const status = make('p', '', 'vault-status');
   status.setAttribute('role', 'status');
+  const warning = collectionNotice(state);
+  if (warning) panel.append(make('p', warning, 'vault-note'));
   if (needsBackup(state)) {
-    panel.append(make('p', REMINDER, 'vault-note'), button('Download a backup', () => download(store.load(), status), 'primary'));
+    panel.append(make('p', REMINDER, 'vault-note'), button('Download a backup', () => {
+      try { download(store.load(), status); } catch (error) { status.textContent = error.message; }
+    }, 'primary'));
   }
   panel.append(button('See My Collection', () => showCollection()), status);
   done.tabIndex = -1;
@@ -161,28 +166,26 @@ function saved(panel, state) {
 const asItem = value => value.maker ? { catalogue_id: value.id, brand: value.maker, model: modelLabel(value),
   reference: value.reference_number, era: value.historical ? 'vintage' : 'unknown', source: 'catalogue' } : value;
 
-export function markSaved(trigger, item, card) {
-  item = asItem(item);
-  if (!trigger?.isConnected || trigger.dataset.again) return;
-  const view = button('In My Collection \u2713 (View)', () => showCollection());
-  const again = button('Add another', () => addPanel(card, item, again), 'quiet');
-  again.dataset.again = '1';
-  trigger.replaceWith(view, again);
-}
-
 // Tap one opens this panel. Tap two is Save.
-export function addPanel(host, item, trigger) {
+export function addPanel(host, item) {
   item = asItem(item);
   host.querySelector('.vault-panel')?.remove();
   const panel = make('div', undefined, 'vault-panel');
-  let again = false;
-  try { again = has(store.load(), item.catalogue_id); } catch {}
+  let snapshot;
+  try { snapshot = store.load(); } catch (error) {
+    panel.append(make('p', error.message, 'vault-status'));
+    host.append(panel);
+    return;
+  }
+  if (snapshot.error) {
+    panel.append(make('p', snapshot.error, 'vault-status'));
+    host.append(panel);
+    return;
+  }
+  const again = has(snapshot, item.catalogue_id);
   const { form, save } = watchForm(item, {
     ask: again ? 'Already in your collection. Add another?' : '', saveLabel: again ? 'Yes, add another' : 'Save',
-    onSave(next) {
-      saved(panel, store.add(next));
-      markSaved(trigger, item, host);
-    },
+    async onSave(next) { saved(panel, await store.add(next, snapshot.revision)); },
     onCancel: () => panel.remove()
   });
   panel.append(form);
@@ -197,9 +200,18 @@ export function manualPanel(host = document.getElementById('vault'), brands = al
   heading.tabIndex = -1;
   const panel = make('div', undefined, 'vault-panel');
   const intro = make('p', 'Fill in only what you know, then press Save. Vintage, rare and unknown watches are fine.');
+  let snapshot;
+  try {
+    snapshot = store.load();
+    if (snapshot.error) throw Error(snapshot.error);
+  } catch (error) {
+    host.replaceChildren(heading, make('p', error.message, 'vault-status'));
+    heading.focus();
+    return;
+  }
   const { form } = watchForm({ era: 'unknown', ...preset, source: 'manual' }, {
     identity: true, brands,
-    onSave(next) { saved(panel, store.add({ ...next, source: preset.source ?? 'manual' })); },
+    async onSave(next) { saved(panel, await store.add({ ...next, source: preset.source ?? 'manual' }, snapshot.revision)); },
     onCancel: () => fromDashboard ? showCollection(host, brands) : (host.replaceChildren(), host.hidden = true)
   });
   panel.append(intro);
@@ -217,35 +229,61 @@ const mine = item => item.catalogue_id ? [] : [make('p', MINE, 'hint vault-mine'
 const ERA = { vintage: 'Vintage (older)', modern: 'Modern (made recently)' };
 
 // One watch, with every detail the owner saved. Edit and Delete live here, not on the dashboard.
-function watchView(host, item, brands, back) {
+function watchView(host, item, brands, back, revision) {
   const heading = make('h2', titleOf(item));
   heading.tabIndex = -1;
   const rows = [['Brand', item.brand], ['Model', item.model], ['Reference number', item.reference],
     ['Age', ERA[item.era] ?? 'Not sure'], ['Date you got it', longDate(item.purchase_date)],
     ['Price you paid', item.purchase != null && dollars(item.purchase)], ['Your own estimate', item.estimate != null && dollars(item.estimate)],
     ['Condition', item.condition], ['Box and papers', item.box_papers], ['Last service', longDate(item.last_service)],
-    ['Next service', longDate(item.next_service)], ['Notes', item.notes]];
+    ['Next service', longDate(item.next_service)], ['Notes', item.notes],
+    ['Date of estimate', longDate(item.vault?.estimateDate)], ['Warranty expiration', longDate(item.vault?.warrantyDate)],
+    ['Original watch name', item.vault?.legacyName],
+    ['Earlier ownership expenses', item.vault?.legacyExpenses ? dollars(item.vault.legacyExpenses) : '']];
   const facts = make('dl', undefined, 'vault-facts');
   for (const [label, value] of rows) if (value) facts.append(make('dt', label), make('dd', value));
+  for (const service of item.vault?.services ?? []) {
+    const detail = [longDate(service.date), dollars(service.cost), service.description, longDate(service.nextDate)].filter(Boolean).join(' · ');
+    facts.append(make('dt', 'Service record'), make('dd', detail));
+  }
   const actions = make('div', undefined, 'vault-actions');
   const edit = () => {
+    activeList = undefined;
     const { form } = watchForm(item, {
       identity: !item.catalogue_id, brands, saveLabel: 'Save changes', editing: true,
-      onSave(next) { back(store.update(next), 'Changes saved.'); },
-      onCancel: () => watchView(host, item, brands, back)
+      async onSave(next) { back(await store.update(next, revision), 'Changes saved.'); },
+      onCancel: () => watchView(host, item, brands, back, revision)
     });
     host.replaceChildren(make('h2', 'Edit ' + titleOf(item)), form);
     form.querySelector('input, select')?.focus();
   };
   const confirm = () => {
+    activeList = undefined;
     const ask = make('p', 'Delete ' + titleOf(item) + ' from My Collection? This cannot be undone unless you have a backup.', 'vault-title');
     const sure = make('div', undefined, 'vault-actions');
-    sure.append(button('Yes, delete', () => back(store.remove(item.id), 'Watch deleted.')), button('Keep it', () => watchView(host, item, brands, back), 'quiet'));
+    const status = make('p', '', 'vault-status');
+    status.setAttribute('role', 'status');
+    const remove = button('Yes, delete', async () => {
+      remove.disabled = true;
+      try { back(await store.remove(item.id, revision), 'Watch deleted.'); }
+      catch (error) { status.textContent = error.message; remove.disabled = false; }
+    });
+    sure.append(remove, button('Keep it', () => watchView(host, item, brands, back, revision), 'quiet'), status);
     actions.replaceWith(ask, sure);
     sure.firstChild.focus();
   };
   actions.append(button('Edit', edit), button('Delete', confirm, 'quiet'));
   host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, ...mine(item), facts, actions);
+  activeList = () => {
+    if (!heading.isConnected) return;
+    try {
+      const state = store.load();
+      if (state.revision === revision) return;
+      const updated = state.watches.find(watch => watch.id === item.id);
+      if (updated) watchView(host, updated, brands, back, state.revision);
+      else back();
+    } catch { back(); }
+  };
   heading.focus();
 }
 
@@ -265,10 +303,19 @@ export function showCollection(host = document.getElementById('vault'), brands =
   status.setAttribute('role', 'status');
   const add = button('Add a Watch', () => manualPanel(host, brands, {}, true), 'primary vault-add');
   const body = make('div');
-  const back = (state, note = '') => showCollection(host, brands, note);
+  const back = (state, note = '') => {
+    if (state) document.dispatchEvent(new Event('collectionchange'));
+    showCollection(host, brands, note);
+  };
+  let snapshot;
   const refresh = (state, note = '') => {
     setCount(state);
-    status.textContent = [note, skippedNote(state)].filter(Boolean).join(' ');
+    snapshot = state;
+    status.textContent = [note, collectionNotice(state)].filter(Boolean).join(' ');
+    add.hidden = downloadButton.disabled = !!state.error;
+    mergeButton.disabled = !!state.error;
+    replaceButton.disabled = !!state.error && !state.canRecover;
+    if (state.error) { body.replaceChildren(); return; }
     if (!state.watches.length) {
       body.replaceChildren(make('p', 'You have no watches saved yet. Tap Add a Watch to save your first one.', 'vault-title'));
       return;
@@ -286,7 +333,7 @@ export function showCollection(host = document.getElementById('vault'), brands =
     list.setAttribute('aria-label', 'My Watches');
     for (const item of state.watches) {
       const li = make('li');
-      li.append(button(titleOf(item), () => watchView(host, item, brands, back), 'vault-watch'), ...mine(item));
+      li.append(button(titleOf(item), () => watchView(host, item, brands, back, state.revision), 'vault-watch'), ...mine(item));
       list.append(li);
     }
     body.replaceChildren(make('p', 'Prices are only what you typed. They stay private on this device.', 'hint'), stats,
@@ -294,21 +341,46 @@ export function showCollection(host = document.getElementById('vault'), brands =
   };
   const file = make('input');
   Object.assign(file, { type: 'file', accept: '.json,application/json', hidden: true });
+  let pending;
+  const choose = mode => {
+    pending = { mode, revision: snapshot.revision };
+    file.click();
+  };
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     file.value = '';
     if (!chosen) return;
+    const { mode, revision } = pending;
     if (chosen.size > MAX_FILE) { status.textContent = 'Choose a backup file of 16 MB or less.'; return; }
     try {
-      const { state, added, kept, aside } = store.restore(await chosen.text());
-      refresh(state, 'Restored ' + added + (added === 1 ? ' watch.' : ' watches.') + (kept ? ' ' + kept + ' already here were kept as they are.' : '') +
-        (aside ? ' ' + aside + (aside === 1 ? ' watch' : ' watches') + ' in the file could not be read. ' + (aside === 1 ? 'It is' : 'They are') + ' kept aside unchanged and included in your backups.' : ''));
+      const incoming = parseBackup(await chosen.text());
+      if (mode === 'replace' && !window.confirm('Replace all watches in this browser with this backup?')) return;
+      const state = await store.restore(incoming, mode, revision);
+      document.dispatchEvent(new Event('collectionchange'));
+      refresh(state, mode === 'replace' ? 'Collection restored.' : 'Backup merged into your collection.');
     } catch (error) { status.textContent = error.message; }
   });
+  const downloadButton = button('Download a backup', () => {
+    try { download(store.load(), status); } catch (error) { status.textContent = error.message; }
+  }, 'quiet');
+  const mergeButton = button('Merge from a backup', () => choose('merge'), 'quiet');
+  const replaceButton = button('Restore from a backup', () => choose('replace'), 'quiet');
   const tools = make('div', undefined, 'vault-actions');
-  tools.append(button('Download a backup', () => { try { const before = store.load(); const after = download(before, status); if (after !== before) refresh(after, status.textContent); } catch (error) { status.textContent = error.message; } }, 'quiet'),
-    button('Restore from a backup', () => file.click(), 'quiet'), file);
+  tools.append(downloadButton, mergeButton, replaceButton, file);
   host.replaceChildren(heading, add, status, body, make('p', REMINDER, 'vault-note'), tools);
-  try { refresh(store.load(), message); } catch (error) { status.textContent = error.message; tools.hidden = add.hidden = true; }
+  const reload = (note = '') => {
+    try {
+      const latest = store.load();
+      if (snapshot?.revision !== latest.revision) refresh(latest, note);
+    }
+    catch (error) { status.textContent = error.message; tools.hidden = add.hidden = true; }
+  };
+  activeList = () => { if (heading.isConnected) reload(); };
+  reload(message);
   heading.focus();
+}
+
+let activeList;
+export function refreshCollection() {
+  activeList?.();
 }

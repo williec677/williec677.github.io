@@ -85,7 +85,6 @@ export function plan(files) {
   return { outputs, allowed, brands, count };
 }
 
-const rewrite = text => text.replace(/from '\.\/(collection-store|collection|model)\.mjs'/g, "from './$1.js'");
 const MODEL_SHIM = "// The public page needs only this one helper from the search code.\nexport const modelLabel = record => record.model ?? record.collection ?? '';\n";
 
 export async function build(output = PUBLIC_DIR, files) {
@@ -101,18 +100,21 @@ export async function build(output = PUBLIC_DIR, files) {
   const page = await readFile(join(here, 'public', 'index.html'));
   written.set('index.html', page);
   written.set('find.css', await readFile(join(here, 'public', 'find.css')));
-  const find = await readFile(join(here, 'public', 'find.mjs'));
+  // The production scripts share storage with the Vault. Keep their source in
+  // the deployed application so regenerating catalogue data cannot undo that integration.
+  const find = await readFile(join(PUBLIC_DIR, 'find.js'));
   sizes['find.js'] = budget('search', find, 'find.js');
   written.set('find.js', find);
-  const later = [];
-  for (const name of ['collection-store', 'collection']) {
-    const data = Buffer.from(rewrite(await readFile(join(here, name + '.mjs'), 'utf8')));
-    written.set(name + '.js', data);
-    later.push(data);
+  for (const name of ['collection-store.js', 'collection.js']) {
+    const data = await readFile(join(PUBLIC_DIR, name));
+    sizes[name] = budget('collection', data, name);
+    written.set(name, data);
   }
+  const collection = Buffer.concat(['collection-store.js', 'collection.js'].map(name => written.get(name)));
+  if (size(collection).gzip_bytes > BUDGETS.collection[1] * KB) fail('collection scripts', 'Exceeds the collection gzip budget');
+  const vaultSupport = await readFile(join(here, '..', 'assets', 'js', 'vault-store.js'));
+  sizes['Vault storage support'] = budget('collection', vaultSupport, 'Vault storage support');
   written.set('model.js', Buffer.from(MODEL_SHIM));
-  later.push(Buffer.from(MODEL_SHIM));
-  sizes['collection scripts'] = budget('collection', Buffer.concat(later), 'collection scripts');
   // The last check reads every byte that would be published.
   for (const [path, data] of written) {
     const text = data.toString('utf8');

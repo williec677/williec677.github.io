@@ -102,9 +102,8 @@
   {% if page.body_class == "market" or page.body_class == "vault" %}
     <script defer src="{{ '/assets/js/collector-charts.js' | relative_url }}"></script>
     {% if page.body_class == "vault" %}
-      <script defer src="{{ '/assets/js/vault-store.js' | relative_url }}"></script>
       <script defer src="{{ '/assets/js/vault-register.js' | relative_url }}"></script>
-      <script defer src="{{ '/assets/js/collector-vault.js' | relative_url }}"></script>
+      <script type="module" src="{{ '/assets/js/collector-vault.js' | relative_url }}"></script>
     {% else %}
       <script defer src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
     {% endif %}

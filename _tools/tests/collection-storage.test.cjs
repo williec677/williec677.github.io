@@ -1,0 +1,254 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const api = import('../../watch-search/collection-store.js');
+const event = { date: '2024-01-01', cost: 12345, description: 'Overhaul', nextDate: '2029-01-01' };
+const vaultWatch = { id: 'one', brand: 'Omega', model: 'Seamaster', reference: '123', purchase: 100,
+  valuation: 300, estimateDate: '2025-02-01', warrantyDate: '2028-01-01', services: [event], notes: 'First\n\nSecond' };
+const findWatch = { id: 'two', brand: 'Rolex', model: 'Submariner', catalogue_id: 'rolex-m124060-0001', notes: 'Find note' };
+const historicalVault = { format: 'mrtictoctalk.collector-vault', version: 2, watches: [vaultWatch] };
+
+function storage(values = {}) {
+  const keys = new Map(Object.entries(values));
+  return {
+    get length() { return keys.size; },
+    writes: 0,
+    key: index => [...keys.keys()][index],
+    getItem: key => keys.get(key) ?? null,
+    setItem(key, value) {
+      if (this.blocked) throw new DOMException('Full', 'QuotaExceededError');
+      this.writes++;
+      keys.set(key, value);
+    }
+  };
+}
+
+let queue = Promise.resolve();
+Object.defineProperty(navigator, 'locks', { value: {
+  request(_, task) {
+    const next = queue.then(task);
+    queue = next.catch(() => {});
+    return next;
+  }
+} });
+
+async function setup(vault, find, extra = {}) {
+  const s = await api;
+  const raw = storage({
+    ...(vault && { [s.VAULT_KEY]: JSON.stringify({ version: 2, revision: 'old', watches: vault }) }),
+    ...(find && { [s.FIND_KEY]: JSON.stringify({ version: 1, format: s.FORMAT, watches: find }) }),
+    ...extra
+  });
+  return { s, raw, db: s.openCollection(raw) };
+}
+
+test('new visitor and backup download are read-only', async () => {
+  const { s, raw, db } = await setup();
+  const first = db.load();
+  assert.deepEqual(s.parseBackup(s.backupText(first)).watches, []);
+  assert.equal(raw.writes, 0);
+  await db.add({ brand: 'New' }, first.revision);
+  assert.equal(db.load().watches.length, 1);
+});
+
+test('Vault only preserves service, amounts, notes, dates and original key', async () => {
+  const { s, raw, db } = await setup([vaultWatch]);
+  const original = raw.getItem(s.VAULT_KEY);
+  const first = db.load();
+  assert.deepEqual(first.watches[0].vault, vaultWatch);
+  await db.update({ id: 'one', notes: 'New notes' }, first.revision);
+  assert.equal(raw.getItem(s.VAULT_KEY), original);
+  assert.deepEqual(s.toVault(db.load().watches[0]).services, [event]);
+  assert.equal(db.load().watches[0].notes, 'New notes');
+});
+
+test('Find only preserves catalogue ID, zero purchase and original key', async () => {
+  const { s, raw, db } = await setup(null, [{ ...findWatch, catalogue_id: 'unknown-legacy', purchase: 0 }]);
+  const original = raw.getItem(s.FIND_KEY);
+  await db.update({ id: 'two', estimate: 200 }, db.load().revision);
+  assert.equal(db.load().watches[0].catalogue_id, 'unknown-legacy');
+  assert.equal(db.load().watches[0].purchase, 0);
+  assert.equal(raw.getItem(s.FIND_KEY), original);
+});
+
+test('identical ownership records collapse without conflict', async () => {
+  const item = (await api).fromVault(vaultWatch);
+  const { db } = await setup([vaultWatch], [item]);
+  assert.deepEqual(db.load().watches, [item]);
+  assert.deepEqual(db.load().conflicts, []);
+});
+
+test('different records from both stores are present', async () => {
+  const { db } = await setup([vaultWatch], [findWatch]);
+  assert.deepEqual(db.load().watches.map(w => w.id), ['two', 'one']);
+});
+
+test('conflicting versions survive writes and round-trip backups', async () => {
+  const item = (await api).fromVault(vaultWatch);
+  const { s, db } = await setup([vaultWatch], [{ ...item, purchase: 150, notes: 'Updated' }]);
+  await db.add({ model: 'Third watch' }, db.load().revision);
+  const result = s.parseBackup(s.backupText(db.load()));
+  assert.equal(result.watches.filter(w => w.id === item.id).length, 1);
+  assert.deepEqual(result.conflicts.map(pair => pair.map(w => [w.purchase, w.notes])),
+    [[[150, 'Updated'], [100, vaultWatch.notes]]]);
+});
+
+test('multiple watches with identical references and catalogue IDs stay distinct', async () => {
+  const item = { ...(await api).fromVault(vaultWatch), id: 'owned-twice', catalogue_id: 'unknown-legacy' };
+  const { db } = await setup([vaultWatch], [item, { ...item, id: 'owned-three-times' }]);
+  assert.equal(db.load().watches.length, 3);
+});
+
+test('manual watches without catalogue IDs support Vault service edits', async () => {
+  const { s, db } = await setup();
+  const first = await db.add({ notes: '<worn>\n\nDaily', purchase: 0 }, db.load().revision);
+  const [item] = first.watches;
+  const edited = s.vaultEdit({ ...s.toVault(item), services: [event] }, item);
+  await db.update(edited, first.revision);
+  const [result] = db.load().watches;
+  assert.equal(result.catalogue_id, null);
+  assert.equal(result.model, '');
+  assert.equal(result.notes, '<worn>\n\nDaily');
+  assert.deepEqual(result.vault.services, [event]);
+});
+
+test('interrupted migration preserves source bytes and retries once', async () => {
+  const { s, raw, db } = await setup([vaultWatch], [findWatch]);
+  const original = raw.getItem(s.VAULT_KEY);
+  raw.blocked = true;
+  await assert.rejects(db.add({}, db.load().revision), /full or blocked/);
+  assert.equal(raw.getItem(s.KEY), null);
+  assert.equal(raw.getItem(s.VAULT_KEY), original);
+  raw.blocked = false;
+  await db.add({}, db.load().revision);
+  assert.equal(db.load().watches.length, 3);
+});
+
+test('repeated migration does not duplicate or resurrect deleted watches', async () => {
+  const { s, raw, db } = await setup([vaultWatch], [findWatch]);
+  await db.remove('one', db.load().revision);
+  for (let i = 0; i < 3; i++) assert.deepEqual(s.openCollection(raw).load().watches.map(w => w.id), ['two']);
+  assert.equal(raw.writes, 1);
+});
+
+test('malformed legacy storage fails closed and can recover from a valid backup', async () => {
+  const { FIND_KEY } = await api;
+  const { s, raw, db } = await setup([vaultWatch], null, { [FIND_KEY]: '{broken' });
+  const first = db.load();
+  assert.ok(first.error);
+  await assert.rejects(db.add({}, first.revision), /original data is preserved/);
+  await db.restore(s.parseBackup(JSON.stringify(historicalVault)), 'replace', first.revision);
+  assert.equal(raw.getItem(FIND_KEY), '{broken');
+  assert.deepEqual(db.load().watches[0].vault, vaultWatch);
+});
+
+for (const [name, operation] of Object.entries({
+  add: (db, state) => db.add({}, state.revision),
+  edit: (db, state) => db.update({ id: 'two', notes: 'Not saved' }, state.revision),
+  delete: (db, state) => db.remove('two', state.revision),
+  restore: (db, state) => db.restore(state, 'replace', state.revision)
+})) {
+  test('quota failure during ' + name + ' keeps the last committed bytes', async () => {
+    const { s, raw, db } = await setup(null, [findWatch]);
+    const saved = await db.update({ id: 'two', purchase: 100 }, db.load().revision);
+    const before = raw.getItem(s.KEY);
+    raw.blocked = true;
+    await assert.rejects(operation(db, saved), /not saved/);
+    assert.equal(raw.getItem(s.KEY), before);
+  });
+}
+
+test('unavailable storage gives an actionable error', async () => {
+  const s = await api;
+  assert.throws(s.openCollection({ getItem() { throw Error(); } }).load, /storage is unavailable/i);
+});
+
+test('corrupt authoritative storage never falls back to deleted legacy data', async () => {
+  const { KEY } = await api;
+  const { raw, db } = await setup([vaultWatch], [findWatch], { [KEY]: '{broken' });
+  assert.ok(db.load().error);
+  assert.equal(db.load().canRecover, false);
+  await assert.rejects(db.clear(db.load().revision), /original data is preserved/);
+  assert.equal(raw.getItem(KEY), '{broken');
+});
+
+test('simultaneous changes from separate store readers cannot both commit', async () => {
+  const { s, raw, db } = await setup([vaultWatch], [findWatch]);
+  const other = s.openCollection(raw);
+  const first = db.load();
+  const second = other.load();
+  const results = await Promise.allSettled([
+    db.update({ id: 'one', notes: 'First' }, first.revision),
+    other.update({ id: 'one', notes: 'Stale' }, second.revision)]);
+  assert.equal(results[0].status, 'fulfilled');
+  assert.match(results[1].reason.message, /changed in another tab/);
+  assert.equal(other.load().watches.find(w => w.id === 'one').notes, 'First');
+});
+
+test('stale deletion is rejected, including during migration', async () => {
+  const { db } = await setup([vaultWatch]);
+  const old = db.load().revision;
+  await db.update({ id: 'one', notes: 'Committed' }, old);
+  await assert.rejects(db.remove('one', old), /changed in another tab/);
+  assert.equal(db.load().watches.length, 1);
+});
+
+test('historical Vault and Find files load and unified backups round-trip', async () => {
+  const { s, db } = await setup();
+  const oldFind = { format: s.FORMAT, version: 1, watches: [findWatch], held: [{ kept: true }] };
+  await db.restore(s.parseBackup(JSON.stringify(historicalVault)), 'merge', db.load().revision);
+  await db.restore(s.parseBackup(JSON.stringify(oldFind)), 'merge', db.load().revision);
+  const original = db.load();
+  const backup = s.parseBackup(s.backupText(original));
+  await db.clear(original.revision);
+  await db.restore(backup, 'replace', db.load().revision);
+  assert.deepEqual(db.load().watches, original.watches);
+  assert.deepEqual(db.load().held, oldFind.held);
+});
+
+test('invalid entries and duplicate ownership IDs reject the entire backup', async () => {
+  const { s, db } = await setup([vaultWatch], [findWatch]);
+  const original = db.load();
+  for (const watches of [[findWatch, { ...findWatch, id: 'bad', purchase: -1 }], [findWatch, findWatch]]) {
+    assert.throws(() => s.parseBackup(JSON.stringify({ format: s.FORMAT, version: 1, watches })), /backup/i);
+  }
+  assert.deepEqual(db.load(), original);
+});
+
+test('preserved legacy bytes recover the pre-migration collection in isolation', async () => {
+  const { s, raw, db } = await setup([vaultWatch], [findWatch]);
+  await db.clear(db.load().revision);
+  assert.equal(db.load().watches.length, 0);
+  const recovered = s.openCollection(storage({
+    [s.VAULT_KEY]: raw.getItem(s.VAULT_KEY), [s.FIND_KEY]: raw.getItem(s.FIND_KEY)
+  }));
+  assert.equal(recovered.load().watches.length, 2);
+});
+
+test('pre-v2 Vault entries retain undated expenses and remain recoverable', async () => {
+  const { VAULT_KEY } = await api;
+  const key = VAULT_KEY.replace(/v2$/, 'v1:old');
+  const original = JSON.stringify({ name: 'Vintage watch', purchase: 30, expenses: 20, valuation: 100 });
+  const { raw, db } = await setup(null, null, { [key]: original });
+  const first = db.load();
+  assert.equal(first.watches[0].vault.legacyExpenses, 20);
+  await db.clear(first.revision);
+  assert.equal(raw.getItem(key), original);
+  assert.equal(db.load().watches.length, 0);
+});
+
+test('conflicts preserve both entered service histories and a previously cleared note', async () => {
+  const s = await api;
+  const findVersion = s.fromVault({ ...vaultWatch, services: [{ ...event, cost: 999 }] });
+  const { db } = await setup([vaultWatch], [{ ...findVersion, notes: '' }]);
+  const result = db.load();
+  assert.deepEqual(result.conflicts[0].map(w => w.vault.services[0].cost), [999, event.cost]);
+  assert.deepEqual(result.conflicts[0].map(w => w.notes), ['', vaultWatch.notes]);
+});
+
+test('editing round-trips the full safe integer range in USD cents', async () => {
+  const s = await api;
+  for (const cents of [0, 4, 75, 999_999_999, Number.MAX_SAFE_INTEGER]) {
+    assert.equal(s.dollarsToCents(s.moneyInput(cents)), cents);
+  }
+  assert.throws(() => s.dollarsToCents('90071992547409.92'), /amount/);
+});

@@ -38,6 +38,15 @@ const noindex = /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*>/gi;
 const timeStamped = new Set(['feed.xml', 'sitemap.xml', 'search.json']);
 const locations = xml => xml.match(/<loc>[^<]*<\/loc>/g) ?? [];
 const isCatalogue = path => path.startsWith('_catalogue_preview/') || path.startsWith(PUBLIC_DIR + '/');
+// Collection integration spans both tools. This exact set can ship together only
+// when no catalogue or other site source is part of the change.
+const collectionPaths = new Set([
+  '_catalogue_preview/tools/check-production.mjs', '_catalogue_preview/check-production.test.mjs', '_catalogue_preview/public-build.mjs',
+  '_layouts/default.html', '_tools/COLLECTION-STORAGE.md', '_tools/tests/collection-storage.test.cjs',
+  '_tools/tests/collection-browser.py', '_tools/tests/collector-browser.py',
+  'assets/css/collector-products.css', 'assets/js/collector-vault.js', 'assets/js/vault-store.js',
+  'collector-vault/index.html', 'watch-search/collection-store.js', 'watch-search/collection.js', 'watch-search/find.js'
+]);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
@@ -49,7 +58,9 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const built = (await readdir(previewSite, { recursive: true })).sort();
   const changes = git('diff', '--name-status', base + '...' + head).trim().split('\n').filter(Boolean).map(line => line.split('\t'));
   const paths = changes.flatMap(([, ...names]) => names);
-  const catalogue = paths.some(isCatalogue);
+  const collectionOnly = paths.some(path => path === 'watch-search/collection-store.js') &&
+    paths.every(path => collectionPaths.has(path));
+  const catalogue = !collectionOnly && paths.some(isCatalogue);
 
   // Every pull request: the checks themselves may not be weakened.
   const outsideNodeStep = source => source.replace(
@@ -80,6 +91,14 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   // Every pull request: what is published under /watch-search/ is exactly the verified source.
   const published = built.filter(path => path.startsWith(PUBLIC_DIR + '/') && /\.[a-z0-9]+$/i.test(path));
   if (published.length) await checkPublicData({ previewSite, head, git, published });
+
+  if (collectionOnly) {
+    const protectedOutput = path => path.startsWith('watch-search/data/') || path.startsWith('news/') ||
+      path.startsWith('reviews/') || path.startsWith('guides/');
+    for (const path of baseline.filter(path => protectedOutput(path) && /\.[a-z0-9]+$/i.test(path))) {
+      assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
+    }
+  }
 
   if (catalogue) {
     for (const [status, ...names] of changes) {

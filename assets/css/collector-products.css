@@ -72,3 +72,19 @@
 .desk-hero .vault-artwork figcaption {
   inset: auto auto .7rem .7rem;
 }
+
+/* Keep the Vault's existing layout with readable text and full-size controls. */
+body.page-vault .product-section,
+body.page-vault .product-note,
+body.page-vault #vault-status {
+  font-size: 18px;
+}
+body.page-vault :is(.product-section, .desk-actions) :is(a.button, button, input, select, textarea, summary),
+body.page-vault .desk-actions a,
+body.page-vault .product-section :is(p, li) > a {
+  min-height: 48px;
+  min-width: 48px;
+}
+body.page-vault .product-section summary {
+  align-content: center;
+}

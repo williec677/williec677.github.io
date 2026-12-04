@@ -232,3 +232,13 @@ test('the one-release allowance is gone: a nav or watch-search change in a catal
   await fails({ head: async (repo, write) => { await write(repo, '_includes/primary-nav.html', NAV); await catalogueEdit(repo, write); } }, /Unexpected branch change _includes\/primary-nav\.html/);
   await fails({ head: async (repo, write) => { await write(repo, '_includes/primary-nav.html', NAV); await write(repo, 'watch-search/find.css', 'x\n'); } }, /Unexpected branch change _includes\/primary-nav\.html/);
 });
+
+test('the two collection interfaces can change together with unchanged verified data', async () => {
+  const head = async (repo, write) => {
+    await write(repo, 'watch-search/collection-store.js', 'shared storage');
+    await write(repo, 'collector-vault/index.html', 'uses the shared storage');
+  };
+  await passes({ head, site: (root, write) => write(root, 'collector-vault/index.html', html('Shared Vault')) }, { catalogue: false });
+  await fails({ head, site: (root, write) => write(root, 'news/a-post/index.html', html('Changed post')) }, /a-post.*changed/);
+  await fails({ head: async (repo, write) => { await head(repo, write); await catalogueEdit(repo, write); } }, /Unexpected branch change collector-vault/);
+});
