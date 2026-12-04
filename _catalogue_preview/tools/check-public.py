@@ -49,10 +49,12 @@ OMEGA_CHECKS = [
     ("Planet Ocean 6000M", 8, ["Seamaster Planet Ocean 6000M"], "model-planet-ocean-6000m"),
     ("217.32.42.21.01.001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-dotted"),
     ("21732422101001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-compact"),
-    ("Diver 300M", 26, ["Seamaster Diver 300M"], "model-diver-300m"),
-    ("Aqua Terra 150M", 22, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
+    ("Diver 300M", 43, ["Seamaster Diver 300M"], "model-diver-300m"),
+    ("Aqua Terra 150M", 54, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
     ("210.30.42.20.03.004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-dotted"),
     ("21030422003004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-compact"),
+    ("220.10.41.21.01.002", 1, ["Seamaster Aqua Terra 150M", "220.10.41.21.01.002"], "batch5-reference-dotted"),
+    ("22010412101002", 1, ["Seamaster Aqua Terra 150M", "220.10.41.21.01.002"], "batch5-reference-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -157,7 +159,8 @@ def check(browser, width):
         page.locator("#query").press("Enter")
         expect(page.locator("#status")).to_have_text("We found 1 watch." if count == 1 else f"We found {count} watches.")
         cards = page.locator("#results .find-card")
-        expect(cards).to_have_count(count)
+        expect(cards).to_have_count(min(count, 50))  # the page shows at most 50 cards and says so
+        if count > 50: expect(page.locator("#results > li.hint")).to_have_text("Showing the first 50. Type more of the name or number to narrow it down.")
         assert all(all(w in t for w in words) and "Rolex" not in t for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
         expect(cards.first.get_by_role("link", name="Report an Error")).to_have_attribute("href", "/privacy/#changes-and-contact")
         assert cards.first.get_by_role("link", name="See it on the Omega website").get_attribute("href").startswith("https://www.omegawatches.com/en-us/watch-omega-")
@@ -194,6 +197,18 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("43-omega-americas-cup-not-found")
+    page.locator("#query").fill("Summer Blue")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("44-omega-summer-blue-not-found")
+    page.locator("#query").fill("210.32.42.20.10.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("45-omega-held-diver-page-load-dotted")
+    page.locator("#query").fill("21032422010001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("46-omega-held-diver-page-load-compact")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")
