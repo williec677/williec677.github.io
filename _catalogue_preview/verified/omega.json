@@ -204,6 +204,431 @@
       }
     },
     {
+      "id": "omega-21530462103001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.30.46.21.03.001",
+      "product_code": "21530462103001",
+      "dial": "Blue",
+      "bracelet": "O-MEGASTEEL",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21530462103001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21530462103002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.30.46.21.03.002",
+      "product_code": "21530462103002",
+      "dial": "Blue",
+      "bracelet": "O-MEGASTEEL",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21530462103002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21530462104001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.30.46.21.04.001",
+      "product_code": "21530462104001",
+      "dial": "White",
+      "bracelet": "O-MEGASTEEL",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21530462104001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21530462106001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.30.46.21.06.001",
+      "product_code": "21530462106001",
+      "dial": "Grey",
+      "bracelet": "O-MEGASTEEL",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21530462106001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21532462103001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.32.46.21.03.001",
+      "product_code": "21532462103001",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21532462103001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21532462104001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.32.46.21.04.001",
+      "product_code": "21532462104001",
+      "dial": "White",
+      "bracelet": "Rubber strap",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21532462104001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21532462106001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.32.46.21.06.001",
+      "product_code": "21532462106001",
+      "dial": "Grey",
+      "bracelet": "Rubber strap",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21532462106001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21592462101001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 6000M",
+      "reference": "215.92.46.21.01.001",
+      "product_code": "21592462101001",
+      "dial": "Black",
+      "bracelet": "NATO strap",
+      "metal": "Titanium",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21592462101001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21592462201006",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "215.92.46.22.01.006",
+      "product_code": "21592462201006",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Black ceramic",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-gmt-worldtimer-45-5-mm-21592462201006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21592462201007",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "215.92.46.22.01.007",
+      "product_code": "21592462201007",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Black ceramic",
+      "case_size_mm": 45.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-gmt-worldtimer-45-5-mm-21592462201007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21730422101001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.30.42.21.01.001",
+      "product_code": "21730422101001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21730422101001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21730422101002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.30.42.21.01.002",
+      "product_code": "21730422101002",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21730422101002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21730422101003",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.30.42.21.01.003",
+      "product_code": "21730422101003",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21730422101003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21732422101001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.32.42.21.01.001",
+      "product_code": "21732422101001",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21732422101001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21732422101002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.32.42.21.01.002",
+      "product_code": "21732422101002",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21732422101002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21732422101003",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.32.42.21.01.003",
+      "product_code": "21732422101003",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21732422101003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-21732422101004",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "217.32.42.21.01.004",
+      "product_code": "21732422101004",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch3_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21732422101004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "omega-31020425002001",
       "maker": "Omega",
       "collection": "Speedmaster",

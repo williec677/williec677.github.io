@@ -181,6 +181,7 @@ export function readReviews(rows, sourceFile, reviewedOn) {
   return rows.map(row => {
     let id = row.id || '';
     if (!id) { try { id = idFor(row.source_url || row.url || ''); } catch { id = ''; } }
+    // Verdict may be in `verdict` (Batch 3 sample results) or `result` (earlier review files). The value is read as written and never rewritten.
     const dial_official = (row.dial_official || '').trim();
     return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || modelOnly(row.printed_model_verbatim)).trim(), ...(dial_official ? { dial_official } : {}), source_file: sourceFile, reviewed_on: reviewedOn };
   });
