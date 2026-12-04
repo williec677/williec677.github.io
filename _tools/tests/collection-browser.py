@@ -53,10 +53,14 @@ def file_data(value):
 
 def import_find(find, value, replace=False, confirmed=True):
     if replace:
-        support.confirm_next(find, confirmed)
+        find.evaluate('answer => { window.restorePrompt = null; window.confirm = message => {'
+                      ' window.restorePrompt = message; return answer; }; }', confirmed)
     with find.expect_file_chooser() as chooser:
         find.get_by_role('button', name='Restore from a backup' if replace else 'Merge from a backup').click()
     chooser.value.set_files(file_data(value))
+    if replace:
+        find.wait_for_function('window.restorePrompt?.includes("Replace all watches")')
+        find.evaluate('delete window.confirm; delete window.restorePrompt;')
 
 
 def import_vault(vault, value, replace=False, confirmed=True):
