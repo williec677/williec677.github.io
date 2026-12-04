@@ -45,7 +45,7 @@ OMEGA_CHECKS = [
     ("Constellation Observatory", 8, ["Constellation Observatory"], "model-observatory"),
     ("Ladymatic", 4, ["De Ville Ladymatic"], "model-ladymatic"),
     ("Tourbillon", 2, ["De Ville Tourbillon"], "model-tourbillon"),
-    ("Planet Ocean 600M", 9, ["Seamaster Planet Ocean 600M"], "model-planet-ocean-600m"),
+    ("Planet Ocean 600M", 10, ["Seamaster Planet Ocean 600M"], "model-planet-ocean-600m"),
     ("Planet Ocean 6000M", 8, ["Seamaster Planet Ocean 6000M"], "model-planet-ocean-6000m"),
     ("217.32.42.21.01.001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-dotted"),
     ("21732422101001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-compact"),
@@ -73,6 +73,11 @@ OMEGA_CHECKS = [
     ("220.20.34.20.10.002", 1, ["Seamaster Aqua Terra Shades", "220.20.34.20.10.002"], "batch8-shades-dotted"),
     ("210.92.44.20.01.003", 1, ["Seamaster Diver 300M", "210.92.44.20.01.003"], "batch8-diver-dotted"),
     ("21092442001003", 1, ["Seamaster Diver 300M", "210.92.44.20.01.003"], "batch8-diver-compact"),
+    ("Constellation", 75, ["Constellation"], "model-constellation"),
+    ("131.10.28.60.01.001", 1, ["Constellation", "131.10.28.60.01.001"], "batch9-constellation-dotted"),
+    ("13123412110001", 1, ["Constellation", "131.23.41.21.10.001"], "batch9-constellation-compact"),
+    ("215.30.40.20.03.002", 1, ["Seamaster Planet Ocean 600M", "215.30.40.20.03.002"], "batch9-planet-ocean-dotted"),
+    ("21530402003002", 1, ["Seamaster Planet Ocean 600M", "215.30.40.20.03.002"], "batch9-planet-ocean-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -232,6 +237,15 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("47-omega-held-disputed-dial-compact")
+    # Batch 9: the Constellation whose printed dial and hidden colour disagree is held, so it is not found with or without dots.
+    page.locator("#query").fill("131.15.28.60.11.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("48-omega-held-burgundy-red-dotted")
+    page.locator("#query").fill("13115286011001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("49-omega-held-burgundy-red-compact")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")

@@ -4,6 +4,256 @@
   "maker": "Omega",
   "records": [
     {
+      "id": "omega-13110286001001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.01.001",
+      "product_code": "13110286001001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286002002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.02.002",
+      "product_code": "13110286002002",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286002002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286003001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.03.001",
+      "product_code": "13110286003001",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286003002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.03.002",
+      "product_code": "13110286003002",
+      "dial": "Peacock blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286003002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286005001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.05.001",
+      "product_code": "13110286005001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286005001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286011001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.11.001",
+      "product_code": "13110286011001",
+      "dial": "Pink",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286011001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286052001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.52.001",
+      "product_code": "13110286052001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286052001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286055001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.55.001",
+      "product_code": "13110286055001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286060001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.60.001",
+      "product_code": "13110286060001",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286060001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110286060002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.28.60.60.002",
+      "product_code": "13110286060002",
+      "dial": "Purple",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13110286060002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13110342002001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -54,6 +304,106 @@
       }
     },
     {
+      "id": "omega-13110366001001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.36.60.01.001",
+      "product_code": "13110366001001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-36-mm-13110366001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110392002001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.39.20.02.001",
+      "product_code": "13110392002001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13110392002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13110392006001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.10.39.20.06.001",
+      "product_code": "13110392006001",
+      "dial": "Grey",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13110392006001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13112412106001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.12.41.21.06.001",
+      "product_code": "13112412106001",
+      "dial": "Grey",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13112412106001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13115256099001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -73,6 +423,81 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-25-mm-13115256099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13115286001001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.15.28.60.01.001",
+      "product_code": "13115286001001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13115286001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13115286002001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.15.28.60.02.001",
+      "product_code": "13115286002001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13115286002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13115286060001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.15.28.60.60.001",
+      "product_code": "13115286060001",
+      "dial": "Purple",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13115286060001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -129,6 +554,131 @@
       }
     },
     {
+      "id": "omega-13120286005001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.28.60.05.001",
+      "product_code": "13120286005001",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13120286005001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120286005002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.28.60.05.002",
+      "product_code": "13120286005002",
+      "dial": "White",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13120286005002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120286055001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.28.60.55.001",
+      "product_code": "13120286055001",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13120286055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120286055002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.28.60.55.002",
+      "product_code": "13120286055002",
+      "dial": "White",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13120286055002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120286058001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.28.60.58.001",
+      "product_code": "13120286058001",
+      "dial": "Yellow",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13120286058001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13120342063001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -154,6 +704,281 @@
       }
     },
     {
+      "id": "omega-13120366002002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.36.60.02.002",
+      "product_code": "13120366002002",
+      "dial": "Silver",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-36-mm-13120366002002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120392002001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.39.20.02.001",
+      "product_code": "13120392002001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13120392002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120392002002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.39.20.02.002",
+      "product_code": "13120392002002",
+      "dial": "Silver",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13120392002002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120392052001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.39.20.52.001",
+      "product_code": "13120392052001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13120392052001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120392052002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.39.20.52.002",
+      "product_code": "13120392052002",
+      "dial": "Silver",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13120392052002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13120392058001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.20.39.20.58.001",
+      "product_code": "13120392058001",
+      "dial": "Yellow",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13120392058001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13123412103001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.23.41.21.03.001",
+      "product_code": "13123412103001",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13123412103001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13123412106001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.23.41.21.06.001",
+      "product_code": "13123412106001",
+      "dial": "Grey",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13123412106001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13123412106002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.23.41.21.06.002",
+      "product_code": "13123412106002",
+      "dial": "Grey",
+      "bracelet": "Leather strap",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13123412106002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13123412110001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.23.41.21.10.001",
+      "product_code": "13123412110001",
+      "dial": "Green",
+      "bracelet": "Leather strap",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13123412110001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13123412111001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.23.41.21.11.001",
+      "product_code": "13123412111001",
+      "dial": "Red",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13123412111001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13125256099001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -173,6 +998,106 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-25-mm-13125256099001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125286055001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.28.60.55.001",
+      "product_code": "13125286055001",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13125286055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125286055002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.28.60.55.002",
+      "product_code": "13125286055002",
+      "dial": "White",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13125286055002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125286055003",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.28.60.55.003",
+      "product_code": "13125286055003",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13125286055003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125286060001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.28.60.60.001",
+      "product_code": "13125286060001",
+      "dial": "Green",
+      "bracelet": "steel - Moonshine™ gold",
+      "metal": "steel - Moonshine™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13125286060001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -279,6 +1204,56 @@
       }
     },
     {
+      "id": "omega-13125392052001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.39.20.52.001",
+      "product_code": "13125392052001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13125392052001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13125392052002",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.25.39.20.52.002",
+      "product_code": "13125392052002",
+      "dial": "Silver",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-39-mm-13125392052002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13128342055001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -298,6 +1273,56 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-small-seconds-34-mm-13128342055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13130412101001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.30.41.21.01.001",
+      "product_code": "13130412101001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13130412101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13130412104001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.30.41.21.04.001",
+      "product_code": "13130412104001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13130412104001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -379,6 +1404,106 @@
       }
     },
     {
+      "id": "omega-13133412101001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.33.41.21.01.001",
+      "product_code": "13133412101001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13133412101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13133412103001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.33.41.21.03.001",
+      "product_code": "13133412103001",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13133412103001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13133412104001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.33.41.21.04.001",
+      "product_code": "13133412104001",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13133412104001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13133412106001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.33.41.21.06.001",
+      "product_code": "13133412106001",
+      "dial": "Grey",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13133412106001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-13150412199001",
       "maker": "Omega",
       "collection": "Constellation",
@@ -423,6 +1548,31 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-25-mm-13155256099003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13155286058001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.55.28.60.58.001",
+      "product_code": "13155286058001",
+      "dial": "Yellow",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-quartz-28-mm-13155286058001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -498,6 +1648,31 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-small-seconds-34-mm-13158342061001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-13163412101001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation",
+      "reference": "131.63.41.21.01.001",
+      "product_code": "13163412101001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-co-axial-master-chronometer-41-mm-13163412101001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -2298,6 +3473,31 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-43-5-mm-21092442003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21530402003002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "215.30.40.20.03.002",
+      "product_code": "21530402003002",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch9_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-39-5-mm-21530402003002",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
