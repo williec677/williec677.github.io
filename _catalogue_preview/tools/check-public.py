@@ -49,13 +49,13 @@ OMEGA_CHECKS = [
     ("Planet Ocean 6000M", 8, ["Seamaster Planet Ocean 6000M"], "model-planet-ocean-6000m"),
     ("217.32.42.21.01.001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-dotted"),
     ("21732422101001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-compact"),
-    ("Diver 300M", 44, ["Seamaster Diver 300M"], "model-diver-300m"),
-    ("Aqua Terra 150M", 56, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
+    ("Diver 300M", 67, ["Seamaster Diver 300M"], "model-diver-300m"),
+    ("Aqua Terra 150M", 74, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
     ("210.30.42.20.03.004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-dotted"),
     ("21030422003004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-compact"),
     ("220.10.41.21.01.002", 1, ["Seamaster Aqua Terra 150M", "220.10.41.21.01.002"], "batch5-reference-dotted"),
     ("22010412101002", 1, ["Seamaster Aqua Terra 150M", "220.10.41.21.01.002"], "batch5-reference-compact"),
-    ("Aqua Terra Shades", 22, ["Seamaster Aqua Terra Shades"], "model-aqua-terra-shades"),
+    ("Aqua Terra Shades", 26, ["Seamaster Aqua Terra Shades"], "model-aqua-terra-shades"),
     ("220.10.38.20.13.003", 1, ["Seamaster Aqua Terra Shades", "220.10.38.20.13.003"], "batch6-reference-dotted"),
     ("22010382013003", 1, ["Seamaster Aqua Terra Shades", "220.10.38.20.13.003"], "batch6-reference-compact"),
     ("Ploprof 1200M", 1, ["Seamaster Ploprof 1200M", "55 x 45 mm"], "model-ploprof"),
@@ -68,6 +68,11 @@ OMEGA_CHECKS = [
     ("435.13.40.22.01.001", 1, ["De Ville Trésor", "435.13.40.22.01.001"], "batch7-tresor-dotted"),
     ("210.32.42.20.10.001", 1, ["Seamaster Diver 300M", "210.32.42.20.10.001"], "batch7-diver-dotted"),
     ("21032422010001", 1, ["Seamaster Diver 300M", "210.32.42.20.10.001"], "batch7-diver-compact"),
+    ("220.10.38.20.01.004", 1, ["Seamaster Aqua Terra 150M", "220.10.38.20.01.004"], "batch8-aqua-terra-dotted"),
+    ("22010382003004", 1, ["Seamaster Aqua Terra 150M", "220.10.38.20.03.004"], "batch8-aqua-terra-compact"),
+    ("220.20.34.20.10.002", 1, ["Seamaster Aqua Terra Shades", "220.20.34.20.10.002"], "batch8-shades-dotted"),
+    ("210.92.44.20.01.003", 1, ["Seamaster Diver 300M", "210.92.44.20.01.003"], "batch8-diver-dotted"),
+    ("21092442001003", 1, ["Seamaster Diver 300M", "210.92.44.20.01.003"], "batch8-diver-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -218,6 +223,15 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("45-omega-meteorite-not-found")
+    # Batch 8: the Aqua Terra 150M whose dial is disputed is held, so it is not found with or without dots.
+    page.locator("#query").fill("220.58.38.20.99.007")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("46-omega-held-disputed-dial-dotted")
+    page.locator("#query").fill("22058382099007")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("47-omega-held-disputed-dial-compact")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")
