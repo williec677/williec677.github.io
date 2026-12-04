@@ -54,6 +54,13 @@ function verdict(row) {
   return '';
 }
 
+// True when the second pass failed only the dial comparison (the extract dial was wrong; every other compared field matched).
+const onlyDialMismatch = row => {
+  const results = Object.entries(row).filter(([name]) => RESULT_COLUMN.test(name) && name !== 'overall');
+  const off = results.filter(([, value]) => !FIELD_OK.has((value || '').toLowerCase()));
+  return off.length === 1 && /^dial_(?:match|result|check|status|verdict)$/.test(off[0][0]);
+};
+
 // reviews: documented human reviews as { id, verdict, model_official, source_file, reviewed_on }. When supplied, a record needs an explicit
 // PASS row; UNSURE, FAIL, anything else and a missing review are all held. If the same watch has several rows, the last one wins, so a
 // later re-check replaces an earlier one. Left out only by the unit tests.
@@ -103,7 +110,10 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     if (seen.has(id)) { reject('Listed twice in the verification file'); continue; }
     seen.add(id);
     const problem = verdict(row);
-    if (problem) { reject(problem); continue; }
+    const review = reviewById.get(id);
+    // A later explicit PASS may name the official dial (dial_official) when the extract was wrong. Only then may a dial-only mismatch proceed; it still cannot be public without that PASS. Any other mismatch is held.
+    const dialCorrection = review?.verdict === 'PASS' && review.dial_official && onlyDialMismatch(row);
+    if (problem && !dialCorrection) { reject(problem); continue; }
     const source = byUrl.get(url);
     if (!source) { reject('No official extract row for this address'); continue; }
     if (known.ids.has(id)) { reject('ID already used by an existing record'); continue; }
@@ -117,7 +127,6 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     // The model name is published only when the page shows it, or when the page prints only the collection name as the model.
     let model = source.model && (row.model_page === undefined || row.model_page === source.model) ? source.model : '';
     if (!model && !source.model && row.model_page && row.model_page === source.collection) model = source.collection;
-    const review = reviewById.get(id);
     if (reviews) {
       if (!review) { reject('No documented human review'); continue; }
       if (review.verdict !== 'PASS') { reject('Human review verdict is ' + (review.verdict || 'missing')); continue; }
@@ -140,6 +149,8 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
         checked_on: row.checked_on || row.verified_on || today, checker: row.checker || row.checked_by || row.verifier || ''
       }
     };
+    // A later explicit PASS may carry dial_official, the wording printed on the official page, when the extract was wrong. It is applied only after the PASS check above, so a FAIL or missing review never publishes the correction. Other extract fields are unchanged.
+    if (review?.dial_official) record.dial = review.dial_official;
     try { assertVerified(record, { allowFixture }); } catch (error) { reject('Unreadable: ' + error.message); continue; }
     accepted.set(id, record);
     if (strapByUrl.has(url)) usedStraps.add(url);
@@ -170,7 +181,8 @@ export function readReviews(rows, sourceFile, reviewedOn) {
   return rows.map(row => {
     let id = row.id || '';
     if (!id) { try { id = idFor(row.source_url || row.url || ''); } catch { id = ''; } }
-    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || modelOnly(row.printed_model_verbatim)).trim(), source_file: sourceFile, reviewed_on: reviewedOn };
+    const dial_official = (row.dial_official || '').trim();
+    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || modelOnly(row.printed_model_verbatim)).trim(), ...(dial_official ? { dial_official } : {}), source_file: sourceFile, reviewed_on: reviewedOn };
   });
 }
 
