@@ -304,6 +304,81 @@
       }
     },
     {
+      "id": "omega-21030422001001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.01.001",
+      "product_code": "21030422001001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21030422001010",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.01.010",
+      "product_code": "21030422001010",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422001010",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21030422001018",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.01.018",
+      "product_code": "21030422001018",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422001018",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-21030422001023",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -354,6 +429,31 @@
       }
     },
     {
+      "id": "omega-21030422003001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.03.001",
+      "product_code": "21030422003001",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-21030422003002",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -373,6 +473,31 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422003002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21030422003003",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.03.003",
+      "product_code": "21030422003003",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422003003",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -429,6 +554,31 @@
       }
     },
     {
+      "id": "omega-21030422004001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.04.001",
+      "product_code": "21030422004001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422004001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-21030422004002",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -448,6 +598,81 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422004002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21030422006001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.06.001",
+      "product_code": "21030422006001",
+      "dial": "Grey",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422006001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21030422006002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.06.002",
+      "product_code": "21030422006002",
+      "dial": "Grey",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422006002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21030422010001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.10.001",
+      "product_code": "21030422010001",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422010001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -529,6 +754,156 @@
       }
     },
     {
+      "id": "omega-21032422001001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.01.001",
+      "product_code": "21032422001001",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422001003",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.01.003",
+      "product_code": "21032422001003",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422001003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422001005",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.01.005",
+      "product_code": "21032422001005",
+      "dial": "Black",
+      "bracelet": "NATO strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422001005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422003001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.03.001",
+      "product_code": "21032422003001",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422003002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.03.002",
+      "product_code": "21032422003002",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422003002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422004001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.04.001",
+      "product_code": "21032422004001",
+      "dial": "White",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422004001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-21032422004002",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -548,6 +923,56 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422004002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422006001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.06.001",
+      "product_code": "21032422006001",
+      "dial": "Grey",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422006001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-21032422006002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.32.42.20.06.002",
+      "product_code": "21032422006002",
+      "dial": "Grey",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422006002",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -1379,6 +1804,56 @@
       }
     },
     {
+      "id": "omega-22010412101002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.01.002",
+      "product_code": "22010412101002",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412101002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010412101003",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.01.003",
+      "product_code": "22010412101003",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412101003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-22010412102002",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -1429,6 +1904,231 @@
       }
     },
     {
+      "id": "omega-22010412102005",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.02.005",
+      "product_code": "22010412102005",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412102005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010412103005",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.03.005",
+      "product_code": "22010412103005",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412103005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010412103006",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.03.006",
+      "product_code": "22010412103006",
+      "dial": "Turquoise",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412103006",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010412103007",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.03.007",
+      "product_code": "22010412103007",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412103007",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010412110002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.10.002",
+      "product_code": "22010412110002",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22010412110002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010432203001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.43.22.03.001",
+      "product_code": "22010432203001",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22010432203001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22010432203002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.43.22.03.002",
+      "product_code": "22010432203002",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22010432203002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012412101001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.41.21.01.001",
+      "product_code": "22012412101001",
+      "dial": "Black",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22012412101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012412102002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.41.21.02.002",
+      "product_code": "22012412102002",
+      "dial": "Silver",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22012412102002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-22012412103005",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -1448,6 +2148,181 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-small-seconds-41-mm-22012412103005",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012412103007",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.41.21.03.007",
+      "product_code": "22012412103007",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22012412103007",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012412103008",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.41.21.03.008",
+      "product_code": "22012412103008",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22012412103008",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012412103009",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.41.21.03.009",
+      "product_code": "22012412103009",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22012412103009",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012432203001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.43.22.03.001",
+      "product_code": "22012432203001",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22012432203001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22012432203002",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.12.43.22.03.002",
+      "product_code": "22012432203002",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22012432203002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22013412103003",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.13.41.21.03.003",
+      "product_code": "22013412103003",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22013412103003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22013412110001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.13.41.21.10.001",
+      "product_code": "22013412110001",
+      "dial": "Green",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22013412110001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -1554,6 +2429,81 @@
       }
     },
     {
+      "id": "omega-22020412101001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.20.41.21.01.001",
+      "product_code": "22020412101001",
+      "dial": "Black",
+      "bracelet": "steel - Moonshine™ gold",
+      "metal": "steel - Moonshine™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22020412101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22020412102001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.20.41.21.02.001",
+      "product_code": "22020412102001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22020412102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22022412102001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.22.41.21.02.001",
+      "product_code": "22022412102001",
+      "dial": "Silver",
+      "bracelet": "Rubber strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22022412102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-22022412103001",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -1579,6 +2529,56 @@
       }
     },
     {
+      "id": "omega-22022412106001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.22.41.21.06.001",
+      "product_code": "22022412106001",
+      "dial": "Grey",
+      "bracelet": "Rubber strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22022412106001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22023412102001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.23.41.21.02.001",
+      "product_code": "22023412102001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22023412102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-22025302055001",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -1598,6 +2598,81 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-30-mm-22025302055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22030432210001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.30.43.22.10.001",
+      "product_code": "22030432210001",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22030432210001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22032412103001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.32.41.21.03.001",
+      "product_code": "22032412103001",
+      "dial": "Turquoise",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22032412103001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22032432210001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.32.43.22.10.001",
+      "product_code": "22032432210001",
+      "dial": "Green",
+      "bracelet": "Rubber strap",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22032432210001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -1654,6 +2729,81 @@
       }
     },
     {
+      "id": "omega-22050412102004",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.50.41.21.02.004",
+      "product_code": "22050412102004",
+      "dial": "Silver",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22050412102004",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22050412110001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.50.41.21.10.001",
+      "product_code": "22050412110001",
+      "dial": "Green",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22050412110001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22052412103001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.52.41.21.03.001",
+      "product_code": "22052412103001",
+      "dial": "Blue",
+      "bracelet": "Rubber strap",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22052412103001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-22052412103002",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -1673,6 +2823,56 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-small-seconds-41-mm-22052412103002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22052412110001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.52.41.21.10.001",
+      "product_code": "22052412110001",
+      "dial": "Green",
+      "bracelet": "Rubber strap",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22052412110001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22053432202001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.53.43.22.02.001",
+      "product_code": "22053432202001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22053432202001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
@@ -1748,6 +2948,31 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-30-mm-22055302061001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-22092432299001",
+      "maker": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.92.43.22.99.001",
+      "product_code": "22092432299001",
+      "dial": "Grey",
+      "bracelet": "Rubber strap",
+      "metal": "Titanium",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch5_browser_verification.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22092432299001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
