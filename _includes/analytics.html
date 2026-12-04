@@ -30,6 +30,19 @@ Only runs on mrtictoctalk.com (not on previews or localhost), and is skipped whe
     function track(e) {
       try {
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        {% if page.body_class == "gift-guides" %}
+        if (!a) return;
+        var giftEvent = a.hasAttribute('data-gift-affiliate') ? 'gift_guide_affiliate_click'
+          : a.hasAttribute('data-gift-card') ? 'gift_guide_card_click' : '';
+        if (giftEvent) {
+          var card = a.closest('[data-gift-brand][data-gift-model]');
+          if (card) gtag('event', giftEvent, {
+            brand: card.dataset.giftBrand,
+            model: card.dataset.giftModel,
+            transport_type: 'beacon'
+          });
+        }
+        {% endif %}
         if (!a || !a.hostname || a.hostname === location.hostname) return;
         if (a.protocol !== 'http:' && a.protocol !== 'https:') return;
         var host = a.hostname.toLowerCase().replace(/^www\./, '');

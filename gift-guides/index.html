@@ -1,0 +1,19 @@
+---
+layout: default
+body_class: gift-guides
+title: Holiday Watch Gift Guide
+description: "Find a watch gift for him or for her. Browse the MrTicTocTalk Journal's holiday buying guides by budget."
+permalink: /gift-guides/
+robots: "noindex, nofollow"
+sitemap: false
+---
+<header class="gift-hero">
+  <p class="gift-slogan">{{ site.tagline | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p>Find a watch they’ll want to wear. Browse the picks by budget.</p>
+  <nav aria-label="Holiday gift guides">
+    {% for guide in site.data.gift_guides %}
+    <a href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a>
+    {% endfor %}
+  </nav>
+</header>
