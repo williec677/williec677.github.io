@@ -50,6 +50,16 @@ export function makerAddress(id, maker, url, allowFixture = false) {
 }
 
 // Checks one verified source record. Anything that is not explicitly verified is refused, never skipped.
+// Official case size: a single millimetre number between 10 and 70, or the maker's printed two-dimension size (for example "55 x 45") without the unit.
+export function officialCaseSize(value) {
+  if (Number.isFinite(value) && value > 10 && value < 70) return true;
+  if (typeof value === 'string' && /^\d+(?:\.\d+)? x \d+(?:\.\d+)?$/.test(value)) {
+    const [a, b] = value.split(' x ').map(Number);
+    return a > 10 && a < 70 && b > 10 && b < 70;
+  }
+  return false;
+}
+
 export function assertVerified(record, { allowFixture = false } = {}) {
   const id = typeof record?.id === 'string' ? record.id : 'Missing ID';
   if (!record || typeof record !== 'object' || Array.isArray(record)) fail(id, 'record', 'Expected an object');
@@ -78,7 +88,7 @@ export function assertVerified(record, { allowFixture = false } = {}) {
   if (!text(v.checker) || !v.checker) fail(id, 'verification.checker', 'Expected who checked it');
   for (const field of ['maker', 'collection', 'reference', 'product_code']) if (!text(record[field]) || !record[field]) fail(id, field, 'Required');
   for (const field of ['model', 'dial', 'bezel', 'bracelet', 'metal', 'strap_text']) if (record[field] !== undefined && !text(record[field], 300)) fail(id, field, 'Expected plain text');
-  if (record.case_size_mm !== undefined && !(Number.isFinite(record.case_size_mm) && record.case_size_mm > 10 && record.case_size_mm < 70)) fail(id, 'case_size_mm', 'Expected a size in millimetres');
+  if (record.case_size_mm !== undefined && !officialCaseSize(record.case_size_mm)) fail(id, 'case_size_mm', 'Expected a size in millimetres');
   return record;
 }
 

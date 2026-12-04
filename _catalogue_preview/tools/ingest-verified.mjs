@@ -4,7 +4,7 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv, csvCell } from './csv.mjs';
-import { assertVerified, FORMAT, VERSION } from '../verified.mjs';
+import { assertVerified, officialCaseSize, FORMAT, VERSION } from '../verified.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -123,7 +123,14 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
       reject('Reference does not match the maker address'); continue;
     }
     if (row.collection && row.collection !== source.collection) { reject('Collection differs between the extract and the second pass'); continue; }
-    const size = source.case_size_mm === '' ? undefined : Number(source.case_size_mm);
+    const size = (() => {
+      const text = source.case_size_mm;
+      if (text === '' || text == null) return undefined;
+      const n = Number(text);
+      if (Number.isFinite(n)) return n;
+      const printed = String(text).trim().replace(/\s*mm$/i, '').replace(/\s+/g, ' ');
+      return officialCaseSize(printed) ? printed : n;
+    })();
     // The model name is published only when the page shows it, or when the page prints only the collection name as the model.
     let model = source.model && (row.model_page === undefined || row.model_page === source.model) ? source.model : '';
     if (!model && !source.model && row.model_page && row.model_page === source.collection) model = source.collection;
