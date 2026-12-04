@@ -50,11 +50,17 @@ OMEGA_CHECKS = [
     ("217.32.42.21.01.001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-dotted"),
     ("21732422101001", 1, ["Seamaster Planet Ocean 600M", "217.32.42.21.01.001"], "batch3-reference-compact"),
     ("Diver 300M", 43, ["Seamaster Diver 300M"], "model-diver-300m"),
-    ("Aqua Terra 150M", 54, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
+    ("Aqua Terra 150M", 56, ["Seamaster Aqua Terra 150M"], "model-aqua-terra-150m"),
     ("210.30.42.20.03.004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-dotted"),
     ("21030422003004", 1, ["Seamaster Diver 300M", "210.30.42.20.03.004"], "batch4-reference-compact"),
     ("220.10.41.21.01.002", 1, ["Seamaster Aqua Terra 150M", "220.10.41.21.01.002"], "batch5-reference-dotted"),
     ("22010412101002", 1, ["Seamaster Aqua Terra 150M", "220.10.41.21.01.002"], "batch5-reference-compact"),
+    ("Aqua Terra Shades", 22, ["Seamaster Aqua Terra Shades"], "model-aqua-terra-shades"),
+    ("220.10.38.20.13.003", 1, ["Seamaster Aqua Terra Shades", "220.10.38.20.13.003"], "batch6-reference-dotted"),
+    ("22010382013003", 1, ["Seamaster Aqua Terra Shades", "220.10.38.20.13.003"], "batch6-reference-compact"),
+    ("Ploprof 1200M", 1, ["Seamaster Ploprof 1200M", "55 x 45 mm"], "model-ploprof"),
+    ("227.32.55.21.03.001", 1, ["Seamaster Ploprof 1200M", "227.32.55.21.03.001", "55 x 45 mm"], "batch6-ploprof-dotted"),
+    ("Railmaster", 4, ["Seamaster Railmaster"], "model-railmaster"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
