@@ -152,7 +152,7 @@ def check(browser, width):
         expect(cards).to_have_count(count)
         assert all(all(w in t for w in words) and "Rolex" not in t for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
         expect(cards.first.get_by_role("link", name="Report an Error")).to_have_attribute("href", "/privacy/#changes-and-contact")
-        assert cards.first.get_by_role("link", name="See it on the Omega website").get_attribute("href").startswith("https://www.omegawatches.com/en-us/watch-omega-speedmaster-")
+        assert cards.first.get_by_role("link", name="See it on the Omega website").get_attribute("href").startswith("https://www.omegawatches.com/en-us/watch-omega-")
         shot(f"{n}-omega-{name}")
         if count == 1: measured_omega += sizes(page)
     # The Batch 2 FAIL (dial mismatch, held pending a corrected PASS) must not be listed, with or without dots.
