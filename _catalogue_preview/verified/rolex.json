@@ -7284,6 +7284,1020 @@
       }
     },
     {
+      "id": "rolex-m336235-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336235",
+      "product_code": "M336235-0002",
+      "dial": "Chocolate",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336235-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336235-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336235",
+      "product_code": "M336235-0003",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336235-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336235-0004",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336235",
+      "product_code": "M336235-0004",
+      "dial": "Slate",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336235-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336238-0001",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336238",
+      "product_code": "M336238-0001",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336238-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336238-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336238",
+      "product_code": "M336238-0002",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336238-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336238-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336238",
+      "product_code": "M336238-0003",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336238-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336238-0004",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336238",
+      "product_code": "M336238-0004",
+      "dial": "Bright green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336238-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336239-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336239",
+      "product_code": "M336239-0002",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336239-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336239-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336239",
+      "product_code": "M336239-0003",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oysterflex",
+      "metal": "18 kt white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336239-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336933-0001",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336933",
+      "product_code": "M336933-0001",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336933-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336933-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336933",
+      "product_code": "M336933-0002",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336933-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336933-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336933",
+      "product_code": "M336933-0003",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336933-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336933-0004",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336933",
+      "product_code": "M336933-0004",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336933-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336933-0005",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336933",
+      "product_code": "M336933-0005",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336933-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336933-0006",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336933",
+      "product_code": "M336933-0006",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336933-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0001",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0001",
+      "dial": "Mint green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0002",
+      "dial": "Mint green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0003",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0004",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0004",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0005",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0005",
+      "dial": "Bright blue",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0006",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0006",
+      "dial": "Bright blue",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0007",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0007",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336934-0008",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336934",
+      "product_code": "M336934-0008",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0001",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0001",
+      "dial": "Blue-green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0002",
+      "dial": "Chocolate",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0003",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0004",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0004",
+      "dial": "Slate",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0005",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0005",
+      "dial": "Blue-green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0006",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0006",
+      "dial": "Chocolate",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0007",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0007",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336935-0008",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336935",
+      "product_code": "M336935-0008",
+      "dial": "Slate",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt Everose gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0001",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0001",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0002",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0002",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0003",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0003",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0004",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0004",
+      "dial": "Champagne-colour",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0005",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0005",
+      "dial": "Bright black",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0005",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0006",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0006",
+      "dial": "Intense white",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0006",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0007",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0007",
+      "dial": "Bright green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Oyster, three-piece solid links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0007",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "rolex-m336938-0008",
+      "maker": "Rolex",
+      "collection": "Sky-Dweller",
+      "model": "Sky-Dweller",
+      "reference": "336938",
+      "product_code": "M336938-0008",
+      "dial": "Bright green",
+      "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+      "bracelet": "Jubilee, five-piece links",
+      "metal": "18 kt yellow gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch8_skydweller_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336938-0008",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "rolex-m52506-0003",
       "maker": "Rolex",
       "collection": "1908",
