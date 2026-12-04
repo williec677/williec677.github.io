@@ -11,7 +11,13 @@ import { checkProduction, PUBLIC_STATIC } from './tools/check-production.mjs';
 import { FORMAT, VERSION } from './verified.mjs';
 
 const WORKFLOW = '.github/workflows/pr-checks.yml';
-const workflow = '      - name: Check catalogue fixtures and payload sizes\n        run: node a\n      - name: Compare and check\n        run: python b\n';
+const checkoutBaseline = [
+  '      - name: Check out the base branch',
+  '        with:',
+  '          ref: ${{ github.event.pull_request.base.sha }}',
+  ''
+].join('\n');
+const workflow = checkoutBaseline + '      - name: Check catalogue fixtures and payload sizes\n        run: node a\n      - name: Compare and check\n        run: python b\n';
 const NAV = '<a href="/watch-search/">Find a Watch</a>\n';
 const verified = (id, over = {}, status = 'verified') => ({
   id, maker: 'Rolex', collection: 'Submariner', model: 'Submariner', reference: id.split('-')[1].replace('m', '').slice(0, 6), product_code: id.split('-')[1].toUpperCase() + '-0001',
@@ -301,4 +307,22 @@ test('collection integration rejects workflow edits, shared layout edits, and un
   } }, /Unexpected shared layout change/);
   await fails({ head: collectionChange, site: (root, write) => write(root, 'assets/css/vault-collection.css', '.page-vault p, body {display:none}') },
   /CSS must be scoped/);
+});
+
+
+test('the only allowed workflow change pairs the baseline with the actual tested merge parent', async () => {
+  const exact = [
+    '      - name: Resolve the baseline of the checked-out merge result',
+    '        id: baseline',
+    '        run: |',
+    "          sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')",
+    '          echo "sha=$sha" >> "$GITHUB_OUTPUT"',
+    checkoutBaseline.replace('github.event.pull_request.base.sha', 'steps.baseline.outputs.sha')
+  ].join('\n');
+  const change = value => async (repo, write) => {
+    await collectionChange(repo, write);
+    await write(repo, WORKFLOW, value + workflow.slice(checkoutBaseline.length));
+  };
+  await passes({ head: change(exact) }, { catalogue: false });
+  await fails({ head: change(exact.replace('HEAD^1', 'HEAD^2')) }, /workflow may not change/);
 });

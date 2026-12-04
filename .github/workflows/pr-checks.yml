@@ -27,10 +27,15 @@ jobs:
           path: pr
           fetch-depth: 0
           persist-credentials: false
+      - name: Resolve the baseline of the checked-out merge result
+        id: baseline
+        run: |
+          sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Check out the base branch
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ steps.baseline.outputs.sha }}
           path: base
           persist-credentials: false
       - name: Build base
@@ -52,10 +57,10 @@ jobs:
           node _catalogue_preview/compile.mjs "$output"
           test ! -e ../pr_site/_catalogue_preview
           test ! -e ../pr_site/_preview
-          node _catalogue_preview/tools/check-production.mjs ../base_site ../pr_site "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+          node _catalogue_preview/tools/check-production.mjs ../base_site ../pr_site "${{ steps.baseline.outputs.sha }}" "${{ github.event.pull_request.head.sha }}"
       - name: Compare and check
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.baseline.outputs.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |

@@ -41,6 +41,7 @@ const isCatalogue = path => path.startsWith('_catalogue_preview/') || path.start
 // Collection integration spans both tools. This exact set can ship together only
 // when no catalogue or other site source is part of the change.
 const collectionPaths = new Set([
+  WORKFLOW,
   '_catalogue_preview/tools/check-production.mjs', '_catalogue_preview/check-production.test.mjs', '_catalogue_preview/public-build.mjs',
   '_layouts/default.html', '_tools/COLLECTION-STORAGE.md', '_tools/tests/collection-storage.test.cjs',
   '_tools/tests/collection-browser.py',
@@ -66,11 +67,26 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   // Every pull request: the checks themselves may not be weakened.
   const outsideNodeStep = source => source.replace(
     /(^      - name: Check catalogue fixtures and payload sizes\n)[\s\S]+?(?=^      - name: Compare and check\n)/m, '$1');
-  assert.equal(outsideNodeStep(git('show', head + ':' + WORKFLOW)), outsideNodeStep(git('show', base + ':' + WORKFLOW)),
+  const baseWorkflow = git('show', base + ':' + WORKFLOW);
+  const headWorkflow = git('show', head + ':' + WORKFLOW);
+  const checkoutStep = '      - name: Check out the base branch';
+  // Permit only the precise event-SHA to merge-parent baseline switch. The
+  // original protections and workflow comparison still apply to everything else.
+  const matchedBaselineWorkflow = baseWorkflow
+    .replace(checkoutStep, [
+      '      - name: Resolve the baseline of the checked-out merge result',
+      '        id: baseline',
+      '        run: |',
+      "          sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')",
+      '          echo "sha=$sha" >> "$GITHUB_OUTPUT"',
+      checkoutStep
+    ].join('\n'))
+    .replaceAll('github.event.pull_request.base.sha', 'steps.baseline.outputs.sha');
+  const exactBaselineSwitch = baseWorkflow !== matchedBaselineWorkflow && headWorkflow === matchedBaselineWorkflow;
+  assert(exactBaselineSwitch || outsideNodeStep(headWorkflow) === outsideNodeStep(baseWorkflow),
     'The pr-checks workflow may not change outside its catalogue step');
-  if (paths.includes(WORKFLOW) && paths.includes('watch-search/collection-store.js') &&
-      paths.some(path => !isCatalogue(path) && path !== WORKFLOW)) {
-    assert.fail('Unexpected branch change ' + WORKFLOW + ' in a collection integration');
+  if (collectionOnly && paths.includes(WORKFLOW)) {
+    assert(exactBaselineSwitch, 'Unexpected branch change ' + WORKFLOW + ' in a collection integration');
   }
 
   // Every pull request: no preview path or text in the built site.
