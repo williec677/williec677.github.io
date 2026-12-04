@@ -128,7 +128,7 @@ export function setCount(state) {
 async function download(state, status) {
   let link;
   try {
-    const blob = new Blob([backupText(state)], { type: 'application/json' });
+    const blob = new Blob([backupText(state, today())], { type: 'application/json' });
     link = make('a');
     link.href = URL.createObjectURL(blob);
     link.download = 'my-collection-' + today() + '.json';

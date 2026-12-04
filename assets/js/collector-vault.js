@@ -1,4 +1,4 @@
-import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
+import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
 
 (() => {
   'use strict';
@@ -160,7 +160,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     try {
       const state = db.load();
       if (state.error) throw Error(state.error);
-      const content = format === 'json' ? backupText(state) : vaultCSV(state);
+      const content = format === 'json' ? backupText(state, today()) : vaultCSV(state);
       const data = new Blob([content], {type:format === 'json' ? 'application/json' : 'text/csv;charset=utf-8'});
       const url = URL.createObjectURL(data);
       const a = document.createElement('a');

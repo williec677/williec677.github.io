@@ -170,8 +170,7 @@ function readPayload(data, onDamage) {
 const empty = (watches = []) => ({ watches, held: [], conflicts: [], backed_up_on: '' });
 const distinct = values => [...new Map(values.map(value => [encode(stable(value)), value])).values()];
 
-// An ownership ID is shared by the two historical formats when a record was copied.
-// Catalogue IDs identify a model or configuration and are never used here.
+// Ownership IDs identify individual watches across formats.
 function merge(current, incoming) {
   const watches = new Map(current.watches.map(item => [item.id, item]));
   const conflicts = [...current.conflicts, ...incoming.conflicts];
@@ -194,7 +193,6 @@ function merge(current, incoming) {
     if (disputed || (prior.vault && next.vault && ownershipFields.some(field => differs(priorView[field], nextView[field])))) {
       conflicts.push([prior, next]);
     }
-    // Keep the preferred record in the register. Fill missing Vault-only details from the other copy.
     let vault = prior.vault ?? next.vault;
     if (prior.vault && next.vault) {
       vault = { ...next.vault, ...prior.vault };
@@ -347,7 +345,6 @@ export function openCollection(storage) {
   };
 }
 
-// Vault edits use its existing field validation. Cross-page metadata stays on the shared record.
 export function vaultEdit(value, original) {
   const id = original?.id ?? newId();
   const { legacyName, legacyExpenses, estimateDate, warrantyDate, services } = original?.vault ?? {};
@@ -379,9 +376,9 @@ export function vaultEdit(value, original) {
   return watch(next);
 }
 
-export function backupText(state) {
+export function backupText(state, backed_up_on = state.backed_up_on) {
   if (state.error) fail(state.error);
-  const { watches, conflicts, held, backed_up_on } = state;
+  const { watches, conflicts, held } = state;
   return JSON.stringify({ format: UNIFIED_FORMAT, version: VERSION, exported_on: today(),
     watches, conflicts, held, backed_up_on }, null, 2) + '\n';
 }
