@@ -39,6 +39,12 @@ OMEGA_CHECKS = [
     ("Calibre 321", 4, ["Calibre 321"], "model-calibre-321"),
     ("First OMEGA in Space", 3, ["First OMEGA in Space"], "model-first-omega-in-space"),
     ("Anniversary Series", 1, ["Anniversary Series"], "model-anniversary-series"),
+    ("Speedmaster 38", 11, ["Speedmaster 38"], "model-speedmaster-38"),
+    ("324.30.38.50.01.002", 1, ["Speedmaster 38", "324.30.38.50.01.002"], "batch2-reference-dotted"),
+    ("32430385001002", 1, ["Speedmaster 38", "324.30.38.50.01.002"], "batch2-reference-compact"),
+    ("Constellation Observatory", 8, ["Constellation Observatory"], "model-observatory"),
+    ("Ladymatic", 4, ["De Ville Ladymatic"], "model-ladymatic"),
+    ("Tourbillon", 2, ["De Ville Tourbillon"], "model-tourbillon"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -146,9 +152,22 @@ def check(browser, width):
         expect(cards).to_have_count(count)
         assert all(all(w in t for w in words) and "Rolex" not in t for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
         expect(cards.first.get_by_role("link", name="Report an Error")).to_have_attribute("href", "/privacy/#changes-and-contact")
-        assert cards.first.get_by_role("link", name="See it on the Omega website").get_attribute("href").startswith("https://www.omegawatches.com/en-us/watch-omega-speedmaster-")
+        assert cards.first.get_by_role("link", name="See it on the Omega website").get_attribute("href").startswith("https://www.omegawatches.com/en-us/watch-omega-")
         shot(f"{n}-omega-{name}")
         if count == 1: measured_omega += sizes(page)
+    # The Batch 2 FAIL (dial mismatch, held pending a corrected PASS) must not be listed, with or without dots.
+    page.locator("#query").fill("140.53.39.21.99.002")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("38-omega-held-observatory-dotted")
+    page.locator("#query").fill("14053392199002")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    page.locator("#query").fill("Numbered Edition")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("39-omega-numbered-edition-not-found")
+
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")
     page.locator("#query").press("Enter")

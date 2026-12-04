@@ -4,6 +4,206 @@
   "maker": "Omega",
   "records": [
     {
+      "id": "omega-14013392101001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.13.39.21.01.001",
+      "product_code": "14013392101001",
+      "dial": "Black",
+      "bracelet": "Alligator",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14013392101001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14013392102001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.13.39.21.02.001",
+      "product_code": "14013392102001",
+      "dial": "Silver",
+      "bracelet": "Alligator",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14013392102001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14013392103001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.13.39.21.03.001",
+      "product_code": "14013392103001",
+      "dial": "Blue",
+      "bracelet": "Alligator",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14013392103001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14013392110001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.13.39.21.10.001",
+      "product_code": "14013392110001",
+      "dial": "Green",
+      "bracelet": "Alligator",
+      "metal": "O-MEGASTEEL",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14013392110001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14050392199001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.50.39.21.99.001",
+      "product_code": "14050392199001",
+      "dial": "Yellow",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14050392199001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14053392199001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.53.39.21.99.001",
+      "product_code": "14053392199001",
+      "dial": "Yellow",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14053392199001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14053392199004",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.53.39.21.99.004",
+      "product_code": "14053392199004",
+      "dial": "Silver",
+      "bracelet": "Alligator",
+      "metal": "Canopus Gold™",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14053392199004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-14093392199001",
+      "maker": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation Observatory",
+      "reference": "140.93.39.21.99.001",
+      "product_code": "14093392199001",
+      "dial": "Yellow",
+      "bracelet": "Alligator",
+      "metal": "Platinum-gold",
+      "case_size_mm": 39.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14093392199001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "omega-31020425002001",
       "maker": "Omega",
       "collection": "Speedmaster",
@@ -1004,6 +1204,281 @@
       }
     },
     {
+      "id": "omega-32415385003001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.15.38.50.03.001",
+      "product_code": "32415385003001",
+      "dial": "Ice blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32415385003001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32415385005001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.15.38.50.05.001",
+      "product_code": "32415385005001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32415385005001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32420385002001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.20.38.50.02.001",
+      "product_code": "32420385002001",
+      "dial": "Silver",
+      "bracelet": "steel - Moonshine™ gold",
+      "metal": "steel - Moonshine™ gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32420385002001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32420385002002",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.20.38.50.02.002",
+      "product_code": "32420385002002",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32420385002002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32430385001002",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.30.38.50.01.002",
+      "product_code": "32430385001002",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32430385001002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32430385002003",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.30.38.50.02.003",
+      "product_code": "32430385002003",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32430385002003",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32430385004001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.30.38.50.04.001",
+      "product_code": "32430385004001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32430385004001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32455385060001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.55.38.50.60.001",
+      "product_code": "32455385060001",
+      "dial": "Green",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32455385060001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32455385063001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.55.38.50.63.001",
+      "product_code": "32455385063001",
+      "dial": "Brown",
+      "bracelet": "Sedna™ gold",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32455385063001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32458385060001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.58.38.50.60.001",
+      "product_code": "32458385060001",
+      "dial": "Green",
+      "bracelet": "Alligator",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32458385060001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-32458385063001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.58.38.50.63.001",
+      "product_code": "32458385063001",
+      "dial": "Brown",
+      "bracelet": "Alligator",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32458385063001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
       "id": "omega-33210415101001",
       "maker": "Omega",
       "collection": "Speedmaster",
@@ -1198,6 +1673,156 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-57-co-axial-master-chronometer-chronograph-40-5-mm-33212415111001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-42520342055004",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Ladymatic",
+      "reference": "425.20.34.20.55.004",
+      "product_code": "42520342055004",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-ladymatic-co-axial-chronometer-34-mm-42520342055004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-42522342055004",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Ladymatic",
+      "reference": "425.22.34.20.55.004",
+      "product_code": "42522342055004",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-ladymatic-co-axial-chronometer-34-mm-42522342055004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-42530342055002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Ladymatic",
+      "reference": "425.30.34.20.55.002",
+      "product_code": "42530342055002",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-ladymatic-co-axial-chronometer-34-mm-42530342055002",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-42530342057004",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Ladymatic",
+      "reference": "425.30.34.20.57.004",
+      "product_code": "42530342057004",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-ladymatic-co-axial-chronometer-34-mm-42530342057004",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-52953432201001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Tourbillon",
+      "reference": "529.53.43.22.01.001",
+      "product_code": "52953432201001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Sedna™ gold - Canopus Gold™",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_second_review_sample_result.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-tourbillon-co-axial-master-chronometer-43-mm-52953432201001",
+        "extracted_on": "2026-12-03",
+        "checked_on": "2026-12-03",
+        "checker": "hands-on page-by-page read"
+      }
+    },
+    {
+      "id": "omega-52953432299001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Tourbillon",
+      "reference": "529.53.43.22.99.001",
+      "product_code": "52953432299001",
+      "dial": "Brown",
+      "bracelet": "Leather strap",
+      "metal": "Canopus Gold™",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch2_verification.csv",
+        "reviewed_on": "2026-12-03"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-tourbillon-co-axial-master-chronometer-43-mm-52953432299001",
         "extracted_on": "2026-12-03",
         "checked_on": "2026-12-03",
         "checker": "hands-on page-by-page read"

@@ -616,23 +616,41 @@ test('Rolex output is byte-identical with Omega added: the same shard files are 
 
 test('the committed Omega file is exactly what the ingestion tool makes from the second-pass file and the human review', async t => {
   const dir = join(OPEN_DB, 'enrichment', 'omega');
-  const inputs = ['batch1_second_pass.csv', 'batch1_verification.csv', 'browser_extract_speedmaster-moonwatch-professional.csv', 'browser_extract_speedmaster-heritage-models.csv', 'browser_extract_speedmaster-dark-side-of-the-moon.csv'];
+  const inputs = ['batch1_second_pass.csv', 'batch1_verification.csv', 'batch2_second_pass.csv', 'batch2_verification.csv',
+    'batch2_second_review_sample_result.csv', 'batch2_corrected_result.csv',
+    'browser_extract_speedmaster-moonwatch-professional.csv', 'browser_extract_speedmaster-heritage-models.csv', 'browser_extract_speedmaster-dark-side-of-the-moon.csv',
+    'browser_extract_speedmaster-38-mm.csv', 'browser_extract_constellation-observatory.csv', 'browser_extract_de-ville-ladymatic.csv', 'browser_extract_de-ville-tourbillon.csv'];
   if (needs(t, 'Omega ingestion chain against the private second-pass and review files', inputs.filter(name => !existsSync(join(dir, name))))) return;
-  const result = ingest({
-    extracts: await readExtracts(dir), verification: parseCsv(await readFile(join(dir, 'batch1_second_pass.csv'), 'utf8')), known: await existing(),
-    reviews: readReviews(parseCsv(await readFile(join(dir, 'batch1_verification.csv'), 'utf8')), 'batch1_verification.csv', '2026-12-03'), today: '2026-12-03', maker: 'Omega'
-  });
-  assert.equal(result.rejected.length, 0);
+  const extracts = await readExtracts(dir);
+  const known = await existing();
+  const reviews = [
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch1_verification.csv'), 'utf8')), 'batch1_verification.csv', '2026-12-03'),
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch2_verification.csv'), 'utf8')), 'batch2_verification.csv', '2026-12-03'),
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch2_second_review_sample_result.csv'), 'utf8')), 'batch2_second_review_sample_result.csv', '2026-12-03'),
+    ...readReviews(parseCsv(await readFile(join(dir, 'batch2_corrected_result.csv'), 'utf8')), 'batch2_corrected_result.csv', '2026-12-03')
+  ];
+  const first = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch1_second_pass.csv'), 'utf8')), known, reviews, today: '2026-12-03', maker: 'Omega' });
+  assert.equal(first.rejected.length, 0);
+  const result = ingest({ extracts, verification: parseCsv(await readFile(join(dir, 'batch2_second_pass.csv'), 'utf8')), known, previous: first.records, reviews, today: '2026-12-03', maker: 'Omega' });
+  assert.equal(result.rejected.length, 1);
+  assert.equal(result.rejected[0].source_url.endsWith('14053392199002'), true);
   const committed = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
-  assert.ok(committed.length >= 48);
-  assert.equal(result.records.length, 48);
-  assert.deepEqual(result.records, committed.filter(record => result.records.some(item => item.id === record.id)));
+  assert.ok(committed.length >= 73);
+  assert.equal(result.records.length, 73);
+  assert.deepEqual(result.records, committed);
+  assert.ok(!committed.some(record => record.id === 'omega-14053392199002'));
+  // The last review of the held row is the corrected-review FAIL; a later PASS is the only thing that could restore it, and it has not been given.
+  const lastHeld = [...reviews].reverse().find(review => review.id === 'omega-14053392199002');
+  assert.equal(lastHeld.source_file, 'batch2_corrected_result.csv');
+  assert.equal(lastHeld.verdict, 'FAIL');
 });
 
 test('Omega Batch 1: 48 Speedmaster configurations with printed model names, no bezel, movement, nickname or price, unique and all PASS', async () => {
   const records = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
   assert.ok(records.length >= 48);
-  const speedmaster = records.filter(record => record.collection === 'Speedmaster');
+  const batch1 = records.filter(record => record.human_review.source_file === 'batch1_verification.csv');
+  assert.equal(batch1.length, 48);
+  const speedmaster = batch1.filter(record => record.collection === 'Speedmaster');
   assert.equal(speedmaster.length, 48);
   const count = name => speedmaster.filter(record => record.model === name).length;
   assert.deepEqual(['Speedmaster Moonwatch Professional', "Speedmaster '57", 'Speedmaster Dark Side of the Moon', 'Speedmaster Calibre 321', 'Speedmaster First OMEGA in Space', 'Speedmaster Anniversary Series'].map(count), [24, 8, 8, 4, 3, 1]);
@@ -784,7 +802,7 @@ test('all configurations in the committed verified files and the public data hav
   for (const brand of index.brands) for (const name of brand.files) shown.push(...JSON.parse(await readFile(join(repo, 'watch-search', 'data', name), 'utf8')));
   assert.equal(shown.length, index.count);
   assert.equal(verified.length, shown.length);
-  assert.ok(shown.length >= 425);
+  assert.ok(shown.length >= 450);
   assert.equal(new Set(shown.map(record => record.id)).size, shown.length);
   assert.equal(new Set(shown.map(record => record.source_url)).size, shown.length);
   assert.equal(new Set(verified.map(record => record.id)).size, verified.length);
@@ -795,4 +813,97 @@ test('all configurations in the committed verified files and the public data hav
     assert.equal(new Set(own.map(record => record.product_code)).size, own.length, maker);
   }
   assert.ok(shown.every(record => record.id.startsWith(record.maker.toLowerCase() + '-')));
+});
+
+test('Omega Batch 2: 25 PASS configurations are public with printed model names; the FAIL Observatory stays held after the corrected review also recorded FAIL', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
+  assert.ok(records.length >= 73);
+  const batch2 = records.filter(record => record.human_review.source_file === 'batch2_verification.csv' || record.human_review.source_file === 'batch2_second_review_sample_result.csv');
+  assert.equal(batch2.length, 25);
+  assert.equal(batch2.filter(record => record.human_review.source_file === 'batch2_verification.csv').length, 22);
+  assert.equal(batch2.filter(record => record.human_review.source_file === 'batch2_second_review_sample_result.csv').length, 3);
+  assert.ok(batch2.filter(record => record.human_review.source_file === 'batch2_second_review_sample_result.csv').every(record => record.human_review.verdict === 'PASS'));
+  const count = name => batch2.filter(record => record.model === name).length;
+  assert.deepEqual(['Speedmaster 38', 'Constellation Observatory', 'De Ville Ladymatic', 'De Ville Tourbillon'].map(count), [11, 8, 4, 2]);
+  assert.deepEqual([...new Set(batch2.map(record => record.case_size_mm))].sort((a, b) => a - b), [34, 38, 39.4, 43]);
+  assert.ok(batch2.every(record => record.maker === 'Omega' && record.collection && record.model && /^omega-\d{14}$/.test(record.id) && record.id === 'omega-' + record.product_code && record.reference.replaceAll('.', '') === record.product_code));
+  assert.ok(batch2.every(record => !('bezel' in record) && !('nickname' in record) && !('movement' in record) && !('price' in record)));
+  assert.ok(batch2.every(record => record.human_review.status === 'reviewed' && record.human_review.verdict === 'PASS'));
+  assert.ok(batch2.every(record => new URL(record.verification.source_url).hostname === 'www.omegawatches.com'));
+  assert.ok(!records.some(record => record.id === 'omega-14053392199002'));
+  assert.ok(!records.some(record => record.dial === 'Pink'));
+  // The two Tourbillon pages print "Numbered Edition"; it is kept internal because the public record has no nickname field.
+  assert.ok(records.filter(record => record.model === 'De Ville Tourbillon').every(record => !('nickname' in record)));
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('Speedmaster 38').length, 11);
+  assert.equal(found('Constellation Observatory').length, 8);
+  assert.equal(found('Ladymatic').length, 4);
+  assert.equal(found('Tourbillon').length, 2);
+  assert.deepEqual(found('324.30.38.50.01.002').map(record => record.id), ['omega-32430385001002']);
+  assert.deepEqual(found('32430385001002').map(record => record.id), ['omega-32430385001002']);
+  assert.equal(found('140.53.39.21.99.002').length, 0);
+  assert.equal(found('14053392199002').length, 0);
+  assert.equal(found('Numbered Edition').length, 0);
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+});
+
+test('a dial correction is applied only after an explicit PASS; a FAIL or a mismatch without dial_official stays held, and the public build refuses the row until then', () => {
+  const url = 'https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14053392199002';
+  const extract = { collection: 'Constellation', model: 'Constellation Observatory', reference: '140.53.39.21.99.002', dial: 'Pink', bezel: '', bracelet: 'Alligator', case_size_mm: '39.4', metal: 'Sedna™ gold', source_url: url, extracted_on: '2026-12-03' };
+  const second = (over = {}) => ({ collection: 'Constellation', source_url: url, reference_page: extract.reference, model_page: extract.model, dial_page: 'Sedna™ gold', bezel_page: '', bracelet_page: 'Alligator',
+    case_size_page: '39.4 mm', metal_page: 'Sedna™ gold', reference_csv_match: 'yes', dial_match: 'no', bezel_match: 'yes', bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'mismatch',
+    checked_on: '2026-12-03', checker: 'hands-on page-by-page read', _line: 19, ...over });
+  const review = (verdict, extra = {}) => [{ id: 'omega-14053392199002', verdict, model_official: '', source_file: 'batch2_verification.csv', reviewed_on: '2026-12-03', ...extra }];
+  const run = (verification, reviews) => ingest({ extracts: [extract], verification, reviews, today: '2026-12-03', maker: 'Omega' });
+  // The current files: second-pass mismatch and a FAIL review. Held. The extract dial is not published.
+  assert.equal(run([second()], review('FAIL')).records.length, 0);
+  assert.equal(run([second()], review('FAIL')).rejected.length, 1);
+  // A PASS without the official dial still cannot ignore the mismatch.
+  assert.equal(run([second()], review('PASS')).records.length, 0);
+  // Only an explicit PASS that names the official page dial may proceed, and the published dial is that wording, not the extract.
+  const corrected = run([second()], review('PASS', { source_file: 'batch2_corrected_review_result.csv', dial_official: 'Sedna™ gold' }));
+  assert.equal(corrected.records.length, 1);
+  assert.equal(corrected.records[0].id, 'omega-14053392199002');
+  assert.equal(corrected.records[0].dial, 'Sedna™ gold');
+  assert.notEqual(corrected.records[0].dial, 'Pink');
+  assert.equal(corrected.records[0].human_review.verdict, 'PASS');
+  // A mismatch on another field is still held, even with a PASS and dial_official.
+  assert.equal(run([second({ metal_match: 'no' })], review('PASS', { dial_official: 'Sedna™ gold' })).records.length, 0);
+  // The public build refuses the row with the corrected dial until the review is an explicit PASS (FAIL, UNSURE, missing).
+  const ready = { ...omega(), id: 'omega-14053392199002', collection: 'Constellation', model: 'Constellation Observatory', reference: '140.53.39.21.99.002', product_code: '14053392199002', dial: 'Sedna™ gold', bracelet: 'Alligator', metal: 'Sedna™ gold', case_size_mm: 39.4,
+    verification: { status: 'verified', source_url: url, extracted_on: '2026-12-03', checked_on: '2026-12-03', checker: 'hands-on page-by-page read' },
+    human_review: { status: 'reviewed', verdict: 'PASS', source_file: 'batch2_corrected_review_result.csv', reviewed_on: '2026-12-03' } };
+  assert.equal(plan(omegaFile([ready])).count, 1);
+  assert.throws(() => plan(omegaFile([{ ...ready, human_review: { ...ready.human_review, verdict: 'FAIL' } }])), /PASS/);
+  assert.throws(() => plan(omegaFile([{ ...ready, human_review: { ...ready.human_review, verdict: 'UNSURE' } }])), /PASS/);
+  assert.throws(() => plan(omegaFile([{ ...ready, human_review: undefined }])), /human review is required/);
+});
+
+test('the corrected-review result is an explicit FAIL, so the disputed Observatory cannot become public, even if the second pass is later marked as a match', async t => {
+  const dir = join(OPEN_DB, 'enrichment', 'omega');
+  const needed = ['batch2_corrected_result.csv', 'batch2_second_review_sample_result.csv'];
+  if (needs(t, 'Omega Batch 2 corrected and sample result files', needed.filter(name => !existsSync(join(dir, name))))) return;
+  const rows = readReviews(parseCsv(await readFile(join(dir, 'batch2_corrected_result.csv'), 'utf8')), 'batch2_corrected_result.csv', '2026-12-03');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].id, 'omega-14053392199002');
+  assert.equal(rows[0].verdict, 'FAIL');
+  const sample = readReviews(parseCsv(await readFile(join(dir, 'batch2_second_review_sample_result.csv'), 'utf8')), 'batch2_second_review_sample_result.csv', '2026-12-03');
+  assert.deepEqual(sample.map(row => [row.id, row.verdict]), [
+    ['omega-32430385001002', 'PASS'], ['omega-52953432201001', 'PASS'], ['omega-14013392102001', 'PASS']
+  ]);
+  const url = 'https://www.omegawatches.com/en-us/watch-omega-constellation-observatory-co-axial-master-chronometer-39-4-mm-14053392199002';
+  const extract = { collection: 'Constellation', model: 'Constellation Observatory', reference: '140.53.39.21.99.002', dial: 'Pink', bezel: '', bracelet: 'Alligator', case_size_mm: '39.4', metal: 'Sedna™ gold', source_url: url, extracted_on: '2026-12-03' };
+  const matched = { collection: 'Constellation', source_url: url, reference_page: extract.reference, model_page: extract.model, dial_page: 'Pink', bezel_page: '', bracelet_page: 'Alligator',
+    case_size_page: '39.4 mm', metal_page: 'Sedna™ gold', reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes', bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match',
+    checked_on: '2026-12-03', checker: 'hands-on page-by-page read', _line: 19 };
+  // Both observations are kept in the internal files; neither dial is published. A FAIL on the corrected review holds the row even if the second pass is treated as a match.
+  const held = ingest({ extracts: [extract], verification: [matched], reviews: rows, today: '2026-12-03', maker: 'Omega' });
+  assert.equal(held.records.length, 0);
+  assert.match(held.rejected[0].reason, /FAIL/);
+  const publicAttempt = { ...omega(), id: 'omega-14053392199002', collection: 'Constellation', model: 'Constellation Observatory', reference: '140.53.39.21.99.002', product_code: '14053392199002', dial: 'Pink', bracelet: 'Alligator', metal: 'Sedna™ gold', case_size_mm: 39.4,
+    verification: { status: 'verified', source_url: url, extracted_on: '2026-12-03', checked_on: '2026-12-03', checker: 'hands-on page-by-page read' },
+    human_review: { status: 'reviewed', verdict: 'FAIL', source_file: 'batch2_corrected_result.csv', reviewed_on: '2026-12-03' } };
+  assert.throws(() => plan(omegaFile([publicAttempt])), /PASS/);
+  const sedna = { ...publicAttempt, dial: 'Sedna™ gold', human_review: { ...publicAttempt.human_review, verdict: 'FAIL' } };
+  assert.throws(() => plan(omegaFile([sedna])), /PASS/);
 });
