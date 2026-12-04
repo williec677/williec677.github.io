@@ -30,6 +30,16 @@ BATCH_CHECKS = [
     ("126500LN", 2, ["126500LN", "Cosmograph Daytona"], "batch3d-reference-126500ln"),
     ("Cosmograph Daytona", 47, ["Cosmograph Daytona"], "batch3d-model-cosmograph-daytona"),
 ]
+OMEGA_CHECKS = [
+    ("310.30.42.50.04.001", 1, ["Speedmaster Moonwatch Professional", "310.30.42.50.04.001", "Checked against the Omega website on December 3, 2026."], "reference-dotted"),
+    ("31030425004001", 1, ["Speedmaster Moonwatch Professional", "310.30.42.50.04.001"], "reference-compact"),
+    ("Moonwatch Professional", 24, ["Speedmaster Moonwatch Professional"], "model-moonwatch-professional"),
+    ("Speedmaster '57", 8, ["Speedmaster '57"], "model-speedmaster-57"),
+    ("Dark Side of the Moon", 8, ["Dark Side of the Moon"], "model-dark-side-of-the-moon"),
+    ("Calibre 321", 4, ["Calibre 321"], "model-calibre-321"),
+    ("First OMEGA in Space", 3, ["First OMEGA in Space"], "model-first-omega-in-space"),
+    ("Anniversary Series", 1, ["Anniversary Series"], "model-anniversary-series"),
+]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
 MINE = "Added by you. Not verified against manufacturer information."
@@ -58,7 +68,13 @@ def check(browser, width):
     expect(page.get_by_role("heading", name="Find a Watch", exact=True)).to_be_visible()
     assert page.locator('a[href="/watch-search/"]', has_text="Find a Watch").count() >= 1
     assert page.locator('meta[name="robots"][content*="noindex"]').count() == 0
-    expect(page.locator("#brand option")).to_have_count(2)
+    # Alphabetical, Omega before Rolex, after the "Choose a brand" prompt; the control itself is unchanged.
+    expect(page.locator("#brand option")).to_have_count(3)
+    assert page.locator("#brand option").all_inner_texts() == ["Choose a brand", "Omega", "Rolex"], page.locator("#brand option").all_inner_texts()
+    page.locator("#query").fill("126710BLNR")
+    page.get_by_role("button", name="Search").tap()
+    expect(page.locator("#status")).to_have_text("Choose a brand first.")
+    page.locator("#query").fill("")
     expect(page.locator("#mine")).to_have_text("My Collection (0)")
 
     page.locator("#brand").select_option("Rolex")
@@ -119,6 +135,32 @@ def check(browser, width):
         assert all(all(w in t for w in words) for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
         shot(f"{n}-{name}")
 
+    # Omega Batch 1: the dotted reference and the compact one, then printed model names; Omega cards say Omega, never Rolex.
+    measured_omega = []
+    page.locator("#brand").select_option("Omega")
+    for n, (query, count, words, name) in enumerate(OMEGA_CHECKS, start=30):
+        page.locator("#query").fill(query)
+        page.locator("#query").press("Enter")
+        expect(page.locator("#status")).to_have_text("We found 1 watch." if count == 1 else f"We found {count} watches.")
+        cards = page.locator("#results .find-card")
+        expect(cards).to_have_count(count)
+        assert all(all(w in t for w in words) and "Rolex" not in t for t in cards.all_inner_texts()), (query, cards.all_inner_texts()[:1])
+        expect(cards.first.get_by_role("link", name="Report an Error")).to_have_attribute("href", "/privacy/#changes-and-contact")
+        assert cards.first.get_by_role("link", name="See it on the Omega website").get_attribute("href").startswith("https://www.omegawatches.com/en-us/watch-omega-speedmaster-")
+        shot(f"{n}-omega-{name}")
+        if count == 1: measured_omega += sizes(page)
+    # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
+    page.locator("#query").fill("126710BLNR")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    page.locator("#brand").select_option("Rolex")
+    page.locator("#query").fill("310.30.42.50.04.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    page.locator("#query").fill("Moonwatch Professional")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+
     page.locator("#query").fill(FAKE)
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
@@ -145,7 +187,7 @@ def check(browser, width):
     page.reload()
     expect(page.locator("#mine")).to_have_text("My Collection (2)")
 
-    measured = sizes(page)
+    measured = sizes(page) + measured_omega
     page.locator("#brand").select_option("Rolex")
     page.locator("#query").fill("submariner")
     page.locator("#query").press("Enter")
