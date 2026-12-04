@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { build, plan, readVerified, INTERNAL, PUBLIC_DIR } from './public-build.mjs';
 import { assertVerified, FORMAT, hasPriceText, PUBLIC_FIELDS, publicBracelet, publicRecord, VERSION } from './verified.mjs';
-import { existing, ingest, readExtracts, readReviews, idFor } from './tools/ingest-verified.mjs';
+import { existing, ingest, readExtracts, readReviews, idFor, makerOf } from './tools/ingest-verified.mjs';
 import { parseCsv } from './tools/csv.mjs';
 import { search, titleOf } from './public/find.mjs';
 
@@ -195,7 +195,7 @@ test('symbol-less price wording is refused, and ordinary references and sizes ar
     'Submariner Date', 'Oystersteel', '124060', 'From 2 of 3 watches.', 'https://www.rolex.com/en-us/watch-care-and-service/servicing-prices'];
   for (const text of allowed) assert.equal(hasPriceText(text), false, text);
   // The 67 committed records, including case sizes and references, still build.
-  const verified = (await readVerified()).flatMap(({ data }) => data.records);
+  const verified = (await readVerified()).filter(({ data }) => data.maker === 'Rolex').flatMap(({ data }) => data.records);
   assert.equal(plan([{ name: 'rolex.json', data: { format: FORMAT, version: VERSION, maker: 'Rolex', records: verified } }]).count, verified.length);
   assert.ok(verified.length >= 67);
 });
@@ -545,4 +545,174 @@ test('Batch 3D: 47 Cosmograph Daytona configurations were added with the printed
   assert.equal(found('126500LN').length, 2);
   assert.ok(found('126500LN').every(record => record.model === 'Cosmograph Daytona'));
   assert.equal(found('Zzzz 000000').length, 0);
+});
+
+// ---- Omega Batch 1 -------------------------------------------------------------------------------------------------------------------------
+const omegaUrl = (slug, code) => 'https://www.omegawatches.com/en-us/watch-omega-' + slug + '-' + code;
+const OMEGA_SLUG = 'speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm';
+const omega = (over = {}) => ({
+  id: 'omega-31030425004001', maker: 'Omega', collection: 'Speedmaster', model: 'Speedmaster Moonwatch Professional', reference: '310.30.42.50.04.001',
+  product_code: '31030425004001', dial: 'Black', bracelet: 'Steel', case_size_mm: 42, metal: 'Steel',
+  verification: { status: 'verified', source_url: omegaUrl(OMEGA_SLUG, '31030425004001'), extracted_on: '2026-12-03', checked_on: '2026-12-03', checker: 'hands-on page-by-page read' },
+  human_review: { status: 'reviewed', verdict: 'PASS', source_file: 'batch1_verification.csv', reviewed_on: '2026-12-03' },
+  ...over
+});
+const omegaFile = records => [{ name: 'omega.json', data: { format: FORMAT, version: VERSION, maker: 'Omega', records } }];
+
+test('Omega ids are the compact official reference; Rolex ids are read exactly as before', () => {
+  assert.equal(idFor(omegaUrl(OMEGA_SLUG, '31030425004001')), 'omega-31030425004001');
+  assert.equal(makerOf(omegaUrl(OMEGA_SLUG, '31030425004001')), 'Omega');
+  // Every kind of Rolex address keeps the id the committed catalogue already uses.
+  for (const [url, id] of [['https://www.rolex.com/en-us/watches/submariner/m124060-0001', 'rolex-m124060-0001'],
+    ['https://www.rolex.com/en-us/watches/day-date/m228238-0042/', 'rolex-m228238-0042'], ['https://www.rolex.com/en-us/watches/datejust/m126334-0013', 'rolex-m126334-0013']]) {
+    assert.equal(makerOf(url), 'Rolex');
+    assert.equal(idFor(url), id);
+  }
+});
+
+test('Rolex output is byte-identical with Omega added: the same shard files are written, the Omega file is separate, and ingestion defaults to Rolex', async () => {
+  const verified = await readVerified();
+  const rolexOnly = plan(verified.filter(({ data }) => data.maker === 'Rolex'));
+  const both = plan(verified);
+  const text = built => Object.fromEntries(built.outputs.map(item => [item.path, JSON.stringify(item.object)]));
+  const before = text(rolexOnly);
+  const after = text(both);
+  const rolexShards = Object.keys(before).filter(name => /rolex-\d+\.json$/.test(name));
+  assert.ok(rolexShards.length >= 3);
+  for (const name of rolexShards) assert.equal(after[name], before[name], name);
+  assert.ok(Object.keys(after).some(path => /omega-1\.json$/.test(path)));
+  // The Rolex ingest path is unchanged: asking for Rolex and not asking give the same records.
+  const url = 'https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0007';
+  const extracts = [{ collection: 'Oyster Perpetual', model: 'Oyster Perpetual 34', reference: '124200', dial: 'Black', bezel: 'Domed', bracelet: 'Oyster', case_size_mm: '34', metal: 'Oystersteel', source_url: url, extracted_on: '2026-12-03' }];
+  const verification = [{ collection: 'Oyster Perpetual', source_url: url, model_page: 'Oyster Perpetual 34', reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes', bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes',
+    overall: 'match', checked_on: '2026-12-03', checker: 'hands-on read', _line: 2 }];
+  const reviews = [{ id: 'rolex-m124200-0007', verdict: 'PASS', model_official: '', source_file: 'r.csv', reviewed_on: '2026-12-03' }];
+  const implicit = ingest({ extracts, verification, reviews, today: '2026-12-03' });
+  const explicit = ingest({ extracts, verification, reviews, today: '2026-12-03', maker: 'Rolex' });
+  assert.equal(implicit.records.length, 1);
+  assert.equal(JSON.stringify(implicit), JSON.stringify(explicit));
+  assert.equal(implicit.records[0].id, 'rolex-m124200-0007');
+  assert.equal(implicit.records[0].product_code, 'M124200-0007');
+  assert.equal(implicit.records[0].maker, 'Rolex');
+  // A Rolex ingest still refuses an Omega address, exactly as it did before Omega was allowed.
+  const omegaRow = { ...extracts[0], source_url: omegaUrl(OMEGA_SLUG, '31030425004001') };
+  assert.equal(ingest({ extracts: [omegaRow], verification: [{ ...verification[0], source_url: omegaRow.source_url }], reviews, today: '2026-12-03' }).records.length, 0);
+});
+
+test('the committed Omega file is exactly what the ingestion tool makes from the second-pass file and the human review', { skip: !existsSync('/workspace/open-db/enrichment/omega/batch1_second_pass.csv') }, async () => {
+  const dir = '/workspace/open-db/enrichment/omega';
+  const result = ingest({
+    extracts: await readExtracts(dir), verification: parseCsv(await readFile(join(dir, 'batch1_second_pass.csv'), 'utf8')), known: await existing(),
+    reviews: readReviews(parseCsv(await readFile(join(dir, 'batch1_verification.csv'), 'utf8')), 'batch1_verification.csv', '2026-12-03'), today: '2026-12-03', maker: 'Omega'
+  });
+  assert.equal(result.rejected.length, 0);
+  const committed = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
+  assert.ok(committed.length >= 48);
+  assert.equal(result.records.length, 48);
+  assert.deepEqual(result.records, committed.filter(record => result.records.some(item => item.id === record.id)));
+});
+
+test('Omega Batch 1: 48 Speedmaster configurations with printed model names, no bezel, movement, nickname or price, unique and all PASS', async () => {
+  const records = JSON.parse(await readFile(join(here, 'verified', 'omega.json'), 'utf8')).records;
+  assert.ok(records.length >= 48);
+  const speedmaster = records.filter(record => record.collection === 'Speedmaster');
+  assert.equal(speedmaster.length, 48);
+  const count = name => speedmaster.filter(record => record.model === name).length;
+  assert.deepEqual(['Speedmaster Moonwatch Professional', "Speedmaster '57", 'Speedmaster Dark Side of the Moon', 'Speedmaster Calibre 321', 'Speedmaster First OMEGA in Space', 'Speedmaster Anniversary Series'].map(count), [24, 8, 8, 4, 3, 1]);
+  assert.deepEqual([...new Set(speedmaster.map(record => record.case_size_mm))].sort((a, b) => a - b), [38.6, 39.7, 40.5, 42, 44.25]);
+  assert.ok(speedmaster.every(record => record.maker === 'Omega' && /^omega-\d{14}$/.test(record.id) && record.id === 'omega-' + record.product_code && /^\d{3}\.\d{2}\.\d{2}\.\d{2}\.\d{2}\.\d{3}$/.test(record.reference) && record.reference.replaceAll('.', '') === record.product_code));
+  assert.ok(speedmaster.every(record => !('bezel' in record) && !('nickname' in record) && !('movement' in record) && !('price' in record)));
+  assert.ok(speedmaster.every(record => record.human_review.status === 'reviewed' && record.human_review.verdict === 'PASS' && record.human_review.source_file === 'batch1_verification.csv'));
+  assert.ok(speedmaster.every(record => new URL(record.verification.source_url).hostname === 'www.omegawatches.com' && record.verification.source_url.endsWith('-' + record.product_code)));
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+  assert.equal(new Set(records.map(record => record.verification.source_url)).size, records.length);
+  assert.equal(new Set(records.map(record => record.product_code)).size, records.length);
+  // No collision with the internal (unverified) Omega ids.
+  const internal = JSON.parse(await readFile(join(here, 'brands', 'omega.json'), 'utf8'));
+  const internalIds = new Set((Array.isArray(internal) ? internal : internal.records ?? internal.watches ?? []).map(record => record.id));
+  assert.ok(records.every(record => !internalIds.has(record.id)));
+  const found = query => search(records.map(publicRecord), query);
+  assert.equal(found('Moonwatch Professional').length, 24);
+  assert.equal(found("Speedmaster '57").length, 8);
+  assert.equal(found('Dark Side of the Moon').length, 8);
+  assert.equal(found('Calibre 321').length, 4);
+  assert.equal(found('First OMEGA in Space').length, 3);
+  assert.equal(found('Anniversary Series').length, 1);
+  // The dotted reference and the compact one find the same single watch.
+  assert.deepEqual(found('310.30.42.50.04.001').map(record => record.id), ['omega-31030425004001']);
+  assert.deepEqual(found('31030425004001').map(record => record.id), ['omega-31030425004001']);
+  assert.equal(found('Zzzz 000000').length, 0);
+});
+
+test('Omega records are public only with an explicit PASS, from omegawatches.com, never priced or internal', async () => {
+  assert.equal(plan(omegaFile([omega()])).count, 1);
+  const verification = omega().verification;
+  const refused = [
+    [omega({ human_review: undefined }), /human review is required/],
+    [omega({ human_review: { ...omega().human_review, verdict: 'UNSURE' } }), /PASS/],
+    [omega({ human_review: { ...omega().human_review, verdict: 'FAIL' } }), /PASS/],
+    [omega({ human_review: { ...omega().human_review, verdict: '' } }), /PASS/],
+    [omega({ human_review: { ...omega().human_review, status: 'unreviewed' } }), /reviewed/],
+    [omega({ verification: { ...verification, status: 'unverified' } }), /Only verified records/],
+    [omega({ verification: { ...verification, source_url: 'https://www.rolex.com/en-us/watches/submariner/m124060-0001' } }), /not an official maker page/],
+    [omega({ verification: { ...verification, source_url: 'https://www.omegawatches.com.evil.example/x' } }), /not an official maker page/],
+    [omega({ verification: { ...verification, source_url: 'http://www.omegawatches.com/x' } }), /not an official maker page/],
+    [omega({ price: { amount_minor: 1 } }), /not allowed|Price/],
+    [omega({ msrp: 100 }), /not allowed|Price/],
+    [omega({ dial: 'Black $9,500' }), /Price text/],
+    [omega({ dial: 'retail price 9,000 USD' }), /Price text/]
+  ];
+  for (const [record, reason] of refused) assert.throws(() => plan(omegaFile([record])), reason, JSON.stringify(record).slice(0, 140));
+  // A Rolex address inside an Omega file, and an Omega address inside a Rolex file, are both refused.
+  assert.throws(() => plan(file([good({ verification: { ...good().verification, source_url: omega().verification.source_url } })])), /not an official maker page/);
+  assert.throws(() => plan(omegaFile([omega(), omega()])), /Duplicate ID/);
+  // Public Omega records carry only the public fields.
+  const out = plan(omegaFile([omega()])).outputs.find(item => /omega-1\.json$/.test(item.path)).object;
+  assert.deepEqual(Object.keys(out[0]).filter(key => !PUBLIC_FIELDS.includes(key)), []);
+  assert.doesNotMatch(JSON.stringify(out), INTERNAL);
+});
+
+test('Omega ingestion holds anything that is not an explicit PASS, and refuses addresses or references that do not match', async () => {
+  const extract = { collection: 'Speedmaster', model: 'Speedmaster Moonwatch Professional', reference: '310.30.42.50.04.001', dial: 'Black', bezel: '', bracelet: 'Steel', case_size_mm: '42', metal: 'Steel',
+    source_url: omegaUrl(OMEGA_SLUG, '31030425004001'), extracted_on: '2026-12-03' };
+  const pass2 = (over = {}) => ({ collection: 'Speedmaster', source_url: extract.source_url, reference_page: extract.reference, model_page: extract.model, dial_page: 'Black', bezel_page: '', bracelet_page: 'Steel',
+    case_size_page: '42 mm', metal_page: 'Steel', reference_csv_match: 'yes', dial_match: 'yes', bezel_match: 'yes', bracelet_match: 'yes', size_match: 'yes', metal_match: 'yes', overall: 'match',
+    notes: '', checked_on: '2026-12-03', checker: 'hands-on page-by-page read', ...over });
+  const review = verdict => [{ id: idFor(extract.source_url), verdict, model_official: '', source_file: 'r.csv', reviewed_on: '2026-12-03' }];
+  const run = (extracts, verification, reviews) => ingest({ extracts, verification, reviews, today: '2026-12-03', maker: 'Omega' });
+  // With no review files at all nothing carries a review marker, and the public build refuses it.
+  const unmarked = run([extract], [pass2()], undefined);
+  assert.equal(unmarked.records.every(record => !record.human_review), true);
+  assert.throws(() => plan(omegaFile(unmarked.records)), /human review is required/);
+  assert.equal(run([extract], [pass2()], []).records.length, 0);
+  assert.equal(run([extract], [pass2()], [{ ...review('PASS')[0], id: 'omega-99999999999999' }]).records.length, 0);
+  for (const verdict of ['UNSURE', 'FAIL', '', 'MAYBE']) assert.equal(run([extract], [pass2()], review(verdict)).records.length, 0, verdict);
+  const kept = run([extract], [pass2()], review('PASS'));
+  assert.equal(kept.records.length, 1);
+  assert.equal(kept.records[0].id, 'omega-31030425004001');
+  assert.equal(kept.records[0].product_code, '31030425004001');
+  assert.equal(kept.records[0].maker, 'Omega');
+  assert.equal(kept.records[0].bezel, undefined);
+  // A reference that differs from the address, and an address from the wrong maker, are refused even with a PASS.
+  const wrongReference = { ...extract, reference: '310.30.42.50.04.002' };
+  assert.equal(run([wrongReference], [pass2({ reference_page: wrongReference.reference })], review('PASS')).records.length, 0);
+  const rolexAddress = { ...extract, source_url: 'https://www.rolex.com/en-us/watches/submariner/m124060-0001' };
+  assert.equal(run([rolexAddress], [pass2({ source_url: rolexAddress.source_url })], review('PASS')).records.length, 0);
+});
+
+test('a printed Omega heading line is never read as the model name; a plain model name still is', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'omega-review-'));
+  const { writeFile } = await import('node:fs/promises');
+  await writeFile(join(dir, 'a.csv'), 'id,result,printed_model_verbatim\nomega-1,PASS,NEW / SPEEDMASTER / MOONWATCH PROFESSIONAL / 42 mm\nomega-2,PASS,Speedmaster Calibre 321\n');
+  const reviews = readReviews(parseCsv(await readFile(join(dir, 'a.csv'), 'utf8')), 'a.csv', '2026-12-03');
+  assert.equal(reviews[0].model_official, '');
+  assert.equal(reviews[1].model_official, 'Speedmaster Calibre 321');
+});
+
+test('the public index lists brands alphabetically, Omega before Rolex', async () => {
+  const index = JSON.parse(await readFile(join(repo, 'watch-search', 'data', 'index.json'), 'utf8'));
+  const names = index.brands.map(brand => brand.name);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
+  assert.ok(names.indexOf('Omega') >= 0 && names.indexOf('Omega') < names.indexOf('Rolex'));
+  assert.equal(index.count, index.brands.reduce((sum, brand) => sum + brand.count, 0));
 });

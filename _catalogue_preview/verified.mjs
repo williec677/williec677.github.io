@@ -20,7 +20,7 @@ export const PRICE_TEXT = new RegExp(
   String.raw`(?:(?:^|[^A-Za-z])${CURRENCY}\s*(?:of\s+)?${MONEY}\b|\b${MONEY}\s*${CURRENCY}\b|\b${LABEL}\b(?:[^\dA-Za-z]+(?:at|of|is|was|from|to|in))?,?[^\dA-Za-z]*${MONEY})`,
   'i');
 export const hasPriceText = value => typeof value === 'string' && PRICE_TEXT.test(value);
-export const MAKER_HOSTS = { Rolex: ['www.rolex.com'] };
+export const MAKER_HOSTS = { Omega: ['www.omegawatches.com'], Rolex: ['www.rolex.com'] };
 
 const fail = (id, field, reason) => { throw new Error(id + ' · ' + field + ' · ' + reason); };
 const calendar = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && (() => {

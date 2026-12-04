@@ -12,8 +12,16 @@ const MATCH = 'match';
 // Per-field results may be written as match or yes. Anything else, including blank, is not a match.
 const FIELD_OK = new Set(['match', 'yes']);
 const RESULT_COLUMN = /^(.+?)_(?:match|result|check|status|verdict)$/;
-const codeOf = url => /\/m([0-9a-z]+-\d{4})\/?$/i.exec(new URL(url).pathname)?.[1]?.toLowerCase() ?? null;
-export const idFor = url => 'rolex-m' + codeOf(url);
+// Rolex: the code is the official product code in the address (/m126710blnr-0003). Omega: the compact official reference at the end of the
+// address (…-31030425004001), which is the dotted reference without its dots. Any other host keeps the Rolex reading, as before.
+export const OMEGA_HOST = 'www.omegawatches.com';
+const hostOf = url => { try { return new URL(url).hostname; } catch { return ''; } };
+export const makerOf = url => hostOf(url) === OMEGA_HOST ? 'Omega' : 'Rolex';
+const codeOf = url => makerOf(url) === 'Omega'
+  ? /^\/en-us\/watch-omega-[a-z0-9-]+-(\d[0-9a-z]{9,19})\/?$/i.exec(new URL(url).pathname)?.[1]?.toLowerCase() ?? null
+  : /\/m([0-9a-z]+-\d{4})\/?$/i.exec(new URL(url).pathname)?.[1]?.toLowerCase() ?? null;
+export const idFor = url => (makerOf(url) === 'Omega' ? 'omega-' : 'rolex-m') + codeOf(url);
+const compact = text => String(text ?? '').toLowerCase().replace(/[^0-9a-z]/g, '');
 
 // Existing IDs and product codes, so a verified record never duplicates or overwrites one.
 export async function existing() {
@@ -49,7 +57,7 @@ function verdict(row) {
 // reviews: documented human reviews as { id, verdict, model_official, source_file, reviewed_on }. When supplied, a record needs an explicit
 // PASS row; UNSURE, FAIL, anything else and a missing review are all held. If the same watch has several rows, the last one wins, so a
 // later re-check replaces an earlier one. Left out only by the unit tests.
-export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], straps = [], reviews, today, allowFixture = false }) {
+export function ingest({ extracts, verification, known = { ids: new Set(), codes: new Map() }, previous = [], straps = [], reviews, today, allowFixture = false, maker = 'Rolex' }) {
   // The last review of a watch decides the verdict, the file and the date; a model the earlier reviewer read stays unless the later one gives its own.
   const reviewById = new Map();
   for (const review of reviews ?? []) {
@@ -91,6 +99,7 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     let id;
     try { id = idFor(url); } catch { reject('Unreadable maker address'); continue; }
     if (!codeOf(url)) { reject('Unreadable maker address'); continue; }
+    if (maker !== 'Rolex' && makerOf(url) !== maker) { reject('The official address is not a ' + maker + ' page'); continue; }
     if (seen.has(id)) { reject('Listed twice in the verification file'); continue; }
     seen.add(id);
     const problem = verdict(row);
@@ -99,7 +108,10 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     if (!source) { reject('No official extract row for this address'); continue; }
     if (known.ids.has(id)) { reject('ID already used by an existing record'); continue; }
     const reference = source.reference;
-    if (!reference || !codeOf(url).startsWith(reference.toLowerCase())) { reject('Reference does not match the maker address'); continue; }
+    // Rolex: the product code starts with the reference. Omega: the compact address code is the reference without its dots.
+    if (!reference || (maker === 'Omega' ? compact(reference) !== codeOf(url) : !codeOf(url).startsWith(reference.toLowerCase()))) {
+      reject('Reference does not match the maker address'); continue;
+    }
     if (row.collection && row.collection !== source.collection) { reject('Collection differs between the extract and the second pass'); continue; }
     const size = source.case_size_mm === '' ? undefined : Number(source.case_size_mm);
     // The model name is published only when the page shows it, or when the page prints only the collection name as the model.
@@ -117,8 +129,8 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     }
     if (source.model && !model) notes.push({ id, note: 'Model name left out: the page shows "' + row.model_page + '"' });
     const record = {
-      id, maker: 'Rolex', collection: source.collection, ...(model ? { model } : {}), reference,
-      product_code: 'M' + codeOf(url).toUpperCase(),
+      id, maker, collection: source.collection, ...(model ? { model } : {}), reference,
+      product_code: (maker === 'Omega' ? '' : 'M') + codeOf(url).toUpperCase(),
       ...Object.fromEntries(['dial', 'bezel', 'bracelet', 'metal'].filter(field => source[field]).map(field => [field, source[field]])),
       ...(size !== undefined ? { case_size_mm: size } : {}),
       ...(strapByUrl.has(url) ? { strap_text: strapByUrl.get(url) } : {}),
@@ -132,7 +144,7 @@ export function ingest({ extracts, verification, known = { ids: new Set(), codes
     accepted.set(id, record);
     if (strapByUrl.has(url)) usedStraps.add(url);
     // The internal record for the same watch stays as it is and stays internal.
-    const internal = known.codes.get(codeOf(url)) ?? known.open?.get(codeOf(url));
+    const internal = known.codes.get(codeOf(url)) ?? (maker === 'Rolex' ? known.open?.get(codeOf(url)) : undefined);
     if (internal) overlaps.push({ id, internal });
   }
   for (const [url, printed] of strapByUrl) {
@@ -150,19 +162,22 @@ export async function readExtracts(dir) {
   return rows;
 }
 
+// A printed model name read as one name. An Omega heading line, whose parts are separated by ' / ', is not a model name by itself.
+const modelOnly = text => text && !/ \/ /.test(text) ? text : '';
+
 // Reads one human review file. Accepts an id column or an official address, and a verdict or result column.
 export function readReviews(rows, sourceFile, reviewedOn) {
   return rows.map(row => {
     let id = row.id || '';
     if (!id) { try { id = idFor(row.source_url || row.url || ''); } catch { id = ''; } }
-    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || row.printed_model_verbatim || '').trim(), source_file: sourceFile, reviewed_on: reviewedOn };
+    return { id, verdict: (row.verdict || row.result || '').trim().toUpperCase(), model_official: (row.model_official || modelOnly(row.printed_model_verbatim)).trim(), source_file: sourceFile, reviewed_on: reviewedOn };
   });
 }
 
-export function reportText({ records, rejected, overlaps = [], notes = [], straps = 0, verificationRows, extractRows, source }) {
+export function reportText({ records, rejected, overlaps = [], notes = [], straps = 0, verificationRows, extractRows, source, maker = 'Rolex' }) {
   const counts = new Map();
   for (const record of records) counts.set(record.collection, (counts.get(record.collection) ?? 0) + 1);
-  return ['# Verified Rolex ingestion report', '',
+  return ['# Verified ' + maker + ' ingestion report', '',
     'Generated by `node _catalogue_preview/tools/ingest-verified.mjs` from `' + source + '`.',
     'Only rows whose second pass says match for every compared field become verified records. Existing internal records are never changed.', '',
     '| Measure | Count |', '| --- | ---: |',
@@ -182,9 +197,13 @@ export function reportText({ records, rejected, overlaps = [], notes = [], strap
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   // --review=<csv>@<YYYY-MM-DD> (repeatable) names each documented human review file and the day it was done.
+  // --maker=Omega selects Omega files and reading; without it everything is Rolex, exactly as before.
   const flags = process.argv.slice(2).filter(arg => arg.startsWith('--review='));
-  const [dir, file, out = join(root, 'verified', 'rolex.json'), report = join(root, 'reports', 'verified-rolex.md'),
-    rejects = join(root, 'reports', 'verified-rolex-rejected.csv')] = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
+  const maker = process.argv.slice(2).find(arg => arg.startsWith('--maker='))?.slice('--maker='.length) ?? 'Rolex';
+  if (!['Rolex', 'Omega'].includes(maker)) throw new Error('Expected --maker=Rolex or --maker=Omega');
+  const slug = maker.toLowerCase();
+  const [dir, file, out = join(root, 'verified', slug + '.json'), report = join(root, 'reports', 'verified-' + slug + '.md'),
+    rejects = join(root, 'reports', 'verified-' + slug + '-rejected.csv')] = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
   if (!dir || !file) throw new Error('Supply the extract folder and the verification CSV');
   if (!flags.length) throw new Error('Supply at least one documented human review: --review=<csv>@<YYYY-MM-DD>');
   const reviews = [];
@@ -201,10 +220,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try { previous = JSON.parse(await readFile(out, 'utf8')).records; } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
-  const result = ingest({ extracts, verification, known: await existing(), previous, straps, reviews, today });
+  const result = ingest({ extracts, verification, known: await existing(), previous, straps, reviews, today, maker });
   await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, JSON.stringify({ format: FORMAT, version: VERSION, maker: 'Rolex', records: result.records }, null, 2) + '\n');
-  await writeFile(report, reportText({ ...result, verificationRows: verification.length, extractRows: extracts.length, source: basename(file) }));
+  await writeFile(out, JSON.stringify({ format: FORMAT, version: VERSION, maker, records: result.records }, null, 2) + '\n');
+  await writeFile(report, reportText({ ...result, verificationRows: verification.length, extractRows: extracts.length, source: basename(file), maker }));
   await writeFile(rejects, ['line,source_url,reason', ...result.rejected.map(item => [item.line, item.source_url, item.reason].map(csvCell).join(','))].join('\n') + '\n');
   console.log(result.records.length + ' verified, ' + result.rejected.length + ' rejected or held');
 }
