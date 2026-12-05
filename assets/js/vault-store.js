@@ -59,13 +59,13 @@
     return entry;
   }
 
-  function record(value, allowLegacy) {
+  function record(value, allowLegacy, allowIncomplete = false) {
     object(value, watchKeys);
     if (typeof value.id !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(value.id)) throw Error(invalidBackup);
     const brand = text(value.brand, 'brand', 120);
     const model = text(value.model, 'model', 160);
     const legacyName = text(value.legacyName, 'earlier watch name', 120);
-    if (!model || (!brand && !(allowLegacy && legacyName && model === legacyName))) {
+    if (!allowIncomplete && (!model || (!brand && !(allowLegacy && legacyName && model === legacyName)))) {
       throw Error('Enter a brand and model for each watch.');
     }
     if (value.services !== undefined && !Array.isArray(value.services)) throw Error(invalidBackup);
@@ -115,13 +115,13 @@
     return '"' + content.replaceAll('"', '""') + '"';
   }
 
-  function toCSV(watches) {
+  function toCSV(watches, validate = records) {
     const dollars = value => value === null ? '' : (value / 100).toFixed(2);
     const rows = [['Watch ID', 'Brand', 'Model', 'Reference', 'Purchase date', 'Purchase price USD',
       'Personal estimate USD', 'Estimate date', 'Condition', 'Box and papers', 'Warranty expiration',
       'Last service date', 'Next service date', 'Service costs USD', 'Service events', 'Earlier expenses USD',
       'Original watch name', 'Personal notes']];
-    for (const w of records(watches)) {
+    for (const w of validate(watches)) {
       const history = w.services.map(s => [s.date, dollars(s.cost) + ' USD', s.description,
         s.nextDate ? 'Next service ' + s.nextDate : ''].filter(Boolean).join(' | ')).join('\n');
       rows.push([w.id, w.brand, w.model, w.reference, w.purchaseDate, dollars(w.purchase), dollars(w.valuation),
@@ -147,9 +147,12 @@
       let request;
       try { request = indexedDB.open(name + ':lock', 1); } catch { unavailable(); return; }
       request.onupgradeneeded = () => request.result.createObjectStore('gate');
+      let blocked = false;
       request.onerror = unavailable;
+      request.onblocked = () => { blocked = true; unavailable(); };
       request.onsuccess = () => {
         const db = request.result;
+        if (blocked) { db.close(); return; }
         db.onversionchange = () => db.close();
         let tx;
         try { tx = db.transaction('gate', 'readwrite'); } catch { db.close(); unavailable(); return; }
@@ -261,7 +264,7 @@
     };
   }
 
-  const api = Object.freeze({open, parseBackup, toJSON, toCSV, maxImportBytes});
+  const api = Object.freeze({open, parseBackup, toJSON, toCSV, maxImportBytes, locked, record});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalThis.VaultStore = api;
 })();

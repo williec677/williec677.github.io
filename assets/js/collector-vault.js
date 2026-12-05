@@ -1,3 +1,5 @@
+import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
+
 (() => {
   'use strict';
   const vault = document.querySelector('#vault');
@@ -5,14 +7,17 @@
   const form = byId('watch-entry');
   const service = byId('service-entry');
   const catalog = JSON.parse(byId('vault-catalog').textContent);
-  const db = VaultStore.open(vault.dataset.store);
+  const db = openCollection();
   const track = (name, values) => window.collectorEvent?.(name, values);
   const status = message => { byId('vault-status').textContent = message; };
   const textFields = ['brand','model','reference','purchaseDate','estimateDate','condition','boxPapers','warrantyDate','lastService','nextService','notes'];
   const moneyFields = ['purchase','valuation'];
   const controls = byId('watch-controls');
-  let snapshot, editing, editRevision, busy = false;
+  const originalLimits = new Map([...form.querySelectorAll('[maxlength]')].map(field => [field, field.maxLength]));
+  let snapshot, editing, editRevision, editValues, serviceRevision, busy = false;
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
+
+  const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(toVault) });
 
   function render() {
     VaultRegister.render(snapshot.watches, catalog, vault.dataset.base);
@@ -22,14 +27,17 @@
     select.replaceChildren(...snapshot.watches.map(w => new Option(label(w), w.id)));
     if (snapshot.watches.some(w => w.id === previous)) select.value = previous;
     service.hidden = !select.length;
-    form.hidden = false;
+    form.hidden = !!snapshot.error;
+    byId('export-json').disabled = byId('export-csv').disabled = byId('clear-vault').disabled = !!snapshot.error;
+    byId('import-apply').disabled = !!snapshot.error && !snapshot.canRecover;
     byId('backup-controls').hidden = false;
   }
 
   function reload() {
     try {
-      snapshot = db.load();
+      snapshot = project(db.load());
       render();
+      status(collectionNotice(snapshot));
     } catch (error) {
       status(error.message);
       form.hidden = service.hidden = byId('backup-controls').hidden = true;
@@ -37,8 +45,10 @@
   }
   function reset() {
     editing = null;
-    editRevision = null;
+    editRevision = editValues = null;
     form.reset();
+    for (const [field, limit] of originalLimits) field.maxLength = limit;
+    form.elements.brand.required = form.elements.model.required = true;
     byId('entry-title').textContent = 'Add a watch';
   }
   function fail(error) {
@@ -50,26 +60,33 @@
     if (busy) return;
     busy = true;
     try {
-      snapshot = await change();
+      snapshot = project(await change());
       complete?.();
       render();
-      status(snapshot.warning || message);
+      status([message, collectionNotice(snapshot)].filter(Boolean).join(' '));
       if (event) track(event, params);
     } catch (error) {
       reload();
       fail(error);
     } finally { busy = false; }
   }
-  function cents(field) {
-    return field.value === '' ? null : Math.round(field.valueAsNumber * 100);
+  function saveWatch(watch, revision) {
+    const original = snapshot.shared.find(item => item.id === watch.id);
+    const edited = vaultEdit(watch, original);
+    return watch.id ? db.update(edited, revision) : db.add(edited, revision);
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
     const watch = {...editing};
-    for (const key of textFields) watch[key] = form.elements[key].value.trim();
-    for (const key of moneyFields) watch[key] = cents(form.elements[key]);
+    for (const key of textFields) {
+      const value = form.elements[key].value;
+      if (value !== editValues?.[key]) watch[key] = value;
+    }
+    try {
+      for (const key of moneyFields) watch[key] = dollarsToCents(form.elements[key].value);
+    } catch (error) { fail(error); return; }
     const revision = editing ? editRevision : snapshot.revision;
-    commit(() => db.save(watch, revision), 'Watch saved in this browser.', editing ? 'vault_watch_edit' : 'vault_watch_add',
+    commit(() => saveWatch(watch, revision), 'Watch saved in this browser.', editing ? 'vault_watch_edit' : 'vault_watch_add',
       {feature_location: 'watch_form'}, reset);
   });
   byId('cancel-edit').addEventListener('click', () => { reset(); form.elements.brand.focus(); });
@@ -82,8 +99,16 @@
       case 'edit':
         editing = watch;
         editRevision = snapshot.revision;
-        for (const key of textFields) form.elements[key].value = watch[key] || '';
-        for (const key of moneyFields) form.elements[key].value = watch[key] == null ? '' : (watch[key] / 100).toFixed(2);
+        form.elements.brand.required = form.elements.model.required = false;
+        const box = form.elements.boxPapers;
+        if (![...box.options].some(option => option.value === watch.boxPapers)) box.add(new Option(watch.boxPapers));
+        editValues = {};
+        for (const key of textFields) {
+          form.elements[key].value = watch[key] || '';
+          editValues[key] = form.elements[key].value;
+        }
+        for (const [field, limit] of originalLimits) field.maxLength = Math.max(limit, field.value.length);
+        for (const key of moneyFields) form.elements[key].value = moneyInput(watch[key]);
         byId('entry-title').textContent = 'Edit watch';
         form.elements.brand.focus();
         break;
@@ -107,23 +132,23 @@
     }
   });
   document.querySelector('[href="#manage"]').addEventListener('click', () => { reset(); });
+  service.addEventListener('input', () => { serviceRevision ??= snapshot.revision; });
+  service.elements.watchId.addEventListener('change', () => { serviceRevision = snapshot.revision; });
   service.addEventListener('submit', event => {
     event.preventDefault();
     const fields = service.elements;
     const watch = snapshot.watches.find(w => w.id === fields.watchId.value);
     if (!watch) return;
-    if (!watch.brand && watch.legacyName) {
-      status('Edit the earlier watch to add its brand before recording service.');
-      return;
-    }
-    const entry = {date:fields.date.value, cost:cents(fields.cost), description:fields.description.value.trim(), nextDate:fields.nextDate.value};
+    let cost;
+    try { cost = dollarsToCents(fields.cost.value); } catch (error) { fail(error); return; }
+    const entry = {date:fields.date.value, cost, description:fields.description.value.trim(), nextDate:fields.nextDate.value};
     const changed = {...watch, services:[...watch.services, entry]};
     if (!changed.lastService || entry.date >= changed.lastService) {
       changed.lastService = entry.date;
       if (entry.nextDate) changed.nextService = entry.nextDate;
     }
-    commit(() => db.save(changed, snapshot.revision), 'Service recorded.', 'vault_service_add',
-      {feature_location:'service_form'}, () => service.reset());
+    commit(() => saveWatch(changed, serviceRevision ?? snapshot.revision), 'Service recorded.', 'vault_service_add',
+      {feature_location:'service_form'}, () => { service.reset(); serviceRevision = null; });
   });
   controls.addEventListener('input', () => VaultRegister.filter(snapshot.watches, catalog, vault.dataset.base));
   byId('reset-filters').addEventListener('click', () => {
@@ -131,10 +156,11 @@
     controls.querySelectorAll('select').forEach(el => { el.selectedIndex = 0; });
     VaultRegister.filter(snapshot.watches, catalog, vault.dataset.base);
   });
-  function download(format) {
+  async function download(format) {
     try {
-      const records = db.load().watches;
-      const content = format === 'json' ? VaultStore.toJSON(records) : VaultStore.toCSV(records);
+      const state = db.load();
+      if (state.error) throw Error(state.error);
+      const content = format === 'json' ? backupText(state, today()) : vaultCSV(state);
       const data = new Blob([content], {type:format === 'json' ? 'application/json' : 'text/csv;charset=utf-8'});
       const url = URL.createObjectURL(data);
       const a = document.createElement('a');
@@ -144,7 +170,12 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      status('Your export is ready to download.');
+      let message = 'Your export is ready to download.';
+      if (format === 'json') {
+        try { snapshot = project(await db.markBackedUp(state.revision)); }
+        catch { message += ' The reminder could not be updated.'; }
+      }
+      status([message, collectionNotice(snapshot)].filter(Boolean).join(' '));
       track('vault_export', {export_format:format});
     } catch (error) { fail(error); }
   }
@@ -154,12 +185,12 @@
     const file = byId('import-file').files[0];
     if (!file) { status('Choose a JSON backup first.'); return; }
     const revision = snapshot.revision;
+    const mode = byId('import-mode').value;
     try {
-      if (file.size > VaultStore.maxImportBytes) throw Error('Choose a JSON backup of 16 MiB or less.');
-      const records = VaultStore.parseBackup(await file.text());
-      const mode = byId('import-mode').value;
+      if (file.size > MAX_FILE) throw Error('Choose a JSON backup of 16 MiB or less.');
+      const records = parseBackup(await file.text());
       if (mode === 'replace' && !confirm('Replace all watches in this browser with this backup?')) return;
-      await commit(() => db.import(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
+      await commit(() => db.restore(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
         () => { reset(); byId('import-file').value = ''; });
     } catch (error) { fail(error); }
   });
@@ -169,9 +200,12 @@
     }
   });
   window.addEventListener('storage', event => {
-    if (!db.ownsKey(event.key)) return;
+    if (!ownsKey(event.key)) return;
+    const previous = snapshot?.revision;
     reload();
-    status('The collection changed in another tab. Reopen any active edit before saving.');
+    if (snapshot && !snapshot.error && previous !== snapshot.revision) {
+      status(['The collection changed in another tab. Reopen any active edit before saving.', collectionNotice(snapshot)].filter(Boolean).join(' '));
+    }
   });
   byId('vault-charts').addEventListener('vaultchartview', e => track('vault_chart_view', {chart_type:e.detail.chart_type}));
   reload();

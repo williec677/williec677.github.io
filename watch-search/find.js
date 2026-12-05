@@ -1,3 +1,8 @@
+import { has, openCollection, ownsKey } from './collection-store.js';
+
+const store = openCollection();
+const cards = new Map();
+
 // Find a Watch: searches only records verified against the maker's own website. Nothing typed here is sent anywhere.
 const NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection.";
 const REPORT = '/privacy/#changes-and-contact';
@@ -72,19 +77,23 @@ function card(record) {
   link.rel = 'noopener noreferrer';
   source.append(link);
   const item = { catalogue_id: record.id, brand: record.maker, model: record.model || record.collection, reference: record.reference, era: 'modern', source: 'catalogue' };
-  const add = button('Add to My Collection', () => use('addPanel', li, item, add));
+  const add = button('Add to My Collection', () => use('addPanel', li, item));
+  const view = button('In My Collection ✓ (View)', () => use('showCollection'));
+  const again = button('Add another', () => use('addPanel', li, item), 'quiet');
   const report = make('a', 'Report an Error', 'find-report');
   report.href = REPORT;
   const actions = make('div', undefined, 'vault-actions');
-  actions.append(add);
+  actions.append(add, view, again);
   li.append(facts, source, actions, report);
-  return { li, add, item };
+  cards.set(item.catalogue_id, { add, view, again });
+  return li;
 }
 
 function notFound(text) {
   status.textContent = NOT_FOUND;
   const li = make('li', undefined, 'find-card');
   li.append(button('Add it by hand', () => use('manualPanel', undefined, undefined, { brand: brand.value, model: text.trim() }), 'primary'));
+  cards.clear();
   results.replaceChildren(li);
 }
 
@@ -98,13 +107,9 @@ async function run(event) {
   try { found = search(await recordsFor(brand.value), text); } catch { status.textContent = 'The watch list could not load. Please try again.'; return; }
   if (!found.length) return notFound(text);
   status.textContent = found.length === 1 ? 'We found 1 watch.' : 'We found ' + found.length + ' watches.';
-  let saved = [];
-  try { saved = JSON.parse(localStorage['mrtictoctalk:my-collection'] ?? 'null')?.watches ?? []; } catch {}
-  results.replaceChildren(...found.slice(0, 50).map(record => {
-    const { li, add, item } = card(record);
-    if (saved.some(watch => watch.catalogue_id === record.id)) use('markSaved', add, item, li);
-    return li;
-  }));
+  cards.clear();
+  results.replaceChildren(...found.slice(0, 50).map(card));
+  collectionChanged();
   if (found.length > 50) results.append(make('li', 'Showing the first 50. Type more of the name or number to narrow it down.', 'hint'));
 }
 
@@ -117,9 +122,26 @@ async function start() {
   byId('search').addEventListener('submit', run);
   byId('mine').onclick = () => use('showCollection');
   byId('by-hand').onclick = () => use('manualPanel', undefined, undefined, { brand: brand.value });
-  let count = 0;
-  try { count = (JSON.parse(localStorage['mrtictoctalk:my-collection'] ?? localStorage['mrtictoctalk:/collector-vault/:v2'] ?? 'null')?.watches ?? []).length; } catch {}
-  byId('mine').textContent = 'My Collection (' + count + ')';
-  if (count) use('setCount');
+  collectionChanged();
+  document.addEventListener('collectionchange', () => {
+    collectionChanged();
+    if (!byId('vault').hidden) use('refreshCollection');
+  });
+  window.addEventListener('storage', event => {
+    if (!ownsKey(event.key)) return;
+    collectionChanged();
+    if (!byId('vault').hidden) use('refreshCollection');
+  });
+}
+
+function collectionChanged() {
+  let state;
+  try { state = store.load(); } catch {}
+  byId('mine').textContent = !state || state.error ? 'My Collection' : 'My Collection (' + state.watches.length + ')';
+  for (const [id, { add, view, again }] of cards) {
+    const inCollection = state && has(state, id);
+    add.hidden = !!inCollection;
+    view.hidden = again.hidden = !inCollection;
+  }
 }
 if (typeof document !== 'undefined' && byId('search')) start();

@@ -45,3 +45,6 @@
 .find .vault-watch { width: 100%; min-height: 56px; text-align: left; overflow-wrap: anywhere; }
 .find .vault-mine { margin: 0; color: var(--muted); }
 #vault h2 { margin-top: 2rem; }
+
+.find-card a { min-inline-size: 48px; }
+.find .vault-form summary { min-inline-size: 48px; }

@@ -11,7 +11,13 @@ import { checkProduction, PUBLIC_STATIC } from './tools/check-production.mjs';
 import { FORMAT, VERSION } from './verified.mjs';
 
 const WORKFLOW = '.github/workflows/pr-checks.yml';
-const workflow = '      - name: Check catalogue fixtures and payload sizes\n        run: node a\n      - name: Compare and check\n        run: python b\n';
+const checkoutBaseline = [
+  '      - name: Check out the base branch',
+  '        with:',
+  '          ref: ${{ github.event.pull_request.base.sha }}',
+  ''
+].join('\n');
+const workflow = checkoutBaseline + '      - name: Check catalogue fixtures and payload sizes\n        run: node a\n      - name: Compare and check\n        run: python b\n';
 const NAV = '<a href="/watch-search/">Find a Watch</a>\n';
 const verified = (id, over = {}, status = 'verified') => ({
   id, maker: 'Rolex', collection: 'Submariner', model: 'Submariner', reference: id.split('-')[1].replace('m', '').slice(0, 6), product_code: id.split('-')[1].toUpperCase() + '-0001',
@@ -34,6 +40,12 @@ const baseSite = {
   'index.html': html('Home'),
   'about/index.html': html('About'),
   'news/a-post/index.html': html('A post'),
+  'reviews/index.html': html('Reviews'),
+  'guides/index.html': html('Guides'),
+  'market-intelligence/index.html': html('Market Intelligence'),
+  'collector-vault-commercial/index.html': html('Commercial Vault'),
+  'assets/js/market-explorer.js': 'console.log(1)\n',
+  'assets/css/collector-products.css': 'body{}\n',
   'collector-vault/index.html': html('Vault'),
   'collector-vault/app.js': 'console.log(1)\n',
   'assets/site.css': 'body{}\n',
@@ -55,6 +67,7 @@ async function scenario({ head = async () => {}, site = async () => {}, source =
   await mkdir(repo, { recursive: true });
   git('init', '-q', '-b', 'main');
   await put(repo, WORKFLOW, workflow);
+  await put(repo, '_layouts/default.html', 'Original layout\n');
   await put(repo, 'about.md', 'About\n');
   await put(repo, '_catalogue_preview/verified/rolex.json', sourceFile(RECORDS));
   await put(repo, '_catalogue_preview/notes.md', 'Notes\n');
@@ -231,4 +244,85 @@ test('an unverified, non-maker or priced source record stops the check, even for
 test('the one-release allowance is gone: a nav or watch-search change in a catalogue pull request is refused', async () => {
   await fails({ head: async (repo, write) => { await write(repo, '_includes/primary-nav.html', NAV); await catalogueEdit(repo, write); } }, /Unexpected branch change _includes\/primary-nav\.html/);
   await fails({ head: async (repo, write) => { await write(repo, '_includes/primary-nav.html', NAV); await write(repo, 'watch-search/find.css', 'x\n'); } }, /Unexpected branch change _includes\/primary-nav\.html/);
+});
+
+test('the two collection interfaces can change together with unchanged verified data', async () => {
+  const head = async (repo, write) => {
+    await write(repo, 'watch-search/collection-store.js', 'shared storage');
+    await write(repo, 'collector-vault/index.html', 'uses the shared storage');
+  };
+  await passes({ head, site: (root, write) => write(root, 'collector-vault/index.html', html('Shared Vault')) }, { catalogue: false });
+  await fails({ head, site: (root, write) => write(root, 'news/a-post/index.html', html('Changed post')) }, /a-post.*changed/);
+  await fails({ head: async (repo, write) => { await head(repo, write); await catalogueEdit(repo, write); } }, /Unexpected branch change collector-vault/);
+});
+
+const collectionChange = async (repo, write) => {
+  await write(repo, 'watch-search/collection-store.js', 'shared storage');
+  await write(repo, 'collector-vault/index.html', 'uses shared storage');
+};
+
+test('collection integration requires identical catalogue bytes, even for equivalent JSON', async () => {
+  await fails({ head: collectionChange, site: (root, write) =>
+    write(root, 'watch-search/data/index.json', JSON.stringify(outputsFor(RECORDS)[0].object, null, 2)) },
+  /watch-search\/data\/index.json changed/);
+});
+
+test('collection exception refuses unrelated sources and any unrelated output additions, edits or deletions', async () => {
+  for (const path of ['_posts/unrelated.md', 'market-intelligence/index.html', 'collector-vault-commercial/index.html',
+    'assets/css/collector-products.css', '_includes/primary-nav.html', '.github/workflows/pages.yml']) {
+    await fails({ head: async (repo, write) => {
+      await collectionChange(repo, write);
+      await write(repo, path, 'unrelated');
+    } }, /Unexpected branch change/);
+  }
+  for (const path of ['news/a-post/index.html', 'reviews/index.html', 'guides/index.html',
+    'market-intelligence/index.html', 'collector-vault-commercial/index.html', 'assets/js/market-explorer.js',
+    'assets/css/collector-products.css', 'feed.xml']) {
+    await fails({ head: collectionChange, site: (root, write) => write(root, path, html('changed')) }, /changed/);
+  }
+  await fails({ head: collectionChange, site: (root, write) => write(root, 'extra/index.html', html('extra')) }, /inventory changed/);
+  await fails({ head: collectionChange, site: root => rm(join(root, 'reviews'), { recursive: true }) }, /inventory changed/);
+});
+
+test('collection integration still blocks route disappearance, unverified data, prices, and preview assets', async () => {
+  await fails({ head: collectionChange, site: root => rm(join(root, 'watch-search'), { recursive: true }) }, /must stay live/);
+  await fails({ head: collectionChange, sourceEdit: true, source: [verified(RECORDS[0].id, {}, 'unverified'), RECORDS[1]] }, /verified/i);
+  await fails({ head: collectionChange, site: (root, write) => write(root, 'watch-search/find.js', '// MSRP $100') }, /price|internal wording/);
+  await fails({ head: collectionChange, site: (root, write) => write(root, 'watch-search/find.js', '// /_preview/catalogue/') }, /preview/i);
+  await fails({ head: collectionChange, site: (root, write) => write(root, '_preview/private.json', '[]') }, /Preview folders/);
+});
+
+test('collection integration rejects workflow edits, shared layout edits, and unscoped new CSS', async () => {
+  await fails({ head: async (repo, write) => {
+    await collectionChange(repo, write);
+    await write(repo, WORKFLOW, workflow.replace('python b', 'echo bypass'));
+  } }, /workflow may not change/);
+  await fails({ head: async (repo, write) => {
+    await collectionChange(repo, write);
+    await write(repo, WORKFLOW, workflow.replace('node a', 'echo bypass'));
+  } }, /Unexpected branch change.*pr-checks/);
+  await fails({ head: async (repo, write) => {
+    await collectionChange(repo, write);
+    await write(repo, '_layouts/default.html', 'new global layout');
+  } }, /Unexpected shared layout change/);
+  await fails({ head: collectionChange, site: (root, write) => write(root, 'assets/css/vault-collection.css', '.page-vault p, body {display:none}') },
+  /CSS must be scoped/);
+});
+
+
+test('the only allowed workflow change pairs the baseline with the actual tested merge parent', async () => {
+  const exact = [
+    '      - name: Resolve the baseline of the checked-out merge result',
+    '        id: baseline',
+    '        run: |',
+    "          sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')",
+    '          echo "sha=$sha" >> "$GITHUB_OUTPUT"',
+    checkoutBaseline.replace('github.event.pull_request.base.sha', 'steps.baseline.outputs.sha')
+  ].join('\n');
+  const change = value => async (repo, write) => {
+    await collectionChange(repo, write);
+    await write(repo, WORKFLOW, value + workflow.slice(checkoutBaseline.length));
+  };
+  await passes({ head: change(exact) }, { catalogue: false });
+  await fails({ head: change(exact.replace('HEAD^1', 'HEAD^2')) }, /workflow may not change/);
 });
