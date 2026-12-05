@@ -52,24 +52,34 @@ def file_data(value):
     return {'name': 'collection.json', 'mimeType': 'application/json', 'buffer': buffer}
 
 
+def prepare_replacement(page, confirmed):
+    page.evaluate('answer => { window.restorePrompt = null; window.confirm = message => {'
+                  ' window.restorePrompt = message; return answer; }; }', confirmed)
+
+
+def expect_replacement(page):
+    page.wait_for_function('window.restorePrompt?.includes("Replace all watches")')
+    page.evaluate('delete window.confirm; delete window.restorePrompt;')
+
+
 def import_find(find, value, replace=False, confirmed=True):
     if replace:
-        find.evaluate('answer => { window.restorePrompt = null; window.confirm = message => {'
-                      ' window.restorePrompt = message; return answer; }; }', confirmed)
+        prepare_replacement(find, confirmed)
     with find.expect_file_chooser() as chooser:
         find.get_by_role('button', name='Restore from a backup' if replace else 'Merge from a backup').click()
     chooser.value.set_files(file_data(value))
     if replace:
-        find.wait_for_function('window.restorePrompt?.includes("Replace all watches")')
-        find.evaluate('delete window.confirm; delete window.restorePrompt;')
+        expect_replacement(find)
 
 
 def import_vault(vault, value, replace=False, confirmed=True):
     vault.locator('#import-mode').select_option('replace' if replace else 'merge')
     vault.locator('#import-file').set_input_files(file_data(value))
     if replace:
-        support.confirm_next(vault, confirmed)
+        prepare_replacement(vault, confirmed)
     vault.locator('#import-apply').click()
+    if replace:
+        expect_replacement(vault)
 
 
 def measure(page, width, controls, body):
@@ -271,6 +281,8 @@ def failure_paths(browser, root):
     page.locator('#vault [name=model]').fill('Uncommitted')
     page.locator('#vault').get_by_role('button', name='Save', exact=True).click()
     expect(page.locator('#vault .vault-status')).to_contain_text('was not saved')
+    expect(page.locator('#vault [name=model]')).to_have_value('Uncommitted')
+    expect(page.locator('#vault').get_by_role('button', name='Save', exact=True)).to_be_enabled()
     page.locator('#mine').click()
     page.locator('#vault').get_by_role('button', name=re.compile('Earlier Vault')).click()
     page.locator('#vault').get_by_role('button', name='Edit', exact=True).click()
@@ -285,6 +297,141 @@ def failure_paths(browser, root):
     assert saved_keys(page) == before
     assert not site.errors, site.errors
     print('PASS corrupt legacy recovery and visible failed add, edit and delete without data loss', flush=True)
+    context.close()
+
+
+def restoration_paths(browser, root):
+    context = browser.new_context()
+    site = support.LocalBuild(root)
+    site.attach(context)
+    vault, find = context.new_page(), context.new_page()
+    seed(vault)
+    vault.goto(VAULT)
+    find.goto(FIND)
+    find.locator('#mine').click()
+    vstatus = vault.locator('#vault-status')
+    fstatus = find.locator('#vault .vault-status')
+    entry = vault.locator('#watch-entry')
+    save = entry.locator('button[type=submit]')
+    notes = entry.locator('[name=notes]')
+    restore = vault.locator('#import-apply')
+    before = saved_keys(vault)
+
+    quota = '''() => {
+      window.write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith('mrtictoctalk:collection:v1')) throw new DOMException('Private exception', 'QuotaExceededError');
+        window.write.call(this, key, value);
+      };
+    }'''
+    for page in (vault, find):
+        page.evaluate(quota)
+    with find.expect_download():
+        find.get_by_role('button', name='Download a backup').click()
+    expect(fstatus).to_contain_text('reminder could not be updated')
+    expect(find.locator('#vault .vault-note')).to_be_visible()
+
+    entry.locator('[name=brand]').fill('Independent')
+    entry.locator('[name=model]').fill('Unsaved watch')
+    notes.fill(PRIVATE)
+    save.click()
+    expect(vstatus).to_contain_text('Your change was not saved')
+    expect(notes).to_have_value(PRIVATE)
+    expect(save).to_be_enabled()
+    record = vault.locator('[data-id=old-vault]')
+    record.get_by_role('button', name='Edit watch').click()
+    notes.fill('Unsaved edit')
+    save.click()
+    expect(vstatus).to_contain_text('free up browser space')
+    expect(notes).to_have_value('Unsaved edit')
+    for control in (record.get_by_role('button', name='Delete watch'), vault.locator('#clear-vault')):
+        support.confirm_next(vault, True)
+        control.click()
+        expect(vstatus).to_contain_text('Your change was not saved')
+        expect(control).to_be_enabled()
+    import_vault(vault, OLD_VAULT, replace=True)
+    expect(vstatus).to_contain_text('Your change was not saved')
+    expect(restore).to_be_enabled()
+    expect(notes).to_have_value('Unsaved edit')
+    import_find(find, OLD_FIND, replace=True)
+    expect(fstatus).to_contain_text('Your change was not saved')
+    expect(find.get_by_role('button', name='Restore from a backup')).to_be_enabled()
+    assert saved_keys(vault) == before
+
+    for page in (vault, find):
+        page.evaluate('() => { Storage.prototype.setItem = window.write; }')
+    vault.locator('#cancel-edit').click()
+    entry.locator('[name=brand]').fill('Independent')
+    entry.locator('[name=model]').fill('One double-click save')
+    save.evaluate('(button) => { button.click(); button.click(); }')
+    assert_count(find, vault, 3)
+    assert sum(w['model'] == 'One double-click save' for w in json.loads(saved_keys(vault)[0])['watches']) == 1
+
+    # Hold file reading open so a second restore click and an edit can race with it.
+    vault.evaluate('''() => {
+      window.confirm = () => { window.prompts = (window.prompts || 0) + 1; return true; };
+      const read = File.prototype.text;
+      File.prototype.text = function () {
+        return new Promise(resolve => { window.resumeRestore = () => resolve(read.call(this)); });
+      };
+    }''')
+    vault.locator('#import-mode').select_option('replace')
+    vault.locator('#import-file').set_input_files(file_data([]))
+    restore.evaluate('(button) => { button.click(); button.click(); }')
+    expect(restore).to_be_disabled()
+    vault.wait_for_function('typeof window.resumeRestore === "function"')
+    find.locator('#vault').get_by_role('button', name=re.compile('Earlier Find')).click()
+    find.get_by_role('button', name='Edit', exact=True).click()
+    find.locator('#vault [name=notes]').fill('Newer edit during restore')
+    find.get_by_role('button', name='Save changes').click()
+    expect(fstatus).to_contain_text('Changes saved')
+    vault.evaluate('window.resumeRestore()')
+    expect(vstatus).to_contain_text('changed in another tab')
+    expect(restore).to_be_enabled()
+    assert vault.evaluate('window.prompts') == 1
+    assert 'Newer edit during restore' in saved_keys(vault)[0]
+    assert_count(find, vault, 3)
+
+    # A draft for a deleted watch must never attach to the first remaining watch.
+    service = vault.locator('#service-entry')
+    service.locator('[name=watchId]').select_option('old-vault')
+    service.locator('[name=description]').fill('Unsaved service draft')
+    service.locator('[name=date]').fill('2025-01-01')
+    service.locator('[name=cost]').fill('20')
+    import_find(find, OLD_FIND, replace=True)
+    assert_count(find, vault, 1)
+    persisted = saved_keys(vault)
+    service.locator('button[type=submit]').click()
+    expect(vstatus).to_contain_text('watch was removed')
+    expect(service.locator('[name=description]')).to_have_value('Unsaved service draft')
+    assert saved_keys(vault) == persisted
+
+    # Exercise explicit recovery from a damaged shared key through each interface.
+    for page, restore_backup, status, success in [
+        (find, import_find, fstatus, 'Collection restored'),
+        (vault, import_vault, vstatus, 'Backup imported'),
+    ]:
+        page.evaluate('key => localStorage.setItem(key, "{damaged")', KEY)
+        page.reload()
+        if page == find:
+            page.locator('#mine').click()
+        expect(status).to_contain_text('original data is preserved')
+        restore_backup(page, OLD_VAULT, replace=True, confirmed=False)
+        assert saved_keys(page)[0] == '{damaged'
+        restore_backup(page, OLD_VAULT, replace=True)
+        expect(status).to_contain_text(success)
+        recovered = json.loads(saved_keys(page)[0])
+        assert recovered['held'] == [{'key': KEY, 'raw': '{damaged'}]
+        assert [w['id'] for w in recovered['watches']] == ['old-vault']
+        assert saved_keys(page)[1:] == before[1:]
+
+    import_vault(vault, [], replace=True)
+    expect(vstatus).to_contain_text('Backup imported')
+    assert_count(find, vault, 0)
+    assert json.loads(saved_keys(vault)[0])['held']
+    assert PRIVATE not in str(site.requests + site.events)
+    assert not site.errors, site.errors
+    print('PASS quota failures and draft retry, double clicks, stale restore, service target, and damaged and empty replacement', flush=True)
     context.close()
 
 
@@ -329,6 +476,7 @@ def main():
 
         browser = playwright.chromium.launch(**args)
         failure_paths(browser, root)
+        restoration_paths(browser, root)
         browser.close()
 
 

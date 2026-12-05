@@ -329,15 +329,16 @@ export function showCollection(host = document.getElementById('vault'), brands =
     showCollection(host, brands, note);
   };
   let snapshot;
+  let importing = false;
   const reminder = make('p', REMINDER, 'vault-note');
   const refresh = (state, note = '') => {
     setCount(state);
     snapshot = state;
     reminder.hidden = !needsBackup(state);
     status.textContent = [note, collectionNotice(state)].filter(Boolean).join(' ');
+    tools.hidden = false;
     add.hidden = downloadButton.disabled = !!state.error;
-    mergeButton.disabled = !!state.error;
-    replaceButton.disabled = !!state.error && !state.canRecover;
+    updateImportButtons();
     if (state.error) { body.replaceChildren(); return; }
     if (!state.watches.length) {
       body.replaceChildren(make('p', 'You have no watches saved yet. Tap Add a Watch to save your first one.', 'vault-title'));
@@ -366,22 +367,26 @@ export function showCollection(host = document.getElementById('vault'), brands =
   Object.assign(file, { type: 'file', accept: '.json,application/json', hidden: true });
   let pending;
   const choose = mode => {
+    if (importing) return;
     pending = { mode, revision: snapshot.revision };
     file.click();
   };
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     file.value = '';
-    if (!chosen) return;
+    if (!chosen || !pending || importing) return;
     const { mode, revision } = pending;
+    pending = undefined;
     if (chosen.size > MAX_FILE) { status.textContent = 'Choose a backup file of 16 MB or less.'; return; }
+    importing = mergeButton.disabled = replaceButton.disabled = true;
     try {
-      const incoming = parseBackup(await chosen.text());
+      const incoming = parseBackup(await chosen.text().catch(() => ''));
       if (mode === 'replace' && !window.confirm('Replace all watches in this browser with this backup?')) return;
       const state = await store.restore(incoming, mode, revision);
       document.dispatchEvent(new Event('collectionchange'));
       refresh(state, mode === 'replace' ? 'Collection restored.' : 'Backup merged into your collection.');
     } catch (error) { status.textContent = error.message; }
+    finally { importing = false; updateImportButtons(); }
   });
   const downloadButton = button('Download a backup', async () => {
     try {
@@ -391,13 +396,17 @@ export function showCollection(host = document.getElementById('vault'), brands =
   }, 'quiet');
   const mergeButton = button('Merge from a backup', () => choose('merge'), 'quiet');
   const replaceButton = button('Restore from a backup', () => choose('replace'), 'quiet');
+  const updateImportButtons = () => {
+    mergeButton.disabled = importing || !!snapshot.error;
+    replaceButton.disabled = importing;
+  };
   const tools = make('div', undefined, 'vault-actions');
   tools.append(downloadButton, mergeButton, replaceButton, file);
   host.replaceChildren(heading, add, status, body, reminder, tools);
   const reload = (note = '') => {
     try {
       const latest = store.load();
-      if (snapshot?.revision !== latest.revision || snapshot?.backed_up_on !== latest.backed_up_on) refresh(latest, note);
+      if (tools.hidden || snapshot?.revision !== latest.revision || snapshot?.backed_up_on !== latest.backed_up_on) refresh(latest, note);
     }
     catch (error) { status.textContent = error.message; tools.hidden = add.hidden = true; }
   };

@@ -213,6 +213,7 @@ const vaultPrefix = VAULT_KEY.replace(/v2$/, 'v1:');
 export const ownsKey = key => key === null || [KEY, VAULT_KEY, FIND_KEY, BACKUP_KEY].includes(key) || key?.startsWith(vaultPrefix);
 const unreadable = 'Saved collection data could not be read. The original data is preserved. Restore a valid backup or recover the original data before editing.';
 const unavailable = 'Browser storage is unavailable. Allow site storage and try again.';
+const writeBlocked = 'Your change was not saved. Allow site storage or free up browser space, then try again.';
 const stale = 'The collection changed in another tab. Reopen the collection or edit and try again.';
 
 export function parseBackup(raw) {
@@ -296,18 +297,19 @@ export function openCollection(storage) {
       if (real(receipt) && receipt > state.backed_up_on) state.backed_up_on = receipt;
       return { ...state, revision };
     } catch {
-      return { ...empty(), revision, error: unreadable, canRecover: raw === null };
+      const held = raw === null ? [] : [{ key: KEY, raw }];
+      return { ...empty(), held, revision, error: unreadable };
     }
   }
   function write(expected, change, recover = false) {
     return Vault.locked(KEY, () => {
       const current = load();
       if (current.revision !== expected) fail(stale);
-      if (current.error && !(recover && current.canRecover)) fail(current.error);
+      if (current.error && !recover) fail(current.error);
       const validated = readPayload({ ...change(current), format: UNIFIED_FORMAT, version: VERSION });
       const payload = encode({ ...validated, format: UNIFIED_FORMAT, version: VERSION, revision: newId() });
       try { browserStorage().setItem(KEY, payload); }
-      catch { fail('Browser storage is full or blocked. Your change was not saved.'); }
+      catch { fail(writeBlocked); }
       return { ...validated, revision: payload };
     });
   }

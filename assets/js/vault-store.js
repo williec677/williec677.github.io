@@ -141,9 +141,18 @@
   // An exclusive IndexedDB transaction provides the write gate in browsers without Web Locks.
   // No collection record is written to IndexedDB.
   function locked(name, write) {
-    if (globalThis.navigator?.locks) return navigator.locks.request(name, write);
+    const blockedMessage = 'Browser storage is unavailable. Allow site storage and try again.';
+    if (globalThis.navigator?.locks) {
+      // Keep validation errors from the write and translate lock acquisition errors.
+      let acquired = false;
+      const request = async () => navigator.locks.request(name, () => {
+        acquired = true;
+        return write();
+      });
+      return request().catch(error => { throw acquired ? error : Error(blockedMessage); });
+    }
     return new Promise((resolve, reject) => {
-      const unavailable = () => reject(Error('This browser cannot safely coordinate Vault writes. Check site storage permissions.'));
+      const unavailable = () => reject(Error(blockedMessage));
       let request;
       try { request = indexedDB.open(name + ':lock', 1); } catch { unavailable(); return; }
       request.onupgradeneeded = () => request.result.createObjectStore('gate');

@@ -13,8 +13,10 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   const textFields = ['brand','model','reference','purchaseDate','estimateDate','condition','boxPapers','warrantyDate','lastService','nextService','notes'];
   const moneyFields = ['purchase','valuation'];
   const controls = byId('watch-controls');
+  const importButton = byId('import-apply');
+  const importFile = byId('import-file');
   const originalLimits = new Map([...form.querySelectorAll('[maxlength]')].map(field => [field, field.maxLength]));
-  let snapshot, editing, editRevision, editValues, serviceRevision, busy = false;
+  let snapshot, editing, editRevision, editValues, serviceRevision, busy = false, importing = false;
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
   const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(toVault) });
@@ -25,11 +27,14 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     const select = service.elements.watchId;
     const previous = select.value;
     select.replaceChildren(...snapshot.watches.map(w => new Option(label(w), w.id)));
-    if (snapshot.watches.some(w => w.id === previous)) select.value = previous;
+    if (serviceRevision && previous && !snapshot.watches.some(w => w.id === previous)) {
+      select.prepend(new Option('Watch no longer in the collection', previous));
+    }
+    if ([...select.options].some(option => option.value === previous)) select.value = previous;
     service.hidden = !select.length;
     form.hidden = !!snapshot.error;
     byId('export-json').disabled = byId('export-csv').disabled = byId('clear-vault').disabled = !!snapshot.error;
-    byId('import-apply').disabled = !!snapshot.error && !snapshot.canRecover;
+    importButton.disabled = importing;
     byId('backup-controls').hidden = false;
   }
 
@@ -40,7 +45,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
       status(collectionNotice(snapshot));
     } catch (error) {
       status(error.message);
-      form.hidden = service.hidden = byId('backup-controls').hidden = true;
+      if (!snapshot) form.hidden = service.hidden = byId('backup-controls').hidden = true;
     }
   }
   function reset() {
@@ -138,7 +143,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     event.preventDefault();
     const fields = service.elements;
     const watch = snapshot.watches.find(w => w.id === fields.watchId.value);
-    if (!watch) return;
+    if (!watch) { status('This watch was removed in another tab. Choose a watch before saving this service.'); return; }
     let cost;
     try { cost = dollarsToCents(fields.cost.value); } catch (error) { fail(error); return; }
     const entry = {date:fields.date.value, cost, description:fields.description.value.trim(), nextDate:fields.nextDate.value};
@@ -181,18 +186,24 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   }
   byId('export-json').addEventListener('click', () => download('json'));
   byId('export-csv').addEventListener('click', () => download('csv'));
-  byId('import-apply').addEventListener('click', async () => {
-    const file = byId('import-file').files[0];
+  importButton.addEventListener('click', async () => {
+    if (busy || importing) return;
+    const file = importFile.files[0];
     if (!file) { status('Choose a JSON backup first.'); return; }
     const revision = snapshot.revision;
     const mode = byId('import-mode').value;
+    importing = importButton.disabled = true;
     try {
       if (file.size > MAX_FILE) throw Error('Choose a JSON backup of 16 MiB or less.');
-      const records = parseBackup(await file.text());
+      const records = parseBackup(await file.text().catch(() => ''));
       if (mode === 'replace' && !confirm('Replace all watches in this browser with this backup?')) return;
       await commit(() => db.restore(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
-        () => { reset(); byId('import-file').value = ''; });
+        () => { reset(); importFile.value = ''; });
     } catch (error) { fail(error); }
+    finally {
+      importing = false;
+      importButton.disabled = false;
+    }
   });
   byId('clear-vault').addEventListener('click', () => {
     if (confirm('Clear all watches and service records from this browser? Export a JSON backup first to keep a copy.')) {

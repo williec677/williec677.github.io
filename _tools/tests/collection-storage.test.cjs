@@ -115,7 +115,7 @@ test('interrupted migration preserves source bytes and retries once', async () =
   const { s, raw, db } = await setup([vaultWatch], [findWatch]);
   const original = raw.getItem(s.VAULT_KEY);
   raw.blocked = true;
-  await assert.rejects(db.add({}, db.load().revision), /full or blocked/);
+  await assert.rejects(db.add({}, db.load().revision), /free up browser space/);
   assert.equal(raw.getItem(s.KEY), null);
   assert.equal(raw.getItem(s.VAULT_KEY), original);
   raw.blocked = false;
@@ -203,6 +203,9 @@ for (const [name, operation] of Object.entries({
   add: (db, state) => db.add({}, state.revision),
   edit: (db, state) => db.update({ id: 'two', notes: 'Not saved' }, state.revision),
   delete: (db, state) => db.remove('two', state.revision),
+  clear: (db, state) => db.clear(state.revision),
+  merge: (db, state) => db.restore(state, 'merge', state.revision),
+  receipt: (db, state) => db.markBackedUp(state.revision),
   restore: (db, state) => db.restore(state, 'replace', state.revision)
 })) {
   test('quota failure during ' + name + ' keeps the last committed bytes', async () => {
@@ -220,13 +223,58 @@ test('unavailable storage gives an actionable error', async () => {
   assert.throws(s.openCollection({ getItem() { throw Error(); } }).load, /storage is unavailable/i);
 });
 
+test('a blocked browser write lock reports recovery instructions without exposing technical details', async () => {
+  const { s, raw, db } = await setup(null, [findWatch]);
+  const { request } = navigator.locks;
+  navigator.locks.request = () => { throw new DOMException('Internal lock details', 'SecurityError'); };
+  try {
+    await assert.rejects(db.clear(db.load().revision), { message: 'Browser storage is unavailable. Allow site storage and try again.' });
+    assert.equal(raw.getItem(s.KEY), null);
+  } finally {
+    navigator.locks.request = request;
+  }
+});
+
 test('corrupt authoritative storage never falls back to deleted legacy data', async () => {
   const { KEY } = await api;
   const { raw, db } = await setup([vaultWatch], [findWatch], { [KEY]: '{broken' });
   assert.ok(db.load().error);
-  assert.equal(db.load().canRecover, false);
+  assert.deepEqual(db.load().watches, []);
   await assert.rejects(db.clear(db.load().revision), /original data is preserved/);
   assert.equal(raw.getItem(KEY), '{broken');
+});
+
+test('explicit replacement of damaged unified data keeps the original bytes in recovery', async () => {
+  const { s, raw, db } = await setup([vaultWatch], [findWatch], { 'mrtictoctalk:collection:v1': '{broken' });
+  const legacy = [raw.getItem(s.VAULT_KEY), raw.getItem(s.FIND_KEY)];
+  const { revision } = db.load();
+  const incoming = s.parseBackup(JSON.stringify(historicalVault));
+  await assert.rejects(db.restore(incoming, 'merge', revision), /original data is preserved/);
+  raw.blocked = true;
+  await assert.rejects(db.restore(incoming, 'replace', revision), /not saved/);
+  assert.equal(raw.getItem(s.KEY), '{broken');
+  raw.blocked = false;
+  const restored = await db.restore(incoming, 'replace', revision);
+  assert.deepEqual(restored.held, [{ key: s.KEY, raw: '{broken' }]);
+  assert.deepEqual(restored.watches, incoming.watches);
+  assert.deepEqual(db.load(), restored);
+  assert.deepEqual([raw.getItem(s.VAULT_KEY), raw.getItem(s.FIND_KEY)], legacy);
+});
+
+test('empty and repeated backups preserve ownership identity', async () => {
+  const { s, db } = await setup(null, [findWatch]);
+  const incoming = s.parseBackup(JSON.stringify([findWatch, { ...findWatch, id: 'another-copy' }]));
+  for (const mode of ['merge', 'merge', 'replace', 'replace']) {
+    const state = await db.restore(incoming, mode, db.load().revision);
+    assert.deepEqual(state.watches.map(w => w.id), ['two', 'another-copy']);
+  }
+  const empty = s.parseBackup('[]');
+  assert.equal((await db.restore(empty, 'merge', db.load().revision)).watches.length, 2);
+  assert.equal((await db.restore(empty, 'replace', db.load().revision)).watches.length, 0);
+  for (const payload of ['{', '{}', '{"version":3,"watches":[]}', '{"format":"other","version":1,"watches":[]}',
+    '{"format":"mrtictoctalk.collection","version":1,"watches":[]}']) {
+    assert.throws(() => s.parseBackup(payload), /Nothing was changed/);
+  }
 });
 
 test('simultaneous changes from separate store readers cannot both commit', async () => {
