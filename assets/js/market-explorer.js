@@ -13,11 +13,21 @@
       catalog.set(row.id, {...row, type, filterType});
     }
   }
+  const normalize = value => String(value ?? '').toLowerCase().normalize('NFD')
+    .replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // The published SRPD buyer's guide documents 5KX as the SRPD family nickname.
+  const nicknames = new Map([
+    ['retail-seiko-srpd51', '5kx'],
+    ['editorial-seiko-5-sports-srpd', '5kx']
+  ]);
   const groups = [...document.querySelectorAll('[data-market-group]')];
   const records = [...document.querySelectorAll('details.data-record')].map(node => {
     const record = catalog.get(node.dataset.recordId);
-    const index = [record.brand, record.model, record.reference, record.category, node.textContent]
-      .filter(Boolean).join(' ').toLocaleLowerCase().replace(/\s+/g, ' ');
+    const reference = normalize(record.reference).replaceAll(' ', '');
+    const index = normalize([
+      record.brand, record.model, record.reference, reference, record.category,
+      nicknames.get(record.id), node.textContent
+    ].join(' '));
     return {node, record, index, year: node.dataset.year};
   });
   const filters = {};
@@ -77,7 +87,7 @@
     }
   }
   function apply() {
-    const query = search.value.trim().toLocaleLowerCase();
+    const query = normalize(search.value);
     const terms = query.split(/\s+/).filter(Boolean);
     const band = bands.find(entry => entry[0] === filters.price.value);
     let count = 0;
@@ -100,13 +110,16 @@
     return count;
   }
 
-  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    apply();
+  });
   let searchTimer;
   let measuredQuery = '';
   search.addEventListener('input', () => {
     const count = apply();
     clearTimeout(searchTimer);
-    const query = search.value.trim().toLocaleLowerCase();
+    const query = normalize(search.value);
     if (measuredQuery === query) return;
     searchTimer = setTimeout(() => {
       measuredQuery = query;
@@ -140,6 +153,22 @@
     if (!link || !catalog.has(link.dataset.marketSource)) return;
     announce('market_source_click', {record_id: link.dataset.marketSource, source_type: link.dataset.sourceType, source_domain: link.hostname});
   });
+
+  function hideUnavailableImage(image) {
+    const container = image.closest('.market-hero-photo, .market-details figure, #market-perspectives .card-media');
+    if (!container) return;
+    container.hidden = true;
+    if (container.nextElementSibling?.matches('.card-credit')) {
+      container.nextElementSibling.hidden = true;
+    }
+  }
+  const main = document.getElementById('main');
+  main.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement) hideUnavailableImage(event.target);
+  }, true);
+  for (const image of main.querySelectorAll('img')) {
+    if (image.complete && !image.naturalWidth) hideUnavailableImage(image);
+  }
 
   const disclosure = document.getElementById('market-filters');
   const wideScreen = window.matchMedia('(min-width: 48rem)');
