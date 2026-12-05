@@ -1,24 +1,11 @@
-/* Keep the Vault's existing layout with readable text and full-size controls. */
-body.page-vault .product-section,
-body.page-vault .product-note,
-body.page-vault #vault-status {
-  font-size: 18px;
+/* Keep the Vault's instructions and controls at the shared reading size. */
+.page-vault :is(.product-section,.product-note,#vault-status) {font-size:var(--reading-size)}
+.page-vault .product-section :is(button,input,select,textarea,summary,a.button) {
+  min-block-size:var(--target-size);
+  font-size:var(--reading-size);
 }
-body.page-vault :is(.product-section, .desk-actions) :is(a.button, button, input, select, textarea, summary),
-body.page-vault .desk-actions a,
-body.page-vault .product-section :is(p, li) > a {
-  min-height: 48px;
-  min-width: 48px;
-}
-body.page-vault .product-section summary {
-  align-content: center;
-}
-
-.page-vault .desk-hero p:not(.desk-eyebrow),
-.page-vault .product-section :is(label, button, input, select, textarea, dt, figcaption, th, td) {
-  font-size: max(18px, 1em);
-}
-.page-vault .product-section :is(a.button, .desk-actions a, .collector-chart-table a, .watch-record summary) {
-  min-block-size: 48px;
-  min-inline-size: 48px;
+.page-vault .watch-record-heading > div {min-width:0}
+@media (max-width:25rem){
+  .vault-summary {grid-template-columns:minmax(0,1fr)}
+  .watch-record-heading {flex-wrap:wrap}
 }

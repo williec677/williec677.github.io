@@ -94,7 +94,11 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     commit(() => saveWatch(watch, revision), 'Watch saved in this browser.', editing ? 'vault_watch_edit' : 'vault_watch_add',
       {feature_location: 'watch_form'}, reset);
   });
-  byId('cancel-edit').addEventListener('click', () => { reset(); form.elements.brand.focus(); });
+  byId('cancel-edit').addEventListener('click', () => {
+    const record = [...byId('watch-list').children].find(card => card.dataset.id === editing?.id);
+    reset();
+    (record?.querySelector('[data-action="edit"]') || form.elements.brand).focus();
+  });
   vault.addEventListener('click', event => {
     const action = event.target.closest('[data-action]');
     if (!action || !snapshot) return;
@@ -120,7 +124,10 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
       case 'delete':
         if (confirm('Delete this watch and its service records from this browser?')) {
           commit(() => db.remove(watch.id, snapshot.revision), 'Watch removed.', 'vault_watch_delete',
-            {feature_location:'watch_register'}, () => { if (editing?.id === watch.id) reset(); });
+            {feature_location:'watch_register'}, () => {
+              if (editing?.id === watch.id) reset();
+              byId('register-heading').focus();
+            });
         }
         break;
       case 'research':
