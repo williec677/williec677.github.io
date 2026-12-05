@@ -201,6 +201,19 @@ def check_market(browser, build):
     reset = controls.locator('[type=reset]')
     reset.click()
     expect(visible).to_have_count(total)
+    for query, record_ids in (
+        ('CASIO F91W1', ['retail-casio-f91w-1']),
+        ('Tissot T1374071105100', ['retail-tissot-t1374071105100']),
+        ('Grand Seiko Snowflake', ['retail-grand-seiko-sbga211']),
+        ('Seiko 5KX', ['retail-seiko-srpd51', 'editorial-seiko-5-sports-srpd']),
+        ('Rolex F91W1', []),
+        ('Rolex coke gmt', []),
+    ):
+        search.fill(query)
+        search.press('Enter')
+        expect(visible).to_have_count(len(record_ids))
+        assert visible.evaluate_all('(records) => records.map(record => record.dataset.recordId)') == record_ids
+    reset.click()
     casio = page.locator('[data-record-id="retail-casio-f91w-1"]')
     price_type = page.locator('#market-type')
     price_type.select_option(label='Listed US price')
@@ -251,7 +264,27 @@ def check_market(browser, build):
     assert secret_query.lower() not in unquote(str(build.requests)).lower()
     assert build.event_count('market_filter') > 0
     assert build.event_count('newsletter_signup') == 0
-    print('PASS market query, empty/reset, brand, sort, record, source, and attribution', flush=True)
+    hero = page.locator('.market-hero-photo img')
+    expect(hero).to_have_attribute('alt', re.compile(r'illustrated diver'))
+    assert hero.evaluate('(image) => image.complete && image.naturalWidth > 0')
+    card = page.locator('#market-perspectives .card').filter(
+        has=page.locator('.card-media img:not(.card-logo)')).first
+    photo = card.locator('.card-media img')
+    photo.scroll_into_view_if_needed()
+    expect(photo).to_have_attribute('alt', re.compile(r'\S'))
+    expect(photo).to_have_js_property('complete', True)
+    assert photo.evaluate('(image) => image.naturalWidth > 0')
+    page.route('**/market-test-unavailable.webp', lambda route: route.abort())
+    photo.evaluate("(image) => image.src = '/market-test-unavailable.webp'")
+    expect(card.locator('.card-media')).to_be_hidden()
+    expect(card.locator('a')).to_be_visible()
+    resources = page.get_by_role('navigation', name='Ownership resources')
+    resources.get_by_role('link', name='Find a Watch').click()
+    expect(page).to_have_url(ORIGIN + '/watch-search/')
+    page.go_back()
+    resources.get_by_role('link', name='Open Collector Vault').click()
+    expect(page).to_have_url(VAULT)
+    print('PASS market search, charts, attribution, failed images, and resource links', flush=True)
     context.close()
 
 

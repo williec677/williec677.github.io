@@ -53,7 +53,7 @@ searchable: true
     </div>
   </form>
   <noscript><p>Browse the records below. Enable JavaScript to search, filter and sort them.</p></noscript>
-  <p class="product-note" id="market-empty" hidden>No verified records match your selection. Try another brand or broaden your price range.</p>
+  <p class="product-note" id="market-empty" hidden>No verified records match your search and filters. Check the model or reference, or reset the filters.</p>
 
   <section class="market-group" aria-labelledby="retail-heading" data-market-group="retail">
     <h3 id="retail-heading">Official Retail Prices</h3>
@@ -152,7 +152,7 @@ searchable: true
     {%- endif -%}
   {%- endunless -%}
 {%- endfor -%}
-<section class="product-section" aria-labelledby="perspectives-heading">
+<section class="product-section" id="market-perspectives" aria-labelledby="perspectives-heading">
   <h2 id="perspectives-heading">Market Perspectives</h2>
   <p>Understand the forces behind watch prices through independent reporting, buying guides, reference histories and collector education.</p>
   <div class="card-grid">{% for article in perspectives limit:6 %}{% include post-card.html post=article %}{% endfor %}</div>
@@ -168,6 +168,7 @@ searchable: true
   <p>A watch can cost considerably more to own than its original purchase price suggests. Explore servicing expenses, selling fees and potential resale scenarios before making a decision.</p>
   <nav class="market-resources" aria-label="Ownership resources">
     <a href="{{ '/tools/ownership-calculator/' | relative_url }}" data-collector-link="ownership_calculator" data-placement="ownership">Calculate ownership costs</a>
+    <a href="{{ '/watch-search/' | relative_url }}">Find a Watch</a>
     <a href="{{ '/service-costs/' | relative_url }}">Look up service costs</a>
     <a href="{{ '/reviews/' | relative_url }}">Browse buying guides</a>
     <a href="{{ '/collector-vault/' | relative_url }}" data-collector-link="collector_vault" data-placement="ownership">Open Collector Vault</a>
