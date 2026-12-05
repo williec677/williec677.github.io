@@ -33,7 +33,7 @@ searchable: true
     <p id="coverage"></p>
     <details><summary>How totals are calculated</summary><p>Purchase and estimate totals use recorded amounts. Gain and loss use only watches with both figures. Percentage change divides that difference by their combined purchase cost. A zero purchase total has no percentage return. Service bills and older undated expenses are shown separately.</p></details>
   </section>
-  <section class="product-section" id="manage"><h2 tabindex="-1">Manage Your Collection</h2>
+  <section class="product-section" id="manage" tabindex="-1"><h2>Manage Your Collection</h2>
     <p>Enter a brand and model to begin. Other fields are optional. Keep serial numbers and other sensitive information out of your notes.</p>
     <form id="watch-entry" class="entry-panel" hidden autocomplete="off">
       <h3 id="entry-title">Add a watch</h3>
@@ -57,7 +57,7 @@ searchable: true
       <datalist id="vault-models">{% for watch in site.data.market.retail %}<option value="{{ watch.model | escape }}"></option>{% endfor %}</datalist>
     </form>
   </section>
-  <section class="product-section" id="register"><h2 tabindex="-1">My Watches</h2>
+  <section class="product-section" id="register"><h2 id="register-heading" tabindex="-1">My Watches</h2>
     <div class="product-controls" id="watch-controls" hidden>
       <label>Search watches<input type="search" id="watch-query" autocomplete="off" placeholder="Brand, model or reference"></label>
       <label>Brand<select id="brand-filter"><option value="">All brands</option></select></label>

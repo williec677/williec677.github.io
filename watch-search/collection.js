@@ -112,7 +112,7 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
       save.disabled = false;
     }
   });
-  return { form, save };
+  return { form };
 }
 
 const counter = () => document.getElementById('mine');
@@ -188,7 +188,7 @@ const asItem = value => value.maker ? { catalogue_id: value.id, brand: value.mak
   reference: value.reference_number, era: value.historical ? 'vintage' : 'unknown', source: 'catalogue' } : value;
 
 // Tap one opens this panel. Tap two is Save.
-export function addPanel(host, item) {
+export function addPanel(host, item, opener) {
   item = asItem(item);
   host.querySelector('.vault-panel')?.remove();
   const panel = make('div', undefined, 'vault-panel');
@@ -204,18 +204,18 @@ export function addPanel(host, item) {
     return;
   }
   const again = has(snapshot, item.catalogue_id);
-  const { form, save } = watchForm(item, {
+  const { form } = watchForm(item, {
     ask: again ? 'Already in your collection. Add another?' : '', saveLabel: again ? 'Yes, add another' : 'Save',
     async onSave(next) { saved(panel, await store.add(next, snapshot.revision)); },
-    onCancel: () => panel.remove()
+    onCancel: () => { panel.remove(); opener?.focus(); }
   });
   panel.append(form);
   host.append(panel);
-  save.focus();
+  form.querySelector('summary').focus();
   return panel;
 }
 
-export function manualPanel(host = document.getElementById('vault'), brands = allBrands(), preset = {}, fromDashboard = false) {
+export function manualPanel(host = document.getElementById('vault'), brands = allBrands(), preset = {}, fromDashboard = false, opener) {
   host.hidden = false;
   const heading = make('h2', fromDashboard ? 'Add a Watch' : 'Add a watch by hand');
   heading.tabIndex = -1;
@@ -233,7 +233,16 @@ export function manualPanel(host = document.getElementById('vault'), brands = al
   const { form } = watchForm({ era: 'unknown', ...preset, source: 'manual' }, {
     identity: true, brands,
     async onSave(next) { saved(panel, await store.add({ ...next, source: preset.source ?? 'manual' }, snapshot.revision)); },
-    onCancel: () => fromDashboard ? showCollection(host, brands) : (host.replaceChildren(), host.hidden = true)
+    onCancel() {
+      if (fromDashboard) {
+        showCollection(host, brands);
+        host.querySelector('.vault-add')?.focus();
+      } else {
+        host.replaceChildren();
+        host.hidden = true;
+        opener?.focus();
+      }
+    }
   });
   panel.append(intro);
   const query = document.getElementById('query');
@@ -289,11 +298,17 @@ function watchView(host, item, brands, back, revision) {
       try { back(await store.remove(item.id, revision), 'Watch deleted.'); }
       catch (error) { status.textContent = error.message; remove.disabled = false; }
     });
-    sure.append(remove, button('Keep it', () => watchView(host, item, brands, back, revision), 'quiet'), status);
+    const keep = button('Keep it', () => {
+      ask.replaceWith(actions);
+      sure.remove();
+      deleteButton.focus();
+    }, 'quiet');
+    sure.append(remove, keep, status);
     actions.replaceWith(ask, sure);
-    sure.firstChild.focus();
+    keep.focus();
   };
-  actions.append(button('Edit', edit), button('Delete', confirm, 'quiet'));
+  const deleteButton = button('Delete', confirm, 'quiet');
+  actions.append(button('Edit', edit), deleteButton);
   host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, ...mine(item), facts, actions);
   activeList = () => {
     if (!heading.isConnected) return;
@@ -322,6 +337,8 @@ export function showCollection(host = document.getElementById('vault'), brands =
   heading.tabIndex = -1;
   const status = make('p', '', 'vault-status');
   status.setAttribute('role', 'status');
+  status.id = 'collection-status';
+  if (message) heading.setAttribute('aria-describedby', status.id);
   const add = button('Add a Watch', () => manualPanel(host, brands, {}, true), 'primary vault-add');
   const body = make('div');
   const back = (state, note = '') => {
@@ -376,6 +393,7 @@ export function showCollection(host = document.getElementById('vault'), brands =
     file.value = '';
     if (!chosen || !pending || importing) return;
     const { mode, revision } = pending;
+    const trigger = mode === 'replace' ? replaceButton : mergeButton;
     pending = undefined;
     if (chosen.size > MAX_FILE) { status.textContent = 'Choose a backup file of 16 MB or less.'; return; }
     importing = mergeButton.disabled = replaceButton.disabled = true;
@@ -386,7 +404,11 @@ export function showCollection(host = document.getElementById('vault'), brands =
       document.dispatchEvent(new Event('collectionchange'));
       refresh(state, mode === 'replace' ? 'Collection restored.' : 'Backup merged into your collection.');
     } catch (error) { status.textContent = error.message; }
-    finally { importing = false; updateImportButtons(); }
+    finally {
+      importing = false;
+      updateImportButtons();
+      if (document.activeElement === document.body) trigger.focus();
+    }
   });
   const downloadButton = button('Download a backup', async () => {
     try {

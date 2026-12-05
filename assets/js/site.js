@@ -1,4 +1,23 @@
 (function () {
+  const menu = document.querySelector('.nav-wrap');
+  if (!menu) return;
+  const toggle = menu.querySelector('summary');
+
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    event.preventDefault();
+    menu.open = false;
+    toggle.focus();
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+})();
+
+(function () {
   var body = document.querySelector(".post-body");
   if (!body) return;
   var headings = body.querySelectorAll("h2");

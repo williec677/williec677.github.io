@@ -1,15 +1,15 @@
 /* Find a Watch: big plain controls in the site colours (charcoal #171C20, gold #C5AD84, ivory #F4EEE3). */
 .find { --charcoal: #171C20; --gold: #C5AD84; --ivory: #F4EEE3; --card: #faf7f0; --subtle: #eae3d7; --gold-soft: #dfceb1;
-  --muted: #555953; --navy: #14213D; font-size: 18px; line-height: 1.65; color: var(--charcoal); max-width: 38rem; }
+  --muted: #555953; --navy: #14213D; font-size: var(--reading-size); line-height: 1.65; color: var(--charcoal); max-width: 38rem; }
 .find * { box-sizing: border-box; }
 .find [hidden] { display: none !important; }
 .find h1, .find h2, .find h3 { color: var(--navy); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; }
 .find h2 { font-size: 1.3rem; margin: 0; }
 .find h3 { font-size: 1.15rem; }
-.find p, .find li, .find dd, .find dt, .find label, .find span, .find strong, .find summary { font-size: 18px; }
+.find p, .find li, .find dd, .find dt, .find label, .find span, .find strong, .find summary { font-size: var(--reading-size); }
 .find-search { display: grid; gap: .45rem; }
 .find label { display: grid; gap: .3rem; font-weight: 650; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-.find input, .find select, .find textarea, .find button { min-width: 48px; min-height: 56px; font: inherit; font-size: 18px; }
+.find input, .find select, .find textarea, .find button { min-width: 48px; min-height: 56px; font: inherit; font-size: var(--reading-size); }
 .find input, .find select, .find textarea { width: 100%; border: 2px solid var(--charcoal); border-radius: .25rem; padding: .35rem .55rem; background: var(--card); color: var(--charcoal); }
 .find-search :is(select, input, button) { width: 100%; min-height: 64px; }
 .find-search > button { margin-top: .5rem; }
@@ -18,7 +18,7 @@
 .find button:hover { background: var(--gold-soft); }
 .find button.quiet { background: var(--card); }
 .find a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
-.find :focus-visible { outline: 3px solid var(--charcoal); outline-offset: 3px; }
+.find :focus-visible { outline: 3px solid #96794c; outline-offset: 3px; }
 .find .hint { margin: 0; color: var(--muted); }
 .find .results, .find .vault-due, .find .vault-list { list-style: none; padding: 0; display: grid; gap: .6rem; margin: 1rem 0; }
 .find-card { display: grid; gap: .6rem; padding: 1rem; border: 2px solid var(--charcoal); background: var(--card); border-radius: .25rem; }
@@ -26,7 +26,7 @@
 .find-card dt, .find .vault-facts dt { font-weight: 700; margin-top: .4rem; }
 .find-card dd, .find .vault-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .find-card a, .find-report { display: inline-flex; align-items: center; min-height: 48px; }
-#status:empty, .find .vault-status:empty { display: none; }
+#status:empty, .find .vault-status:empty { margin: 0; }
 .find .vault-links, .find .vault-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
 .find .vault-links button, .find .vault-actions button { flex: 1 1 12rem; min-height: 56px; }
 .find .vault-panel { display: grid; gap: .6rem; padding-top: .6rem; border-top: 2px solid var(--gold); }
@@ -48,3 +48,8 @@
 
 .find-card a { min-inline-size: 48px; }
 .find .vault-form summary { min-inline-size: 48px; }
+
+@media (prefers-color-scheme:dark){
+  .find{--navy:#F4EEE3;--muted:#c5c3bc;color:var(--ivory)}
+  .find :is(.find-card,.vault-note,.vault-stat,.vault-due li){--navy:#14213D;--muted:#555953;color:var(--charcoal)}
+}

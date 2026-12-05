@@ -31,10 +31,10 @@
 .page-market .method-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-size);
   margin-top: .35rem;
   color: var(--gold-soft);
-  font: .9rem/1.4 var(--sans);
+  font: var(--reading-size)/1.4 var(--sans);
 }
 .market-controls {
   margin: 1.5rem 0;
@@ -43,14 +43,14 @@
   border-top: 2px solid var(--gold);
   background: var(--card);
   color: var(--ink);
-  font: 1rem/1.5 var(--sans);
+  font: var(--reading-size)/1.5 var(--sans);
 }
 .market-controls label {display: block; font-weight: 600}
 .market-controls input, .market-controls select {
   box-sizing: border-box;
   display: block;
   width: 100%;
-  min-height: 46px;
+  min-height: var(--target-size);
   min-width: 0;
   margin: .4rem 0;
   padding: .55rem .7rem;
@@ -58,16 +58,16 @@
   border-radius: 2px;
   color: var(--ink);
   background: var(--paper);
-  font: 1rem/1.3 var(--sans);
+  font: var(--reading-size)/1.3 var(--sans);
 }
 .market-controls summary, .market-more summary {
   display: list-item;
-  min-height: 44px;
+  min-height: var(--target-size);
   width: fit-content;
   padding-block: .6rem;
   cursor: pointer;
   color: var(--ink);
-  font: 600 1rem/1.5 var(--sans);
+  font: 600 var(--reading-size)/1.5 var(--sans);
 }
 .market-filter-grid {
   display: grid;
@@ -85,7 +85,7 @@
   border-top: 1px solid var(--line);
 }
 .market-control-foot output {font-variant-numeric: tabular-nums}
-.market-control-foot button {min-height: 44px}
+.market-control-foot button {min-height: var(--target-size)}
 .market-group {margin-top: clamp(2rem, 4vw, 3.5rem)}
 .market-group h3 {
   margin: 0 0 .5rem;
@@ -97,7 +97,7 @@
   min-width: 0;
   border: 1px solid var(--line);
   background: var(--card);
-  font: 1rem/1.45 var(--sans);
+  font: var(--reading-size)/1.45 var(--sans);
 }
 .market-records .data-record > summary {
   display: grid;
@@ -123,10 +123,10 @@
 .market-records .data-record[open] > summary::after {transform: translateY(.65rem) rotate(225deg)}
 .market-identity, .market-price {display: grid; min-width: 0; gap: .12rem; overflow-wrap: anywhere}
 .market-identity strong {font: 550 1.18rem/1.2 var(--display)}
-.market-brand-name {color: var(--accent); font-weight: 650; font-size: .9rem}
+.market-brand-name {color: var(--accent); font-weight: 650; font-size: var(--reading-size)}
 .market-price {grid-column: 1}
 .market-price strong {font-variant-numeric: tabular-nums}
-.market-identity > span:not(.market-brand-name), .market-price > span, .market-details figcaption {font-size: .88rem; color: var(--muted)}
+.market-details figcaption {font-size: .88rem; color: var(--muted)}
 .market-details {
   display: flex;
   flex-wrap: wrap;
@@ -142,7 +142,7 @@
 .market-details a, .market-resources a, .market-newsletter > a, .page-market #methodology a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-size);
   max-width: 100%;
   margin-inline-end: .75rem;
   overflow-wrap: anywhere;
@@ -161,3 +161,5 @@
   .market-hero-photo img {position: absolute; inset: 0; max-height: none}
   .market-records {grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start}
 }
+
+.market-records summary,.market-resources a,.market-details a,.market-controls summary,.market-more summary {min-inline-size:var(--target-size)}
