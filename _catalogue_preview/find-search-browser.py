@@ -174,17 +174,27 @@ def offline_and_collection(page, site):
 
 def timed_out_request(page, site):
     file = 'omega-3.json'
-    site.next(file, 'hold')
+    # Keep a fetch pending until the real loader's timeout aborts its signal.
+    page.add_init_script('''(() => {
+      const fetch = window.fetch.bind(window);
+      window.fetch = (url, options) => {
+        if (url !== 'data/omega-3.json' || window.heldCatalogueFetch) return fetch(url, options);
+        window.heldCatalogueFetch = true;
+        return new Promise((resolve, reject) => {
+          options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true });
+        });
+      };
+    })()''')
     page.clock.install()
     page.goto(FIND)
     fill(page, 'Omega', OMEGA)
-    with page.expect_request(FIND + 'data/' + file):
-        submit(page)
+    submit(page)
+    page.wait_for_function('window.heldCatalogueFetch')
     page.clock.fast_forward(15000)
     assert_error(page)
     submit(page)
     assert_watch(page, OMEGA)
-    assert site.seen[file] == 2
+    assert site.seen[file] == 1
 
 
 def racing_manufacturers(page, site):
@@ -259,7 +269,6 @@ def run(browser, root, scenario, width=1440):
         site.verify_privacy()
         print(f'PASS {scenario.__name__} at {width}px', flush=True)
     finally:
-        context.unroute_all(behavior='wait')
         context.close()
 
 
