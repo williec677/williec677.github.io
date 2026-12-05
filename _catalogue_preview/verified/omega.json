@@ -9929,6 +9929,831 @@
       }
     },
     {
+      "id": "omega-43410342002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.34.20.02.001",
+      "product_code": "43410342002001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43410342002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410342005001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.34.20.05.001",
+      "product_code": "43410342005001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43410342005001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410402001001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.40.20.01.001",
+      "product_code": "43410402001001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43410402001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410402002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.40.20.02.001",
+      "product_code": "43410402002001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43410402002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410402003001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.40.20.03.001",
+      "product_code": "43410402003001",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43410402003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410402006001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.40.20.06.001",
+      "product_code": "43410402006001",
+      "dial": "Grey",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43410402006001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410402010001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.40.20.10.001",
+      "product_code": "43410402010001",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43410402010001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410412002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.41.20.02.001",
+      "product_code": "43410412002001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43410412002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410412003001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.41.20.03.001",
+      "product_code": "43410412003001",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43410412003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410412010001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.41.20.10.001",
+      "product_code": "43410412010001",
+      "dial": "Green",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43410412010001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410412103002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.41.21.03.002",
+      "product_code": "43410412103002",
+      "dial": "Blue",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-power-reserve-41-mm-43410412103002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43410412106001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.10.41.21.06.001",
+      "product_code": "43410412106001",
+      "dial": "Grey",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-power-reserve-41-mm-43410412106001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413342055001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.34.20.55.001",
+      "product_code": "43413342055001",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43413342055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413402001001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.40.20.01.001",
+      "product_code": "43413402001001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43413402001001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413402002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.40.20.02.001",
+      "product_code": "43413402002001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43413402002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413402003001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.40.20.03.001",
+      "product_code": "43413402003001",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43413402003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413402006001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.40.20.06.001",
+      "product_code": "43413402006001",
+      "dial": "Grey",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43413402006001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413412002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.41.20.02.001",
+      "product_code": "43413412002001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43413412002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413412003001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.41.20.03.001",
+      "product_code": "43413412003001",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43413412003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413412010001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.41.20.10.001",
+      "product_code": "43413412010001",
+      "dial": "Green",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43413412010001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413412103002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.41.21.03.002",
+      "product_code": "43413412103002",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-power-reserve-41-mm-43413412103002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43413412106001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.13.41.21.06.001",
+      "product_code": "43413412106001",
+      "dial": "Grey",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-power-reserve-41-mm-43413412106001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43415342055001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.15.34.20.55.001",
+      "product_code": "43415342055001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43415342055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420342002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.34.20.02.001",
+      "product_code": "43420342002001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43420342002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420342002003",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.34.20.02.003",
+      "product_code": "43420342002003",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43420342002003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420342005001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.34.20.05.001",
+      "product_code": "43420342005001",
+      "dial": "White",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43420342005001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420342005002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.34.20.05.002",
+      "product_code": "43420342005002",
+      "dial": "White",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43420342005002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420342008001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.34.20.08.001",
+      "product_code": "43420342008001",
+      "dial": "Yellow",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43420342008001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420402002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.40.20.02.001",
+      "product_code": "43420402002001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43420402002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420402002002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.40.20.02.002",
+      "product_code": "43420402002002",
+      "dial": "Silver",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43420402002002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420402008001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.40.20.08.001",
+      "product_code": "43420402008001",
+      "dial": "Yellow",
+      "bracelet": "Yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43420402008001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420402052001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.40.20.52.001",
+      "product_code": "43420402052001",
+      "dial": "Silver",
+      "bracelet": "Yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43420402052001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43420412002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.20.41.20.02.001",
+      "product_code": "43420412002001",
+      "dial": "Silver",
+      "bracelet": "Steel - Sedna™ gold",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43420412002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-43420412102001",
       "maker": "Omega",
       "collection": "De Ville",
@@ -10004,6 +10829,181 @@
       }
     },
     {
+      "id": "omega-43423342052001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.34.20.52.001",
+      "product_code": "43423342052001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43423342052001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43423342055001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.34.20.55.001",
+      "product_code": "43423342055001",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43423342055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43423342055002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.34.20.55.002",
+      "product_code": "43423342055002",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43423342055002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43423402002002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.40.20.02.002",
+      "product_code": "43423402002002",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43423402002002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43423402052001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.40.20.52.001",
+      "product_code": "43423402052001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43423402052001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43423412002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.41.20.02.001",
+      "product_code": "43423412002001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel - Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43423412002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43423412102001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.23.41.21.02.001",
+      "product_code": "43423412102001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-power-reserve-41-mm-43423412102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-43423422202001",
       "maker": "Omega",
       "collection": "De Ville",
@@ -10054,6 +11054,181 @@
       }
     },
     {
+      "id": "omega-43425342055002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.25.34.20.55.002",
+      "product_code": "43425342055002",
+      "dial": "White",
+      "bracelet": "Steel - yellow gold",
+      "metal": "Steel - yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43425342055002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43453342055001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.53.34.20.55.001",
+      "product_code": "43453342055001",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43453342055001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43453342055002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.53.34.20.55.002",
+      "product_code": "43453342055002",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43453342055002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43453402002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.53.40.20.02.001",
+      "product_code": "43453402002001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43453402002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43453402002002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.53.40.20.02.002",
+      "product_code": "43453402002002",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Yellow gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43453402002002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43453412002001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.53.41.20.02.001",
+      "product_code": "43453412002001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43453412002001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43453412003001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.53.41.20.03.001",
+      "product_code": "43453412003001",
+      "dial": "Blue",
+      "bracelet": "Leather strap",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-small-seconds-41-mm-43453412003001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-43453412102001",
       "maker": "Omega",
       "collection": "De Ville",
@@ -10098,6 +11273,56 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-power-reserve-41-mm-43453412110001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43455342061001",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.55.34.20.61.001",
+      "product_code": "43455342061001",
+      "dial": "Red",
+      "bracelet": "Sedna™ gold",
+      "metal": "Sedna™ gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43455342061001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-43458342055002",
+      "maker": "Omega",
+      "collection": "De Ville",
+      "model": "De Ville Prestige",
+      "reference": "434.58.34.20.55.002",
+      "product_code": "43458342055002",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Yellow gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch11_independent_review.csv",
+        "reviewed_on": "2026-12-04"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-34-mm-43458342055002",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
