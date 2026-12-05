@@ -12,16 +12,13 @@ related_urls:
   - /christies-new-york-important-watches-patek-3452-akmaev-time-adrift-favre-leuba-bivouac-news/
   - /phillips-new-york-watch-auction-xv-seinfeld-daytona-patek-2499-news/
   - /how-to-find-real-sold-prices-for-vintage-watches/
-image: "/assets/img/watches/patek-philippe-3452-1-dual-time-christies-new-york.webp"
-image_alt: "Patek Philippe Dual Time reference 3452/1 by Louis Cottier with white hobnail dial, two gold time zone subdials and integrated white and yellow gold bracelet on a red background"
-image_credit: "Christie's"
+image: "/assets/img/og-default.png"
+image_alt: "MrTicTocTalk Journal wordmark with a clock icon and the line Talking Time. One Watch at a Time, on a navy background"
 ig_caption: "$5,183,000 USD for a watch nobody outside one family had seen in 65 years. Christie's New York just sold the 1961 Patek Philippe Dual Time 3452/1 by Louis Cottier for more than three times its $1,600,000 USD high estimate, and Forbes reports it is now the most expensive watch ever sold at a Christie's New York watch sale. It was not alone: Kari Voutilainen's one of a kind green titanium world time made for Only Watch hit $3,292,000 USD, a diamond Richard Mille with a flower that opens over the tourbillon made $2,048,000 USD, and an early F.P. Journe Résonance brought $1,792,000 USD. Five watches cleared $1 million and the sale totaled $29,413,880 USD. Prices include the buyer's premium. Which result shocks you most? Comment below and save this for Phillips weekend. Full story on the Journal, link in bio. #christies #patekphilippe #louiscottier #voutilainen #fpjourne #richardmille #watchauction #watchnews #mrtictoctalk YouTube @MrTicTocTalk · Instagram @mrtictoctalk · TikTok @mr.tictoctalk · X @MrTicTocTalk · Facebook Mr. Tictoctalk"
 ---
 The gavel just came down at Rockefeller Plaza and the top of the watch market answered a big question: is the 2026 auction run still going? Yes. Loudly. Christie's Important Watches sale in New York on Friday, December 4 totaled **$29,413,880 USD**, and the watch we told you to keep an eye on in our [preview of this sale](https://mrtictoctalk.com/christies-new-york-important-watches-patek-3452-akmaev-time-adrift-favre-leuba-bivouac-news/) did not just beat its estimate. It blew through it.
 
 **Quick note on the numbers:** every result below is Christie's "price realised," which includes the buyer's premium. Every estimate is Christie's pre sale estimate, which does not include the buyer's premium. So a result that looks like 3x the estimate is a little less than that at the hammer. Sources: [Christie's sale page and results](https://www.christies.com/auction/auction-24504-nyr/overview), [Christie's lot list](https://www.christies.com/en/auction/important-watches-24504-nyr/), [Forbes via Yahoo](https://www.yahoo.com/lifestyle/food-drink/articles/rare-patek-philippe-fetches-5-202716296.html)
-
-![Patek Philippe Dual Time reference 3452/1 by Louis Cottier, the top lot at Christie's New York on December 4, 2026, with its hobnail dial, two time zone subdials and two tone gold bracelet]({{ "/assets/img/watches/patek-philippe-3452-1-dual-time-christies-new-york.webp" | relative_url }})
 
 ## The headliner: Patek Philippe 3452/1 by Louis Cottier, $5,183,000 USD
 
