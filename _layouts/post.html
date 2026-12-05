@@ -43,7 +43,7 @@ layout: default
   {%- if page.image and page.image != "" and page.image != default_img -%}
   <figure class="post-hero">
     <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1200" height="750">
-    {% if page.image_credit %}<figcaption>Image: {{ page.image_credit }}</figcaption>{% endif %}
+    {% if page.image_credit %}{%- assign credit = page.image_credit -%}{%- assign credit_prefix = credit | slice: 0, 5 -%}<figcaption>{% if credit_prefix == "Image" %}{{ credit }}{% else %}Image: {{ credit }}{% endif %}</figcaption>{% endif %}
   </figure>
   {%- endif -%}
   {% if page.verdict %}

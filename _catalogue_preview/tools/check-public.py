@@ -85,13 +85,18 @@ OMEGA_CHECKS = [
     ("43420412102001", 1, ["De Ville Prestige", "434.20.41.21.02.001"], "batch10-prestige-compact"),
     ("434.23.41.21.02.001", 1, ["De Ville Prestige", "434.23.41.21.02.001"], "batch11-prestige-dotted"),
     ("43410402010001", 1, ["De Ville Prestige", "434.10.40.20.10.001"], "batch11-prestige-compact"),
-    ("Speedmaster Chronoscope", 7, ["Speedmaster Chronoscope"], "model-speedmaster-chronoscope"),
+    ("Speedmaster Chronoscope", 11, ["Speedmaster Chronoscope"], "model-speedmaster-chronoscope"),
     ("Speedmaster Pilot", 1, ["Speedmaster Pilot"], "model-speedmaster-pilot"),
     ("434.13.34.20.52.001", 1, ["De Ville Prestige", "434.13.34.20.52.001"], "batch12-prestige-dotted"),
     ("43410286009001", 1, ["De Ville Prestige", "434.10.28.60.09.001"], "batch12-prestige-compact"),
     ("428.55.36.60.99.003", 1, ["De Ville Trésor", "428.55.36.60.99.003"], "batch12-tresor-dotted"),
     ("33210415101002", 1, ["Speedmaster Pilot", "332.10.41.51.01.002"], "batch12-pilot-compact"),
     ("329.92.43.51.10.001", 1, ["Speedmaster Chronoscope", "329.92.43.51.10.001"], "batch12-chronoscope-dotted"),
+    ("Speedmaster Super Racing", 1, ["Speedmaster Super Racing"], "model-speedmaster-super-racing"),
+    ("522.30.43.51.02.001", 1, ["Speedmaster Chronoscope", "522.30.43.51.02.001"], "batch13-chronoscope-dotted"),
+    ("52262435102001", 1, ["Speedmaster Chronoscope", "522.62.43.51.02.001"], "batch13-chronoscope-compact"),
+    ("329.30.44.51.01.003", 1, ["Speedmaster Super Racing", "329.30.44.51.01.003"], "batch13-super-racing-dotted"),
+    ("32930445101001", 1, ["Speedmaster Racing", "329.30.44.51.01.001"], "batch13-racing-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -288,19 +293,11 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("55-omega-held-prestige-silvery-rose-compact")
-    # Batch 12 rows not yet browser-verified stay unpublished, including the Paris 2024 Chronoscope nickname and a Speedmaster Racing reference.
-    page.locator("#query").fill("522.30.43.51.02.001")
-    page.locator("#query").press("Enter")
-    expect(page.locator("#status")).to_have_text(NOT_FOUND)
-    shot("56-omega-pending-chronoscope-paris-2024-dotted")
+    # Batch 13 published the 11 previously pending official pages. The Paris 2024 heading nickname stays internal and must not match.
     page.locator("#query").fill("Paris 2024")
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
-    shot("57-omega-paris-2024-not-found")
-    page.locator("#query").fill("329.30.44.51.01.001")
-    page.locator("#query").press("Enter")
-    expect(page.locator("#status")).to_have_text(NOT_FOUND)
-    shot("58-omega-pending-racing-dotted")
+    shot("56-omega-paris-2024-not-found")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")

@@ -9154,6 +9154,106 @@
       }
     },
     {
+      "id": "omega-32930445101001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Racing",
+      "reference": "329.30.44.51.01.001",
+      "product_code": "32930445101001",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32930445101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-32930445101002",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Racing",
+      "reference": "329.30.44.51.01.002",
+      "product_code": "32930445101002",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32930445101002",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-32930445101003",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Super Racing",
+      "reference": "329.30.44.51.01.003",
+      "product_code": "32930445101003",
+      "dial": "Black",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-super-racing-co-axial-master-chronometer-chronograph-44-25-mm-32930445101003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-32930445104001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Racing",
+      "reference": "329.30.44.51.04.001",
+      "product_code": "32930445104001",
+      "dial": "White",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32930445104001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-32932435102001",
       "maker": "Omega",
       "collection": "Speedmaster",
@@ -9204,6 +9304,31 @@
       }
     },
     {
+      "id": "omega-32932445101001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Racing",
+      "reference": "329.32.44.51.01.001",
+      "product_code": "32932445101001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32932445101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-32933435102001",
       "maker": "Omega",
       "collection": "Speedmaster",
@@ -9226,6 +9351,56 @@
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent saved official-page loads plus rendered-browser check and independent review"
+      }
+    },
+    {
+      "id": "omega-32933445101001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Racing",
+      "reference": "329.33.44.51.01.001",
+      "product_code": "32933445101001",
+      "dial": "Black",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32933445101001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-32933445104001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Racing",
+      "reference": "329.33.44.51.04.001",
+      "product_code": "32933445104001",
+      "dial": "White",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 44.25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32933445104001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
       }
     },
     {
@@ -12429,6 +12604,56 @@
       }
     },
     {
+      "id": "omega-52230435102001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Chronoscope",
+      "reference": "522.30.43.51.02.001",
+      "product_code": "52230435102001",
+      "dial": "Silver",
+      "bracelet": "Steel",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-chronoscope-co-axial-master-chronometer-chronograph-43-mm-52230435102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-52232435102001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Chronoscope",
+      "reference": "522.32.43.51.02.001",
+      "product_code": "52232435102001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-chronoscope-co-axial-master-chronometer-chronograph-43-mm-52232435102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
       "id": "omega-52253372004001",
       "maker": "Omega",
       "collection": "Seamaster",
@@ -12498,6 +12723,56 @@
       "verification": {
         "status": "verified",
         "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-olympic-official-timekeeper-co-axial-master-chronometer-39-5-mm-52253402004003",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-52260435102001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Chronoscope",
+      "reference": "522.60.43.51.02.001",
+      "product_code": "52260435102001",
+      "dial": "Silver",
+      "bracelet": "Moonshine™ gold",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-chronoscope-co-axial-master-chronometer-chronograph-43-mm-52260435102001",
+        "extracted_on": "2026-12-04",
+        "checked_on": "2026-12-04",
+        "checker": "two independent plain fetches of the official product page"
+      }
+    },
+    {
+      "id": "omega-52262435102001",
+      "maker": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Chronoscope",
+      "reference": "522.62.43.51.02.001",
+      "product_code": "52262435102001",
+      "dial": "Silver",
+      "bracelet": "Leather strap",
+      "metal": "Moonshine™ gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "batch13_independent_review_settlement.csv",
+        "reviewed_on": "2026-12-05"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-chronoscope-co-axial-master-chronometer-chronograph-43-mm-52262435102001",
         "extracted_on": "2026-12-04",
         "checked_on": "2026-12-04",
         "checker": "two independent plain fetches of the official product page"
