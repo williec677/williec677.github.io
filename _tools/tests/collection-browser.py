@@ -52,24 +52,34 @@ def file_data(value):
     return {'name': 'collection.json', 'mimeType': 'application/json', 'buffer': buffer}
 
 
+def prepare_replacement(page, confirmed):
+    page.evaluate('answer => { window.restorePrompt = null; window.confirm = message => {'
+                  ' window.restorePrompt = message; return answer; }; }', confirmed)
+
+
+def expect_replacement(page):
+    page.wait_for_function('window.restorePrompt?.includes("Replace all watches")')
+    page.evaluate('delete window.confirm; delete window.restorePrompt;')
+
+
 def import_find(find, value, replace=False, confirmed=True):
     if replace:
-        find.evaluate('answer => { window.restorePrompt = null; window.confirm = message => {'
-                      ' window.restorePrompt = message; return answer; }; }', confirmed)
+        prepare_replacement(find, confirmed)
     with find.expect_file_chooser() as chooser:
         find.get_by_role('button', name='Restore from a backup' if replace else 'Merge from a backup').click()
     chooser.value.set_files(file_data(value))
     if replace:
-        find.wait_for_function('window.restorePrompt?.includes("Replace all watches")')
-        find.evaluate('delete window.confirm; delete window.restorePrompt;')
+        expect_replacement(find)
 
 
 def import_vault(vault, value, replace=False, confirmed=True):
     vault.locator('#import-mode').select_option('replace' if replace else 'merge')
     vault.locator('#import-file').set_input_files(file_data(value))
     if replace:
-        support.confirm_next(vault, confirmed)
+        prepare_replacement(vault, confirmed)
     vault.locator('#import-apply').click()
+    if replace:
+        expect_replacement(vault)
 
 
 def measure(page, width, controls, body):
@@ -349,7 +359,7 @@ def restoration_paths(browser, root):
     assert saved_keys(vault) == before
 
     for page in (vault, find):
-        page.evaluate('Storage.prototype.setItem = window.write')
+        page.evaluate('() => { Storage.prototype.setItem = window.write; }')
     vault.locator('#cancel-edit').click()
     entry.locator('[name=brand]').fill('Independent')
     entry.locator('[name=model]').fill('One double-click save')
@@ -361,16 +371,15 @@ def restoration_paths(browser, root):
     vault.evaluate('''() => {
       window.confirm = () => { window.prompts = (window.prompts || 0) + 1; return true; };
       const read = File.prototype.text;
-      File.prototype.text = async function () {
-        const content = await read.call(this);
-        return new Promise(resolve => { window.resumeRestore = () => resolve(content); });
+      File.prototype.text = function () {
+        return new Promise(resolve => { window.resumeRestore = () => resolve(read.call(this)); });
       };
     }''')
     vault.locator('#import-mode').select_option('replace')
     vault.locator('#import-file').set_input_files(file_data([]))
     restore.evaluate('(button) => { button.click(); button.click(); }')
     expect(restore).to_be_disabled()
-    vault.wait_for_function('window.resumeRestore')
+    vault.wait_for_function('typeof window.resumeRestore === "function"')
     find.locator('#vault').get_by_role('button', name=re.compile('Earlier Find')).click()
     find.get_by_role('button', name='Edit', exact=True).click()
     find.locator('#vault [name=notes]').fill('Newer edit during restore')
