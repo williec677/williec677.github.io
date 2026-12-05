@@ -78,13 +78,20 @@ OMEGA_CHECKS = [
     ("13123412110001", 1, ["Constellation", "131.23.41.21.10.001"], "batch9-constellation-compact"),
     ("215.30.40.20.03.002", 1, ["Seamaster Planet Ocean 600M", "215.30.40.20.03.002"], "batch9-planet-ocean-dotted"),
     ("21530402003002", 1, ["Seamaster Planet Ocean 600M", "215.30.40.20.03.002"], "batch9-planet-ocean-compact"),
-    ("De Ville Prestige", 56, ["De Ville Prestige"], "model-de-ville-prestige"),
+    ("De Ville Prestige", 80, ["De Ville Prestige"], "model-de-ville-prestige"),
     ("131.10.29.20.52.001", 1, ["Constellation", "131.10.29.20.52.001"], "batch10-constellation-29-dotted"),
     ("13110256002002", 1, ["Constellation", "131.10.25.60.02.002"], "batch10-constellation-25-compact"),
     ("434.20.42.22.02.001", 1, ["De Ville Prestige", "434.20.42.22.02.001"], "batch10-prestige-dotted"),
     ("43420412102001", 1, ["De Ville Prestige", "434.20.41.21.02.001"], "batch10-prestige-compact"),
     ("434.23.41.21.02.001", 1, ["De Ville Prestige", "434.23.41.21.02.001"], "batch11-prestige-dotted"),
     ("43410402010001", 1, ["De Ville Prestige", "434.10.40.20.10.001"], "batch11-prestige-compact"),
+    ("Speedmaster Chronoscope", 7, ["Speedmaster Chronoscope"], "model-speedmaster-chronoscope"),
+    ("Speedmaster Pilot", 1, ["Speedmaster Pilot"], "model-speedmaster-pilot"),
+    ("434.13.34.20.52.001", 1, ["De Ville Prestige", "434.13.34.20.52.001"], "batch12-prestige-dotted"),
+    ("43410286009001", 1, ["De Ville Prestige", "434.10.28.60.09.001"], "batch12-prestige-compact"),
+    ("428.55.36.60.99.003", 1, ["De Ville Trésor", "428.55.36.60.99.003"], "batch12-tresor-dotted"),
+    ("33210415101002", 1, ["Speedmaster Pilot", "332.10.41.51.01.002"], "batch12-pilot-compact"),
+    ("329.92.43.51.10.001", 1, ["Speedmaster Chronoscope", "329.92.43.51.10.001"], "batch12-chronoscope-dotted"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -272,6 +279,28 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("53-omega-held-prestige-no-dial-strap-compact")
+    # Batch 12: the Prestige row whose printed Dial color (Silvery rose) disagrees with hidden structured data (Silver) stays held.
+    page.locator("#query").fill("434.10.30.60.02.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("54-omega-held-prestige-silvery-rose-dotted")
+    page.locator("#query").fill("43410306002001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("55-omega-held-prestige-silvery-rose-compact")
+    # Batch 12 rows not yet browser-verified stay unpublished, including the Paris 2024 Chronoscope nickname and a Speedmaster Racing reference.
+    page.locator("#query").fill("522.30.43.51.02.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("56-omega-pending-chronoscope-paris-2024-dotted")
+    page.locator("#query").fill("Paris 2024")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("57-omega-paris-2024-not-found")
+    page.locator("#query").fill("329.30.44.51.01.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("58-omega-pending-racing-dotted")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")
