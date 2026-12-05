@@ -160,9 +160,9 @@ function card(record) {
   link.rel = 'noopener noreferrer';
   source.append(link);
   const item = { catalogue_id: record.id, brand: record.maker, model: record.model || record.collection, reference: record.reference, era: 'modern', source: 'catalogue' };
-  const add = button('Add to My Collection', event => use('addPanel', li, item, event.currentTarget));
+  const add = button('Add to My Collection', () => use('addPanel', li, item));
   const view = button('In My Collection ✓ (View)', () => use('showCollection'));
-  const again = button('Add another', event => use('addPanel', li, item, event.currentTarget), 'quiet');
+  const again = button('Add another', () => use('addPanel', li, item), 'quiet');
   const report = make('a', 'Report an Error', 'find-report');
   report.href = REPORT;
   const actions = make('div', undefined, 'vault-actions');
@@ -175,7 +175,7 @@ function card(record) {
 function notFound(text) {
   status.textContent = NOT_FOUND;
   const li = make('li', undefined, 'find-card');
-  li.append(button('Add it by hand', event => use('manualPanel', undefined, undefined, { brand: brand.value, model: text.trim() }, false, event.currentTarget), 'primary'));
+  li.append(button('Add it by hand', () => use('manualPanel', undefined, undefined, { brand: brand.value, model: text.trim() }), 'primary'));
   cards.clear();
   results.replaceChildren(li);
 }
@@ -188,8 +188,6 @@ async function run(event) {
   const selection = { maker: brand.value, text: query.value };
   if (activeSearch?.maker === selection.maker && activeSearch.text === selection.text) return;
   submitted = true;
-  brand.removeAttribute('aria-invalid');
-  query.removeAttribute('aria-invalid');
   activeSearch = selection;
   cards.clear();
   results.replaceChildren();
@@ -200,13 +198,8 @@ async function run(event) {
     const index = await loadIndex();
     if (!isCurrent()) return;
     const entry = index.brands.find(item => item.name === selection.maker);
-    if (!entry || !selection.text.trim()) {
-      const field = entry ? query : brand;
-      status.textContent = entry ? 'Type a model name or number, then press Search.' : 'Choose a brand first.';
-      field.setAttribute('aria-invalid', 'true');
-      field.focus();
-      return;
-    }
+    if (!entry) { status.textContent = 'Choose a brand first.'; brand.focus(); return; }
+    if (!selection.text.trim()) { status.textContent = 'Type a model name or number, then press Search.'; query.focus(); return; }
     const records = await recordsFor(entry);
     if (!isCurrent()) return;
     const found = search(records, selection.text);
@@ -225,10 +218,8 @@ async function run(event) {
 function start() {
   [brand, query, status, results] = ['brand', 'query', 'status', 'results'].map(byId);
   byId('search').addEventListener('submit', run);
-  const invalidateSearch = event => {
-    const wasInvalid = event.currentTarget.hasAttribute('aria-invalid');
-    event.currentTarget.removeAttribute('aria-invalid');
-    if (!activeSearch && !wasInvalid) return;
+  const invalidateSearch = () => {
+    if (!activeSearch) return;
     activeSearch = undefined;
     status.textContent = '';
   };
@@ -238,7 +229,7 @@ function start() {
     if (!submitted) status.textContent = LOAD_FAILED;
   });
   byId('mine').onclick = () => use('showCollection');
-  byId('by-hand').onclick = event => use('manualPanel', undefined, undefined, { brand: brand.value }, false, event.currentTarget);
+  byId('by-hand').onclick = () => use('manualPanel', undefined, undefined, { brand: brand.value });
   collectionChanged();
   document.addEventListener('collectionchange', () => {
     collectionChanged();

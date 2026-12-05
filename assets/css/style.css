@@ -545,3 +545,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (prefers-reduced-motion:reduce){
   .card{transition:none}
 }
+
+/* Share the reading size and visible status treatment with Find a Watch. */
+.page.find,
+.page.find :is(p,li,dd,dt,label,span,strong,summary,input,select,textarea,button) {
+  font-size:var(--reading-size)
+}
+.page.find .vault-add{font-size:1.25rem}
+.find #status:empty,.find p.vault-status:empty{display:block;margin:0}
+.page.find :focus-visible{outline:3px solid #96794c;outline-offset:3px}
+@media (prefers-color-scheme:dark){
+  .page.find{--navy:var(--ivory);--muted:#c5c3bc;color:var(--ivory)}
+  .page.find :is(.find-card,.vault-note,.vault-stat,.vault-due li){
+    --navy:#14213d;--muted:#555953;color:var(--charcoal)
+  }
+}
