@@ -73,11 +73,16 @@ OMEGA_CHECKS = [
     ("220.20.34.20.10.002", 1, ["Seamaster Aqua Terra Shades", "220.20.34.20.10.002"], "batch8-shades-dotted"),
     ("210.92.44.20.01.003", 1, ["Seamaster Diver 300M", "210.92.44.20.01.003"], "batch8-diver-dotted"),
     ("21092442001003", 1, ["Seamaster Diver 300M", "210.92.44.20.01.003"], "batch8-diver-compact"),
-    ("Constellation", 75, ["Constellation"], "model-constellation"),
+    ("Constellation", 116, ["Constellation"], "model-constellation"),
     ("131.10.28.60.01.001", 1, ["Constellation", "131.10.28.60.01.001"], "batch9-constellation-dotted"),
     ("13123412110001", 1, ["Constellation", "131.23.41.21.10.001"], "batch9-constellation-compact"),
     ("215.30.40.20.03.002", 1, ["Seamaster Planet Ocean 600M", "215.30.40.20.03.002"], "batch9-planet-ocean-dotted"),
     ("21530402003002", 1, ["Seamaster Planet Ocean 600M", "215.30.40.20.03.002"], "batch9-planet-ocean-compact"),
+    ("De Ville Prestige", 7, ["De Ville Prestige"], "model-de-ville-prestige"),
+    ("131.10.29.20.52.001", 1, ["Constellation", "131.10.29.20.52.001"], "batch10-constellation-29-dotted"),
+    ("13110256002002", 1, ["Constellation", "131.10.25.60.02.002"], "batch10-constellation-25-compact"),
+    ("434.20.42.22.02.001", 1, ["De Ville Prestige", "434.20.42.22.02.001"], "batch10-prestige-dotted"),
+    ("43420412102001", 1, ["De Ville Prestige", "434.20.41.21.02.001"], "batch10-prestige-compact"),
 ]
 FAKE = "Zzzz 000000"
 NOT_FOUND = "We haven't verified this watch yet. You can still add it manually to your collection."
@@ -246,6 +251,15 @@ def check(browser, width):
     page.locator("#query").press("Enter")
     expect(page.locator("#status")).to_have_text(NOT_FOUND)
     shot("49-omega-held-burgundy-red-compact")
+    # Batch 10: the two Constellation rows whose printed Lilac dial disagrees with hidden Purple are held.
+    page.locator("#query").fill("131.15.29.20.60.001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("50-omega-held-lilac-purple-steel-dotted")
+    page.locator("#query").fill("13118292060001")
+    page.locator("#query").press("Enter")
+    expect(page.locator("#status")).to_have_text(NOT_FOUND)
+    shot("51-omega-held-lilac-purple-alligator-compact")
 
     # A Rolex reference under the Omega brand is not found, and Omega references are not found under Rolex.
     page.locator("#query").fill("126710BLNR")
