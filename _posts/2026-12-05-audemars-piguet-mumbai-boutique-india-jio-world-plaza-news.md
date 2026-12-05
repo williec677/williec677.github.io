@@ -3,7 +3,7 @@ layout: post
 title: "Audemars Piguet Opens Its Mumbai Boutique: The Royal Oak Brand Is Back in India, and Its CEO Says AP Absorbed the US Tariff Costs"
 seo_title: "Audemars Piguet Mumbai Boutique Opens at Jio World Plaza: AP Returns to India"
 description: "Audemars Piguet opened a dedicated boutique at Jio World Plaza in Mumbai on December 4, 2026 with Kapoor Watch Company, its first in India per The Hour Markers. CEO Ilaria Resta told The Economic Times AP absorbed US tariff costs instead of raising prices and makes only about 50,000 watches a year. Swiss watch exports to India rose 28.6% to about $359.9 million USD (CHF 307.3 million) in ten months."
-date: 2026-12-05 08:30:00 -0500
+date: 2026-12-05 08:29:00 -0500
 category_label: News
 cluster: news
 tags: [news, audemars piguet, ap, royal oak, india, mumbai, jio world plaza, kapoor watch company, ilaria resta, boutique opening, watch retail, swiss watch exports, tariffs, luxury watch market, watch industry]
