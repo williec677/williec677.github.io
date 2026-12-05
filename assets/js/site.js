@@ -36,10 +36,50 @@
     var a = document.createElement("a");
     a.href = "#" + hx.id;
     a.textContent = hx.textContent;
+    hx.tabIndex = -1;
     li.appendChild(a);
     list.appendChild(li);
   }
   nav.appendChild(kicker);
   nav.appendChild(list);
   body.parentNode.insertBefore(nav, body);
+})();
+
+(function () {
+  const finder = document.querySelector('.page.find');
+  if (!finder) return;
+  const collection = finder.querySelector('#vault');
+  const launchers = new WeakMap();
+
+  finder.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const action = button.textContent.trim();
+    const card = button.closest('.find-card');
+
+    // Capture before the existing handlers render or replace the collection form.
+    if (card && (action === 'Add to My Collection' || action === 'Add another')) {
+      launchers.set(card, button);
+    } else if (button.matches('#by-hand,.vault-add') || action === 'Add it by hand' ||
+               (collection.contains(button) && action === 'Edit')) {
+      launchers.set(collection, button);
+    }
+
+    const form = button.closest('.vault-form');
+    if (action !== 'Cancel' || !form) return;
+    const scope = card || collection;
+    const opener = launchers.get(scope);
+    launchers.delete(scope);
+    // A Cancel handler may remove the original button and recreate its view.
+    requestAnimationFrame(() => {
+      if (form.isConnected) return;
+      const replacement = opener && [...scope.querySelectorAll('button')]
+        .find(candidate => candidate.textContent.trim() === opener.textContent.trim());
+      const fallback = card ? finder.querySelector('#query') :
+        finder.querySelector(collection.hidden ? '#by-hand' : '#mine');
+      const target = [opener, replacement, fallback].find(candidate =>
+        candidate?.isConnected && !candidate.disabled && candidate.getClientRects().length);
+      target?.focus();
+    });
+  }, {capture:true});
 })();

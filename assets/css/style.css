@@ -113,12 +113,12 @@ h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 .post-body code{font-size:.88em;background:var(--subtle);padding:.05em .3em;border-radius:3px}
 .verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:1rem 1.15rem;margin:0 0 1.2rem}
 .verdict p{margin:.2rem 0 0;font-size:1.05rem}
-.shop-callout{font:.95rem/1.5 var(--sans);background:var(--subtle);border:1px solid var(--line);border-left:3px solid var(--gold);padding:.7rem .9rem;border-radius:4px;margin:1.2rem 0}
+.shop-callout{font:var(--reading-size)/1.5 var(--sans);background:var(--subtle);border:1px solid var(--line);border-left:3px solid var(--gold);padding:.7rem .9rem;border-radius:4px;margin:1.2rem 0}
 .shop-callout .shop-lead{font-weight:600;margin-right:.25rem}
 .disclosure{font:.82rem/1.45 var(--sans);color:var(--muted);background:var(--subtle);border-left:3px solid var(--gold);padding:.65rem .85rem;border-radius:4px;margin:0 0 1.3rem}
 .takeaways{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;padding:.85rem 1.15rem 1rem;margin:1.8rem 0;box-shadow:0 1px 0 rgba(20,33,61,.04)}
 .takeaways h2{margin:.15rem 0 .6rem;font-size:1.15rem}
-.sources{font-size:.88rem;color:var(--muted)}
+.sources{font-size:var(--reading-size);color:var(--muted)}
 .post-cta{margin:2rem 0 1.2rem;padding:1.15rem 1.2rem;background:var(--navy);color:#eef;border-radius:12px;font-size:.97rem}
 .post-cta a{color:#fff}
 .related{margin-top:2.2rem}
@@ -163,7 +163,7 @@ h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 .strap-specs{width:100%;border-collapse:collapse;font:.92rem/1.4 var(--sans);margin:1rem 0}
 .strap-specs th,.strap-specs td{border:1px solid var(--line);padding:.45rem .55rem;text-align:left;vertical-align:top}
 .strap-specs th{background:var(--subtle);width:38%}
-.strap-sources{font-size:.88rem;color:var(--muted)}
+.strap-sources{font-size:var(--reading-size);color:var(--muted)}
 /* Added for the comparison redesign: search, crumbs, TOC, author, follow */
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .header-tools{display:none}
@@ -178,7 +178,7 @@ h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 .page-listing .site-search input::placeholder{color:var(--muted)}
 .page-listing .site-search button{background:var(--accent);color:#fff}
 .page-listing .site-search button:hover{background:var(--smoke)}
-#search-status{margin:0 0 1rem}
+#search-status{margin:0 0 1rem;font-size:var(--reading-size)}
 .search-item{display:contents}
 .search-item[hidden]{display:none}
 @media (min-width:980px){
@@ -204,11 +204,12 @@ h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 
 .author-box{display:flex;gap:.9rem;align-items:flex-start;margin:0 0 1.2rem;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .author-box img{width:64px;height:64px;border-radius:12px;flex:none}
+.author-box > div{min-width:0}
 .author-box p{margin:.2rem 0 0}
-.author-links{font:.9rem var(--sans);display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.45rem}
-.author-methodology{font:.86rem/1.5 var(--sans);color:var(--muted);margin:.5rem 0 0}
+.author-links{font:var(--reading-size)/1.5 var(--sans);display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.45rem}
+.author-methodology{font:var(--reading-size)/1.5 var(--sans);color:var(--muted);margin:.5rem 0 0}
 
-.share{font:.9rem var(--sans);color:var(--muted);margin:0 0 1.6rem}
+.share{font:var(--reading-size)/1.5 var(--sans);color:var(--muted);margin:0 0 1.6rem}
 .share a{margin-left:.55rem}
 
 .promo-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
@@ -385,7 +386,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 }
 .desk-card p {
   margin: 0;
-  font: 1rem/1.55 var(--sans);
+  font: var(--reading-size)/1.55 var(--sans);
 }
 .desk-card .vault-artwork { margin: 0; border-bottom: 1px solid var(--gold); }
 .vault-artwork { position: relative; }
@@ -505,7 +506,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   display:inline-flex;align-items:center;min-inline-size:var(--target-size);min-block-size:var(--target-size)
 }
 .nav-wrap[open] .nav-mobile{
-  max-block-size:min(75vh,calc(100dvh - 5.5rem));
+  max-block-size:min(75vh,max(var(--target-size),calc(100dvh - 5.5rem)));
   grid-template-columns:repeat(2,minmax(0,1fr))
 }
 .brand{min-inline-size:min(100%,11rem)}
@@ -516,10 +517,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   font-size:var(--reading-size)
 }
 .tool-table{overflow-wrap:anywhere}
-.crumbs a,main .kicker > a,.section-links a{
+.crumbs a,main .kicker > a,.section-links a,.toc a,.tool-index h2 a,.tool-brand-list a,.share a,.author-links a,
+.sf-jump a,.sf-item h3 a,.sf-size > p:last-child > a,.strap-sources a{
   display:inline-flex;align-items:center;min-block-size:var(--target-size);min-inline-size:var(--target-size)
 }
-.crumbs a,main .kicker > a{font-size:var(--reading-size)}
+.crumbs a,main .kicker > a,.tool-brand-list a{font-size:var(--reading-size)}
+.toc .kicker{font-size:var(--reading-size)}
+.toc ol{display:grid;gap:.25rem}
+.share a{padding-inline:.3rem;justify-content:center}
+.tool-brand-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
 :where(main) :is(button,input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea,summary,.button,.button-secondary),
 .page-listing .site-search :is(input,button),.record-actions button:not(.button){
   min-block-size:var(--target-size);max-inline-size:100%;font-size:var(--reading-size)
@@ -559,4 +565,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .page.find :is(.find-card,.vault-note,.vault-stat,.vault-due li){
     --navy:#14213d;--muted:#555953;color:var(--charcoal)
   }
+}
+
+/* Strap Finder instructions and result controls are primary content. */
+.sf-controls,.sf-controls :is(input,select,button,.meta),.sf-helper summary,
+.sf-jump,.sf-item :is(h3,p),.sf-size p,.strap-answer,.strap-finder > .meta,.strap-model > .meta,.strap-model .strap-specs {
+  font-size:var(--reading-size)
+}
+.sf-controls :is(input,select,button),.sf-helper summary,.sf-shop-btn {
+  min-block-size:var(--target-size);
+  min-inline-size:var(--target-size)
+}
+.sf-controls :is(input,select),.sf-chip {border-color:var(--muted)}
+.sf-jump a{margin-inline-end:.4rem}
+@media (max-width:25rem){
+  .sf-item-inner,.sf-best{flex-wrap:wrap}
+  .sf-item-copy{flex-basis:100%}
 }
