@@ -569,7 +569,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 
 /* Strap Finder instructions and result controls are primary content. */
 .sf-controls,.sf-controls :is(input,select,button,.meta),.sf-helper summary,
-.sf-jump,.sf-item :is(h3,p),.sf-size p,.strap-answer,.strap-finder > .meta,.strap-model > .meta,.strap-model .strap-specs {
+.sf-jump,.sf-item :is(h3,p),.sf-size p,.sf-badge,.sf-best-label,.strap-style-label,
+.strap-answer,.strap-finder > .meta,.strap-model > .meta,.strap-model .strap-specs {
   font-size:var(--reading-size)
 }
 .sf-controls :is(input,select,button),.sf-helper summary,.sf-shop-btn {
