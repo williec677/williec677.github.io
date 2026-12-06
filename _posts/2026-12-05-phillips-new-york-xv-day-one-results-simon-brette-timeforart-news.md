@@ -1,9 +1,10 @@
 ---
 layout: post
-title: "Phillips New York Day One Final Results: About $67.3 Million USD, Every Lot Sold, and a Simon Brette Charity Watch Hits $2,600,500 USD"
-seo_title: "Phillips New York Watch Auction XV Day One Results: Simon Brette $2.6 Million, Session I and TimeForArt Totals"
-description: "Final Saturday results from Phillips New York Watch Auction XV: all 77 Session I lots and all 26 TimeForArt charity lots sold for about $67.3 million USD combined by our count, led late in the day by a one of a kind Simon Brette x Anita Porchet watch at $2,600,500 USD on a $60,000 to $120,000 USD estimate. Prices include the buyer's premium."
+title: "Phillips New York Watch Auction Results: Pink Gold Patek 2499 Sells for $5,565,000 USD and the Weekend Tops About $110.1 Million USD"
+seo_title: "Phillips New York Watch Auction Results: Patek 2499 Auction Price $5,565,000 USD, Weekend Total"
+description: "Final Phillips New York watch auction results for Watch Auction XV: all 196 lots sold for about $110.1 million USD over the weekend by our own count. Sunday's pink gold Patek Philippe 2499 sold for $5,565,000 USD, an F.P. Journe Grande Sonnerie made $4,960,000 USD, a Philippe Dufour Simplicity made $1,587,500 USD, and Saturday's F.P. Journe at $8,832,000 USD stayed the top lot. Prices include the buyer's premium."
 date: 2026-12-05 18:20:00 -0500
+last_modified_at: 2026-12-06 16:39:00 -0500
 category_label: News
 cluster: news
 tags: [news, auction, auction results, phillips, new york, timeforart, swiss institute, simon brette, anita porchet, enamel, f.p. journe, resonance, tourbillon souverain, richard mille, daniel roth, mcgonigle, urban jurgensen, atelier wen, anoma, baltic, chanel, chopard, patek philippe, rolex, paul newman, independent watchmaking]
@@ -20,6 +21,8 @@ ig_caption: "$2,600,500 USD for a charity watch estimated at $60,000 to $120,000
 ---
 Saturday at Phillips New York is in the books, and the last big surprise of the day came from a charity session. At about 12:25 PM ET we [reported the first half of Session I](https://mrtictoctalk.com/phillips-new-york-xv-results-journe-souscription-akrivia-ak-02-news/), led by the $8,832,000 USD F.P. Journe Souscription No. 13 and the $7,017,000 USD Akrivia AK-02. Now both Saturday sessions are complete: Session I (lots 1 to 77) and Session II, the TimeForArt benefit auction (lots 78 to 103). Here is everything that happened after our first report, plus the day one numbers.
 
+**Update, Sunday December 6:** Session III is done, and it was a big one. The pink gold Patek Philippe 2499 sold for **$5,565,000 USD**, an F.P. Journe Grande Sonnerie made **$4,960,000 USD** and a Philippe Dufour Simplicity reached **$1,587,500 USD**. By our own count, every one of the 196 lots in the sale found a buyer, for about **$110.1 million USD** across the weekend. Jump to the [Sunday results](#sunday-session-iii), or keep reading for Saturday.
+
 **How to read the numbers:** every result is Phillips' "Sold For" price, which includes the buyer's premium. Every estimate is Phillips' pre sale estimate, which does not include the premium. Phillips' published premium is 27% of the hammer up to $2,000,000 USD, 21% from there to $8,000,000 USD and 14.5% above that, so any hammer price I mention is our own math from those rates. Phillips had not published an official sale total or press release for Saturday when I checked at about 6:20 PM ET, so the totals below are **our own tally** of the lot by lot results on the [Phillips sale page](https://www.phillips.com/auction/NY080226) and the individual Phillips lot pages linked below.
 
 ## Day one by the numbers
@@ -27,7 +30,7 @@ Saturday at Phillips New York is in the books, and the last big surprise of the 
 * **Session I:** all 77 lots sold, for **about $63,335,000 USD** with premium by our count
 * **Session II, TimeForArt:** all 26 lots sold (every one was offered with no reserve), for **about $3,971,000 USD** with premium by our count
 * **Saturday combined:** **about $67,306,000 USD** across 103 lots
-* **For scale:** before the sale, Phillips gave a total low estimate "in excess of $25 million" for all 196 lots across both days, in its [November 9 catalogue release](https://www.phillips.com/press/release/phillips-celebrates-horological-excellence-with-the-release-of-the-full-catalogue-for-the-highest-value-watch-auction-ever-hosted-in-the-us). Saturday alone came in at more than two and a half times that, with Session III (lots 104 to 196) still to go on Sunday
+* **For scale:** before the sale, Phillips gave a total low estimate "in excess of $25 million" for all 196 lots across both days, in its [November 9 catalogue release](https://www.phillips.com/press/release/phillips-celebrates-horological-excellence-with-the-release-of-the-full-catalogue-for-the-highest-value-watch-auction-ever-hosted-in-the-us). Saturday alone came in at more than two and a half times that, before Sunday's Session III (lots 104 to 196), which we cover further down
 
 When Phillips releases its official totals I will update this story. Official numbers can differ slightly from a manual count, so treat ours as a close guide, not the final word.
 
@@ -97,7 +100,63 @@ Day one at Phillips said the same thing twice. In the morning, independent watch
 
 **Reality check:** a one of a kind charity watch with a famous enameler's dial is not a normal market price. The $2.6 million USD result does not mean a regular Simon Brette is suddenly worth that, and much of the TimeForArt money is generosity toward a good cause. If you want to know what a watch you own really sells for, use our guide on [how to find real sold prices for vintage watches](https://mrtictoctalk.com/how-to-find-real-sold-prices-for-vintage-watches/).
 
-**Still to come Sunday at 10 AM ET:** Session III, lots 104 to 196, led by the pink gold Patek Philippe 2499 (lot 123, estimated in excess of $3,000,000 USD per our [Phillips New York preview](https://mrtictoctalk.com/phillips-new-york-watch-auction-xv-seinfeld-daytona-patek-2499-news/)), a Philippe Dufour Simplicity (lot 194) and an F.P. Journe Grande Sonnerie (lot 195, estimate $800,000 to $1,600,000 USD).
+## Sunday, Session III: the pink gold Patek 2499 sells for $5,565,000 USD {#sunday-session-iii}
+
+Session III (lots 104 to 196) ran Sunday at 10 AM ET, and all 93 lots sold. Every price below is Phillips' "Sold For" price, which includes the buyer's premium, and every estimate is Phillips' pre sale estimate, which does not.
+
+**The totals, by our own count:** adding up Phillips' "Sold For" prices for lots 104 to 196 gives **about $42.8 million USD** for Sunday. Add Saturday's **about $67.3 million USD** and the whole Phillips New York Watch Auction XV comes to **about $110.1 million USD**, with all 196 lots sold. I could not find an official total from Phillips, on its [sale page](https://www.phillips.com/auction/NY080226) or in its press releases, when I checked at about 4:40 PM ET on Sunday, so these are our numbers, not Phillips'. When Phillips releases its official totals I will update this story.
+
+**For scale:** Phillips' own [press release for its June sale](https://www.phillips.com/press/release/twice-in-six-months-phillips-shatters-record-for-the-most-successful-watch-auction-in-us-history) put that sale at $75,807,200 USD and called it the record total for a watch auction in the US. Our count for this weekend is more than $34 million USD above that. Phillips has not called this weekend a record yet, so I am not calling it one until the official total is out. Before the sale, Phillips gave a total low estimate "in excess of $25 million" USD, so the weekend came in at more than four times that.
+
+**The top lot of the weekend has not changed:** Saturday's F.P. Journe Souscription No. 13 at **$8,832,000 USD** is still number one. Nothing on Sunday sold within $3 million USD of it.
+
+### Lot 123, Patek Philippe 2499 "Second Series" in pink gold: $5,565,000 USD
+
+This was the watch the whole sale was built around, and it is the Patek 2499 auction price to remember from this weekend. Per the [Phillips lot page](https://www.phillips.com/detail/patek-philippe/239259):
+
+* **The watch:** reference 2499, made in 1953, 18K pink gold, 37.5 mm, with a manual wind movement of 23 jewels that Phillips says is stamped twice with the Geneva Seal, on a leather strap with a pink gold Patek Philippe pin buckle
+* **What it is:** a perpetual calendar chronograph with moon phases. That means a stopwatch plus a calendar that keeps track of the different month lengths and leap years on its own. Phillips says only 349 reference 2499 watches were ever made, and only eight Second Series examples in pink gold have been publicly identified
+* **The condition story:** Phillips calls its condition immaculate and says it comes from an important European collector
+* **Estimate:** in excess of $3,000,000 USD, no upper figure given
+* **Result:** **$5,565,000 USD** sold for, including the buyer's premium. Before the premium that is about $4,500,000 USD by our math, or about one and a half times the starting estimate
+
+That is exactly the same price as Saturday's F.P. Journe Chronomètre à Résonance "Pre-Souscription" (lot 33, $5,565,000 USD), so the two are tied for fifth highest result of the weekend. Only four lots in the sale sold for more. I have not seen Phillips call this result a record, so I am not calling it one.
+
+**My take:** Phillips notes that some collectors consider the 2499 the most beautiful vintage watch design ever made, and a pink gold Second Series in this condition almost never comes up. More than $5.5 million USD is what that kind of rarity can fetch.
+
+### Lot 195, F.P. Journe Grande Sonnerie: $4,960,000 USD
+
+Per the [Phillips lot page](https://www.phillips.com/detail/f.p.-journe/241818):
+
+* **The watch:** made in 2006, stainless steel, 42 mm, manual wind calibre 1505 with 40 jewels, white gold dial, steel bracelet, with its certificate and presentation box
+* **What a grande sonnerie is:** a watch that chimes on its own, striking the hour and then the quarter hours as time passes. In petite sonnerie mode it chimes only the quarters. This one also repeats the time when you press a button
+* **Why it was special:** Phillips says it came from the original owner, who bought it new in January 2006 and never wore it since, and that it is one of the first F.P. Journe Grande Sonneries ever delivered. Per Phillips, fewer than 60 were made between 2006 and 2018
+* **Estimate:** $800,000 to $1,600,000 USD
+* **Result:** **$4,960,000 USD**, more than three times the high estimate (about $4,000,000 USD before the premium, by our math)
+
+### Lot 194, Philippe Dufour Simplicity: $1,587,500 USD
+
+Per the [Phillips lot page](https://www.phillips.com/detail/philippe-dufour/238955):
+
+* **The watch:** an early Simplicity, number 60, made around 2003, 18K white gold, 37 mm, manual wind calibre 11 with 21 jewels, on a crocodile strap with a white gold pin buckle. It shows the time with a small seconds dial and nothing else
+* **Why collectors love it:** Phillips describes the Simplicity as one of the finest time only watches made today, finished by hand by Dufour, who builds only about a dozen watches a year. Phillips says 205 Simplicity watches are known to have been produced
+* **Estimate:** $300,000 to $600,000 USD
+* **Result:** **$1,587,500 USD**, more than two and a half times the high estimate (about $1,250,000 USD before the premium, by our math)
+
+### More Sunday highlights
+
+All with premium, all from Phillips' lot pages:
+
+* **Lot 110, F.P. Journe Tourbillon Souverain "Régence Losange":** platinum, circa 2017, limited to 10 pieces, with a handcrafted Régence Losange dial. Estimate $600,000 to $1,200,000 USD, result **$4,960,000 USD**, the exact same price as the Grande Sonnerie ([lot page](https://www.phillips.com/detail/f.p.-journe/236900))
+* **Lot 113, Patek Philippe ref. 5971/13P-010 Perpetual Calendar Chronograph "Emerald Set":** platinum, circa 2011, with 42 baguette cut emeralds on the case adding up to 3.33 carats. Estimate $600,000 to $1,200,000 USD, result **$2,286,000 USD** ([lot page](https://www.phillips.com/detail/patek-philippe/237376))
+* **Lot 108, F.P. Journe Octa Réserve de Marche "Prototype":** made in 2000 in platinum, one of three prototypes Phillips says were built before the Octa went on sale. Estimate in excess of $500,000 USD, result **$2,032,000 USD** ([lot page](https://www.phillips.com/detail/f.p.-journe/237155))
+* **Lot 134, Rolex Cosmograph Daytona "Paul Newman" "Champagne" ref. 6241:** yellow gold, circa 1968. Estimate $450,000 to $900,000 USD, result **$1,016,000 USD** ([lot page](https://www.phillips.com/detail/rolex/238010))
+* **Lot 196, Piaget Grande Sonnerie Gouvernor "Unique Piece":** made in 1997 in white gold with diamonds. Phillips says it was made for Piaget by F.P. Journe before Journe launched his own brand. Estimate $300,000 to $600,000 USD, result **$952,500 USD** ([lot page](https://www.phillips.com/detail/piaget/242168))
+* **Lot 152, Patek Philippe 2499 in yellow gold:** 1971, a Third Series watch whose yellow gold bracelet was added by Patek Philippe in 1988, which Phillips calls possibly unique. Estimate $500,000 to $1,000,000 USD, result **$914,400 USD**. So the weekend gave us two 2499 results: $5,565,000 USD for the pink gold Second Series and $914,400 USD for the yellow gold Third Series ([lot page](https://www.phillips.com/detail/patek-philippe/238572))
+
+**Sunday in one line:** the most famous watch in the sale did very well, and the independent makers did even better compared with their estimates, just like Saturday.
+
+**Reality check:** a pink gold 2499 in this condition is not a normal market watch, and its price does not tell you what a typical 2499 or any other Patek is worth. Use real sold prices for the exact reference, condition and year.
 
 ## Shop the category
 
@@ -107,13 +166,15 @@ Keeping your collection safe? A {% include aff.html network="amazon" url="https:
 
 ## The bottom line
 
-* **Sale:** Phillips New York Watch Auction XV, Saturday, December 5, 2026, Sessions I and II complete; prices include buyer's premium
-* **Day one total:** about **$67.3 million USD** by our count, all 103 lots sold; Phillips' official total not yet published
-* **Top lot of the day:** F.P. Journe Tourbillon Souscription No. 13, **$8,832,000 USD**
+* **Sale:** Phillips New York Watch Auction XV, Saturday December 5 and Sunday December 6, 2026, all three sessions complete; prices include buyer's premium
+* **Weekend total:** about **$110.1 million USD** by our count, all 196 lots sold; Phillips' official total not yet published when I checked on Sunday afternoon
+* **Sunday, Session III:** about **$42.8 million USD** by our count, all 93 lots sold, led by the pink gold Patek Philippe 2499 (lot 123) at **$5,565,000 USD**
+* **Sunday highlights:** F.P. Journe Grande Sonnerie **$4,960,000 USD**, Philippe Dufour Simplicity **$1,587,500 USD**
+* **Saturday, Sessions I and II:** about **$67.3 million USD** by our count, all 103 lots sold
+* **Top lot of the weekend:** F.P. Journe Tourbillon Souscription No. 13, **$8,832,000 USD**
 * **Charity star:** Simon Brette x Anita Porchet Chronomètre Artisans, **$2,600,500 USD** (estimate $60,000 to $120,000 USD)
 * **TimeForArt total:** about **$3.97 million USD** by our count, all for the Swiss Institute
-* **Next:** Session III Sunday at 10 AM ET with the pink gold Patek 2499
 
-Would you have bid on the Brette, or is a $2.6 million USD charity watch too rich for you? Tell us in the comments.
+Would you have bid on the Brette, or is a $2.6 million USD charity watch too rich for you? And would you have gone after the pink gold 2499? Tell us in the comments.
 
 [YouTube @MrTicTocTalk](https://www.youtube.com/@MrTicTocTalk) · [Instagram @mrtictoctalk](https://www.instagram.com/mrtictoctalk) · [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk) · [X @MrTicTocTalk](https://x.com/MrTicTocTalk) · [Facebook Mr. Tictoctalk](https://www.facebook.com/profile.php?id=61583792139178)
