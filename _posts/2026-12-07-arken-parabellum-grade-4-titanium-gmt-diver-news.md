@@ -3,7 +3,7 @@ layout: post
 title: "Arken Parabellum: A Grade 4 Titanium GMT Diver With a Hidden Second Time Zone, About $909 USD (£700)"
 seo_title: "Arken Parabellum Titanium GMT: Specs, Price, Release Date"
 description: "British micro brand Arken unveiled the Parabellum on December 7, 2026: 40 mm grade 4 titanium, 13 mm thick, 200 m, Miyota 9075 travel GMT with a 24 hour indicator hidden under the dial edge, 18 mm lugs. Price £700, about $909 USD at the Dec 7 exchange rate. Orders open December 12, deliveries from January 2027."
-date: 2026-12-07 12:20:00 -0500
+date: 2026-12-07 12:15:00 -0500
 category_label: News
 cluster: news
 tags: [news, arken, parabellum, micro brand, british watches, gmt, travel watch, titanium, grade 4 titanium, dive watch, miyota 9075, under 1000, tool watch, 40mm watches]
