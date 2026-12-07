@@ -1460,3 +1460,19 @@ Window checked: ~2026-12-06 8:30 AM ET through ~2026-12-06 12:30 PM ET. Publishe
 | 2026-12-06 | Follow ups still open: Phillips official total / record press release, Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams), Christie's Online NY Edit closes Dec 11, Christie's official sell through, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento closes Dec 31, HYT US pricing, Mondaine Classic Black US price, Casio EFR-109 / AMW-920 Casio US price, Citizen NK0051 green/black US, BA111OD US price on brand checkout, AP Mumbai official statement, plus prior open items | Prior | open |
 
 Window checked: ~2026-12-06 12:30 PM ET through ~2026-12-06 6:20 PM ET. Published: none (nothing new worth a post).
+
+
+## Check run 2026-12-07 ~8:25 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-07 | CHECK RUN: Dec 7 8 AM ET news run. Window ~Dec 6 6:20 PM ET to ~Dec 7 8:40 AM ET. | Monochrome, Fratello, Hodinkee, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad RSS; web search | 2 posts |
+| 2026-12-07 | A. Lange & Söhne Odysseus Platinum ref. 363.025F: first platinum Odysseus, 950 Pt 40.5 x 11.1 mm, 120 m, rhodium colored dial, black rhodium gold hands/indices with lume, L155.1 Datomatic (312 parts, 31 jewels, 4 Hz, 50 h, platinum rotor mass), black rubber with new 950 Pt push button micro adjust deployant, 250 numbered; price on request (no USD) | Monochrome, Hodinkee, Fratello (Dec 7) | Covered (standalone): a-lange-sohne-odysseus-platinum-363-025f-news |
+| 2026-12-07 | Chopard Classic Chronograph Tour Auto 2027 (Mille Miglia Classic Chronograph special): Chopard new Tour Auto timekeeper replacing Baltic, 36th edition Apr 18 to 24 2027; 40.5 x 12.88 mm Lucent Steel, 50 m, ETA A322-11 based COSC, 54 h, 100 pcs France only, price TBC | Monochrome (Dec 7), Forlaps | Covered (grouped): chopard-tour-auto-2027-alpine-eagle-flying-tourbillon-diamonds-roger-w-smith-book-news |
+| 2026-12-07 | Chopard Alpine Eagle 41 XP Flying Tourbillon diamonds ref. 298616-2001: Lucent Steel, WG bezel 2.85 ct baguettes, Rhône Blue, L.U.C 96.24-L, 65 h, COSC + Geneva Seal, 8.28 mm (Chopard) vs 8.2 mm (Fratello) flagged, Fratello body says 25,500 vph vs spec table 25,200 (used 25,200); price on request; appears in Chopard festive 2026 selection so framed as hands on, not launch | Fratello hands on (Dec 7), chopard.com | Covered (grouped): same roundup |
+| 2026-12-07 | Roger W. Smith OBE "The Pursuit of Time", first book published wholly by Hodinkee, foreword Ben Clymer, £95 (about $123 USD at ECB Dec 4 1.2949) | Hodinkee (Dec 7) | Covered (grouped): same roundup |
+| 2026-12-07 | aBtW Time Machines: circa 1974 Omega Seamaster 600 Ploprof | aBlogtoWatch | Skipped: vintage feature, not news |
+| 2026-12-07 | Follow ups still open: Lange Odysseus Platinum USD price, Chopard Tour Auto price, Sotheby's NY Dec 7 results, Phillips official total, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams), Christie's Online NY Edit closes Dec 11, Furlan Marri Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento Dec 31, HYT, Mondaine, Casio EFR-109 / AMW-920, Citizen NK0051 green/black US, BA111OD brand US price, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-06 6:20 PM ET through ~2026-12-07 8:40 AM ET. Published: a-lange-sohne-odysseus-platinum-363-025f-news, chopard-tour-auto-2027-alpine-eagle-flying-tourbillon-diamonds-roger-w-smith-book-news.
+
