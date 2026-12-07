@@ -3,7 +3,7 @@ layout: post
 title: "Chopard Classic Chronograph Tour Auto 2027, a Diamond Alpine Eagle Flying Tourbillon and Roger W. Smith's New Book, About $123 USD (£95)"
 seo_title: "Chopard Tour Auto 2027 Chronograph, Alpine Eagle 41 XP Flying Tourbillon 298616-2001, Roger W. Smith The Pursuit of Time"
 description: "December 7, 2026 roundup: Chopard takes over Tour Auto timekeeping from Baltic with a 100 piece, France only Classic Chronograph Tour Auto 2027 (40.5 mm Lucent Steel, COSC automatic, price to be confirmed); Fratello goes hands on with the diamond bezel Alpine Eagle 41 XP Flying Tourbillon ref. 298616-2001 (price on request); and Hodinkee publishes Roger W. Smith's memoir The Pursuit of Time at £95, about $123 USD."
-date: 2026-12-07 08:35:00 -0500
+date: 2026-12-07 08:22:00 -0500
 category_label: News
 cluster: news
 tags: [news, chopard, mille miglia, tour auto, alpine eagle, flying tourbillon, lucent steel, 298616-2001, roger w smith, watch books, hodinkee, limited edition, chronograph]

@@ -3,7 +3,7 @@ layout: post
 title: "A. Lange & Söhne Odysseus Platinum 363.025F: The First Platinum Odysseus, 250 Pieces, With a New Micro Adjust Clasp on Rubber"
 seo_title: "A. Lange & Söhne Odysseus Platinum 363.025F: Specs, Price, Limited Edition"
 description: "A. Lange & Söhne unveiled the Odysseus Platinum, ref. 363.025F, on December 7, 2026: the first Odysseus in 950 platinum, 40.5 x 11.1 mm, 120 m, rhodium colored dial, in house L155.1 Datomatic with 50 hours, black rubber strap with a new platinum micro adjust deployant clasp, limited to 250 pieces. Price on request; no USD price published yet."
-date: 2026-12-07 08:30:00 -0500
+date: 2026-12-07 08:20:00 -0500
 category_label: News
 cluster: news
 tags: [news, a lange & sohne, lange, odysseus, odysseus platinum, 363.025f, platinum watches, german watches, glashutte, l155.1 datomatic, luxury sports watch, limited edition]
