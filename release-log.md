@@ -1476,3 +1476,18 @@ Window checked: ~2026-12-06 12:30 PM ET through ~2026-12-06 6:20 PM ET. Publishe
 
 Window checked: ~2026-12-06 6:20 PM ET through ~2026-12-07 8:40 AM ET. Published: a-lange-sohne-odysseus-platinum-363-025f-news, chopard-tour-auto-2027-alpine-eagle-flying-tourbillon-diamonds-roger-w-smith-book-news.
 
+
+
+## Check run 2026-12-07 ~12:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-07 | CHECK RUN: Dec 7 12 PM ET news run. Window ~Dec 7 8:40 AM ET to ~12:20 PM ET. | Monochrome, Fratello, Hodinkee, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Gear Patrol RSS; web search | 1 post |
+| 2026-12-07 | Arken Parabellum: British micro brand's third model; 40 x 13 x 46 mm grade 4 titanium, 200 m, sapphire (inner AR), bidirectional 60 min titanium bezel, BGW9, graphite grey dial, hidden 24 h GMT marker under dial edge read on engraved rehaut ("Two Is One"), Miyota 9075 (28,800 vph, 24 jewels, ~42 h), brass anchor + TPU ring + soft iron cage, ISO 1413 / ISO 764 baseline, 18 mm screwed lug bars, nylon strap; £700 (about $909 USD at ECB Dec 7 1.2986; Hodinkee ~$900; no Arken USD price found); orders Dec 12, deliveries Jan 2027; not limited; "Arken Armoury" owners edition, no details. Fratello calls it "second flagship model" to follow Instrumentum language vs Hodinkee "third model"; framed as third model overall | Hodinkee, Fratello, Oracle of Time (Dec 7) | Covered (standalone): arken-parabellum-grade-4-titanium-gmt-diver-news |
+| 2026-12-07 | Casio Edifice EFR-109 US availability $135 (Gear Patrol, gagadget) | Gear Patrol (Dec 7) | Skipped: covered Dec 3 (swatch-soaring-goat... roundup); Gear Patrol confirms $135 US for D and L versions |
+| 2026-12-07 | Monochrome hands on Studio Underd0g 04SERIES Calendar (covered Nov 13); SJX Lange Odysseus Platinum (covered 8 AM); Gear Patrol Unimatic SuperSlim (covered Dec 6), Timex x Todd Snyder Dylan restock; W&W American made EDC guide; Revolution x Blancpain NY event, Revolution Last Week in Watches; Casio AMW-910 (Gizmochina, logged earlier) | RSS | Skipped: covered, restock, features or recaps |
+| 2026-12-07 | Sotheby's NY Important Watches N12370: sessions 10 AM (lots 1 to 104) and 2 PM ET (lots 105 to 204); no results yet | web search | Follow up: 6 PM run |
+| 2026-12-07 | Follow ups still open: Sotheby's NY Dec 7 results, Arken USD price / Armoury edition, Lange Odysseus Platinum USD price, Chopard Tour Auto price, Phillips official total, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams), Christie's Online Dec 11, Furlan Marri Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento Dec 31, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-07 8:40 AM ET through ~2026-12-07 12:20 PM ET. Published: arken-parabellum-grade-4-titanium-gmt-diver-news.
+
