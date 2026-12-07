@@ -1491,3 +1491,17 @@ Window checked: ~2026-12-06 6:20 PM ET through ~2026-12-07 8:40 AM ET. Published
 
 Window checked: ~2026-12-07 8:40 AM ET through ~2026-12-07 12:20 PM ET. Published: arken-parabellum-grade-4-titanium-gmt-diver-news.
 
+
+
+## Check run 2026-12-07 ~6:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-07 | CHECK RUN: Dec 7 6 PM ET news run. Window ~Dec 7 12:20 PM ET to ~6:40 PM ET. | Monochrome, Fratello, Hodinkee, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Gear Patrol RSS; web search; Sotheby's sale and lot pages | 2 posts |
+| 2026-12-07 | Sotheby's Important Watches NY N12370 results: total $33,493,400 USD, 191 of 201 sold (~95%) per Watch Collecting Lifestyle (no Sotheby's press release yet); Patek 5374/300P-001 $3,231,000; 5711/1A-018 Tiffany $1,920,000 (above $1.6M high); Aquanaut Luce Rainbow $1,792,000; Journe Black Label $1,472,000, Vagabondage III $1,408,000, Vagabondage I $1,100,800, Résonance lot 63 $1,024,000; 5208R $1,024,000; 3974J $960,000; Voutilainen GMT-6 $1,280,000; Crash $448,000; DiMaggio Cartier $371,200; Andersen No. 431 $409,600; Breguet 3450PR $320,000; Rainbow Daytona $384,000. All incl premium | WCL (Dec 7), Sotheby's sale/lot pages (estimates) | Covered (standalone): sothebys-new-york-important-watches-results-patek-5374-tiffany-nautilus-journe-news |
+| 2026-12-07 | Bulova x Pantone Surveyor Aqua Splash: 96B524 34 mm date cal. 8215 $575 USD, 96C157 37 mm day date cal. 8205 $595 USD (prices per aBtW; Bulova page no price yet), dyed MOP dial in Pantone 14-4812 Aqua Splash (COTY 2027, announced Dec 1), 21 jewels, ~42 h, 30 m, display back with Pantone chip, 5,000 each, spring 2027 | Bulova.com/pantone, aBlogtoWatch (Dec 7), Pantone, NPR | Covered (standalone): bulova-pantone-surveyor-aqua-splash-96b524-96c157-news |
+| 2026-12-07 | Boccia Titanium Digital Watch gold 3738-08 ($295 USD Boccia US, out of stock; EUR 159 DE; ¥29,700 JP), 37 x 9 mm, 50 m | Gear Patrol (Dec 7), boccia.com | Skipped: already listed at retailers in DE and JP, not clearly a new launch; digital line debuted 2025 |
+| 2026-12-07 | W&W weekend auction highlights (Christie's, Phillips); Gear Patrol Citizen Orca Nordstrom Rack deal | RSS | Skipped: recap (covered) / deal |
+| 2026-12-07 | Follow ups still open: Sotheby's official total / press release, Bulova Pantone price on bulova.com, Arken USD price / Armoury edition, Lange Odysseus Platinum USD price, Chopard Tour Auto price, Phillips official total, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams), Christie's Online Dec 11, Furlan Marri Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento Dec 31, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-07 12:20 PM ET through ~2026-12-07 6:40 PM ET. Published: sothebys-new-york-important-watches-results-patek-5374-tiffany-nautilus-journe-news, bulova-pantone-surveyor-aqua-splash-96b524-96c157-news.
