@@ -1520,3 +1520,16 @@ Window checked: ~2026-12-07 12:20 PM ET through ~2026-12-07 6:40 PM ET. Publishe
 | 2026-12-08 | Follow ups still open: Horage USD price, Sotheby's official total / press release, Bulova Pantone price on bulova.com, Arken USD price / Armoury edition, Lange Odysseus Platinum USD price, Chopard Tour Auto price, Phillips official total, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams, Horage preorder), Christie's Online Dec 11, Furlan Marri Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento Dec 31, plus prior open items | Prior | open |
 
 Window checked: ~2026-12-07 6:40 PM ET through ~2026-12-08 8:30 AM ET. Published: vacheron-constantin-overseas-perpetual-calendar-ultra-thin-skeleton-pink-gold-green-news, greubel-forsey-nano-foudroyante-titanium-krayon-anyday-rose-gold-horage-superjust-microreg-news.
+
+
+## Check run 2026-12-08 ~12:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-08 | CHECK RUN: Dec 8 12 PM ET news run. Window ~Dec 8 8:30 AM ET to ~Dec 8 12:25 PM ET. | Monochrome, Fratello, Hodinkee, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Gear Patrol RSS (WatchTime / WatchPro 403, Reddit 429); web search | 1 post |
+| 2026-12-08 | Ming x Jason Anderson 37.JA Blue / Red / Yellow: Spectrum paintings photographed by Wesley Wong, printed on Japanese washi paper, laser cut in Switzerland on brass base; new Jazz Moderne skyscraper handset; Polar White lume in crystal, SLN X1 hands; 38 x 10.85 x 44.73 mm 316L, 100 m, 20 mm QR; Sellita SW210.M1 manual 18 j 4 Hz ~40 h; FKM straps Slate / Brick Red / Mango; 150 pcs (100 Blue, 30 Yellow, 20 Red); CHF 5,000 ex tax (about $5,845 USD at Dec 8 rate 1.169, no Ming USD price); orders Dec 9 13:00 GMT (8 AM ET); ships 4 to 8 weeks; US orders DDP since Dec 1 (Ming journal); TimeForArt prototype set $57,150 Dec 5 (Fratello) | Ming product page + journal, Monochrome, Fratello, SJX (Dec 8) | Covered (standalone): ming-jason-anderson-37-ja-blue-red-yellow-washi-paper-dial-news |
+| 2026-12-08 | W&W Ressence Type 11 review (launched Apr 2026 W&W); Hodinkee GPHG Geneva diary; Gear Patrol Vacheron Overseas QP skeleton PG green (covered 8 AM); aBtW Arken Parabellum (covered Dec 7); Monochrome / SJX Greubel Nano Foudroyante Ti and Fratello Horage (covered 8 AM); smartwatch launches (Huawei, Lenovo) | RSS, web | Skipped: review / feature / covered / smartwatches |
+| 2026-12-08 | Follow ups still open: Ming 37.JA sell through (Red 20 pcs), Horage USD price, Sotheby's official total / press release, Bulova Pantone price on bulova.com, Arken USD price / Armoury edition, Lange Odysseus Platinum USD price, Chopard Tour Auto price, Phillips official total, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams, Horage preorder), Christie's Online Dec 11, Furlan Marri Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento Dec 31, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-08 8:30 AM ET through ~2026-12-08 12:25 PM ET. Published: ming-jason-anderson-37-ja-blue-red-yellow-washi-paper-dial-news.
+
