@@ -1,21 +1,18 @@
 :is(.page-market,.page-vault,.page-vault-commercial) main.wrap {padding-block-start:0}
-:is(.page-market,.page-vault) :is(.nav a,.vault-link,.header-search,.nav-toggle,.footer-links a) {
-  display:inline-flex;align-items:center;min-height:44px
-}
 .desk-hero {
   display:grid;grid-template-columns:minmax(0,1fr);background:var(--charcoal);color:var(--ivory);
   box-shadow:0 0 0 100vmax var(--charcoal);clip-path:inset(0 -100vmax);align-items:stretch
 }
 .desk-hero>div {padding:clamp(2rem,5vw,5rem) clamp(.1rem,3vw,3rem) clamp(2rem,5vw,5rem) 0}
-.desk-eyebrow {color:var(--gold);font:650 .8rem/1.45 var(--sans);letter-spacing:.15em;margin:0 0 1rem}
+.desk-eyebrow {color:var(--gold);font:650 var(--reading-size)/1.45 var(--sans);letter-spacing:.15em;margin:0 0 1rem}
 .desk-hero h1 {font:400 clamp(2.55rem,4.8vw,5.2rem)/1.02 var(--display);letter-spacing:-.055em;margin:0 0 1rem;color:var(--ivory);max-width:18ch}
 .desk-hero h1 em {color:var(--gold)}
-.desk-hero p:not(.desk-eyebrow) {max-width:54ch;font:1.05rem/1.65 var(--sans);color:#e9e4db}
+.desk-hero p:not(.desk-eyebrow) {max-width:54ch;font:var(--reading-size)/1.65 var(--sans);color:#e9e4db}
 .desk-hero figure {position:relative;margin:0;min-width:0}
 .desk-hero figure img {display:block;width:100%;height:100%;object-fit:cover;max-height:34rem}
 .desk-hero figcaption {position:absolute;bottom:.75rem;right:.75rem;background:#171c20e6;color:#f4eee3;padding:.3rem .6rem;font:.8rem var(--sans)}
 .desk-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.1rem;margin:1rem 0}
-.desk-actions a,.desk-actions button,.product-section summary,.product-section button,.product-section .button,.product-section input:not([type=checkbox]),.product-section select {min-height:44px}
+.desk-actions a,.desk-actions button,.product-section summary,.product-section button,.product-section .button,.product-section input:not([type=checkbox]),.product-section select {min-height:var(--target-size)}
 .product-section summary {cursor:pointer;align-content:center;font-weight:600;overflow-wrap:anywhere}
 .desk-actions a,.product-section .button {display:inline-flex;align-items:center}
 .desk-hero .button {background:var(--gold);color:var(--charcoal)}
@@ -23,18 +20,18 @@
 .product-section {margin-block:clamp(2.3rem,5.2vw,5rem);scroll-margin-top:6rem;min-width:0}
 .product-section>h2 {font:400 clamp(1.85rem,3.6vw,3.4rem)/1.1 var(--display);letter-spacing:-.035em;color:var(--ink);margin:0 0 .9rem}
 .product-section>p {max-width:75ch}
-.product-note {padding:1rem 1.2rem;border-left:3px solid var(--gold);background:var(--subtle);font:1rem/1.5 var(--sans)}
-.product-section button:not(.button),.record-actions button:not(.button) {border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.55rem .85rem;font:600 .95rem/1.35 var(--sans);border-radius:2px;cursor:pointer}
+.product-note {padding:1rem 1.2rem;border-left:3px solid var(--gold);background:var(--subtle);font:var(--reading-size)/1.5 var(--sans)}
+.product-section button:not(.button),.record-actions button:not(.button) {border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.55rem .85rem;font:600 var(--reading-size)/1.35 var(--sans);border-radius:2px;cursor:pointer}
 .product-section button:hover {border-color:var(--accent)}
-.product-controls label,.entry-panel label {font:600 .95rem/1.4 var(--sans);display:block;min-width:0}
+.product-controls label,.entry-panel label {font:600 var(--reading-size)/1.4 var(--sans);display:block;min-width:0}
 .product-controls input,.product-controls select,.entry-panel textarea,.entry-panel select {
   display:block;width:100%;max-width:100%;margin-top:.4rem;padding:.55rem .7rem;color:var(--ink);background:var(--paper);
-  border:1px solid var(--muted);border-radius:2px;font:1rem/1.5 var(--sans)
+  border:1px solid var(--muted);border-radius:2px;font:var(--reading-size)/1.5 var(--sans)
 }
 .page-vault .product-controls {display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;padding:1.2rem;background:var(--card);border:1px solid var(--line);margin:1.2rem 0}
 .vault-summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:1.5rem 0}
 .vault-summary div {background:var(--smoke);color:var(--ivory);padding:clamp(.85rem,2.3vw,1.8rem);min-width:0}
-.vault-summary dt {color:var(--gold-soft);font:550 .93rem/1.4 var(--sans)}
+.vault-summary dt {color:var(--gold-soft);font:550 var(--reading-size)/1.4 var(--sans)}
 .vault-summary dd {font:400 clamp(1.3rem,2.7vw,2.45rem)/1.18 var(--display);margin:.55rem 0 0;overflow-wrap:anywhere}
 .register-grid {padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:start}
 .register-grid li {min-width:0;overflow-wrap:anywhere}
@@ -48,17 +45,13 @@
 .page-vault .entry-panel {max-width:58rem}
 .page-vault textarea {resize:vertical}
 .product-section :is(a,button) {text-underline-offset:.17em}
-.product-section p>a:not(.card-link),.product-section li>a:not(.card-link),.data-record a {display:inline-block;align-content:center;min-height:44px}
+.product-section p>a:not(.card-link),.product-section li>a:not(.card-link),.data-record a {display:inline-block;align-content:center;min-height:var(--target-size)}
 @media (min-width:760px){
   .desk-hero,.page-market .market-hero {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
   .desk-hero figure img {position:absolute;inset:0}
   .vault-summary {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:759px){.desk-hero figure{aspect-ratio:2.1}.desk-hero>div{padding-inline-end:0}}
-:is(.page-market,.page-vault) :is(.brand,.footer-brand,.footer-links a,.nav a,.header-search,.vault-link,.nav-toggle) {
-  display:inline-flex;min-inline-size:44px;min-block-size:44px;align-items:center;justify-content:center
-}
-
 /* Keep the approved compositions intact in both the stacked and split layouts. */
 .desk-hero figure.vault-artwork {
   align-self: center;
@@ -72,3 +65,6 @@
 .desk-hero .vault-artwork figcaption {
   inset: auto auto .7rem .7rem;
 }
+
+.desk-actions a,.data-record a {min-inline-size:var(--target-size)}
+.product-section button:not(.button),.collector-chart-picker select {border-color:var(--muted)}

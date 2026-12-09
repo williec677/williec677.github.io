@@ -44,7 +44,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <img class="brand-logo" src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="44" height="44">
+        <img class="brand-logo" src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="" width="44" height="44">
         <span class="brand-text">MrTicTocTalk</span>
       </a>
       <nav class="nav nav-desktop" aria-label="Main">
@@ -66,18 +66,18 @@
       </details>
     </div>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     {{ content }}
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       {% unless page.private_tool %}{% include ad.html slot=site.adsense.slot_footer %}{% endunless %}
       <a class="footer-brand" href="{{ '/' | relative_url }}">
-        <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="40" height="40">
+        <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="" width="40" height="40">
         <span>MrTicTocTalk <em>Journal</em></span>
       </a>
       <p class="footer-tag">{{ site.tagline }}</p>
-      <p class="footer-links">
+      <nav class="footer-links" aria-label="Footer">
         <a href="{{ '/collector-vault/' | relative_url }}">Collector Vault</a>
         <a href="{{ '/market-intelligence/' | relative_url }}">Market Intelligence</a>
         <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
@@ -92,7 +92,7 @@
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a href="{{ site.instagram_url }}" rel="me noopener" target="_blank">Instagram</a>
         {% if site.x_url != "" %}<a href="{{ site.x_url }}" rel="me noopener" target="_blank">X</a>{% endif %}
-      </p>
+      </nav>
       {% if site.affiliates.amazon_tag != "" or site.affiliates.ebay_campid != "" %}<p class="fine">{% if site.affiliates.amazon_tag != "" %}As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>{% endif %}
       <p class="fine">Independent collector content. Not affiliated with, sponsored by, or endorsed by Rolex, Tudor, Omega, Seiko, or any brand mentioned. Brand and model names are used only to identify the watches discussed. © {{ site.time | date: "%Y" }} MrTicTocTalk.</p>
     </div>

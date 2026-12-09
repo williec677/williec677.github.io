@@ -14,7 +14,7 @@ sitemap: false
   <p>Find a buying guide, a reference note, or a news post by title, topic, or brand.</p>
 </section>
 {% include search-form.html input_id="search-input" %}
-<p class="meta" id="search-status">Browse every article, or type to filter.</p>
+<p class="meta" id="search-status" role="status">Browse every article, or type to filter.</p>
 <div class="card-grid" id="search-results">
   {% for post in site.posts %}
     <div class="search-item" data-search="{{ post.title | escape }} {{ post.description | escape }} {{ post.category_label | escape }} {{ post.tags | join: ' ' | escape }}">

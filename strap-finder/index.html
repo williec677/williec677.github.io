@@ -16,8 +16,8 @@ permalink: /strap-finder/
   <div class="sf-controls" hidden>
     <div class="sf-search-wrap">
       <label for="sf-q">Search a brand, model or reference</label>
-      <input id="sf-q" type="search" placeholder="Try Submariner, SKX007 or 126710" autocomplete="off" aria-autocomplete="list" aria-controls="sf-suggest" aria-expanded="false">
-      <ul id="sf-suggest" class="sf-suggest" hidden role="listbox"></ul>
+      <input id="sf-q" type="search" placeholder="Try Submariner, SKX007 or 126710" autocomplete="off" aria-controls="sf-suggest">
+      <ul id="sf-suggest" class="sf-suggest" hidden aria-label="Watch suggestions"></ul>
     </div>
     <div class="sf-filter-grid">
       <div>
@@ -199,28 +199,27 @@ What is a curved end strap?|A curved end strap is shaped to sit flush against th
   function renderSuggest(){
     var raw=q.value.toLowerCase().trim();
     suggest.innerHTML='';
-    if(raw.length<2){ suggest.hidden=true; q.setAttribute('aria-expanded','false'); return; }
+    if(raw.length<2){ suggest.hidden=true; return; }
     var words=raw.split(/\s+/);
     var hits=catalog.filter(function(m){return words.every(function(x){return m.s.indexOf(x)>-1;});}).slice(0,8);
     hits.forEach(function(m){
       var li=document.createElement('li');
       var btn=document.createElement('button');
       btn.type='button';
-      btn.setAttribute('role','option');
       btn.textContent=m.label;
       btn.addEventListener('click',function(){
         q.value=m.label;
         suggest.hidden=true;
-        q.setAttribute('aria-expanded','false');
         run();
         var target=document.getElementById(m.id);
-        if(target){ target.scrollIntoView({behavior:'smooth',block:'start'}); }
+        var link=target && !target.hidden && target.querySelector('h3 a');
+        if(link){ link.focus(); }
+        else { q.focus(); }
       });
       li.appendChild(btn);
       suggest.appendChild(li);
     });
     suggest.hidden=hits.length===0;
-    q.setAttribute('aria-expanded',hits.length?'true':'false');
   }
   chips.forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -234,8 +233,13 @@ What is a curved end strap?|A curved end strap is shaped to sit flush against th
     });
   });
   q.addEventListener('input',function(){ renderSuggest(); run(); });
-  q.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ suggest.hidden=true; q.setAttribute('aria-expanded','false'); }});
-  document.addEventListener('click',function(ev){ if(!c.contains(ev.target)){ suggest.hidden=true; q.setAttribute('aria-expanded','false'); }});
+  c.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape' && !suggest.hidden){
+      suggest.hidden=true;
+      q.focus();
+    }
+  });
+  document.addEventListener('click',function(ev){ if(!c.contains(ev.target)){ suggest.hidden=true; }});
   w.addEventListener('change',run);
   psel.addEventListener('change',function(){ applyPrice(psel.value); });
   run();
