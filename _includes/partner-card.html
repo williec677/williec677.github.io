@@ -7,6 +7,7 @@ Renders nothing unless the shop is active and has a url. Code shops show the cod
 <li class="partner-card">
   <a class="button partner-card-link" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }}</a>
   <span class="partner-card-blurb">{{ s.blurb }}</span>
+  <span class="partner-card-ad">Affiliate link</span>
   {%- if s.kind == "code" and s.code and s.code != "" %}
   <span class="partner-card-code">Code: <strong>{{ s.code }}</strong></span>
   {%- endif %}

@@ -499,3 +499,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .partner-card{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
 .partner-card-blurb{flex:1 1 14rem;font-size:.95rem}
 .partner-card-code{font-size:.9rem}
+.partner-card-ad{flex:0 0 auto;font-size:.8rem;color:var(--muted)}
+/* Partner box and links page partner section. Append to assets/css/style.css (or load after it). Reuses site colors. */
+.partner-box{margin:1.6rem 0;padding:1rem 1.1rem;background:var(--subtle);border-left:3px solid var(--gold);border-radius:6px}
+.partner-heading{margin:0 0 .3rem;font:700 1.15rem/1.25 var(--sans);color:var(--ink)}
+.partner-note{margin:0 0 .8rem;font:.82rem/1.45 var(--sans);color:var(--muted)}
+.partner-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.partner-name{margin:0;font:700 1rem/1.3 var(--sans)}
+.partner-blurb,.partner-code{margin:.15rem 0 .5rem;font-size:.95rem}
+.partner-btn{display:inline-flex;align-items:center;min-height:48px}
