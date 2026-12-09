@@ -1,0 +1,84 @@
+# Partner shops shown on /shop/ and /links/.
+# RULE: an entry is shown ONLY when active: true AND url is filled in.
+# New programs stay active: false until the program has approved MrTicTocTalk and
+# the real tracking link (or code) is pasted in. Then flip active to true.
+# group: watches | preowned | straps | accessories
+# kind: link (tracking link) or code (customer types a code at checkout)
+# Keep blurb factual. No claims about price or availability without a checked date.
+
+- id: blackland
+  name: "Blackland Watch Co"
+  group: watches
+  kind: link
+  active: true
+  url: "https://blacklandwatchco.com/?ref=MRTICTOCTALK"
+  code: "MRTICTOCTALK"
+  blurb: "Hemel, Bertucci and pre owned Cartier. Coupon code MRTICTOCTALK."
+- id: tsar-bomba
+  name: "Tsar Bomba"
+  group: watches
+  kind: link
+  active: true
+  url: "https://tsarbomba.com/?ref=gwjrjgeb"
+  blurb: "Tsar Bomba watches. The Elemental TB8204Q is in the gift guide."
+- id: nwstraps
+  name: "Northwest Straps"
+  group: straps
+  kind: link
+  active: true
+  url: "https://nwstraps.com?sca_ref=12799774.nirNn5HJqU"
+  blurb: "Webbing belts, key fobs and lanyards."
+- id: styx
+  name: "STYX Watch Protection"
+  group: accessories
+  kind: link
+  active: true
+  url: "https://www.styxwatch.com/?sca_ref=12735692.SG9rzbfOBw"
+  blurb: "Protection film for luxury watches."
+
+# ---- Pending programs (December 2026). Do NOT activate before approval. ----
+- id: mezzar
+  name: "MEZZAR"
+  group: watches
+  kind: code
+  active: false
+  url: ""
+  code: ""
+  blurb: "Quartz and automatic watches. Ambassador code, commission per sale. Brand shows a final sale, check stock before linking."
+- id: northern-star
+  name: "Northern Star Watch"
+  group: watches
+  kind: link
+  active: false
+  url: ""
+  blurb: "Sapphire crystal microbrand with a charity mission. Pays per pre order only, so link it only on posts about its pre orders."
+- id: reluxe-vault
+  name: "Reluxe Vault"
+  group: preowned
+  kind: code
+  active: false
+  url: ""
+  code: ""
+  blurb: "US pre loved designer resale, mostly bags. Weak fit for a watch site, use only on posts that mention designer resale."
+- id: diy-watch-club
+  name: "DIY Watch Club"
+  group: accessories
+  kind: link
+  active: false
+  url: ""
+  blurb: "Build your own mechanical watch kits, plus parts and tools. Pairs with the movement and complication posts."
+- id: stauer
+  name: "Stauer"
+  group: watches
+  kind: link
+  active: false
+  url: ""
+  blurb: "US retailer of value priced watches and jewelry, through FlexOffers."
+- id: electricianz
+  name: "The Electricianz"
+  group: watches
+  kind: code
+  active: false
+  url: ""
+  code: ""
+  blurb: "Swiss designed electromechanical watches. Pays only when the customer types the assigned code at checkout, so always show the code next to the link."

@@ -1,0 +1,14 @@
+{%- comment -%}
+One partner shop card. Usage: {% include partner-card.html shop=s %}
+Renders nothing unless the shop is active and has a url. Code shops show the code next to the link.
+{%- endcomment -%}
+{%- assign s = include.shop -%}
+{%- if s.active and s.url and s.url != "" -%}
+<li class="partner-card">
+  <a class="button partner-card-link" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }}</a>
+  <span class="partner-card-blurb">{{ s.blurb }}</span>
+  {%- if s.kind == "code" and s.code and s.code != "" %}
+  <span class="partner-card-code">Code: <strong>{{ s.code }}</strong></span>
+  {%- endif %}
+</li>
+{%- endif -%}

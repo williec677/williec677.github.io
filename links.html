@@ -38,6 +38,12 @@ body_class: links
       <a class="links-btn links-btn-shop" href="https://tsarbomba.com/?ref=gwjrjgeb" rel="sponsored nofollow noopener" target="_blank">Tsar Bomba watches</a>
       <a class="links-btn links-btn-shop" href="https://nwstraps.com?sca_ref=12799774.nirNn5HJqU" rel="sponsored nofollow noopener" target="_blank">Northwest Straps: webbing belts, key fobs, and lanyards</a>
       <a class="links-btn links-btn-shop" href="https://www.styxwatch.com/?sca_ref=12735692.SG9rzbfOBw" rel="sponsored nofollow noopener" target="_blank">STYX Watch Protection film for luxury watches</a>
+      {%- comment -%} New partner shops appear here automatically once active: true and a url are set in _data/partner_shops.yml. Existing four stay hard coded above. {%- endcomment -%}
+      {%- assign existing = "blackland,tsar-bomba,nwstraps,styx" | split: "," -%}
+      {%- for s in site.data.partner_shops -%}{%- unless existing contains s.id -%}{%- if s.active and s.url and s.url != "" %}
+      <a class="links-btn links-btn-shop" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }}: {{ s.blurb }}{% if s.kind == "code" and s.code != "" %} Code {{ s.code }}.{% endif %}</a>
+      {%- endif -%}{%- endunless -%}{%- endfor %}
+      <a class="links-btn" href="{{ '/shop/' | relative_url }}">All watch shops I recommend</a>
     </nav>
   </section>
 
