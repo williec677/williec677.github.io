@@ -84,8 +84,6 @@ Use the {% include aff.html network="ebay" url="https://www.ebay.com/sch/i.html?
 * A factory service may replace the dial and keep the original. Choose your watchmaker carefully.
 </div>
 
-{% include partner-box.html ids="styx" heading="Protect the watch" %}
-
 <div class="sources" markdown="1">
 **Sources:** [Tudor Collector, 7016 Submariner](https://tudorcollector.com/collection/7016-2/) · [Daniel Bourn, the Tudor MN military Submariner](https://danielbourn.com/the-tudor-mn-military-submariner/) · [Timekeeper PH, Snowflake dial rot and the service trap](https://www.timekeeper.ph/movement-clinic/snowflake-dial-rot-and-the-service-trap) · [Tudor, Submariners 1969 to 1999](https://www.tudorwatch.com/en/inside-tudor/history/tudor-history-submariners-1969-to-1999) · [Tudor and the Marine Nationale](https://www.tudorwatch.com/en/inside-tudor/history/tudor-and-marine-nationale). Accessed November 2026.
 </div>

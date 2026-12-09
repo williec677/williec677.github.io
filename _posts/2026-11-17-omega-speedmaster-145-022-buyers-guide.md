@@ -98,8 +98,6 @@ For the 861, a {% include aff.html network="amazon" url="https://www.amazon.com/
 * Seahorse, straight writing, and NASA backs should fit the suffix and serial.
 </div>
 
-{% include partner-box.html ids="styx" heading="Protect the watch" %}
-
 <div class="sources" markdown="1">
 **Sources:** [Fratello, Speedmaster Professional 145.022 buying guide](https://www.fratellowatches.com/buying-guide-omega-speedmaster-professional-145-022/) · [Tempus Europa, 145.022 specs](https://tempuseuropa.com/en/reference/omega-speedmaster-145-022) · [Watchfid, 145.022-68 Transitional](https://www.watchfid.com/omega-speedmaster-145-022/) · [Speedmaster101, 145.022](https://speedmaster101.com/145-022/). Accessed November 2026.
 </div>
