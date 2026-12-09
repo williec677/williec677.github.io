@@ -1,0 +1,35 @@
+{%- comment -%}
+In post "Where to buy" box. Uses the SAME data file as the /shop/ page: _data/partner_shops.yml (from the 0001 patch).
+Renders ONLY shops that are active and have a url, so it is safe to place before approvals.
+Usage: {% include partner-box.html ids="diy-watch-club,stauer" heading="Where to buy" %}
+   or  {% include partner-box.html group="straps" %}
+Shows the code next to the link for code shops (The Electricianz, Reluxe Vault, MEZZAR pay only by code).
+Shops marked ids_only (Northern Star Watch pays on pre orders only) never show through group="..."; name them with ids="northern-star" on a post about their pre orders.
+Only place this box on buyer intent pages (buyer guides, gift guide, Strap Finder), never on release news posts.
+Prices are never shown here. The box links to the seller, and the seller's page has the price.
+{%- endcomment -%}
+{%- capture partner_items -%}
+{%- for s in site.data.partner_shops -%}
+  {%- assign ok = false -%}
+  {%- if s.active and s.url and s.url != "" -%}
+    {%- if include.group and s.group == include.group and s.ids_only != true -%}{%- assign ok = true -%}{%- endif -%}
+    {%- if include.ids and include.ids contains s.id -%}{%- assign ok = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if ok -%}
+  <li class="partner-item">
+    <p class="partner-name">{{ s.name }}</p>
+    <p class="partner-blurb">{{ s.blurb }}</p>
+    {%- if s.kind == "code" and s.code and s.code != "" %}<p class="partner-code">My code: <strong>{{ s.code }}</strong> (type it at checkout)</p>{%- endif %}
+    <a class="button partner-btn" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">Visit {{ s.name }}</a>
+  </li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign partner_items = partner_items | strip -%}
+{%- if partner_items != "" -%}
+<aside class="partner-box" aria-label="{{ include.heading | default: 'Where to buy' }}">
+  <h2 class="partner-heading">{{ include.heading | default: "Where to buy" }}</h2>
+  <p class="partner-note">#ad These are affiliate links. If you buy through them or use my code, I earn a commission at no extra cost to you. Prices are set by the seller. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.</p>
+  <ul class="partner-list">{{ partner_items }}</ul>
+</aside>
+{%- endif -%}

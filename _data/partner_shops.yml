@@ -1,0 +1,98 @@
+# Partner shops shown on /shop/ and /links/.
+# RULE: an entry is shown ONLY when active: true AND url is filled in.
+# New programs stay active: false until the program has approved MrTicTocTalk and
+# the real tracking link (or code) is pasted in. Then flip active to true.
+# group: watches | preowned | straps | accessories
+# kind: link (tracking link) or code (customer types a code at checkout)
+# Keep blurb factual and reader facing (no internal notes). No claims about price or availability without a checked date.
+# Optional: ids_only: true keeps a shop out of group based "Where to buy" boxes, so it only shows where a post names it.
+
+- id: blackland
+  name: "Blackland Watch Co"
+  group: watches
+  kind: link
+  active: true
+  url: "https://blacklandwatchco.com/?ref=MRTICTOCTALK"
+  code: "MRTICTOCTALK"
+  blurb: "Hemel, Bertucci and pre owned Cartier. Coupon code MRTICTOCTALK."
+- id: tsar-bomba
+  name: "Tsar Bomba"
+  group: watches
+  kind: link
+  active: true
+  url: "https://tsarbomba.com/?ref=gwjrjgeb"
+  blurb: "Tsar Bomba watches. The Elemental TB8204Q is in the gift guide."
+- id: nwstraps
+  name: "Northwest Straps"
+  group: straps
+  kind: link
+  active: true
+  url: "https://nwstraps.com?sca_ref=12799774.nirNn5HJqU"
+  blurb: "Webbing belts, key fobs and lanyards."
+- id: styx
+  name: "STYX Watch Protection"
+  group: accessories
+  kind: link
+  active: true
+  url: "https://www.styxwatch.com/?sca_ref=12735692.SG9rzbfOBw"
+  blurb: "Protection film for luxury watches."
+
+- id: sangamon
+  name: "Sangamon Watches"
+  group: watches
+  kind: link
+  active: true
+  url: "https://sangamonwatches.com/?ref=hrcyltby"
+  short: "Americana themed watches"
+  blurb: "Americana themed watches, including the Route 66 Centennial, plus watch cases and accessories."
+- id: northern-star
+  name: "Northern Star Watch"
+  group: watches
+  kind: link
+  active: true
+  ids_only: true
+  url: "https://www.northernstarwatch.com/?af=E4E0S"
+  short: "Sentinel watch pre orders"
+  blurb: "Sentinel automatic watches with a hexagonal case and a Miyota 90S5 movement. The Verdant Sentinel is open for pre orders as of December 9, 2026."
+
+# ---- Pending or inactive programs (December 2026). Do NOT activate before approval. ----
+# Blurbs below are reader facing so they are ready the day a program is approved and a link is pasted in.
+# MEZZAR is skipped and stays inactive (not promoted).
+- id: mezzar
+  name: "MEZZAR"
+  group: watches
+  kind: code
+  active: false
+  url: ""
+  code: ""
+  blurb: "Quartz and automatic watches. Use my code at checkout."
+- id: reluxe-vault
+  name: "Reluxe Vault"
+  group: preowned
+  kind: code
+  active: false
+  url: ""
+  code: ""
+  blurb: "Pre loved designer resale from a US seller, mostly bags. Use my code at checkout."
+- id: diy-watch-club
+  name: "DIY Watch Club"
+  group: accessories
+  kind: link
+  active: false
+  url: ""
+  blurb: "Build your own mechanical watch with kits, parts and tools."
+- id: stauer
+  name: "Stauer"
+  group: watches
+  kind: link
+  active: false
+  url: ""
+  blurb: "A US retailer of value priced watches and jewelry."
+- id: electricianz
+  name: "The Electricianz"
+  group: watches
+  kind: code
+  active: false
+  url: ""
+  code: ""
+  blurb: "Swiss designed electromechanical watches. Type my code at checkout so the purchase counts."

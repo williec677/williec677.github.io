@@ -130,3 +130,17 @@
 @media (prefers-color-scheme:dark){
   .links-nav .links-btn-shop:not(.links-btn-feature){border-color:var(--line)}
 }
+
+/* Link groups inside the shop section (gifts, straps and tools, watches, pre owned) */
+.links-group-title{
+  margin:1.4rem 0 .25rem;
+  font:700 1.1rem/1.25 var(--sans);
+  color:var(--ink);
+}
+.links-group-note{
+  margin:0 0 .6rem;
+  font:.82rem/1.45 var(--sans);
+  color:var(--muted);
+  text-align:left;
+}
+.links-nav-newsletter{margin:0 0 1.5rem}

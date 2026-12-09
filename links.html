@@ -13,31 +13,68 @@ body_class: links
   <p class="links-slogan">Talking Time. One Watch at a Time.</p>
   <p class="links-lede">Watch education, honest prices, and the Journal in one place.</p>
 
+  <nav class="links-nav links-nav-newsletter" aria-label="Newsletter">
+    <a class="links-btn links-btn-feature" href="{{ '/newsletter/' | relative_url }}">
+      <span class="links-kicker">Free every week</span>
+      <span class="links-title">The MrTicTocTalk Weekly Watch Report</span>
+    </a>
+  </nav>
+
   <section class="links-shop" aria-labelledby="links-shop-title">
-    <h2 id="links-shop-title" class="links-shop-title">This week's watch deals</h2>
-    <p class="links-disclosure">#ad These are affiliate links, including Blackland Watch Co, Tsar Bomba, Northwest Straps, and STYX Watch Protection. If you buy through them or use my coupon code, MrTicTocTalk earns a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. As an eBay Partner Network Affiliate, I earn from qualifying purchases. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.</p>
-    <nav class="links-nav" aria-label="This week's watch deals">
+    <h2 id="links-shop-title" class="links-shop-title">Gifts, straps, watches and pre owned</h2>
+    <p class="links-disclosure">#ad Most links in this section are affiliate links. If you buy through them or use my coupon code, MrTicTocTalk earns a commission at no extra cost to you. Each group says which links earn. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.</p>
+
+    <h3 class="links-group-title">Gifts</h3>
+    <p class="links-group-note">Affiliate links: Blackland Watch Co, Tsar Bomba and STYX Watch Protection. Prices change, so check the seller's page.</p>
+    <nav class="links-nav" aria-label="Watch gift ideas">
       {%- assign gift_post = site.posts | where: "slug", "watch-gifts-under-500" | first -%}
       {%- if gift_post %}
       <a class="links-btn links-btn-feature" href="{{ gift_post.url | relative_url }}">
         <span class="links-kicker">Gift guide</span>
         <span class="links-title">Watch gifts under $500 USD</span>
       </a>
-      {%- endif -%}
+      {%- endif %}
+      <a class="links-btn links-btn-shop" href="https://blacklandwatchco.com/products/the-night-passage?ref=MRTICTOCTALK" rel="sponsored nofollow noopener" target="_blank">Hemel Night Passage railroad dial watch at Blackland Watch Co</a>
+      <a class="links-btn links-btn-shop" href="https://tsarbomba.com/products/tb8204q?ref=gwjrjgeb" rel="sponsored nofollow noopener" target="_blank">Tsar Bomba Elemental TB8204Q chronograph</a>
+      <a class="links-btn links-btn-shop" href="https://www.styxwatch.com/?sca_ref=12735692.SG9rzbfOBw" rel="sponsored nofollow noopener" target="_blank">STYX Watch Protection film for luxury watches</a>
+    </nav>
+
+    <h3 class="links-group-title">Straps and tools</h3>
+    <p class="links-group-note">Affiliate links: Amazon and Northwest Straps. As an Amazon Associate I earn from qualifying purchases.</p>
+    <nav class="links-nav" aria-label="Straps and tools">
       {%- assign strap_post = site.posts | where: "slug", "best-affordable-watch-straps" | first -%}
       {%- if strap_post %}
       <a class="links-btn" href="{{ strap_post.url | relative_url }}">Best affordable watch straps</a>
       {%- endif %}
+      <a class="links-btn" href="{{ '/strap-finder/' | relative_url }}">Watch Strap Finder</a>
       {% include aff.html network="amazon" url="https://www.amazon.com/s?k=barton+quick+release+watch+band" text="Quick release watch straps on Amazon" class="links-btn links-btn-shop" %}
       {% include aff.html network="amazon" url="https://www.amazon.com/s?k=barton+spring+bar+tool" text="Spring bar tools on Amazon" class="links-btn links-btn-shop" %}
       {% include aff.html network="amazon" url="https://www.amazon.com/s?k=barton+watch+roll" text="Watch rolls and travel cases on Amazon" class="links-btn links-btn-shop" %}
+      <a class="links-btn links-btn-shop" href="https://nwstraps.com?sca_ref=12799774.nirNn5HJqU" rel="sponsored nofollow noopener" target="_blank">Northwest Straps: webbing belts, key fobs and lanyards</a>
+    </nav>
+
+    <h3 class="links-group-title">Watches</h3>
+    <p class="links-group-note">Affiliate links: Blackland Watch Co, Tsar Bomba, Sangamon and Northern Star Watch. Northern Star pays me only on pre orders.</p>
+    <nav class="links-nav" aria-label="Watch shops">
+      <a class="links-btn links-btn-shop" href="https://blacklandwatchco.com/?ref=MRTICTOCTALK" rel="sponsored nofollow noopener" target="_blank">Blackland Watch Co: Hemel, Bertucci and pre owned Cartier</a>
+      <a class="links-btn links-btn-shop" href="https://tsarbomba.com/?ref=gwjrjgeb" rel="sponsored nofollow noopener" target="_blank">Tsar Bomba watches</a>
+      {%- comment -%} Sangamon and Northern Star Watch (and any later shop) come from _data/partner_shops.yml: active true and a url. {%- endcomment -%}
+      {%- assign hard_coded = "blackland,tsar-bomba,nwstraps,styx" | split: "," -%}
+      {%- for s in site.data.partner_shops -%}{%- unless hard_coded contains s.id -%}{%- if s.group == "watches" and s.active and s.url and s.url != "" %}
+      <a class="links-btn links-btn-shop" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }}: {{ s.short | default: s.blurb }}{% if s.kind == "code" and s.code != "" %} Code {{ s.code }}.{% endif %}</a>
+      {%- endif -%}{%- endunless -%}{%- endfor %}
+    </nav>
+
+    <h3 class="links-group-title">Pre owned</h3>
+    <p class="links-group-note">Affiliate links: eBay. As an eBay Partner, I may be compensated if you make a purchase through eBay links.</p>
+    <nav class="links-nav" aria-label="Pre owned watches">
       {% include aff.html network="ebay" url="https://www.ebay.com/sch/i.html?_nkw=vintage+seiko+automatic+watch" text="Vintage Seiko watches on eBay" class="links-btn links-btn-shop" customid="links" %}
       {% include aff.html network="ebay" url="https://www.ebay.com/sch/i.html?_nkw=rolex+watch&LH_ItemCondition=3000" text="Pre owned Rolex on eBay" class="links-btn links-btn-shop" customid="links" %}
-      <a class="links-btn links-btn-shop" href="https://blacklandwatchco.com/?ref=MRTICTOCTALK" rel="sponsored nofollow noopener" target="_blank">Blackland Watch Co: Hemel, Bertucci and pre owned Cartier</a>
-      <a class="links-btn links-btn-shop" href="https://blacklandwatchco.com/products/the-night-passage?ref=MRTICTOCTALK" rel="sponsored nofollow noopener" target="_blank">Hemel Night Passage railroad dial watch</a>
-      <a class="links-btn links-btn-shop" href="https://tsarbomba.com/?ref=gwjrjgeb" rel="sponsored nofollow noopener" target="_blank">Tsar Bomba watches</a>
-      <a class="links-btn links-btn-shop" href="https://nwstraps.com?sca_ref=12799774.nirNn5HJqU" rel="sponsored nofollow noopener" target="_blank">Northwest Straps: webbing belts, key fobs, and lanyards</a>
-      <a class="links-btn links-btn-shop" href="https://www.styxwatch.com/?sca_ref=12735692.SG9rzbfOBw" rel="sponsored nofollow noopener" target="_blank">STYX Watch Protection film for luxury watches</a>
+      <a class="links-btn" href="{{ '/watch-search/' | relative_url }}">Find a Watch search</a>
+    </nav>
+
+    <nav class="links-nav" aria-label="All shops">
+      <a class="links-btn" href="{{ '/shop/' | relative_url }}">All watch shops I recommend</a>
     </nav>
   </section>
 
