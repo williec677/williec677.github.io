@@ -1689,3 +1689,16 @@ Window checked: ~2026-12-10 6:25 PM ET through ~2026-12-11 8:20 AM ET. Published
 
 Window checked: ~2026-12-11 8:20 AM ET through ~2026-12-11 12:30 PM ET. Published: autodromo-barchetta-swiss-made-aventurine-beaucroft-contour-gmt-redeye-arctic-ice-timex-ironman-8-lap-restock-news (12:10 PM ET).
 
+
+
+## Check run 2026-12-11 ~6:30 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-11 | CHECK RUN: Dec 11 6 PM ET news run. Window ~Dec 11 12:30 PM ET to ~6:30 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Teddy Baldassarre, Gear Patrol, Robb Report, Hypebeast RSS (WatchPro 403, WorldTempus feed 404); web search; Esquire, kickstarter.com, timex.com | No post |
+| 2026-12-11 | Norest Masterplan Kickstarter live (Zaragoza, Spain; 39 mm 316L steel, Miyota 9015, double domed sapphire, 100 m, quick release; off white, green, black; Early Bird EUR 399 (30 units), Kickstarter EUR 429, Duo EUR 790, Trio EUR 1,140, The Eleven EUR 499; retail after campaign EUR 488; all excl VAT/shipping; about EUR 17,273 pledged, 40 backers, 39 days left at check) | kickstarter.com, Pynion Time | Held: too thin alone, group into next roundup with USD conversion |
+| 2026-12-11 | Timex Expedition Ridge 43mm digital TW4B34500 (resin, Indiglo, chrono, timer, alarm, $129 USD on timex.com) | timex.com product json (published Nov 30), Gear Patrol | Skipped: on sale since Nov 30, minor |
+| 2026-12-11 | Monochrome VC FiftySix Complete Calendar steel grey hands on (covered Nov 10); Hodinkee Autodromo Barchetta (covered 12 PM), Lange partnership, VCA ateliers photo report; Gear Patrol Circula Kontur (covered Dec 10), Seiko Presage zen gardens (covered Dec 9), RM Dizzy Hands (covered Dec 10), Timex Waterbury deal; Esquire weekly 3 (Circula, Ming 37.JA, VC Overseas QP skeleton, all covered); W&W year in watches; aBtW podcast; Teddy Porsche Design Chronograph 1 review | RSS, Esquire | Skipped: covered / features / deals |
+| 2026-12-11 | Follow ups still open: Norest Masterplan (group next run), Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Christie's Online Dec 11 results, Arken orders Dec 12, Horage USD / close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-11 12:30 PM ET through ~2026-12-11 6:30 PM ET. Published: none.
