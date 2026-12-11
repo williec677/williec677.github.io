@@ -1672,3 +1672,20 @@ Window checked: ~2026-12-10 12:30 PM ET through ~2026-12-10 6:25 PM ET. Publishe
 
 Window checked: ~2026-12-10 6:25 PM ET through ~2026-12-11 8:20 AM ET. Published: formex-space-rock-meteorite-chaykin-santa-2027-nivada-f77-midnight-blue-lebois-news (8:15 AM ET).
 
+
+
+## Check run 2026-12-11 ~12:15 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-11 | CHECK RUN: Dec 11 12 PM ET news run. Window ~Dec 11 8:20 AM ET to ~12:30 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Teddy Baldassarre, Gear Patrol, Hypebeast RSS (WatchPro 403); autodromo.com, timex.com, bulova.com | 1 post |
+| 2026-12-11 | Autodromo Barchetta (15th anniversary, first Swiss Made): 39 x 10.7 mm, 50 m, SW200 38 h, 18 mm lugs to 16, BP-011-AV1/AV2 aventurine $2,100 USD (in stock), BP-011-Y Francorchamps Yellow $1,900 USD (ships late Dec); 5 racing color dials planned | autodromo.com products.json, W&W | Covered (grouped, lead) |
+| 2026-12-11 | Beaucroft Contour GMT Redeye and Arctic Ice: 39.5 x 12.6 mm, 46.5 L2L, 100 m, Miyota 9075, 20 to 16 mm bracelet, US$899 / £795 preorder at Time+Tide Studios Dec 11, delivery early March 2027 | T+T | Covered (grouped) |
+| 2026-12-11 | Timex Ironman 8 Lap TW5M54300 (original colors) restock preorder $119 USD, ships next spring per Gear Patrol (40th Anniversary TW5M75900 covered Nov 3) | timex.com preorder, Gear Patrol | Covered (grouped) |
+| 2026-12-11 | Bulova Shelby Racer Chronograph 96K118 ($1,425 USD, 9,999 pcs): aBtW sponsored post, on sale since Aug 2026 per Gear Patrol | aBtW, bulova.com, Gear Patrol | Skipped: old release (brief mention) |
+| 2026-12-11 | Hodinkee Bring a Loupe; Revolution Laurent Lecamp profile; Gear Patrol bourbon, Timex Analog Life clothing, non watch gear | RSS | Skipped: vintage listings / profile / not watches |
+| 2026-12-11 | Formex/Chaykin roundup (8 AM): deploy 48791363993 failed, page was 404 at ~12:20 PM ET; this push redeploys it | gh run list | Follow up |
+| 2026-12-11 | Follow ups still open: Barchetta yellow ship, Beaucroft sell through, Timex restock ship date, Christie's Online Dec 11, Furlan Marri, GM5600JB-9, Norest Masterplan, Arken orders Dec 12, Horage USD / close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-11 8:20 AM ET through ~2026-12-11 12:30 PM ET. Published: autodromo-barchetta-swiss-made-aventurine-beaucroft-contour-gmt-redeye-arctic-ice-timex-ironman-8-lap-restock-news (12:10 PM ET).
+
