@@ -3,7 +3,7 @@ layout: post
 title: "Formex Space Rock Meteorite Watches From $2,310 USD, Konstantin Chaykin's Santa 2027 at About $22,003 USD (CHF 18,900), and the Last Nivada F77 Mark I"
 seo_title: "Formex Essence 41 Space Rock Meteorite Dial 2026, Konstantin Chaykin Santa 2027, Ace x Nivada Grenchen F77 Midnight Blue"
 description: "Formex brings back its silver meteorite Space Rock dial on the Essence 41 ($2,350 USD) and carbon Leggera 41 ($2,310 USD) with a 65 hour COSC movement. Plus Konstantin Chaykin's 27 piece Santa 2027 at about $22,003 USD (CHF 18,900), Ace Jewelers' 50 piece Nivada F77 Midnight Blue, a British Racing Green Lebois chronograph and Omega reopening its archives."
-date: 2026-12-11 08:25:00 -0500
+date: 2026-12-11 08:15:00 -0500
 category_label: News
 cluster: news
 tags: [news, new release, formex, essence, leggera, space rock, meteorite, cosc, chronometer, sellita, konstantin chaykin, wristmon, santa, moon phase, limited edition, nivada grenchen, f77, ace jewelers, integrated bracelet, lebois, the limited edition, chronograph, omega, extract from the archives, george daniels, phillips]

@@ -1331,7 +1331,7 @@ Window checked: ~2026-12-03 12:27 PM ET through ~2026-12-03 6:20 PM ET. Publishe
 | 2026-12-04 | X search_news rate limited (429 until 8:28 AM ET); WatchPro RSS empty/403; WatchTime feed no items; Gear Patrol feed no watch items in window | X, RSS | Note |
 | 2026-12-04 | Follow ups still open: G-Shock x CLOT US price, Christie's NY Dec 4 results, Phillips NY XV Dec 5 and 6 (Candaux lot 32, UJ Ref 2 lot 57), Anoma A2 T+T Dec 6, Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Baltic Stepgraph deliveries, Nivada stone dial sell through, Lebois sell through, Casio EFR-109 / AMW-920 US price, Neode USD, Swatch Soaring Goat sell through, plus prior open items; new: D1 Milano Grinch sell through, Rado Captain Cook Discover US retailer availability | Prior | none closed |
 
-Window checked: ~2026-12-03 6:20 PM ET through ~2026-12-04 8:25 AM ET. Published: rado-captain-cook-discover-ceramic-d1-milano-grinch-news (8:25 AM ET).
+Window checked: ~2026-12-03 6:20 PM ET through ~2026-12-04 8:25 AM ET. Published: rado-captain-cook-discover-ceramic-d1-milano-grinch-news (8:15 AM ET).
 
 ## Check run 2026-12-04 ~12:20 PM ET
 
@@ -1656,7 +1656,7 @@ Window checked: ~2026-12-10 8:30 AM ET through ~2026-12-10 12:30 PM ET. Publishe
 Window checked: ~2026-12-10 12:30 PM ET through ~2026-12-10 6:25 PM ET. Published: bonhams-london-fine-watches-results-royal-oak-perpetual-calendar-saco-daytona-unimatic-antonia-news (6:20 PM ET).
 
 
-## Check run 2026-12-11 ~8:25 AM ET
+## Check run 2026-12-11 ~8:20 AM ET
 
 | Date | Story | Sources | Status |
 |---|---|---|---|
@@ -1670,5 +1670,5 @@ Window checked: ~2026-12-10 12:30 PM ET through ~2026-12-10 6:25 PM ET. Publishe
 | 2026-12-11 | SJX VC Overseas QP skeleton (covered Dec 8); Fratello Unimatic x Massena UT5-G-DS hands on (covered Nov 25); Fratello Gallet video (covered Dec 9); Fratello top 5 chronographs of 2026 (list); aBtW March LA.B Oblongue hands on (existing model) | RSS | Skipped: covered / list / hands on |
 | 2026-12-11 | Follow ups still open: Formex Space Rock sell through, Chaykin Santa sell through, Ace F77 Midnight Blue sell through, Christie's Online Dec 11, Furlan Marri preorder closes Dec 11 3 PM CET, GM5600JB-9 Dec 11, Norest Masterplan Kickstarter Dec 11, Arken orders Dec 12, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total / SACO post sale, Dec 17 Swiss exports, plus prior open items | Prior | open |
 
-Window checked: ~2026-12-10 6:25 PM ET through ~2026-12-11 8:20 AM ET. Published: formex-space-rock-meteorite-chaykin-santa-2027-nivada-f77-midnight-blue-lebois-news (8:25 AM ET).
+Window checked: ~2026-12-10 6:25 PM ET through ~2026-12-11 8:20 AM ET. Published: formex-space-rock-meteorite-chaykin-santa-2027-nivada-f77-midnight-blue-lebois-news (8:15 AM ET).
 
