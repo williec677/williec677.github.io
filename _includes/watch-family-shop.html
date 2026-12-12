@@ -1,0 +1,5 @@
+{%- assign article = site.posts | where: "slug", page.shop_post | first -%}
+{%- if article -%}
+<p class="disclosure">This page contains affiliate links. I earn a commission if you buy through them, at no extra cost to you. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>
+{% include ebay-shop.html q=page.shop_query label=page.shop_label customid=article.slug %}
+{%- endif -%}

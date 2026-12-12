@@ -182,7 +182,8 @@ function start() {
       const [data, module] = await Promise.all([searchCatalogue(), import('./search-box.js').then(search => search.searchModules())]);
       if (!Object.hasOwn(data.styles, style)) return;
       isStyle = true;
-      selected = { style };
+      const brand = new URLSearchParams(location.hash.slice(1)).get('brand');
+      selected = { style, brand: data.index.brands.some(entry => entry.name === brand) ? brand : '' };
       current = { text: style, data, api: module, result: { watches: data.records, ignored: [], corrections: [] } };
       render();
     } else {

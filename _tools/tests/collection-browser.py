@@ -505,6 +505,57 @@ def shared_search(browser, root):
     context.close()
 
 
+def browse_directory(browser, root, base_root=None):
+    if not (root / 'watches/index.html').is_file():
+        return
+    context = browser.new_context(viewport={'width': 360, 'height': 800}, is_mobile=True, has_touch=True)
+    site = support.LocalBuild(root)
+    site.attach(context)
+    page = context.new_page()
+    page.goto(support.ORIGIN + '/')
+    page.locator('.nav-wrap > summary').click()
+    page.locator('.nav-mobile').get_by_role('link', name='Watches', exact=True).click()
+    expect(page.locator('main h1')).to_have_text('Watch Brands')
+    assert page.evaluate('document.documentElement.scrollWidth') == 360
+    page.locator('main').get_by_role('link', name=re.compile('^Rolex')).first.click()
+    expect(page.locator('main h1')).to_have_text('Rolex')
+    page.get_by_role('link', name=re.compile('^Submariner')).click()
+    expect(page.locator('main h1')).to_have_text('Rolex Submariner')
+    manifest = json.loads((root / 'watch-search/data/index.json').read_text())
+    rolex = next(entry for entry in manifest['brands'] if entry['name'] == 'Rolex')
+    records = [record for file in rolex['files'] for record in json.loads((root / 'watch-search/data' / file).read_text())]
+    family = [record for record in records if record['collection'] == 'Submariner']
+    expect(page.locator('[data-watch-list] .directory-row')).to_have_count(len(family))
+    page.get_by_role('link', name='126610LN', exact=True).click()
+    expect(page.locator('main h1')).to_have_text('Rolex Submariner 126610LN')
+    page.get_by_role('button', name='Add to My Collection').click()
+    expect(page.get_by_role('button', name='In My Collection ✓ (View)')).to_be_visible()
+    page.reload()
+    expect(page.get_by_role('button', name='In My Collection ✓ (View)')).to_be_visible()
+    many = [record for record in records if record['reference'] == '126000']
+    page.goto(support.ORIGIN + '/watches/rolex/oyster-perpetual/126000/')
+    expect(page.locator('.directory-spec')).to_have_count(len(many))
+    assert page.evaluate('document.documentElement.scrollWidth') <= 360
+    assert not site.errors, site.errors
+    context.close()
+    print('PASS phone navigation, live model list, variant specifications and persistent Add on Reference pages', flush=True)
+
+    if base_root:
+        backups = []
+        for build in (support.LocalBuild(base_root), support.LocalBuild(root)):
+            context = browser.new_context(accept_downloads=True)
+            build.attach(context)
+            page = context.new_page()
+            seed(page)
+            page.goto(VAULT)
+            exported_json = support.perform_download(page, '#export-json')
+            exported_csv = support.perform_download(page, '#export-csv')
+            backups.append((json.loads(exported_json), exported_csv))
+            context.close()
+        assert backups[0] == backups[1], 'Search and browse must preserve the legacy JSON and CSV exports'
+        print('PASS prechange and postchange JSON and CSV exports match for identical legacy records', flush=True)
+
+
 def main():
     root = Path(sys.argv[1])
     executable = os.environ.get('CHROMIUM_BIN') or shutil.which('chromium')
@@ -546,6 +597,7 @@ def main():
 
         browser = playwright.chromium.launch(**args)
         shared_search(browser, root)
+        browse_directory(browser, root, Path(sys.argv[2]) if len(sys.argv) > 2 else None)
         failure_paths(browser, root)
         restoration_paths(browser, root)
         browser.close()
