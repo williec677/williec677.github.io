@@ -1733,3 +1733,17 @@ Window checked: ~2026-12-11 6:30 PM ET through ~2026-12-12 8:25 AM ET. Published
 | 2026-12-12 | Follow ups still open: Arken sell out confirmation, Norest Masterplan funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total / SACO post sale, Seiko x TRUST Jan 15, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open |
 
 Window checked: ~2026-12-12 8:25 AM ET through ~2026-12-12 12:30 PM ET. Published: none.
+
+
+## Check run 2026-12-12 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-12 | CHECK RUN: Dec 12 6 PM ET news run. Window ~Dec 12 12:30 PM ET to ~6:25 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Teddy Baldassarre, Gear Patrol, Robb Report, Hypebeast RSS (WatchPro 403, WatchTime 403, r/Watches 403, Uhren Nerd DNS fail); X news search; web search; ECB Dec 11 (USD 1.0820, CHF 0.9297) | 1 post |
+| 2026-12-09 to 12 | RUMOR (LEAD): Rolex reportedly close to buying ~3,500 m2 building at corner of Via Montenapoleone / Via Manzoni, Milan, opposite Grand Hotel et de Milan, est EUR 135M (about $146M USD); family owned, real estate fund involved; ground floor vacated by fashion brand (Bally per nss); upper floors to lease ~7% yield; Rolex told MF Fashion no comment; Perpetual Passion Nov 4 photos show Rolex Italia on works sign (not confirmation of terms); existing boutique Via Montenapoleone 24 run by Pisa 1940 (nss) | [Il Giornale d'Italia](https://www.ilgiornaleditalia.it/news/mondo-imprese/843962/rolex-in-trattativa-per-rilevare-un-immobile-da-135-milioni-tra-via-montenapoleone-e-via-manzoni-su-circa-3-500-mq.html) (Dec 9), MF Fashion (Dec 10/11), nss (Dec 11), Perpetual Passion (Nov 4) | Covered (grouped lead, labeled rumor) |
+| 2026-12-08 to 12 | Rolex renovating former Biella binder factory, Erlenstrasse 44, Brügg near Biel: facade, two stairwells, elevator; Gebert Architekten AG per permit filings; ~90,000 sq ft complex owned by Alchimmo SA (Coronet); Rolex silent on use; analyst Oliver Müller quoted. Bulle context from rolex.com: 288,000 m2, >2,000 staff, partial opening 2029; CHF 1B per RTS/Bloomberg 2022 | Bieler Tagblatt/ajour (Dec 8), Le JDJ, Coronet (Dec 12), rolex.com | Covered (grouped) |
+| 2026-12-11 | John Bull Rolex boutique Nassau, Cable Beach, 2,000 sq ft, Rolex architects; 68 years representing Rolex (Rick Hazlewood quote) | Robb Report (Dec 11) | Covered (grouped; skipped as standalone at 12 PM) |
+| 2026-12-12 | W&W Autodromo Swiss made open house at Windup Watch Shop showroom (event); Coronet Nicholas Foulkes Parkinson's essay (private health, FT); Robb Report food/drink items | W&W, Coronet, Robb | Skipped: event / personal health / not watches |
+| 2026-12-12 | Follow ups still open: Milan building deal confirmation / Rolex statement, Brügg use, Arken sell out confirmation, Norest funding (52 backers per search snapshot), Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Seiko x TRUST Jan 15, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-12 12:30 PM ET through ~2026-12-12 6:25 PM ET. Published: rolex-milan-montenapoleone-building-rumor-brugg-factory-renovation-nassau-boutique-news (6:20 PM ET).
