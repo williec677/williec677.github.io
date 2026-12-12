@@ -2,7 +2,7 @@
 // It refuses to build, rather than skipping, if anything unverified, internal or price-like would reach the output.
 // Usage: node _catalogue_preview/public-build.mjs [output folder, default ../watch-search]
 import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises';
-import { join, dirname, relative } from 'node:path';
+import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { assertNoPrice, hasPriceText, PUBLIC_FIELDS, publicRecord, readVerifiedFile } from './verified.mjs';
@@ -85,6 +85,11 @@ export function plan(files) {
   return { outputs, allowed, brands, count };
 }
 
+export const PUBLIC_UI = [
+  'catalogue.js', 'collection-actions.js', 'find.css', 'find.js', 'index.html',
+  'lookup.js', 'lookup/nicknames.json', 'lookup/styles.json', 'search-box.css', 'search-box.js'
+];
+
 const MODEL_SHIM = "// The public page needs only this one helper from the search code.\nexport const modelLabel = record => record.model ?? record.collection ?? '';\n";
 
 export async function build(output = PUBLIC_DIR, files) {
@@ -97,14 +102,12 @@ export async function build(output = PUBLIC_DIR, files) {
     sizes[path] = budget('data', data, path);
     written.set(path, data);
   }
-  const page = await readFile(join(here, 'public', 'index.html'));
-  written.set('index.html', page);
-  written.set('find.css', await readFile(join(PUBLIC_DIR, 'find.css')));
-  // The production scripts share storage with the Vault. Keep their source in
-  // the deployed application so regenerating catalogue data cannot undo that integration.
-  const find = await readFile(join(PUBLIC_DIR, 'find.js'));
-  sizes['find.js'] = budget('search', find, 'find.js');
-  written.set('find.js', find);
+  // Catalogue regeneration takes the checked-in UI as its source.
+  for (const name of PUBLIC_UI) {
+    const data = await readFile(join(PUBLIC_DIR, name));
+    if (name.endsWith('.js')) sizes[name] = budget('search', data, name);
+    written.set(name, data);
+  }
   for (const name of ['collection-store.js', 'collection.js']) {
     const data = await readFile(join(PUBLIC_DIR, name));
     sizes[name] = budget('collection', data, name);
@@ -120,7 +123,7 @@ export async function build(output = PUBLIC_DIR, files) {
     const text = data.toString('utf8');
     if (INTERNAL.test(text)) fail(path, 'Internal-only wording would be public: ' + text.match(INTERNAL)[0]);
     if (/[$€£¥]\s?\d/.test(text) || hasPriceText(text)) fail(path, 'Price text would be public');
-    if (path.endsWith('.json')) {
+    if (path.startsWith('data/') && path.endsWith('.json')) {
       const object = JSON.parse(text);
       assertNoPrice(object, path);
       if (path !== 'data/index.json') assertPublicRecords(object, allowed);
@@ -128,7 +131,11 @@ export async function build(output = PUBLIC_DIR, files) {
   }
   await rm(join(output, 'data'), { recursive: true, force: true });
   await mkdir(join(output, 'data'), { recursive: true });
-  for (const [path, data] of written) await writeFile(join(output, path), data);
+  for (const [path, data] of written) {
+    if (resolve(output) === PUBLIC_DIR && PUBLIC_UI.includes(path)) continue;
+    await mkdir(dirname(join(output, path)), { recursive: true });
+    await writeFile(join(output, path), data);
+  }
   return { count, brands: brands.map(({ name, count }) => ({ name, count })), sizes, files: [...written.keys()].map(path => relative('.', path)) };
 }
 

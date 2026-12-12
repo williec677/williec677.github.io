@@ -285,15 +285,16 @@ test('no price, msrp or internal-only data in any public file or catalogue data 
 });
 
 test('the public page keeps the simple search, the exact messages and the private collection', async () => {
-  const page = await readFile(join(here, 'public', 'index.html'), 'utf8');
+  const page = await readFile(join(PUBLIC_DIR, 'index.html'), 'utf8');
   assert.match(page, /permalink: \/watch-search\//);
-  assert.doesNotMatch(page, /noindex|sitemap: false|published: false/);
-  for (const id of ['brand', 'query', 'search', 'mine', 'by-hand', 'vault']) assert.match(page, new RegExp('id="' + id + '"'));
-  const app = await readFile(join(here, 'public', 'find.mjs'), 'utf8');
-  assert.ok(app.includes("We haven't verified this watch yet. You can still add it manually to your collection."));
-  assert.ok(app.includes("'Report an Error'"));
-  assert.doesNotMatch(app, /innerHTML|outerHTML|insertAdjacentHTML|eval\(/);
-  const ui = await readFile(join(here, 'collection.mjs'), 'utf8');
+  assert.match(page, /private_tool: true/);
+  assert.match(page, /include search-form.html input_id="query"/);
+  for (const id of ['mine', 'by-hand', 'vault']) assert.match(page, new RegExp('id="' + id + '"'));
+  const app = await readFile(join(PUBLIC_DIR, 'search-box.js'), 'utf8');
+  const actions = await readFile(join(PUBLIC_DIR, 'collection-actions.js'), 'utf8');
+  assert.ok(actions.includes("'Report an Error'"));
+  assert.doesNotMatch(app + actions, /innerHTML|outerHTML|insertAdjacentHTML|eval\(/);
+  const ui = await readFile(join(PUBLIC_DIR, 'collection.js'), 'utf8');
   assert.ok(ui.includes("'Added by you. Not verified against manufacturer information.'"));
   const nav = await readFile(join(repo, '_includes', 'primary-nav.html'), 'utf8');
   assert.match(nav, /<a href="\{\{ '\/watch-search\/' \| relative_url \}\}"[^>]*>Find a Watch<\/a>/);

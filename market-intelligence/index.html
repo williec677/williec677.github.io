@@ -26,14 +26,13 @@ searchable: true
 <section class="product-section" id="research" aria-labelledby="research-title">
   <h2 id="research-title">Explore the Watch Market</h2>
   <p>Research watches across brands, budgets and collecting categories using documented pricing information and our independent editorial coverage.</p>
-  <form class="product-controls market-controls" id="market-controls" role="search" aria-label="Market research" hidden>
-    <label for="market-search">Brand, model or reference number</label>
-    <input type="search" id="market-search" autocomplete="off" placeholder="Search the research directory">
+  {% include search-form.html input_id="market-search" mode="market" sticky=true status="market-count" %}
+  <form class="product-controls market-controls" id="market-controls" aria-label="Market filters" hidden>
+    <fieldset class="watch-filter-row" id="market-brands"><legend>Brand</legend><div class="watch-grid"></div></fieldset>
+    <label hidden>Style<select id="market-category"><option value="">All styles</option></select></label>
     <details id="market-filters">
-      <summary>Filter and sort records</summary>
+      <summary>More filters</summary>
       <div class="market-filter-grid">
-        <label hidden>Brand<select id="market-brand"><option value="">All brands</option></select></label>
-        <label hidden>Watch category<select id="market-category"><option value="">All categories</option></select></label>
         <label hidden>Price range in USD<select id="market-price"><option value="">All prices</option></select></label>
         <label hidden>Data type<select id="market-type"><option value="">All data types</option></select></label>
         <label hidden>Observation or publication year<select id="market-year"><option value="">All years</option></select></label>
@@ -48,19 +47,20 @@ searchable: true
       </div>
     </details>
     <div class="market-control-foot">
-      <output id="market-count" for="market-search market-brand market-category market-price market-type market-year" aria-live="polite"></output>
-      <button class="button button-secondary" type="reset">Reset filters</button>
+      <output id="market-count" for="market-category market-price market-type market-year" aria-live="polite"></output>
+      <button class="button button-secondary" type="reset" hidden>Clear filters</button>
     </div>
   </form>
   <noscript><p>Browse the records below. Enable JavaScript to search, filter and sort them.</p></noscript>
-  <p class="product-note" id="market-empty" hidden>No verified records match your search and filters. Check the model or reference, or reset the filters.</p>
+  <div id="market-empty" hidden></div>
+  <section class="watch-results" id="market-watches" hidden><h3>Watches</h3><ul class="results"></ul></section>
 
   <section class="market-group" aria-labelledby="retail-heading" data-market-group="retail">
     <h3 id="retail-heading">Official Retail Prices</h3>
     <p>Compare US retail prices from the manufacturers. MSRP means the manufacturer identifies the amount as its suggested retail price. For other watches, we show the price listed on the manufacturer’s US site.</p>
     <div class="record-grid market-records">
       {% for record in current_retail %}
-        <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="retail" data-year="{{ record.verified | date: '%Y' }}">
+        <details class="data-record" id="{{ record.id | escape }}" data-record-id="{{ record.id | escape }}" data-type="retail" data-year="{{ record.verified | date: '%Y' }}">
           <summary>
             <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
             <span class="market-price"><strong>{% if record.price_label == "Official MSRP" %}MSRP {% endif %}<span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
@@ -84,7 +84,7 @@ searchable: true
     <p>Explore documented transactions from public auction results. These historical sales provide useful context for understanding individual watches, collector demand and realized prices.</p>
     <div class="record-grid market-records">
       {% for record in market.auctions %}
-        <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="auction" data-year="{{ record.date | date: '%Y' }}">
+        <details class="data-record" id="{{ record.id | escape }}" data-record-id="{{ record.id | escape }}" data-type="auction" data-year="{{ record.date | date: '%Y' }}">
           <summary>
             <span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}<span>{{ record.house | escape }}, <time datetime="{{ record.date }}">{{ record.date | date: "%b %-d, %Y" }}</time></span></span>
             <span class="market-price"><strong><span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Published realized price</span></span>
@@ -110,7 +110,7 @@ searchable: true
       {% for record in market.editorial %}
         {% assign story = site.posts | where: "url", record.article_url | first %}
         {% if story %}
-          <details class="data-record" data-record-id="{{ record.id | escape }}" data-type="editorial" data-year="{{ story.date | date: '%Y' }}">
+          <details class="data-record" id="{{ record.id | escape }}" data-record-id="{{ record.id | escape }}" data-type="editorial" data-year="{{ story.date | date: '%Y' }}">
             <summary><span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
               <span class="market-price"><strong>{{ record.category | escape }}</strong><span>Published <time datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%b %-d, %Y" }}</time></span></span></summary>
             <div class="market-details"><div>

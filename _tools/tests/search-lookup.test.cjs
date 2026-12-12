@@ -1,0 +1,137 @@
+const assert = require('node:assert/strict');
+const { readFileSync, readdirSync } = require('node:fs');
+const { resolve } = require('node:path');
+const { test } = require('node:test');
+
+const root = resolve(__dirname, '../..');
+const json = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const manifest = json('watch-search/data/index.json');
+const records = manifest.brands.flatMap(brand => brand.files.flatMap(file => json('watch-search/data/' + file)));
+const nicknames = json('watch-search/lookup/nicknames.json');
+const modulePromise = import('../../watch-search/lookup.js');
+const engine = modulePromise.then(api => api.createLookup(records, nicknames));
+const run = async (query, options) => (await engine).query(query, options);
+const ids = result => result.watches.map(record => record.id);
+const fromFamily = (maker, family) => records.filter(record => record.maker === maker && record.collection === family);
+
+test('a brand query groups model families and computes their counts from the catalogue', async () => {
+  const result = await run('Rolex');
+  const rolex = records.filter(watch => watch.maker === 'Rolex');
+  assert.equal(result.brandOnly, true);
+  assert.deepEqual(result.brands, [{ maker: 'Rolex', count: rolex.length }]);
+  assert.equal(result.models.length, new Set(rolex.map(record => record.collection)).size);
+  for (const { family, count } of result.models) assert.equal(count, fromFamily('Rolex', family).length);
+});
+
+test('full references and maker codes survive punctuation, spacing and other query words', async () => {
+  for (const query of ['Rolex Submariner 126610LN', '126610 LN', '126610-ln', '126610ln', 'm126610ln-0001']) {
+    assert.deepEqual(ids(await run(query)), ['rolex-m126610ln-0001'], query);
+  }
+  for (const query of ['Omega speedmaster 310.20.42.50.02.001', '310 20 42 50 02 001']) {
+    assert.deepEqual(ids(await run(query)), ['omega-31020425002001'], query);
+  }
+  const contradiction = await run('Omega Sea 126610LN');
+  assert.deepEqual(ids(contradiction), ['rolex-m126610ln-0001']);
+  assert.deepEqual(contradiction.ignored, ['omega', 'sea']);
+  assert.deepEqual(ids(await run('126610 41')), ids(await run('126610')));
+});
+
+test('reference prefixes start at the beginning and no digit receives typo matching', async () => {
+  assert.deepEqual((await run('126610')).watches.map(record => record.reference).sort(), ['126610LN', '126610LV']);
+  const prefix = (await run('12661')).watches;
+  assert.ok(prefix.length && prefix.every(record => record.reference.startsWith('12661')));
+  for (const query of ['26610', '1267100', '126610LX', '126611', '310.20.42.50.02.002', 'zzzz 000000']) {
+    assert.deepEqual(ids(await run(query)), [], query);
+  }
+});
+
+test('Roman, written and Arabic numerals match, along with size, order and joined names', async () => {
+  const expected = fromFamily('Rolex', 'GMT-Master II').map(record => record.id).sort();
+  for (const query of ['GMT 2', 'GMT II', 'gmt two', 'GMT Master 2', 'gmt-master 2', 'GMT-Master II', 'gmtmaster ii']) {
+    assert.deepEqual(ids(await run(query)).sort(), expected, query);
+  }
+  assert.deepEqual(ids(await run('Submariner Rolex')), ids(await run('Rolex Submariner')));
+  const watches = (await run('Rolex Submariner black 41mm')).watches;
+  assert.ok(watches.length && watches.every(watch => watch.collection === 'Submariner' && watch.case_size_mm === 41));
+  assert.deepEqual(ids(await run('Rolex Submariner black 41 mm')).sort(), watches.map(record => record.id).sort());
+});
+
+test('word corrections use Damerau distance, valid prefixes are preserved and unknown words are reported', async () => {
+  const { correctionMessage, distance, titleOf, noMatch } = await modulePromise;
+  assert.equal(distance('submarnier', 'submariner'), 1);
+  assert.equal(titleOf(records.find(record => record.model === 'Rolex Deepsea')).split('Rolex').length, 2);
+  const rolx = await run('Rolx');
+  assert.equal(correctionMessage(rolx.corrections[0].label, rolx.corrections[0].original),
+    "Showing results for Rolex. Search for 'rolx' instead?");
+  assert.equal(rolx.brandOnly, true);
+  assert.deepEqual(ids(await run('rolx', { autocorrect: false })), []);
+  for (const [query, family] of [['submarnier', 'Submariner'], ['daytonna', 'Cosmograph Daytona'], ['speedmastar', 'Speedmaster']]) {
+    const result = await run(query);
+    assert.equal(result.corrections.length, 1, query);
+    assert.ok(result.watches.length && result.watches.every(record => record.collection === family), query);
+  }
+  assert.deepEqual(ids(await run('Tolex')), []);
+  assert.deepEqual((await run('date')).corrections, []);
+  const ignored = await run('Submariner zzzz');
+  assert.deepEqual(ignored.ignored, ['zzzz']);
+  assert.deepEqual(ids(ignored), ids(await run('Submariner')));
+  assert.deepEqual(ids(await run('Kermit')), []);
+  assert.match(noMatch(manifest.brands), /checked against each brand's website\.$/);
+});
+
+test('nicknames resolve to their listed references and do not admit the black Panda dial', async () => {
+  const { createLookup, nicknameMessage } = await modulePromise;
+  const pepsi = await run('Pepsi');
+  assert.deepEqual(ids(pepsi), []);
+  assert.equal(nicknameMessage(pepsi.nickname), "Pepsi is the fan name for Rolex GMT-Master II 126710BLRO. We don't list that one yet.");
+  assert.equal(nicknameMessage((await run('Snoopy')).nickname), "Snoopy is a fan name for an Omega Speedmaster. We don't list that one yet.");
+  assert.deepEqual((await run('Batman')).watches.map(record => record.reference), ['126710BLNR', '126710BLNR']);
+  assert.deepEqual(ids(await run('Panda')), ['rolex-m126500ln-0001']);
+  assert.deepEqual((await run('Starbucks')).watches.map(record => record.reference), ['126610LV']);
+  for (const nickname of nicknames) {
+    const matches = createLookup(records, [nickname]).query(nickname.nickname);
+    assert.equal(matches.nickname.available, nickname.listed, nickname.nickname);
+  }
+  const futurePepsi = { ...records.find(record => record.reference === '126710BLNR'), id: 'new', reference: '126710BLRO' };
+  assert.deepEqual(ids(createLookup([...records, futurePepsi], nicknames).query('Pepsi')), ['new']);
+});
+
+test('punctuated collisions rank first and both brands remain grouped, with exact vintage and modern identifiers', async () => {
+  const { createLookup } = await modulePromise;
+  const sample = (id, maker, reference) => ({ id, maker, collection: 'Example', reference, product_code: reference });
+  const fixture = createLookup([
+    sample('first', 'Alpha', '357050'), sample('second', 'Beta', '3570.50'), sample('vintage', 'Alpha', '1002'),
+    sample('blue', 'Alpha', '126710BLNR'), sample('red', 'Alpha', '126710BLRO')
+  ]);
+  assert.deepEqual(ids(fixture.query('3570.50')), ['second', 'first']);
+  assert.deepEqual(ids(fixture.query('357050')), ['first', 'second']);
+  assert.equal(fixture.query('3570.50').groupByBrand, true);
+  assert.deepEqual(ids(fixture.query('1002')), ['vintage']);
+  assert.deepEqual(ids(fixture.query('100')), []);
+  for (const [reference, id] of [['126710BLNR', 'blue'], ['126710BLRO', 'red']]) {
+    assert.deepEqual(ids(fixture.query(reference)), [id]);
+  }
+});
+
+test('market data count comes from all three files and the directory keeps every current record', t => {
+  const dir = '_data/market/';
+  const rows = Object.fromEntries(readdirSync(resolve(root, dir)).map(file => [
+    file.replace('.json', ''), json(dir + file)
+  ]));
+  const all = Object.values(rows).flat();
+  assert.equal(new Set(all.map(row => row.id)).size, all.length);
+  if (!process.env.SITE_DIR) {
+    t.diagnostic('Set SITE_DIR to verify rendered market records and chart observations.');
+    return;
+  }
+  const html = readFileSync(resolve(process.env.SITE_DIR, 'market-intelligence/index.html'), 'utf8');
+  const cards = [...html.matchAll(/<details class="data-record"[^>]*data-record-id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+  assert.deepEqual(cards.map(match => match[1]).sort(), all.filter(row => !row.historical).map(row => row.id).sort());
+  const chartData = html.match(/<script id="market-data" type="application\/json">(.*?)<\/script>/s);
+  assert.deepEqual(JSON.parse(chartData[1]), rows);
+  if (process.env.BASE_SITE_DIR) {
+    const base = readFileSync(resolve(process.env.BASE_SITE_DIR, 'market-intelligence/index.html'), 'utf8');
+    const originals = [...base.matchAll(/<details class="data-record"[^>]*data-record-id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(cards.map(match => match.slice(1)), originals.map(match => match.slice(1)));
+  }
+});

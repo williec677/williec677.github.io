@@ -42,9 +42,8 @@ def seed(page):
 
 
 def search(page, brand, query):
-    page.locator('#brand').select_option(brand)
-    page.locator('#query').fill(query)
-    page.get_by_role('button', name='Search', exact=True).click()
+    page.locator('#query').fill(brand + ' ' + query)
+    page.locator('#query').press('Enter')
 
 
 def file_data(value):
@@ -131,12 +130,10 @@ def cross_page(context):
     search(find, 'Rolex', '124060')
     expect(find.locator('#results')).to_contain_text('Submariner')
     find.locator('#results').get_by_role('button', name='Add to My Collection').first.click()
-    find.locator('#results .vault-form').get_by_role('button', name='Save', exact=True).click()
     assert_count(find, vault, 3)
     search(find, 'Omega', '210.30.42.20.01.001')
     expect(find.locator('#results')).to_contain_text('Omega')
     find.locator('#results').get_by_role('button', name='Add to My Collection').first.click()
-    find.locator('#results .vault-form').get_by_role('button', name='Save', exact=True).click()
     assert_count(find, vault, 4)
     catalogue_ids = {w['catalogue_id'] for w in json.loads(saved_keys(find)[0])['watches']}
     assert 'rolex-m124060-0001' in catalogue_ids and any((w or '').startswith('omega-') for w in catalogue_ids)
@@ -211,7 +208,7 @@ def cross_page(context):
     print('PASS both historical formats in both interfaces, invalid files, cancellation and cross-page unified round-trips', flush=True)
 
     for width in (320, 390, 1440):
-        measure(find, width, ['#brand', '#query', '#search button', '#mine', '#vault .vault-add'], ['.find > p', '#vault .vault-add'])
+        measure(find, width, ['#query', '#mine', '#vault .vault-add'], ['.find > p', '#vault .vault-add'])
         measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#import-mode', '#watch-entry [name=brand]', '#vault summary'], ['.product-note', '#manage > p', '#watch-entry label', '.desk-hero p:not(.desk-eyebrow)'])
     print('PASS rendered mobile at 320 and 390 px and desktop at 1440 px', flush=True)
     return saved_keys(find)
@@ -435,6 +432,79 @@ def restoration_paths(browser, root):
     context.close()
 
 
+def shared_search(browser, root):
+    context = browser.new_context()
+    build = support.LocalBuild(root)
+    build.attach(context)
+    page = context.new_page()
+    page.goto(support.ORIGIN + '/about/')
+    assert not any('/watch-search/data/' in req[1] or req[1].endswith('/search.json') for req in build.requests)
+    page.locator('.header-lookup summary').click()
+    header = page.locator('#header-query')
+    header.fill('Rolex')
+    expect(page.locator('#header-query-options')).to_contain_text('Models')
+    expect(page.locator('#header-query-options')).not_to_contain_text('References')
+    header.press('ArrowDown')
+    expect(header).to_have_attribute('aria-activedescendant', re.compile('.+'))
+    header.press('Escape')
+    expect(header).to_have_attribute('aria-expanded', 'false')
+    page.locator('.header-lookup summary').click()
+    header.fill('Private fixture query 0038902')
+    header.press('Enter')
+    expect(page).to_have_url(re.compile('/watch-search/#q='))
+    expect(page.locator('#watch-notes')).to_contain_text("We don't have that watch yet.")
+    assert '0038902' not in str(build.requests + build.events)
+    journal = page.locator('#results').get_by_role('link', name=re.compile('Search the Journal'))
+    journal.click()
+    expect(page.locator('#search-input')).to_have_value('Private fixture query 0038902')
+    assert '0038902' not in str(build.requests + build.events)
+
+    page.goto(VAULT)
+    expect(page.locator('#vault-add-title')).to_have_text('Add your first watch')
+    page.locator('.vault-float').click()
+    query = page.locator('#vault-query')
+    query.fill('126610LN')
+    option = page.locator('#vault-query-options').get_by_role('option', name=re.compile('126610LN'))
+    option.click()
+    form = page.locator('#watch-entry')
+    expect(form.locator('[name=brand]')).to_have_value('Rolex')
+    expect(form.locator('[name=reference]')).to_have_value('126610LN')
+    form.get_by_role('button', name='Save watch').click()
+    expect(page.locator('#watch-count')).to_have_text('1')
+    assert json.loads(saved_keys(page)[0])['watches'][0]['catalogue_id'] == 'rolex-m126610ln-0001'
+    form.locator('[name=brand]').fill('ROLEX')
+    form.locator('[name=model]').fill('Manual fixture')
+    form.get_by_role('button', name='Save watch').click()
+    expect(page.locator('#watch-count')).to_have_text('2')
+    assert {row['brand'] for row in json.loads(saved_keys(page)[0])['watches']} == {'Rolex'}
+
+    page.goto(FIND)
+    query = page.locator('#query')
+    query.fill('Rolx')
+    query.press('Enter')
+    expect(page.locator('#watch-notes')).to_contain_text("Showing results for Rolex. Search for 'rolx' instead?")
+    page.locator('#watch-notes').get_by_role('button', name="'rolx'").click()
+    expect(page.locator('#watch-notes')).to_contain_text("We don't have that watch yet.")
+    query.fill('Pepsi')
+    query.press('Enter')
+    expect(page.locator('#watch-notes')).to_contain_text("Pepsi is the fan name for Rolex GMT-Master II 126710BLRO.")
+    expect(page.locator('#watch-notes').get_by_role('button', name='Add it yourself')).to_be_visible()
+    query.fill('126610LN')
+    query.press('Enter')
+    expect(page.locator('#results').get_by_role('button', name='In My Collection ✓ (View)')).to_be_visible()
+    page.locator('#results').get_by_role('button', name='Add what you paid').click()
+    page.locator('#results [name=purchase]').fill('5200')
+    page.locator('#results').get_by_role('button', name='Save changes').click()
+    expect(page.locator('#results')).to_contain_text('Saved to My Collection.')
+    assert '5200' not in str(build.events)
+    page.locator('#results').get_by_role('button', name='Add another').click()
+    page.locator('#results').get_by_role('button', name='Yes, add another').click()
+    expect(page.locator('#mine')).to_have_text('My Collection (3)')
+    assert not build.errors, build.errors
+    print('PASS shared header and Vault search, local navigation and recents, keyboard, correction, canonical brands and catalogue details', flush=True)
+    context.close()
+
+
 def main():
     root = Path(sys.argv[1])
     executable = os.environ.get('CHROMIUM_BIN') or shutil.which('chromium')
@@ -464,17 +534,18 @@ def main():
             context.route('**/*', base.serve)
             find.reload()
             vault.reload()
-            assert_count(find, vault, 1)
+            assert_count(find, vault, 2)
             assert saved_keys(find) == before
             context.unroute('**/*', base.serve)
             find.reload()
             vault.reload()
             assert_count(find, vault, 2)
             assert saved_keys(find) == before
-            print('PASS main rollback reads preserved legacy snapshots and reapplying the fix resumes unified data', flush=True)
+            print('PASS rolling back the search code preserves the shared collection', flush=True)
         context.close()
 
         browser = playwright.chromium.launch(**args)
+        shared_search(browser, root)
         failure_paths(browser, root)
         restoration_paths(browser, root)
         browser.close()

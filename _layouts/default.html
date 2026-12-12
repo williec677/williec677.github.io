@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171C20">
+  <meta name="referrer" content="no-referrer">
   {% seo title=false %}
   {%- comment -%} Title tag: seo_title, else title, else site title. The " | MrTicTocTalk" suffix is added only when the whole tag stays under 60 characters. {%- endcomment -%}
   {%- assign title_base = page.seo_title | default: page.title | default: site.title -%}
@@ -14,7 +15,9 @@
   {% feed_meta %}
   {% include head-icons.html %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% unless page.private_tool %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
+  <link rel="stylesheet" href="{{ '/watch-search/search-box.css' | relative_url }}">
+  <script type="module" src="{{ '/watch-search/search-box.js' | relative_url }}"></script>
+  {% unless page.private_tool or page.url == '/search/' %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
   {% if page.body_class == "vault" or page.body_class == "market" %}
     {% include collector-head.html %}
   {% elsif page.body_class == "vault-commercial" %}
@@ -39,7 +42,8 @@
 {%- if page.url == "/strap-finder/" or page.layout == "strap-model" -%}{%- assign nav_strap = true -%}{%- endif -%}
 {%- if page.url contains "/tools/" or page.url == "/lug-width/" or page.url contains "/lug-width/" or page.url == "/available-now/" or page.url contains "/available-now/" or page.url == "/service-costs/" or page.url contains "/service-costs/" -%}{%- assign nav_tools = true -%}{%- endif -%}
 {%- if page.url == "/about/" -%}{%- assign nav_about = true -%}{%- endif %}
-<body class="page-{{ body_class }}"{% if page.private_tool %} data-private-tool{% endif %}>
+{% assign brands_page = site.pages | where: "url", "/watches/" | first %}
+<body class="page-{{ body_class }}"{% if brands_page %} data-watch-directory{% endif %}{% if page.private_tool %} data-private-tool{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -51,9 +55,12 @@
         {% include primary-nav.html %}
       </nav>
       <div class="header-tools">
-        <a class="header-search" href="{{ '/search/' | relative_url }}">Search</a>
         <a class="vault-link" href="{{ '/collector-vault/' | relative_url }}"{% if page.url == "/collector-vault/" %} aria-current="page"{% endif %}>Collector Vault</a>
       </div>
+      <details class="header-lookup">
+        <summary>Search</summary>
+        <div class="header-lookup-panel">{% include search-form.html input_id="header-query" %}</div>
+      </details>
       <details class="nav-wrap">
         <summary class="nav-toggle">Menu</summary>
         <nav class="nav nav-mobile" aria-label="Main mobile">
@@ -61,7 +68,6 @@
           <a href="{{ '/collector-vault/' | relative_url }}"{% if page.url == "/collector-vault/" %} aria-current="page"{% endif %}>Collector Vault</a>
           <a href="{{ '/strap-finder/' | relative_url }}"{% if nav_strap %} aria-current="page"{% endif %}>Strap Finder</a>
           <a href="{{ '/about/' | relative_url }}"{% if nav_about %} aria-current="page"{% endif %}>About</a>
-          <a href="{{ '/search/' | relative_url }}">Search</a>
         </nav>
       </details>
     </div>
@@ -105,7 +111,7 @@
       <script defer src="{{ '/assets/js/vault-register.js' | relative_url }}"></script>
       <script type="module" src="{{ '/assets/js/collector-vault.js' | relative_url }}"></script>
     {% else %}
-      <script defer src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
+      <script type="module" src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
     {% endif %}
   {% endif %}
 </body>

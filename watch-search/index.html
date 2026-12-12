@@ -8,22 +8,25 @@ private_tool: true
 <link rel="stylesheet" href="{{ '/watch-search/find.css' | relative_url }}">
 <article class="page find">
   <h1>Find a Watch</h1>
-  <p>Pick a brand, type a model name or number, then press Search. Only watches checked against the maker's own website are listed.</p>
-  <form id="search" class="find-search" role="search" novalidate>
-    <label for="brand">Brand</label>
-    <select id="brand"><option value="">Choose a brand</option></select>
-    <label for="query">Model name or number</label>
-    <input id="query" type="search" autocomplete="off" spellcheck="false">
-    <button type="submit">Search</button>
-  </form>
-  <p id="status" role="status"></p>
-  <ul id="results" class="results" aria-label="Results"></ul>
+  {% include search-form.html input_id="query" mode="find" sticky=true status="status" %}
   <div class="vault-links">
     <button id="mine" type="button" class="quiet">My Collection</button>
     <button id="by-hand" type="button" class="quiet">Add a watch by hand</button>
   </div>
   <section id="vault" class="vault" aria-label="My Collection" hidden></section>
-  <p class="hint">Your collection stays in this browser on this device. Nothing you type here is sent anywhere.</p>
+  <div id="watch-browse">
+    <section aria-labelledby="browse-brands"><h2 id="browse-brands">Brands</h2><div class="watch-grid" id="brands"></div></section>
+    <section class="watch-style-browse" aria-labelledby="browse-styles"><h2 id="browse-styles">Browse by style</h2><div class="watch-grid" id="styles"></div></section>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="watch-notes"></div>
+  <div id="watch-filters" hidden></div>
+  <div id="results" class="watch-results" aria-label="Results"></div>
+  <p class="hint">Your collection stays in this browser on this device.</p>
   <noscript><p>This page needs JavaScript to search.</p></noscript>
 </article>
+<script id="find-market-data" type="application/json">
+[{% assign current_retail = site.data.market.retail | where_exp: "row", "row.historical != true" %}{% assign market_rows = current_retail | concat: site.data.market.auctions | concat: site.data.market.editorial %}
+{% for row in market_rows %}{"id":{{ row.id | jsonify | replace: '<', '\u003c' }},"brand":{{ row.brand | jsonify | replace: '<', '\u003c' }},"model":{{ row.model | jsonify | replace: '<', '\u003c' }},"reference":{{ row.reference | jsonify | replace: '<', '\u003c' }},"category":{{ row.category | jsonify | replace: '<', '\u003c' }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+</script>
 <script type="module" src="{{ '/watch-search/find.js' | relative_url }}"></script>

@@ -187,7 +187,6 @@ function saved(panel, state) {
 const asItem = value => value.maker ? { catalogue_id: value.id, brand: value.maker, model: modelLabel(value),
   reference: value.reference_number, era: value.historical ? 'vintage' : 'unknown', source: 'catalogue' } : value;
 
-// Tap one opens this panel. Tap two is Save.
 export function addPanel(host, item) {
   item = asItem(item);
   host.querySelector('.vault-panel')?.remove();
@@ -268,16 +267,7 @@ function watchView(host, item, brands, back, revision) {
     facts.append(make('dt', 'Service record'), make('dd', detail));
   }
   const actions = make('div', undefined, 'vault-actions');
-  const edit = () => {
-    activeList = undefined;
-    const { form } = watchForm(item, {
-      identity: !item.catalogue_id, brands, saveLabel: 'Save changes', editing: true,
-      async onSave(next) { back(await store.update(next, revision), 'Changes saved.'); },
-      onCancel: () => watchView(host, item, brands, back, revision)
-    });
-    host.replaceChildren(make('h2', 'Edit ' + titleOf(item)), form);
-    form.querySelector('input, select')?.focus();
-  };
+  const edit = () => editWatch(host, item, revision, brands, back, () => watchView(host, item, brands, back, revision));
   const confirm = () => {
     activeList = undefined;
     const ask = make('p', 'Delete ' + titleOf(item) + ' from My Collection? This cannot be undone unless you have a backup.', 'vault-title');
@@ -308,6 +298,22 @@ function watchView(host, item, brands, back, revision) {
   heading.focus();
 }
 
+export function editWatch(host, item, revision, brands, back, onCancel) {
+  activeList = undefined;
+  const { form } = watchForm(item, {
+    identity: !item.catalogue_id, brands, saveLabel: 'Save changes', editing: true,
+    async onSave(next) {
+      const state = await store.update(next, revision);
+      if (back) back(state, 'Changes saved.');
+      else saved(host, state);
+    },
+    onCancel: onCancel ?? (() => host.remove())
+  });
+  host.replaceChildren(make('h2', 'Edit ' + titleOf(item)), form);
+  form.querySelector('input, select')?.focus();
+  return form;
+}
+
 function line(label, value, hint) {
   const row = make('div', undefined, 'vault-stat');
   row.append(make('span', label), make('strong', value));
@@ -315,7 +321,6 @@ function line(label, value, hint) {
   return row;
 }
 
-// The dashboard: My Watches, how many, what was paid, the owner's own estimate, services due and one Add a Watch button.
 export function showCollection(host = document.getElementById('vault'), brands = allBrands(), message = '') {
   host.hidden = false;
   const heading = make('h2', 'My Collection');

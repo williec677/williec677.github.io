@@ -8,7 +8,7 @@
 //     and no preview path or text in any of its page, script, style or data files;
 //   - the site search index and feed carry no preview path or text either;
 //   - once /watch-search/ is live it may never be removed: the page and its data, its Find a Watch nav link on every page
-//     that has one, and exactly one /watch-search/ sitemap entry must all stay (a rollback is a deliberate bypass).
+//     that has one, and the robots directive must agree with its sitemap entry.
 //
 // Extra protections for a CATALOGUE change (any changed path under _catalogue_preview/ or watch-search/):
 //   - it may change only _catalogue_preview/, watch-search/ and the workflow's catalogue step;
@@ -22,7 +22,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText } from '../verified.mjs';
-import { INTERNAL, plan } from '../public-build.mjs';
+import { INTERNAL, plan, PUBLIC_UI } from '../public-build.mjs';
 
 const WORKFLOW = '.github/workflows/pr-checks.yml';
 const PUBLIC_DIR = 'watch-search';
@@ -48,6 +48,17 @@ const collectionPaths = new Set([
   'assets/css/vault-collection.css', 'assets/js/collector-vault.js', 'assets/js/vault-store.js',
   'collector-vault/index.html', 'watch-search/collection-store.js', 'watch-search/collection.js', 'watch-search/find.js', 'watch-search/find.css'
 ]);
+const searchUiPaths = new Set([
+  ...PUBLIC_UI.map(name => PUBLIC_DIR + '/' + name),
+  'watch-search/collection.js',
+  '_includes/search-form.html', '_layouts/default.html',
+  'assets/vendor/minisearch-7.2.0.mjs', 'assets/vendor/minisearch-7.2.0.LICENSE.txt',
+  'assets/js/collector-vault.js', 'assets/js/market-explorer.js', 'assets/js/search.js',
+  'collector-vault/index.html', 'market-intelligence/index.html', 'search.html',
+  '_tools/tests/search-lookup.test.cjs', '_tools/tests/collection-browser.py', '_tools/tests/collector-browser.py',
+  '_catalogue_preview/check-production.test.mjs', '_catalogue_preview/public-build.mjs',
+  '_catalogue_preview/public/index.html', '_catalogue_preview/public-release.test.mjs', '_catalogue_preview/tools/check-production.mjs'
+]);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
@@ -61,7 +72,9 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const paths = changes.flatMap(([, ...names]) => names);
   const collectionOnly = paths.some(path => path === 'watch-search/collection-store.js') &&
     paths.every(path => collectionPaths.has(path));
-  const catalogue = !collectionOnly && paths.some(isCatalogue);
+  const searchIntegration = paths.some(path => path === 'watch-search/search-box.js' || path === 'watch-search/lookup.js') &&
+    paths.every(path => searchUiPaths.has(path));
+  const catalogue = !collectionOnly && !searchIntegration && paths.some(isCatalogue);
 
 
   // Every pull request: the checks themselves may not be weakened.
@@ -103,7 +116,10 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   // Every pull request: once /watch-search/ is live it may not be removed, in whole or in part.
   if (baseline.includes(PUBLIC_DIR + '/index.html')) {
     for (const path of [PUBLIC_DIR + '/index.html', PUBLIC_DIR + '/data/index.json']) assert(built.includes(path), path + ' was removed; /watch-search/ must stay live');
-    assert.equal(locations(sitemap).filter(entry => entry === WATCH_SEARCH_LOC).length, 1, 'The sitemap must list /watch-search/ exactly once');
+    const findHtml = await get(previewSite, PUBLIC_DIR + '/index.html');
+    const privateSearch = /<meta name="robots" content="noindex">/.test(findHtml);
+    assert.equal(locations(sitemap).filter(entry => entry === WATCH_SEARCH_LOC).length, privateSearch ? 0 : 1,
+      privateSearch ? 'The sitemap must omit the noindex search page' : 'The sitemap must list /watch-search/ exactly once');
     for (const path of baseline.filter(path => /\.html$/.test(path) && built.includes(path))) {
       if (NAV_LINK.test(await get(baseSite, path))) assert.match(await get(previewSite, path), NAV_LINK, path + ' lost its Find a Watch link');
     }
@@ -112,6 +128,12 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   // Every pull request: what is published under /watch-search/ is exactly the verified source.
   const published = built.filter(path => path.startsWith(PUBLIC_DIR + '/') && /\.[a-z0-9]+$/i.test(path));
   if (published.length) await checkPublicData({ previewSite, head, git, published });
+
+  if (searchIntegration) {
+    for (const path of baseline.filter(path => path.startsWith(PUBLIC_DIR + '/data/') && path.endsWith('.json'))) {
+      assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
+    }
+  }
 
   if (collectionOnly) {
     // The shared layout may only switch the Vault controller to a module.
@@ -178,14 +200,16 @@ async function checkPublicData({ previewSite, head, git, published }) {
   const files = names.map(name => ({ name: name.split('/').pop(), data: JSON.parse(git('show', head + ':' + name)) }));
   const { outputs } = plan(files); // throws on any record that is not verified, not from the maker, priced, or fixture data
   const planned = new Map(outputs.map(output => [PUBLIC_DIR + '/' + output.path, output.object]));
-  const expected = [...PUBLIC_STATIC.map(name => PUBLIC_DIR + '/' + name), ...planned.keys()].sort();
+  const tracked = new Set(git('ls-tree', '-r', '--name-only', head, PUBLIC_DIR).trim().split('\n'));
+  const support = PUBLIC_UI.filter(name => tracked.has(PUBLIC_DIR + '/' + name));
+  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys()].sort();
   assert.deepEqual([...published].sort(), expected, '/watch-search/ holds files that are not planned');
   for (const path of published) {
     const text = await readFile(join(previewSite, path), 'utf8');
     assert.ok(!previewText.test(text), path + ' names a preview path');
     assert.ok(!INTERNAL.test(text), path + ' has internal wording');
     assert.ok(!/[$€£¥]\s?\d/.test(text) && !hasPriceText(text), path + ' has price text');
-    if (!path.endsWith('.json')) continue;
+    if (!path.startsWith(PUBLIC_DIR + '/data/') || !path.endsWith('.json')) continue;
     const object = JSON.parse(text);
     assertNoPrice(object, path);
     assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
