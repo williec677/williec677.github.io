@@ -14,6 +14,9 @@
   {% feed_meta %}
   {% include head-icons.html %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.body_class == "gift-guides" %}
+    <link rel="stylesheet" href="{{ '/assets/css/gift-guides.css' | relative_url }}">
+  {% endif %}
   {% unless page.private_tool %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
   {% if page.body_class == "vault" or page.body_class == "market" %}
     {% include collector-head.html %}
@@ -87,13 +90,15 @@
         <a href="{{ '/strap-finder/' | relative_url }}">Strap Finder</a>
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ '/newsletter/' | relative_url }}">Follow</a>
-        <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a>
+        {% unless body_class == "gift-guides" %}<a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a>{% endunless %}
         <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a href="{{ site.instagram_url }}" rel="me noopener" target="_blank">Instagram</a>
         {% if site.x_url != "" %}<a href="{{ site.x_url }}" rel="me noopener" target="_blank">X</a>{% endif %}
       </p>
+      {% unless body_class == "gift-guides" %}
       {% if site.affiliates.amazon_tag != "" or site.affiliates.ebay_campid != "" %}<p class="fine">{% if site.affiliates.amazon_tag != "" %}As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>{% endif %}
+      {% endunless %}
       <p class="fine">Independent collector content. Not affiliated with, sponsored by, or endorsed by Rolex, Tudor, Omega, Seiko, or any brand mentioned. Brand and model names are used only to identify the watches discussed. © {{ site.time | date: "%Y" }} MrTicTocTalk.</p>
     </div>
   </footer>

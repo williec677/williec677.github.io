@@ -1,0 +1,439 @@
+# Prices and check dates follow the approved holiday guide picks.
+- id: gifts-for-him
+  title: Gift Guide for Him
+  url: /gift-guides/for-him/
+  intro: Find a watch that fits his taste, his wrist and your budget.
+  checked_on: '2026-11-27'
+  video_id: WzUqnfXpZXI
+  watches:
+  - brand: Casio
+    model: G SHOCK GA 2100 1A1
+    reference: GA 2100 1A1
+    budget: under-500
+    price: '110'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.casio.com/us/watches/gshock/product.GA-2100-1A1/
+    gift_note: Pick this for someone whose daily outfits are usually casual. The understated color makes
+      it a straightforward choice if you are unsure what colors they wear.
+    example: false
+  - brand: Seiko
+    model: 5 Sports
+    reference: SRPD51
+    budget: under-500
+    price: '350'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://seikousa.com/products/srpd51
+    gift_note: This suits someone who wants a sporty first watch and likes blue. Think about whether they
+      already wear watches with a noticeable face or prefer smaller ones.
+    example: false
+    post_url: /seiko-5-sports-srpd-buyers-guide/
+  - brand: Hamilton
+    model: Khaki Field Mechanical 38mm
+    reference: H69439931
+    budget: 500-to-1500
+    price: '675'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html
+    gift_note: Choose this for someone who likes simple, practical design. It makes more sense for a person
+      who enjoys winding a watch by hand than for someone who wants to put it on without thinking about
+      it.
+    example: false
+    post_url: /hamilton-khaki-field-buyers-guide/
+  - brand: Tissot
+    model: PRX Powermatic 80 40mm
+    reference: T1374071104103
+    budget: 500-to-1500
+    price: '850'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tissotwatches.com/en-us/T1374071104103.html
+    gift_note: This is a gift for someone drawn to the look of a watch and bracelet that flow together.
+      If they like a prominent watch, the 40 mm size is the one to consider first.
+    example: false
+    post_url: /tissot-prx-powermatic-80-buyers-guide/
+  - brand: Hamilton
+    model: Khaki Field Murph 38mm
+    reference: H70405730
+    budget: 500-to-1500
+    price: '995'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.hamiltonwatch.com/en-us/h70405730-khaki-field-murph-38mm.html
+    gift_note: Consider this for someone who likes a classic watch with a clear, uncluttered look. The
+      38 mm size is worth comparing with a watch they already wear.
+    example: false
+    post_url: /hamilton-khaki-field-buyers-guide/
+  - brand: Christopher Ward
+    model: C60 Trident GMT 300 blue 40mm
+    reference: C60 40AGM31S0BB0 RBB
+    budget: 500-to-1500
+    price: '1,450'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.christopherward.com/watches/c60-trident-gmt-300/C60-40AGM31S0BB0-RBB.html
+    gift_note: This is a good pick for a traveler who wants to keep track of another time zone. Choose
+      it if blue and a sportier look match what they already reach for.
+    example: false
+  - brand: Mido
+    model: Multifort TV Big Date brown
+    reference: M0495263729100
+    budget: 500-to-1500
+    price: '1,490'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.midowatches.com/us/multifort-tv-big-date-m0495263729100.html
+    gift_note: Pick this for someone who likes warmer colors and watches that look a little different.
+      It is also worth considering if a date that is easy to spot matters to them.
+    example: false
+  - brand: Longines
+    model: Conquest 41mm
+    reference: L3.830.4.02.6
+    budget: 1500-to-5000
+    price: '2,400'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.longines.com/en-us/p/watch-conquest-l3-830-4-02-6
+    gift_note: This suits someone who wants one watch to wear with both a work shirt and weekend clothes.
+      Compare the 41 mm size with their usual watch before choosing it.
+    example: false
+  - brand: Tudor
+    model: Black Bay 54 37mm
+    reference: M79000N 0001
+    budget: 1500-to-5000
+    price: '4,725'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tudorwatch.com/en/watches/black-bay-54/m79000n-0001
+    gift_note: Consider this for someone who likes the look of a dive watch but usually wears smaller
+      watches. The 37 mm size makes it a useful one to try on if larger models have felt too big.
+    example: false
+  - brand: Tudor
+    model: Black Bay 58 39mm
+    reference: M7939A1A0RU 0001
+    budget: 5000-to-10000
+    price: '5,350'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tudorwatch.com/en/watches/black-bay-58/m7939a1a0ru-0001
+    gift_note: Pick this for someone who likes a sporty watch with a little color. If they are choosing
+      between the Black Bay 54 and 58, let wrist fit and color settle it.
+    example: false
+  - brand: Rolex
+    model: Oyster Perpetual 41
+    reference: m134300 0006
+    budget: 5000-to-10000
+    price: '7,050'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0006
+    gift_note: This is for someone who likes the watch itself to be the focus of an outfit. The 41 mm
+      size makes sense if they already enjoy wearing a watch with a larger face.
+    example: false
+  - brand: Omega
+    model: Speedmaster Moonwatch Professional
+    reference: 310.30.42.50.01.001
+    budget: 5000-to-10000
+    price: '7,800'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001
+    gift_note: Consider this for someone interested in the history of watches and space travel. It is
+      the kind of gift I would choose for an enthusiast who enjoys the ritual of winding a watch.
+    example: false
+    post_url: /omega-speedmaster-145-022-buyers-guide/
+    image: /assets/img/watches/omega-speedmaster.webp
+    image_credit: Omega
+    image_alt: Omega Speedmaster Moonwatch Professional with a black dial and steel bracelet
+  - brand: Breitling
+    model: Navitimer B09 Chronograph 41
+    reference: AB0950211B1X1
+    budget: 5000-to-10000
+    price: '7,900'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.breitling.com/us-en/watches/navitimer/navitimer-b09-chronograph-41/AB0950211B1X1/
+    gift_note: This suits someone who enjoys looking closely at a dial and notices small design details.
+      If they prefer a quiet face that is easy to read at a glance, ask them to try it first.
+    example: false
+  - brand: Jaeger LeCoultre
+    model: Reverso Classic Monoface Small Seconds
+    reference: Q3868520
+    budget: 5000-to-10000
+    price: '9,000'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.jaeger-lecoultre.com/us-en/watches/reverso/reverso-classic/reverso-classic-monoface-small-seconds-q3868520
+    gift_note: Pick this for someone who dresses up and usually skips chunky sport watches. A person who
+      collects round watches might enjoy the change in shape.
+    example: false
+  - brand: Rolex
+    model: Submariner Date
+    reference: m126610ln 0001
+    budget: over-10000
+    price: '11,350'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/submariner/m126610ln-0001
+    gift_note: This is a strong gift for someone who already knows they like the classic dive watch look
+      and wants a date display. Try to confirm their preference for the date before choosing between the
+      two Submariner styles.
+    example: false
+  - brand: Rolex
+    model: GMT Master II
+    reference: m126710blnr 0003
+    budget: over-10000
+    price: '11,800'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003
+    gift_note: Consider this for someone who often thinks in two time zones. If they have a particular
+      bracelet in mind, match the full reference before buying.
+    example: false
+    post_url: /rolex-gmt-master-ii-16710-buyers-guide/
+  - brand: Zenith
+    model: Chronomaster Sport
+    reference: 03.3100.3600/69.M3100
+    budget: over-10000
+    price: '12,300'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.zenith-watches.com/en_us/product/chronomaster-sport-03-3100-3600-69-m3100
+    gift_note: This is a gift for someone who specifically wants a sporty watch that can time an event.
+      It makes sense when they enjoy a dial with more to look at than the time alone.
+    example: false
+  - brand: Rolex
+    model: Cosmograph Daytona
+    reference: m126500ln 0001
+    budget: over-10000
+    price: '16,900'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0001
+    gift_note: Choose this when the recipient has already named the Daytona as a favorite. At this price,
+      I would confirm the exact dial and reference together.
+    example: false
+  - brand: Rolex
+    model: Yacht Master 40 Oystersteel and Everose gold chocolate dial
+    reference: m126621 0001
+    budget: over-10000
+    price: '19,750'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/yacht-master/m126621-0001
+    gift_note: This suits someone who already wears warm metals and likes a watch with a stronger presence.
+      Ask whether they prefer the chocolate dial before committing at this price.
+    example: false
+- id: gifts-for-her
+  title: Gift Guide for Her
+  url: /gift-guides/for-her/
+  intro: Find a watch that fits her taste, her wrist and your budget.
+  checked_on: '2026-11-30'
+  video_id: null
+  watches:
+  - brand: Tissot
+    model: PRX 35mm Quartz
+    reference: T1372101135100
+    budget: under-500
+    price: '450'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tissotwatches.com/en-us/T1372101135100.html
+    gift_note: Choose this for someone who wears smaller watches and likes the look of a neat bracelet.
+      It is a good place to start if they want something they can put on without winding.
+    example: false
+    post_url: /tissot-prx-powermatic-80-buyers-guide/
+  - brand: Citizen
+    model: Tsuyosa 37mm Automatic
+    reference: NJ0200 50W
+    budget: under-500
+    price: '495'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.citizenwatch.com/us/en/product/NJ0200-50W
+    gift_note: This suits someone who likes to use a watch as a small accent to an outfit. If they will
+      wear it only once in a while, check that they are comfortable resetting an automatic watch after
+      it stops.
+    example: false
+  - brand: Hamilton
+    model: Khaki Field Mechanical 36mm
+    reference: H69399930
+    budget: 500-to-1500
+    price: '725'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.hamiltonwatch.com/en-us/h69399930-khaki-field-mechanical-36mm.html
+    gift_note: Pick this for someone who likes a smaller, practical watch over something dressier. It
+      is a better fit if they would enjoy winding it by hand.
+    example: false
+    post_url: /hamilton-khaki-field-buyers-guide/
+  - brand: Tissot
+    model: PRX Powermatic 80 35mm
+    reference: T1372071105100
+    budget: 500-to-1500
+    price: '795'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tissotwatches.com/en-us/T1372071105100.html
+    gift_note: Consider this for someone who likes the PRX shape but wants a smaller watch. It is a nice
+      choice when you know they specifically want a mechanical watch.
+    example: false
+    post_url: /tissot-prx-powermatic-80-buyers-guide/
+  - brand: Tissot
+    model: PRX Powermatic 80 40mm
+    reference: T1374071104103
+    budget: 500-to-1500
+    price: '850'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tissotwatches.com/en-us/T1374071104103.html
+    gift_note: This suits someone who prefers a larger watch to a subtle one. If the 35 mm and 40 mm are
+      both in the running, compare how they sit on the wrist.
+    example: false
+    post_url: /tissot-prx-powermatic-80-buyers-guide/
+  - brand: Christopher Ward
+    model: C60 Trident GMT 300 blue 40mm
+    reference: C60 40AGM31S0BB0 RBB
+    budget: 500-to-1500
+    price: '1,450'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.christopherward.com/watches/c60-trident-gmt-300/C60-40AGM31S0BB0-RBB.html
+    gift_note: Consider this for someone who travels often or regularly calls family in another time zone.
+      The blue color is worth matching to the accessories they already wear.
+    example: false
+  - brand: Mido
+    model: Multifort TV Big Date brown
+    reference: M0495263729100
+    budget: 500-to-1500
+    price: '1,490'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.midowatches.com/us/multifort-tv-big-date-m0495263729100.html
+    gift_note: Choose this for someone whose wardrobe leans warm and who likes a watch with a distinct
+      shape. It is also a candidate if a date that is easy to pick out is important.
+    example: false
+  - brand: Tudor
+    model: Royal 36mm
+    reference: M2836C1A0 0101
+    budget: 1500-to-5000
+    price: '3,425'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tudorwatch.com/en/watches/tudor-royal/m2836c1a0-0101
+    gift_note: This is for someone who wants a watch that can feel a little dressier without saving it
+      for formal occasions. Compare the 36 mm size to their usual jewelry before choosing.
+    example: false
+  - brand: Tudor
+    model: Ranger 36mm
+    reference: M79930 0003
+    budget: 1500-to-5000
+    price: '3,550'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tudorwatch.com/en/watches/ranger/m79930-0003
+    gift_note: Pick this for someone who reaches for casual clothes and likes a plain watch face. It is
+      a better gift when understated design is what they want.
+    example: false
+  - brand: Longines
+    model: Conquest 34mm
+    reference: L3.430.5.80.6
+    budget: 1500-to-5000
+    price: '4,050'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.longines.com/en-us/p/watch-conquest-l3-430-5-80-6
+    gift_note: Consider this if they like a watch that feels closer to jewelry in size. Try the 34 mm
+      version alongside something they already wear to judge how it will fit.
+    example: false
+  - brand: Cartier
+    model: Tank Must Large
+    reference: CRWSTA0106
+    budget: 1500-to-5000
+    price: '4,400'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.cartier.com/en-us/watches/collections/tank/tank-must-de-cartier-watch-CRWSTA0106.html
+    gift_note: This is a gift for someone who likes clean lines and understated jewelry. The size name
+      is a useful starting point, but I would check how the watch actually sits on their wrist.
+    example: false
+  - brand: Tudor
+    model: Black Bay 58 39mm
+    reference: M7939A1A0RU 0001
+    budget: 5000-to-10000
+    price: '5,350'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.tudorwatch.com/en/watches/black-bay-58/m7939a1a0ru-0001
+    gift_note: This suits someone who prefers sporty accessories and is comfortable with a 39 mm watch.
+      Ask whether they want a watch they can notice at a glance or something more discreet.
+    example: false
+  - brand: Rolex
+    model: Oyster Perpetual 36
+    reference: m126000 0006
+    budget: 5000-to-10000
+    price: '6,750'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0006
+    gift_note: Choose this for someone who likes a simple everyday watch. If they are unsure about size,
+      have them try 36 mm before buying.
+    example: false
+  - brand: Rolex
+    model: Datejust 36 Oystersteel
+    reference: m126200 0002
+    budget: 5000-to-10000
+    price: '8,150'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/datejust/m126200-0002
+    gift_note: Pick this for someone who likes classic silver colored accessories and wants a date on
+      their watch. Confirm this exact configuration, since the Datejust name alone can mean many different
+      looks.
+    example: false
+  - brand: Cartier
+    model: Santos Medium
+    reference: CRWSSA0029
+    budget: 5000-to-10000
+    price: '8,400'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.cartier.com/en-us/watches/collections/santos-de-cartier/santos-de-cartier-watch-CRWSSA0029.html
+    gift_note: Consider this for someone who likes square watches and jewelry with defined lines. A try
+      on will tell you more about the fit than the word Medium.
+    example: false
+  - brand: Rolex
+    model: Datejust 36 Oystersteel and white gold
+    reference: m126234 0051
+    budget: over-10000
+    price: '10,100'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/datejust/m126234-0051
+    gift_note: This suits someone who prefers cool colored metals and a dressier everyday watch. Check
+      that this is the exact Datejust they have in mind before buying.
+    example: false
+  - brand: Rolex
+    model: Datejust 36 Oystersteel and Everose gold black diamond dial
+    reference: m126231 0020
+    budget: over-10000
+    price: '17,550'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/datejust/m126231-0020
+    gift_note: Choose this when the recipient already likes warm metals and diamonds on a watch face.
+      It is a personal choice, so I would let them confirm the dial and bracelet.
+    example: false
+  - brand: Rolex
+    model: Yacht Master 40 Oystersteel and Everose gold chocolate dial
+    reference: m126621 0001
+    budget: over-10000
+    price: '19,750'
+    price_label: MSRP
+    price_verified: true
+    source_url: https://www.rolex.com/en-us/watches/yacht-master/m126621-0001
+    gift_note: This suits someone who likes a larger watch and often wears warm toned jewelry. Check that
+      the 40 mm size and chocolate dial are what they would choose for themselves.
+    example: false

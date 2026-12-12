@@ -1,0 +1,137 @@
+---
+layout: default
+---
+{% assign guide = site.data.gift_guides | where: "id", page.guide_id | first %}
+{% assign watches = guide.watches | where_exp: "watch", "watch.example == false" %}
+{% assign budget_ids = "under-500|500-to-1500|1500-to-5000|5000-to-10000|over-10000" | split: "|" %}
+{% assign budget_titles = "Under $500|$500 to $1,500|$1,500 to $5,000|$5,000 to $10,000|Over $10,000" | split: "|" %}
+{% assign image_brands = "direnzo|omega|mermont|phillips" | split: "|" %}
+{% assign gift_static_paths = site.static_files | map: "path" %}
+
+<header class="gift-hero">
+  <p class="gift-slogan">{{ site.tagline | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ guide.intro | escape }} Browse {{ watches.size }} picks with prices in US dollars. MSRP means the price the brand suggests.</p>
+  <nav aria-label="Browse by budget">
+    {% for title in budget_titles %}
+    <a href="#{{ budget_ids[forloop.index0] }}">{{ title | escape }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+{% if guide.video_id and guide.video_id != "" %}
+<section class="gift-section" aria-labelledby="gift-video-title">
+  <h2 id="gift-video-title">Watch the guide</h2>
+  <div class="gift-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ guide.video_id | escape }}"
+      title="{{ page.title | escape }} on YouTube" width="768" height="432" loading="lazy"
+      allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p><a href="https://youtu.be/{{ guide.video_id | escape }}">Watch on YouTube</a></p>
+</section>
+{% else %}
+<!-- TODO: Add the video ID after the women's guide video is public. -->
+{% endif %}
+
+{% for title in budget_titles %}
+{% assign budget_id = budget_ids[forloop.index0] %}
+{% assign budget_watches = watches | where: "budget", budget_id %}
+{% if budget_watches.size > 0 %}
+<section class="gift-section" id="{{ budget_id }}" aria-labelledby="{{ budget_id }}-title">
+  <h2 id="{{ budget_id }}-title">{{ title | escape }}</h2>
+  <ul class="gift-cards" role="list">
+    {% for watch in budget_watches %}
+    {% assign credit = watch.image_credit | default: "" | strip %}
+    {% assign image_brand = watch.brand | strip | downcase %}
+    {% assign post_url = watch.post_url | default: "" | strip %}
+    {% assign related_post = site.posts | where: "url", post_url | first %}
+    <li class="gift-card" data-gift-brand="{{ watch.brand | escape }}" data-gift-model="{{ watch.model | escape }}">
+      {% if image_brands contains image_brand and gift_static_paths contains watch.image and credit != "" %}
+      <figure>
+        <img src="{{ watch.image | relative_url | escape }}" alt="{{ watch.image_alt | escape }}" loading="lazy" decoding="async" width="1200" height="750">
+        <figcaption>Image: {{ credit | escape }}</figcaption>
+      </figure>
+      {% endif %}
+      <div class="gift-card-copy">
+        <h3>{{ watch.brand | escape }} {{ watch.model | escape }}</h3>
+        <p class="gift-reference">Reference {{ watch.reference | escape }}</p>
+        {% if watch.price_verified == true and watch.price != "" %}
+        <p class="gift-price"><strong>{{ watch.price_label | escape }} &dollar;{{ watch.price | escape }} USD</strong></p>
+        <p class="gift-checked">Checked <time datetime="{{ guide.checked_on | date: "%Y-%m-%d" }}">{{ guide.checked_on | date: "%B %-d, %Y" }}</time></p>
+        {% endif %}
+        <p class="gift-note">{{ watch.gift_note | escape }}</p>
+        <p class="gift-card-links">
+          <a href="{{ watch.source_url | escape }}" aria-label="Brand source for {{ watch.brand | escape }} {{ watch.model | escape }}, reference {{ watch.reference | escape }}">Brand source</a>
+          {% if related_post %}
+          <a href="{{ related_post.url | relative_url }}" data-gift-card>Read the related guide<span class="gift-sr-only"> for {{ watch.brand | escape }} {{ watch.model | escape }}</span></a>
+          {% endif %}
+        </p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endfor %}
+
+<section class="gift-section gift-reading" aria-labelledby="gift-reading-title">
+  <h2 id="gift-reading-title">More from the Journal</h2>
+  <ul>
+    <li><a href="{{ '/tissot-prx-powermatic-80-buyers-guide/' | relative_url }}">Tissot PRX buying guide</a></li>
+    <li><a href="{{ '/hamilton-khaki-field-buyers-guide/' | relative_url }}">Hamilton Khaki Field buying guide</a></li>
+    <li><a href="{{ '/seiko-5-sports-srpd-buyers-guide/' | relative_url }}">Seiko 5 Sports buying guide</a></li>
+    <li><a href="{{ '/rolex-gmt-master-ii-16710-buyers-guide/' | relative_url }}">Rolex GMT Master II 16710 buying guide</a></li>
+    <li><a href="{{ '/omega-speedmaster-145-022-buyers-guide/' | relative_url }}">Omega Speedmaster 145.022 buying guide</a></li>
+    <li><a href="{{ '/watch-gifts-under-500/' | relative_url }}">Watch gifts under $500</a></li>
+  </ul>
+</section>
+
+<section class="gift-section gift-checklist" aria-labelledby="gift-checklist-title">
+  <h2 id="gift-checklist-title">What to check before you buy</h2>
+  <ul>
+    <li>Compare the size with a watch they already wear. If you can, have them try it on.</li>
+    <li>Match the full reference so you get the dial and bracelet they want.</li>
+    <li>Check the latest price, warranty and return window. The price you pay may differ.</li>
+  </ul>
+</section>
+
+<section class="gift-section gift-straps" aria-labelledby="gift-straps-title">
+  <h2 id="gift-straps-title">Strap gift idea</h2>
+  <p>A new strap can be a good gift for someone who already has a watch they love. Use the <a href="{{ '/strap-finder/' | relative_url }}">Strap Finder</a> to check the space where the strap attaches and see what fits.</p>
+</section>
+
+<ul class="gift-handles" aria-label="Find MrTicTocTalk" role="list">
+  <li><a rel="me" href="https://www.youtube.com/@MrTicTocTalk">YouTube @MrTicTocTalk</a></li>
+  <li><a rel="me" href="{{ site.instagram_url }}">Instagram @mrtictoctalk</a></li>
+  <li><a rel="me" href="https://www.tiktok.com/@mr.tictoctalk">TikTok @mr.tictoctalk</a></li>
+  <li><a rel="me" href="{{ site.x_url }}">X @MrTicTocTalk</a></li>
+  <li><a rel="me" href="https://www.facebook.com/profile.php?id=61583792139178">Facebook Mr. Tictoctalk</a></li>
+</ul>
+
+{% if watches.size > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": {{ page.title | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "itemListElement": [
+    {%- for watch in watches %}
+    {%- assign post_url = watch.post_url | default: "" | strip -%}
+    {%- assign related_post = site.posts | where: "url", post_url | first %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "Product",
+        "name": {{ watch.brand | append: " " | append: watch.model | jsonify | replace: "<", "\u003c" }},
+        "mpn": {{ watch.reference | jsonify }},
+        "brand": {"@type": "Brand", "name": {{ watch.brand | jsonify }}}{% if related_post %},
+        "url": {{ related_post.url | absolute_url | jsonify }}{% endif %}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{% endif %}
