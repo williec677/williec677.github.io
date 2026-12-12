@@ -1718,3 +1718,18 @@ Window checked: ~2026-12-11 12:30 PM ET through ~2026-12-11 6:30 PM ET. Publishe
 | 2026-12-12 | Follow ups still open: Arken Parabellum sell through (11 AM ET today), Norest Masterplan funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total / SACO post sale, Christie's online press release (none seen), Seiko x TRUST Jan 15, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open; closed: Christie's Online Dec 11 results, Norest held item, Arken order date |
 
 Window checked: ~2026-12-11 6:30 PM ET through ~2026-12-12 8:25 AM ET. Published: christies-watches-online-new-york-edit-results-cartier-crash-arken-parabellum-norest-masterplan-news (8:20 AM ET).
+
+
+## Check run 2026-12-12 ~12:30 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-12 | CHECK RUN: Dec 12 12 PM ET news run. Window ~Dec 12 8:25 AM ET to ~12:30 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Teddy Baldassarre, Gear Patrol, Robb Report, Hypebeast RSS (WatchPro 403, r/Watches 403); web search; arken.uk | No post |
+| 2026-12-12 | House of Wunder Amplifier (aBtW sponsored post; brand founded by Michael Wunderman, Palma de Mallorca; first collection launched July 2026, no new model or price in post) | aBlogtoWatch | Skipped: sponsored, old launch |
+| 2026-12-12 | T+T weekly roundup (VC Overseas QP Skeleton pink gold, Czapek Aurum, MING 37.JA, GF Nano Foudroyante Ti, Lange Odysseus platinum, Squale x seconde/seconde/, Brew Metric 10th, Dennison x W&W, B&R BR-03 Astro, Maen Grand Tonneau, Mr Jones Starcatcher, Tangens STORM); Revolution B&R space dial (BR-03 Astro, covered Dec 10) | T+T, Revolution | Skipped: all already logged / covered |
+| 2026-12-12 | Rolex x John Bull boutique Nassau, Bahamas (Bar Mar Resort, Cable Beach) | Robb Report (Dec 11) | Skipped: minor retail opening |
+| 2026-12-12 | Robb Report celebrity watches of the week; Deployant Dear Santa wishlist; aBtW podcast 251; Gear Patrol knives; Huawei Watch Air (smartwatch) | RSS, web search | Skipped: features / not watches in scope |
+| 2026-12-12 | Arken Parabellum: product page shows OUT OF STOCK at ~12:25 PM ET after the 11 AM ET release (likely sold through; no brand statement seen) | arken.uk | Follow up: confirm sell out before mentioning |
+| 2026-12-12 | Follow ups still open: Arken sell out confirmation, Norest Masterplan funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total / SACO post sale, Seiko x TRUST Jan 15, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open |
+
+Window checked: ~2026-12-12 8:25 AM ET through ~2026-12-12 12:30 PM ET. Published: none.
