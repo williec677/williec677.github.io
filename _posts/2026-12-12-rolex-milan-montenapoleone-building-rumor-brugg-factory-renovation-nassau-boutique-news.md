@@ -3,7 +3,7 @@ layout: post
 title: "Rolex Is Reportedly Buying a Milan Landmark for About $146 Million USD (EUR 135 Million), Renovating a Factory Near Biel, and Just Opened in the Bahamas"
 seo_title: "Rolex Via Montenapoleone Building Rumor, Brügg Factory Renovation and New Nassau Boutique: Rolex News December 2026"
 description: "Italian press reports Rolex is close to buying a building on Milan's Via Montenapoleone for about $146 million USD (EUR 135 million), and Rolex is not commenting. Meanwhile Swiss reports show Rolex renovating a former binder factory in Brügg near Biel, and a new 2,000 square foot Rolex boutique just opened in Nassau. Here is what is confirmed and what is not."
-date: 2026-12-12 18:20:00 -0500
+date: 2026-12-12 18:05:00 -0500
 category_label: News
 cluster: news
 tags: [news, rolex, rumor, milan, via montenapoleone, real estate, brugg, biel, bulle, manufacture, production, boutique, nassau, bahamas, john bull, retail, waitlist]

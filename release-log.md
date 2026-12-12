@@ -967,7 +967,7 @@ Will approved in his own words ("Ok" in HYAN CFO's chat at 5:20 PM ET). Correcte
 | 2026-11-26 | Hodinkee, Fratello, Revolution, SJX, Deployant, Q&P, Robb Report, Oracle of Time, Buying Time: nothing in window; WatchPro 403, Europa Star 404, Hour Markers 301, Wristbear 404; X and r/Watches not checked this run | RSS | Nothing new / Note |
 | 2026-11-26 | Follow ups still open: Phillips NY XV results Dec 5 and 6 (2499, Elford Daytona, 6241, Journe No. 13, TimeForArt incl Anoma A2 stromatolite), Alain Silberstein brand reveal Dec 1, MoonSwatch Silver Snowflake launch Nov 27 (stock / resale / snow days), Anoma A2 order window close Dec 3 (T+T says Dec 6), SHER Obtuse Founders 50 sell out, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3, Gagà Labormatic Arabia T+T Shop early Dec, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, Bonhams HS C13 result Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date, Blancpain Carrousel Incliné US listing, Hanhart 417 C Panna sell out, Bremont Supernova PC GMT sell out, Holthinrichs movement data, Protocol 001 funding / delivery / warranty, BR-05 Moonphase power reserve, Unimatic Ghost sell out, PAM01464 price, GWR-B3000SC-1A US price/date, Lebois LC-450 jewel count and thickness, Citizen Axiom caliber (E175 vs J165), Anoma A2 official power reserve | Prior | Phillips NY XV results added |
 
-Window checked: ~2026-11-26 12:20 PM ET through ~2026-11-26 6:20 PM ET. Published: phillips-new-york-watch-auction-xv-seinfeld-daytona-patek-2499-news (6:20 PM ET).
+Window checked: ~2026-11-26 12:20 PM ET through ~2026-11-26 6:20 PM ET. Published: phillips-new-york-watch-auction-xv-seinfeld-daytona-patek-2499-news (6:05 PM ET).
 
 ## Accuracy fixes 2026-11-26 ~8:20 PM ET
 
@@ -1033,7 +1033,7 @@ Window checked: ~2026-11-27 8:30 AM ET through ~2026-11-27 12:25 PM ET. Publishe
 | 2026-11-27 | Hodinkee, Fratello, Revolution, SJX, Deployant, G-Central, Robb Report, Europa Star: nothing new in window; WatchPro 403, T+T/Watchonista/WatchTime/WRB 301, QP 500, Oracle of Time feed empty, r/Watches RSS 403 | RSS | Nothing new / Note |
 | 2026-11-27 | Follow ups still open: Christie's NY Dec 4 results, Phillips NY XV Dec 5 and 6, Alain Silberstein reveal Dec 1, MoonSwatch Silver Snowflake snow day sales / resale, Anoma A2 order close Dec 3 (T+T Dec 6), Favre Leuba Bivouac, Akmaev price ($9,800 vs $12,000), Carl Suchy Waltz 39 brand USD price, Mermont US price / delivery, HU-02 Dec 1, Campanola Y520 Dec 3, Tusenö Shellback Dec 3, Dennison x W&W Dec 10, Bonhams HS C13 Dec 10, Maen Jump Hour Dec 10, Orient Star Skeleton ~Dec 10, The Citizen AQ4100-65F Dec 17, Swiss exports Dec 17, PAM01464 price, GWR-B3000SC-1A US price/date, plus the rest of the 12 PM list | Prior | Mermont added |
 
-Window checked: ~2026-11-27 12:25 PM ET through ~2026-11-27 6:30 PM ET. Published: mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news (6:20 PM ET).
+Window checked: ~2026-11-27 12:25 PM ET through ~2026-11-27 6:30 PM ET. Published: mermont-la-parfaite-2027-noir-boreal-carl-suchy-waltz-39-news (6:05 PM ET).
 
 ## Check run 2026-11-28 ~8:20 AM ET (holiday weekend)
 | Date | Story | Sources | Status |
@@ -1206,7 +1206,7 @@ Window checked: ~2026-12-01 8:20 AM ET through ~2026-12-01 12:30 PM ET. Publishe
 | 2026-12-01 | WatchPro RSS 403 | RSS | Note |
 | 2026-12-01 | Follow ups still open: Anoma A2 Dec 3 (T+T Dec 6), Tusenö preorder Dec 3, Campanola Y520 Dec 3, Baltic deliveries Dec 3, J.Crew x Timex timex.com price Dec 3, Christie's NY Dec 4, Phillips NY XV Dec 5 and 6 (incl UJ Ref 2 lot 57), Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items, Furlan Marri preorder closes Dec 11, Dec 17 Swiss exports, plus prior open items; new: GM5600JB-9 Dec 11 launch / casio.com product page specs, Spinnaker Snoopy US availability | Prior | none closed |
 
-Window checked: ~2026-12-01 12:30 PM ET through ~2026-12-01 6:25 PM ET. Published: g-shock-j-balvin-gm5600jb-9-spinnaker-peanuts-snoopy-aqua-antics-news (6:20 PM ET).
+Window checked: ~2026-12-01 12:30 PM ET through ~2026-12-01 6:25 PM ET. Published: g-shock-j-balvin-gm5600jb-9-spinnaker-peanuts-snoopy-aqua-antics-news (6:05 PM ET).
 
 
 ## Check run 2026-12-02 ~8:30 AM ET
@@ -1407,7 +1407,7 @@ Window checked: ~2026-12-05 8:30 AM ET through ~2026-12-05 12:25 PM ET. Publishe
 | 2026-12-05 | RSS: no new items after 12:20 PM ET from Hodinkee, Monochrome, Fratello, W&W, Revolution, aBtW, SJX; WatchPro / Gear Patrol / WatchTime / Reddit / Hourstriker 403; T+T / Deployant 415 | RSS | Note |
 | 2026-12-05 | Follow ups still open: Phillips official day one / full sale total and any record press release (Brette, AK-02), Session III Dec 6 (Patek 2499 lot 123, Dufour Simplicity lot 194, Journe Grande Sonnerie lot 195, Journe Régence lot 110), Sotheby's NY Dec 7, Sotheby's online Dec 9, Dec 10 items (Maen, Dennison x W&W, Orient Star Skeleton, Bonhams), Christie's Online NY Edit closes Dec 11, Furlan Marri preorder closes Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Altovento closes Dec 31, Nivada stone dial sell through, Neode USD, Casio EFR-109 / AMW-920 Casio US price, Citizen NK0051 green/black US, New Deco sell through, Vostra ALT-8080 size, Lebois USD / sell through, Swatch Soaring Goat sell through, Christie's official sell through, AP Mumbai official AP statement / AP House vs boutique, Mondaine Classic Black US price, plus prior open items | Prior | closed: Phillips Session I/II, TimeForArt, Atelier Wen, Anoma A2 TFA, UJ Ref 2 |
 
-Window checked: ~2026-12-05 12:25 PM ET through ~2026-12-05 6:25 PM ET. Published: phillips-new-york-xv-day-one-results-simon-brette-timeforart-news (6:20 PM ET).
+Window checked: ~2026-12-05 12:25 PM ET through ~2026-12-05 6:25 PM ET. Published: phillips-new-york-xv-day-one-results-simon-brette-timeforart-news (6:05 PM ET).
 
 ## Check run 2026-12-06 ~8:25 AM ET
 
@@ -1653,7 +1653,7 @@ Window checked: ~2026-12-10 8:30 AM ET through ~2026-12-10 12:30 PM ET. Publishe
 | 2026-12-10 | Czapek Aurum (WorldTempus Dec 10, no price), Piaget Goat (Watch Insider, no US price), Orient Star Skeleton US, RM 63-01 price: no new official prices found this run | web search | Follow ups stay |
 | 2026-12-10 | Follow ups still open: Bonhams London official total / SACO post sale, Horage USD price / preorder close Dec 14 6 PM ET, Dennison x W&W sell through (event tonight 6:30 PM ET Windup Brooklyn), Brew 10th sell through, Unimatic x Antonia sell through, Bell & Ross Astro Moon delivery January, Czapek Aurum official price, Piaget Goat official US price, Orient Star Skeleton US, Richard Mille RM 63-01 price, Maharishi Timex sell through, Rémy Cools confirmation, Mr Jones Hare Starcatcher USD price, Ming 37.JA sell through, Seiko US prices (HCB012J1 / HCB013J1 / HDB014 / HDA001), Breguet 7155 Goat, PAM01464 price update (needs Will's OK), Monbrey x WMT, Casio MTS-120D, Clemence Munro MKII, Squale Corallo, Sotheby's / Phillips official totals, Bulova Pantone, Arken (orders Dec 12), Lange Odysseus Pt USD, Chopard Tour Auto, Christie's Online Dec 11, Furlan Marri Dec 11, GM5600JB-9 Dec 11, Norest Masterplan Dec 11, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, Altovento Dec 31, plus prior open items | Prior | partly closed: Bonhams London lot results |
 
-Window checked: ~2026-12-10 12:30 PM ET through ~2026-12-10 6:25 PM ET. Published: bonhams-london-fine-watches-results-royal-oak-perpetual-calendar-saco-daytona-unimatic-antonia-news (6:20 PM ET).
+Window checked: ~2026-12-10 12:30 PM ET through ~2026-12-10 6:25 PM ET. Published: bonhams-london-fine-watches-results-royal-oak-perpetual-calendar-saco-daytona-unimatic-antonia-news (6:05 PM ET).
 
 
 ## Check run 2026-12-11 ~8:20 AM ET
@@ -1735,7 +1735,7 @@ Window checked: ~2026-12-11 6:30 PM ET through ~2026-12-12 8:25 AM ET. Published
 Window checked: ~2026-12-12 8:25 AM ET through ~2026-12-12 12:30 PM ET. Published: none.
 
 
-## Check run 2026-12-12 ~6:20 PM ET
+## Check run 2026-12-12 ~6:15 PM ET
 
 | Date | Story | Sources | Status |
 |---|---|---|---|
@@ -1746,4 +1746,4 @@ Window checked: ~2026-12-12 8:25 AM ET through ~2026-12-12 12:30 PM ET. Publishe
 | 2026-12-12 | W&W Autodromo Swiss made open house at Windup Watch Shop showroom (event); Coronet Nicholas Foulkes Parkinson's essay (private health, FT); Robb Report food/drink items | W&W, Coronet, Robb | Skipped: event / personal health / not watches |
 | 2026-12-12 | Follow ups still open: Milan building deal confirmation / Rolex statement, Brügg use, Arken sell out confirmation, Norest funding (52 backers per search snapshot), Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Seiko x TRUST Jan 15, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open |
 
-Window checked: ~2026-12-12 12:30 PM ET through ~2026-12-12 6:25 PM ET. Published: rolex-milan-montenapoleone-building-rumor-brugg-factory-renovation-nassau-boutique-news (6:20 PM ET).
+Window checked: ~2026-12-12 12:30 PM ET through ~2026-12-12 6:25 PM ET. Published: rolex-milan-montenapoleone-building-rumor-brugg-factory-renovation-nassau-boutique-news (6:05 PM ET).
