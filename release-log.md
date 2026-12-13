@@ -1747,3 +1747,19 @@ Window checked: ~2026-12-12 8:25 AM ET through ~2026-12-12 12:30 PM ET. Publishe
 | 2026-12-12 | Follow ups still open: Milan building deal confirmation / Rolex statement, Brügg use, Arken sell out confirmation, Norest funding (52 backers per search snapshot), Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Seiko x TRUST Jan 15, Dec 17 Swiss exports, Rolex/Tudor/AP 2027 US lists, plus prior open items | Prior | open |
 
 Window checked: ~2026-12-12 12:30 PM ET through ~2026-12-12 6:25 PM ET. Published: rolex-milan-montenapoleone-building-rumor-brugg-factory-renovation-nassau-boutique-news (6:05 PM ET).
+
+
+## Check run 2026-12-13 ~8:30 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-13 | CHECK RUN: Dec 13 8 AM ET news run. Window ~Dec 12 6:25 PM ET to ~Dec 13 8:30 AM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Teddy Baldassarre RSS (WatchPro 403); web search; doxawatches.com, nomadicwatches.com | Check |
+| 2026-12-13 | aBtW Doxa SUB 300 Ti5 hands on ($3,190 / $3,290 USD Whitepearl, 42.5 x 13.4 mm, COSC) | aBlogtoWatch (Dec 13), Hodinkee (Sep 2), doxawatches.com | Skipped: launched Sep 2 2026, hands on only |
+| 2026-12-13 | aBtW Citizen ATTESA Death Star II hands on | aBlogtoWatch | Skipped: covered Nov 14 |
+| 2026-12-08 to 12 | Nomadic x AJ Laird No Place Like Home 2.0 (Maraí 401, 40 mm, SW200-2, 50 pcs, £1,795 / $1,995 USD per MasterHorologer) | Watch Insider (Dec 8), MasterHorologer (Dec 12), nomadicwatches.com | Skipped: launched Dec 8, already sold out on brand site |
+| 2026-12-13 | Seiko Selection HFK001P / HFK002P quartz chronographs (8T63), Japan only, ship Jan 2027 | Gizmochina | Skipped: Japan only |
+| 2026-12-12 | Angel Clover x Jujutsu Kaisen Culling Game solar chronographs (7 models, 40 mm) | Essential Japan | Skipped: Japan only anime collab, no US price |
+| 2026-12-13 | Patek Gondolo Ladies First 7043 (Les Echos weekend feature); Seiko Presage HCB012 / HCB013 (Buying Time recap); Watchology briefing (Phillips NY XV results); Wristbuzz week in watches; Fratello Longines Ski vs Gallet showdown and Movember event; Monochrome skeleton guide; T+T Made in France video | Les Echos, Buying Time, Watchology, Wristbuzz, Fratello, Monochrome, T+T | Skipped: launched Oct 1 / already covered / features |
+| 2026-12-13 | Follow ups still open: Milan building deal confirmation / Rolex statement, Brügg use, Arken sell out confirmation, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports | | Follow up |
+
+Window checked: ~2026-12-12 6:25 PM ET through ~2026-12-13 8:30 AM ET. Published: none.
