@@ -1775,3 +1775,17 @@ Window checked: ~2026-12-12 6:25 PM ET through ~2026-12-13 8:30 AM ET. Published
 | 2026-12-13 | Follow ups still open (unchanged from 8 AM): Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 | log | Follow up |
 
 Window checked: ~2026-12-13 8:30 AM ET through ~2026-12-13 12:25 PM ET. Published: none.
+
+
+## Check run 2026-12-13 ~6:30 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-13 | CHECK RUN: Dec 13 6 PM ET news run. Window ~Dec 13 12:25 PM ET to ~6:30 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Robb Report, Gear Patrol RSS (WatchPro 403, r/Watches 403); web search | Check |
+| 2026-12-10 to 15 | Crepas Titan XV 2000M Kickstarter (15th anniversary, inspired by a 1981 French Navy tender titanium prototype): grade 2 Ti case and bracelet, 43 mm bezel, 50 mm L2L, 14.25 mm, 2,000 m, Sellita SW200-1, auto helium valve, BGW9, ceramic bezel insert, bracelet 24 to 16 mm, black or blue dial, Swiss made, limited; launched Dec 10, about 345% funded (67 backers, CrowdFund.News Dec 13), closes Dec 15, delivery Jun 2027. Pledge price not confirmed from Kickstarter (forum user says from EUR 719) | Kickstarter, crepaswatches.com, CrowdFund.News, uhrforum.de | Held for Dec 14 8 AM roundup (confirm pledge tiers first; campaign closes Dec 15) |
+| 2026-12-13 | Patek 5978P-010 instantaneous perpetual calendar chronograph (Europa Star feature / Archyde rewrite Dec 13; 42 mm platinum, CH 29-535 PS QI, 120 pcs, EUR 320,757 per SJX) | patek.com, SJX (Oct 1), Europa Star | Skipped: launched Oct 1 2026, feature only |
+| 2026-12-13 | G-Shock Monotone Mix DW-5600MTM-8 (EUR 119), DW-6900MTM-8 (EUR 129), DWE-5600MTM-8 (EUR 199) now on Casio Europe stores | Notebookcheck (Dec 13) | Skipped: launched Japan Nov 7 (logged Nov 23), regional rollout, no US price |
+| 2026-12-13 | Europa Star Thierry Stern interview (Watch Art Milan, 75,000 watches a year); Gear Patrol 25 watches you missed (recap of covered items) | Europa Star, Gear Patrol | Skipped: feature / recap |
+| 2026-12-13 | Follow ups still open: Crepas pledge tiers, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports | log | Follow up |
+
+Window checked: ~2026-12-13 12:25 PM ET through ~2026-12-13 6:30 PM ET. Published: none.
