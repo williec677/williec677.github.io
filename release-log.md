@@ -1763,3 +1763,15 @@ Window checked: ~2026-12-12 12:30 PM ET through ~2026-12-12 6:25 PM ET. Publishe
 | 2026-12-13 | Follow ups still open: Milan building deal confirmation / Rolex statement, Brügg use, Arken sell out confirmation, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports | | Follow up |
 
 Window checked: ~2026-12-12 6:25 PM ET through ~2026-12-13 8:30 AM ET. Published: none.
+
+
+## Check run 2026-12-13 ~12:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-13 | CHECK RUN: Dec 13 12 PM ET news run. Window ~Dec 13 8:30 AM ET to ~12:25 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Robb Report RSS (WatchPro 403); web search; X news search | Check |
+| 2026-12-13 | Angelier Automatic BRG (T+T Micro Mondays): 37.2 x 8.7 mm, Miyota 9039, 20 mm lugs, four dials; Kickstarter ended Nov 12, EUR 479 pledge, delivery Apr 2027 | Time+Tide (Dec 13) | Skipped: covered Nov 10, campaign closed |
+| 2026-12-13 | Deployant Dear Santa wishlist (Robin); X trend: Pakistani official Huzaifa Rehman discloses ~Rs 100M watch collection | Deployant, X news | Skipped: feature / political, not watch news |
+| 2026-12-13 | Follow ups still open (unchanged from 8 AM): Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 | log | Follow up |
+
+Window checked: ~2026-12-13 8:30 AM ET through ~2026-12-13 12:25 PM ET. Published: none.
