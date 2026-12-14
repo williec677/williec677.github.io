@@ -210,7 +210,9 @@ export function mountSearch(root, options = {}) {
       const referenceRow = record => ({
         title: api.titleOf(record), record, badge: result.nickname && 'Fan nickname, not an official name.',
         action: options.pick ? () => { close(); options.pick(record); } : undefined,
-        href: options.pick ? undefined : queryPath('/watch-search/', record.product_code)
+        href: options.pick ? undefined : document.body.hasAttribute('data-watch-directory')
+          ? api.familyPath(record.maker, record.collection) + api.slug(record.reference) + '/#' + record.id
+          : queryPath('/watch-search/', record.product_code)
       });
       if (result.groupByBrand) {
         const makers = [...new Set(refs.map(record => record.maker))];

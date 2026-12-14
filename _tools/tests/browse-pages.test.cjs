@@ -1,0 +1,150 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const { existsSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join, resolve } = require('node:path');
+const { test } = require('node:test');
+const load = import('../build-browse-pages.mjs');
+const root = resolve(__dirname, '../..');
+
+test('the generated watch directory is current and stays within both byte budgets', async () => {
+  const { build, measure, output, readPages } = await load;
+  const destination = await fs.mkdtemp(join(tmpdir(), 'browse-pages-'));
+  try {
+    await build(destination);
+    const [actual, committed] = await Promise.all([readPages(destination), readPages(output)]);
+    assert.deepEqual([...committed.keys()], [...actual.keys()]);
+    for (const [path, html] of actual) assert.equal(committed.get(path), html, path + ' is stale');
+    measure(committed);
+    assert.throws(() => measure(new Map([['too-large.html', 'A'.repeat(8000)]])), /page budget/);
+    const tooManyPages = new Map(Array.from({ length: 1000 }, (_, n) => [n + '/index.html', 'a'.repeat(6000)]));
+    assert.throws(() => measure(tooManyPages), /total budget/);
+  } finally {
+    await fs.rm(destination, { recursive: true, force: true });
+  }
+});
+
+test('every brand, family and reference has its own slug, title, description and indexing rules', async () => {
+  const { createPages } = await load;
+  const { brandPath, familyPath, slug } = await import('../../watch-search/lookup.js');
+  const pages = await createPages();
+  const json = async file => JSON.parse(await fs.readFile(join(root, 'watch-search/data', file), 'utf8'));
+  const { brands } = await json('index.json');
+  const routes = new Set(['/watches/']);
+  const expectedModelRows = new Map();
+  for (const { name, files } of brands) {
+    routes.add(brandPath(name));
+    const records = (await Promise.all(files.map(file => json(file)))).flat();
+    for (const record of records) {
+      const family = familyPath(name, record.collection);
+      routes.add(family);
+      if (!expectedModelRows.has(family)) expectedModelRows.set(family, []);
+      expectedModelRows.get(family).push(record.id);
+      const route = family + slug(record.reference) + '/';
+      routes.add(route);
+      const html = pages.get(route.slice('/watches/'.length) + 'index.html');
+      assert.match(html, /robots: "noindex,follow"/);
+      assert.match(html, /sitemap: false/);
+      assert.ok(html.includes('<article class="directory-spec" id="' + record.id + '"'), record.id);
+      assert.ok(html.includes('<h3>' + record.product_code + '</h3>'), record.product_code);
+      assert.ok(html.includes('<time>' + record.checked_on + '</time>'), record.id);
+    }
+  }
+  for (const [family, expected] of expectedModelRows) {
+    const covered = [];
+    let url = family;
+    let previous;
+    while (url) {
+      const html = pages.get(url.slice('/watches/'.length) + 'index.html');
+      assert.ok(html, 'Missing reference list at ' + url);
+      assert.doesNotMatch(html, /noindex/);
+      covered.push(...[...html.matchAll(/<li class="directory-row" id="([^"]+)"/g)].map(match => match[1]));
+      if (previous) assert.equal(html.match(/rel="prev" href="([^"]+)"/)?.[1], previous);
+      const next = html.match(/rel="next" href="([^"]+)"/)?.[1];
+      if (next) {
+        assert.ok(!routes.has(next), 'Invalid or circular pagination link ' + next);
+        routes.add(next);
+      }
+      previous = url;
+      url = next;
+    }
+    assert.deepEqual(covered.sort(), expected.sort(), family);
+  }
+  const frontMatterValue = (html, key) => html.match(new RegExp('^' + key + ': "(.+)"$', 'm'))?.[1];
+  assert.equal(pages.size, routes.size);
+  for (const key of ['permalink', 'title', 'description']) {
+    const values = [...pages.values()].map(html => frontMatterValue(html, key));
+    assert.equal(new Set(values).size, pages.size, key);
+    assert.ok(values.every(Boolean), key);
+    if (key === 'permalink') assert.deepEqual(new Set(values), routes);
+  }
+  assert.ok(pages.has('omega/speedmaster/310-20-42-50-02-001/index.html'));
+  assert.ok(pages.has('rolex/gmt-master-ii/index.html'));
+  assert.doesNotMatch(pages.get('rolex/submariner/index.html'), /What the letters mean/);
+  assert.doesNotMatch(pages.get('rolex/submariner/index.html'), /robots:/);
+});
+
+test('rendered directory uses the site layout and page-specific eBay tracking', async t => {
+  const workflowSite = resolve(root, '../pr_site');
+  const site = process.env.SITE_DIR ?? (existsSync(join(workflowSite, 'watches/index.html')) ? workflowSite : undefined);
+  if (!site) {
+    t.skip('Set SITE_DIR to verify the Jekyll output.');
+    return;
+  }
+  const built = resolve(site);
+  const { measure, readPages } = await load;
+  const pages = await readPages(join(built, 'watches'));
+  measure(pages, { report: true, source: false });
+  const sitemap = await fs.readFile(join(built, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/watches\/rolex\/submariner\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/collector-vault\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/(?:watch-search|search)\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/watches\/[^/]+\/[^/]+\/[^/]+\/<\/loc>/);
+  const robots = await fs.readFile(join(built, 'robots.txt'), 'utf8');
+  assert.doesNotMatch(robots, /Disallow: \/(?:watch-search|search|watches)\//);
+  const reference = pages.get('rolex/submariner/126610ln/index.html');
+  assert.match(reference, /<meta name="robots" content="noindex,follow">/);
+  assert.match(reference, /href="https:\/\/www\.rolex\.com\//);
+  const model = pages.get('rolex/submariner/index.html');
+  assert.match(model, /Related Journal posts/);
+  assert.doesNotMatch(pages.get('rolex/padellone/index.html'), /Related Journal posts/);
+  assert.match(model, /<li class="directory-row" id="rolex-m126610ln-0001"/);
+  assert.match(model, /<a href="\/watches\/rolex\/submariner\/126610ln\/">126610LN<\/a>/);
+  for (const html of [pages.get('index.html'), model, reference]) {
+    assert.match(html, /<footer class="site-footer">/);
+    assert.match(html, /<main[^>]*>[\s\S]*?data-watch-search="browse"[\s\S]*?id="browse-query"/);
+    assert.equal((html.match(/id="header-query"/g) ?? []).length, 1);
+    assert.equal((html.match(/id="browse-query"/g) ?? []).length, 1);
+    assert.match(html, /<link rel="canonical" href="https:\/\/mrtictoctalk\.com\/watches\//);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description);
+    assert.ok(html.includes('property="og:description" content="' + description + '"'));
+    assert.ok(html.includes('name="twitter:description" content="' + description + '"'));
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    const metadata = [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1])).find(value => value['@type'] === 'WebPage');
+    assert.equal(metadata.url, canonical);
+    assert.ok(metadata.headline && metadata.description && metadata.image);
+    assert.match(html, /gtag\('config',/);
+    assert.match(html, /<meta name="referrer" content="strict-origin">/);
+  }
+
+  const affiliate = html => [...html.replaceAll('&amp;', '&').matchAll(/href="(https:\/\/www\.ebay\.com\/sch\/i\.html[^"]+)"/g)]
+    .map(match => new URL(match[1]));
+  const original = await fs.readFile(join(built, 'rolex-sea-dweller-vs-submariner/index.html'), 'utf8');
+  const campaign = affiliate(original).find(url => url.searchParams.get('_nkw') === 'rolex submariner 124060');
+  assert.ok(campaign?.searchParams.get('campid'), 'Expected the original site campaign');
+  const ids = new Set();
+  for (const [path, html] of pages) {
+    for (const url of affiliate(html)) {
+      const customid = 'watches-' + path.replace('/index.html', '').replaceAll('/', '-');
+      assert.equal(url.searchParams.get('campid'), campaign.searchParams.get('campid'));
+      assert.equal(url.searchParams.get('customid'), customid);
+      assert.ok(![...url.searchParams.keys()].some(key => key.startsWith('utm_')));
+      ids.add(customid);
+    }
+  }
+  assert.ok(ids.has('watches-rolex-submariner'));
+  assert.ok(ids.has('watches-rolex-sea-dweller'));
+  assert.equal(affiliate(model)[0].searchParams.get('_nkw'), campaign.searchParams.get('_nkw'));
+});

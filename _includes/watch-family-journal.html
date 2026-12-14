@@ -1,0 +1,17 @@
+{%- assign family = page.watch_family | downcase -%}
+{%- assign family_words = family | replace: "-", " " -%}
+{%- capture related -%}
+{%- assign shown = 0 -%}
+{%- for post in site.posts -%}
+  {%- assign title = post.title | downcase -%}
+  {%- assign tags = post.tags | join: " " | downcase -%}
+  {%- if title contains family or title contains family_words or tags contains family or tags contains family_words -%}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+    {%- if shown >= 5 -%}{%- break -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<section class="watch-browse-links"><h2>Related Journal posts</h2><ul>{{ related }}</ul></section>
+{%- endif -%}

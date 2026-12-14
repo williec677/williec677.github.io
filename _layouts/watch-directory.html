@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/watch-directory.css' | relative_url }}">
+<div class="watch-browse-page"{% if page.watch_maker %} data-maker="{{ page.watch_maker | escape }}" data-family="{{ page.watch_family | escape }}"{% endif %}{% if page.watch_reference %} data-reference="{{ page.watch_reference | escape }}"{% endif %}>
+  {{ content }}
+</div>
+{% if page.watch_maker %}<script type="module" src="{{ '/assets/js/watch-directory.js' | relative_url }}"></script>{% endif %}

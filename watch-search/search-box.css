@@ -81,3 +81,5 @@
 #market-watches .find-card :is(h3, dl, dd) { margin: 0; }
 #market-watches .find-card dt { font-weight: 700; }
 #market-watches .find-card dd { margin-block-end: .35rem; }
+.site-header .nav-wrap > summary { display: flex; align-items: center; min-width: 48px; min-height: 48px; }
+.site-header :is(.nav-desktop,.nav-mobile) a { display: flex; align-items: center; min-height: 48px; }

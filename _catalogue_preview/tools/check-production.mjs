@@ -59,6 +59,16 @@ const searchUiPaths = new Set([
   '_catalogue_preview/check-production.test.mjs', '_catalogue_preview/public-build.mjs',
   '_catalogue_preview/public/index.html', '_catalogue_preview/public-release.test.mjs', '_catalogue_preview/tools/check-production.mjs'
 ]);
+const browseUiPaths = new Set([
+  '_includes/ebay-shop.html', '_includes/primary-nav.html', '_includes/watch-family-journal.html',
+  '_includes/watch-family-shop.html', '_layouts/watch-directory.html', '_tools/build-browse-pages.mjs',
+  '_tools/tests/browse-pages.test.cjs', '_tools/tests/collection-browser.py',
+  '_catalogue_preview/tools/check-production.mjs', '_catalogue_preview/check-production.test.mjs',
+  'assets/js/watch-directory.js', 'assets/css/watch-directory.css', 'watch-search/find.js',
+  'watch-search/index.html', 'watch-search/search-box.js', 'watch-search/search-box.css'
+]);
+const isBrowseUi = path => browseUiPaths.has(path) ||
+  /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
@@ -72,9 +82,11 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const paths = changes.flatMap(([, ...names]) => names);
   const collectionOnly = paths.some(path => path === 'watch-search/collection-store.js') &&
     paths.every(path => collectionPaths.has(path));
+  const browseIntegration = paths.includes('_tools/build-browse-pages.mjs') &&
+    paths.every(path => isBrowseUi(path) || searchUiPaths.has(path));
   const searchIntegration = paths.some(path => path === 'watch-search/search-box.js' || path === 'watch-search/lookup.js') &&
     paths.every(path => searchUiPaths.has(path));
-  const catalogue = !collectionOnly && !searchIntegration && paths.some(isCatalogue);
+  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && paths.some(isCatalogue);
 
 
   // Every pull request: the checks themselves may not be weakened.
@@ -129,10 +141,15 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const published = built.filter(path => path.startsWith(PUBLIC_DIR + '/') && /\.[a-z0-9]+$/i.test(path));
   if (published.length) await checkPublicData({ previewSite, head, git, published });
 
-  if (searchIntegration) {
+  if (searchIntegration || browseIntegration) {
     for (const path of baseline.filter(path => path.startsWith(PUBLIC_DIR + '/data/') && path.endsWith('.json'))) {
       assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
     }
+  }
+
+  if (built.includes('watches/index.html')) {
+    const { measure, readPages } = await import('../../_tools/build-browse-pages.mjs');
+    measure(await readPages(join(previewSite, 'watches')), { report: true, source: false });
   }
 
   if (collectionOnly) {
