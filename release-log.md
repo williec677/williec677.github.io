@@ -1807,3 +1807,17 @@ Window checked: ~2026-12-13 12:25 PM ET through ~2026-12-13 6:30 PM ET. Publishe
 | 2026-12-14 | Follow ups still open: Crepas final total (closes Dec 15), Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports | log | Follow up |
 
 Window checked: ~2026-12-13 6:30 PM ET through ~2026-12-14 8:50 AM ET. Published: rolex-zero-sum-predator-ablogtowatch-gq-top-10-romain-gauthier-c-red-gold-crepas-titan-xv-news.
+
+
+## Check run 2026-12-14 ~12:30 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-14 | CHECK RUN: Dec 14 12 PM ET news run. Window ~Dec 14 8:50 AM ET to ~12:30 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Robb Report RSS (WatchPro 403, Gear Patrol RSS 403, r/Watches 403); Gear Patrol Today in Gear page; web search; X news search | Check |
+| 2026-12-14 | Tissot PRX Automatic Chronograph 42 blue gradient waffle dial T137.427.11.041.01 (Monochrome first look Dec 14; $2,150 USD on Tissot US, EUR 2,045, CHF 1,795; A05.H31, 42 x 14.54 mm, 184 g, worldwide) | Monochrome (Dec 14), tissotwatches.com/en-us, Chronolume (release Oct 14 2026) | Skipped: released Oct 2026, already mentioned in Dec 9 PRX post |
+| 2026-12-14 | Seiko Lukia Essential Collection mechanical open heart HEB001J / HEB002J (women's, JPY 72,600 about $448 USD each per Gizmochina, Japan sale Jan 9 2027) | Gizmochina (Dec 14), seikowatches.com/jp-ja | Skipped: Japan domestic only, minor; hold for a roundup if a US release appears |
+| 2026-12-14 | Rolex renews multi year Official Timekeeper partnership with the PGA Tour (sponsor since 2005) | Golf Daily / Golf Business News (Dec 14) | Skipped: sponsorship renewal, thin |
+| 2026-12-14 | Fratello Moser Pioneer Skeleton Retrograde Seconds 3251-1200 hands on (CHF 35,000 excl VAT; launched Oct 7); Revolution Last Week in Watches (GF Nano Foudroyante Ti, Lange Odysseus Pt, both covered); Hodinkee app update; T+T Zach's most worn; Deployant Dear Santa (Frank); Robb gift guide; Gear Patrol Today in Gear (Circula Kontur covered Dec 10, Timex Atelier Chrono M1a Ti from June, Timex Expedition Ridge logged Dec 11, Seiko Presage gardens / RM Dizzy Hands covered); WatchPro Bucherer Rolex showrooms tour; Bilanz Rolex apprentices; Xeric Volta (Kickstarter July 2026) | RSS, web | Skipped: hands on / features / recaps / old launches |
+| 2026-12-14 | Follow ups still open: Horage USD / preorder close Dec 14 6 PM ET, Crepas final total (closes Dec 15), Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9 | | Open |
+
+Window checked: ~2026-12-14 8:50 AM ET through ~2026-12-14 12:30 PM ET. Published: none.
