@@ -1821,3 +1821,15 @@ Window checked: ~2026-12-13 6:30 PM ET through ~2026-12-14 8:50 AM ET. Published
 | 2026-12-14 | Follow ups still open: Horage USD / preorder close Dec 14 6 PM ET, Crepas final total (closes Dec 15), Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9 | | Open |
 
 Window checked: ~2026-12-14 8:50 AM ET through ~2026-12-14 12:30 PM ET. Published: none.
+
+
+## Check run 2026-12-14 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-14 | CHECK RUN: Dec 14 6 PM ET news run. Window ~Dec 14 12:30 PM ET to ~6:20 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Robb Report RSS (WatchPro 403, r/Watches 403); web search; X news search | Check |
+| 2026-12-14 | Formex Essence 41 Space Rock / Leggera 41 Space Rock (W&W Dec 14; steel from $2,350, Leggera from $2,310, 100 pcs per year each) | wornandwound.com | Skipped: covered Dec 11 |
+| 2026-12-14 | Hodinkee partner piece: GPHG winners London display at Watches of Switzerland Knightsbridge; Monochrome Tissot PRX Chrono blue waffle (logged 12 PM); X trending luxury watch chatter (no news) | Hodinkee, Monochrome, X | Skipped: sponsored event / already logged / no story |
+| 2026-12-14 | Follow ups still open: Horage USD / preorder close Dec 14 6 PM ET, Crepas final total (closes Dec 15), Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports | log | Open |
+
+Window checked: ~2026-12-14 12:30 PM ET through ~2026-12-14 6:20 PM ET. Published: none.
