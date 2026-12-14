@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { readFileSync, readdirSync } = require('node:fs');
+const { existsSync, readFileSync, readdirSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { test } = require('node:test');
 
@@ -24,7 +24,7 @@ test('a brand query groups model families and computes their counts from the cat
 });
 
 test('full references and maker codes survive punctuation, spacing and other query words', async () => {
-  for (const query of ['Rolex Submariner 126610LN', '126610 LN', '126610-ln', '126610ln', 'm126610ln-0001']) {
+  for (const query of ['Rolex Submariner 126610LN', '126610LN', '126610 LN', '126610-ln', '126610ln', 'm126610ln-0001']) {
     assert.deepEqual(ids(await run(query)), ['rolex-m126610ln-0001'], query);
   }
   for (const query of ['Omega speedmaster 310.20.42.50.02.001', '310 20 42 50 02 001']) {
@@ -47,7 +47,7 @@ test('reference prefixes start at the beginning and no digit receives typo match
 
 test('Roman, written and Arabic numerals match, along with size, order and joined names', async () => {
   const expected = fromFamily('Rolex', 'GMT-Master II').map(record => record.id).sort();
-  for (const query of ['GMT 2', 'GMT II', 'gmt two', 'GMT Master 2', 'gmt-master 2', 'GMT-Master II', 'gmtmaster ii']) {
+  for (const query of ['GMT 2', 'GMT II', 'gmt two', 'GMT Master 2', 'GMT Master two', 'gmt-master 2', 'GMT-Master II', 'gmtmaster ii']) {
     assert.deepEqual(ids(await run(query)).sort(), expected, query);
   }
   assert.deepEqual(ids(await run('Submariner Rolex')), ids(await run('Rolex Submariner')));
@@ -134,4 +134,11 @@ test('market data count comes from all three files and the directory keeps every
     const originals = [...base.matchAll(/<details class="data-record"[^>]*data-record-id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
     assert.deepEqual(cards.map(match => match.slice(1)), originals.map(match => match.slice(1)));
   }
+});
+
+test('the shared layout preserves affiliate origin referrers and excludes URLs containing typed queries', () => {
+  const site = process.env.SITE_DIR ?? resolve(root, '../pr_site');
+  const built = resolve(site, 'rolex-sea-dweller-vs-submariner/index.html');
+  const html = readFileSync(existsSync(built) ? built : resolve(root, '_layouts/default.html'), 'utf8');
+  assert.deepEqual([...html.matchAll(/<meta name="referrer" content="([^"]+)">/g)].map(match => match[1]), ['strict-origin']);
 });

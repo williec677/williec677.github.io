@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171C20">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin">
   {% seo title=false %}
   {%- comment -%} Title tag: seo_title, else title, else site title. The " | MrTicTocTalk" suffix is added only when the whole tag stays under 60 characters. {%- endcomment -%}
   {%- assign title_base = page.seo_title | default: page.title | default: site.title -%}
@@ -42,8 +42,7 @@
 {%- if page.url == "/strap-finder/" or page.layout == "strap-model" -%}{%- assign nav_strap = true -%}{%- endif -%}
 {%- if page.url contains "/tools/" or page.url == "/lug-width/" or page.url contains "/lug-width/" or page.url == "/available-now/" or page.url contains "/available-now/" or page.url == "/service-costs/" or page.url contains "/service-costs/" -%}{%- assign nav_tools = true -%}{%- endif -%}
 {%- if page.url == "/about/" -%}{%- assign nav_about = true -%}{%- endif %}
-{% assign brands_page = site.pages | where: "url", "/watches/" | first %}
-<body class="page-{{ body_class }}"{% if brands_page %} data-watch-directory{% endif %}{% if page.private_tool %} data-private-tool{% endif %}>
+<body class="page-{{ body_class }}"{% if page.private_tool %} data-private-tool{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">

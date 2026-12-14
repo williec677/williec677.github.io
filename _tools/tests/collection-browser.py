@@ -556,6 +556,21 @@ def browse_directory(browser, root, base_root=None):
         print('PASS prechange and postchange JSON and CSV exports match for identical legacy records', flush=True)
 
 
+def affiliate_referrer(browser, root, path='/rolex-sea-dweller-vs-submariner/'):
+    context = browser.new_context()
+    site = support.LocalBuild(root)
+    site.attach(context)
+    page = context.new_page()
+    page.goto(support.ORIGIN + path + '?q=private-referrer-test#q=private-fragment-test')
+    affiliate = page.locator('a[href^="https://www.ebay.com/"][rel~="sponsored"]').first
+    with context.expect_event('request', predicate=lambda request: request.url.startswith('https://www.ebay.com/')) as event:
+        affiliate.click()
+    assert event.value.header_value('referer') == support.ORIGIN + '/'
+    assert all('private-fragment-test' not in request[1] + request[3] for request in site.requests)
+    context.close()
+    print('PASS affiliate navigation retains the site origin and excludes the search URL', flush=True)
+
+
 def main():
     root = Path(sys.argv[1])
     executable = os.environ.get('CHROMIUM_BIN') or shutil.which('chromium')
@@ -598,6 +613,9 @@ def main():
         browser = playwright.chromium.launch(**args)
         shared_search(browser, root)
         browse_directory(browser, root, Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+
+
+        affiliate_referrer(browser, root)
         failure_paths(browser, root)
         restoration_paths(browser, root)
         browser.close()
