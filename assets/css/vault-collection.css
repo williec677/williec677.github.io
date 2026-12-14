@@ -39,3 +39,33 @@ body.page-vault .product-section summary {
 .page-vault .vault-confirm-watch summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
 .page-vault #manage:has(.vault-confirm-watch) ~ .vault-float,
 .page-vault .vault-float-behind-prompt { visibility: hidden; }
+
+/* Wrist Check, share card and insurance record. Big tap targets for phones. */
+.page-vault .wear-pick { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.page-vault .wear-button { width: 100%; min-height: 72px; display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: .75rem; align-items: center; text-align: start; padding: .5rem .75rem; border: 2px solid var(--line); border-radius: .5rem; background: var(--card); color: var(--ink); cursor: pointer; }
+.page-vault .wear-button[aria-pressed="true"] { border-color: var(--accent); background: var(--subtle); }
+.page-vault .wear-button > :is(.wear-photo, .wear-placeholder) { grid-row: 1 / span 2; width: 56px; height: 56px; border-radius: .4rem; object-fit: contain; background: #fff; }
+.page-vault .wear-name { font-weight: 700; }
+.page-vault .wear-tag { font-size: .85em; color: var(--accent); }
+.page-vault .wear-today { font-weight: 600; }
+.page-vault .share-toggle { display: flex; gap: .6rem; align-items: center; min-height: 48px; }
+.page-vault .share-toggle input { width: 28px; height: 28px; min-height: 28px; min-width: 28px; }
+.page-vault .share-preview { display: block; width: min(100%, 27rem); height: auto; margin-block: 1rem; border-radius: .4rem; }
+.page-vault .insurance-serials { display: grid; gap: .6rem; }
+.page-vault .wear-placeholder { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; background: #F4EEE3; border: 1px solid #e3d8c3; overflow: hidden; padding-block: 2px 3px; }
+.page-vault .wear-placeholder svg { width: 36px; height: 36px; }
+.page-vault .wear-placeholder-brand { font: 600 8px/1 var(--sans, system-ui); font-variant: small-caps; letter-spacing: .06em; text-transform: lowercase; color: #7a6640; max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-vault .vault-float-behind-extras { visibility: hidden; }
+.page-vault #vault { padding-bottom: 6rem; }
+.page-vault .serial-row { display: grid; gap: .3rem; }
+.page-vault .serial-field { display: flex; gap: .5rem; align-items: center; max-width: 24rem; }
+.page-vault .serial-field input { flex: 1 1 auto; min-width: 0; min-height: 48px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.page-vault .serial-field input[readonly] { background: var(--subtle); }
+.page-vault .serial-eye { flex: 0 0 auto; display: grid; place-items: center; width: 48px; min-width: 48px; min-height: 48px; padding: 0; border: 2px solid var(--line); border-radius: .4rem; background: var(--card); color: var(--ink); cursor: pointer; }
+.page-vault .serial-eye[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.page-vault .serial-eye[hidden] { display: none; }
+.page-vault .backup-warning, .page-vault .privacy-line { font-size: .95em; }
+.page-vault .backup-warning { padding: .6rem .75rem; border-inline-start: 4px solid var(--accent); background: var(--subtle); }
+.page-vault .share-sizes { font-size: .9em; color: var(--muted); margin-block: .4rem; }
+.page-vault .share-preview { height: auto; }
+.page-vault .usage-toggle { margin-top: 1.25rem; }

@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /privacy/
 description: "Privacy policy for the MrTicTocTalk Journal."
 ---
-_Last updated: November 26, 2026_
+_Last updated: December 14, 2026_
 
 This policy explains what happens to information when you visit the MrTicTocTalk Journal (mrtictoctalk.com).
 
@@ -19,6 +19,12 @@ The site is hosted on GitHub Pages. GitHub may log technical information such as
 ## Site analytics
 
 This site uses Google Analytics to count visits, see which pages are read, and see which partner links get clicked. It sets cookies and sends anonymous usage data to Google. See [how Google uses data from sites that use its services](https://policies.google.com/technologies/partner-sites). You can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
+
+## Collector Vault
+
+The Collector Vault keeps your watches, Wrist Check days and serial numbers in your own browser. They are not sent to us. A JSON backup you export contains all of that, including serial numbers, purchase prices and notes, so keep it private. The insurance PDF and the share cards are made on your device. Share cards never show serial numbers, and show a collection value only if you tick the box.
+
+The Vault page counts a few anonymous actions, such as a Wrist Check being logged, a share card being made or an insurance PDF being made. These counts carry no watch details, names or user IDs, and run in a separate frame from your records. You can turn them off with the checkbox at the bottom of the Vault page. The choice is saved in your browser.
 
 ## Affiliate links
 
