@@ -326,3 +326,25 @@ test('the only allowed workflow change pairs the baseline with the actual tested
   await passes({ head: change(exact) }, { catalogue: false });
   await fails({ head: change(exact.replace('HEAD^1', 'HEAD^2')) }, /workflow may not change/);
 });
+
+test('shared search can change the templates with unchanged verified catalogue bytes', async () => {
+  const head = async (repo, write) => {
+    await write(repo, 'watch-search/find.js', 'Search UI');
+    await write(repo, 'watch-search/lookup.js', 'Lookup');
+    await write(repo, '_includes/search-form.html', 'Shared form');
+    await write(repo, 'collector-vault/index.html', 'Shared search');
+  };
+  const site = async (root, write) => {
+    await write(root, 'watch-search/lookup.js', 'Lookup');
+    await write(root, 'collector-vault/index.html', html('Shared search'));
+  };
+  await passes({ head, site }, { catalogue: false });
+  await fails({ head, site: async (root, write) => {
+    await site(root, write);
+    await write(root, 'watch-search/data/index.json', JSON.stringify(outputsFor(RECORDS)[0].object, null, 2));
+  } }, /watch-search\/data\/index.json changed/);
+  await fails({ head: async (repo, write) => {
+    await head(repo, write);
+    await write(repo, '_posts/unrelated.md', 'Unrelated');
+  }, site }, /Unexpected branch change/);
+});

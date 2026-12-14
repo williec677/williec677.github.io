@@ -48,3 +48,11 @@
 
 .find-card a { min-inline-size: 48px; }
 .find .vault-form summary { min-inline-size: 48px; }
+
+.find { max-width: 56rem; }
+.find h1, .find h2, .find h3 { color: #171C20; font-family: "Playfair Display", Georgia, serif; }
+.find .watch-sticky input { font-size: 16px; }
+.find .watch-option-row [role=option] { min-height: 48px; }
+.find .find-card { min-width: 0; background-color: #F4EEE3; }
+.find .find-card a { color: #171C20; }
+.find .find-card h3 { margin: 0; }

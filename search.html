@@ -13,7 +13,10 @@ sitemap: false
   <h1>Search</h1>
   <p>Find a buying guide, a reference note, or a news post by title, topic, or brand.</p>
 </section>
-{% include search-form.html input_id="search-input" %}
+<div class="site-search" role="search">
+  <label class="visually-hidden" for="search-input">Search the Journal</label>
+  <input id="search-input" type="search" placeholder="Search guides and news" autocomplete="off" spellcheck="false">
+</div>
 <p class="meta" id="search-status">Browse every article, or type to filter.</p>
 <div class="card-grid" id="search-results">
   {% for post in site.posts %}

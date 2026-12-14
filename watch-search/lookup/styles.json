@@ -1,0 +1,5 @@
+{
+  "Diver": {"Rolex": ["Submariner", "Sea-Dweller", "Deepsea"]},
+  "Chronograph": {"Rolex": ["Cosmograph Daytona"], "Omega": ["Speedmaster"]},
+  "GMT": {"Rolex": ["GMT-Master II"]}
+}
