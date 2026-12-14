@@ -142,3 +142,27 @@ test('the shared layout preserves affiliate origin referrers and excludes URLs c
   const html = readFileSync(existsSync(built) ? built : resolve(root, '_layouts/default.html'), 'utf8');
   assert.deepEqual([...html.matchAll(/<meta name="referrer" content="([^"]+)">/g)].map(match => match[1]), ['strict-origin']);
 });
+
+test('cached site chrome keeps the active links and analytics specific to each page', t => {
+  const workflowSite = resolve(root, '../pr_site');
+  const site = process.env.SITE_DIR ?? (existsSync(resolve(workflowSite, 'watch-search/index.html')) ? workflowSite : undefined);
+  if (!site) {
+    t.skip('Set SITE_DIR to verify the rendered layout.');
+    return;
+  }
+  for (const [path, current, tracking] of [
+    ['watch-search', '/watch-search/', false],
+    ['collector-vault', '/collector-vault/', false],
+    ['market-intelligence', '/market-intelligence/', true],
+    ['search', null, false],
+    ['about', '/about/', true]
+  ]) {
+    const html = readFileSync(resolve(site, path, 'index.html'), 'utf8');
+    const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header, path);
+    const active = [...header.matchAll(/<a [^>]*href="([^"]+)" aria-current="page"/g)].map(match => match[1]);
+    assert.deepEqual([...new Set(active)], current ? [current] : [], path);
+    assert.equal(html.includes("gtag('config',"), tracking, path);
+    assert.match(html, /<footer class="site-footer">/);
+  }
+});

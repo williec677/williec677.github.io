@@ -47,6 +47,7 @@ kramdown:
   auto_ids: true
 plugins:
   - jekyll-feed
+  - jekyll-include-cache
   - jekyll-seo-tag
   - jekyll-sitemap
 feed:

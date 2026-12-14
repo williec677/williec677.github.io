@@ -51,7 +51,7 @@ const collectionPaths = new Set([
 const searchUiPaths = new Set([
   ...PUBLIC_UI.map(name => PUBLIC_DIR + '/' + name),
   'watch-search/collection.js',
-  '_includes/search-form.html', '_layouts/default.html',
+  '_config.yml', '_includes/search-form.html', '_includes/site-chrome.html', '_includes/primary-nav.html', '_layouts/default.html',
   'assets/vendor/minisearch-7.2.0.mjs', 'assets/vendor/minisearch-7.2.0.LICENSE.txt',
   'assets/js/collector-vault.js', 'assets/js/market-explorer.js', 'assets/js/search.js',
   'collector-vault/index.html', 'market-intelligence/index.html', 'search.html',
