@@ -40,6 +40,24 @@ def seed(page, watches):
     page.reload()
 
 
+def no_button_clears_float(page, card):
+    no = card.get_by_role('button', name='No', exact=True)
+    float_button = page.locator('.vault-float')
+    for bottom_offset in range(22, 151, 8):
+        no.evaluate('''(button, offset) => {
+            const rect = button.getBoundingClientRect();
+            window.scrollBy(0, rect.top + rect.height / 2 - innerHeight + offset);
+        }''', bottom_offset)
+        expect(float_button).to_be_hidden()
+        assert no.evaluate('''button => {
+            const rect = button.getBoundingClientRect();
+            const y = rect.top + rect.height / 2;
+            return y > 0 && y < innerHeight &&
+              button.contains(document.elementFromPoint(rect.left + rect.width / 2, y));
+        }'''), bottom_offset
+    no.click(trial=True)
+
+
 def add_flow(browser, root, screenshots):
     build = support.LocalBuild(root)
     context = browser.new_context(viewport=SIZE)
@@ -98,19 +116,26 @@ def add_flow(browser, root, screenshots):
     expect(page.locator('.watch-record').first).to_contain_text('Unlisted Testpiece')
 
     legacy = {'id': 'will', 'brand': 'Rolex', 'model': 'Seadweller'}
-    seed(page, [legacy, {'id': 'omega', 'brand': 'Omega', 'model': 'Seamaster Aqua Terra'},
+    seed(page, [legacy, {'id': 'datejust', 'brand': 'Rolex', 'model': 'Datejust'}, {'id': 'omega', 'brand': 'Omega', 'model': 'Seamaster Aqua Terra'},
                 {'id': 'unknown', 'brand': 'Unknown Brand', 'model': 'Thing'}])
     card = page.locator('[data-id=will]')
     page.locator("#register").evaluate("section => section.scrollIntoView()")
     expect(card).to_contain_text('Is this your watch? Rolex Sea-Dweller 126600')
     image(card, r'^blob:')
+    datejust = page.locator('[data-id=datejust]')
+    expect(datejust).to_contain_text(re.compile(r'Is this your watch\? Rolex Datejust \d'))
+    expect(image(datejust, r'^blob:')).to_have_attribute('alt', 'Rolex Datejust')
     assert page.locator('.watch-record:not(:has(img))').count() == 0
     assert page.locator('.watch-record img[src$="logo-mark.png"]').count() == 0
     unknown = page.locator('[data-id=unknown]')
     expect(image(unknown, 'silhouette')).to_have_attribute('alt', '')
     expect(unknown).not_to_contain_text('Is this your watch?')
-    card.evaluate('card => window.scrollBy(0, card.getBoundingClientRect().top - 85)')
+    datejust.evaluate('card => window.scrollBy(0, card.getBoundingClientRect().top - 85)')
+    expect(page.locator('.vault-float')).to_be_hidden()
     capture(page, screenshots, 'my-watches')
+    no_button_clears_float(page, datejust)
+    page.locator('#manage').evaluate('section => section.scrollIntoView()')
+    expect(page.locator('.vault-float')).to_be_visible()
     card.get_by_role('button', name="Yes, that's mine").click()
     expect(card).not_to_contain_text('Is this your watch?')
     saved = page.evaluate('key => JSON.parse(localStorage.getItem(key)).watches.find(w => w.id === "will")', KEY)
@@ -125,11 +150,15 @@ def add_flow(browser, root, screenshots):
     assert page.evaluate('document.documentElement.scrollWidth') <= SIZE['width']
     for _, url, _, referrer in build.requests:
         parsed = urlsplit(url)
+        if parsed.netloc == 'www.googletagmanager.com':
+            assert parsed.path == '/gtag/js' and not referrer
+            continue
         assert parsed.netloc == 'mrtictoctalk.com', url
         if parsed.path.endswith('-thumb.webp'):
             assert (root / parsed.path.lstrip('/')).stat().st_size <= 20_000
             if '/collector-vault/' in referrer:
                 raise AssertionError('Saved thumbnail request sent a referrer')
+    assert any(urlsplit(url).netloc == 'www.googletagmanager.com' for _, url, _, _ in build.requests)
     assert 'Seadweller' not in str(build.requests)
     assert not build.errors, build.errors
     context.close()
@@ -183,6 +212,10 @@ def public_views(browser, root, screenshots):
     result = page.locator('#results .find-card')
     expect(result.first).to_be_visible()
     assert result.locator('img').count() == result.count()
+    page.goto(ORIGIN + '/photo-credits/')
+    rolex = page.locator('#rolex-datejust')
+    expect(rolex).to_have_text('Rolex Datejust. Image: Rolex. Source')
+    expect(rolex.get_by_role('link', name='Source')).to_have_attribute('href', 'https://www.rolex.com/watches/datejust')
     page.goto(support.MARKET)
     explorer = page.locator('#editorial-rolex-explorer-1016')
     explorer.locator('summary').click()

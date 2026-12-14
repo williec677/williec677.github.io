@@ -5,21 +5,17 @@ description: Sources and licenses for watch photos.
 ---
 <h1>Watch Photo Credits</h1>
 <p>Reduced copies retain the original license.</p>
+{% assign removed = site.data.photo_takedown | join: '|' | downcase | split: '|' %}
 <ul>
-<li id="rolex-gmt-master-ii"><strong>Rolex GMT-Master II</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/gmt-master-ii">Source</a></li>
-<li id="rolex-submariner"><strong>Rolex Submariner</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/submariner">Source</a></li>
-<li id="rolex-datejust"><strong>Rolex Datejust</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/datejust">Source</a></li>
-<li id="rolex-explorer"><strong>Rolex Explorer</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/explorer">Source</a></li>
-<li id="rolex-daytona"><strong>Rolex Cosmograph Daytona</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/cosmograph-daytona">Source</a></li>
-<li id="rolex-air-king"><strong>Rolex Air-King</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/air-king">Source</a></li>
-<li id="rolex-sea-dweller"><strong>Rolex Sea-Dweller</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/sea-dweller">Source</a></li>
-<li id="rolex-yacht-master"><strong>Rolex Yacht-Master</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/yacht-master">Source</a></li>
-<li id="rolex-oyster-perpetual"><strong>Rolex Oyster Perpetual</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/oyster-perpetual">Source</a></li>
-<li id="rolex-deepsea"><strong>Rolex Deepsea</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/watches/deepsea">Source</a></li>
-<li id="rolex-gmt-master-ii-126710grnr"><strong>Rolex GMT-Master II</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004">Source</a></li>
-<li id="rolex-explorer-36-124270"><strong>Rolex Explorer</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/en-us/watches/explorer/m124270-0001">Source</a></li>
-<li id="rolex-gmt-master-ii-126710blro"><strong>Rolex GMT-Master II 126710BLRO</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blro-0001">Source</a></li>
-<li id="rolex-sea-dweller-126600"><strong>Rolex Sea-Dweller</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/en-us/watches/sea-dweller/m126600-0002">Source</a></li>
-<li id="rolex-submariner-124060"><strong>Rolex Submariner</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/en-us/watches/submariner/m124060-0001">Source</a></li>
-<li id="rolex-datejust-126300"><strong>Rolex Datejust</strong>. Image: Rolex. <a href="https://www.rolex.com/legal-notice">Rolex photos approved by Will</a>. <a href="https://www.rolex.com/en-us/watches/datejust/m126300-0002">Source</a></li>
+{% for photo in site.data.photo_manifest %}
+  {% assign maker = photo.maker | downcase %}
+  {% if photo.status == 'ok' %}
+    {% unless removed contains photo.id or removed contains maker %}
+      <li id="{{ photo.id | escape }}"><strong>{{ photo.alt | escape }}</strong>. Image: {{ photo.credit | escape }}.
+        {% unless maker == 'rolex' %}<a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a>.{% endunless %}
+        {% if photo.source_url contains 'https://' %}<a href="{{ photo.source_url | escape }}">Source</a>{% endif %}
+      </li>
+    {% endunless %}
+  {% endif %}
+{% endfor %}
 </ul>

@@ -250,6 +250,26 @@
     return item;
   }
 
+  const float = document.querySelector('.vault-float');
+  let promptObserver;
+  function watchPrompts(list) {
+    promptObserver?.disconnect();
+    promptObserver = undefined;
+    const visible = new Set();
+    const prompts = list.querySelectorAll('.vault-photo-prompt');
+    float.classList.toggle('vault-float-behind-prompt', prompts.length > 0);
+    if (!prompts.length || !window.IntersectionObserver) return;
+    promptObserver = new IntersectionObserver((entries, observer) => {
+      if (observer !== promptObserver) return;
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      float.classList.toggle('vault-float-behind-prompt', visible.size > 0);
+    });
+    for (const prompt of prompts) promptObserver.observe(prompt);
+  }
+
   function filter(watches,catalog,base) {
     lastFilter = [watches, catalog, base];
     const query = norm(byId('watch-query').value);
@@ -265,7 +285,8 @@
       if ((!Number.isNaN(min) || !Number.isNaN(max)) && (!entered(w.valuation) || w.valuation < Math.round(min*100) || w.valuation > Math.round(max*100))) return false;
       return !service || status(w.nextService,today).key === service;
     });
-    found.reverse();
+    // New watches are appended to storage and can share the same date.
+    if (sort === 'recent') found.reverse();
     found.sort((a,b) => {
       if (sort === 'recent') return (b.added_on || '').localeCompare(a.added_on || '');
       if (sort === 'purchaseDate') return b.purchaseDate.localeCompare(a.purchaseDate) || byName(a,b);
@@ -277,11 +298,13 @@
       'Showing ' + found.length + ' of ' + watches.length + (watches.length === 1 ? ' watch.' : ' watches.') :
       'No watches match these filters. Reset filters to see your collection.') : '';
     let prompts = 0;
-    byId('watch-list').replaceChildren(...found.map(w => {
+    const list = byId('watch-list');
+    list.replaceChildren(...found.map(w => {
       const suggestion = prompts < 3 && !w.photo_id && !w.matched_by && photoTools?.matchWatch(w, photoContext);
       if (suggestion) prompts++;
       return watchCard(w,catalog,base,today,suggestion);
     }));
+    watchPrompts(list);
   }
 
   function render(watches,catalog,base) {

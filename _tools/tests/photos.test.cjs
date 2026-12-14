@@ -47,6 +47,11 @@ test('typo tolerant identification stays inside model families and respects phot
   assert.equal(find('GMT-Master II', '126720VTNR').level, 'silhouette');
   assert.equal(find('GMT-Master II', '126710GRNR').level, 'reference');
   assert(find('GMT-Master II', '126710GRNR').src.endsWith('rolex-gmt-master-ii-126710grnr.webp'));
+  const datejust = { brand: 'Rolex', model: 'Datejust' };
+  assert(lookup.lookup.query('Rolex Datejust').watches.some(record => record.collection === 'Lady-Datejust'));
+  assert.equal(matchWatch(datejust, lookup).collection, 'Datejust');
+  assert.equal(find('Datejust').matched, 'rolex-datejust');
+  assert.equal(matchWatch({ brand: 'Rolex', model: 'Lady-Datejust' }, lookup).collection, 'Lady-Datejust');
   assert.equal(find('Lady-Datejust').level, 'silhouette');
   assert.equal(find('Constellation', '', 'Omega').level, 'silhouette');
   assert.equal(find('5 Sports', '', 'Seiko').level, 'silhouette');

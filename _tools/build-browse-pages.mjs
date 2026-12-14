@@ -17,6 +17,15 @@ const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 }[char]));
 const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 const current = fileURLToPath(import.meta.url);
+const photoManifest = 'watch-search/data/photos.json';
+
+async function readPhotos() {
+  const photos = await json(photoManifest);
+  photos.takedown = await json('_data/photo_takedown.json');
+  assert(validPhotos(photos) && photos.takedown.every(name => name === name.trim() && !name.includes('|')),
+    'Invalid watch photo data or takedown list');
+  return photos;
+}
 
 // Search destinations already used by Journal callouts.
 const shop = new Map([
@@ -102,13 +111,14 @@ function referenceSpec(record) {
     checkedAndMaker(record) + '</div></article>';
 }
 
-function modelLists(watches, photo) {
+function modelLists(watches, photo, photoBeforeTakedown) {
   const chunks = [[]];
   let bytes = 0;
   const ordered = [...watches].sort((a, b) => byName(a.reference, b.reference) || byName(a.product_code, b.product_code));
   for (const watch of ordered) {
     const row = modelRow(watch, photo(watch));
-    const length = Buffer.byteLength(row) + 1;
+    // Keep pagination and its URLs stable when a photo is taken down.
+    const length = Buffer.byteLength(photo === photoBeforeTakedown ? row : modelRow(watch, photoBeforeTakedown(watch))) + 1;
     if (bytes && bytes + length > 5500) {
       chunks.push([]);
       bytes = 0;
@@ -132,12 +142,16 @@ function pagination(model, index, total) {
 }
 
 export async function createPages() {
+  return pagesWithPhotos(await readPhotos());
+}
+
+async function pagesWithPhotos(photos) {
   const manifest = await json('watch-search/data/index.json');
   assert(validIndex(manifest), 'Invalid catalogue index');
   const styles = await json('watch-search/lookup/styles.json');
-  const photos = await json('watch-search/data/photos.json');
-  assert(validPhotos(photos), 'Invalid watch photo data');
   const photo = watch => photoFor(watch, photos, { styles });
+  const beforeTakedown = { ...photos, takedown: [] };
+  const photoBeforeTakedown = photos.takedown.length ? watch => photoFor(watch, beforeTakedown, { styles }) : photo;
   const pages = new Map(), seenTitles = new Set(), seenDescriptions = new Set(), all = [];
   const makers = [];
   for (const entry of manifest.brands) {
@@ -189,7 +203,7 @@ export async function createPages() {
       const meta = { watch_maker: maker, watch_family: family };
       const knownShop = shop.get(modelName);
       const refCount = references.size + (references.size === 1 ? ' reference' : ' references');
-      const lists = modelLists(watches, photo);
+      const lists = modelLists(watches, photo, photoBeforeTakedown);
       lists.forEach((rows, index) => {
         const suffix = index ? ' Page ' + (index + 1) : '';
         const content = breadcrumbs(index ? [...parents, [family, model]] : parents) +
@@ -253,7 +267,8 @@ export async function readPages(directory) {
 }
 
 export async function build(destination = output) {
-  const pages = await createPages();
+  const photos = await readPhotos();
+  const pages = await pagesWithPhotos(photos);
   const sizes = measure(pages, { report: true });
   let previous;
   try { previous = await readPages(destination); }
@@ -267,6 +282,9 @@ export async function build(destination = output) {
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, html);
   }));
+  if (destination === output) {
+    await writeFile(join(root, photoManifest), JSON.stringify(photos, null, 2) + '\n');
+  }
   return sizes;
 }
 

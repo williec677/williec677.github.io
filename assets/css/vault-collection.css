@@ -37,4 +37,5 @@ body.page-vault .product-section summary {
 .page-vault .vault-toast { position: fixed; z-index: 20; inset-inline: 1rem; inset-block-end: 4.7rem; width: fit-content; max-width: calc(100vw - 2rem); margin-inline: auto; padding: .75rem; background: #171c20; color: #fff; border-radius: .35rem; }
 .page-vault .watch-record-heading > .watch-photo { flex: 0 0 64px; }
 .page-vault .vault-confirm-watch summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
-.page-vault #manage:has(.vault-confirm-watch) ~ .vault-float { visibility: hidden; }
+.page-vault #manage:has(.vault-confirm-watch) ~ .vault-float,
+.page-vault .vault-float-behind-prompt { visibility: hidden; }

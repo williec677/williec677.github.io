@@ -56,7 +56,7 @@ function fallback(watch, styles = {}) {
 
 export function eligiblePhoto(data, id, maker = '') {
   const entry = data && Object.hasOwn(data.photos, id) && data.photos[id];
-  return entry?.status === 'ok' && !data.takedown.some(value => value === id || label(value) === label(maker));
+  return entry?.status === 'ok' && !data.takedown.some(value => label(value) === id || label(value) === label(maker));
 }
 
 export function clearPhotoAfterIdentityEdit(watch, original) {
@@ -80,8 +80,11 @@ export function matchWatch(watch, context) {
   const reference = referenceKey(watch.reference);
   const search = context.lookup.query(text);
   if (!text || search.brandOnly || search.ignored.length || search.nickname && !search.nickname.available) return null;
-  const options = search.watches.filter(record => (!maker || label(record.maker) === maker) &&
+  let options = search.watches.filter(record => (!maker || label(record.maker) === maker) &&
     (!reference || referenceKey(record.reference) === reference || referenceKey(record.product_code) === reference));
+  const model = referenceKey(watch.model);
+  const exactFamily = options.filter(record => model && referenceKey(record.collection) === model);
+  if (exactFamily.length) options = exactFamily;
   if (!options.length) return null;
   if (new Set(options.map(record => record.maker + '\n' + record.collection)).size !== 1) return null;
   return options.sort((a, b) => a.reference.localeCompare(b.reference))[0];

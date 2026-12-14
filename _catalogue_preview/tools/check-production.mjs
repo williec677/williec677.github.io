@@ -69,10 +69,12 @@ const browseUiPaths = new Set([
   'assets/js/watch-directory.js', 'assets/css/watch-directory.css', 'watch-search/find.js',
   'watch-search/index.html', 'watch-search/search-box.js', 'watch-search/search-box.css'
 ]);
-const isBrowseUi = path => browseUiPaths.has(path) ||
-  /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
+const isDirectoryPage = path => /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
+const isBrowseUi = path => browseUiPaths.has(path) || isDirectoryPage(path);
+const takedownSource = '_data/photo_takedown.json';
+const publicPhotos = 'watch-search/data/photos.json';
 const photoUiPaths = new Set([
-  '_data/photo_manifest.json', '_data/model_photo_switches.json', '_data/market/editorial.json',
+  '_data/photo_manifest.json', takedownSource, '_data/market/editorial.json',
   '_data/market/retail.json', '_includes/market-watch-photo.html', '_includes/market-watch-silhouette.html',
   '_includes/collector-metrics.html', '_includes/vault-newsletter.html', 'assets/js/collector-events.js',
   '_tools/build-model-photos.py', '_tools/tests/photos.test.cjs', '_tools/tests/photos-browser.py',
@@ -101,7 +103,9 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     paths.every(path => isBrowseUi(path) || searchUiPaths.has(path) || isPhotoUi(path));
   const searchIntegration = paths.some(path => path === 'watch-search/search-box.js' || path === 'watch-search/lookup.js') &&
     paths.every(path => searchUiPaths.has(path));
-  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && paths.some(isCatalogue);
+  const takedownOnly = paths.includes(takedownSource) &&
+    paths.every(path => path === takedownSource || path === publicPhotos || isDirectoryPage(path));
+  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && !takedownOnly && paths.some(isCatalogue);
 
 
   // Every pull request: the checks themselves may not be weakened.
@@ -156,8 +160,15 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const published = built.filter(path => path.startsWith(PUBLIC_DIR + '/') && /\.[a-z0-9]+$/i.test(path));
   if (published.length) await checkPublicData({ previewSite, head, git, published });
 
-  if (searchIntegration || browseIntegration) {
-    for (const path of baseline.filter(path => path.startsWith(PUBLIC_DIR + '/data/') && path.endsWith('.json') && path !== PUBLIC_DIR + '/data/photos.json')) {
+  if (takedownOnly) {
+    const photoData = async root => {
+      const { takedown, ...photos } = JSON.parse(await get(root, publicPhotos));
+      return photos;
+    };
+    assert.deepEqual(await photoData(previewSite), await photoData(baseSite), 'Only the takedown list may change in the photo manifest');
+  }
+  if (searchIntegration || browseIntegration || takedownOnly) {
+    for (const path of baseline.filter(path => path.startsWith(PUBLIC_DIR + '/data/') && path.endsWith('.json') && path !== publicPhotos)) {
       assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
     }
   }
@@ -244,8 +255,10 @@ async function checkPublicData({ previewSite, head, git, published }) {
     if (!path.startsWith(PUBLIC_DIR + '/data/') || !path.endsWith('.json')) continue;
     const object = JSON.parse(text);
     assertNoPrice(object, path);
-    if (path === PUBLIC_DIR + '/data/photos.json') {
+    if (path === publicPhotos) {
       assert(validPhotos(object), 'Invalid photo manifest');
+      const takedown = JSON.parse(git('show', head + ':' + takedownSource));
+      assert.deepEqual(object.takedown, takedown, 'Run node _tools/build-browse-pages.mjs after editing the photo takedown list');
       for (const photo of Object.values(object.photos)) {
         for (const [field, limit] of [['file', 90_000], ['thumb', 20_000]]) {
           assert((await readFile(join(previewSite, photo[field]))).length <= limit, photo[field] + ' exceeds its byte budget');

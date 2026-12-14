@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Build local photos and credits from reviewed sources. Requires Pillow."""
-from html import escape
 import io
 import json
 import re
@@ -12,6 +11,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "assets/img/models"
 MANIFEST = ROOT / "_data/photo_manifest.json"
+TAKEDOWN = ROOT / "_data/photo_takedown.json"
 OUTPUT = ROOT / "watch-search/data/photos.json"
 SOURCES = ROOT / "assets/img/IMAGE-SOURCES.md"
 KINDS = {"own", "open_license", "brand_cleared", "brand_uncleared", "illustration"}
@@ -123,9 +123,8 @@ def encode(image, path, size, limit, quality):
 
 def build():
     manifest = json.loads(MANIFEST.read_text())
-    previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     result = {"format": "mrtictoctalk.watch-photos", "version": 1, "photos": {}, "matches": [],
-              "brands": {}, "takedown": previous.get("takedown", [])}
+              "brands": {}, "takedown": json.loads(TAKEDOWN.read_text())}
     for entry in manifest:
         validate(entry)
         photo_id = entry["id"]
@@ -161,25 +160,6 @@ def build():
             result["brands"][entry["maker"]] = photo_id
 
     OUTPUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
-    (ROOT / "_data/model_photo_switches.json").write_text(json.dumps({
-        "takedown": result["takedown"],
-        "active": [key for key, photo in result["photos"].items() if photo["status"] == "ok"],
-    }, indent=2) + "\n")
-    credits = ROOT / "photo-credits/index.html"
-    credits.parent.mkdir(exist_ok=True)
-    entries = []
-    for key, photo in result["photos"].items():
-        if photo["status"] != "ok" or key in result["takedown"] or photo["credit"] in result["takedown"]:
-            continue
-        license_link = f'<a href="{escape(photo["license_url"])}">{escape(photo["license"])}</a>'
-        source_link = f' <a href="{escape(photo["source_url"])}">Source</a>' if photo["source_url"].startswith("https://") else ""
-        entries.append(f'<li id="{key}"><strong>{escape(photo["alt"])}</strong>. '
-                       f'Image: {escape(photo["credit"])}. {license_link}.{source_link}</li>')
-    credits.write_text("---\nlayout: default\ntitle: Watch Photo Credits\n"
-                       "description: Sources and licenses for watch photos.\n---\n"
-                       "<h1>Watch Photo Credits</h1>\n<p>Reduced copies retain the original license.</p>\n<ul>\n"
-                       + "\n".join(entries) + "\n</ul>\n")
-
     lines = ["# Watch photo credits", "", "Only active photos appear in the watch tools. "
              "Reduced copies retain the original license.", ""]
     for key, photo in result["photos"].items():
