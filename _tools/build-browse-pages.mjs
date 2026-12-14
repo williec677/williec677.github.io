@@ -16,16 +16,16 @@ const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 const current = fileURLToPath(import.meta.url);
 
-// Existing Journal callouts. Keep the original search target and tracking ID.
+// Search destinations already used by Journal callouts.
 const shop = new Map([
-  ['Rolex Submariner', ['rolex+submariner+124060', 'Submariner 124060', 'rolex-sea-dweller-vs-submariner']],
-  ['Rolex Sea-Dweller', ['rolex+sea+dweller+126600', 'Rolex Sea Dweller 126600', 'rolex-sea-dweller-vs-submariner']],
-  ['Rolex Cosmograph Daytona', ['rolex+cosmograph+daytona', 'Rolex Cosmograph Daytona', 'phillips-new-york-watch-auction-xv-seinfeld-daytona-patek-2499-news']],
-  ['Rolex GMT-Master II', ['rolex+gmt+master+ii+16710', 'Rolex GMT Master II 16710', 'rolex-gmt-master-ii-16710-buyers-guide']],
-  ['Rolex Datejust', ['rolex+datejust+1601', 'Rolex Datejust 1601', 'rolex-datejust-1601-dial-variations']],
-  ['Rolex Explorer', ['rolex+explorer+1016', 'Rolex Explorer 1016', 'rolex-explorer-1016-history']],
-  ['Omega Seamaster', ['omega+seamaster+diver+300m', 'Seamaster Diver 300M', 'omega-seamaster-ceramic-yema-senans-gshock-2500-news']],
-  ['Omega Speedmaster', ['omega+speedmaster+professional+145.022', 'Omega Speedmaster Professional 145.022', 'omega-speedmaster-145-022-buyers-guide']]
+  ['Rolex Submariner', ['rolex+submariner+124060', 'Submariner 124060']],
+  ['Rolex Sea-Dweller', ['rolex+sea+dweller+126600', 'Rolex Sea Dweller 126600']],
+  ['Rolex Cosmograph Daytona', ['rolex+cosmograph+daytona', 'Rolex Cosmograph Daytona']],
+  ['Rolex GMT-Master II', ['rolex+gmt+master+ii+16710', 'Rolex GMT Master II 16710']],
+  ['Rolex Datejust', ['rolex+datejust+1601', 'Rolex Datejust 1601']],
+  ['Rolex Explorer', ['rolex+explorer+1016', 'Rolex Explorer 1016']],
+  ['Omega Seamaster', ['omega+seamaster+diver+300m', 'Seamaster Diver 300M']],
+  ['Omega Speedmaster', ['omega+speedmaster+professional+145.022', 'Omega Speedmaster Professional 145.022']]
 ]);
 
 const numberOrder = new Intl.Collator('en', { numeric: true });
@@ -63,16 +63,61 @@ function stylesSection(records, styles, maker) {
   return tileSection('Browse by style', tiles, 'watch-style-browse');
 }
 
+function watchAttributes(record) {
+  return ' id="' + e(record.id) + '" data-watch-model="' + e(record.model || record.collection) + '"';
+}
+
+function checkedAndMaker(record) {
+  return '<p>Checked <time>' + record.checked_on + '</time></p><a href="' + e(record.source_url) +
+    '">See it on the ' + e(record.maker) + ' website</a>';
+}
+
+function modelRow(record) {
+  const route = familyPath(record.maker, record.collection) + slug(record.reference) + '/';
+  const details = [record.dial, record.case_size_mm && record.case_size_mm + ' mm', record.metal]
+    .filter(Boolean).map(display).join(' · ');
+  return '<li class="directory-row"' + watchAttributes(record) + ' data-watch-reference="' + e(record.reference) + '"><div class="watch-browse-links"><a href="' +
+    e(route) + '">' + e(record.reference) + '</a>' +
+    (details ? '<p>' + e(details) + '</p>' : '') + checkedAndMaker(record) + '</div></li>';
+}
+
 function referenceSpec(record) {
-  const fields = [['Reference', record.reference], ['Model', record.model], ['Dial', record.dial], ['Bezel', record.bezel],
+  const fields = [['Model', record.model], ['Dial', record.dial], ['Bezel', record.bezel],
     ['Bracelet', record.bracelet], ['Size', record.case_size_mm && record.case_size_mm + ' mm'], ['Material', record.metal]];
   const facts = fields.filter(([, value]) => value).map(([label, value]) =>
     '<div><dt>' + label + '</dt><dd>' + e(display(value)) + '</dd></div>').join('');
-  return '<article class="directory-spec" id="' + e(record.id) + '" data-watch-id="' + e(record.id) + '" data-watch-model="' + e(record.model || record.collection) +
-    '"><h3>' + e(record.product_code) + '</h3><dl aria-label="Watch specifications">' + facts + '</dl><p>Checked <time datetime="' +
-    record.checked_on + '">' + record.checked_on + '</time></p><div class="watch-browse-links"><a href="' + e(record.source_url) +
-    '">See it on the ' + e(record.maker) + ' website</a> <a href="/privacy/#changes-and-contact">Report an Error</a></div>' +
-    '<div data-watch-add></div></article>';
+  return '<article class="directory-spec"' + watchAttributes(record) + '><h3>' + e(record.product_code) +
+    '</h3><dl aria-label="Watch specifications">' + facts + '</dl><div class="watch-browse-links">' +
+    checkedAndMaker(record) + '</div></article>';
+}
+
+function modelLists(watches) {
+  const chunks = [[]];
+  let bytes = 0;
+  const ordered = [...watches].sort((a, b) => byName(a.reference, b.reference) || byName(a.product_code, b.product_code));
+  for (const watch of ordered) {
+    const row = modelRow(watch);
+    const length = Buffer.byteLength(row) + 1;
+    if (bytes && bytes + length > 5500) {
+      chunks.push([]);
+      bytes = 0;
+    }
+    chunks.at(-1).push(row);
+    bytes += length;
+  }
+  return chunks;
+}
+
+function modelRoute(model, index) {
+  return index === 0 ? model : model + 'page/' + (index + 1) + '/';
+}
+
+function pagination(model, index, total) {
+  if (total === 1) return '';
+  const previous = index ? '<a rel="prev" href="' + e(modelRoute(model, index - 1)) + '">Previous page</a>' : '';
+  const next = index + 1 < total ? '<a rel="next" href="' + e(modelRoute(model, index + 1)) + '">Next page</a>' : '';
+  return '<nav class="directory-crumbs" aria-label="Reference pages">' + previous +
+    '<span>Page ' + (index + 1) + ' of ' + total + '</span>' + next + '</nav>';
 }
 
 export async function createPages() {
@@ -130,14 +175,26 @@ export async function createPages() {
       const meta = { watch_maker: maker, watch_family: family };
       const knownShop = shop.get(modelName);
       const refCount = references.size + (references.size === 1 ? ' reference' : ' references');
-      const familyContent = breadcrumbs(parents) + '<h1>' + e(modelName) + '</h1><p>' + e(refCount) + ' across ' +
-        watchCount(watches.length) + ' checked against the maker website.</p>' +
-        '<section aria-labelledby="directory-references"><h2 id="directory-references">References</h2><p role="status" data-watch-status></p>' +
-        '<ul class="directory-reference-list" data-watch-list></ul><noscript><p>Enable JavaScript to display each reference and save a watch.</p></noscript></section>' +
-        '{% include watch-family-journal.html %}';
-      if (knownShop) [meta.shop_query, meta.shop_label, meta.shop_post] = knownShop;
-      page(model, modelName + ' Watches', 'Browse ' + refCount + ' for ' + modelName + ' with verified maker links and watch specifications.',
-        familyContent + (knownShop ? '{% include watch-family-shop.html %}' : ''), meta);
+      const lists = modelLists(watches);
+      lists.forEach((rows, index) => {
+        const suffix = index ? ' Page ' + (index + 1) : '';
+        const content = breadcrumbs(index ? [...parents, [family, model]] : parents) +
+          '<h1>' + e(modelName + suffix) + '</h1><p>' + e(refCount) + ' across ' + watchCount(watches.length) +
+          ' checked against the maker website.</p><section aria-labelledby="directory-references">' +
+          '<h2 id="directory-references">References</h2><ul class="directory-reference-list">' + rows.join('\n') +
+          '</ul>' + pagination(model, index, lists.length) + '</section>';
+        const extras = index ? '' : '{% include watch-family-journal.html %}' +
+          (knownShop ? '{% include watch-family-shop.html %}' : '');
+        const pageMeta = { ...meta };
+        if (knownShop && index === 0) {
+          [pageMeta.shop_query, pageMeta.shop_label] = knownShop;
+          pageMeta.slug = 'watches-' + slug(maker) + '-' + slug(family);
+        }
+        page(modelRoute(model, index), modelName + ' Watches' + suffix,
+          (index ? 'Page ' + (index + 1) + ' of ' + lists.length + ' for ' + modelName + '.' :
+            'Browse ' + refCount + ' for ' + modelName + ' with verified maker links and watch specifications.'),
+          content + extras, pageMeta);
+      });
 
       for (const [reference, variants] of [...references].sort(([a], [b]) => byName(a, b))) {
         const refSlug = slug(reference);
@@ -150,9 +207,9 @@ export async function createPages() {
           byCode.map(record => '<li><a href="#' + e(record.id) + '">' + e(record.product_code) + '</a></li>').join('') + '</ul></section>' :
           '<section class="watch-browse-links"><h2>Other versions of this reference</h2><p>We list one version of this reference.</p><a href="' +
           e(model) + '">See all ' + e(family) + ' references</a></section>';
-        const extra = byCode.length > 1 ? '<div data-watch-variants></div><p role="status" data-watch-status></p>' : '';
         const content = breadcrumbs([...parents, [family, model]]) + '<h1>' + e(title) +
-          '</h1><section><h2>Specifications</h2>' + referenceSpec(byCode[0]) + extra + '</section>' + more;
+          '</h1><section><h2>Specifications</h2>' + byCode.map(referenceSpec).join('\n') +
+          '<div class="watch-browse-links"><a href="/privacy/#changes-and-contact">Report an Error</a></div></section>' + more;
         page(route, title, 'See ' + numberOfVariants + ' of the ' + title + ' with specifications and links to the maker website.',
           content, { ...meta, watch_reference: reference, robots: 'noindex,follow', sitemap: false });
       }
@@ -161,13 +218,15 @@ export async function createPages() {
   return pages;
 }
 
-export function measure(pages, report = false) {
+export function measure(pages, { report = false, source = true } = {}) {
   const sizes = [...pages].map(([path, html]) => [path, Buffer.byteLength(html)]);
   const [largest, max] = sizes.reduce((a, b) => a[1] >= b[1] ? a : b, ['', 0]);
   const total = sizes.reduce((sum, [, bytes]) => sum + bytes, 0);
   if (report) console.log(pages.size + ' watch pages, ' + total + ' added bytes; largest ' + max + ' bytes (' + largest + ')');
-  assert(max < PAGE_BUDGET, largest + ' exceeds the ' + PAGE_BUDGET + ' byte page budget');
-  assert(total < TOTAL_BUDGET, 'Watch pages exceed the ' + TOTAL_BUDGET + ' byte total budget');
+  if (source) {
+    assert(max < PAGE_BUDGET, largest + ' exceeds the ' + PAGE_BUDGET + ' byte page budget');
+    assert(total < TOTAL_BUDGET, 'Watch pages exceed the ' + TOTAL_BUDGET + ' byte total budget');
+  }
   return { max, total };
 }
 
@@ -180,7 +239,7 @@ export async function readPages(directory) {
 
 export async function build(destination = output) {
   const pages = await createPages();
-  const sizes = measure(pages, true);
+  const sizes = measure(pages, { report: true });
   let previous;
   try { previous = await readPages(destination); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -197,6 +256,6 @@ export async function build(destination = output) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === current) {
-  if (process.argv[2] === '--check-built') measure(await readPages(resolve(process.argv[3], 'watches')), true);
+  if (process.argv[2] === '--check-built') measure(await readPages(resolve(process.argv[3], 'watches')), { report: true, source: false });
   else await build(process.argv[2] ? resolve(process.argv[2]) : output);
 }

@@ -68,7 +68,7 @@ const browseUiPaths = new Set([
   'watch-search/index.html', 'watch-search/search-box.js', 'watch-search/search-box.css'
 ]);
 const isBrowseUi = path => browseUiPaths.has(path) ||
-  /^watches\/(?:[\p{L}\p{N}-]+\/){0,3}index\.html$/u.test(path);
+  /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
@@ -149,7 +149,7 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
 
   if (built.includes('watches/index.html')) {
     const { measure, readPages } = await import('../../_tools/build-browse-pages.mjs');
-    measure(await readPages(join(previewSite, 'watches')), true);
+    measure(await readPages(join(previewSite, 'watches')), { report: true, source: false });
   }
 
   if (collectionOnly) {

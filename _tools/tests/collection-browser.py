@@ -525,7 +525,7 @@ def browse_directory(browser, root, base_root=None):
     rolex = next(entry for entry in manifest['brands'] if entry['name'] == 'Rolex')
     records = [record for file in rolex['files'] for record in json.loads((root / 'watch-search/data' / file).read_text())]
     family = [record for record in records if record['collection'] == 'Submariner']
-    expect(page.locator('[data-watch-list] .directory-row')).to_have_count(len(family))
+    expect(page.locator('.directory-reference-list .directory-row')).to_have_count(len(family))
     page.get_by_role('link', name='126610LN', exact=True).click()
     expect(page.locator('main h1')).to_have_text('Rolex Submariner 126610LN')
     page.get_by_role('button', name='Add to My Collection').click()
@@ -538,7 +538,22 @@ def browse_directory(browser, root, base_root=None):
     assert page.evaluate('document.documentElement.scrollWidth') <= 360
     assert not site.errors, site.errors
     context.close()
-    print('PASS phone navigation, live model list, variant specifications and persistent Add on Reference pages', flush=True)
+    print('PASS phone navigation, static model list, variant specifications and persistent Add on Reference pages', flush=True)
+
+    context = browser.new_context(java_script_enabled=False)
+    support.LocalBuild(root).attach(context)
+    page = context.new_page()
+    page.goto(support.ORIGIN + '/watches/omega/seamaster/')
+    expect(page.locator('.directory-row').first).to_be_visible()
+    page.get_by_role('link', name='Next page').click()
+    expect(page).to_have_url(support.ORIGIN + '/watches/omega/seamaster/page/2/')
+    expect(page.locator('.directory-row').first).to_be_visible()
+    page.goto(support.ORIGIN + '/watches/rolex/oyster-perpetual/126000/')
+    expect(page.locator('.directory-spec')).to_have_count(len(many))
+    expect(page.locator('footer.site-footer')).to_be_visible()
+    context.close()
+    affiliate_referrer(browser, root, '/watches/rolex/submariner/')
+    print('PASS model pagination and every reference variant render without JavaScript', flush=True)
 
     if base_root:
         backups = []
