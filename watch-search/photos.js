@@ -192,3 +192,14 @@ export function savedPhoto(watch, size, caption = false) {
   }).catch(() => {});
   return frame;
 }
+
+// Private pages reuse the shared thumbnail cache, which requests every approved thumbnail together.
+export async function privateThumb(watch) {
+  const [data, context] = await Promise.all([loadPhotos(), loadPhotoContext().catch(() => undefined)]);
+  const photo = photoFor(watch, data, context);
+  if (!photo.matched) return null;
+  if (!blobs.size) preparePhotos(data);
+  const src = await blobs.get(photo.thumb);
+  return src ? { src, credit: photo.credit, level: photo.level } : null;
+}
+

@@ -1,5 +1,6 @@
 import { loadIndex } from '../../watch-search/catalogue.js';
 import { easyAdd } from './vault-easy-add.js';
+import { vaultExtras } from './vault-extras.js';
 import { clearPhotoAfterIdentityEdit } from '../../watch-search/photos.js';
 import { itemOf } from '../../watch-search/collection-actions.js';
 import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
@@ -73,6 +74,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     search.input.focus({ preventScroll: true });
   });
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
+  const extras = vaultExtras({ status });
 
   const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(item => ({ ...toVault(item), catalogue_id: item.catalogue_id, added_on: item.added_on })) });
 
@@ -80,6 +82,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     VaultRegister.render(snapshot.watches, catalog, vault.dataset.base);
     byId('vault-add-title').textContent = snapshot.watches.length ? 'Add a watch' : 'Add your first watch';
     CollectorCharts.vault(byId('vault-charts'), snapshot.watches);
+    extras.update(snapshot.error ? [] : snapshot.watches);
     const select = service.elements.watchId;
     const previous = select.value;
     select.replaceChildren(...snapshot.watches.map(w => new Option(label(w), w.id)));
@@ -291,7 +294,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   });
   byId('clear-vault').addEventListener('click', () => {
     if (confirm('Clear all watches and service records from this browser? Export a JSON backup first to keep a copy.')) {
-      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, reset);
+      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, () => { reset(); extras.clear(); });
     }
   });
   window.addEventListener('storage', event => {

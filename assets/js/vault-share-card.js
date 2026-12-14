@@ -1,0 +1,133 @@
+/* Draws the "My Vault" share card (1080 x 1350, Instagram portrait) on a canvas. Values stay off unless asked for. */
+export const CARD_WIDTH = 1080;
+export const CARD_HEIGHT = 1350;
+const charcoal = '#171C20';
+const gold = '#C5AD84';
+const ivory = '#F4EEE3';
+const serif = 'Georgia, "Times New Roman", serif';
+const sans = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unnamed watch';
+
+// Wraps a name into at most two lines that fit max, measured with fits(text). Extra words end in an ellipsis.
+export function cardLines(text, max, fits = line => line.length <= max) {
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = [''];
+  let cut = false;
+  for (const word of words) {
+    const last = lines.length - 1;
+    const next = lines[last] ? lines[last] + ' ' + word : word;
+    if (fits(next) || !lines[last]) lines[last] = next;
+    else if (lines.length < 2) lines.push(word);
+    else { cut = true; break; }
+  }
+  return lines.map((line, i) => {
+    let result = line;
+    const trimmed = cut && i === lines.length - 1;
+    while (result.length > 1 && !fits(trimmed || result !== line ? result + '\u2026' : result)) result = result.slice(0, -1).trimEnd();
+    return result === line && !trimmed ? result : result + '\u2026';
+  });
+}
+
+function rounded(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// options: watches, photos (Map of watch id to a loaded image), logo (loaded image), credits (array), value (text or ''), stat (text or '').
+export function drawShareCard(canvas, { watches, photos = new Map(), logo = null, credits = [], value = '', stat = '' }) {
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = charcoal;
+  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(28, 28, CARD_WIDTH - 56, CARD_HEIGHT - 56);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  if (logo) ctx.drawImage(logo, CARD_WIDTH / 2 - 55, 56, 110, 110);
+  ctx.fillStyle = gold;
+  ctx.font = '600 30px ' + sans;
+  ctx.fillText('MY VAULT', CARD_WIDTH / 2, 206);
+  ctx.fillStyle = ivory;
+  ctx.font = '64px ' + serif;
+  ctx.fillText(watches.length === 1 ? '1 Watch' : watches.length + ' Watches', CARD_WIDTH / 2, 280);
+  const shown = watches.slice(0, 6);
+  const columns = shown.length <= 2 ? shown.length || 1 : shown.length === 4 ? 2 : 3;
+  const rows = Math.ceil(shown.length / columns) || 1;
+  const tile = rows > 1 ? 250 : 300;
+  const gapX = 40;
+  const gridTop = 320;
+  const rowHeight = tile + 112;
+  shown.forEach((watch, index) => {
+    const row = Math.floor(index / columns);
+    const inRow = Math.min(columns, shown.length - row * columns);
+    const rowWidth = inRow * tile + (inRow - 1) * gapX;
+    const x = (CARD_WIDTH - rowWidth) / 2 + (index % columns) * (tile + gapX);
+    const y = gridTop + row * rowHeight;
+    ctx.save();
+    rounded(ctx, x, y, tile, tile, 22);
+    ctx.fillStyle = ivory;
+    ctx.fill();
+    ctx.clip();
+    const image = photos.get(watch.id);
+    if (image) ctx.drawImage(image, x + 12, y + 12, tile - 24, tile - 24);
+    else {
+      ctx.fillStyle = '#8a7a5c';
+      ctx.font = '120px ' + serif;
+      ctx.fillText((watch.brand || watch.model || '?').trim().charAt(0).toUpperCase(), x + tile / 2, y + tile / 2 + 42);
+    }
+    ctx.restore();
+    ctx.fillStyle = ivory;
+    ctx.font = '600 26px ' + sans;
+    cardLines(nameOf(watch), 20, line => ctx.measureText(line).width <= tile + 24).forEach((line, i) => ctx.fillText(line, x + tile / 2, y + tile + 38 + i * 32));
+  });
+  let y = gridTop + rows * rowHeight + 30;
+  ctx.fillStyle = gold;
+  if (watches.length > shown.length) {
+    ctx.font = '30px ' + sans;
+    ctx.fillText('+ ' + (watches.length - shown.length) + ' more in the vault', CARD_WIDTH / 2, y);
+    y += 48;
+  }
+  if (value) {
+    ctx.font = '600 34px ' + sans;
+    ctx.fillText(value, CARD_WIDTH / 2, y);
+    y += 46;
+  }
+  if (stat) {
+    ctx.fillStyle = ivory;
+    ctx.font = '30px ' + sans;
+    ctx.fillText(stat, CARD_WIDTH / 2, y);
+  }
+  ctx.fillStyle = gold;
+  ctx.font = 'italic 34px ' + serif;
+  ctx.fillText('Talking Time. One Watch at a Time.', CARD_WIDTH / 2, CARD_HEIGHT - 140);
+  ctx.fillStyle = ivory;
+  ctx.font = '26px ' + sans;
+  ctx.fillText('Build yours free at mrtictoctalk.com/collector-vault', CARD_WIDTH / 2, CARD_HEIGHT - 96);
+  if (credits.length) {
+    ctx.fillStyle = '#9a968d';
+    ctx.font = '18px ' + sans;
+    ctx.fillText('Images: ' + credits.join(', '), CARD_WIDTH / 2, CARD_HEIGHT - 62);
+  }
+  // Watermark sits in the frame margin, clear of every watch and every line of text.
+  ctx.save();
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = gold;
+  ctx.font = '600 22px ' + sans;
+  ctx.textAlign = 'right';
+  ctx.fillText('@mrtictoctalk', CARD_WIDTH - 44, CARD_HEIGHT - 38);
+  ctx.translate(18, CARD_HEIGHT / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center';
+  ctx.globalAlpha = 0.5;
+  ctx.font = '600 16px ' + sans;
+  ctx.fillText('MRTICTOCTALK   @mrtictoctalk', 0, 6);
+  ctx.restore();
+  return canvas;
+}
