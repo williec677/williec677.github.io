@@ -1789,3 +1789,21 @@ Window checked: ~2026-12-13 8:30 AM ET through ~2026-12-13 12:25 PM ET. Publishe
 | 2026-12-13 | Follow ups still open: Crepas pledge tiers, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports | log | Follow up |
 
 Window checked: ~2026-12-13 12:25 PM ET through ~2026-12-13 6:30 PM ET. Published: none.
+
+## Check run 2026-12-14 ~8:25 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-14 | CHECK RUN: Dec 14 8 AM ET news run. Window ~Dec 13 6:30 PM ET to ~Dec 14 8:50 AM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Robb Report, Gear Patrol RSS (WatchPro 403, r/Watches 403, Europa Star 404); web search | Check |
+| 2026-12-14 | aBlogtoWatch "According To Ariel" essay: Ariel Adams argues Rolex went from industry steward to zero sum / apex predator (Bucherer stores replacing ADs, price increases despite vertical integration, supplier in sourcing, media closed loop). Editor's note: 7 questions sent a month ahead; Rolex said it does not comment on commercial strategy, manufacturing or internal organization | ablogtowatch.com (Dec 14) | Covered (grouped, lead; attributed opinion) |
+| 2026-12-11 | GQ Watch Survey part 2 (Cam Wolf, 45 experts): Rolex out of top 10 for first time in 5 years (No. 1 in 3 of 4 prior, 3rd once). Top 10: Rexhep Rexhepi, Breguet, Lange, VC, F.P. Journe, Ming, Ulysse Nardin, Patek, JLC, Blancpain | gq.com (Dec 11), Buying Time (Dec 14) | Covered (grouped), previously missed |
+| 2026-12-04 to 14 | C by Romain Gauthier Red Gold Edition 39.5: 18k red gold case/dial/mainplate/bridges, 39.5 x 9.45 mm, 46 mm L2L, 30 m, smoked sapphire over bouchardé RG dial, hand wound in house 4 Hz 60 h 24 jewels, white rubber + RG pin buckle, 120 g, permanent collection; CHF 85,000 ex tax per Monochrome (about $98,925 USD at ECB Dec 11, 0.85924); no brand USD price | romaingauthier.com (news dated Dec 4), Monochrome (Dec 14), Perpetual Passion (Dec 10) | Covered (grouped), previously missed |
+| 2026-12-10 to 15 | Crepas Titan XV 2000M Kickstarter: BackerKit €51,689 (about $55,928 USD), 67 backers, 345% of €15,000; tiers save €250 / €230 / €200 / €170 off retail; amounts hidden on KS fetch; uhrforum backer says from €719 (about $778 USD) + €14 shipping DE (labeled as forum report); closes Dec 15, delivery Jun 2027 | Kickstarter, crepaswatches.com, BackerKit, uhrforum.de | Covered (grouped) |
+| 2026-12-14 | Singer Caballero Titanium Seddiqi "Sayyid" (Monochrome Dec 14) | Monochrome | Skipped: covered Dec 9 |
+| 2026-12-14 | Czapek Antarctique Mount Erebus Aurum (Fratello Dec 14, CHF 73,000) | Fratello | Skipped: covered Dec 10 |
+| 2026-12-14 | Citizen x Marvel Avengers Doomsday Doctor Doom AW5027-44W ($495, 3,100 pcs; Hypebeast Dec 14) | Hypebeast, citizenwatch.com, Gizmochina (Oct 10) | Skipped: launched Oct 10 2026 |
+| 2026-12-14 | Seiko Prospex Marinemaster 1968 Heritage JAMSTEC HBF002J1 ($3,900, 1,000 pcs; Gadgeteer Dec 14) | the-gadgeteer.com, seikowatches.com | Skipped: 2026 model already on Seiko US site, late write up |
+| 2026-12-14 | Oceaneva Titanis 6K Deep Marine Explorer VI (presale $799, launched Dec 1); Buying Time #312 recap (Omega archive extracts covered Dec 11, John Bull Baha Mar covered Dec 12, Moser x Massena LAB missed reserve $19,250); SJX best collabs 2026, SJX podcast, Fratello Las Vegas Escapement, T+T Baltic opinion, Gear Patrol Bulova gift guide | Buying Time, oceaneva.com, SJX, Fratello, T+T, Gear Patrol | Skipped: old launch / covered / features |
+| 2026-12-14 | Follow ups still open: Crepas final total (closes Dec 15), Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Horage USD / preorder close Dec 14 6 PM ET, Bonhams London official total, Dec 17 Swiss exports | log | Follow up |
+
+Window checked: ~2026-12-13 6:30 PM ET through ~2026-12-14 8:50 AM ET. Published: rolex-zero-sum-predator-ablogtowatch-gq-top-10-romain-gauthier-c-red-gold-crepas-titan-xv-news.
