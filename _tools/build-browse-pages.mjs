@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { validIndex, validRecord } from '../watch-search/catalogue.js';
 import { brandPath, display, families, familyPath, slug, stylesOf, watchCount } from '../watch-search/lookup.js';
 
+import { photoFor, validPhotos } from '../watch-search/photos.js';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = join(root, 'watches');
 export const PAGE_BUDGET = 8_000;
@@ -15,6 +17,15 @@ const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 }[char]));
 const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 const current = fileURLToPath(import.meta.url);
+const photoManifest = 'watch-search/data/photos.json';
+
+async function readPhotos() {
+  const photos = await json(photoManifest);
+  photos.takedown = await json('_data/photo_takedown.json');
+  assert(validPhotos(photos) && photos.takedown.every(name => name === name.trim() && !name.includes('|')),
+    'Invalid watch photo data or takedown list');
+  return photos;
+}
 
 // Search destinations already used by Journal callouts.
 const shop = new Map([
@@ -30,7 +41,16 @@ const shop = new Map([
 
 const numberOrder = new Intl.Collator('en', { numeric: true });
 const byName = (a, b) => numberOrder.compare(a, b);
-const tile = (href, title, count) => '<a class="watch-tile" href="' + e(href) + '">' + e(title) +
+const picture = (photo, size = 64, decorativeName = false) => '<img src="' + e(size > 100 ? photo.src : photo.thumb) +
+  '" width="' + size + '" height="' + size + '" loading="lazy" alt="' + e(photo.alt) + '"' +
+  (decorativeName ? ' aria-hidden="true"' : '') + '>';
+const hero = photo => '<figure class="directory-photo">' + picture(photo, 192) +
+  (photo.level === 'family' || photo.matched ? '<figcaption>' +
+    (photo.level === 'family' ? 'Photo shows the ' + e(photo.brand + ' ' + photo.family) + ' family. ' : '') +
+    (photo.matched ? '<a href="/photo-credits/#' + e(photo.matched) + '">Image: ' + e(photo.credit) +
+      (photo.kind === 'open_license' ? ', ' + e(photo.license) : '') + '</a>' : '') + '</figcaption>' : '') + '</figure>';
+
+const tile = (href, title, count, photo) => '<a class="watch-tile" href="' + e(href) + '">' + (photo ? picture(photo, 64, true) : '') + e(title) +
   (count === undefined ? '' : '<span>' + watchCount(count) + '</span>') + '</a>';
 
 function tileSection(title, tiles, className = '') {
@@ -72,11 +92,11 @@ function checkedAndMaker(record) {
     '">See it on the ' + e(record.maker) + ' website</a>';
 }
 
-function modelRow(record) {
+function modelRow(record, photo) {
   const route = familyPath(record.maker, record.collection) + slug(record.reference) + '/';
   const details = [record.dial, record.case_size_mm && record.case_size_mm + ' mm', record.metal]
     .filter(Boolean).map(display).join(' · ');
-  return '<li class="directory-row"' + watchAttributes(record) + ' data-watch-reference="' + e(record.reference) + '"><div class="watch-browse-links"><a href="' +
+  return '<li class="directory-row"' + watchAttributes(record) + ' data-watch-reference="' + e(record.reference) + '">' + (photo ? picture(photo) : '') + '<div class="watch-browse-links"><a href="' +
     e(route) + '">' + e(record.reference) + '</a>' +
     (details ? '<p>' + e(details) + '</p>' : '') + checkedAndMaker(record) + '</div></li>';
 }
@@ -91,13 +111,14 @@ function referenceSpec(record) {
     checkedAndMaker(record) + '</div></article>';
 }
 
-function modelLists(watches) {
+function modelLists(watches, photo, photoBeforeTakedown) {
   const chunks = [[]];
   let bytes = 0;
   const ordered = [...watches].sort((a, b) => byName(a.reference, b.reference) || byName(a.product_code, b.product_code));
   for (const watch of ordered) {
-    const row = modelRow(watch);
-    const length = Buffer.byteLength(row) + 1;
+    const row = modelRow(watch, photo(watch));
+    // Keep pagination and its URLs stable when a photo is taken down.
+    const length = Buffer.byteLength(photo === photoBeforeTakedown ? row : modelRow(watch, photoBeforeTakedown(watch))) + 1;
     if (bytes && bytes + length > 5500) {
       chunks.push([]);
       bytes = 0;
@@ -121,9 +142,16 @@ function pagination(model, index, total) {
 }
 
 export async function createPages() {
+  return pagesWithPhotos(await readPhotos());
+}
+
+async function pagesWithPhotos(photos) {
   const manifest = await json('watch-search/data/index.json');
   assert(validIndex(manifest), 'Invalid catalogue index');
   const styles = await json('watch-search/lookup/styles.json');
+  const photo = watch => photoFor(watch, photos, { styles });
+  const beforeTakedown = { ...photos, takedown: [] };
+  const photoBeforeTakedown = photos.takedown.length ? watch => photoFor(watch, beforeTakedown, { styles }) : photo;
   const pages = new Map(), seenTitles = new Set(), seenDescriptions = new Set(), all = [];
   const makers = [];
   for (const entry of manifest.brands) {
@@ -148,7 +176,7 @@ export async function createPages() {
       '---\n' + frontMatter + '\n---\n' + GENERATED + '\n' + content + '\n');
   }
 
-  const brandTile = ({ name, count }) => tile(brandPath(name), name, count);
+  const brandTile = ({ name, count }) => tile(brandPath(name), name, count, photo({ maker: name }));
   const byCount = [...makers].sort((a, b) => b.count - a.count || byName(a.name, b.name));
   const alphabetical = [...makers].sort((a, b) => byName(a.name, b.name));
   page('/watches/', 'Watch Brands', 'Browse ' + watchCount(manifest.count) + ' from ' +
@@ -163,7 +191,7 @@ export async function createPages() {
     page(brand, maker + ' Watches', 'Explore ' + watchCount(records.length) + ' across ' + modelFamilies.length +
       ' model families from ' + maker + '.', breadcrumbs([['Brands', '/watches/']]) +
       '<h1>' + e(maker) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>' +
-      tileSection('Model families', modelFamilies.map(({ family, count }) => tile(familyPath(maker, family), family, count))) +
+      tileSection('Model families', modelFamilies.map(({ family, count }) => tile(familyPath(maker, family), family, count, photo({ maker, collection: family })))) +
       stylesSection(records, styles, maker));
 
     for (const [family, watches] of rowsBy(records, 'collection')) {
@@ -175,12 +203,13 @@ export async function createPages() {
       const meta = { watch_maker: maker, watch_family: family };
       const knownShop = shop.get(modelName);
       const refCount = references.size + (references.size === 1 ? ' reference' : ' references');
-      const lists = modelLists(watches);
+      const lists = modelLists(watches, photo, photoBeforeTakedown);
       lists.forEach((rows, index) => {
         const suffix = index ? ' Page ' + (index + 1) : '';
         const content = breadcrumbs(index ? [...parents, [family, model]] : parents) +
           '<h1>' + e(modelName + suffix) + '</h1><p>' + e(refCount) + ' across ' + watchCount(watches.length) +
-          ' checked against the maker website.</p><section aria-labelledby="directory-references">' +
+          ' checked against the maker website.</p>' + (index ? '' : hero(photo({ maker, collection: family }))) +
+          '<section aria-labelledby="directory-references">' +
           '<h2 id="directory-references">References</h2><ul class="directory-reference-list">' + rows.join('\n') +
           '</ul>' + pagination(model, index, lists.length) + '</section>';
         const extras = index ? '' : '{% include watch-family-journal.html %}' +
@@ -238,7 +267,8 @@ export async function readPages(directory) {
 }
 
 export async function build(destination = output) {
-  const pages = await createPages();
+  const photos = await readPhotos();
+  const pages = await pagesWithPhotos(photos);
   const sizes = measure(pages, { report: true });
   let previous;
   try { previous = await readPages(destination); }
@@ -252,6 +282,9 @@ export async function build(destination = output) {
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, html);
   }));
+  if (destination === output) {
+    await writeFile(join(root, photoManifest), JSON.stringify(photos, null, 2) + '\n');
+  }
   return sizes;
 }
 

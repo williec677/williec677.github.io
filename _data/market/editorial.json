@@ -41,6 +41,11 @@
   },
   {
     "id": "editorial-rolex-explorer-1016",
+    "photo_id": "rolex-explorer",
+    "image": "/assets/img/watches/rolex-explorer.webp",
+    "image_alt": "Rolex Explorer",
+    "credit": "Rolex",
+    "image_family": "Rolex Explorer",
     "brand": "Rolex",
     "model": "Explorer",
     "reference": "1016",

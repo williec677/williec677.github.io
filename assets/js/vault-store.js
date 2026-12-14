@@ -7,9 +7,11 @@
   const invalidBackup = 'Choose a compatible, complete Collector Vault JSON backup.';
   const storageFailure = 'Browser storage is unavailable or full. Your changes were not saved.';
   const conflict = 'The collection changed in another tab. Refresh the collection before trying again.';
+  const specificationKeys = ['dial', 'bezel', 'bracelet', 'size', 'metal'];
+  const photoKeys = ['photo_id', 'matched_by', 'collection', 'specs'];
   const watchKeys = ['id', 'brand', 'model', 'reference', 'purchaseDate', 'purchase', 'valuation',
     'estimateDate', 'condition', 'boxPapers', 'warrantyDate', 'lastService', 'nextService',
-    'notes', 'services', 'legacyName', 'legacyExpenses'];
+    'notes', 'services', 'legacyName', 'legacyExpenses', ...photoKeys];
 
   function object(value, keys) {
     if (value === null || typeof value !== 'object' || Array.isArray(value) ||
@@ -59,6 +61,25 @@
     return entry;
   }
 
+  function photoFields(value) {
+    const result = {};
+    if (value.photo_id != null) {
+      if (typeof value.photo_id !== 'string' || !/^[a-z0-9-]{1,128}$/.test(value.photo_id)) throw Error(invalidBackup);
+      result.photo_id = value.photo_id;
+    }
+    if (value.matched_by !== undefined) {
+      if (!['catalogue', 'you', 'none'].includes(value.matched_by)) throw Error(invalidBackup);
+      result.matched_by = value.matched_by;
+    }
+    if (value.collection !== undefined) result.collection = text(value.collection, 'collection', 160);
+    if (value.specs !== undefined) {
+      object(value.specs, specificationKeys);
+      result.specs = Object.fromEntries(Object.entries(value.specs)
+        .map(([name, item]) => [name, text(item, name, 300)]));
+    }
+    return result;
+  }
+
   function record(value, allowLegacy, allowIncomplete = false) {
     object(value, watchKeys);
     if (typeof value.id !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(value.id)) throw Error(invalidBackup);
@@ -77,7 +98,7 @@
       warrantyDate: date(value.warrantyDate, 'warranty expiration'), lastService: date(value.lastService, 'last service date'),
       nextService: date(value.nextService, 'next service date'), notes: text(value.notes, 'notes', 5000, true),
       services: (value.services || []).map(service), legacyName,
-      legacyExpenses: cents(value.legacyExpenses, 'earlier expenses') ?? 0
+      legacyExpenses: cents(value.legacyExpenses, 'earlier expenses') ?? 0, ...photoFields(value)
     };
   }
 
@@ -121,13 +142,17 @@
       'Personal estimate USD', 'Estimate date', 'Condition', 'Box and papers', 'Warranty expiration',
       'Last service date', 'Next service date', 'Service costs USD', 'Service events', 'Earlier expenses USD',
       'Original watch name', 'Personal notes']];
-    for (const w of validate(watches)) {
+    const checked = validate(watches);
+    const withPhotos = checked.some(watch => watch.photo_id || watch.matched_by);
+    if (withPhotos) rows[0].push('Photo ID', 'Matched by');
+    for (const w of checked) {
       const history = w.services.map(s => [s.date, dollars(s.cost) + ' USD', s.description,
         s.nextDate ? 'Next service ' + s.nextDate : ''].filter(Boolean).join(' | ')).join('\n');
       rows.push([w.id, w.brand, w.model, w.reference, w.purchaseDate, dollars(w.purchase), dollars(w.valuation),
         w.estimateDate, w.condition, w.boxPapers, w.warrantyDate, w.lastService, w.nextService,
         dollars(w.services.reduce((total, s) => total + s.cost, 0)), history,
         dollars(w.legacyExpenses), w.legacyName, w.notes]);
+      if (withPhotos) rows.at(-1).push(w.photo_id, w.matched_by);
     }
     return rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
   }
@@ -273,7 +298,7 @@
     };
   }
 
-  const api = Object.freeze({open, parseBackup, toJSON, toCSV, maxImportBytes, locked, record});
+  const api = Object.freeze({open, parseBackup, toJSON, toCSV, maxImportBytes, locked, record, photoFields});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalThis.VaultStore = api;
 })();

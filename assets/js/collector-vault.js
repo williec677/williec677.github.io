@@ -1,5 +1,7 @@
 import { loadIndex } from '../../watch-search/catalogue.js';
-import { mountSearch } from '../../watch-search/search-box.js';
+import { easyAdd } from './vault-easy-add.js';
+import { clearPhotoAfterIdentityEdit } from '../../watch-search/photos.js';
+import { itemOf } from '../../watch-search/collection-actions.js';
 import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
 
 (() => {
@@ -11,7 +13,11 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   const catalog = JSON.parse(byId('vault-catalog').textContent);
   const db = openCollection();
   const track = (name, values) => window.collectorEvent?.(name, values);
-  const status = message => { byId('vault-status').textContent = message; };
+  const status = message => {
+    const notice = byId('vault-status');
+    notice.classList.remove('vault-toast');
+    notice.textContent = message;
+  };
   const textFields = ['brand','model','reference','purchaseDate','estimateDate','condition','boxPapers','warrantyDate','lastService','nextService','notes'];
   const moneyFields = ['purchase','valuation'];
   const controls = byId('watch-controls');
@@ -19,7 +25,6 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   const importFile = byId('import-file');
   const originalLimits = new Map([...form.querySelectorAll('[maxlength]')].map(field => [field, field.maxLength]));
   let snapshot, editing, editRevision, editValues, serviceRevision, busy = false, importing = false;
-  let selectedRecord;
   let knownBrands = [];
   let brandsRequest;
   function loadBrands() {
@@ -35,25 +40,41 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   brandField.addEventListener('blur', () => {
     if (!editing || brandField.value !== editValues?.brand) brandField.value = canonicalBrand(brandField.value);
   });
-  const search = mountSearch(document.querySelector('[data-watch-search="vault"]'), {
-    pick(record) {
-      reset();
-      selectedRecord = record;
-      form.elements.brand.value = record.maker;
-      form.elements.model.value = record.model || record.collection;
-      form.elements.reference.value = record.reference;
-      form.elements.reference.focus();
-    },
-    manual() { brandField.focus(); }
-  });
-  byId('vault-manual').addEventListener('click', () => brandField.focus());
+  const panel = byId('vault-easy-panel');
+  function openManual() {
+    reset();
+    panel.replaceChildren();
+    if (!snapshot || snapshot.error) return;
+    form.hidden = false;
+    byId('vault-manual').setAttribute('aria-expanded', 'true');
+    brandField.focus();
+  }
+  async function saveEasy(item, title) {
+    if (busy || !snapshot || snapshot.error) throw Error('The collection is unavailable. Try again.');
+    busy = true;
+    try {
+      snapshot = project(await db.add(item, snapshot.revision));
+      render();
+      status('Added: ' + title);
+      const toast = byId('vault-status');
+      toast.classList.add('vault-toast');
+      setTimeout(() => { if (toast.textContent === 'Added: ' + title) toast.classList.remove('vault-toast'); }, 4500);
+      search.input.value = '';
+      search.input.focus({ preventScroll: true });
+    } catch (error) {
+      reload();
+      throw error;
+    } finally { busy = false; }
+  }
+  const search = easyAdd(document.querySelector('[data-watch-search="vault"]'), panel, saveEasy, openManual);
+  byId('vault-manual').addEventListener('click', openManual);
   document.querySelector('.vault-float').addEventListener('click', () => {
     reset();
     search.input.focus({ preventScroll: true });
   });
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-  const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(toVault) });
+  const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(item => ({ ...toVault(item), catalogue_id: item.catalogue_id, added_on: item.added_on })) });
 
   function render() {
     VaultRegister.render(snapshot.watches, catalog, vault.dataset.base);
@@ -67,7 +88,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     }
     if ([...select.options].some(option => option.value === previous)) select.value = previous;
     service.hidden = !select.length;
-    form.hidden = !!snapshot.error;
+    if (snapshot.error) form.hidden = true;
     byId('export-json').disabled = byId('export-csv').disabled = byId('clear-vault').disabled = !!snapshot.error;
     importButton.disabled = importing;
     byId('backup-controls').hidden = false;
@@ -84,7 +105,9 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     }
   }
   function reset() {
-    editing = selectedRecord = null;
+    editing = null;
+    form.hidden = true;
+    byId('vault-manual').setAttribute('aria-expanded', 'false');
     editRevision = editValues = null;
     form.reset();
     for (const [field, limit] of originalLimits) field.maxLength = limit;
@@ -112,11 +135,9 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   }
   function saveWatch(watch, revision) {
     const original = snapshot.shared.find(item => item.id === watch.id);
-    const edited = vaultEdit(watch, original);
-    if (!original && selectedRecord && watch.brand === selectedRecord.maker &&
-      watch.model === (selectedRecord.model || selectedRecord.collection) && watch.reference === selectedRecord.reference) {
-      Object.assign(edited, { catalogue_id: selectedRecord.id, source: 'catalogue' });
-    }
+    const { catalogue_id, added_on, ...formValues } = watch;
+    const edited = vaultEdit(formValues, original);
+    clearPhotoAfterIdentityEdit(edited, original);
     return watch.id ? db.update(edited, revision) : db.add(edited, revision);
   }
   form.addEventListener('submit', async event => {
@@ -138,14 +159,33 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     commit(() => saveWatch(watch, revision), 'Watch saved in this browser.', editing ? 'vault_watch_edit' : 'vault_watch_add',
       {feature_location: 'watch_form'}, reset);
   });
-  byId('cancel-edit').addEventListener('click', () => { reset(); form.elements.brand.focus(); });
+  byId('cancel-edit').addEventListener('click', () => { reset(); byId('vault-manual').focus(); });
   vault.addEventListener('click', event => {
     const action = event.target.closest('[data-action]');
     if (!action || !snapshot) return;
     const watch = snapshot.watches.find(w => w.id === action.closest('[data-id]')?.dataset.id);
     if (!watch) return;
     switch (action.dataset.action) {
+      case 'match-yes': {
+        const suggestion = action.closest('[data-id]').suggestedWatch;
+        const original = snapshot.shared.find(item => item.id === watch.id);
+        if (!suggestion || !original) break;
+        const added = itemOf(suggestion.record, suggestion.photos);
+        const entered = Object.entries(original.specs || {}).filter(([, value]) => value);
+        commit(() => db.update({
+          ...original, catalogue_id: added.catalogue_id, photo_id: added.photo_id, matched_by: 'you',
+          reference: original.reference || added.reference, collection: original.collection || added.collection,
+          specs: { ...added.specs, ...Object.fromEntries(entered) }
+        }, snapshot.revision), 'Watch photo confirmed.');
+        break;
+      }
+      case 'match-no': {
+        const original = snapshot.shared.find(item => item.id === watch.id);
+        commit(() => db.update({ ...original, matched_by: 'none' }, snapshot.revision), 'Watch photo dismissed.');
+        break;
+      }
       case 'edit':
+        form.hidden = false;
         editing = watch;
         editRevision = snapshot.revision;
         form.elements.brand.required = form.elements.model.required = false;

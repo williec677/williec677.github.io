@@ -24,4 +24,9 @@ new ResizeObserver(function () {
 }).observe(document.body);
 </script></body></html>
 {%- endcapture -%}
+<details id="vault-newsletter-disclosure">
+  <summary>Sign up for the Weekly Watch Report</summary>
+  <template>
 <iframe title="Weekly Watch Report signup" id="vault-newsletter" loading="lazy" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="{{ signup | escape }}"></iframe>
+  </template>
+</details>

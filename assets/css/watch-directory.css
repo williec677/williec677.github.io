@@ -30,3 +30,7 @@
 @media (min-width: 50rem) {
   .directory-spec dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+.watch-browse-page .directory-photo { margin: 0 0 1rem; }
+.watch-browse-page .directory-row { display: flex; align-items: center; gap: .7rem; }
+.watch-browse-page .directory-row img { flex: 0 0 64px; }
+.watch-browse-page .watch-tile img { margin-block-end: .2rem; }

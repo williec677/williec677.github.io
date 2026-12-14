@@ -52,3 +52,13 @@ node _catalogue_preview/tools/check-production.mjs /path/to/base_site /path/to/p
 python3 _tools/tests/collector-browser.py /path/to/pr_site
 python3 -B _tools/tests/collection-browser.py /path/to/pr_site /path/to/pre-pr-38-site
 ```
+
+### Optional watch photo fields
+
+Version 1 of the shared backup and version 2 of the earlier Vault backup also
+accept a `photo_id` and `matched_by`. The photo ID is a local manifest key.
+`matched_by` is `catalogue`, `you`, or `none`. A declined identification
+stays declined after reload and restore. `collection` and `specs` are optional
+plain text fields used for the model family and the catalogue details. The two
+photo fields are included in CSV exports when present. Use JSON to restore a
+collection. Older backups may omit every new field.

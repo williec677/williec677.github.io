@@ -1,3 +1,4 @@
+import { loadPhotos, watchPhoto } from './photos.js';
 const placeholder = 'Try Rolex, Submariner or 126610LN';
 const recentKey = 'mrtictoctalk:recent-searches:v1';
 const fixedURL = path => new URL(path, location.origin);
@@ -86,7 +87,7 @@ export function mountSearch(root, options = {}) {
   if (root.searchBox) return root.searchBox;
   const input = root.querySelector('input');
   input.maxLength = 180;
-  input.setAttribute('aria-label', placeholder);
+  input.setAttribute('aria-label', options.label ?? placeholder);
   const panel = root.querySelector('.watch-suggestions');
   const list = root.querySelector('[role=listbox]');
   const tools = root.querySelector('[data-search-tools]');
@@ -137,14 +138,15 @@ export function mountSearch(root, options = {}) {
       const section = api.make('div', undefined, 'watch-option-group');
       const heading = api.make('p', label, 'watch-option-heading');
       heading.id = list.id + '-group-' + list.childElementCount;
+      if (!label) heading.className = 'visually-hidden';
       section.setAttribute('role', 'group');
       section.setAttribute('aria-labelledby', heading.id);
       section.append(heading);
       for (const row of rows) {
-        const { title, action, href, record, badge } = render(row);
+        const { title, action, href, record, badge, detail, photoWatch, data, context, easy } = render(row);
         const wrapper = api.make('div', undefined, 'watch-option-row');
         const activate = () => {
-          remember(text);
+          if (!easy) remember(text);
           if (action) action();
           else if (href) location.assign(href);
         };
@@ -154,15 +156,30 @@ export function mountSearch(root, options = {}) {
         option.setAttribute('role', 'option');
         option.setAttribute('aria-selected', 'false');
         if (href) option.addEventListener('click', () => remember(text));
+        if (photoWatch || record || context) {
+          option.classList.add('watch-option-with-photo');
+          option.setAttribute('aria-label', [title, detail, badge].filter(Boolean).join('. '));
+          const body = api.make('span');
+          body.append(api.make('strong', title));
+          if (detail) body.append(api.make('small', detail));
+          option.replaceChildren(watchPhoto(photoWatch || record || {}, { size: 56, data, context }), body);
+        }
         if (badge) option.append(api.make('small', badge, 'watch-nickname'));
         wrapper.append(option);
-        if (record) wrapper.append(api.collectionActions(wrapper, record, { short: true, onSave: watch => { remember(text); options.onSave?.(watch); } }));
+        if (record && !easy) wrapper.append(api.collectionActions(wrapper, record, { short: true, onSave: watch => { remember(text); options.onSave?.(watch); } }));
         choices.push({ option, activate });
         section.append(wrapper);
       }
       list.append(section);
     }
 
+    if (options.easy && text.length < 2) {
+      searchCatalogue().catch(() => {});
+      loadPhotos().catch(() => {});
+      current = undefined;
+      show(false);
+      return;
+    }
     if (!text) {
       // Start the shared index on focus, even when the visitor hasn't entered a query.
       searchCatalogue().catch(() => {});
@@ -170,7 +187,7 @@ export function mountSearch(root, options = {}) {
       current = undefined;
       options.onResult?.(null, '');
       const history = recent();
-      group('Recent searches', history, value => ({ title: value, action: () => {
+      group('Recent searches', history, value => ({ title: value, photoWatch: {}, action: () => {
         input.value = value;
         dismissed = false;
         input.focus();
@@ -186,9 +203,19 @@ export function mountSearch(root, options = {}) {
     }
 
     try {
-      const [data, findArticles] = await Promise.all([searchCatalogue(), articles()]);
+      const [data, findArticles, photos] = await Promise.all([
+        searchCatalogue(), options.easy ? Promise.resolve(null) : articles(), loadPhotos().catch(() => undefined)
+      ]);
       if (id !== request) return;
       const result = data.lookup.query(text, { autocorrect });
+      if (options.easy) {
+        const rows = options.easy({ data, photos, result, text, close });
+        current = { result, text, data, api };
+        group('Watch suggestions', rows.slice(0, 6), row => ({ ...row, data: photos, context: data, easy: true }));
+        if (live) live.textContent = rows.length === 1 ? '1 suggestion' : rows.length + ' suggestions';
+        show(suggest && !dismissed);
+        return;
+      }
       const articleTerms = result.corrections.length ? result.terms : api.words(text);
       result.articles = findArticles(articleTerms);
       current = { result, text, data, api };
@@ -202,13 +229,13 @@ export function mountSearch(root, options = {}) {
         return;
       }
       group('Brands', result.brands.slice(0, 3), ({ maker, count: total }) => ({
-        title: maker + ', ' + api.watchCount(total), href: directoryPath(api, maker)
+        title: maker + ', ' + api.watchCount(total), href: directoryPath(api, maker), photoWatch: { maker }, data: photos, context: data
       }));
       group('Models', result.models.slice(0, 5), ({ maker, family, count: total }) => ({
-        title: family + ', ' + api.watchCount(total), href: directoryPath(api, maker, family)
+        title: family + ', ' + api.watchCount(total), href: directoryPath(api, maker, family), photoWatch: { maker, collection: family }, data: photos, context: data
       }));
       const referenceRow = record => ({
-        title: api.titleOf(record), record, badge: result.nickname && 'Fan nickname, not an official name.',
+        title: api.titleOf(record), record, data: photos, context: data, badge: result.nickname && 'Fan nickname, not an official name.',
         action: options.pick ? () => { close(); options.pick(record); } : undefined,
         href: options.pick ? undefined : document.body.hasAttribute('data-watch-directory')
           ? api.familyPath(record.maker, record.collection) + api.slug(record.reference) + '/#' + record.id
@@ -223,9 +250,9 @@ export function mountSearch(root, options = {}) {
           limit -= rows.length;
         });
       } else group('References', refs.slice(0, 5), referenceRow);
-      group('Articles', result.articles.slice(0, 3), article => ({ title: article.title, href: article.url }));
+      group('Articles', result.articles.slice(0, 3), article => ({ title: article.title, href: article.url, data: photos, context: data }));
       if (count) group('All results', [count], total => ({
-        title: 'See all ' + total + ' results', action: () => submit(text)
+        title: 'See all ' + total + ' results', photoWatch: {}, action: () => submit(text)
       }));
       const correct = () => { dismissed = false; input.focus(); run({ autocorrect: false }); };
       tools.append(searchNotes(api, result, text, data.index.brands, { correct, manual: options.manual, empty: !count }));
@@ -271,7 +298,10 @@ export function mountSearch(root, options = {}) {
       clearTimeout(timer);
       const text = shortenQuery(input.value);
       if (active >= 0) choices[active]?.activate();
-      else if (options.onSubmit) {
+      else if (options.easy) {
+        if (current?.text === text && choices.length) choices[0].activate();
+        else run().then(() => { if (current?.text === text) choices[0]?.activate(); });
+      } else if (options.onSubmit) {
         remember(text);
         close();
         if (current?.text === text) options.onSubmit(text);

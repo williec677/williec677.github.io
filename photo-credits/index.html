@@ -1,0 +1,21 @@
+---
+layout: default
+title: Watch Photo Credits
+description: Sources and licenses for watch photos.
+---
+<h1>Watch Photo Credits</h1>
+<p>Reduced copies retain the original license.</p>
+{% assign removed = site.data.photo_takedown | join: '|' | downcase | split: '|' %}
+<ul>
+{% for photo in site.data.photo_manifest %}
+  {% assign maker = photo.maker | downcase %}
+  {% if photo.status == 'ok' %}
+    {% unless removed contains photo.id or removed contains maker %}
+      <li id="{{ photo.id | escape }}"><strong>{{ photo.alt | escape }}</strong>. Image: {{ photo.credit | escape }}.
+        {% unless maker == 'rolex' %}<a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a>.{% endunless %}
+        {% if photo.source_url contains 'https://' %}<a href="{{ photo.source_url | escape }}">Source</a>{% endif %}
+      </li>
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+</ul>

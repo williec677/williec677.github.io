@@ -22,3 +22,20 @@ body.page-vault .product-section summary {
   min-block-size: 48px;
   min-inline-size: 48px;
 }
+.page-vault .vault-confirm-watch { display: grid; gap: .8rem; padding: 1rem; border: 1px solid #bca77e; border-radius: .35rem; }
+.page-vault .vault-confirm-watch :is(h3,p) { margin: 0; }
+.page-vault .vault-confirm-watch p:empty { display: none; }
+.page-vault .vault-confirm-watch label { display: grid; gap: .3rem; min-width: 0; }
+.page-vault .vault-confirm-watch input { min-height: 44px; width: 100%; min-width: 0; max-width: 100%; padding: .4rem; }
+.page-vault .vault-confirm-watch dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem .8rem; margin: 0; }
+.page-vault .vault-confirm-watch dd { margin: 0; }
+.page-vault .vault-confirm-watch :is(dt, strong) { font-weight: 700; }
+.page-vault .vault-confirm-watch button { min-height: 48px; }
+.page-vault .vault-photo-prompt { padding: .6rem; background: #eee5d2; }
+.page-vault .vault-photo-prompt p { margin: 0 0 .4rem; }
+.page-vault .vault-photo-prompt button { min-height: 48px; min-width: 48px; margin-inline-end: .35rem; }
+.page-vault .vault-toast { position: fixed; z-index: 20; inset-inline: 1rem; inset-block-end: 4.7rem; width: fit-content; max-width: calc(100vw - 2rem); margin-inline: auto; padding: .75rem; background: #171c20; color: #fff; border-radius: .35rem; }
+.page-vault .watch-record-heading > .watch-photo { flex: 0 0 64px; }
+.page-vault .vault-confirm-watch summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
+.page-vault #manage:has(.vault-confirm-watch) ~ .vault-float,
+.page-vault .vault-float-behind-prompt { visibility: hidden; }

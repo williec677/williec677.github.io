@@ -1,19 +1,10 @@
+import { clearPhotoAfterIdentityEdit, savedPhoto } from './photos.js';
+import { button, make, setCount } from './collection-actions.js';
+export { setCount };
 import { modelLabel } from './model.js';
 import { backupText, dollars, dollarsToCents, has, longDate, MAX_FILE, moneyInput, needsBackup, openCollection, collectionNotice, parseBackup, summary, titleOf, today } from './collection-store.js';
 
 const store = openCollection();
-const make = (tag, text, cls) => {
-  const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
-  if (cls) el.className = cls;
-  return el;
-};
-const button = (label, action, cls) => {
-  const el = make('button', label, cls);
-  el.type = 'button';
-  el.addEventListener('click', action);
-  return el;
-};
 let seq = 0;
 const allBrands = () => [...(document.getElementById('brand')?.options ?? [])].slice(1).map(option => option.value);
 const REMINDER = 'Your collection is saved only in this browser on this device. Clearing browser data or using private browsing erases it. Download a backup now and then.';
@@ -115,15 +106,6 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
   return { form, save };
 }
 
-const counter = () => document.getElementById('mine');
-export function setCount(state) {
-  const mine = counter();
-  if (!mine) return;
-  try {
-    state ??= store.load();
-    mine.textContent = state.error ? 'My Collection' : 'My Collection (' + state.watches.length + ')';
-  } catch { mine.textContent = 'My Collection'; }
-}
 
 async function download(state, status) {
   let link;
@@ -284,7 +266,7 @@ function watchView(host, item, brands, back, revision) {
     sure.firstChild.focus();
   };
   actions.append(button('Edit', edit), button('Delete', confirm, 'quiet'));
-  host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, ...mine(item), facts, actions);
+  host.replaceChildren(button('Back to My Collection', () => back(), 'quiet'), heading, savedPhoto(item, 160, true), ...mine(item), facts, actions);
   activeList = () => {
     if (!heading.isConnected) return;
     try {
@@ -303,13 +285,14 @@ export function editWatch(host, item, revision, brands, back, onCancel) {
   const { form } = watchForm(item, {
     identity: !item.catalogue_id, brands, saveLabel: 'Save changes', editing: true,
     async onSave(next) {
+      clearPhotoAfterIdentityEdit(next, item);
       const state = await store.update(next, revision);
       if (back) back(state, 'Changes saved.');
       else saved(host, state);
     },
     onCancel: onCancel ?? (() => host.remove())
   });
-  host.replaceChildren(make('h2', 'Edit ' + titleOf(item)), form);
+  host.replaceChildren(make('h2', 'Edit ' + titleOf(item)), savedPhoto(item, 128, true), form);
   form.querySelector('input, select')?.focus();
   return form;
 }
@@ -362,7 +345,7 @@ export function showCollection(host = document.getElementById('vault'), brands =
     list.setAttribute('aria-label', 'My Watches');
     for (const item of state.watches) {
       const li = make('li');
-      li.append(button(titleOf(item), () => watchView(host, item, brands, back, state.revision), 'vault-watch'), ...mine(item));
+      li.append(savedPhoto(item, 64), button(titleOf(item), () => watchView(host, item, brands, back, state.revision), 'vault-watch'), ...mine(item));
       list.append(li);
     }
     body.replaceChildren(make('p', 'Prices are only what you typed. They stay private on this device.', 'hint'), stats,

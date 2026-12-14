@@ -1,0 +1,16 @@
+{%- assign photo_record = include.record -%}
+{%- assign photo = site.data.photo_manifest | where: 'id', photo_record.photo_id | first -%}
+{%- assign removed = site.data.photo_takedown | join: '|' | downcase | split: '|' -%}
+{%- assign maker = photo.maker | downcase -%}
+{%- if photo_record.image and photo_record.credit and photo.status == 'ok' -%}
+  {%- unless removed contains photo.id or removed contains maker -%}
+    <figure>
+      <img src="{{ photo_record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ photo_record.image_alt | escape }}">
+      <figcaption>{% if photo_record.image_family %}Photo shows the {{ photo_record.image_family | escape }} family. {% endif %}<a href="{{ '/photo-credits/' | relative_url }}#{{ photo_record.photo_id | escape }}">Image: {{ photo_record.credit | escape }}</a></figcaption>
+    </figure>
+  {%- else -%}
+    {% include market-watch-silhouette.html record=photo_record %}
+  {%- endunless -%}
+{%- else -%}
+  {% include market-watch-silhouette.html record=photo_record %}
+{%- endif -%}

@@ -66,7 +66,7 @@ searchable: true
             <span class="market-price"><strong>{% if record.price_label == "Official MSRP" %}MSRP {% endif %}<span data-usd="{{ record.price }}">&dollar;{{ record.price }}</span> USD</strong><span>Verified <time datetime="{{ record.verified }}">{{ record.verified | date: "%b %-d, %Y" }}</time></span></span>
           </summary>
           <div class="market-details">
-            {% if record.image and record.credit %}<figure><img src="{{ record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ record.brand | escape }} {{ record.model | escape }}"><figcaption>Image: {{ record.credit | escape }}</figcaption></figure>{% endif %}
+            {% include market-watch-photo.html record=record %}
             <div><p>{{ record.category | escape }}</p>
               <a href="{{ record.source_url | escape }}" data-market-source="{{ record.id | escape }}" data-source-type="manufacturer">View the manufacturer source</a>
               {% if record.article_url %}<a href="{{ record.article_url | relative_url }}">Read related Journal coverage</a>{% endif %}
@@ -113,7 +113,7 @@ searchable: true
           <details class="data-record" id="{{ record.id | escape }}" data-record-id="{{ record.id | escape }}" data-type="editorial" data-year="{{ story.date | date: '%Y' }}">
             <summary><span class="market-identity"><span class="market-brand-name">{{ record.brand | escape }}</span><strong>{{ record.model | escape }}</strong>{% if record.reference %}<span>Ref. {{ record.reference | escape }}</span>{% endif %}</span>
               <span class="market-price"><strong>{{ record.category | escape }}</strong><span>Published <time datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%b %-d, %Y" }}</time></span></span></summary>
-            <div class="market-details"><div>
+            <div class="market-details">{% include market-watch-photo.html record=record %}<div>
               <p>{{ story.description | escape }}</p>
               <a href="{{ story.url | relative_url }}" data-market-source="{{ record.id | escape }}" data-source-type="journal">{{ story.title | escape }}</a>
             </div></div>

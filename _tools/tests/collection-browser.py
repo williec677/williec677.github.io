@@ -207,9 +207,10 @@ def cross_page(context):
     assert json.loads(from_find)['watches'] == json.loads(from_vault)['watches']
     print('PASS both historical formats in both interfaces, invalid files, cancellation and cross-page unified round-trips', flush=True)
 
+    vault.locator('#vault-manual').click()
     for width in (320, 390, 1440):
         measure(find, width, ['#query', '#mine', '#vault .vault-add'], ['.find > p', '#vault .vault-add'])
-        measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#import-mode', '#watch-entry [name=brand]', '#vault summary'], ['.product-note', '#manage > p', '#watch-entry label', '.desk-hero p:not(.desk-eyebrow)'])
+        measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#import-mode', '#watch-entry [name=brand]', '#vault summary'], ['.product-note', '#watch-entry label', '.desk-hero p:not(.desk-eyebrow)'])
     print('PASS rendered mobile at 320 and 390 px and desktop at 1440 px', flush=True)
     return saved_keys(find)
 
@@ -328,6 +329,7 @@ def restoration_paths(browser, root):
     expect(fstatus).to_contain_text('reminder could not be updated')
     expect(find.locator('#vault .vault-note')).to_be_visible()
 
+    vault.locator('#vault-manual').click()
     entry.locator('[name=brand]').fill('Independent')
     entry.locator('[name=model]').fill('Unsaved watch')
     notes.fill(PRIVATE)
@@ -358,6 +360,7 @@ def restoration_paths(browser, root):
     for page in (vault, find):
         page.evaluate('() => { Storage.prototype.setItem = window.write; }')
     vault.locator('#cancel-edit').click()
+    vault.locator('#vault-manual').click()
     entry.locator('[name=brand]').fill('Independent')
     entry.locator('[name=model]').fill('One double-click save')
     save.evaluate('(button) => { button.click(); button.click(); }')
@@ -466,12 +469,14 @@ def shared_search(browser, root):
     query.fill('126610LN')
     option = page.locator('#vault-query-options').get_by_role('option', name=re.compile('126610LN'))
     option.click()
-    form = page.locator('#watch-entry')
-    expect(form.locator('[name=brand]')).to_have_value('Rolex')
-    expect(form.locator('[name=reference]')).to_have_value('126610LN')
-    form.get_by_role('button', name='Save watch').click()
+    panel = page.locator('#vault-easy-panel')
+    expect(panel).to_contain_text('Rolex')
+    expect(panel).to_contain_text('126610LN')
+    panel.get_by_role('button', name='Add to My Collection').click()
     expect(page.locator('#watch-count')).to_have_text('1')
     assert json.loads(saved_keys(page)[0])['watches'][0]['catalogue_id'] == 'rolex-m126610ln-0001'
+    page.locator('#vault-manual').click()
+    form = page.locator('#watch-entry')
     form.locator('[name=brand]').fill('ROLEX')
     form.locator('[name=model]').fill('Manual fixture')
     form.get_by_role('button', name='Save watch').click()

@@ -1,0 +1,532 @@
+{
+  "format": "mrtictoctalk.watch-photos",
+  "version": 1,
+  "photos": {
+    "rolex-gmt-master-ii": {
+      "file": "/assets/img/watches/rolex-gmt-master-ii.webp",
+      "thumb": "/assets/img/models/rolex/gmt-master-ii-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex GMT-Master II",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/gmt-master-ii",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-submariner": {
+      "file": "/assets/img/watches/rolex-submariner.webp",
+      "thumb": "/assets/img/models/rolex/submariner-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Submariner",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/submariner",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-datejust": {
+      "file": "/assets/img/watches/rolex-datejust.webp",
+      "thumb": "/assets/img/models/rolex/datejust-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Datejust",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/datejust",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-explorer": {
+      "file": "/assets/img/watches/rolex-explorer.webp",
+      "thumb": "/assets/img/models/rolex/explorer-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Explorer",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/explorer",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-daytona": {
+      "file": "/assets/img/watches/rolex-daytona.webp",
+      "thumb": "/assets/img/models/rolex/daytona-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Cosmograph Daytona",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/cosmograph-daytona",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-air-king": {
+      "file": "/assets/img/watches/rolex-air-king.webp",
+      "thumb": "/assets/img/models/rolex/air-king-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Air-King",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/air-king",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-sea-dweller": {
+      "file": "/assets/img/watches/rolex-sea-dweller.webp",
+      "thumb": "/assets/img/models/rolex/sea-dweller-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Sea-Dweller",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/sea-dweller",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-yacht-master": {
+      "file": "/assets/img/watches/rolex-yacht-master.webp",
+      "thumb": "/assets/img/models/rolex/yacht-master-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Yacht-Master",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/yacht-master",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-oyster-perpetual": {
+      "file": "/assets/img/watches/rolex-oyster-perpetual.webp",
+      "thumb": "/assets/img/models/rolex/oyster-perpetual-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Oyster Perpetual",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/oyster-perpetual",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-deepsea": {
+      "file": "/assets/img/watches/rolex-deepsea.webp",
+      "thumb": "/assets/img/models/rolex/deepsea-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Deepsea",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/watches/deepsea",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-gmt-master-ii-126710grnr": {
+      "file": "/assets/img/watches/rolex-gmt-master-ii-126710grnr.webp",
+      "thumb": "/assets/img/models/rolex/gmt-master-ii-126710grnr-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex GMT-Master II",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-explorer-36-124270": {
+      "file": "/assets/img/watches/rolex-explorer-36-124270.webp",
+      "thumb": "/assets/img/models/rolex/explorer-36-124270-thumb.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Rolex Explorer",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/en-us/watches/explorer/m124270-0001",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "tudor-bb58": {
+      "file": "/assets/img/watches/tudor-bb58.webp",
+      "thumb": "/assets/img/models/tudor/bb58-thumb.webp",
+      "width": 1400,
+      "height": 1400,
+      "alt": "Tudor Black Bay 58",
+      "credit": "Tudor",
+      "author": "Tudor",
+      "license": "Brand copyright, permission pending",
+      "license_url": "https://www.tudorwatch.com/en/pressroom/new-watches/black-bay-58",
+      "source_url": "https://www.tudorwatch.com/en/pressroom/new-watches/black-bay-58",
+      "kind": "brand_uncleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "hamilton-khaki-field-mechanical": {
+      "file": "/assets/img/models/hamilton/khaki-field-mechanical.webp",
+      "thumb": "/assets/img/models/hamilton/khaki-field-mechanical-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Hamilton Khaki Field",
+      "credit": "Hamilton",
+      "author": "Hamilton",
+      "license": "Brand copyright, permission pending",
+      "license_url": "https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html",
+      "source_url": "https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html",
+      "kind": "brand_uncleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "tissot-prx-40": {
+      "file": "/assets/img/models/tissot/prx-40.webp",
+      "thumb": "/assets/img/models/tissot/prx-40-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Tissot PRX",
+      "credit": "Tissot",
+      "author": "Tissot",
+      "license": "Brand copyright, permission pending",
+      "license_url": "https://www.tissotwatches.com/",
+      "source_url": "https://www.tissotwatches.com/",
+      "kind": "brand_uncleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "seiko-srpd": {
+      "file": "/assets/img/watches/seiko-srpd.webp",
+      "thumb": "/assets/img/models/seiko/srpd-thumb.webp",
+      "width": 1102,
+      "height": 1102,
+      "alt": "Seiko 5 Sports",
+      "credit": "Seiko",
+      "author": "Seiko",
+      "license": "Brand copyright, permission pending",
+      "license_url": "https://www.seikowatches.com/",
+      "source_url": "https://www.seikowatches.com/",
+      "kind": "brand_uncleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "omega-speedmaster": {
+      "file": "/assets/img/watches/omega-speedmaster.webp",
+      "thumb": "/assets/img/models/omega/speedmaster-thumb.webp",
+      "width": 1200,
+      "height": 750,
+      "alt": "Omega Speedmaster",
+      "credit": "Omega",
+      "author": "Omega",
+      "license": "Rights evidence pending",
+      "license_url": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001",
+      "source_url": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001",
+      "kind": "brand_cleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "omega-seamaster-ceramic": {
+      "file": "/assets/img/watches/omega-seamaster-ceramic.webp",
+      "thumb": "/assets/img/models/omega/seamaster-ceramic-thumb.webp",
+      "width": 1200,
+      "height": 750,
+      "alt": "Omega Seamaster",
+      "credit": "Omega",
+      "author": "Omega",
+      "license": "Rights evidence pending",
+      "license_url": "https://www.fratellowatches.com/",
+      "source_url": "https://www.fratellowatches.com/",
+      "kind": "brand_uncleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "omega-aqua-terra-teak-new-bracelet": {
+      "file": "/assets/img/models/omega/aqua-terra-teak-new-bracelet.webp",
+      "thumb": "/assets/img/models/omega/aqua-terra-teak-new-bracelet-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Omega Seamaster",
+      "credit": "Omega",
+      "author": "Omega",
+      "license": "Rights evidence pending",
+      "license_url": "https://mrtictoctalk.com/",
+      "source_url": "https://mrtictoctalk.com/",
+      "kind": "brand_uncleared",
+      "status": "hold",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-gmt-master-ii-126710blro": {
+      "file": "/assets/img/models/rolex/gmt-master-ii-126710blro.webp",
+      "thumb": "/assets/img/models/rolex/gmt-master-ii-126710blro-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Rolex GMT-Master II 126710BLRO",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blro-0001",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-sea-dweller-126600": {
+      "file": "/assets/img/models/rolex/sea-dweller-126600.webp",
+      "thumb": "/assets/img/models/rolex/sea-dweller-126600-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Rolex Sea-Dweller",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/en-us/watches/sea-dweller/m126600-0002",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-submariner-124060": {
+      "file": "/assets/img/models/rolex/submariner-124060.webp",
+      "thumb": "/assets/img/models/rolex/submariner-124060-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Rolex Submariner",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/en-us/watches/submariner/m124060-0001",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    },
+    "rolex-datejust-126300": {
+      "file": "/assets/img/models/rolex/datejust-126300.webp",
+      "thumb": "/assets/img/models/rolex/datejust-126300-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Rolex Datejust",
+      "credit": "Rolex",
+      "author": "Rolex",
+      "license": "Rolex photos approved by Will",
+      "license_url": "https://www.rolex.com/legal-notice",
+      "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0002",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-14"
+    }
+  },
+  "matches": [
+    {
+      "maker": "Rolex",
+      "family": "GMT-Master II",
+      "photo": "rolex-gmt-master-ii",
+      "level": "reference",
+      "references": [
+        "126710BLNR"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Submariner",
+      "photo": "rolex-submariner",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Datejust",
+      "photo": "rolex-datejust",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Explorer",
+      "photo": "rolex-explorer",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Cosmograph Daytona",
+      "photo": "rolex-daytona",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Air-King",
+      "photo": "rolex-air-king",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Sea-Dweller",
+      "photo": "rolex-sea-dweller",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Yacht-Master",
+      "photo": "rolex-yacht-master",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Oyster Perpetual",
+      "photo": "rolex-oyster-perpetual",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "Deepsea",
+      "photo": "rolex-deepsea",
+      "level": "family"
+    },
+    {
+      "maker": "Rolex",
+      "family": "GMT-Master II",
+      "photo": "rolex-gmt-master-ii-126710grnr",
+      "level": "reference",
+      "references": [
+        "126710GRNR"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Explorer",
+      "photo": "rolex-explorer-36-124270",
+      "level": "reference",
+      "references": [
+        "124270"
+      ]
+    },
+    {
+      "maker": "Tudor",
+      "family": "Black Bay 58",
+      "photo": "tudor-bb58",
+      "level": "model",
+      "model": "Black Bay 58"
+    },
+    {
+      "maker": "Hamilton",
+      "family": "Khaki Field",
+      "photo": "hamilton-khaki-field-mechanical",
+      "level": "reference",
+      "references": [
+        "H69439931"
+      ]
+    },
+    {
+      "maker": "Tissot",
+      "family": "PRX",
+      "photo": "tissot-prx-40",
+      "level": "model",
+      "model": "PRX 40mm Powermatic 80"
+    },
+    {
+      "maker": "Seiko",
+      "family": "5 Sports",
+      "photo": "seiko-srpd",
+      "level": "model",
+      "model": "5 Sports SRPD series"
+    },
+    {
+      "maker": "Omega",
+      "family": "Speedmaster",
+      "photo": "omega-speedmaster",
+      "level": "reference",
+      "references": [
+        "310.30.42.50.01.001"
+      ]
+    },
+    {
+      "maker": "Omega",
+      "family": "Speedmaster",
+      "photo": "omega-speedmaster",
+      "level": "model",
+      "model": "Speedmaster Moonwatch Professional"
+    },
+    {
+      "maker": "Omega",
+      "family": "Seamaster",
+      "photo": "omega-seamaster-ceramic",
+      "level": "model",
+      "model": "Seamaster Diver 300M"
+    },
+    {
+      "maker": "Omega",
+      "family": "Seamaster",
+      "photo": "omega-aqua-terra-teak-new-bracelet",
+      "level": "model",
+      "model": "Seamaster Aqua Terra 150M"
+    },
+    {
+      "maker": "Rolex",
+      "family": "GMT-Master II",
+      "photo": "rolex-gmt-master-ii-126710blro",
+      "level": "reference",
+      "references": [
+        "126710BLRO"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Sea-Dweller",
+      "photo": "rolex-sea-dweller-126600",
+      "level": "reference",
+      "references": [
+        "126600"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Submariner",
+      "photo": "rolex-submariner-124060",
+      "level": "reference",
+      "references": [
+        "124060"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Datejust",
+      "photo": "rolex-datejust-126300",
+      "level": "reference",
+      "references": [
+        "126300"
+      ]
+    }
+  ],
+  "brands": {},
+  "takedown": []
+}

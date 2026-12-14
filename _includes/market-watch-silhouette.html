@@ -1,0 +1,4 @@
+{%- assign shape = 'sport' -%}
+{%- if include.record.model contains 'Chronograph' -%}{%- assign shape = 'chrono' -%}
+{%- elsif include.record.category == 'Dress' -%}{%- assign shape = 'dress' -%}{%- endif -%}
+<figure><img src="{{ '/assets/img/models/silhouette-' | append: shape | append: '.svg' | relative_url }}" width="144" height="108" loading="lazy" alt=""><figcaption>{{ include.record.brand | escape }}</figcaption></figure>
