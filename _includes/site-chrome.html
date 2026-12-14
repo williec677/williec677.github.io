@@ -71,4 +71,28 @@
 {% if include.browse_search %}
 <!-- site chrome boundary -->
 {% include search-form.html input_id="browse-query" mode="browse" sticky=true %}
+<!-- site chrome boundary -->
+{%- assign seo_image = include.browse_image | absolute_url -%}
+<meta name="generator" content="Jekyll v{{ jekyll.version }}">
+<meta name="description" content="@META_DESCRIPTION@">
+<link rel="canonical" href="@META_URL@">
+<meta property="og:title" content="@META_TITLE@">
+<meta property="og:description" content="@META_DESCRIPTION@">
+<meta property="og:url" content="@META_URL@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:locale" content="{{ site.lang | escape }}">
+{% if site.author.name %}<meta name="author" content="{{ site.author.name | escape }}">{% endif %}
+<meta name="twitter:title" content="@META_TITLE@">
+<meta name="twitter:description" content="@META_DESCRIPTION@">
+{% if seo_image %}
+<meta property="og:image" content="{{ seo_image | escape }}">
+<meta name="twitter:image" content="{{ seo_image | escape }}">
+{% endif %}
+<meta name="twitter:card" content="{% if seo_image %}summary_large_image{% else %}summary{% endif %}">
+{% if site.twitter.username %}<meta name="twitter:site" content="@{{ site.twitter.username | escape }}">{% endif %}
+{% if site.author.twitter %}<meta name="twitter:creator" content="@{{ site.author.twitter | escape }}">{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","headline":@JSON_TITLE@,"description":@JSON_DESCRIPTION@,"url":@JSON_URL@{% if seo_image %},"image":{{ seo_image | jsonify }}{% endif %}{% if site.author.name %},"author":{"@type":"Person","name":{{ site.author.name | jsonify }}{% if site.author.url %},"url":{{ site.author.url | jsonify }}{% endif %}}{% endif %}{% if site.logo and site.author.name %},"publisher":{"@type":"Organization","name":{{ site.author.name | jsonify }},"logo":{"@type":"ImageObject","url":{{ site.logo | absolute_url | jsonify }}}}{% endif %}}
+</script>
 {% endif %}

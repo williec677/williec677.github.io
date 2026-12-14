@@ -24,8 +24,10 @@
 {%- if page.url == "/collector-vault/" -%}{%- assign nav_vault = true -%}{%- endif -%}
 {%- if page.private_tool or page.url == "/search/" -%}{%- assign site_tracking = false -%}{%- endif -%}
 {%- comment -%} Cache the shared head, navigation and footer by their rendering inputs. Each page still renders its own SEO and content. {%- endcomment -%}
+{%- assign browse_image = nil -%}
+{%- if browse_search -%}{%- assign browse_image = page.image -%}{%- endif -%}
 {%- capture site_chrome -%}
-  {% include_cached site-chrome.html reviews=nav_reviews guides=nav_guides news=nav_news market=nav_market find=nav_find strap=nav_strap tools=nav_tools about=nav_about vault=nav_vault watches=nav_watches browse_search=browse_search tracking=site_tracking private_tool=page.private_tool %}
+  {% include_cached site-chrome.html reviews=nav_reviews guides=nav_guides news=nav_news market=nav_market find=nav_find strap=nav_strap tools=nav_tools about=nav_about vault=nav_vault watches=nav_watches browse_search=browse_search browse_image=browse_image tracking=site_tracking private_tool=page.private_tool %}
 {%- endcapture -%}
 {%- assign site_chrome = site_chrome | split: '<!-- site chrome boundary -->' -%}
 <!doctype html>
@@ -35,7 +37,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171C20">
   <meta name="referrer" content="strict-origin">
-  {% seo title=false %}
+  {% if browse_search %}
+    {%- comment -%} Generated directory titles and descriptions are plain text. Reuse the site SEO fields without Markdown conversion. {%- endcomment -%}
+    {%- assign canonical = page.url | absolute_url -%}
+    {%- assign meta_title = page.title | escape -%}
+    {%- assign meta_description = page.description | escape -%}
+    {%- assign meta_url = canonical | escape -%}
+    {%- assign json_title = page.title | jsonify | replace: '<', '\u003c' -%}
+    {%- assign json_description = page.description | jsonify | replace: '<', '\u003c' -%}
+    {%- assign json_url = canonical | jsonify -%}
+    {{ site_chrome[4] | replace: '@META_TITLE@', meta_title | replace: '@META_DESCRIPTION@', meta_description | replace: '@META_URL@', meta_url | replace: '@JSON_TITLE@', json_title | replace: '@JSON_DESCRIPTION@', json_description | replace: '@JSON_URL@', json_url }}
+  {% else %}
+    {% seo title=false %}
+  {% endif %}
   {%- comment -%} Title tag: seo_title, else title, else site title. The " | MrTicTocTalk" suffix is added only when the whole tag stays under 60 characters. {%- endcomment -%}
   {%- assign title_base = page.seo_title | default: page.title | default: site.title -%}
   {%- assign title_full = title_base | append: " | MrTicTocTalk" -%}

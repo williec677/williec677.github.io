@@ -116,7 +116,15 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
     assert.equal((html.match(/id="header-query"/g) ?? []).length, 1);
     assert.equal((html.match(/id="browse-query"/g) ?? []).length, 1);
     assert.match(html, /<link rel="canonical" href="https:\/\/mrtictoctalk\.com\/watches\//);
-    assert.match(html, /<meta [^>]*property="og:description"/);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description);
+    assert.ok(html.includes('property="og:description" content="' + description + '"'));
+    assert.ok(html.includes('name="twitter:description" content="' + description + '"'));
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    const metadata = [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1])).find(value => value['@type'] === 'WebPage');
+    assert.equal(metadata.url, canonical);
+    assert.ok(metadata.headline && metadata.description && metadata.image);
     assert.match(html, /gtag\('config',/);
     assert.match(html, /<meta name="referrer" content="strict-origin">/);
   }
