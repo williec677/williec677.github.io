@@ -83,21 +83,23 @@ searchable: true
     <p id="register-count" aria-live="polite"></p><ul id="watch-list" class="register-grid"></ul>
   </section>
   <section class="product-section" id="share-section" hidden aria-labelledby="share-title"><h2 id="share-title">Share Your Vault</h2>
-    <p>Make a picture of your collection for Instagram or your friends. Your values stay hidden unless you choose to show them.</p>
-    <label class="share-toggle"><input type="checkbox" id="share-values"> Show my estimated value on the card</label>
-    <div class="desk-actions"><button type="button" class="button" id="share-make">Make my card</button></div>
+    <p>Make a picture of your collection for Instagram. Your values stay hidden unless you choose to show them. Serial numbers and prices of single watches never appear.</p>
+    <label class="share-toggle"><input type="checkbox" id="share-values"> Show estimated collection value</label>
+    <div class="desk-actions"><button type="button" class="button" id="share-post">Share Post</button><button type="button" class="button" id="share-story">Share Story</button></div>
+    <p class="share-sizes">Post is 1080 by 1350 for the feed. Story is 1080 by 1920.</p>
     <div id="share-result" hidden>
       <img id="share-preview" class="share-preview" alt="Your My Vault card" width="1080" height="1350">
-      <div class="desk-actions"><button type="button" class="button" id="share-go" hidden>Share</button><button type="button" id="share-save">Save image</button></div>
+      <div class="desk-actions"><button type="button" id="share-save">Save image</button></div>
     </div>
     <canvas id="share-canvas" hidden></canvas>
   </section>
   <section class="product-section" id="insurance-section" hidden aria-labelledby="insurance-title"><h2 id="insurance-title">Insurance Record</h2>
     <p>One tap makes a PDF for your insurer with each watch, its reference and serial number, what you paid and when, receipts and your current estimate.</p>
     <details><summary>Add serial numbers (optional)</summary>
-      <p>Serial numbers stay on this device and only appear in your PDF.</p>
+      <p>Serial numbers stay on this device. Only the last 4 show on screen. Tap the eye to see or change one.</p>
       <div id="insurance-serials" class="insurance-serials"></div>
     </details>
+    <p class="privacy-line">The PDF includes your full serial numbers, so send it only to your insurer.</p>
     <div class="desk-actions"><button type="button" class="button" id="insurance-pdf">Download insurance PDF</button></div>
   </section>
   <section class="product-section"><h2>Understand Your Collection</h2>
@@ -129,17 +131,16 @@ searchable: true
     <p>Your records are stored on this device. Export a backup before clearing your browser data, changing devices or uninstalling your browser. Browser storage is unencrypted and does not sync across devices.</p>
     <div id="backup-controls" hidden>
       <div class="desk-actions"><button type="button" id="export-json">Export JSON</button><button type="button" id="export-csv">Export CSV</button></div>
-      <p>Use JSON to restore your collection. Use CSV for a spreadsheet. Merge adds watches and preserves conflicting versions in JSON backups. Replace restores the backup as the entire collection.</p>
+      <p class="backup-warning"><strong>Keep your backup private.</strong> A JSON backup also holds your Wrist Check days and serial numbers, along with purchase prices and notes. Store it somewhere only you can open.</p>
+      <p>Use JSON to restore your collection, Wrist Check days and serial numbers. Older backups still work. Use CSV for a spreadsheet. Merge adds watches and preserves conflicting versions in JSON backups. Replace restores the backup as the entire collection.</p>
       <div class="product-controls"><label>JSON backup<input id="import-file" type="file" accept=".json,application/json"></label>
         <label>Import method<select id="import-mode"><option value="merge">Merge with collection</option><option value="replace">Replace collection</option></select></label>
         <button type="button" id="import-apply">Import backup</button>
       </div>
-      <h3>Wrist Check and serial numbers</h3>
-      <p>These are saved separately. Save this small file too so you keep your streaks and serial numbers.</p>
-      <div class="desk-actions"><button type="button" id="extras-export">Export Wrist Check backup</button>
-        <label class="file-button">Restore Wrist Check backup<input id="extras-import" type="file" accept=".json,application/json"></label></div>
       <button type="button" id="clear-vault">Clear all Vault data</button>
     </div>
+    <label class="share-toggle usage-toggle"><input type="checkbox" id="usage-counts" checked> Allow anonymous usage counts (no watch details, no names)</label>
+    <p class="privacy-line">Counts only that a feature was used. Read the <a href="{{ '/privacy/' | relative_url }}">privacy page</a>.</p>
   </section>
 </div>
 <section class="product-section newsletter-section"><h2>The Next Chapter of Collecting</h2>

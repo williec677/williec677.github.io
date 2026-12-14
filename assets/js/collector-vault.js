@@ -1,6 +1,7 @@
 import { loadIndex } from '../../watch-search/catalogue.js';
 import { easyAdd } from './vault-easy-add.js';
 import { vaultExtras } from './vault-extras.js';
+import { splitBackup } from './vault-wear-log.js';
 import { clearPhotoAfterIdentityEdit } from '../../watch-search/photos.js';
 import { itemOf } from '../../watch-search/collection-actions.js';
 import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
@@ -252,7 +253,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     try {
       const state = db.load();
       if (state.error) throw Error(state.error);
-      const content = format === 'json' ? backupText(state, today()) : vaultCSV(state);
+      const content = format === 'json' ? extras.backupText(backupText(state, today())) : vaultCSV(state);
       const data = new Blob([content], {type:format === 'json' ? 'application/json' : 'text/csv;charset=utf-8'});
       const url = URL.createObjectURL(data);
       const a = document.createElement('a');
@@ -282,10 +283,11 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     importing = importButton.disabled = true;
     try {
       if (file.size > MAX_FILE) throw Error('Choose a JSON backup of 16 MiB or less.');
-      const records = parseBackup(await file.text().catch(() => ''));
+      const { main, extras: backupExtras } = splitBackup(await file.text().catch(() => ''));
+      const records = parseBackup(main);
       if (mode === 'replace' && !confirm('Replace all watches in this browser with this backup?')) return;
       await commit(() => db.restore(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
-        () => { reset(); importFile.value = ''; });
+        () => { reset(); importFile.value = ''; extras.importExtras(backupExtras, mode); });
     } catch (error) { fail(error); }
     finally {
       importing = false;

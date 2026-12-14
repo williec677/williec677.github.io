@@ -15,13 +15,13 @@ const watches = [
   {id: 'c', brand: 'Seiko', model: 'SKX007', reference: 'SKX007', purchase: 20000, valuation: null, services: [], legacyExpenses: 0}
 ];
 
-test('wrist check saves one watch per day, streaks count back from today or yesterday', async () => {
+test('wrist check lets several watches share a day, with no duplicates, and streaks count back from today or yesterday', async () => {
   const {openExtras, wearStats, EXTRAS_KEY} = await load('vault-wear-log.js');
   const storage = memory();
   const store = openExtras(storage);
-  for (const [day, id] of [['2026-12-10', 'a'], ['2026-12-11', 'a'], ['2026-12-12', 'c'], ['2026-12-13', 'a'], ['2026-12-08', 'a'], ['2026-11-01', 'c']]) store.wear(day, id);
+  for (const [day, id] of [['2026-12-10', 'a'], ['2026-12-11', 'a'], ['2026-12-12', 'c'], ['2026-12-13', 'a'], ['2026-12-08', 'a'], ['2026-11-01', 'c']]) assert.equal(store.toggle(day, id), true);
   let stats = wearStats(store.load(), watches, '2026-12-14');
-  assert.equal(stats.today, null);
+  assert.deepEqual(stats.today, []);
   assert.equal(stats.streak, 4, 'yesterday keeps the streak alive');
   assert.equal(stats.longest, 4);
   assert.equal(stats.daysLogged, 6);
@@ -29,43 +29,126 @@ test('wrist check saves one watch per day, streaks count back from today or yest
   assert.equal(stats.most.count, 4);
   assert.equal(stats.least.watch.id, 'b');
   assert.deepEqual(stats.resting.map(entry => entry.watch.id), ['b']);
-  store.wear('2026-12-14', 'b');
-  store.wear('2026-12-14', 'c');
+  assert.equal(store.toggle('2026-12-14', 'b'), true);
+  assert.equal(store.toggle('2026-12-14', 'c'), true);
+  assert.equal(store.toggle('2026-12-14', 'c'), false, 'a second tap on the same watch undoes it');
+  assert.equal(store.toggle('2026-12-14', 'c'), true);
   stats = wearStats(store.load(), watches, '2026-12-14');
-  assert.equal(stats.today, 'c', 'a second tap the same day replaces the first');
+  assert.deepEqual(stats.today.sort(), ['b', 'c'], 'two watches on one day, each once');
+  assert.deepEqual(store.load().wear['2026-12-14'].slice().sort(), ['b', 'c']);
   assert.equal(stats.streak, 5);
-  store.wear('2026-12-14', null);
-  assert.equal(wearStats(store.load(), watches, '2026-12-16').streak, 0);
+  assert.equal(stats.daysLogged, 7, 'two watches on one day count as one day');
+  store.toggle('2026-12-14', 'b');
+  store.toggle('2026-12-14', 'c');
+  assert.equal(store.load().wear['2026-12-14'], undefined, 'an empty day disappears');
+  assert.equal(wearStats(store.load(), watches, '2026-12-16').streak, 0, 'the streak ends after a missed day');
   assert.ok(storage.data.has(EXTRAS_KEY));
   store.clear();
   assert.equal(storage.data.has(EXTRAS_KEY), false);
 });
 
+test('earlier saves with one watch per day still load', async () => {
+  const {openExtras, EXTRAS_KEY} = await load('vault-wear-log.js');
+  const storage = memory();
+  storage.setItem(EXTRAS_KEY, JSON.stringify({format: 'mrtictoctalk.vault-extras', version: 1, wear: {'2026-12-01': 'a', '2026-12-02': ['a', 'a', 'b']}, serials: {}}));
+  assert.deepEqual(openExtras(storage).load().wear, {'2026-12-01': ['a'], '2026-12-02': ['a', 'b']});
+});
+
 test('month and year boundaries and deleted watches', async () => {
   const {wearStats, emptyExtras, addDays, localDay} = await load('vault-wear-log.js');
   const extras = emptyExtras();
-  extras.wear = {'2026-12-31': 'a', '2027-01-01': 'gone', '2027-01-02': 'a'};
+  extras.wear = {'2026-12-31': ['a'], '2027-01-01': ['gone'], '2027-01-02': ['a', 'c']};
   const stats = wearStats(extras, watches, '2027-01-02');
   assert.equal(stats.streak, 3);
   assert.equal(stats.most.count, 2);
+  assert.deepEqual(stats.today.sort(), ['a', 'c']);
   assert.equal(addDays('2028-02-28', 1), '2028-02-29');
   assert.equal(localDay(new Date(2026, 11, 5)), '2026-12-05');
   assert.equal(wearStats(emptyExtras(), watches, '2026-12-14').least, null, 'no least worn before anything is logged');
 });
 
-test('backups are validated, merged and bad entries dropped', async () => {
-  const {parseExtrasBackup, extrasText, mergeExtras, emptyExtras, cleanSerial} = await load('vault-wear-log.js');
-  assert.throws(() => parseExtrasBackup('{"format":"other"}'));
-  assert.throws(() => parseExtrasBackup('not json'));
-  const parsed = parseExtrasBackup(JSON.stringify({format: 'mrtictoctalk.vault-extras', version: 1,
-    wear: {'2026-12-01': 'a', '2026-02-30': 'a', '2026-12-02': '<bad>'}, serials: {a: 'X123 456', b: '<script>'}}));
-  assert.deepEqual(parsed.wear, {'2026-12-01': 'a'});
-  assert.deepEqual(parsed.serials, {a: 'X123 456'});
-  const mine = {...emptyExtras(), wear: {'2026-12-01': 'b'}};
-  assert.equal(mergeExtras(mine, parsed).wear['2026-12-01'], 'b', 'this phone wins on the same day');
-  assert.deepEqual(JSON.parse(extrasText(parsed)), parsed);
-  assert.throws(() => cleanSerial('a'.repeat(41)));
+test('serial numbers show only the last 4 characters until revealed', async () => {
+  const {maskSerial, cleanSerial} = await load('vault-wear-log.js');
+  assert.equal(maskSerial('R123456'), '\u2022\u2022\u2022' + '3456');
+  assert.equal(maskSerial('ABCDEFGHIJKLMNOP'), '\u2022'.repeat(8) + 'MNOP');
+  assert.equal(maskSerial('123'), '\u2022\u2022\u2022');
+  assert.equal(maskSerial(''), '');
   assert.equal(cleanSerial('  Z 99  '), 'Z 99');
+  assert.throws(() => cleanSerial('a'.repeat(41)));
+  assert.throws(() => cleanSerial('<b>'));
+});
+
+test('the backup carries Wrist Check data, drops bad entries and leaves old backups untouched', async () => {
+  const {withExtras, splitBackup, cleanExtras, mergeExtras, emptyExtras} = await load('vault-wear-log.js');
+  const main = JSON.stringify({format: 'mrtictoctalk.my-collection', version: 1, watches: []}, null, 2) + '\n';
+  assert.equal(withExtras(main, emptyExtras()), main, 'no Wrist Check data means no change to the file');
+  assert.deepEqual(splitBackup(main), {main, extras: null}, 'an older backup passes straight through');
+  assert.deepEqual(splitBackup('not json').extras, null);
+  const extras = cleanExtras({version: 1, wear: {'2026-12-01': ['a', 'b'], '2026-02-30': ['a'], '2026-12-02': ['<bad>']}, serials: {a: 'X123 456', b: '<script>'}});
+  assert.deepEqual(extras.wear, {'2026-12-01': ['a', 'b']});
+  assert.deepEqual(extras.serials, {a: 'X123 456'});
+  const file = withExtras(main, extras);
+  const split = splitBackup(file);
+  assert.deepEqual(JSON.parse(split.main), JSON.parse(main), 'the main backup is unchanged');
+  assert.deepEqual(split.extras, extras);
+  assert.throws(() => splitBackup(JSON.stringify({watches: [], vault_extras: 'nope'})), /could not be read/);
+  const mine = {...emptyExtras(), wear: {'2026-12-01': ['b', 'c']}, serials: {a: 'MINE1'}};
+  const merged = mergeExtras(mine, extras);
+  assert.deepEqual(merged.wear['2026-12-01'].slice().sort(), ['a', 'b', 'c'], 'merge adds watches to the same day with no repeats');
+  assert.equal(merged.serials.a, 'MINE1', 'this phone wins on the same serial');
+});
+
+test('a full export and restore round trip brings back watches, wear days and serial numbers', async () => {
+  const store = await import(pathToFileURL(path.join(__dirname, '../../watch-search/collection-store.js')).href);
+  const log = await load('vault-wear-log.js');
+  let queue = Promise.resolve();
+  Object.defineProperty(navigator, 'locks', {configurable: true, value: {request(_, task) { const next = queue.then(task); queue = next.catch(() => {}); return next; }}});
+  const device = () => {
+    const keys = new Map();
+    const raw = {get length() { return keys.size; }, key: i => [...keys.keys()][i] ?? null, getItem: k => keys.get(k) ?? null, setItem: (k, v) => keys.set(k, String(v)), removeItem: k => keys.delete(k)};
+    return {raw, db: store.openCollection(raw), extras: log.openExtras(raw)};
+  };
+  const one = device();
+  let state = one.db.load();
+  await one.db.add({brand: 'Rolex', model: 'Sea-Dweller', reference: '126600', purchase: 1300000}, state.revision);
+  await one.db.add({brand: 'Omega', model: 'Speedmaster', estimate: 700000}, one.db.load().revision);
+  const ids = one.db.load().watches.map(w => w.id);
+  one.extras.toggle('2026-12-12', ids[0]);
+  one.extras.toggle('2026-12-13', ids[0]);
+  one.extras.toggle('2026-12-13', ids[1]);
+  one.extras.serial(ids[0], 'D1234567');
+  const file = log.withExtras(store.backupText(one.db.load()), one.extras.load());
+  assert.match(file, /vault_extras/);
+  assert.match(file, /D1234567/);
+  // A new phone: replace restore.
+  const two = device();
+  const {main, extras} = log.splitBackup(file);
+  await two.db.restore(store.parseBackup(main), 'replace', two.db.load().revision);
+  two.extras.save(extras);
+  assert.deepEqual(two.db.load().watches.map(w => w.id), ids);
+  assert.deepEqual(two.extras.load().wear, one.extras.load().wear);
+  assert.deepEqual(two.extras.load().serials, {[ids[0]]: 'D1234567'});
+  const stats = log.wearStats(two.extras.load(), two.db.load().watches, '2026-12-13');
+  assert.equal(stats.streak, 2);
+  assert.deepEqual(stats.today.slice().sort(), ids.slice().sort());
+  // Merge into a phone that already has its own days.
+  const three = device();
+  await three.db.add({brand: 'Seiko', model: 'SKX007'}, three.db.load().revision);
+  three.extras.toggle('2026-12-13', 'other-watch');
+  await three.db.restore(store.parseBackup(log.splitBackup(file).main), 'merge', three.db.load().revision);
+  three.extras.save(log.mergeExtras(three.extras.load(), log.splitBackup(file).extras));
+  assert.equal(three.db.load().watches.length, 3);
+  assert.equal(three.extras.load().wear['2026-12-13'].length, 3);
+  // Old backups (no Wrist Check data) still import cleanly.
+  const old = store.backupText(one.db.load());
+  const four = device();
+  const split = log.splitBackup(old);
+  assert.equal(split.extras, null);
+  await four.db.restore(store.parseBackup(split.main), 'replace', four.db.load().revision);
+  assert.equal(four.db.load().watches.length, 2);
+  assert.deepEqual(four.extras.load().wear, {});
+  // The file written by this version is still plain JSON that the main reader accepts once the extras are removed.
+  assert.doesNotThrow(() => store.parseBackup(JSON.stringify((({vault_extras, ...rest}) => rest)(JSON.parse(file)))));
 });
 
 test('the PDF writer makes a valid file with a correct cross reference table', async () => {
@@ -118,4 +201,9 @@ test('share card names fit in two lines', async () => {
   const long = cardLines('Audemars Piguet Royal Oak Offshore Chronograph Diver', 20);
   assert.equal(long.length, 2);
   assert.ok(long.every(line => line.length <= 20));
+});
+
+test('share card sizes: post and story', async () => {
+  const {CARD_SIZES} = await load('vault-share-card.js');
+  assert.deepEqual(CARD_SIZES, {post: {width: 1080, height: 1350}, story: {width: 1080, height: 1920}});
 });

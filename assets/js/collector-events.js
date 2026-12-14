@@ -19,7 +19,19 @@
     collector_vault_view:['page_type'], vault_watch_add:['feature_location'], vault_watch_edit:['feature_location'],
     vault_watch_delete:['feature_location'], vault_service_add:['feature_location'], vault_chart_view:['chart_type'],
     vault_export:['export_format'], vault_import:['import_status'], vault_market_research_click:['placement'],
-    ownership_calculator_click:['source_page','placement'], newsletter_signup:['source_page','form_id','placement']
+    ownership_calculator_click:['source_page','placement'], newsletter_signup:['source_page','form_id','placement'],
+    // Aggregate counts only. These carry no watch details and no user identifiers.
+    wrist_check_logged:[], share_card_created:[], insurance_pdf_created:[]
+  };
+  // Visitors can switch Vault counts off. The choice stays in this browser and also stops the page view count on the next visit.
+  const optOutKey = 'mrtictoctalk:vault-analytics-optout';
+  const optedOut = () => { try { return localStorage.getItem(optOutKey) === '1'; } catch { return false; } };
+  window.collectorAnalytics = {
+    optedOut,
+    setOptOut(off) {
+      try { if (off) localStorage.setItem(optOutKey, '1'); else localStorage.removeItem(optOutKey); } catch { /* Keep the current choice. */ }
+      if (off && frame) { frame.remove(); frame = undefined; ready = false; queue.length = 0; }
+    }
   };
   function send(message) { frame.contentWindow.postMessage(message, '*'); }
   window.collectorEvent = (name, params) => {
@@ -27,7 +39,7 @@
       if (typeof window.gtag === 'function' && location.hostname.replace(/^www\./,'') === 'mrtictoctalk.com') window.gtag('event', name, params);
       return;
     }
-    if (!frame || !privateKeys[name]) return;
+    if (!frame || !privateKeys[name] || optedOut()) return;
     const safe = {};
     for (const key of privateKeys[name]) {
       if (!enums[key].includes(params[key])) return;
@@ -63,7 +75,7 @@
     }
   });
   const template = document.getElementById('metrics-document');
-  if (template && location.hostname.replace(/^www\./,'') === 'mrtictoctalk.com') {
+  if (template && location.hostname.replace(/^www\./,'') === 'mrtictoctalk.com' && !optedOut()) {
     frame = template.content.firstElementChild.cloneNode(true);
     document.body.append(frame);
   }

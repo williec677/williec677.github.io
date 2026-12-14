@@ -1,6 +1,4 @@
 /* Draws the "My Vault" share card (1080 x 1350, Instagram portrait) on a canvas. Values stay off unless asked for. */
-export const CARD_WIDTH = 1080;
-export const CARD_HEIGHT = 1350;
 const charcoal = '#171C20';
 const gold = '#C5AD84';
 const ivory = '#F4EEE3';
@@ -80,37 +78,46 @@ function rounded(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// options: watches, photos (Map of watch id to a loaded image), logo (loaded image), credits (array), value (text or ''), stat (text or '').
-export function drawShareCard(canvas, { watches, photos = new Map(), logo = null, credits = [], value = '', stat = '' }) {
-  canvas.width = CARD_WIDTH;
-  canvas.height = CARD_HEIGHT;
+// Sizes: post is the Instagram portrait. story is the 9:16 Story, with its text kept clear of the top and bottom Story overlays.
+export const CARD_SIZES = { post: { width: 1080, height: 1350 }, story: { width: 1080, height: 1920 } };
+
+// options: size ('post' or 'story'), watches, photos (Map of watch id to a loaded image), logo (loaded image), credits (array),
+// value (text or ''), stat (text or ''). Serials and per watch prices are never drawn.
+export function drawShareCard(canvas, { size = 'post', watches, photos = new Map(), logo = null, credits = [], value = '', stat = '' }) {
+  const story = size === 'story';
+  const W = CARD_SIZES[story ? 'story' : 'post'].width;
+  const H = CARD_SIZES[story ? 'story' : 'post'].height;
+  canvas.width = W;
+  canvas.height = H;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = charcoal;
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
+  ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = gold;
   ctx.lineWidth = 3;
-  ctx.strokeRect(28, 28, CARD_WIDTH - 56, CARD_HEIGHT - 56);
+  ctx.strokeRect(28, 28, W - 56, H - 56);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  if (logo) ctx.drawImage(logo, CARD_WIDTH / 2 - 55, 56, 110, 110);
+  const top = story ? 230 : 56;
+  if (logo) ctx.drawImage(logo, W / 2 - 55, top, 110, 110);
   ctx.fillStyle = gold;
   ctx.font = '600 30px ' + sans;
-  ctx.fillText('MY VAULT', CARD_WIDTH / 2, 206);
+  ctx.fillText('MY VAULT', W / 2, top + 150);
   ctx.fillStyle = ivory;
   ctx.font = '64px ' + serif;
-  ctx.fillText(watches.length === 1 ? '1 Watch' : watches.length + ' Watches', CARD_WIDTH / 2, 280);
+  ctx.fillText(watches.length === 1 ? '1 Watch' : watches.length + ' Watches', W / 2, top + 224);
   const shown = watches.slice(0, 6);
   const columns = shown.length <= 2 ? shown.length || 1 : shown.length === 4 ? 2 : 3;
   const rows = Math.ceil(shown.length / columns) || 1;
-  const tile = rows > 1 ? 250 : 300;
+  const tile = story ? (columns === 3 ? 290 : rows > 1 ? 340 : 380) : (rows > 1 ? 250 : 300);
   const gapX = 40;
-  const gridTop = 320;
   const rowHeight = tile + 112;
+  // The Story has room to spare, so a single row sits a little lower, in the middle of the safe area.
+  const gridTop = story ? top + 270 + (rows === 1 ? 120 : 0) : 320;
   shown.forEach((watch, index) => {
     const row = Math.floor(index / columns);
     const inRow = Math.min(columns, shown.length - row * columns);
     const rowWidth = inRow * tile + (inRow - 1) * gapX;
-    const x = (CARD_WIDTH - rowWidth) / 2 + (index % columns) * (tile + gapX);
+    const x = (W - rowWidth) / 2 + (index % columns) * (tile + gapX);
     const y = gridTop + row * rowHeight;
     ctx.save();
     rounded(ctx, x, y, tile, tile, 22);
@@ -129,29 +136,31 @@ export function drawShareCard(canvas, { watches, photos = new Map(), logo = null
   ctx.fillStyle = gold;
   if (watches.length > shown.length) {
     ctx.font = '30px ' + sans;
-    ctx.fillText('+ ' + (watches.length - shown.length) + ' more in the vault', CARD_WIDTH / 2, y);
+    ctx.fillText('+ ' + (watches.length - shown.length) + ' more in the vault', W / 2, y);
     y += 48;
   }
   if (value) {
     ctx.font = '600 34px ' + sans;
-    ctx.fillText(value, CARD_WIDTH / 2, y);
+    ctx.fillText(value, W / 2, y);
     y += 46;
   }
   if (stat) {
     ctx.fillStyle = ivory;
     ctx.font = '30px ' + sans;
-    ctx.fillText(stat, CARD_WIDTH / 2, y);
+    ctx.fillText(stat, W / 2, y);
   }
+  // Closing lines. In the Story they stay above the bottom 250 pixels that Instagram covers with its reply bar.
+  const base = story ? H - 300 : H - 140;
   ctx.fillStyle = gold;
   ctx.font = 'italic 34px ' + serif;
-  ctx.fillText('Talking Time. One Watch at a Time.', CARD_WIDTH / 2, CARD_HEIGHT - 140);
+  ctx.fillText('Talking Time. One Watch at a Time.', W / 2, base);
   ctx.fillStyle = ivory;
   ctx.font = '26px ' + sans;
-  ctx.fillText('Build yours free at mrtictoctalk.com/collector-vault', CARD_WIDTH / 2, CARD_HEIGHT - 96);
+  ctx.fillText('Build yours free at mrtictoctalk.com/collector-vault', W / 2, base + 44);
   if (credits.length) {
     ctx.fillStyle = '#9a968d';
     ctx.font = '18px ' + sans;
-    ctx.fillText('Images: ' + credits.join(', '), CARD_WIDTH / 2, CARD_HEIGHT - 62);
+    ctx.fillText('Images: ' + credits.join(', '), W / 2, base + 78);
   }
   // Watermark sits in the frame margin, clear of every watch and every line of text.
   ctx.save();
@@ -159,8 +168,8 @@ export function drawShareCard(canvas, { watches, photos = new Map(), logo = null
   ctx.fillStyle = gold;
   ctx.font = '600 22px ' + sans;
   ctx.textAlign = 'right';
-  ctx.fillText('@mrtictoctalk', CARD_WIDTH - 44, CARD_HEIGHT - 38);
-  ctx.translate(18, CARD_HEIGHT / 2);
+  ctx.fillText('@mrtictoctalk', W - 44, base + (story ? 78 : 100));
+  ctx.translate(18, H / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = 'center';
   ctx.globalAlpha = 0.5;

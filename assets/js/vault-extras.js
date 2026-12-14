@@ -1,6 +1,6 @@
 /* Wrist Check, the share card and the insurance PDF. Everything runs and stays in this browser. */
-import { extrasText, localDay, mergeExtras, openExtras, parseExtrasBackup, wearStats } from './vault-wear-log.js';
-import { drawShareCard } from './vault-share-card.js';
+import { localDay, maskSerial, mergeExtras, openExtras, withExtras, wearStats } from './vault-wear-log.js';
+import { CARD_SIZES, drawShareCard } from './vault-share-card.js';
 import { insurancePdf } from './vault-insurance.js';
 import { eligiblePhoto, loadPhotoContext, loadPhotos, photoFor } from '../../watch-search/photos.js';
 
@@ -109,11 +109,11 @@ function placeholder(watch, size) {
   return box;
 }
 
-// The floating Add a watch button must never cover content. Hide it while the Wrist Check, share or insurance sections are on screen.
+// The floating Add a watch button must never cover content. Hide it while the Wrist Check, share, insurance or backup sections are on screen.
 function keepFloatClear() {
   const float = document.querySelector('.vault-float');
   if (!float || !window.IntersectionObserver) return;
-  const targets = ['wrist-check', 'share-section', 'insurance-section'].map(byId).filter(Boolean);
+  const targets = ['wrist-check', 'share-section', 'insurance-section', 'backup'].map(byId).filter(Boolean);
   const visible = new Set();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -124,16 +124,36 @@ function keepFloatClear() {
   targets.forEach(target => observer.observe(target));
 }
 
+const eyeIcon = () => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '26');
+  svg.setAttribute('height', '26');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const [tag, attrs] of [['path', { d: 'M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z' }], ['circle', { cx: 12, cy: 12, r: 3.2 }]]) {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries({ fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs })) node.setAttribute(k, v);
+    svg.append(node);
+  }
+  return svg;
+};
+
 export function vaultExtras({ status }) {
   const store = openExtras();
   const section = byId('wrist-check');
+  const track = name => { try { window.collectorEvent?.(name, {}); } catch { /* Counting never blocks the Vault. */ } };
+  const revealed = new Set();
+  const cards = new Map();
   let watches = [];
-  let cardBlob = null;
+  let lastCard = null;
 
   function renderWear() {
     const extras = store.load();
     const today = localDay();
     const stats = wearStats(extras, watches, today);
+    const onToday = new Set(stats.today);
     section.hidden = !watches.length;
     const list = byId('wear-pick');
     list.replaceChildren(...watches.map(watch => {
@@ -141,11 +161,11 @@ export function vaultExtras({ status }) {
       const button = el('button', null, 'wear-button');
       button.type = 'button';
       button.dataset.wear = watch.id;
-      button.setAttribute('aria-pressed', String(stats.today === watch.id));
+      button.setAttribute('aria-pressed', String(onToday.has(watch.id)));
       const art = placeholder(watch, 56);
       art.setAttribute('aria-hidden', 'true');
       button.append(art, el('span', nameOf(watch), 'wear-name'));
-      if (stats.today === watch.id) button.append(el('span', 'On my wrist today', 'wear-tag'));
+      if (onToday.has(watch.id)) button.append(el('span', 'On my wrist today', 'wear-tag'));
       item.append(button);
       privateThumb(watch).then(thumb => {
         if (!thumb || !art.isConnected) return;
@@ -157,8 +177,8 @@ export function vaultExtras({ status }) {
       }).catch(() => {});
       return item;
     }));
-    const worn = watches.find(watch => watch.id === stats.today);
-    byId('wear-today').textContent = worn ? 'Logged for today: ' + nameOf(worn) + '. Tap another watch to change it, or tap it again to undo.'
+    const worn = watches.filter(watch => onToday.has(watch.id));
+    byId('wear-today').textContent = worn.length ? 'Logged for today: ' + worn.map(nameOf).join(', ') + '. Tap a watch again to undo.'
       : 'Nothing logged today yet. One tap is all it takes.';
     const facts = [
       ['Current streak', plural(stats.streak, 'day')],
@@ -179,89 +199,144 @@ export function vaultExtras({ status }) {
     return stats;
   }
 
+  // Saved serial numbers show only their last 4 characters until the eye is tapped.
+  function paintSerial(row, serial) {
+    const input = row.querySelector('input');
+    const eye = row.querySelector('button');
+    const name = row.dataset.name;
+    const shown = revealed.has(row.dataset.id);
+    eye.hidden = !serial;
+    eye.setAttribute('aria-pressed', String(shown));
+    eye.setAttribute('aria-label', (shown ? 'Hide serial number for ' : 'Show serial number for ') + name);
+    input.readOnly = !!serial && !shown;
+    input.value = serial && !shown ? maskSerial(serial) : serial;
+    input.setAttribute('aria-label', 'Serial number for ' + name + (serial && !shown ? ', hidden' : ''));
+  }
+
   function renderInsurance() {
     const extras = store.load();
     const list = byId('insurance-serials');
-    const open = new Set([...list.querySelectorAll('input')].filter(input => input === document.activeElement).map(input => input.dataset.serial));
-    if (open.size) return;
+    if ([...list.querySelectorAll('input')].some(input => input === document.activeElement)) return;
     list.replaceChildren(...watches.map(watch => {
+      const row = el('div', null, 'serial-row');
+      row.dataset.id = watch.id;
+      row.dataset.name = nameOf(watch);
       const label = el('label', nameOf(watch));
+      label.htmlFor = 'serial-' + watch.id;
+      const field = el('div', null, 'serial-field');
       const input = el('input');
-      input.dataset.serial = watch.id;
+      input.id = 'serial-' + watch.id;
       input.maxLength = 40;
       input.autocomplete = 'off';
       input.spellcheck = false;
       input.placeholder = 'Serial number (optional)';
-      input.value = extras.serials[watch.id] || '';
-      label.append(input);
-      return label;
+      const eye = el('button', null, 'serial-eye');
+      eye.type = 'button';
+      eye.append(eyeIcon());
+      field.append(input, eye);
+      row.append(label, field);
+      paintSerial(row, extras.serials[watch.id] || '');
+      return row;
     }));
   }
 
   section.addEventListener('click', event => {
     const button = event.target.closest('[data-wear]');
     if (!button) return;
-    const today = localDay();
     const id = button.dataset.wear;
-    const wasOn = button.getAttribute('aria-pressed') === 'true';
     try {
-      store.wear(today, wasOn ? null : id);
+      const on = store.toggle(localDay(), id);
       renderWear();
       const watch = watches.find(item => item.id === id);
-      status(wasOn ? 'Removed today\'s Wrist Check.' : 'Wrist Check saved: ' + nameOf(watch) + '.');
+      status(on ? 'Wrist Check saved: ' + nameOf(watch) + '.' : 'Removed ' + nameOf(watch) + ' from today.');
+      if (on) track('wrist_check_logged');
     } catch (error) { status(error.message); }
   });
 
-  byId('insurance-serials').addEventListener('change', event => {
-    const input = event.target.closest('[data-serial]');
-    if (!input) return;
+  const serials = byId('insurance-serials');
+  serials.addEventListener('change', event => {
+    const input = event.target.closest('input');
+    const row = input?.closest('.serial-row');
+    if (!row || input.readOnly) return;
     try {
-      const saved = store.serial(input.dataset.serial, input.value);
-      input.value = saved.serials[input.dataset.serial] || '';
+      const saved = store.serial(row.dataset.id, input.value);
+      revealed.delete(row.dataset.id);
+      paintSerial(row, saved.serials[row.dataset.id] || '');
       status('Serial number saved on this device.');
     } catch (error) { status(error.message); }
   });
+  serials.addEventListener('click', event => {
+    const eye = event.target.closest('.serial-eye');
+    const row = eye?.closest('.serial-row');
+    if (!row) return;
+    const id = row.dataset.id;
+    if (revealed.has(id)) revealed.delete(id); else revealed.add(id);
+    paintSerial(row, store.load().serials[id] || '');
+  });
 
-  byId('share-make').addEventListener('click', async () => {
+  const sizes = { post: 'Post', story: 'Story' };
+  async function buildCard(size) {
+    const showValue = byId('share-values').checked;
+    const stats = wearStats(store.load(), watches);
+    const stat = stats.most ? 'Most worn this month: ' + stats.most.name : stats.streak > 1 ? 'Wrist Check streak: ' + stats.streak + ' days' : '';
+    const key = JSON.stringify([size, showValue, stat, watches.map(w => [w.id, w.brand, w.model, showValue ? w.valuation : 0])]);
+    if (cards.has(key)) return { blob: cards.get(key), key };
+    const [photos, logo] = await Promise.all([photosFor(watches.slice(0, 6)), loadImage('/assets/img/brand/logo-mark.png')]);
+    let value = '';
+    if (showValue) {
+      const valued = watches.filter(watch => Number.isSafeInteger(watch.valuation));
+      if (valued.length) value = 'Estimated value ' + usd.format(valued.reduce((n, w) => n + w.valuation, 0) / 100);
+    }
+    const canvas = byId('share-canvas');
+    drawShareCard(canvas, {
+      size, watches, logo, value, stat: stat.length > 52 ? '' : stat,
+      photos: new Map([...photos].map(([id, entry]) => [id, entry.image])),
+      credits: [...new Set([...photos.values()].map(entry => entry.credit))]
+    });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw Error('Your card could not be made in this browser.');
+    cards.clear();
+    cards.set(key, blob);
+    track('share_card_created');
+    return { blob, key };
+  }
+
+  async function shareCard(size) {
     if (!watches.length) { status('Add a watch first, then make your card.'); return; }
-    const button = byId('share-make');
-    button.disabled = true;
-    status('Making your card.');
+    const buttons = [byId('share-post'), byId('share-story')];
+    buttons.forEach(button => { button.disabled = true; });
+    status('Making your ' + sizes[size].toLowerCase() + ' card.');
     try {
-      const [photos, logo] = await Promise.all([photosFor(watches.slice(0, 6)), loadImage('/assets/img/brand/logo-mark.png')]);
-      const stats = wearStats(store.load(), watches);
-      let value = '';
-      if (byId('share-values').checked) {
-        const valued = watches.filter(watch => Number.isSafeInteger(watch.valuation));
-        if (valued.length) value = 'Estimated value ' + usd.format(valued.reduce((n, w) => n + w.valuation, 0) / 100);
-      }
-      const stat = stats.most ? 'Most worn this month: ' + stats.most.name : stats.streak > 1 ? 'Wrist Check streak: ' + stats.streak + ' days' : '';
-      const canvas = byId('share-canvas');
-      drawShareCard(canvas, {
-        watches, logo, value, stat: stat.length > 52 ? '' : stat,
-        photos: new Map([...photos].map(([id, entry]) => [id, entry.image])),
-        credits: [...new Set([...photos.values()].map(entry => entry.credit))]
-      });
-      cardBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      if (!cardBlob) throw Error('Your card could not be made in this browser.');
+      const { blob } = await buildCard(size);
+      const name = 'My-Vault-' + sizes[size] + '-MrTicTocTalk.png';
+      lastCard = { blob, name };
       const preview = byId('share-preview');
       if (preview.src) URL.revokeObjectURL(preview.src);
-      preview.src = URL.createObjectURL(cardBlob);
+      preview.width = CARD_SIZES[size].width;
+      preview.height = CARD_SIZES[size].height;
+      preview.src = URL.createObjectURL(blob);
+      preview.dataset.size = size;
       byId('share-result').hidden = false;
-      const file = new File([cardBlob], 'My-Vault-MrTicTocTalk.png', { type: 'image/png' });
-      byId('share-go').hidden = !navigator.canShare?.({ files: [file] });
-      status('Your card is ready. Tap Share or Save image.');
+      const file = new File([blob], name, { type: 'image/png' });
+      if (!navigator.canShare?.({ files: [file] })) {
+        save(blob, name);
+        status('Your ' + sizes[size].toLowerCase() + ' card was saved to your downloads.');
+        return;
+      }
+      try {
+        await navigator.share({ files: [file], title: 'My Vault' });
+        status('Shared.');
+      } catch (error) {
+        if (error?.name === 'AbortError') status('Sharing was cancelled. Your card is below.');
+        else if (error?.name === 'NotAllowedError') status('Your card is ready. Tap ' + (size === 'story' ? 'Share Story' : 'Share Post') + ' again to share it.');
+        else { save(blob, name); status('Sharing is not available here, so the card was saved to your downloads.'); }
+      }
     } catch (error) { status(error.message || 'Your card could not be made.'); }
-    finally { button.disabled = false; }
-  });
-
-  byId('share-go').addEventListener('click', async () => {
-    if (!cardBlob) return;
-    const file = new File([cardBlob], 'My-Vault-MrTicTocTalk.png', { type: 'image/png' });
-    try { await navigator.share({ files: [file], title: 'My Vault' }); }
-    catch (error) { if (error?.name !== 'AbortError') save(cardBlob, file.name); }
-  });
-  byId('share-save').addEventListener('click', () => { if (cardBlob) save(cardBlob, 'My-Vault-MrTicTocTalk.png'); });
+    finally { buttons.forEach(button => { button.disabled = false; }); }
+  }
+  byId('share-post').addEventListener('click', () => shareCard('post'));
+  byId('share-story').addEventListener('click', () => shareCard('story'));
+  byId('share-save').addEventListener('click', () => { if (lastCard) save(lastCard.blob, lastCard.name); });
 
   byId('insurance-pdf').addEventListener('click', async () => {
     if (!watches.length) { status('Add a watch first, then make your insurance PDF.'); return; }
@@ -278,26 +353,20 @@ export function vaultExtras({ status }) {
       const bytes = insurancePdf(watches, { serials: store.load().serials, photos, today });
       save(new Blob([bytes], { type: 'application/pdf' }), 'Watch-Insurance-Record-' + today + '.pdf');
       status('Your insurance PDF is downloading. Check your Downloads folder.');
+      track('insurance_pdf_created');
     } catch (error) { status(error.message || 'The PDF could not be made.'); }
     finally { button.disabled = false; }
   });
 
-  byId('extras-export').addEventListener('click', () => {
-    save(new Blob([extrasText(store.load())], { type: 'application/json' }), 'MrTicTocTalk-Wrist-Check.json');
-    status('Your Wrist Check backup is downloading.');
-  });
-  byId('extras-import').addEventListener('change', async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    try {
-      const incoming = parseExtrasBackup(await file.text());
-      store.save(mergeExtras(store.load(), incoming));
-      renderWear();
-      renderInsurance();
-      status('Wrist Check backup restored.');
-    } catch (error) { status(error.message); }
-    finally { event.target.value = ''; }
-  });
+  // Anonymous usage counts can be switched off here. The choice lives only in this browser.
+  const optOut = byId('usage-counts');
+  if (optOut) {
+    optOut.checked = !window.collectorAnalytics?.optedOut();
+    optOut.addEventListener('change', () => {
+      window.collectorAnalytics?.setOptOut(!optOut.checked);
+      status(optOut.checked ? 'Anonymous usage counts are on. Reload the page to start counting.' : 'Anonymous usage counts are off.');
+    });
+  }
 
   window.addEventListener('storage', event => {
     if (event.key === 'mrtictoctalk:vault-extras:v1' || event.key === null) { renderWear(); renderInsurance(); }
@@ -314,8 +383,17 @@ export function vaultExtras({ status }) {
     },
     clear() {
       try { store.clear(); } catch (error) { status(error.message); }
+      revealed.clear();
       if (watches.length) { renderWear(); renderInsurance(); }
+    },
+    // The one Vault backup carries the Wrist Check days and serial numbers too.
+    backupText: text => withExtras(text, store.load()),
+    importExtras(incoming, mode) {
+      if (!incoming) return;
+      store.save(mode === 'replace' ? incoming : mergeExtras(store.load(), incoming));
+      revealed.clear();
+      renderWear();
+      renderInsurance();
     }
   };
 }
-

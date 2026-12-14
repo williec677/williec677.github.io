@@ -1,12 +1,16 @@
-/* Wrist Check days and optional serial numbers. Saved only in this browser under its own key. */
+/* Wrist Check days and optional serial numbers. Saved only in this browser under their own key,
+   and carried inside the main Vault JSON backup as "vault_extras". */
 export const EXTRAS_KEY = 'mrtictoctalk:vault-extras:v1';
 export const EXTRAS_FORMAT = 'mrtictoctalk.vault-extras';
 export const EXTRAS_VERSION = 1;
+export const BACKUP_FIELD = 'vault_extras';
 const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
 const idPattern = /^[a-zA-Z0-9_-]{1,128}$/;
 const serialPattern = /^[A-Za-z0-9 ./#_-]{1,40}$/;
 const maxDays = 20000;
+const maxPerDay = 50;
 const unsaved = 'Browser storage is unavailable or full. Your Wrist Check was not saved.';
+const unreadable = 'This backup has Wrist Check data that could not be read, so nothing was imported.';
 
 export const emptyExtras = () => ({ format: EXTRAS_FORMAT, version: EXTRAS_VERSION, wear: {}, serials: {} });
 
@@ -34,18 +38,30 @@ export function cleanSerial(value) {
   return serial;
 }
 
-// Accepts this format only. Unknown or broken entries are dropped instead of failing the whole Vault page.
-export function cleanExtras(value, strict = false) {
-  const valid = value && typeof value === 'object' && !Array.isArray(value) &&
-    value.format === EXTRAS_FORMAT && value.version === EXTRAS_VERSION;
-  if (!valid) {
-    if (strict) throw Error('Choose a Wrist Check backup file from the Collector Vault.');
-    return emptyExtras();
-  }
+// Shows the last 4 characters and hides the rest. Short serials are hidden completely.
+export function maskSerial(serial) {
+  const text = String(serial ?? '');
+  if (!text) return '';
+  if (text.length <= 4) return '\u2022'.repeat(text.length);
+  return '\u2022'.repeat(Math.min(text.length - 4, 8)) + text.slice(-4);
+}
+
+// A day holds a list of watch ids with no repeats. Earlier saves held one id as text, which still loads.
+function cleanDay(value) {
+  const list = Array.isArray(value) ? value : [value];
+  return [...new Set(list.filter(id => typeof id === 'string' && idPattern.test(id)))].slice(0, maxPerDay);
+}
+
+// Unknown or broken entries are dropped instead of failing the whole Vault page.
+export function cleanExtras(value) {
+  const valid = value && typeof value === 'object' && !Array.isArray(value) && value.version === EXTRAS_VERSION;
+  if (!valid) return emptyExtras();
   const result = emptyExtras();
   const wear = value.wear && typeof value.wear === 'object' && !Array.isArray(value.wear) ? value.wear : {};
-  for (const [day, id] of Object.entries(wear).slice(0, maxDays)) {
-    if (realDay(day) && typeof id === 'string' && idPattern.test(id)) result.wear[day] = id;
+  for (const [day, entry] of Object.entries(wear).slice(0, maxDays)) {
+    if (!realDay(day)) continue;
+    const ids = cleanDay(entry);
+    if (ids.length) result.wear[day] = ids;
   }
   const serials = value.serials && typeof value.serials === 'object' && !Array.isArray(value.serials) ? value.serials : {};
   for (const [id, serial] of Object.entries(serials).slice(0, 5000)) {
@@ -55,18 +71,34 @@ export function cleanExtras(value, strict = false) {
   return result;
 }
 
-export function parseExtrasBackup(raw) {
-  if (typeof raw !== 'string' || raw.length > 2 * 1024 * 1024) throw Error('Choose a Wrist Check backup of 2 MB or less.');
-  let data;
-  try { data = JSON.parse(raw); } catch { throw Error('Choose a Wrist Check backup file from the Collector Vault.'); }
-  return cleanExtras(data, true);
+export const isEmptyExtras = extras => !Object.keys(extras.wear).length && !Object.keys(extras.serials).length;
+
+// Merge keeps this phone's entries and adds the backup's missing watches per day and missing serials.
+export function mergeExtras(current, incoming) {
+  const wear = {};
+  for (const day of new Set([...Object.keys(current.wear), ...Object.keys(incoming.wear)])) {
+    wear[day] = [...new Set([...(current.wear[day] ?? []), ...(incoming.wear[day] ?? [])])];
+  }
+  return cleanExtras({ ...emptyExtras(), wear, serials: { ...incoming.serials, ...current.serials } });
 }
 
-export const extrasText = extras => JSON.stringify(cleanExtras(extras), null, 2);
+// Adds the Wrist Check data to the main Vault backup text. Backups with no Wrist Check data stay exactly as before.
+export function withExtras(backupJson, extras) {
+  const clean = cleanExtras(extras);
+  if (isEmptyExtras(clean)) return backupJson;
+  const data = JSON.parse(backupJson);
+  data[BACKUP_FIELD] = { version: EXTRAS_VERSION, wear: clean.wear, serials: clean.serials };
+  return JSON.stringify(data, null, 2) + '\n';
+}
 
-// Merge keeps what is on this phone and adds days and serials from the backup that are missing here.
-export function mergeExtras(current, incoming) {
-  return cleanExtras({ ...emptyExtras(), wear: { ...incoming.wear, ...current.wear }, serials: { ...incoming.serials, ...current.serials } });
+// Splits a backup file into the main Vault backup text and the Wrist Check data (null for older backups).
+export function splitBackup(raw) {
+  let data;
+  try { data = JSON.parse(raw); } catch { return { main: raw, extras: null }; }
+  if (!data || typeof data !== 'object' || Array.isArray(data) || !(BACKUP_FIELD in data)) return { main: raw, extras: null };
+  const { [BACKUP_FIELD]: part, ...rest } = data;
+  if (!part || typeof part !== 'object' || Array.isArray(part) || part.version !== EXTRAS_VERSION) throw Error(unreadable);
+  return { main: JSON.stringify(rest), extras: cleanExtras(part) };
 }
 
 export function openExtras(storage = globalThis.localStorage) {
@@ -84,11 +116,17 @@ export function openExtras(storage = globalThis.localStorage) {
   return {
     load: read,
     save: write,
-    wear(day, id) {
+    // One tap per watch. Returns whether the watch is now logged for the day.
+    toggle(day, id) {
       if (!realDay(day)) throw Error('That day could not be read.');
+      if (typeof id !== 'string' || !idPattern.test(id)) throw Error('That watch could not be read.');
       const extras = read();
-      if (id) extras.wear[day] = id; else delete extras.wear[day];
-      return write(extras);
+      const list = extras.wear[day] ?? [];
+      const on = !list.includes(id);
+      const next = on ? [...list, id] : list.filter(item => item !== id);
+      if (next.length) extras.wear[day] = next; else delete extras.wear[day];
+      write(extras);
+      return on;
     },
     serial(id, value) {
       const extras = read();
@@ -105,6 +143,7 @@ export function openExtras(storage = globalThis.localStorage) {
 
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unnamed watch';
 
+// The streak counts consecutive days with at least one watch logged. It stays alive until the end of today when yesterday was logged.
 export function wearStats(extras, watches, today = localDay()) {
   const ids = new Set(watches.map(watch => watch.id));
   const days = Object.keys(extras.wear).filter(day => day <= today).sort();
@@ -123,11 +162,12 @@ export function wearStats(extras, watches, today = localDay()) {
   const total = new Map(watches.map(watch => [watch.id, 0]));
   const lastWorn = new Map();
   for (const day of days) {
-    const id = extras.wear[day];
-    if (!ids.has(id)) continue;
-    total.set(id, total.get(id) + 1);
-    lastWorn.set(id, day);
-    if (day >= since) recent.set(id, recent.get(id) + 1);
+    for (const id of extras.wear[day]) {
+      if (!ids.has(id)) continue;
+      total.set(id, total.get(id) + 1);
+      lastWorn.set(id, day);
+      if (day >= since) recent.set(id, recent.get(id) + 1);
+    }
   }
   const ranked = watches.map(watch => ({ watch, name: nameOf(watch), count: recent.get(watch.id), total: total.get(watch.id) }))
     .sort((a, b) => b.count - a.count || b.total - a.total || a.name.localeCompare(b.name));
@@ -135,6 +175,6 @@ export function wearStats(extras, watches, today = localDay()) {
   const least = ranked.length > 1 && days.length ? ranked.at(-1) : null;
   const resting = watches.filter(watch => days.length && (!lastWorn.has(watch.id) || daysBetween(lastWorn.get(watch.id), today) >= 30))
     .map(watch => ({ watch, name: nameOf(watch), last: lastWorn.get(watch.id) ?? null }));
-  const todayId = ids.has(extras.wear[today]) ? extras.wear[today] : null;
-  return { today: todayId, streak, longest, daysLogged: days.length, last30: ranked, most, least, resting };
+  const todayIds = (extras.wear[today] ?? []).filter(id => ids.has(id));
+  return { today: todayIds, streak, longest, daysLogged: days.length, last30: ranked, most, least, resting };
 }
