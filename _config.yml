@@ -25,6 +25,9 @@ twitter:
   username: mrtictoctalk
 instagram_url: https://www.instagram.com/mrtictoctalk/
 x_url: https://x.com/mrtictoctalk
+youtube_url: https://www.youtube.com/@MrTicTocTalk
+tiktok_url: https://www.tiktok.com/@mr.tictoctalk
+facebook_url: https://www.facebook.com/profile.php?id=61583792139178
 logo: /assets/img/brand/logo-full.png   # Organization logo in jekyll-seo-tag JSON-LD (output as an absolute https URL)
 defaults:
   - scope: { path: "", type: posts }
