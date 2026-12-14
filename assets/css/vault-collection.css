@@ -73,3 +73,8 @@ body.page-vault .product-section summary {
 .page-vault .wear-button > .wear-owner { object-fit: cover; }
 .page-vault .owner-photo-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .6rem; }
 .page-vault .owner-photo-actions button { min-height: 48px; padding-inline: 1rem; }
+
+/* Add a watch is a normal button under the My Watches heading, never a floating button over fields or buttons. */
+.page-vault .vault-add-inline { margin: .4rem 0 1rem; }
+.page-vault .vault-add-inline .vault-float { position: static; z-index: auto; min-height: 48px; padding-inline: 1.2rem; text-decoration: none; visibility: visible; }
+.page-vault #vault { padding-bottom: 2rem; }

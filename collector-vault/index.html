@@ -69,8 +69,8 @@ searchable: true
       <datalist id="vault-models">{% for watch in site.data.market.retail %}<option value="{{ watch.model | escape }}"></option>{% endfor %}</datalist>
     </form>
   </section>
-  <a class="vault-float" href="#manage">Add a watch</a>
   <section class="product-section" id="register"><h2 tabindex="-1">My Watches</h2>
+    <p class="vault-add-inline"><a class="vault-float" href="#manage">Add a watch</a></p>
     <div class="product-controls" id="watch-controls" hidden>
       <label>Search watches<input type="search" id="watch-query" autocomplete="off" placeholder="Brand, model or reference"></label>
       <label>Brand<select id="brand-filter"><option value="">All brands</option></select></label>
