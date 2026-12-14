@@ -1,0 +1,74 @@
+  {% include head-icons.html %}
+  {% if include.tracking %}{% include adsense-head.html %}{% include analytics.html %}{% endif %}
+  {% include org-jsonld.html %}
+<!-- site chrome boundary -->
+{%- assign nav_reviews = include.reviews -%}
+{%- assign nav_guides = include.guides -%}
+{%- assign nav_news = include.news -%}
+{%- assign nav_market = include.market -%}
+{%- assign nav_find = include.find -%}
+{%- assign nav_watches = include.watches -%}
+{%- assign nav_strap = include.strap -%}
+{%- assign nav_tools = include.tools -%}
+{%- assign nav_about = include.about -%}
+{%- capture primary_navigation -%}{% include primary-nav.html %}{%- endcapture -%}
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img class="brand-logo" src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="44" height="44">
+        <span class="brand-text">MrTicTocTalk</span>
+      </a>
+      <nav class="nav nav-desktop" aria-label="Main">
+        {{ primary_navigation }}
+      </nav>
+      <div class="header-tools">
+        <a class="vault-link" href="{{ '/collector-vault/' | relative_url }}"{% if include.vault %} aria-current="page"{% endif %}>Collector Vault</a>
+      </div>
+      <details class="header-lookup">
+        <summary>Search</summary>
+        <div class="header-lookup-panel">{% include search-form.html input_id="header-query" %}</div>
+      </details>
+      <details class="nav-wrap">
+        <summary class="nav-toggle">Menu</summary>
+        <nav class="nav nav-mobile" aria-label="Main mobile">
+          {{ primary_navigation }}
+          <a href="{{ '/collector-vault/' | relative_url }}"{% if include.vault %} aria-current="page"{% endif %}>Collector Vault</a>
+          <a href="{{ '/strap-finder/' | relative_url }}"{% if nav_strap %} aria-current="page"{% endif %}>Strap Finder</a>
+          <a href="{{ '/about/' | relative_url }}"{% if nav_about %} aria-current="page"{% endif %}>About</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+<!-- site chrome boundary -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      {% unless include.private_tool %}{% include ad.html slot=site.adsense.slot_footer %}{% endunless %}
+      <a class="footer-brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="40" height="40">
+        <span>MrTicTocTalk <em>Journal</em></span>
+      </a>
+      <p class="footer-tag">{{ site.tagline }}</p>
+      <p class="footer-links">
+        <a href="{{ '/collector-vault/' | relative_url }}">Collector Vault</a>
+        <a href="{{ '/market-intelligence/' | relative_url }}">Market Intelligence</a>
+        <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
+        <a href="{{ '/guides/' | relative_url }}">Guides</a>
+        <a href="{{ '/news/' | relative_url }}">News</a>
+        <a href="{{ '/tools/' | relative_url }}">Tools</a>
+        <a href="{{ '/strap-finder/' | relative_url }}">Strap Finder</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/newsletter/' | relative_url }}">Follow</a>
+        <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a>
+        <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="{{ site.instagram_url }}" rel="me noopener" target="_blank">Instagram</a>
+        {% if site.x_url != "" %}<a href="{{ site.x_url }}" rel="me noopener" target="_blank">X</a>{% endif %}
+      </p>
+      {% if site.affiliates.amazon_tag != "" or site.affiliates.ebay_campid != "" %}<p class="fine">{% if site.affiliates.amazon_tag != "" %}As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>{% endif %}
+      <p class="fine">Independent collector content. Not affiliated with, sponsored by, or endorsed by Rolex, Tudor, Omega, Seiko, or any brand mentioned. Brand and model names are used only to identify the watches discussed. © {{ site.time | date: "%Y" }} MrTicTocTalk.</p>
+    </div>
+  </footer>
+{% if include.browse_search %}
+<!-- site chrome boundary -->
+{% include search-form.html input_id="browse-query" mode="browse" sticky=true %}
+{% endif %}

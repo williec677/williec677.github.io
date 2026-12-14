@@ -1,5 +1,5 @@
 .page-watch-directory .watch-browse-page { max-width: 62rem; margin-inline: auto; margin-block-end: 3rem; }
-.page-watch-directory .watch-sticky { margin-block-start: .5rem; }
+.page-watch-directory #main > .watch-sticky { max-width: 62rem; margin: .5rem auto 0; }
 .page-watch-directory :is(h1, h2, h3) { font-family: "Playfair Display", Georgia, serif; color: #171C20; }
 .page-watch-directory h1 { line-height: 1.15; margin-block: .85rem .55rem; }
 .directory-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block: .6rem; }

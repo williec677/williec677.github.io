@@ -112,6 +112,9 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
   assert.match(model, /<a href="\/watches\/rolex\/submariner\/126610ln\/">126610LN<\/a>/);
   for (const html of [pages.get('index.html'), model, reference]) {
     assert.match(html, /<footer class="site-footer">/);
+    assert.match(html, /<main[^>]*>[\s\S]*?data-watch-search="browse"[\s\S]*?id="browse-query"/);
+    assert.equal((html.match(/id="header-query"/g) ?? []).length, 1);
+    assert.equal((html.match(/id="browse-query"/g) ?? []).length, 1);
     assert.match(html, /<link rel="canonical" href="https:\/\/mrtictoctalk\.com\/watches\//);
     assert.match(html, /<meta [^>]*property="og:description"/);
     assert.match(html, /gtag\('config',/);
