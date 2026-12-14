@@ -85,6 +85,45 @@ function jpegOf(image) {
   return { bytes: Uint8Array.from(binary, char => char.charCodeAt(0)), width: 480, height: 480 };
 }
 
+
+// Placeholder for watches without a matched photo: a gold line watch on cream with the brand in small caps.
+function placeholder(watch, size) {
+  const box = el('span', null, 'wear-placeholder');
+  box.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 64 64');
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  svg.setAttribute('focusable', 'false');
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  for (const [name, value] of Object.entries({ fill: 'none', stroke: '#A8905F', 'stroke-width': '2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) g.setAttribute(name, value);
+  const add = (tag, attrs) => { const node = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v); g.append(node); };
+  add('path', { d: 'M25 15l1.5-10h11L39 15M25 41l1.5 10h11L39 41' });
+  add('circle', { cx: 32, cy: 28, r: 14 });
+  add('circle', { cx: 32, cy: 28, r: 10.5, 'stroke-width': '1.2' });
+  add('path', { d: 'M32 21v7l4.5 2.5', 'stroke-width': '1.6' });
+  add('path', { d: 'M46 26h2.5v4H46', 'stroke-width': '1.8' });
+  svg.append(g);
+  const brand = (watch.brand || '').trim();
+  box.append(svg, el('span', brand.length > 11 ? brand.slice(0, 10) + '\u2026' : brand, 'wear-placeholder-brand'));
+  return box;
+}
+
+// The floating Add a watch button must never cover content. Hide it while the Wrist Check, share or insurance sections are on screen.
+function keepFloatClear() {
+  const float = document.querySelector('.vault-float');
+  if (!float || !window.IntersectionObserver) return;
+  const targets = ['wrist-check', 'share-section', 'insurance-section'].map(byId).filter(Boolean);
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && !entry.target.hidden) visible.add(entry.target); else visible.delete(entry.target);
+    }
+    float.classList.toggle('vault-float-behind-extras', visible.size > 0);
+  }, { rootMargin: '0px 0px -8% 0px' });
+  targets.forEach(target => observer.observe(target));
+}
+
 export function vaultExtras({ status }) {
   const store = openExtras();
   const section = byId('wrist-check');
@@ -103,7 +142,7 @@ export function vaultExtras({ status }) {
       button.type = 'button';
       button.dataset.wear = watch.id;
       button.setAttribute('aria-pressed', String(stats.today === watch.id));
-      const art = el('span', (watch.brand || watch.model || '?').trim().charAt(0).toUpperCase(), 'wear-initial');
+      const art = placeholder(watch, 56);
       art.setAttribute('aria-hidden', 'true');
       button.append(art, el('span', nameOf(watch), 'wear-name'));
       if (stats.today === watch.id) button.append(el('span', 'On my wrist today', 'wear-tag'));
@@ -263,6 +302,8 @@ export function vaultExtras({ status }) {
   window.addEventListener('storage', event => {
     if (event.key === 'mrtictoctalk:vault-extras:v1' || event.key === null) { renderWear(); renderInsurance(); }
   });
+
+  keepFloatClear();
 
   return {
     update(list) {

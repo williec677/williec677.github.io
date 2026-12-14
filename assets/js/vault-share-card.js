@@ -28,6 +28,48 @@ export function cardLines(text, max, fits = line => line.length <= max) {
   });
 }
 
+// Placeholder tile: a gold line watch on cream with the brand in small caps.
+function drawPlaceholder(ctx, watch, x, y, tile) {
+  const cx = x + tile / 2;
+  const cy = y + tile * 0.44;
+  const r = tile * 0.2;
+  ctx.save();
+  ctx.strokeStyle = '#A8905F';
+  ctx.lineWidth = Math.max(3, tile * 0.018);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const strapTop = cy - r * 2.1, strapBottom = cy + r * 2.1;
+  ctx.beginPath();
+  ctx.moveTo(cx - r * 0.55, cy - r); ctx.lineTo(cx - r * 0.45, strapTop); ctx.lineTo(cx + r * 0.45, strapTop); ctx.lineTo(cx + r * 0.55, cy - r);
+  ctx.moveTo(cx - r * 0.55, cy + r); ctx.lineTo(cx - r * 0.45, strapBottom); ctx.lineTo(cx + r * 0.45, strapBottom); ctx.lineTo(cx + r * 0.55, cy + r);
+  ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = Math.max(2, tile * 0.009);
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.75, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = Math.max(2.5, tile * 0.012);
+  ctx.beginPath(); ctx.moveTo(cx, cy - r * 0.5); ctx.lineTo(cx, cy); ctx.lineTo(cx + r * 0.34, cy + r * 0.18); ctx.stroke();
+  ctx.strokeRect(cx + r * 1.0, cy - r * 0.15, r * 0.16, r * 0.3);
+  const brand = (watch.brand || '').trim();
+  if (brand) {
+    ctx.fillStyle = '#8a7448';
+    ctx.textAlign = 'center';
+    const size = Math.round(tile * 0.085);
+    const baseY = y + tile - tile * 0.08;
+    // Small caps: capitals at full size, other letters as smaller capitals.
+    const chars = [...brand].map(ch => ({ ch: ch.toUpperCase(), small: ch !== ch.toUpperCase() }));
+    const widths = chars.map(({ ch, small }) => { ctx.font = '600 ' + (small ? size * 0.78 : size) + 'px ' + sans; return ctx.measureText(ch).width + size * 0.08; });
+    let at = cx - widths.reduce((a, b) => a + b, 0) / 2;
+    ctx.textAlign = 'left';
+    chars.forEach(({ ch, small }, i) => {
+      ctx.font = '600 ' + (small ? size * 0.78 : size) + 'px ' + sans;
+      ctx.fillText(ch, at, baseY);
+      at += widths[i];
+    });
+    ctx.textAlign = 'center';
+  }
+  ctx.restore();
+}
+
 function rounded(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -77,11 +119,7 @@ export function drawShareCard(canvas, { watches, photos = new Map(), logo = null
     ctx.clip();
     const image = photos.get(watch.id);
     if (image) ctx.drawImage(image, x + 12, y + 12, tile - 24, tile - 24);
-    else {
-      ctx.fillStyle = '#8a7a5c';
-      ctx.font = '120px ' + serif;
-      ctx.fillText((watch.brand || watch.model || '?').trim().charAt(0).toUpperCase(), x + tile / 2, y + tile / 2 + 42);
-    }
+    else drawPlaceholder(ctx, watch, x, y, tile);
     ctx.restore();
     ctx.fillStyle = ivory;
     ctx.font = '600 26px ' + sans;
