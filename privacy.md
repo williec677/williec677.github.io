@@ -22,7 +22,7 @@ This site uses Google Analytics to count visits, see which pages are read, and s
 
 ## Collector Vault
 
-The Collector Vault keeps your watches, Wrist Check days and serial numbers in your own browser. They are not sent to us. A JSON backup you export contains all of that, including serial numbers, purchase prices and notes, so keep it private. The insurance PDF and the share cards are made on your device. Share cards never show serial numbers, and show a collection value only if you tick the box.
+The Collector Vault keeps your watches, Wrist Check days, serial numbers and owner photos in your own browser. They are not sent to us. Photos you add are shrunk on your device and stored in your browser, never uploaded. A JSON backup you export contains all of that, including serial numbers, purchase prices, notes and photos, so keep it private. The insurance PDF and the share cards are made on your device. Share cards never show serial numbers, and show a collection value only if you tick the box.
 
 The Vault page counts a few anonymous actions, such as a Wrist Check being logged, a share card being made or an insurance PDF being made. These counts carry no watch details, names or user IDs, and run in a separate frame from your records. You can turn them off with the checkbox at the bottom of the Vault page. The choice is saved in your browser.
 

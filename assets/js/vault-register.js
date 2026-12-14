@@ -181,6 +181,34 @@
     return frame;
   }
 
+  // The owner's own photo, kept on this device, replaces the catalogue photo when there is one.
+  function ownerPhoto(w, src, options) {
+    const frame = el('figure', null, 'watch-photo owner-photo');
+    const image = el('img');
+    image.width = image.height = options.size || 64;
+    image.alt = 'Your photo of the ' + label(w);
+    image.src = src;
+    frame.append(image);
+    if (options.caption) frame.append(el('figcaption', 'Owner photo'));
+    return frame;
+  }
+
+  function photoActions(w) {
+    const has = !!window.VaultOwnerPhotos?.has(w.id);
+    const box = el('div', null, 'owner-photo-actions');
+    const add = el('button', has ? 'Change my photo' : 'Add my photo');
+    add.type = 'button';
+    add.dataset.action = 'photo-add';
+    box.append(add);
+    if (has) {
+      const remove = el('button', 'Delete photo');
+      remove.type = 'button';
+      remove.dataset.action = 'photo-delete';
+      box.append(remove);
+    }
+    return box;
+  }
+
   function watchCard(w,catalog,base,today,suggestion) {
     const retail = matches(catalog.retail,w), auctions = matches(catalog.auctions,w), editorial = matches(catalog.editorial,w);
     const item = el('li',null,'watch-record');
@@ -190,13 +218,14 @@
     title.append(el('h3',label(w)));
     if (w.reference) title.append(el('p','Reference: ' + w.reference));
     const displayWatch = suggestion ? { ...suggestion, matched_by: undefined } : w;
-    const photo = options => photoTools ? photoTools.watchPhoto(displayWatch, {
+    const ownSrc = window.VaultOwnerPhotos?.thumb(w.id);
+    const photo = options => ownSrc ? ownerPhoto(w, ownSrc, options) : photoTools ? photoTools.watchPhoto(displayWatch, {
       size: 64, privateView: true, data: photoData, context: photoContext, ...options
     }) : silhouette(options.size || 64, w.brand, options.badge || options.caption);
     head.append(photo({ badge: true }), title);
     const change = entered(w.purchase) && entered(w.valuation) ? cash(w.valuation - w.purchase) : 'Not available';
     const service = status(w.nextService,today);
-    item.append(head, desktopFigures([
+    item.append(head, photoActions(w), desktopFigures([
       ['Purchase price',amount(w.purchase)], ['Personal estimate',amount(w.valuation)],
       ['Recorded service costs',w.services.length ? cash(costs(w)) : 'Not entered'],
       ['Estimated gain or loss',change], ['Service reminder',service.text]

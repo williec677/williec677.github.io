@@ -69,3 +69,7 @@ body.page-vault .product-section summary {
 .page-vault .share-sizes { font-size: .9em; color: var(--muted); margin-block: .4rem; }
 .page-vault .share-preview { height: auto; }
 .page-vault .usage-toggle { margin-top: 1.25rem; }
+.page-vault .owner-photo img { object-fit: cover; border-radius: .4rem; background: #fff; }
+.page-vault .wear-button > .wear-owner { object-fit: cover; }
+.page-vault .owner-photo-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .6rem; }
+.page-vault .owner-photo-actions button { min-height: 48px; padding-inline: 1rem; }
