@@ -27,3 +27,15 @@ More watch talk lives at [@mrtictoctalk](https://www.instagram.com/mrtictoctalk/
 
 New posts are also shared on [X @mrtictoctalk]({{ site.x_url }}).
 {% endif %}
+
+## On YouTube
+
+Watch reviews, guides and news on the [MrTicTocTalk YouTube channel](https://www.youtube.com/@MrTicTocTalk).
+
+## On TikTok
+
+Short watch videos are on [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk).
+
+## On Facebook
+
+Follow the [MrTicTocTalk Facebook page](https://www.facebook.com/profile.php?id=61583792139178).

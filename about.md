@@ -4,7 +4,7 @@ title: About the Journal
 permalink: /about/
 description: "Who writes the MrTicTocTalk Journal, and how it researches vintage watches and prices."
 ---
-**MrTicTocTalk Journal** (also written Mr TicTocTalk) is the long form companion to the [MrTicTocTalk YouTube channel](https://www.youtube.com/@MrTicTocTalk) and [Instagram](https://www.instagram.com/mrtictoctalk/). Same motto: *Talking Time. One Watch at a Time.* The Journal lives at [mrtictoctalk.com](https://mrtictoctalk.com/).
+**MrTicTocTalk Journal** (also written Mr TicTocTalk) is the long form companion to the MrTicTocTalk channels on [YouTube](https://www.youtube.com/@MrTicTocTalk), [Instagram](https://www.instagram.com/mrtictoctalk/), [TikTok](https://www.tiktok.com/@mr.tictoctalk), [X](https://x.com/MrTicTocTalk) and [Facebook](https://www.facebook.com/profile.php?id=61583792139178). Every official link is on the [links page](/links/). Same motto: *Talking Time. One Watch at a Time.* The Journal lives at [mrtictoctalk.com](https://mrtictoctalk.com/).
 
 I'm Will, a collector with five Rolexes in the box and a soft spot for great watches at every price. Here is the full rotation:
 
