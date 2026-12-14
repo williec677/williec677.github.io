@@ -3,7 +3,7 @@ layout: post
 title: "Rolex Gets Called a Predator and Drops Out of GQ's Top 10, Plus the C by Romain Gauthier Red Gold at About $98,925 USD (CHF 85,000) and the Crepas Titan XV"
 seo_title: "Rolex Zero Sum Predator Essay, GQ Top 10 Watch Brands 2026, C by Romain Gauthier Red Gold and Crepas Titan XV 2000M"
 description: "aBlogtoWatch founder Ariel Adams says Rolex has turned from industry steward into a predator, and a GQ panel of 45 experts left Rolex out of its top 10 brands for the first time. Plus the C by Romain Gauthier Red Gold Edition at about $98,925 USD (CHF 85,000) and the Crepas Titan XV 2000M Kickstarter, which closes December 15."
-date: 2026-12-14 08:45:00 -0500
+date: 2026-12-14 08:20:00 -0500
 category_label: News
 cluster: news
 tags: [news, rolex, ablogtowatch, ariel adams, bucherer, gq watch survey, rexhep rexhepi, independent watchmakers, romain gauthier, c by romain gauthier, red gold, crepas, titan xv, kickstarter, dive watch, titanium, micro brand]
