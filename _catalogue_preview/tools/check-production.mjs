@@ -216,9 +216,11 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
 
   if (catalogue) {
     for (const [status, ...names] of changes) {
-      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW, 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
+      // The generated watch directory (watches/) is rebuilt from the catalogue, so a catalogue change carries it; its pages are
+      // still checked for staleness by the browse-pages test and for size by measure() above.
+      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW || isDirectoryPage(path), 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
     }
-    const outside = list => list.filter(path => !inPublic(path));
+    const outside = list => list.filter(path => !inPublic(path) && !path.startsWith('watches/'));
     assert.deepEqual(outside(built), outside(baseline), 'Production output inventory changed outside /watch-search/');
     for (const path of outside(built).filter(path => /\.html$/.test(path))) {
       const html = await get(previewSite, path);
@@ -229,7 +231,8 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     for (const path of outside(baseline).filter(path => /\.[a-z0-9]+$/i.test(path) && !/\.html$/.test(path) && !timeStamped.has(path))) {
       assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
     }
-    assert.deepEqual(locations(sitemap).sort(), locations(await get(baseSite, 'sitemap.xml')).sort(), 'The sitemap changed');
+    const notDirectory = list => list.filter(entry => !/^<loc>https?:\/\/[^/]+\/watches\//.test(entry));
+    assert.deepEqual(notDirectory(locations(sitemap)).sort(), notDirectory(locations(await get(baseSite, 'sitemap.xml'))).sort(), 'The sitemap changed');
     const entries = async root => JSON.parse(await get(root, 'search.json')).sort((a, b) => a.url.localeCompare(b.url));
     assert.ok(JSON.stringify(await entries(previewSite)) === JSON.stringify(await entries(baseSite)), 'Production search records changed');
   }
