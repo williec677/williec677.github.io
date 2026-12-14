@@ -1,5 +1,5 @@
 {%- assign ga_id = site.analytics.ga4_measurement_id | default: "" -%}
-{%- if ga_id != "" and site.baseurl == "" -%}
+{%- if ga_id != "" and site.baseurl == "" and page.body_class != "vault" -%}
 {%- capture metrics -%}
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>{{ page.title | escape }}</title></head><body>
 {% include ga4-loader.html %}

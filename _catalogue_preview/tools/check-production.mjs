@@ -24,6 +24,8 @@ import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText } from '../verified.mjs';
 import { INTERNAL, plan, PUBLIC_UI } from '../public-build.mjs';
 
+import { validPhotos } from '../../watch-search/photos.js';
+
 const WORKFLOW = '.github/workflows/pr-checks.yml';
 const PUBLIC_DIR = 'watch-search';
 // The files public-build.mjs writes besides the data files. Nothing else may be in /watch-search/.
@@ -69,6 +71,19 @@ const browseUiPaths = new Set([
 ]);
 const isBrowseUi = path => browseUiPaths.has(path) ||
   /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
+const photoUiPaths = new Set([
+  '_data/photo_manifest.json', '_data/model_photo_switches.json', '_data/market/editorial.json',
+  '_data/market/retail.json', '_includes/market-watch-photo.html', '_includes/market-watch-silhouette.html',
+  '_includes/collector-metrics.html', '_includes/vault-newsletter.html', 'assets/js/collector-events.js',
+  '_tools/build-model-photos.py', '_tools/tests/photos.test.cjs', '_tools/tests/photos-browser.py',
+  '_tools/COLLECTION-STORAGE.md', 'assets/img/IMAGE-SOURCES.md', 'assets/img/models/CREDITS.md',
+  'assets/js/vault-easy-add.js', 'assets/js/vault-register.js', 'assets/js/vault-store.js',
+  'assets/css/vault-collection.css', 'photo-credits/index.html',
+  'watch-search/collection-store.js'
+]);
+const isPhotoUi = path => photoUiPaths.has(path) ||
+  /^_tools\/tests\/photos-screens\/(?:add-watch|confirm-watch|my-watches|browse-family|market-record)\.jpg$/.test(path) ||
+  /^assets\/img\/models\/(?:[a-z0-9-]+\/[a-z0-9-]+\.webp|silhouette-(?:sport|dress|chrono)\.svg)$/.test(path);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
@@ -83,7 +98,7 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const collectionOnly = paths.some(path => path === 'watch-search/collection-store.js') &&
     paths.every(path => collectionPaths.has(path));
   const browseIntegration = paths.includes('_tools/build-browse-pages.mjs') &&
-    paths.every(path => isBrowseUi(path) || searchUiPaths.has(path));
+    paths.every(path => isBrowseUi(path) || searchUiPaths.has(path) || isPhotoUi(path));
   const searchIntegration = paths.some(path => path === 'watch-search/search-box.js' || path === 'watch-search/lookup.js') &&
     paths.every(path => searchUiPaths.has(path));
   const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && paths.some(isCatalogue);
@@ -142,7 +157,7 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   if (published.length) await checkPublicData({ previewSite, head, git, published });
 
   if (searchIntegration || browseIntegration) {
-    for (const path of baseline.filter(path => path.startsWith(PUBLIC_DIR + '/data/') && path.endsWith('.json'))) {
+    for (const path of baseline.filter(path => path.startsWith(PUBLIC_DIR + '/data/') && path.endsWith('.json') && path !== PUBLIC_DIR + '/data/photos.json')) {
       assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
     }
   }
@@ -229,7 +244,14 @@ async function checkPublicData({ previewSite, head, git, published }) {
     if (!path.startsWith(PUBLIC_DIR + '/data/') || !path.endsWith('.json')) continue;
     const object = JSON.parse(text);
     assertNoPrice(object, path);
-    assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
+    if (path === PUBLIC_DIR + '/data/photos.json') {
+      assert(validPhotos(object), 'Invalid photo manifest');
+      for (const photo of Object.values(object.photos)) {
+        for (const [field, limit] of [['file', 90_000], ['thumb', 20_000]]) {
+          assert((await readFile(join(previewSite, photo[field]))).length <= limit, photo[field] + ' exceeds its byte budget');
+        }
+      }
+    } else assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
   }
 }
 

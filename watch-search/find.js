@@ -1,6 +1,7 @@
 import { brandPath, createLookup, display, families, indexMarket, materialOf, stylesOf, titleOf, watchCount, words } from './lookup.js';
 import { loadIndex } from './catalogue.js';
 import { button, link, make, watchCard } from './collection-actions.js';
+import { watchPhoto } from './photos.js';
 import { directoryPath, initialQuery, mountSearch, queryPath, searchCatalogue, searchNotes } from './search-box.js';
 import { ownsKey } from './collection-store.js';
 
@@ -111,11 +112,19 @@ function start() {
     if (showModels) {
       section('Brands', [make('div', undefined, 'watch-grid')]);
       const grid = host.querySelector('.watch-grid');
-      for (const { maker } of result.brands) grid.append(link(maker + ', ' + watchCount(found.filter(record => record.maker === maker).length),
-        directoryPath(current.api, maker), 'watch-tile'));
+      function resultTile(title, maker, family) {
+        const tile = link(title, directoryPath(current.api, maker, family), 'watch-tile');
+        const photo = watchPhoto({ maker, collection: family }, { size: 64, context: data });
+        photo.setAttribute('aria-hidden', 'true');
+        tile.prepend(photo);
+        return tile;
+      }
+      for (const { maker } of result.brands) {
+        grid.append(resultTile(maker + ', ' + watchCount(found.filter(record => record.maker === maker).length), maker));
+      }
       const models = make('div', undefined, 'watch-grid');
       for (const { maker, family, count } of families(found)) {
-        models.append(link(family + ', ' + watchCount(count), directoryPath(current.api, maker, family), 'watch-tile'));
+        models.append(resultTile(family + ', ' + watchCount(count), maker, family));
       }
       section('Models', [models]);
     } else if (found.length) {

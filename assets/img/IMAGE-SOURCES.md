@@ -512,3 +512,33 @@ All card heroes below were converted to 1200x750 webp (16:10, matching .card-med
 - Source image: https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit,w_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m126600-0002 and .../m124060-0001
 - Asset: /assets/img/watches/rolex-sea-dweller-vs-submariner.webp (1080x1080, 114592 bytes, webp)
 - Post: 2026-11-23-rolex-sea-dweller-vs-submariner
+
+<!-- BEGIN MODEL PHOTO CREDITS -->
+
+# Watch photo credits
+
+Only active photos appear in the watch tools. Reduced copies retain the original license.
+
+- **Rolex GMT-Master II** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/gmt-master-ii)
+- **Rolex Submariner** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/submariner)
+- **Rolex Datejust** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/datejust)
+- **Rolex Explorer** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/explorer)
+- **Rolex Cosmograph Daytona** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/cosmograph-daytona)
+- **Rolex Air-King** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/air-king)
+- **Rolex Sea-Dweller** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/sea-dweller)
+- **Rolex Yacht-Master** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/yacht-master)
+- **Rolex Oyster Perpetual** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/oyster-perpetual)
+- **Rolex Deepsea** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/watches/deepsea)
+- **Rolex GMT-Master II** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004)
+- **Rolex Explorer** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/en-us/watches/explorer/m124270-0001)
+- **Tudor Black Bay 58** · Tudor · [Brand copyright, permission pending](https://www.tudorwatch.com/en/pressroom/new-watches/black-bay-58) · hold · checked 2026-12-14. [Source](https://www.tudorwatch.com/en/pressroom/new-watches/black-bay-58)
+- **Hamilton Khaki Field** · Hamilton · [Brand copyright, permission pending](https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html) · hold · checked 2026-12-14. [Source](https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html)
+- **Tissot PRX** · Tissot · [Brand copyright, permission pending](https://www.tissotwatches.com/) · hold · checked 2026-12-14. [Source](https://www.tissotwatches.com/)
+- **Seiko 5 Sports** · Seiko · [Brand copyright, permission pending](https://www.seikowatches.com/) · hold · checked 2026-12-14. [Source](https://www.seikowatches.com/)
+- **Omega Speedmaster** · Omega · [Rights evidence pending](https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001) · hold · checked 2026-12-14. [Source](https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001)
+- **Omega Seamaster** · Omega · [Rights evidence pending](https://www.fratellowatches.com/) · hold · checked 2026-12-14. [Source](https://www.fratellowatches.com/)
+- **Omega Seamaster** · Omega · [Rights evidence pending](https://mrtictoctalk.com/) · hold · checked 2026-12-14. [Source](https://mrtictoctalk.com/)
+- **Rolex GMT-Master II 126710BLRO** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blro-0001)
+- **Rolex Sea-Dweller** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/en-us/watches/sea-dweller/m126600-0002)
+- **Rolex Submariner** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/en-us/watches/submariner/m124060-0001)
+- **Rolex Datejust** · Rolex · [Rolex photos approved by Will](https://www.rolex.com/legal-notice) · ok · checked 2026-12-14. [Source](https://www.rolex.com/en-us/watches/datejust/m126300-0002)

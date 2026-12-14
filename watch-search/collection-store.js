@@ -11,7 +11,7 @@ export const MAX_FILE = 16 * 1024 * 1024;
 const UNIFIED_FORMAT = 'mrtictoctalk.collection';
 const VAULT_FORMAT = 'mrtictoctalk.collector-vault';
 const VAULT_FIELDS = ['id', 'brand', 'model', 'reference', 'purchaseDate', 'purchase', 'valuation', 'estimateDate', 'condition',
-  'boxPapers', 'warrantyDate', 'lastService', 'nextService', 'notes', 'services', 'legacyName', 'legacyExpenses'];
+  'boxPapers', 'warrantyDate', 'lastService', 'nextService', 'notes', 'services', 'legacyName', 'legacyExpenses', 'photo_id', 'matched_by', 'collection', 'specs'];
 export const ERAS = ['modern', 'vintage', 'unknown'];
 export const UNIDENTIFIED = 'Unidentified watch';
 // Text limits match the site's Collector Vault so every Vault record fits.
@@ -19,7 +19,7 @@ const TEXT = { brand: 120, model: 160, reference: 120, condition: 120, box_paper
 const DATES = ['purchase_date', 'last_service', 'next_service'];
 const MONEY = ['purchase', 'estimate'];
 const FIELDS = ['id', 'catalogue_id', 'brand', 'model', 'reference', 'era', 'source', 'added_on',
-  ...DATES, ...MONEY, 'condition', 'box_papers', 'notes', 'vault'];
+  ...DATES, ...MONEY, 'condition', 'box_papers', 'notes', 'vault', 'photo_id', 'matched_by', 'collection', 'specs'];
 const NOT_BACKUP = 'That file is not a My Collection backup, or none of its watches could be read. Nothing was changed.';
 
 const fail = message => { throw new Error(message); };
@@ -78,7 +78,7 @@ export function watch(value) {
     id, catalogue_id: clean(value.catalogue_id, 200, 'catalogue ID') || null, brand, model,
     reference: clean(value.reference, TEXT.reference, 'reference'),
     era: ERAS.includes(value.era) ? value.era : 'unknown', source: value.source === 'catalogue' ? 'catalogue' : 'manual',
-    added_on: day(value.added_on, 'date added')
+    added_on: day(value.added_on, 'date added'), ...Vault.photoFields(value)
   };
   for (const field of DATES) out[field] = day(value[field], field.replace('_', ' '));
   for (const field of MONEY) out[field] = cents(value[field], field);
@@ -96,13 +96,13 @@ export function fromVault(record) {
     id: record.id, brand: record.brand ?? '', model: record.model || record.legacyName || '', reference: record.reference ?? '',
     source: 'manual', purchase_date: record.purchaseDate, purchase: record.purchase, estimate: record.valuation,
     condition: record.condition, box_papers: record.boxPapers, last_service: record.lastService, next_service: record.nextService,
-    notes: record.notes, vault: record
+    notes: record.notes, ...Vault.photoFields(record), vault: record
   });
 }
 
 export function toVault(item) {
   return {
-    ...item.vault, id: item.id, brand: item.brand, model: item.model || UNIDENTIFIED, reference: item.reference,
+    ...item.vault, ...Vault.photoFields(item), id: item.id, brand: item.brand, model: item.model || UNIDENTIFIED, reference: item.reference,
     purchaseDate: item.purchase_date, purchase: item.purchase, valuation: item.estimate, condition: item.condition,
     boxPapers: item.box_papers, lastService: item.last_service, nextService: item.next_service, notes: item.notes,
     services: item.vault?.services ?? [], warrantyDate: item.vault?.warrantyDate ?? '',

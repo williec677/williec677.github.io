@@ -1,0 +1,14 @@
+{%- assign photo_record = include.record -%}
+{%- assign switches = site.data.model_photo_switches -%}
+{%- if photo_record.image and photo_record.credit and switches.active contains photo_record.photo_id -%}
+  {%- unless switches.takedown contains photo_record.photo_id or switches.takedown contains photo_record.brand -%}
+    <figure>
+      <img src="{{ photo_record.image | relative_url }}" loading="lazy" width="144" height="108" alt="{{ photo_record.image_alt | escape }}">
+      <figcaption>{% if photo_record.image_family %}Photo shows the {{ photo_record.image_family | escape }} family. {% endif %}<a href="{{ '/photo-credits/' | relative_url }}#{{ photo_record.photo_id | escape }}">Image: {{ photo_record.credit | escape }}</a></figcaption>
+    </figure>
+  {%- else -%}
+    {% include market-watch-silhouette.html record=photo_record %}
+  {%- endunless -%}
+{%- else -%}
+  {% include market-watch-silhouette.html record=photo_record %}
+{%- endif -%}

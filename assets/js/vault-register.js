@@ -4,7 +4,7 @@
   const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
   const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 2});
   const calendar = new Intl.DateTimeFormat('en-US', {dateStyle: 'medium', timeZone: 'UTC'});
-  const publicPhotos = new Map();
+  let photoData, photoContext, lastFilter, photoTools;
   const label = w => [w.brand, w.model].filter(Boolean).join(' ');
   const norm = value => (value || '').trim().normalize('NFC').toLocaleLowerCase('en-US');
   const dayText = iso => calendar.format(new Date(iso + 'T00:00:00Z'));
@@ -122,38 +122,14 @@
     }, {rootMargin: '240px'});
     observer.observe(byId('register'));
   });
-  function preparePhotos(catalog,base) {
-    for (const row of [...catalog.retail, ...catalog.auctions, ...catalog.editorial]) {
-      if (!row.reference || !row.credit || !/^\/assets\/img\/watches\/[A-Za-z0-9._-]+\.webp$/.test(row.image || '')) continue;
-      const src = local(base,row.image);
-      if (publicPhotos.has(src)) continue;
-      const photo = registerVisible.then(() => fetch(src,{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer'}))
-        .then(response => response.ok ? response.blob() : null)
-        .then(blob => blob ? URL.createObjectURL(blob) : null)
-        .catch(() => null);
-      publicPhotos.set(src,photo);
-    }
-  }
-
-  function thumb(found,base) {
-    const figure = el('figure',null,'vault-photo');
-    const mark = el('img');
-    mark.src = local(base,'/assets/img/brand/logo-mark.png');
-    mark.alt = '';
-    mark.width = 64;
-    mark.height = 64;
-    figure.append(mark);
-    const match = found.find(row => row.image && row.credit && publicPhotos.has(local(base,row.image)));
-    if (match) {
-      publicPhotos.get(local(base,match.image)).then(src => {
-        if (!src) return;
-        mark.src = src;
-        mark.alt = match.brand + ' ' + match.model;
-        figure.append(el('figcaption','Image: ' + match.credit));
-      });
-    }
-    return figure;
-  }
+  registerVisible.then(async () => {
+    photoTools = await import('../../watch-search/photos.js');
+    const { loadPhotos, loadPhotoContext, preparePhotos } = photoTools;
+    photoData = await loadPhotos();
+    preparePhotos(photoData);
+    photoContext = await loadPhotoContext();
+    if (lastFilter?.[0].some(watch => watch.matched_by !== 'none')) filter(...lastFilter);
+  }).catch(() => {});
 
   function research(retail,auctions,editorial,base) {
     const section = details('Verified research');
@@ -193,7 +169,19 @@
     return section;
   }
 
-  function watchCard(w,catalog,base,today) {
+  function silhouette(size, brand, caption) {
+    const frame = el('figure', null, 'watch-photo');
+    const image = el('img');
+    image.width = image.height = size;
+    image.loading = 'lazy';
+    image.alt = '';
+    image.src = '/assets/img/models/silhouette-sport.svg';
+    frame.append(image);
+    if (caption && brand) frame.append(el('figcaption', brand));
+    return frame;
+  }
+
+  function watchCard(w,catalog,base,today,suggestion) {
     const retail = matches(catalog.retail,w), auctions = matches(catalog.auctions,w), editorial = matches(catalog.editorial,w);
     const item = el('li',null,'watch-record');
     item.dataset.id = w.id;
@@ -201,7 +189,11 @@
     const title = el('div');
     title.append(el('h3',label(w)));
     if (w.reference) title.append(el('p','Reference: ' + w.reference));
-    head.append(thumb([...retail,...auctions,...editorial],base),title);
+    const displayWatch = suggestion ? { ...suggestion, matched_by: undefined } : w;
+    const photo = options => photoTools ? photoTools.watchPhoto(displayWatch, {
+      size: 64, privateView: true, data: photoData, context: photoContext, ...options
+    }) : silhouette(options.size || 64, w.brand, options.badge || options.caption);
+    head.append(photo({ badge: true }), title);
     const change = entered(w.purchase) && entered(w.valuation) ? cash(w.valuation - w.purchase) : 'Not available';
     const service = status(w.nextService,today);
     item.append(head, desktopFigures([
@@ -209,7 +201,20 @@
       ['Recorded service costs',w.services.length ? cash(costs(w)) : 'Not entered'],
       ['Estimated gain or loss',change], ['Service reminder',service.text]
     ]));
+    if (suggestion) {
+      item.suggestedWatch = { record: suggestion, photos: photoData };
+      const prompt = el('div', null, 'vault-photo-prompt');
+      prompt.append(el('p', 'Is this your watch? ' + [suggestion.maker, suggestion.collection, suggestion.reference].join(' ')));
+      for (const [name, text] of [['match-yes', "Yes, that's mine"], ['match-no', 'No']]) {
+        const button = el('button', text);
+        button.type = 'button';
+        button.dataset.action = name;
+        prompt.append(button);
+      }
+      item.append(prompt);
+    }
     const more = details('Watch details');
+    more.append(photo({ size: 128, caption: true }));
     const rows = [];
     for (const [name,value] of [['Purchase date',w.purchaseDate],['Date of estimate',w.estimateDate],
       ['Warranty expiration',w.warrantyDate],['Last service',w.lastService],['Next planned service',w.nextService]]) {
@@ -246,6 +251,7 @@
   }
 
   function filter(watches,catalog,base) {
+    lastFilter = [watches, catalog, base];
     const query = norm(byId('watch-query').value);
     const brand = byId('brand-filter').value;
     const from = byId('purchase-from').value, through = byId('purchase-to').value;
@@ -259,7 +265,9 @@
       if ((!Number.isNaN(min) || !Number.isNaN(max)) && (!entered(w.valuation) || w.valuation < Math.round(min*100) || w.valuation > Math.round(max*100))) return false;
       return !service || status(w.nextService,today).key === service;
     });
+    found.reverse();
     found.sort((a,b) => {
+      if (sort === 'recent') return (b.added_on || '').localeCompare(a.added_on || '');
       if (sort === 'purchaseDate') return b.purchaseDate.localeCompare(a.purchaseDate) || byName(a,b);
       if (sort === 'valuation') return (b.valuation ?? -1) - (a.valuation ?? -1) || byName(a,b);
       return byName(a,b);
@@ -268,11 +276,15 @@
     byId('register-count').textContent = watches.length ? (found.length ?
       'Showing ' + found.length + ' of ' + watches.length + (watches.length === 1 ? ' watch.' : ' watches.') :
       'No watches match these filters. Reset filters to see your collection.') : '';
-    byId('watch-list').replaceChildren(...found.map(w => watchCard(w,catalog,base,today)));
+    let prompts = 0;
+    byId('watch-list').replaceChildren(...found.map(w => {
+      const suggestion = prompts < 3 && !w.photo_id && !w.matched_by && photoTools?.matchWatch(w, photoContext);
+      if (suggestion) prompts++;
+      return watchCard(w,catalog,base,today,suggestion);
+    }));
   }
 
   function render(watches,catalog,base) {
-    preparePhotos(catalog,base);
     summary(watches);
     care(watches,dayNumber());
     const brands = new Map();

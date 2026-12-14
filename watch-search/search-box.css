@@ -83,3 +83,13 @@
 #market-watches .find-card dd { margin-block-end: .35rem; }
 .site-header .nav-wrap > summary { display: flex; align-items: center; min-width: 48px; min-height: 48px; }
 .site-header :is(.nav-desktop,.nav-mobile) a { display: flex; align-items: center; min-height: 48px; }
+.watch-photo { margin: 0; max-width: 100%; }
+.watch-photo img, .watch-tile img, .directory-row > img, .directory-photo img {
+  display: block; object-fit: contain; max-width: 100%; background: #eee8dc; border-radius: .3rem;
+}
+.watch-photo figcaption, .directory-photo figcaption { font-size: .85rem; overflow-wrap: anywhere; }
+.watch-card-photo { display: flex; align-items: center; gap: .8rem; }
+.watch-card-photo > figure { flex: 0 0 96px; }
+.watch-option-row [role=option]:has(.watch-photo) { flex-direction: row; align-items: center; justify-content: start; gap: .55rem; }
+.watch-option-row .watch-photo { flex: 0 0 56px; }
+.watch-option-row [role=option] small { display: block; color: #4a4d50; }

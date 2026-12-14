@@ -1,5 +1,6 @@
 import { has, longDate, openCollection, ownsKey } from './collection-store.js';
 import { display, titleOf } from './lookup.js';
+import { loadPhotos, photoFor, watchPhoto } from './photos.js';
 
 export const make = (tag, text, className) => {
   const element = document.createElement(tag);
@@ -22,10 +23,30 @@ export function link(label, href, className) {
 }
 
 const store = openCollection();
-export const itemOf = record => ({
-  catalogue_id: record.id, brand: record.maker, model: record.model || record.collection,
-  reference: record.reference, era: 'modern', source: 'catalogue'
-});
+
+const counter = () => document.getElementById('mine');
+export function setCount(state) {
+  const mine = counter();
+  if (!mine) return;
+  try {
+    state ??= store.load();
+    mine.textContent = state.error ? 'My Collection' : 'My Collection (' + state.watches.length + ')';
+  } catch { mine.textContent = 'My Collection'; }
+}
+
+export function itemOf(record, photos) {
+  const photo = photoFor(record, photos);
+  const specs = Object.fromEntries(Object.entries({
+    dial: record.dial, bezel: record.bezel, bracelet: record.bracelet,
+    size: record.case_size_mm ? record.case_size_mm + ' mm' : '', metal: record.metal
+  }).filter(([, value]) => value).map(([key, value]) => [key, display(value)]));
+  return {
+    ...(record.id ? { catalogue_id: record.id, source: 'catalogue' } : { source: 'manual' }),
+    brand: record.maker, model: record.model || record.collection, reference: record.reference,
+    era: record.id ? 'modern' : 'unknown', collection: record.collection, specs, matched_by: 'catalogue',
+    ...(photo.matched ? { photo_id: photo.matched } : {})
+  };
+}
 
 const use = (name, ...args) => import('./collection.js').then(module => module[name](...args));
 
@@ -47,9 +68,10 @@ export function collectionActions(host, record, { short = false, onSave } = {}) 
   const add = button(short ? 'Add' : 'Add to My Collection', async () => {
     add.disabled = true;
     try {
+      const photos = await loadPhotos().catch(() => undefined);
       const snapshot = store.load();
       if (snapshot.error) throw new Error(snapshot.error);
-      const state = has(snapshot, item.catalogue_id) ? snapshot : await store.add(item, snapshot.revision);
+      const state = has(snapshot, item.catalogue_id) ? snapshot : await store.add(itemOf(record, photos), snapshot.revision);
       onSave?.(record);
       document.dispatchEvent(new Event('collectionchange', { detail: state }));
       feedback.textContent = 'Saved to My Collection.';
@@ -104,7 +126,9 @@ if (typeof document !== 'undefined') {
 
 export function watchCard(record, options = {}) {
   const card = make('li', undefined, 'find-card');
-  card.append(make('h3', titleOf(record)));
+  const heading = make('div', undefined, 'watch-card-photo');
+  heading.append(watchPhoto(record, { size: 96, badge: true }), make('h3', titleOf(record)));
+  card.append(heading);
   if (options.nickname) card.append(make('p', options.nickname.nickname + '. Fan nickname, not an official name.', 'watch-nickname'));
   const facts = make('dl');
   for (const [label, value] of [['Collection', record.collection], ['Model', record.model], ['Reference number', record.reference],

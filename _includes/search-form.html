@@ -1,6 +1,6 @@
 <div class="watch-lookup{% if include.sticky %} watch-sticky{% endif %}" data-watch-search="{{ include.mode | default: 'header' }}"{% if include.status %} data-search-status="{{ include.status }}"{% endif %}>
-  <label class="visually-hidden" for="{{ include.input_id }}">Try Rolex, Submariner or 126610LN</label>
-  <input id="{{ include.input_id }}" type="search" placeholder="Try Rolex, Submariner or 126610LN" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ include.input_id }}-options">
+  <label class="visually-hidden" for="{{ include.input_id }}"> {{- include.label | default: 'Try Rolex, Submariner or 126610LN' -}}</label>
+  <input id="{{ include.input_id }}" type="search" placeholder="{{ include.placeholder | default: 'Try Rolex, Submariner or 126610LN' }}" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ include.input_id }}-options">
   <div class="watch-suggestions" hidden>
     <div id="{{ include.input_id }}-options" role="listbox" aria-label="Search results"></div>
     <div data-search-tools></div>

@@ -1,11 +1,14 @@
 // Builds the public Find a Watch page at /watch-search/ from verified records only.
 // It refuses to build, rather than skipping, if anything unverified, internal or price-like would reach the output.
 // Usage: node _catalogue_preview/public-build.mjs [output folder, default ../watch-search]
+import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { assertNoPrice, hasPriceText, PUBLIC_FIELDS, publicRecord, readVerifiedFile } from './verified.mjs';
+
+import { validPhotos } from '../watch-search/photos.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const PUBLIC_DIR = join(here, '..', 'watch-search');
@@ -87,7 +90,7 @@ export function plan(files) {
 
 export const PUBLIC_UI = [
   'catalogue.js', 'collection-actions.js', 'find.css', 'find.js', 'index.html',
-  'lookup.js', 'lookup/nicknames.json', 'lookup/styles.json', 'search-box.css', 'search-box.js'
+  'data/photos.json', 'photos.js', 'lookup.js', 'lookup/nicknames.json', 'lookup/styles.json', 'search-box.css', 'search-box.js'
 ];
 
 const MODEL_SHIM = "// The public page needs only this one helper from the search code.\nexport const modelLabel = record => record.model ?? record.collection ?? '';\n";
@@ -126,13 +129,14 @@ export async function build(output = PUBLIC_DIR, files) {
     if (path.startsWith('data/') && path.endsWith('.json')) {
       const object = JSON.parse(text);
       assertNoPrice(object, path);
-      if (path !== 'data/index.json') assertPublicRecords(object, allowed);
+      if (path === 'data/photos.json') assert(validPhotos(object), 'Invalid photo manifest');
+      else if (path !== 'data/index.json') assertPublicRecords(object, allowed);
     }
   }
   await rm(join(output, 'data'), { recursive: true, force: true });
   await mkdir(join(output, 'data'), { recursive: true });
   for (const [path, data] of written) {
-    if (resolve(output) === PUBLIC_DIR && PUBLIC_UI.includes(path)) continue;
+    if (resolve(output) === PUBLIC_DIR && PUBLIC_UI.includes(path) && path !== 'data/photos.json') continue;
     await mkdir(dirname(join(output, path)), { recursive: true });
     await writeFile(join(output, path), data);
   }

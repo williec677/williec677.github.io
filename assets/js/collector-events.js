@@ -42,7 +42,14 @@
     confirmed.add(form);
     window.collectorEvent('newsletter_signup', {source_page:page, form_id:'10249343', placement:'newsletter'});
   }
-  const kit = document.getElementById('vault-newsletter');
+  let kit;
+  const disclosure = document.getElementById('vault-newsletter-disclosure');
+  disclosure?.addEventListener('toggle', () => {
+    if (!disclosure.open || kit) return;
+    const template = disclosure.querySelector('template');
+    kit = template.content.firstElementChild.cloneNode(true);
+    disclosure.append(kit);
+  });
   window.addEventListener('message', e => {
     if (e.origin !== 'null') return;
     if (frame && e.source === frame.contentWindow && e.data === 'mtt:metrics:ready') {

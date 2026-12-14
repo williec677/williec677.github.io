@@ -34,10 +34,10 @@ searchable: true
     <details><summary>How totals are calculated</summary><p>Purchase and estimate totals use recorded amounts. Gain and loss use only watches with both figures. Percentage change divides that difference by their combined purchase cost. A zero purchase total has no percentage return. Service bills and older undated expenses are shown separately.</p></details>
   </section>
   <section class="product-section" id="manage"><h2 id="vault-add-title" tabindex="-1">Add your first watch</h2>
-    {% include search-form.html input_id="vault-query" mode="vault" sticky=true status="vault-lookup-status" %}
+    {% include search-form.html input_id="vault-query" mode="vault" sticky=true status="vault-lookup-status" label="Add a watch" placeholder="Type a brand, model, nickname or number" %}
     <p id="vault-lookup-status" class="visually-hidden" role="status"></p>
-    <p>Your model number is on your warranty card or papers.</p>
-    <button type="button" id="vault-manual" class="watch-chip">Not in the list? Enter it yourself</button>
+    <div id="vault-easy-panel"></div>
+    <button type="button" id="vault-manual" aria-controls="watch-entry" aria-expanded="false" class="watch-chip">Not in the list? Enter it yourself</button>
     <form id="watch-entry" class="entry-panel" hidden autocomplete="off">
       <h3 id="entry-title">Add a watch</h3>
       <div class="field-grid">
@@ -68,7 +68,7 @@ searchable: true
       <label>Purchased from<input type="date" id="purchase-from"></label><label>Purchased through<input type="date" id="purchase-to"></label>
       <label>Minimum estimate (USD)<input type="number" min="0" step=".01" id="estimate-min"></label><label>Maximum estimate (USD)<input type="number" min="0" step=".01" id="estimate-max"></label>
       <label>Service status<select id="status-filter"><option value="">Any status</option><option value="overdue">Overdue</option><option value="soon">Due within 30 days</option><option value="later">Due in 31 to 90 days</option><option value="future">More than 90 days away</option><option value="unset">No date entered</option></select></label>
-      <label>Sort by<select id="watch-sort"><option value="brand">Brand and model</option><option value="purchaseDate">Newest purchase</option><option value="valuation">Highest estimate</option></select></label>
+      <label>Sort by<select id="watch-sort"><option value="recent">Recently added</option><option value="brand">Brand and model</option><option value="purchaseDate">Newest purchase</option><option value="valuation">Highest estimate</option></select></label>
       <button type="button" id="reset-filters">Reset filters</button>
     </div>
     <p id="register-empty">Your collection starts with one watch. Add your first timepiece to begin recording its ownership journey.</p>

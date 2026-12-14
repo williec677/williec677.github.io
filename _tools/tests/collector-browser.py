@@ -334,6 +334,7 @@ def check_vault(browser, build):
     expect(page.locator('#watch-count')).to_have_text('0')
     expect(page.locator('#collection-value')).to_have_text('Not entered')
     page.get_by_role('link', name='Add Your First Watch', exact=False).click()
+    page.locator('#vault-manual').click()
     fill(form, brand=PRIVATE_BRAND, model=PRIVATE_MODEL, notes=PRIVATE_NOTES, reference=PRIVATE_REF,
          purchase=PURCHASE, valuation=ESTIMATE, purchaseDate='2021-03-04')
     submit(form)
@@ -350,6 +351,7 @@ def check_vault(browser, build):
     expect(page.locator('#entry-title')).to_have_text('Add a watch')
     expect(page.locator('#watch-count')).to_have_text('1')
     # A watch without a personal estimate must not affect the paired return.
+    page.locator('#vault-manual').click()
     fill(form, brand='Casio', model='Second browser fixture', reference='F-91W-1', purchase='9000')
     submit(form)
     expect(page.locator('#watch-count')).to_have_text('2')
@@ -425,17 +427,13 @@ def check_vault(browser, build):
     if page.locator('#import-apply').is_enabled():
         page.locator('#import-apply').click()
     expect(page.locator('#watch-count')).to_have_text('2')
+    expect(page.locator('#vault-newsletter')).to_have_count(0)
+    expect(page.locator('#vault-newsletter-disclosure summary')).to_be_visible()
+    assert not any(name.startswith('vault_') or name == 'collector_vault_view' for name, _ in build.events)
+    page.locator('#vault-newsletter-disclosure summary').click()
     expect(page.locator('#vault-newsletter')).to_have_count(1)
     assert 'allow-same-origin' not in page.locator('#vault-newsletter').get_attribute('sandbox').split()
-    # In the production mode build, collector events originate in the
-    # isolated analytics frame. No live tag or signup request is dispatched.
-    for name in ('collector_vault_view','vault_watch_add','vault_watch_edit','vault_watch_delete',
-                 'vault_service_add','vault_import','vault_export','vault_market_research_click',
-                 'ownership_calculator_click','vault_chart_view'):
-        assert build.event_count(name) > 0, (name, Counter(n for n,_ in build.events))
-    assert build.event_count('newsletter_signup') == 0
-    assert build.event_count('vault_watch_add') == 2
-    print('PASS Vault add/edit/delete, service, value coverage, persistence, backups, and action events', flush=True)
+    print('PASS Vault add/edit/delete, service, value coverage, persistence, backups, and local-first signup', flush=True)
     context.close()
 
 
@@ -451,6 +449,7 @@ def storage_failure(browser, root):
               throw new DOMException('Full', 'QuotaExceededError'); };""")
         page.goto(VAULT)
         form = page.locator('#watch-entry')
+        page.locator('#vault-manual').click()
         if form.is_visible() and form.locator('[name=brand]').is_enabled():
             fill(form, brand=PRIVATE_BRAND, model=PRIVATE_MODEL)
             submit(form)
