@@ -1,3 +1,7 @@
+import { button, make, watchCard } from '../../watch-search/collection-actions.js';
+import { indexMarket, normalize, stylesOf, watchCount, words } from '../../watch-search/lookup.js';
+import { mountSearch, searchNotes } from '../../watch-search/search-box.js';
+
 (() => {
   'use strict';
   const form = document.getElementById('market-controls');
@@ -13,28 +17,28 @@
       catalog.set(row.id, {...row, type, filterType});
     }
   }
-  const normalize = value => String(value ?? '').toLowerCase().normalize('NFD')
-    .replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  // The published SRPD buyer's guide documents 5KX as the SRPD family nickname.
-  const nicknames = new Map([
-    ['retail-seiko-srpd51', '5kx'],
-    ['editorial-seiko-5-sports-srpd', '5kx']
-  ]);
   const groups = [...document.querySelectorAll('[data-market-group]')];
-  const records = [...document.querySelectorAll('details.data-record')].map(node => {
-    const record = catalog.get(node.dataset.recordId);
-    const reference = normalize(record.reference).replaceAll(' ', '');
-    const index = normalize([
-      record.brand, record.model, record.reference, reference, record.category,
-      nicknames.get(record.id), node.textContent
-    ].join(' '));
-    return {node, record, index, year: node.dataset.year};
-  });
+  const records = [...document.querySelectorAll('details.data-record')].map(node => ({
+    node, record: catalog.get(node.dataset.recordId), year: node.dataset.year
+  }));
+  // Preserve the term documented in the existing Seiko buyer's guide.
+  const aliasIds = new Set(['retail-seiko-srpd51', 'editorial-seiko-5-sports-srpd']);
+  const findMarket = indexMarket([...catalog.values()].map(row => ({ ...row, searchAlias: aliasIds.has(row.id) ? '5kx' : '' })));
   const filters = {};
-  for (const key of ['brand', 'category', 'price', 'type', 'year', 'sort']) {
+  for (const key of ['category', 'price', 'type', 'year', 'sort']) {
     filters[key] = form.querySelector('#market-' + key);
   }
-  const search = document.getElementById('market-search');
+  let current;
+  let brand = '';
+  const chips = document.querySelector('#market-brands .watch-grid');
+  const watchSection = document.getElementById('market-watches');
+  const empty = document.getElementById('market-empty');
+  const clear = form.querySelector('[type=reset]');
+  const box = mountSearch(document.querySelector('[data-watch-search="market"]'), {
+    expandBrands: true,
+    onResult(value) { current = value; apply(); },
+    onSubmit() { watchSection.scrollIntoView({ block: 'nearest' }); }
+  });
   const sortText = new Intl.Collator('en', {sensitivity: 'base', numeric: true});
   const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2});
   const bands = [
@@ -55,7 +59,6 @@
     for (const [value, label] of entries) select.add(new Option(label, value));
     select.closest('label').hidden = !entries.length;
   }
-  options('brand', available('brand').map(value => [value, value]));
   options('category', available('category').map(value => [value, value]));
   options('type', Object.entries(typeNames).filter(([key]) => records.some(row => row.record.filterType === key)));
   options('price', bands.filter(band => records.some(row => inBand(row.record.price, band))));
@@ -87,45 +90,68 @@
     }
   }
   function apply() {
-    const query = normalize(search.value);
-    const terms = query.split(/\s+/).filter(Boolean);
+    const query = current?.text ?? '';
+    const hitIds = new Set(query ? findMarket(current.result.corrections.length ? current.result.terms : words(query)).map(record => record.id) : []);
     const band = bands.find(entry => entry[0] === filters.price.value);
+    const brandCounts = new Map();
+    const addBrand = name => { if (name) brandCounts.set(name, (brandCounts.get(name) ?? 0) + 1); };
     let count = 0;
-    for (const {node, record, year, index} of records) {
-      const visible = terms.every(term => index.includes(term)) &&
+    for (const {node, record, year} of records) {
+      const eligible = (!query || hitIds.has(record.id)) &&
         (!filters.type.value || record.filterType === filters.type.value) &&
-        (!filters.brand.value || record.brand === filters.brand.value) &&
         (!filters.year.value || year === filters.year.value) &&
         (!filters.category.value || record.category === filters.category.value) &&
         (!band || inBand(record.price, band));
+      if (eligible) addBrand(record.brand);
+      const visible = eligible && (!brand || record.brand === brand);
       node.hidden = !visible;
       if (visible) count++;
     }
-    const filtering = query || ['type','brand','year','category','price'].some(key => filters[key].value);
-    for (const group of groups) {
-      group.hidden = Boolean(filtering && !group.querySelector('details.data-record:not([hidden])'));
+    const filtering = Boolean(brand || ['type', 'year', 'category', 'price'].some(key => filters[key].value));
+    for (const group of groups) group.hidden = Boolean((query || filtering) && !group.querySelector('details.data-record:not([hidden])'));
+
+    const catalogueHits = (current?.result.watches ?? []).filter(record => !filters.category.value ||
+      stylesOf(record, current.data.styles).some(style => normalize(style) === normalize(filters.category.value)));
+    for (const record of catalogueHits) addBrand(record.maker);
+    const watches = catalogueHits.filter(record => !brand || record.maker === brand);
+    const brandChoices = [...brandCounts].sort(([a], [b]) => sortText.compare(a, b));
+    const focused = document.activeElement?.dataset.marketBrand;
+    const toggles = [['', [...brandCounts.values()].reduce((a, b) => a + b, 0)], ...brandChoices].filter(([, total]) => total);
+    chips.replaceChildren(...toggles.map(([name, total]) => {
+      const chip = button((name || 'All') + ' (' + total + ')', () => { brand = name; apply(); }, 'watch-chip');
+      chip.dataset.marketBrand = name;
+      chip.setAttribute('aria-pressed', String(brand === name));
+      return chip;
+    }));
+    if (focused !== undefined) [...chips.children].find(chip => chip.dataset.marketBrand === focused)?.focus();
+    clear.hidden = !filtering;
+    watchSection.hidden = !watches.length;
+    const list = watchSection.querySelector('ul');
+    watchSection.querySelector('[data-market-more]')?.remove();
+    let offset = 12;
+    const cards = records => records.map(record => watchCard(record, { nickname: current.result.nickname }));
+    list.replaceChildren(...cards(watches.slice(0, offset)));
+    if (watches.length > offset) {
+      const more = button('Show more watches', () => {
+        list.append(...cards(watches.slice(offset, offset + 12)));
+        offset += 12;
+        if (offset >= watches.length) more.hidden = true;
+      }, 'watch-chip');
+      more.dataset.marketMore = '';
+      watchSection.append(more);
     }
-    document.getElementById('market-count').textContent = count + (count === 1 ? ' verified record' : ' verified records');
-    document.getElementById('market-empty').hidden = count > 0;
+    document.getElementById('market-count').textContent =
+      (query ? watchCount(watches.length) + ' and ' : '') + count + (count === 1 ? ' verified record' : ' verified records');
+    empty.replaceChildren();
+    if (current) empty.append(searchNotes(current.api, current.result, query, current.data.index.brands, {
+      correct: () => box.run({ autocorrect: false, suggest: false }), empty: !count && !watches.length && !filtering
+    }));
+    if (filtering && !count && !watches.length) empty.append(make('p', 'No records match these filters.'));
+    empty.hidden = !empty.childNodes.length;
     return count;
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    apply();
-  });
-  let searchTimer;
-  let measuredQuery = '';
-  search.addEventListener('input', () => {
-    const count = apply();
-    clearTimeout(searchTimer);
-    const query = normalize(search.value);
-    if (measuredQuery === query) return;
-    searchTimer = setTimeout(() => {
-      measuredQuery = query;
-      if (query) announce('market_search', {search_category: 'market_directory', results_count: count});
-    }, 300);
-  });
+  form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('change', event => {
     const select = event.target;
     if (select.tagName !== 'SELECT') return;
@@ -135,8 +161,7 @@
   });
   form.addEventListener('reset', event => {
     event.preventDefault();
-    search.value = measuredQuery = '';
-    clearTimeout(searchTimer);
+    brand = '';
     for (const [key, select] of Object.entries(filters)) select.value = key === 'sort' ? 'brand' : '';
     sortGroups();
     announce('market_filter', {filter_type: 'reset', filter_value: 'all', results_count: apply()});
@@ -178,6 +203,10 @@
   sortGroups();
   apply();
   form.hidden = false;
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.data-record')) { target.open = true; target.scrollIntoView(); }
+  }
   window.CollectorCharts.market(document.getElementById('market-history'), data, (reference, observationCount) => {
     announce('market_chart_interaction', {reference, observation_count: observationCount});
   });

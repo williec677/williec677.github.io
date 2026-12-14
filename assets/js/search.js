@@ -4,18 +4,18 @@
   var status = document.getElementById("search-status");
   if (!items.length) return;
 
-  function currentQuery() {
-    if (input && input.value) return input.value.trim();
+  function initialQuery() {
     try {
-      return new URLSearchParams(window.location.search).get("q") || "";
+      return new URLSearchParams(window.location.hash.slice(1)).get("q") ||
+        new URLSearchParams(window.location.search).get("q") || "";
     } catch (e) {
       return "";
     }
   }
 
   function apply() {
-    var q = currentQuery().toLowerCase();
-    if (input && !input.value && q) input.value = q;
+    var raw = input ? input.value.trim() : initialQuery();
+    var q = raw.toLowerCase();
     var shown = 0;
     for (var i = 0; i < items.length; i++) {
       var hay = (items[i].getAttribute("data-search") || "").toLowerCase();
@@ -31,6 +31,7 @@
   }
 
   if (input) {
+    input.value = initialQuery();
     input.addEventListener("input", apply);
   }
   apply();

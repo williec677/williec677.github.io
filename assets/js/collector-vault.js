@@ -1,3 +1,5 @@
+import { loadIndex } from '../../watch-search/catalogue.js';
+import { mountSearch } from '../../watch-search/search-box.js';
 import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
 
 (() => {
@@ -17,12 +19,45 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   const importFile = byId('import-file');
   const originalLimits = new Map([...form.querySelectorAll('[maxlength]')].map(field => [field, field.maxLength]));
   let snapshot, editing, editRevision, editValues, serviceRevision, busy = false, importing = false;
+  let selectedRecord;
+  let knownBrands = [];
+  let brandsRequest;
+  function loadBrands() {
+    brandsRequest ??= loadIndex().then(index => {
+      knownBrands = index.brands.map(entry => entry.name).sort();
+      byId('vault-brands').replaceChildren(...knownBrands.map(name => new Option(name, name)));
+    }).catch(() => { brandsRequest = undefined; });
+    return brandsRequest;
+  }
+  const canonicalBrand = value => knownBrands.find(name => name.toLowerCase() === value.trim().toLowerCase()) ?? value;
+  const brandField = form.elements.brand;
+  brandField.addEventListener('focus', loadBrands);
+  brandField.addEventListener('blur', () => {
+    if (!editing || brandField.value !== editValues?.brand) brandField.value = canonicalBrand(brandField.value);
+  });
+  const search = mountSearch(document.querySelector('[data-watch-search="vault"]'), {
+    pick(record) {
+      reset();
+      selectedRecord = record;
+      form.elements.brand.value = record.maker;
+      form.elements.model.value = record.model || record.collection;
+      form.elements.reference.value = record.reference;
+      form.elements.reference.focus();
+    },
+    manual() { brandField.focus(); }
+  });
+  byId('vault-manual').addEventListener('click', () => brandField.focus());
+  document.querySelector('.vault-float').addEventListener('click', () => {
+    reset();
+    search.input.focus({ preventScroll: true });
+  });
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
   const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(toVault) });
 
   function render() {
     VaultRegister.render(snapshot.watches, catalog, vault.dataset.base);
+    byId('vault-add-title').textContent = snapshot.watches.length ? 'Add a watch' : 'Add your first watch';
     CollectorCharts.vault(byId('vault-charts'), snapshot.watches);
     const select = service.elements.watchId;
     const previous = select.value;
@@ -49,7 +84,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     }
   }
   function reset() {
-    editing = null;
+    editing = selectedRecord = null;
     editRevision = editValues = null;
     form.reset();
     for (const [field, limit] of originalLimits) field.maxLength = limit;
@@ -78,10 +113,19 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   function saveWatch(watch, revision) {
     const original = snapshot.shared.find(item => item.id === watch.id);
     const edited = vaultEdit(watch, original);
+    if (!original && selectedRecord && watch.brand === selectedRecord.maker &&
+      watch.model === (selectedRecord.model || selectedRecord.collection) && watch.reference === selectedRecord.reference) {
+      Object.assign(edited, { catalogue_id: selectedRecord.id, source: 'catalogue' });
+    }
     return watch.id ? db.update(edited, revision) : db.add(edited, revision);
   }
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    const brand = brandField.value;
+    const originalEdit = editing;
+    await loadBrands();
+    if (brandField.value !== brand || editing !== originalEdit) return;
+    if (!editing || brand !== editValues?.brand) brandField.value = canonicalBrand(brand);
     const watch = {...editing};
     for (const key of textFields) {
       const value = form.elements[key].value;
@@ -219,6 +263,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     }
   });
   byId('vault-charts').addEventListener('vaultchartview', e => track('vault_chart_view', {chart_type:e.detail.chart_type}));
+  document.addEventListener('collectionchange', reload);
   reload();
   if (snapshot) track('collector_vault_view', {page_type:'collector_vault'});
 })();

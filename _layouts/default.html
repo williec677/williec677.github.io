@@ -1,31 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171C20">
-  {% seo title=false %}
-  {%- comment -%} Title tag: seo_title, else title, else site title. The " | MrTicTocTalk" suffix is added only when the whole tag stays under 60 characters. {%- endcomment -%}
-  {%- assign title_base = page.seo_title | default: page.title | default: site.title -%}
-  {%- assign title_full = title_base | append: " | MrTicTocTalk" -%}
-  {%- if page.url == "/" or title_base contains "MrTicTocTalk" or title_full.size >= 60 -%}{%- assign title_full = title_base -%}{%- endif %}
-  <title>{{ title_full | escape }}</title>
-  {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% elsif page.noindex %}<meta name="robots" content="noindex">{% endif %}
-  {% feed_meta %}
-  {% include head-icons.html %}
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% unless page.private_tool %}{% include adsense-head.html %}{% include analytics.html %}{% endunless %}
-  {% if page.body_class == "vault" or page.body_class == "market" %}
-    {% include collector-head.html %}
-  {% elsif page.body_class == "vault-commercial" %}
-    <link rel="stylesheet" href="{{ '/assets/css/collector-products.css' | relative_url }}">
-  {% endif %}
-  {% if page.private_tool or page.body_class == "market" %}
-    <script defer src="{{ '/assets/js/collector-events.js' | relative_url }}"></script>
-  {% endif %}
-  {% include org-jsonld.html %}
-  {% include product-review-jsonld.html %}
-</head>
 {%- assign body_class = page.body_class | default: page.layout -%}
 {%- assign nav_reviews = false -%}
 {%- assign nav_guides = false -%}
@@ -39,68 +11,55 @@
 {%- if page.url == "/strap-finder/" or page.layout == "strap-model" -%}{%- assign nav_strap = true -%}{%- endif -%}
 {%- if page.url contains "/tools/" or page.url == "/lug-width/" or page.url contains "/lug-width/" or page.url == "/available-now/" or page.url contains "/available-now/" or page.url == "/service-costs/" or page.url contains "/service-costs/" -%}{%- assign nav_tools = true -%}{%- endif -%}
 {%- if page.url == "/about/" -%}{%- assign nav_about = true -%}{%- endif %}
+{%- assign nav_market = false -%}
+{%- assign nav_find = false -%}
+{%- assign nav_vault = false -%}
+{%- assign site_tracking = true -%}
+{%- if page.url == "/market-intelligence/" -%}{%- assign nav_market = true -%}{%- endif -%}
+{%- if page.url == "/watch-search/" -%}{%- assign nav_find = true -%}{%- endif -%}
+{%- if page.url == "/collector-vault/" -%}{%- assign nav_vault = true -%}{%- endif -%}
+{%- if page.private_tool or page.url == "/search/" -%}{%- assign site_tracking = false -%}{%- endif -%}
+{%- comment -%} Cache the shared head, navigation and footer by their rendering inputs. Each page still renders its own SEO and content. {%- endcomment -%}
+{%- capture site_chrome -%}
+  {% include_cached site-chrome.html reviews=nav_reviews guides=nav_guides news=nav_news market=nav_market find=nav_find strap=nav_strap tools=nav_tools about=nav_about vault=nav_vault tracking=site_tracking private_tool=page.private_tool %}
+{%- endcapture -%}
+{%- assign site_chrome = site_chrome | split: '<!-- site chrome boundary -->' -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171C20">
+  <meta name="referrer" content="strict-origin">
+  {% seo title=false %}
+  {%- comment -%} Title tag: seo_title, else title, else site title. The " | MrTicTocTalk" suffix is added only when the whole tag stays under 60 characters. {%- endcomment -%}
+  {%- assign title_base = page.seo_title | default: page.title | default: site.title -%}
+  {%- assign title_full = title_base | append: " | MrTicTocTalk" -%}
+  {%- if page.url == "/" or title_base contains "MrTicTocTalk" or title_full.size >= 60 -%}{%- assign title_full = title_base -%}{%- endif %}
+  <title>{{ title_full | escape }}</title>
+  {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% elsif page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% feed_meta %}
+  {{ site_chrome[0] }}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/watch-search/search-box.css' | relative_url }}">
+  <script type="module" src="{{ '/watch-search/search-box.js' | relative_url }}"></script>
+  {% if page.body_class == "vault" or page.body_class == "market" %}
+    {% include collector-head.html %}
+  {% elsif page.body_class == "vault-commercial" %}
+    <link rel="stylesheet" href="{{ '/assets/css/collector-products.css' | relative_url }}">
+  {% endif %}
+  {% if page.private_tool or page.body_class == "market" %}
+    <script defer src="{{ '/assets/js/collector-events.js' | relative_url }}"></script>
+  {% endif %}
+  {% if page.product_review %}{% include product-review-jsonld.html %}{% endif %}
+</head>
 <body class="page-{{ body_class }}"{% if page.private_tool %} data-private-tool{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">
-        <img class="brand-logo" src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="44" height="44">
-        <span class="brand-text">MrTicTocTalk</span>
-      </a>
-      <nav class="nav nav-desktop" aria-label="Main">
-        {% include primary-nav.html %}
-      </nav>
-      <div class="header-tools">
-        <a class="header-search" href="{{ '/search/' | relative_url }}">Search</a>
-        <a class="vault-link" href="{{ '/collector-vault/' | relative_url }}"{% if page.url == "/collector-vault/" %} aria-current="page"{% endif %}>Collector Vault</a>
-      </div>
-      <details class="nav-wrap">
-        <summary class="nav-toggle">Menu</summary>
-        <nav class="nav nav-mobile" aria-label="Main mobile">
-          {% include primary-nav.html %}
-          <a href="{{ '/collector-vault/' | relative_url }}"{% if page.url == "/collector-vault/" %} aria-current="page"{% endif %}>Collector Vault</a>
-          <a href="{{ '/strap-finder/' | relative_url }}"{% if nav_strap %} aria-current="page"{% endif %}>Strap Finder</a>
-          <a href="{{ '/about/' | relative_url }}"{% if nav_about %} aria-current="page"{% endif %}>About</a>
-          <a href="{{ '/search/' | relative_url }}">Search</a>
-        </nav>
-      </details>
-    </div>
-  </header>
+  {{ site_chrome[1] }}
   <main id="main" class="wrap">
     {{ content }}
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      {% unless page.private_tool %}{% include ad.html slot=site.adsense.slot_footer %}{% endunless %}
-      <a class="footer-brand" href="{{ '/' | relative_url }}">
-        <img src="{{ '/assets/img/brand/logo-mark.png' | relative_url }}" alt="MrTicTocTalk logo" width="40" height="40">
-        <span>MrTicTocTalk <em>Journal</em></span>
-      </a>
-      <p class="footer-tag">{{ site.tagline }}</p>
-      <p class="footer-links">
-        <a href="{{ '/collector-vault/' | relative_url }}">Collector Vault</a>
-        <a href="{{ '/market-intelligence/' | relative_url }}">Market Intelligence</a>
-        <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
-        <a href="{{ '/guides/' | relative_url }}">Guides</a>
-        <a href="{{ '/news/' | relative_url }}">News</a>
-        <a href="{{ '/tools/' | relative_url }}">Tools</a>
-        <a href="{{ '/strap-finder/' | relative_url }}">Strap Finder</a>
-        <a href="{{ '/about/' | relative_url }}">About</a>
-        <a href="{{ '/newsletter/' | relative_url }}">Follow</a>
-        <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate disclosure</a>
-        <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-        <a href="{{ site.youtube_url }}" rel="me noopener" target="_blank" aria-label="MrTicTocTalk on YouTube">YouTube</a>
-        <a href="{{ site.instagram_url }}" rel="me noopener" target="_blank" aria-label="MrTicTocTalk on Instagram">Instagram</a>
-        <a href="{{ site.tiktok_url }}" rel="me noopener" target="_blank" aria-label="MrTicTocTalk on TikTok">TikTok</a>
-        {% if site.x_url != "" %}<a href="{{ site.x_url }}" rel="me noopener" target="_blank" aria-label="MrTicTocTalk on X">X</a>{% endif %}
-        <a href="{{ site.facebook_url }}" rel="me noopener" target="_blank" aria-label="MrTicTocTalk on Facebook">Facebook</a>
-        <a href="{{ '/links/' | relative_url }}">All links</a>
-      </p>
-      {% if site.affiliates.amazon_tag != "" or site.affiliates.ebay_campid != "" %}<p class="fine">{% if site.affiliates.amazon_tag != "" %}As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>{% endif %}
-      <p class="fine">Independent collector content. Not affiliated with, sponsored by, or endorsed by Rolex, Tudor, Omega, Seiko, or any brand mentioned. Brand and model names are used only to identify the watches discussed. © {{ site.time | date: "%Y" }} MrTicTocTalk.</p>
-    </div>
-  </footer>
+  {{ site_chrome[2] }}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   {% if page.private_tool %}{% include collector-metrics.html %}{% endif %}
   {% if page.body_class == "market" or page.body_class == "vault" %}
@@ -109,7 +68,7 @@
       <script defer src="{{ '/assets/js/vault-register.js' | relative_url }}"></script>
       <script type="module" src="{{ '/assets/js/collector-vault.js' | relative_url }}"></script>
     {% else %}
-      <script defer src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
+      <script type="module" src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
     {% endif %}
   {% endif %}
 </body>

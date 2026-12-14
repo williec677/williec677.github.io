@@ -1,0 +1,119 @@
+import { has, longDate, openCollection, ownsKey } from './collection-store.js';
+import { display, titleOf } from './lookup.js';
+
+export const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+
+export function button(label, action, className) {
+  const control = make('button', label, className);
+  control.type = 'button';
+  control.addEventListener('click', action);
+  return control;
+}
+
+export function link(label, href, className) {
+  const control = make('a', label, className);
+  control.href = href;
+  return control;
+}
+
+const store = openCollection();
+export const itemOf = record => ({
+  catalogue_id: record.id, brand: record.maker, model: record.model || record.collection,
+  reference: record.reference, era: 'modern', source: 'catalogue'
+});
+
+const use = (name, ...args) => import('./collection.js').then(module => module[name](...args));
+
+function viewCollection() {
+  if (document.body.matches('.page-vault')) {
+    document.querySelector('#register h2').focus();
+  } else if (document.querySelector('.find #vault')) {
+    use('showCollection');
+  } else {
+    location.assign('/collector-vault/#register');
+  }
+}
+
+export function collectionActions(host, record, { short = false, onSave } = {}) {
+  const item = itemOf(record);
+  const actions = make('div', undefined, 'watch-add-actions');
+  const feedback = make('p', '', 'watch-feedback');
+  feedback.setAttribute('role', 'status');
+  const add = button(short ? 'Add' : 'Add to My Collection', async () => {
+    add.disabled = true;
+    try {
+      const snapshot = store.load();
+      if (snapshot.error) throw new Error(snapshot.error);
+      const state = has(snapshot, item.catalogue_id) ? snapshot : await store.add(item, snapshot.revision);
+      onSave?.(record);
+      document.dispatchEvent(new Event('collectionchange', { detail: state }));
+      feedback.textContent = 'Saved to My Collection.';
+      view.focus({ preventScroll: true });
+    } catch (error) {
+      update();
+      feedback.textContent = error.message;
+    } finally {
+      add.disabled = false;
+    }
+  });
+  add.setAttribute('aria-label', short ? 'Add ' + titleOf(record) : 'Add to My Collection');
+  const view = button('In My Collection ✓ (View)', viewCollection);
+  const details = button('Add what you paid', async () => {
+    const state = store.load();
+    const saved = state.watches.find(watch => watch.catalogue_id === item.catalogue_id);
+    if (!saved) return;
+    host.querySelector('.vault-panel')?.remove();
+    const panel = make('div', undefined, 'vault-panel');
+    host.append(panel);
+    const form = await use('editWatch', panel, saved, state.revision);
+    form.elements.purchase.focus();
+  });
+  const again = button('Add another', () => use('addPanel', host, item));
+  if (short) {
+    // The compact row keeps its primary action in thumb reach. The details panel is
+    // opened by a separate control so that saving is always one tap.
+    details.classList.add('watch-add-detail');
+    again.classList.add('watch-add-detail');
+  }
+  actions.append(add, view, details, again, feedback);
+  function update(state) {
+    try {
+      const saved = has(state ?? store.load(), record.id);
+      add.hidden = saved;
+      view.hidden = details.hidden = again.hidden = !saved;
+    } catch {
+      add.hidden = false;
+      view.hidden = details.hidden = again.hidden = true;
+    }
+  }
+  actions.updateCollection = update;
+  update();
+  return actions;
+}
+
+if (typeof document !== 'undefined') {
+  const updateAll = state => document.querySelectorAll('.watch-add-actions').forEach(node => node.updateCollection?.(state));
+  document.addEventListener('collectionchange', event => updateAll(event.detail));
+  window.addEventListener('storage', event => { if (ownsKey(event.key)) updateAll(); });
+}
+
+export function watchCard(record, options = {}) {
+  const card = make('li', undefined, 'find-card');
+  card.append(make('h3', titleOf(record)));
+  if (options.nickname) card.append(make('p', options.nickname.nickname + '. Fan nickname, not an official name.', 'watch-nickname'));
+  const facts = make('dl');
+  for (const [label, value] of [['Collection', record.collection], ['Model', record.model], ['Reference number', record.reference],
+    ['Maker code', record.product_code], ['Dial', record.dial], ['Bezel', record.bezel], ['Bracelet', record.bracelet],
+    ['Case size', record.case_size_mm && record.case_size_mm + ' mm'], ['Case material', record.metal]]) {
+    if (value) facts.append(make('dt', label), make('dd', display(value)));
+  }
+  const source = make('p', 'Checked against the ' + record.maker + ' website on ' + longDate(record.checked_on) + '. ', 'hint');
+  source.append(link('See it on the ' + record.maker + ' website', record.source_url));
+  card.append(facts, source, collectionActions(card, record, options), link('Report an Error', '/privacy/#changes-and-contact'));
+  return card;
+}

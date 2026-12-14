@@ -194,13 +194,15 @@ def check_market(browser, build):
     expect(page.locator('#market-empty')).to_be_visible()
     expect(visible).to_have_count(0)
     assert_layout(page, 390)
-    # On phones the selectors and reset live inside an expandable panel.
+    search.fill('')
+    search.press('Enter')
+    expect(visible).to_have_count(total)
+    # On phones more filters live inside an expandable panel.
     details = controls.locator('details').first
     if details.count() and not details.evaluate('(details) => details.open'):
         details.locator('summary').click()
     reset = controls.locator('[type=reset]')
-    reset.click()
-    expect(visible).to_have_count(total)
+    expect(reset).to_be_hidden()
     for query, record_ids in (
         ('CASIO F91W1', ['retail-casio-f91w-1']),
         ('Tissot T1374071105100', ['retail-tissot-t1374071105100']),
@@ -213,7 +215,16 @@ def check_market(browser, build):
         search.press('Enter')
         expect(visible).to_have_count(len(record_ids))
         assert visible.evaluate_all('(records) => records.map(record => record.dataset.recordId)') == record_ids
-    reset.click()
+    search.fill('Rolex')
+    search.press('Enter')
+    expect(page.locator('#market-watches')).to_be_visible()
+    expect(page.locator('#market-watches')).to_contain_text('Rolex')
+    search.fill('Submariner')
+    search.press('Enter')
+    expect(page.locator('#market-watches')).to_contain_text('Submariner')
+    search.fill('')
+    search.press('Enter')
+    expect(visible).to_have_count(total)
     casio = page.locator('[data-record-id="retail-casio-f91w-1"]')
     price_type = page.locator('#market-type')
     price_type.select_option(label='Listed US price')
@@ -228,9 +239,7 @@ def check_market(browser, build):
         option = history.locator('option').filter(has_text=ref)
         history.locator('select').select_option(option.get_attribute('value'))
         expect(history.locator('td').filter(has_text=re.compile('^' + expected_label + '$'))).to_be_visible()
-    brand = page.locator('#market-brand')
-    selected = brand.locator('option').nth(1).get_attribute('value')
-    brand.select_option(selected)
+    page.locator('#market-brands button[data-market-brand]:not([data-market-brand=""])').first.click()
     assert 0 < visible.count() <= total
     reset.click()
     expect(visible).to_have_count(total)
