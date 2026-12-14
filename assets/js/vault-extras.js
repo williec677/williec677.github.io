@@ -2,7 +2,29 @@
 import { extrasText, localDay, mergeExtras, openExtras, parseExtrasBackup, wearStats } from './vault-wear-log.js';
 import { drawShareCard } from './vault-share-card.js';
 import { insurancePdf } from './vault-insurance.js';
-import { privateThumb } from '../../watch-search/photos.js';
+import { eligiblePhoto, loadPhotoContext, loadPhotos, photoFor } from '../../watch-search/photos.js';
+
+// Like the register, request every approved thumbnail together so no single request reveals which watches someone owns.
+const thumbs = new Map();
+function requestAllThumbs(data) {
+  if (thumbs.size) return;
+  for (const [id, photo] of Object.entries(data.photos)) {
+    const makers = data.matches.filter(match => match.photo === id).map(match => match.maker)
+      .concat(Object.keys(data.brands).filter(maker => data.brands[maker] === id));
+    if (!makers.some(maker => eligiblePhoto(data, id, maker)) || thumbs.has(photo.thumb)) continue;
+    thumbs.set(photo.thumb, fetch(photo.thumb, { mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(response => response.ok ? response.blob() : null)
+      .then(blob => blob ? URL.createObjectURL(blob) : null).catch(() => null));
+  }
+}
+async function privateThumb(watch) {
+  const [data, context] = await Promise.all([loadPhotos(), loadPhotoContext().catch(() => undefined)]);
+  const photo = photoFor(watch, data, context);
+  if (!photo.matched) return null;
+  requestAllThumbs(data);
+  const src = await thumbs.get(photo.thumb);
+  return src ? { src, credit: photo.credit, level: photo.level } : null;
+}
 
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unnamed watch';
