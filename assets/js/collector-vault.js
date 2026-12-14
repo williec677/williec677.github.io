@@ -44,7 +44,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   function openManual() {
     reset();
     panel.replaceChildren();
-    if (snapshot?.error) return;
+    if (!snapshot || snapshot.error) return;
     form.hidden = false;
     byId('vault-manual').setAttribute('aria-expanded', 'true');
     brandField.focus();
