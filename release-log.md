@@ -1852,3 +1852,12 @@ Window checked: ~2026-12-14 12:30 PM ET through ~2026-12-14 6:20 PM ET. Publishe
 | 2026-12-15 | Follow ups still open: Crepas final total, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
 
 Window checked: ~2026-12-14 6:20 PM ET through ~2026-12-15 8:30 AM ET. Published: jacob-co-astronomia-doom-robert-downey-jr-chrono24-premium-sold-prices-news (8:20 AM ET).
+
+| 2026-12-15 | Hodinkee Christopher Ward C1 Loco Classic hands on (launched Oct 15 2026 per W&W); Hodinkee Berneron Mirage Miroir hands on (launched Sept 1, skipped Nov 27); Monochrome Lange Datograph Perpetual 410.136E platinum bracelet hands on (launched Oct 24 per Hodinkee) | Hodinkee, Monochrome, W&W | Skipped: hands on of earlier launches |
+| 2026-12-15 | W&W Swatch Soaring Goat by Jess Yu; aBtW Citizen Doctor Doom; aBtW Formex Essence Space Rock; T+T Seiko Presage HCB012J / HCB013J; Monochrome Chrono24 Premium | RSS | Skipped: covered Dec 3, skipped Dec 14 (Oct 10 launch), covered Dec 11, covered Dec 9, covered Dec 15 8 AM |
+| 2026-12-15 | Revolution "Sport and Sophistication" and Tudor x Liam Lawson; Deployant Dear Santa wishlist; Rolex Jan 2027 price increase prediction pieces (Watch & Jewelry Exchange, Luxe.net) | RSS, web | Skipped: features / predictions, no confirmed price change |
+| 2026-12-15 | Crepas Titan XV Kickstarter ended Dec 15: about €54,626 (shown as about $58,700 USD), 364% of goal, about 71 backers per Kickstarter trackers | Kickstarter trackers (Funding Insider, CrowdFund.News) | Follow up closed |
+| 2026-12-15 | Follow ups still open: Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
+
+Window checked: ~2026-12-15 8:30 AM ET through ~2026-12-15 12:30 PM ET. Published: nothing (no new releases worth covering; WatchPro 403).
+
