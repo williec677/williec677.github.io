@@ -68,6 +68,13 @@ function drawPlaceholder(ctx, watch, x, y, tile) {
   ctx.restore();
 }
 
+// Owner photos fill the whole tile, centered and cropped, never stretched.
+function drawCover(ctx, image, x, y, tile) {
+  const scale = Math.max(tile / image.width, tile / image.height);
+  const w = image.width * scale, h = image.height * scale;
+  ctx.drawImage(image, x + (tile - w) / 2, y + (tile - h) / 2, w, h);
+}
+
 function rounded(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -83,7 +90,7 @@ export const CARD_SIZES = { post: { width: 1080, height: 1350 }, story: { width:
 
 // options: size ('post' or 'story'), watches, photos (Map of watch id to a loaded image), logo (loaded image), credits (array),
 // value (text or ''), stat (text or ''). Serials and per watch prices are never drawn.
-export function drawShareCard(canvas, { size = 'post', watches, photos = new Map(), logo = null, credits = [], value = '', stat = '' }) {
+export function drawShareCard(canvas, { size = 'post', watches, photos = new Map(), owners = new Set(), logo = null, credits = [], value = '', stat = '' }) {
   const story = size === 'story';
   const W = CARD_SIZES[story ? 'story' : 'post'].width;
   const H = CARD_SIZES[story ? 'story' : 'post'].height;
@@ -125,7 +132,8 @@ export function drawShareCard(canvas, { size = 'post', watches, photos = new Map
     ctx.fill();
     ctx.clip();
     const image = photos.get(watch.id);
-    if (image) ctx.drawImage(image, x + 12, y + 12, tile - 24, tile - 24);
+    if (image && owners.has(watch.id)) drawCover(ctx, image, x, y, tile);
+    else if (image) ctx.drawImage(image, x + 12, y + 12, tile - 24, tile - 24);
     else drawPlaceholder(ctx, watch, x, y, tile);
     ctx.restore();
     ctx.fillStyle = ivory;
