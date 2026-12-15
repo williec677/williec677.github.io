@@ -298,7 +298,7 @@
       "collection": "Sport Collection",
       "reference": "SBGA481",
       "product_code": "SBGA481",
-      "metal": "High-Intensity Titanium, Caseback:High intensity titanium and sapphire crystal",
+      "metal": "High-Intensity Titanium",
       "case_size_mm": 44.5,
       "human_review": {
         "status": "reviewed",
@@ -386,7 +386,7 @@
       "collection": "Sport Collection",
       "reference": "SBGC253",
       "product_code": "SBGC253",
-      "metal": "High-Intensity Titanium, Caseback:High intensity titanium and sapphire crystal",
+      "metal": "High-Intensity Titanium",
       "case_size_mm": 44.5,
       "human_review": {
         "status": "reviewed",
@@ -543,7 +543,7 @@
       "collection": "Sport Collection",
       "reference": "SBGE277",
       "product_code": "SBGE277",
-      "metal": "Stainless steel, Caseback:Stainless steel and sapphire crystal",
+      "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
@@ -609,7 +609,7 @@
       "collection": "Sport Collection",
       "reference": "SBGE307",
       "product_code": "SBGE307",
-      "metal": "High-Intensity Titanium, Caseback:High intensity titanium and sapphire crystal",
+      "metal": "High-Intensity Titanium",
       "case_size_mm": 44.5,
       "human_review": {
         "status": "reviewed",
@@ -676,7 +676,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH299",
       "product_code": "SBGH299",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -698,7 +698,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH301",
       "product_code": "SBGH301",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -764,7 +764,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH345",
       "product_code": "SBGH345",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -786,7 +786,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH347",
       "product_code": "SBGH347",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
@@ -830,7 +830,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH351",
       "product_code": "SBGH351",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -852,7 +852,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH353",
       "product_code": "SBGH353",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -986,7 +986,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGJ263",
       "product_code": "SBGJ263",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1008,7 +1008,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGJ265",
       "product_code": "SBGJ265",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1030,7 +1030,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGJ267",
       "product_code": "SBGJ267",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1450,7 +1450,7 @@
     {
       "id": "grand-seiko-sbgw281",
       "maker": "Grand Seiko",
-      "collection": "Grand Seiko Elegance Collection",
+      "collection": "Elegance Collection",
       "reference": "SBGW281",
       "product_code": "SBGW281",
       "bracelet": "Crocodile leather",
@@ -1496,7 +1496,7 @@
     {
       "id": "grand-seiko-sbgw285",
       "maker": "Grand Seiko",
-      "collection": "Grand Seiko Elegance Collection",
+      "collection": "Elegance Collection",
       "reference": "SBGW285",
       "product_code": "SBGW285",
       "bracelet": "Crocodile leather",
@@ -1519,7 +1519,7 @@
     {
       "id": "grand-seiko-sbgw287",
       "maker": "Grand Seiko",
-      "collection": "Grand Seiko Elegance Collection",
+      "collection": "Elegance Collection",
       "reference": "SBGW287",
       "product_code": "SBGW287",
       "bracelet": "Crocodile leather",
@@ -1542,7 +1542,7 @@
     {
       "id": "grand-seiko-sbgw291",
       "maker": "Grand Seiko",
-      "collection": "Grand Seiko Heritage Collection",
+      "collection": "Heritage Collection",
       "reference": "SBGW291",
       "product_code": "SBGW291",
       "bracelet": "Crocodile leather",
@@ -1969,7 +1969,7 @@
       "collection": "Elegance Collection",
       "reference": "SBGY013",
       "product_code": "SBGY013",
-      "metal": "Stainless steel, Caseback:Stainless steel and sapphire crystal",
+      "metal": "Stainless steel",
       "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
@@ -2171,7 +2171,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGB009",
       "product_code": "SLGB009",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2193,7 +2193,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGB011",
       "product_code": "SLGB011",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2215,7 +2215,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGB013",
       "product_code": "SLGB013",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2237,7 +2237,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGB015",
       "product_code": "SLGB015",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
@@ -2367,10 +2367,10 @@
     {
       "id": "grand-seiko-slgh013",
       "maker": "Grand Seiko",
-      "collection": "Grand Seiko Heritage Collection",
+      "collection": "Heritage Collection",
       "reference": "SLGH013",
       "product_code": "SLGH013",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2389,7 +2389,7 @@
     {
       "id": "grand-seiko-slgh019",
       "maker": "Grand Seiko",
-      "collection": "Grand Seiko Evolution 9 Collection",
+      "collection": "Evolution 9 Collection",
       "reference": "SLGH019",
       "product_code": "SLGH019",
       "metal": "High-Intensity Titanium",
@@ -2436,7 +2436,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGH031",
       "product_code": "SLGH031",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2458,7 +2458,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGH033",
       "product_code": "SLGH033",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2480,7 +2480,7 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGH035",
       "product_code": "SLGH035",
-      "metal": "Ever brilliant steel, Caseback: Ever brilliant steel and sapphire crystal",
+      "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
