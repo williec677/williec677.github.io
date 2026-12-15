@@ -1861,3 +1861,16 @@ Window checked: ~2026-12-14 6:20 PM ET through ~2026-12-15 8:30 AM ET. Published
 
 Window checked: ~2026-12-15 8:30 AM ET through ~2026-12-15 12:30 PM ET. Published: nothing (no new releases worth covering; WatchPro 403).
 
+
+## Check run 2026-12-15 ~6 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-15 | CHECK RUN: Dec 15 6 PM ET news run. Window ~Dec 15 12:30 PM ET to ~Dec 15 6:30 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant RSS (WatchPro, r/Watches, WatchTime 403); web search | Check |
+| 2026-12-15 | Seiko Star Time "The Moment" HHM001J: production version of Ohtani's one of one Star Time (announced Jul 3 2026); three disc hours/minutes/seconds display plus 43,200 s elapsed count; 38.4 x 13.2 mm Diashield steel, 10 bar, cal. LA17 auto 24 jewels 21,600 vph ~50 h, +25/-15 s/day; 705 pcs Japan only; JPY 1,100,000 incl tax (about $6,790 USD at ECB Dec 15, 1 JPY = 0.0061712 USD); preorders Dec 16 noon JST; display at 6 stores Dec 16 to Jan 31; release Mar 31 2027 | Seiko Japan press release (Dec 15), seikowatches.com HHM001J page, SJX, Gizmochina, Seiko US release (Jul 3) | Covered (standalone) |
+| 2026-12-15 | W&W hands on manually wound Breitling Navitimer B09 Chronograph 41 ($7,900) | W&W | Skipped: Oct 22 launch, logged Nov 25 |
+| 2026-12-15 | Hodinkee Jacob & Co. manufacture feature; Monochrome Lange Datograph Perpetual hands on | Hodinkee, Monochrome | Skipped: feature / logged 12 PM |
+| 2026-12-15 | Citizen Attesa Hazy AT8404-52E / AT8400-53L US launch (Gizmochina) | Gizmochina | Skipped: covered Nov 20 |
+| 2026-12-15 | Follow ups still open: Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
+
+Window checked: ~2026-12-15 12:30 PM ET through ~2026-12-15 6:30 PM ET. Published: seiko-star-time-the-moment-hhm001j-shohei-ohtani-limited-edition-news (6:30 PM ET).
