@@ -1833,3 +1833,22 @@ Window checked: ~2026-12-14 8:50 AM ET through ~2026-12-14 12:30 PM ET. Publishe
 | 2026-12-14 | Follow ups still open: Horage USD / preorder close Dec 14 6 PM ET, Crepas final total (closes Dec 15), Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports | log | Open |
 
 Window checked: ~2026-12-14 12:30 PM ET through ~2026-12-14 6:20 PM ET. Published: none.
+
+
+## Check run 2026-12-15 ~8 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-15 | CHECK RUN: Dec 15 8 AM ET news run. Window ~Dec 14 6:20 PM ET to ~Dec 15 8:30 AM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant, Quill & Pad, Robb Report RSS (WatchPro 403, r/Watches not reached); web search | Check |
+| 2026-12-14 to 15 | Jacob & Co. Astronomia "Doom" AS312.30.AC.UA.ABALA, piece unique for Robert Downey Jr. (worn at Avengers: Doomsday world premiere LA Dec 14): 44 x 21 mm 18k WG, green spinel dial, Doom mask with lume, flying tourbillon + purple globe 60 s rotation, JCAM42 hand wound 4 Hz 48 h 296 parts, 30 m; listed retail value $432,000 USD excl tax (about CHF 373,800 at ECB Dec 14, 1 CHF = 1.1556 USD); not for sale | SJX, Robb Report, Hypebeast, Man of Many, Stuff (Dec 15) | Covered (grouped, lead) |
+| 2026-12-14 | Chrono24 Premium launch (first paid membership for private buyers/sellers): Sales Monitor (2 years of completed sale prices, 70,000+ watches), alerts within the hour, member badge; $19.99 USD / CHF 15.90 / EUR 15.99 a month, annual = 10 months; EU, CH, UK, US, JP, SG; Market Scanner for dealers launched Oct 2026; Monochrome skeptical for casual buyers | about.chrono24.com press release (Dec 14), chrono24 premium page, Monochrome (Dec 15), WatchPro, Watch Insider | Covered (grouped), previously missed Dec 14 |
+| 2026-12-15 | Elemantra Harmonisation Instrument No. 1 Nova Lotus Noir (Lausanne, 41 mm steel, three disc Flower of Life display, ETA 2824-2, 50 pcs, CHF 3,490 about $4,033 USD, delivery May 2027) | Monochrome (Dec 15), elemantra.ch | Skipped: preorders opened Oct 31 2026 per brand, late write up |
+| 2026-12-15 | Bell & Ross BR-03 Astro Moon (Monochrome Dec 15); GF Nano Foudroyante titanium (Fratello Dec 15) | Monochrome, Fratello | Skipped: covered Dec 10 / logged earlier |
+| 2026-12-15 | Roger Dubuis Excalibur Brocéliande Dawn Rose / Twilight Blue (webChronos Dec 15, Japan pricing) | webChronos, rogerdubuis.com, Watchonista (May 2026) | Skipped: launched 2026 earlier, Japan press rollout |
+| 2026-12-15 | Casio Edifice EFR-539G-2AV / -3AV now on Casio US ($200 USD each) | Notebookcheck (Dec 15) | Skipped: minor regional rollout (international launch ~Nov) |
+| 2026-12-15 | aBlogtoWatch Apple Watch Ultra 4 review and Spinnaker Dumas GMT Inkdial review; Fratello Henry's best of 2026 and On Air; T+T best Omega 2026; Revolution Tudor x Liam Lawson; Mr Stateless Tissot PRX blue waffle / Beaucroft Contour GMT (both logged); Rolex Jan 2027 price increase prediction pieces (Wristler, Luxe.net; Caliber tracker shows no change) | RSS, web | Skipped: reviews / features / predictions, no confirmed price change |
+| 2026-12-14 to 15 | Horage Superjust preorder: horage.com countdown at zero (closed Dec 15 Swiss time), still CHF 5,900 only, no USD price | horage.com/superjust | Follow up closed (no USD price ever published) |
+| 2026-12-15 | Crepas Titan XV: about €54,626 / 71 backers / 364% per BackerKit with ~3 h left; final total pending | BackerKit, Kickstarter, CrowdFund.News | Follow up (final total next run) |
+| 2026-12-15 | Follow ups still open: Crepas final total, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
+
+Window checked: ~2026-12-14 6:20 PM ET through ~2026-12-15 8:30 AM ET. Published: jacob-co-astronomia-doom-robert-downey-jr-chrono24-premium-sold-prices-news (8:20 AM ET).
