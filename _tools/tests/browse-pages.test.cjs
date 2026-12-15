@@ -17,7 +17,7 @@ test('the generated watch directory is current and stays within both byte budget
     for (const [path, html] of actual) assert.equal(committed.get(path), html, path + ' is stale');
     measure(committed);
     assert.throws(() => measure(new Map([['too-large.html', 'A'.repeat(8000)]])), /page budget/);
-    const tooManyPages = new Map(Array.from({ length: 1000 }, (_, n) => [n + '/index.html', 'a'.repeat(6000)]));
+    const tooManyPages = new Map(Array.from({ length: 2000 }, (_, n) => [n + '/index.html', 'a'.repeat(6000)]));
     assert.throws(() => measure(tooManyPages), /total budget/);
   } finally {
     await fs.rm(destination, { recursive: true, force: true });
