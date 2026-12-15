@@ -71,7 +71,7 @@ export function insurancePdf(watches, { serials = {}, photos = new Map(), today,
     y += 16;
   });
   y += 6;
-  write('Current values are the owner\'s own estimates unless an appraisal is attached. Photos marked as reference photos show the model, not this exact watch.', { size: 9, color: grey });
+  write('Current values are the owner\'s own estimates unless an appraisal is attached. Photos marked reference photo show the model, not this exact watch. Photos marked owner photo were taken by the owner.', { size: 9, color: grey });
 
   watches.forEach((watch, index) => {
     const photo = photos.get(watch.id);
@@ -87,7 +87,7 @@ export function insurancePdf(watches, { serials = {}, photos = new Map(), today,
       const handle = doc.addJpeg(photo.bytes, photo.width, photo.height);
       doc.rect(page, margin, y, 160, 160, { stroke: [0.8, 0.77, 0.7] });
       doc.drawImage(page, handle, margin + 4, y + 4, 152, 152);
-      doc.text(page, margin, y + 172, 'Reference photo. Image: ' + photo.credit, { size: 7, color: grey });
+      doc.text(page, margin, y + 172, photo.owner ? 'Owner photo' : 'Reference photo. Image: ' + photo.credit, { size: 7, color: grey });
       textX = margin + 176;
     }
     const valueX = textX + 112;

@@ -17,7 +17,9 @@ function requestAllThumbs(data) {
       .then(blob => blob ? URL.createObjectURL(blob) : null).catch(() => null));
   }
 }
-async function privateThumb(watch) {
+async function privateThumb(watch, full = false) {
+  const own = window.VaultOwnerPhotos;
+  if (own?.has(watch.id)) return { src: full ? own.full(watch.id) : own.thumb(watch.id), credit: '', owner: true };
   const [data, context] = await Promise.all([loadPhotos(), loadPhotoContext().catch(() => undefined)]);
   const photo = photoFor(watch, data, context);
   if (!photo.matched) return null;
@@ -64,27 +66,29 @@ async function photosFor(watches) {
   const found = new Map();
   await Promise.all(watches.map(async watch => {
     try {
-      const thumb = await privateThumb(watch);
+      const thumb = await privateThumb(watch, true);
       if (!thumb) return;
       const image = await loadImage(thumb.src);
-      if (image) found.set(watch.id, { image, credit: thumb.credit });
+      if (image) found.set(watch.id, { image, credit: thumb.credit, owner: !!thumb.owner });
     } catch { /* A missing photo leaves a plain tile. */ }
   }));
   return found;
 }
 
 function jpegOf(image) {
+  // Fit the whole photo inside a square on white, so a tall or wide owner photo is never stretched.
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 480;
+  canvas.width = canvas.height = 640;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, 480, 480);
-  ctx.drawImage(image, 0, 0, 480, 480);
+  ctx.fillRect(0, 0, 640, 640);
+  const scale = Math.min(640 / image.width, 640 / image.height);
+  const w = image.width * scale, h = image.height * scale;
+  ctx.drawImage(image, (640 - w) / 2, (640 - h) / 2, w, h);
   const data = canvas.toDataURL('image/jpeg', 0.86);
   const binary = atob(data.slice(data.indexOf(',') + 1));
-  return { bytes: Uint8Array.from(binary, char => char.charCodeAt(0)), width: 480, height: 480 };
+  return { bytes: Uint8Array.from(binary, char => char.charCodeAt(0)), width: 640, height: 640 };
 }
-
 
 // Placeholder for watches without a matched photo: a gold line watch on cream with the brand in small caps.
 function placeholder(watch, size) {
@@ -169,7 +173,7 @@ export function vaultExtras({ status }) {
       item.append(button);
       privateThumb(watch).then(thumb => {
         if (!thumb || !art.isConnected) return;
-        const img = el('img', null, 'wear-photo');
+        const img = el('img', null, thumb.owner ? 'wear-photo wear-owner' : 'wear-photo');
         img.alt = '';
         img.width = img.height = 56;
         img.src = thumb.src;
@@ -291,7 +295,8 @@ export function vaultExtras({ status }) {
     drawShareCard(canvas, {
       size, watches, logo, value, stat: stat.length > 52 ? '' : stat,
       photos: new Map([...photos].map(([id, entry]) => [id, entry.image])),
-      credits: [...new Set([...photos.values()].map(entry => entry.credit))]
+      owners: new Set([...photos].filter(([, entry]) => entry.owner).map(([id]) => id)),
+      credits: [...new Set([...photos.values()].filter(entry => !entry.owner).map(entry => entry.credit))]
     });
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw Error('Your card could not be made in this browser.');
@@ -347,7 +352,7 @@ export function vaultExtras({ status }) {
       const found = await photosFor(watches);
       const photos = new Map();
       for (const [id, entry] of found) {
-        try { photos.set(id, { ...jpegOf(entry.image), credit: entry.credit }); } catch { /* Leave this photo out. */ }
+        try { photos.set(id, { ...jpegOf(entry.image), credit: entry.credit, owner: entry.owner }); } catch { /* Leave this photo out. */ }
       }
       const today = localDay();
       const bytes = insurancePdf(watches, { serials: store.load().serials, photos, today });

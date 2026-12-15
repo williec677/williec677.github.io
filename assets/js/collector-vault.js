@@ -2,9 +2,10 @@ import { loadIndex } from '../../watch-search/catalogue.js';
 import { easyAdd } from './vault-easy-add.js';
 import { vaultExtras } from './vault-extras.js';
 import { splitBackup } from './vault-wear-log.js';
+import { LARGE_BACKUP_BYTES, megabytes, openPhotoStore, preparePhoto, splitPhotos, thumbFromBlob, withPhotos } from './vault-photos.js';
 import { clearPhotoAfterIdentityEdit } from '../../watch-search/photos.js';
 import { itemOf } from '../../watch-search/collection-actions.js';
-import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
+import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
 
 (() => {
   'use strict';
@@ -76,6 +77,34 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   });
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
   const extras = vaultExtras({ status });
+  // Owner photos live in IndexedDB on this device. The register, Wrist Check, cards and PDF read them through this object.
+  const photos = openPhotoStore();
+  window.VaultOwnerPhotos = photos;
+  const photoInput = byId('owner-photo-input');
+  let photoTarget = null;
+  function photoNote() {
+    const note = byId('photo-note');
+    if (!note) return;
+    const count = photos.count();
+    const size = photos.backupBytes();
+    note.textContent = count ? 'Owner photos on this device: ' + count + '. They add about ' + megabytes(size) + ' to a backup.' : 'Add a photo of your own watch from My Watches. It stays on this device and goes into your JSON backup.';
+    const warn = byId('photo-warning');
+    warn.hidden = size < LARGE_BACKUP_BYTES;
+  }
+  photos.subscribe(() => { photoNote(); if (snapshot && !snapshot.error) render(); });
+  photos.init().then(photoNote).catch(() => photoNote());
+  photoInput.addEventListener('change', async () => {
+    const file = photoInput.files[0];
+    const target = photoTarget;
+    photoInput.value = '';
+    if (!file || !target) return;
+    status('Saving your photo.');
+    try {
+      await photos.set(target, await preparePhoto(file));
+      navigator.storage?.persist?.().catch(() => {});
+      status('Photo saved on this device. It is never uploaded.');
+    } catch (error) { fail(error); }
+  });
 
   const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(item => ({ ...toVault(item), catalogue_id: item.catalogue_id, added_on: item.added_on })) });
 
@@ -132,6 +161,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
       render();
       status([message, collectionNotice(snapshot)].filter(Boolean).join(' '));
       if (event) track(event, params);
+      return true;
     } catch (error) {
       reload();
       fail(error);
@@ -205,10 +235,19 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
         byId('entry-title').textContent = 'Edit watch';
         form.elements.brand.focus();
         break;
+      case 'photo-add':
+        photoTarget = watch.id;
+        photoInput.click();
+        break;
+      case 'photo-delete':
+        if (confirm('Delete your photo of this watch from this device?')) {
+          photos.remove(watch.id).then(() => status('Photo deleted.')).catch(fail);
+        }
+        break;
       case 'delete':
         if (confirm('Delete this watch and its service records from this browser?')) {
           commit(() => db.remove(watch.id, snapshot.revision), 'Watch removed.', 'vault_watch_delete',
-            {feature_location:'watch_register'}, () => { if (editing?.id === watch.id) reset(); });
+            {feature_location:'watch_register'}, () => { if (editing?.id === watch.id) reset(); photos.remove(watch.id).catch(() => {}); });
         }
         break;
       case 'research':
@@ -253,7 +292,8 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     try {
       const state = db.load();
       if (state.error) throw Error(state.error);
-      const content = format === 'json' ? extras.backupText(backupText(state, today())) : vaultCSV(state);
+      let content = format === 'json' ? extras.backupText(backupText(state, today())) : vaultCSV(state);
+      if (format === 'json') content = withPhotos(content, await photos.exportAll());
       const data = new Blob([content], {type:format === 'json' ? 'application/json' : 'text/csv;charset=utf-8'});
       const url = URL.createObjectURL(data);
       const a = document.createElement('a');
@@ -264,6 +304,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       let message = 'Your export is ready to download.';
+      if (format === 'json' && content.length > LARGE_BACKUP_BYTES) message += ' This backup is large (about ' + megabytes(content.length) + ') because it holds photos. Keep it somewhere with room.';
       if (format === 'json') {
         try { snapshot = project(await db.markBackedUp(state.revision)); }
         catch { message += ' The reminder could not be updated.'; }
@@ -282,12 +323,17 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
     const mode = byId('import-mode').value;
     importing = importButton.disabled = true;
     try {
-      if (file.size > MAX_FILE) throw Error('Choose a JSON backup of 16 MiB or less.');
-      const { main, extras: backupExtras } = splitBackup(await file.text().catch(() => ''));
+      if (file.size > 96 * 1024 * 1024) throw Error('Choose a JSON backup of 96 MB or less.');
+      const apart = splitPhotos(await file.text().catch(() => ''));
+      const { main, extras: backupExtras } = splitBackup(apart.rest);
       const records = parseBackup(main);
       if (mode === 'replace' && !confirm('Replace all watches in this browser with this backup?')) return;
-      await commit(() => db.restore(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
+      const done = await commit(() => db.restore(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
         () => { reset(); importFile.value = ''; extras.importExtras(backupExtras, mode); });
+      if (done && apart.photos) {
+        const result = await photos.importAll(apart.photos, mode, new Set(snapshot.watches.map(w => w.id)), thumbFromBlob);
+        status('Backup imported. ' + result.added + (result.added === 1 ? ' photo' : ' photos') + ' restored.' + (result.skipped ? ' ' + result.skipped + ' skipped.' : ''));
+      }
     } catch (error) { fail(error); }
     finally {
       importing = false;
@@ -296,7 +342,7 @@ import { backupText, collectionNotice, dollarsToCents, MAX_FILE, moneyInput, ope
   });
   byId('clear-vault').addEventListener('click', () => {
     if (confirm('Clear all watches and service records from this browser? Export a JSON backup first to keep a copy.')) {
-      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, () => { reset(); extras.clear(); });
+      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, () => { reset(); extras.clear(); photos.clear().catch(() => {}); });
     }
   });
   window.addEventListener('storage', event => {
