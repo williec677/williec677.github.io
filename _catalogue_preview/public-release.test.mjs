@@ -947,7 +947,7 @@ test('all configurations in the committed verified files and the public data hav
     assert.ok(own.length > 0);
     assert.equal(new Set(own.map(record => record.product_code)).size, own.length, maker);
   }
-  assert.ok(shown.every(record => record.id.startsWith(record.maker.toLowerCase() + '-')));
+  assert.ok(shown.every(record => record.id.startsWith(record.maker.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-')));
 });
 
 test('Omega Batch 2: 25 PASS configurations are public with printed model names; the FAIL Observatory stays held after the corrected review also recorded FAIL', async () => {
