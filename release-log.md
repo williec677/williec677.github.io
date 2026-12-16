@@ -1890,3 +1890,17 @@ Window checked: ~2026-12-15 12:30 PM ET through ~2026-12-15 6:30 PM ET. Publishe
 | 2026-12-16 | Follow ups still open: Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
 
 Window checked: ~2026-12-15 6:30 PM ET through ~2026-12-16 8:25 AM ET. Published: hublot-big-bang-winter-2026-ceramic-sapphire-moritz-grossmann-corner-stone-jade-lorige-jota-109-news (8:25 AM ET).
+
+
+## Check run 2026-12-16 ~6 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-16 | CHECK RUN: Dec 16 6 PM news run. Window ~Dec 16 8:25 AM ET to ~Dec 16 6:20 PM ET (no 12 PM entry found in log). | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, T+T, Revolution, Deployant RSS (WatchPro, r/Watches, Watchonista 403); web search | Check |
+| 2026-12-16 | Longines Master Collection Year of the Goat (LEAD): with artist Zhao Ning; L2.950.4.69.2 41 x 9.5 mm burgundy sunray, L888.5 72 h, 2,500 pcs, EUR 2,950 (about $3,158 USD); L2.449.4.89.2 30 x 9.1 mm white MOP with 10 rubies, L592.5 45 h, 1,500 pcs, EUR 3,100 (about $3,318 USD); 5N rose PVD goat rotor; ECB Dec 16 1 EUR = 1.0704 USD; AU prices AUD 4,550 / 4,750 (Man of Many); no US price found | Monochrome, Longines media center, Man of Many | Covered (grouped lead) |
+| 2026-12-16 | Paulin x OT: The Podcast Scratch Modul: hand scratched lacquer over brass dial, green or blue, 35 mm / 40 mm L2L / 8.2 mm, ETA F06.105 quartz decorated, 50 m, 50 pcs per color, AUD 1,000 (about $640 USD at ECB Dec 16; W&W said ~$645; Hodinkee "RRP $668" no currency) | Hodinkee, W&W | Covered (grouped) |
+| 2026-12-16 | Palmieri Pfund Verzasca Graphite ref. 114: brushed anthracite dial, 37.5 x 9.6 x 43.6 mm steel, LJP F200 manual 90 h, 80 m, not limited, CHF 4,500 (about $5,165 USD at ECB Dec 16) | aBlogtoWatch | Covered (grouped) |
+| 2026-12-16 | T+T Seiko 5 HDA001K / HDB014K turquoise match set (covered Dec 9); aBtW Leica ZM 11 Green Spirit (covered Nov 17); Revolution Jacob & Co Astronomia Doom (covered Dec 15); W&W readers' poll sports watches; Hodinkee IAMWATCH photo report; Hodinkee business podcast; Deployant Dear Santa wishlist | RSS | Skipped: already covered / features |
+| 2026-12-16 | Follow ups still open: Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
+
+Window checked: ~2026-12-16 8:25 AM ET through ~2026-12-16 6:20 PM ET. Published: longines-master-collection-year-of-the-goat-paulin-ot-scratch-modul-palmieri-pfund-verzasca-graphite-news (6:20 PM ET).
