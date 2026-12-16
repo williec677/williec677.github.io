@@ -1,0 +1,115 @@
+---
+layout: vault-app
+permalink: /app/
+sitemap: false
+---
+<main class="app-frame">
+  <div id="update" class="notice" hidden>
+    <span>Update ready</span>
+    <button id="reload" type="button" class="secondary">Reload</button>
+  </div>
+  <p id="offline" class="notice" role="status" hidden>Offline. Your collection and catalogue are available.</p>
+  <div id="install-banner" class="notice install" hidden></div>
+  <p id="status" role="status" hidden></p>
+
+  <section id="collection" aria-labelledby="collection-title">
+    <h1 id="collection-title" tabindex="-1">My Collection</h1>
+    <div class="value-summary">
+      <p class="label">Total collection value</p>
+      <p id="total" class="total">—</p>
+      <p id="count"></p>
+      <p id="missing"></p>
+    </div>
+    <div id="empty" class="surface empty" hidden>
+      <img src="/assets/img/models/silhouette-sport.svg" width="76" height="76" alt="">
+      <h2>Your collection starts here</h2>
+      <button type="button" class="primary" data-open="add">Add a watch</button>
+    </div>
+    <ul id="watches" class="cards" aria-label="Saved watches"></ul>
+  </section>
+
+  <section id="add" aria-labelledby="add-title" hidden>
+    <h1 id="add-title" tabindex="-1">Add a watch</h1>
+    <div id="search">
+      <label for="query">Search the watch catalogue</label>
+      <input id="query" type="search" maxlength="180" placeholder="Brand, model, nickname or reference" autocomplete="off" enterkeyhint="search">
+      <p id="search-status" role="status"></p>
+      <ul id="results" class="cards" aria-label="Search results"></ul>
+      <button id="more-results" type="button" class="secondary" hidden>Show more watches</button>
+      <button id="manual" type="button" class="secondary">Add a watch manually</button>
+    </div>
+    <form id="add-form" class="surface" autocomplete="off" hidden>
+      <h2 id="confirmation" tabindex="-1">Is this your watch?</h2>
+      <div id="selected"></div>
+      <div id="identity">
+        <label>Brand <input name="brand" maxlength="120"></label>
+        <label>Model <input name="model" maxlength="120"></label>
+        <label>Reference <input name="reference" maxlength="100"></label>
+      </div>
+      <label>Purchase price (USD, optional) <input name="price" inputmode="decimal"></label>
+      <label>Purchase date (optional) <input name="date" type="date"></label>
+      <p id="add-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="save-watch" type="submit" class="primary">Add to My Collection</button>
+        <button id="cancel-add" type="button" class="secondary">Back to search</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="more" aria-labelledby="more-title" hidden>
+    <h1 id="more-title" tabindex="-1">More</h1>
+    <div class="surface">
+      <h2>Collection backup</h2>
+      <p>Your collection is saved on this phone only.</p>
+      <p id="backup-reminder" hidden>Keep a copy of your collection by exporting a backup.</p>
+      <div class="actions">
+        <button id="export-json" type="button" class="primary">Export backup (JSON)</button>
+        <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV)</button>
+      </div>
+    </div>
+    <div id="install-more" class="surface install" hidden></div>
+    <div class="surface">
+      <h2>Full Collector's Vault</h2>
+      <p>Log Wrist Check days, make a share card or insurance PDF, or import a backup.</p>
+      <a class="secondary" href="/collector-vault/">Open the full Vault</a>
+    </div>
+  </section>
+</main>
+
+<nav class="tab-bar" aria-label="Vault app">
+  <div class="app-frame">
+    <button type="button" data-open="collection" aria-current="page">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="4"/><path d="M9 6V2h6v4m-6 12v4h6v-4m-3-9v3l2 1m3-2h2"/></svg>
+      Collection
+    </button>
+    <button type="button" data-open="add">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+      Add
+    </button>
+    <button type="button" data-open="more">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      More
+    </button>
+  </div>
+</nav>
+
+<dialog id="value-dialog" aria-labelledby="value-title">
+  <form id="value-form" autocomplete="off">
+    <h2 id="value-title">Edit value</h2>
+    <p id="value-watch"></p>
+    <label>Personal estimate (USD) <input name="estimate" inputmode="decimal" autofocus></label>
+    <p>Leave blank to clear your estimate.</p>
+    <p id="value-error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="save-value" type="submit" class="primary">Save value</button>
+      <button id="cancel-value" type="button" class="secondary">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script id="retail-data" type="application/json">
+{
+  "retail": {{ site.data.market.retail | jsonify }},
+  "available": {{ site.data.available_now.models | jsonify }}
+}
+</script>

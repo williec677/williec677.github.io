@@ -1,3 +1,7 @@
+---
+published: false
+---
+
 # Codex build brief: MrTicTocTalk Collector's Vault phone app, Phase 1
 
 Prepared Wed Dec 16, 2026 (ET) by HYAN CFO for Will. Status: brief only. Nothing has been committed, pushed, merged, spent or sent.
