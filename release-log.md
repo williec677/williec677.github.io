@@ -1,4 +1,880 @@
-[... earlier output omitted: 877 lines, 146030 characters dropped from the start ...]
+# MrTicTocTalk release / news check log
+
+Internal file. Excluded in _config.yml and kept out of git. Times are America/New_York (ET).
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-03 | CHECK RUN: first scheduled news check, about 4:10 PM ET. Window Oct 30 to Nov 3. | Hodinkee (500 via fetch), WatchPro (403), Monochrome, Fratello, Worn & Wound, Gear Patrol, SJX, brand sites, X news search | 2 posts written: commits 4ff46e1 and fa0c21b (roundup time fix), both builds passed, both URLs live |
+| 2026-11-03 | Rolex publishes official service prices for the first time | [rolex.com](https://www.rolex.com/en-us/watch-care-and-service/servicing-prices), [Gear Patrol](https://www.gearpatrol.com/watches/rolex-service-pricing/), [Rolex Magazine](https://www.rolexmagazine.com/2026/11/), [Montenapo Daily](https://montenapodaily.com/en/2026/11/02/trasparenza-rolex-la-maison-pubblica-per-la-prima-volta-i-prezzi-ufficiali-delle-revisioni/) | Covered: rolex-service-prices-official-price-list (note: Gear Patrol said $550 entry tier, rolex.com US shows $660; used rolex.com) |
+| 2026-11-03 | Casio CMK-100 titanium automatic | [Casio America PR](https://www.prnewswire.com/news-releases/casio-unleashes-the-cmk100-series--a-titanium-automatic-built-to-go-the-distance-302922796.html), [Monochrome](https://monochrome-watches.com/casio-expands-its-mechanical-range-with-the-cmk100-collection-an-accessible-compact-titanium-explorer-like-watch/), [Gear Patrol](https://www.gearpatrol.com/watches/casio-cmk-100-automatic-titanium/) | Grouped into casio-cmk-100-omega-x-33-watch-news-roundup |
+| 2026-11-03 | Omega Speedmaster X-33 Marstimer removed from catalog | [Fratello](https://www.fratellowatches.com/omega-discontinued-the-speedmaster-x-33-whats-next/), [Omega](https://www.omegawatches.com/en-us/watch-omega-speedmaster-x-33-marstimer-chronograph-45-mm-31890457901003) | Grouped into casio-cmk-100-omega-x-33-watch-news-roundup |
+| 2026-11-03 | Oris Big Crown Pointer Date oxblood | [Fratello](https://www.fratellowatches.com/introducing-the-oris-big-crown-pointer-date-with-an-oxblood-red-dial/) | Grouped into casio-cmk-100-omega-x-33-watch-news-roundup |
+| 2026-11-03 | AP Royal Oak / Code 11.59 Minute Repeater Supersonnerie (Ti, pink gold, white gold) | [SJX](https://watchesbysjx.com/2026/11/audemars-piguet-code-1159-royal-oak-supersonnerie.html), [AP](https://www.audemarspiguet.com/en/watch-collection/royal-oak/26591TI.OO.1252TI.08) | Grouped into casio-cmk-100-omega-x-33-watch-news-roundup |
+| 2026-11-03 | Rolex price increase January 2027 | Dealer blogs and forums only | Skipped: speculation only, no credible named reporter |
+| 2026-11-03 | Direnzo DRZ 08 Cosmonaire GMT | Worn & Wound; Insight Luxury | Skipped: conflicting thickness (10.5 vs 10mm) and pre-order date; revisit |
+| 2026-11-03 | Zenith restructuring / job cuts, relaunch as haute horlogerie | Le Temps via BoF, Reuters, WatchPro | Skipped: Oct 22-23 news, outside window; revisit when consultation ends Nov 12 |
+| 2026-11-03 | H. Moser Heritage Chronograph | Gear Patrol | Skipped: minor for audience |
+| 2026-11-03 | Casio CRW-002 ring watch | Casio | Skipped: novelty |
+| 2026-11-03 | Casio LF-40W | Casio Japan | Skipped: Japan only price, minor |
+| 2026-11-03 | Seiko Astron HAB010 limited 1,500 | Seiko | Skipped: minor |
+| 2026-11-03 | Christopher Ward Sealander Yalos | Christopher Ward | Skipped: release date unverified |
+| 2026-11-03 | LV Tambour Convergence steel, Depancel, PS Horology Tsuba, Kiwame Tokyo Kubo Momiji | Various | Skipped: minor or unverified |
+| 2026-11-03 | Formex Essence Ceramica Redshift, anOrdain review, Windup recap | Worn & Wound | Skipped: minor or not news |
+| 2026-11-03 | Spinnaker x Ben Li Dumas GMT | Brand | Skipped: on sale Nov 6, revisit |
+| 2026-11-03 | Jacques Bianchi x Deepsea.EDC JB300, Timex T80 Snoopy, BALL Engineer III Snoopy | Various | Skipped: minor |
+| 2026-11-03 | Patek Philippe Watch Art exhibition Milan | Patek | Skipped: event news |
+| 2026-11-03 | Rolex Four Seasons Daytonas at Phillips | Phillips | Skipped: Sept 28, old (some outlets misreport total) |
+| 2026-11-03 | Rolex Perpetual Padellone | Rolex | Skipped: Sept 15 launch, old |
+| 2026-11-03 | X trending: Rolex negotiation anecdote, Eder Militao watch theft | X | Skipped: not verifiable watch news |
+| 2026-11-03 | Swiss watch exports October | FH | Pending: data due Nov 19 |
+
+## Check run 2026-11-03 8:02 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-03 | Timex Ironman 40th Anniversary TW5M75900 ($129 US, US page out of stock; Japan sale Nov 20 + 3 Japan only colors) | Timex blog + product page, Notebookcheck | Covered (grouped, lead) in timex-ironman-40th-glashutte-senator-aventurine-news, commits 9cb4a33, 946af8c; live 8:10 PM ET, build passed |
+| 2026-11-03 | Glashütte Original Senator Aventurine Art Déco Blue / Art Nouveau Green | Fratello, Time and Tide, Gear Patrol | Covered (grouped) |
+| 2026-11-03 | Casio Oceanus Manta OCW-S7000PW-7A / OCW-S40PW-7A mother of pearl (Japan) | Notebookcheck citing Casio Japan | Covered (grouped) |
+| 2026-11-03 | Hublot Classic Fusion Tributo | Hodinkee hands-on | Skipped, announced ~Oct 15, old news |
+| 2026-11-03 | IFL Watches x Laphont Bloc | Fratello | Skipped for now, not researched; revisit next run |
+| 2026-11-02 | H. Moser x Saquon Barkley Pioneer Cylindrical Tourbillon | Hodinkee | Skipped for now, not researched; revisit next run |
+| 2026-11-03 | Montblanc Star Legacy Rieussec 43 LE, Baume & Mercier Clifton ice blue | Fratello, Monochrome | Skipped, hands-on/older releases |
+| 2026-11-03 | Hodinkee Casio Yamagata factory visit | Hodinkee | Skipped, feature not news |
+| 2026-11-03 | r/Watches feed | reddit JSON | Fetch timed out; X news search showed nothing watch related |
+
+## Check run 2026-11-04 8:05 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-02 | AP Code 11.59 Selfwinding 38mm gold obsidian (77410BA) and black onyx (77410OR), cal. 5909, US$57,500 / $68,500 ex tax | Monochrome, SJX, Fratello | Covered (lead) in audemars-piguet-code-11-59-stone-dials-farer-stratton-ii-news, commit 057b8c1; build passed, live 8:12 AM ET |
+| 2026-10-29 | Farer Stratton II Moonphase, $2,175, 100 units ship Dec 21 (brand specs 38.5 x 11.5 x 43.8; Fratello/W&W say 39 x 11.8 x 45, used farer.com) | farer.com, Fratello, Gear Patrol, T+T, W&W | Covered (grouped) |
+| 2026-11-02 | IFL Watches x Laphont Bloc (Skybound, Cloudling, Bouquella), 999 each, $399 | Fratello | Covered (grouped) |
+| 2026-10-19 | H. Moser x Saquon Barkley Pioneer Cylindrical Tourbillon Skeleton 3811-1205, $99,600, 97 pcs | Monochrome, Moser, JCK, Robb Report | Skipped: launched Oct 19, old |
+| 2026-11-04 | Roger Dubuis Excalibur Lady of the Lake Hawthorn | Monochrome | Skipped: niche |
+| 2026-11-04 | TAG Heuer Monaco titanium, Bulgari Octo Finissimo Dual Time x Vianney Halter, Chopard L.U.C 1963 Heritage Regulator | Fratello, aBlogtoWatch | Skipped: hands-ons of earlier launches |
+| 2026-11-03 | Ace Jewelers x Christiaan van der Klaauw stAriadne | aBlogtoWatch | Skipped: minor/niche, revisit if trending |
+| 2026-11-04 | r/Watches feed | reddit JSON | Fetch blocked; WatchPro and Gear Patrol feeds empty |
+
+## Check run 2026-11-04 12:01 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-10-30 | G-Shock x UNION DW-5600RBG-1, $165, US Nov 6, Japan Nov 7 ¥19,800 (W&W text says RGB in places; Casio/TSI use RBG) | W&W, Notebookcheck, G-Central, TSI/PR Times, House of Heat | Covered (lead) in g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news |
+| 2026-10-30 | Spinnaker Dumas GMT Inkdial SP-5188-01/02, 450 each, $495, on sale Nov 5 11:30 PM ET | Spinnaker, Watch Overviews, Microbrand Watch World | Covered (grouped); closes Nov 3 follow up |
+| 2026-11-04 | GPHG 2026, Nov 7, 12:30 PM ET, 84 nominees, 19 prizes | Hodinkee | Covered (grouped); follow up: winners post Nov 7 |
+| 2026-04-28 | Bulova Lunar Pilot Black Hole 98A335, 41mm, $1,650 (aBlogtoWatch sponsored post today says 5,000; Bulova JP/Deployant say 6,000; Japan release Nov 19) | aBlogtoWatch, Bulova, Deployant | Skipped: US launch April 2026, old |
+| 2026-10-23 | Hamilton Khaki Field Mechanical MW4 H69469930, $795 | Hamilton, T+T | Skipped: announced Sep 18, launched Oct 23, old |
+| 2026-11-04 | AP Supersonnerie (Monochrome), Roger Dubuis, Depancel (T+T), Hublot x Koons studio | Monochrome, T+T | Skipped: already covered or minor |
+| 2026-11-02 | Sicura Hexa 400, Lorige BL-Endurance, Kipchoge Feather, Hamilton American Classic Cushion | aBlogtoWatch | Skipped: minor or older |
+
+## Check run 2026-11-04 4:10 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-09-09 | Orient Star Skeleton 75th Anniversary RE-BR0001N (JP RK-BR0001N), cal. F9B82, 40 x 9.5mm, 130 pcs (75 Japan, 55 overseas), ¥1,100,000, on sale Dec 10; Mitsukoshi reservations full Oct 28 | Monochrome (Nov 4), Orient press PDFs en-117 / JN-0444, PR Times | Skipped: announced Sep 9, old. Follow up: possible post around Dec 10 release or if US price is announced |
+| 2026-11-04 | H. Moser Heritage Chronograph White Fumé 8220-1200 (100 pcs) and Heritage Centre Seconds Espresso Fumé 8200-1207 (200 pcs); h-moser.com CHF 27,000 / 14,500 excl. VAT, Monochrome USD 34,100 / 18,300 | W&W, Monochrome, h-moser.com | Skipped: minor for audience, chronograph already skipped Nov 3 |
+| 2026-11-04 | Hodinkee WatchCharts podcast (Morgan Stanley Q3 report), Milan Watch Week photo report, Christie's HK 40 iconic, T+T survey | Hodinkee, SJX, T+T | Skipped: not news releases |
+| 2026-11-04 | X news search (8h) | X | Nothing watch related, only Rolex Paris Masters tennis |
+| 2026-11-04 | WatchPro feed | RSS | Empty again |
+
+## Check run 2026-11-04 8:06 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-04 | H. Moser Heritage Fumé LEs (W&W 8 PM ET write up) | W&W | Skipped: already logged 4 PM run |
+| 2026-11-04 | G-Shock x UNION (W&W 5 PM ET write up) | W&W | Already covered in g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news |
+| 2026-11-05 | Spring Sprang Sprung returns to Singapore | SJX | Skipped: event, not a release |
+| 2026-11-04 | Hodinkee, Monochrome, Fratello, aBlogtoWatch, T+T, Revolution feeds | RSS | Nothing new since 4 PM run |
+
+## Check run 2026-11-05 8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-05 | Piaget Andy Warhol Camouflage G0A51242, 45 x 43 x 8.08mm WG, 27 piece sodalite/turquoise/gold marquetry, cal. 501P1, 86 pcs, CHF 74,000 (Piaget US: price on request) | Monochrome, SJX, Fratello, T+T, Piaget, Luxe Digital | Covered (lead) in piaget-warhol-camouflage-nomos-club-sport-34-dwc-terra-news, commit 6370ca4, build passed, live |
+| 2026-11-05 | Nomos Club Sport neomatik 34 All Silver 758 / 758.SB, USD 3,880 / 3,490 (EUR 3,020 / 2,720), 200m, DUW 3001 | Monochrome, nomos-glashuette.com US store | Covered (grouped) |
+| 2026-11-05 | DWC Terra feature: ₹4,499, sold out every drop; founder says return around March 2027, V2 Apr/May (brand plans, not confirmed) | Fratello | Covered (grouped) |
+| 2026-11-05 | Tutima Patria 6612 titanium review, Leica watch collection explainer, Fratello Talks industry shifts | aBlogtoWatch, Revolution, Fratello | Skipped: reviews/features, not news |
+| 2026-11-05 | X news search (14h) | X | Nothing watch related beyond JLC Friend of the House Ahaan Panday (minor) |
+| 2026-11-05 | WatchPro feed | RSS | 403 |
+| 2026-11-04 | Build for d7d538a failed on Pages deploy timeout (transient); today's build 42035083032 succeeded and redeployed | GitHub Actions | Note |
+| 2026-11-05 | Seiko 5 Sports SKX GMT HDB016 'Dr Pepper' US LE (5,500 pcs, $525, released Nov 2) | Teddy Baldassarre, Notebookcheck, Montre24, retailers | Covered: seiko-5-sports-skx-gmt-hdb016-dr-pepper-news |
+
+## Check run 2026-11-05 12:18 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-05 | Serica Travel Chronometer Golden Green Ref. 8315-3: 39 x 12.30 x 46.5mm, 20mm lugs, 200m, olive enamel dial, golden green/ivory ceramic GMT bezel, Soprod C125 COSC caller GMT, 40h (brand; press often 42h), EUR 2,090 (Monochrome USD 2,450); 3h crown in stock, 9h waitlist | Serica product page, Monochrome, Fratello, W&W, Time and Tide | Covered (standalone): serica-8315-3-golden-green-travel-chronometer-news, commit 49980e1, build 42073620833 passed, live |
+| 2026-11-05 | Hodinkee: Ateliers Associés independent watchmaking incubator | Hodinkee | Skipped: industry feature, not a release |
+| 2026-11-05 | Hodinkee Geneva Fall Auctions mega preview part 2 | Hodinkee | Skipped: auction preview |
+| 2026-11-05 | Fossil holiday curated selection | aBlogtoWatch | Skipped: sponsored retail roundup |
+| 2026-11-05 | IAMWATCH 2026 Singapore independent watchmaking event | Deployant | Skipped: event |
+| 2026-11-05 | X news search (6h) | X | Nothing actionable watch release news (JLC Friend of the House already logged morning; LV/Graff fashion not watches) |
+| 2026-11-05 | WatchPro feed | RSS | 403 again |
+| 2026-10-30 | Spinnaker Dumas GMT Inkdial on sale Nov 5 11:30 PM ET | Prior log | Pending tonight; revisit Nov 6 morning if sellout/news |
+| 2026-11-05 | Follow ups still open: GPHG winners Nov 7, Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+## Check run 2026-11-06 8:25 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-06 | Omega Seamaster Diver 300M blue ceramic/titanium ref. 210.92.44.20.03.001 ($10,000 US / EUR 9,700) and brown ceramic/Sedna Gold ref. 210.62.44.20.13.001 ($15,500 US / EUR 15,000); 43.5 x 14.27mm, 21mm lugs, cal. 8806, 300m; silent site drop | Omega US, Fratello, Gear Patrol | Covered (lead) in omega-seamaster-ceramic-yema-senans-gshock-2500-news, commit 517da10, build 42225524208 passed, live ~8:28 AM ET |
+| 2026-11-05 | Yema Senans Grande Lune CMM.22: 38.5 x 8.7 x 46.4mm, luminous 3D Grade X SLN moon at 7 o'clock with rotating bilobe, cal. CMM.22 micro rotor 70h, 200 pcs/color, EUR 2,470 leather / 2,570 mesh | Monochrome, Time and Tide | Covered (grouped) |
+| 2026-10-22 / US sale 2026-11-06 | G-Shock 2500 Series (GAC-2500 $145, GMC-2500 $280-$300, GMC-2500D $350); first pure analog Basic G-Shock; US web today ~10 AM-noon ET, Soho Nov 7; Japan Nov 7; JP preorders mostly sold out except white/yellow resin | Casio America PR, G-Central, Casio Japan | Covered (grouped); timed to US on-sale day |
+| 2026-11-05 | Spinnaker Dumas GMT Inkdial SP-5188: on sale since Nov 5 11:30 PM ET; still listed available at $495, 450/color, not sold out | Spinnaker site, prior log | Skipped: already covered in g-shock-union-spinnaker-inkdial-gmt-gphg-2026-news; no sellout drama |
+| 2026-11-06 | Breguet Classique Souscription Platinum 2026PT/28/9W6, CHF 58,000 / EUR 68,000; platinum colorway of 2025 anniversary / GPHG 2025 winner | Monochrome, Fratello | Skipped: niche white-metal variant of known piece |
+| 2026-11-06 | Andersen Geneve Communication 45 Supersonic London x Justin Hast, platinum, 20 pcs, price on request | Monochrome | Skipped: ultra niche indie LE |
+| 2026-11-05 | Louis Vuitton Tambour Convergence Mirror Steel W9ST11, 37 x 8mm hardened steel, $25,200 | Hodinkee | Skipped: fashion/luxury guichet, thin for audience |
+| 2026-11-06 | Fossil Signature CS-1 Swiss-made | aBlogtoWatch | Skipped: sponsored retail launch |
+| 2026-11-06 | Breguet Marine hands-on video; Fratello Top 5 October; T+T GPHG picks; SJX JM Fleury; Hodinkee Ateliers Associés / auction preview (already logged Nov 5) | Fratello, T+T, SJX, Hodinkee | Skipped: hands-ons, lists, features |
+| 2026-11-06 | WatchPro feed | RSS | 403 again |
+| 2026-11-06 | Nov 6 calendar guide How to Read Rolex Serial (9 AM ET) already scheduled; news post separate, does not crowd | content-calendar | Note |
+| 2026-11-06 | Follow ups still open: GPHG winners post Nov 7 (do not post early), Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-05 08:20 AM ET (last successful morning coverage) through 2026-11-06 08:25 AM ET; also absorbed Nov 5 12:18 PM Serica coverage and overnight Nov 5-6.
+
+## Check run 2026-11-06 ~12:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-06 | Klokers KLOK03 Automatic (LEAD): first mechanical Klokers after two bankruptcies; stacked clockwise discs; Miyota 82S0; 40 x 13.9 x 45mm L2L; 316L; sapphire; 30m; 20mm textile QR; six colorways (Yellow Dot, Blue Note, Yuri, Desert Storm, Orange Dot, Kaki K); EUR 890 incl VAT / launch EUR 790 until 20 Dec 2026; made in HK; 2yr warranty; available now klokers.com (~1 week delivery) | Monochrome (specs table authoritative), klokers.com Yellow Dot product | Covered (lead) in klokers-klok03-briston-compressor-praesidus-montar-trafford-violet-news |
+| 2026-11-06 | Briston Clubmaster Legend Compressor: dual crown (2 o'clock inner bezel, 4 o'clock time/date); 42 x 14.65mm cushion; steel OR Italian tortoiseshell acetate; 200m; K1 2.8mm domed; Seiko NH35 41h; black/navy; FKM 20→18mm; refs 26642.SA.T.1.FB / .15.FNB / 26642.PS.DC.1.FB / .15.FNB; EUR 590 acetate / EUR 610 steel | Monochrome, briston-watches.com | Covered (grouped) |
+| 2026-11-06 | Praesidus Montar Ranger Ana-Digi (44mm steel matte black, compass bezel, ana-digi, alarm/stopwatch, sapphire-coated mineral, 100m) and GMT (43mm polycarbonate, 24h bezel, field dial, 100m); both $275; 50 pcs/colorway (Ana-Digi: Flint/Graphite/Canyon/Cinder; GMT: Lichen/Dune/Signal/Basalt); caliber not named in source | Worn & Wound, praesidus.com/collections/montar | Covered (grouped); no invented caliber |
+| 2026-11-06 | Trafford Watch Co. Daytripper Violet Crown: Austin sunset gradient; 39.5 x 12 x 46mm L2L; 316L hardened; double-domed sapphire + exhibition; 100m; 20mm purple Italian leather (bracelet +$149); modified Miyota 9075 GMT hand removed; ±10s claimed; 42h; 200 numbered; US$799 / £725. T+T shop line says 20 pcs for T+T Shop/Discovery Studios (allocation, not total run) | Time and Tide (prefer brand + main table = 200), traffordwatchco.com | Covered (grouped) |
+| 2026-11-06 | Hodinkee Bring a Loupe | Hodinkee | Skipped: vintage auction pieces |
+| 2026-11-06 | Hodinkee Watches of Switzerland GPHG winners London exhibit | Hodinkee | Skipped: event; winners post is Nov 7 (do not post early) |
+| 2026-11-06 | Deployant Champagne Journal | Deployant | Skipped |
+| 2026-11-06 | X news search | X | Nothing actionable watch-release related |
+| 2026-11-06 | WatchPro feed | RSS | 403 again |
+| 2026-11-06 | Fratello / Revolution / SJX / aBlogtoWatch | Feeds | Nothing new in this window |
+| 2026-11-06 | Publish note: first push commit 15f1982 dated 12:30 ET ran while build clock was ~12:27 ET so future:false hid the post (404). Fix commit 187c5bc set date to 12:20 ET; rebuild 42262465277 passed; live 200 | GitHub Actions | Note |
+| 2026-11-06 | Follow ups still open: GPHG winners Nov 7, Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-06 8:25 AM ET (Omega morning roundup) through ~12:25 PM ET.
+
+## Check run 2026-11-06 ~6:15 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-06 | CWC Navy Eighty CD-1 (LEAD/standalone): 41mm (45mm w/ crown) x 12.7mm x 47mm L2L, 20mm fixed bars, polished steel 1980 pattern, sapphire, ceramic 60-click luminous bezel (Hodinkee: first ceramic on CWC RN Diver), Sellita SW200-1 Top Grade, X1 SLN, applied markers; 5 dial/lume configs (blue Vintage/BGW9; black Light Vintage); £2,500 incl VAT / £2,083.33 ex VAT (~$2,700 Hodinkee); small batches not numbered LE; brand page showed Unavailable at check | cwcwatch.com product page, Hodinkee Introducing (15:25 ET) | Covered (standalone): cwc-navy-eighty-cd1-news |
+| 2026-11-06 | Hodinkee Tudor Hero Era Rally dispatch | Hodinkee | Skipped: feature/event, not a release |
+| 2026-11-06 | Hodinkee Watches for ELA charity auction picks | Hodinkee | Skipped: auction |
+| 2026-11-06 | W&W eBay Finds (vintage Bulova / Zenith / Seiko 5) | Worn & Wound | Skipped: retail roundup |
+| 2026-11-06 | W&W G-Shock GMC2500 write up | Worn & Wound | Skipped: already covered in omega-seamaster-ceramic-yema-senans-gshock-2500-news morning |
+| 2026-11-06 | Monochrome Klokers KLOK03 | Monochrome | Already covered in noon klokers roundup |
+| 2026-11-06 | Teddy Baldassarre Seiko SSK059 Polar review | Teddy | Skipped: review, not a release |
+| 2026-11-06 | Fratello (Breguet Marine video, Top 5 Oct, Souscription Pt, Omega Seamaster already covered) | Fratello RSS | Nothing new worth a post in this window |
+| 2026-11-06 | X news / recent search | X MCP | No actionable watch-release stories (celebrity fashion, unrelated) |
+| 2026-11-06 | WatchPro feed | RSS | 403 again |
+| 2026-11-06 | Follow ups still open: GPHG winners Nov 7 (do not post early), Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-06 12:25 PM ET through ~6:15 PM ET.
+
+## Check run 2026-11-07 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-07 | Horologically Unique HU-02 (LEAD/standalone): Singapore indie; Robert Cart Chronoscope wandering jump hour; 38 x 38 L2L x 11.5mm (10.1 w/o crystal), lugless Disco Volante case, concealed crown; Classic naval brass cream dial USD 3,850; Silver Speciale steel USD 3,980; modified ETA 2824-2, 25j, 28,800 vph, 32h; 30m; 18mm QR; limited allocation window TBC (run size not stated) | Monochrome spec table, horologicallyunique.com | Covered (standalone): horologically-unique-hu-02-wandering-jump-hour-news, commit 6c02234, build 42376517965 passed, live 200 |
+| 2026-11-07 | Fratello Favre Leuba Chief Skeleton hands-on | Fratello | Skipped: hands-on, not a new launch in window |
+| 2026-11-07 | Monochrome Petrolhead Corner Cavën Hommage 26 | Monochrome | Skipped: car |
+| 2026-11-07 | aBlogtoWatch Peacock Black Hole tourbillon review; T+T Yacht-Master RLX Ti vs Land-Dweller video; T+T VC Sydney event | aBTW, T+T | Skipped: review/video/event |
+| 2026-11-07 | WatchPro feed | RSS | 403 again |
+| 2026-11-07 | GPHG 2026 ceremony today 12:30 PM ET; winners post at noon/6 PM run, not before results | Prior | Open |
+| 2026-11-07 | Follow ups still open: GPHG winners today, Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-06 6:15 PM ET through ~2026-11-07 8:20 AM ET.
+
+## Check run 2026-11-07 ~12:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-07 | GPHG 2026 livestream posts (ceremony starts 12:30 PM ET, results not out yet) | Hodinkee, Monochrome | Open: write winners post at 6 PM run once results are published |
+| 2026-11-07 | T+T Last Week in Watches (Andersen, Roger Dubuis, Louis Vuitton) | T+T | Skipped: recap of items already logged/skipped Nov 4 to 6 |
+| 2026-11-07 | W&W Watches, Stories & Gear (new Fossil, watch-shaped ring, knives) | Worn & Wound | Skipped: gear roundup; Fossil CS-1 already skipped Nov 6 |
+| 2026-11-07 | Fratello Strap Review 74 StrapKlub | Fratello | Skipped: strap review |
+| 2026-11-07 | Deployant Nomos Club Sport 34 All Silver | Deployant | Already covered Nov 5 roundup |
+| 2026-11-07 | WatchPro feed | RSS | 403 again |
+| 2026-11-07 | Follow ups still open: GPHG winners (6 PM run), Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-07 8:20 AM ET through ~12:25 PM ET.
+
+## Check run 2026-11-07 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-07 | GPHG 2026 winners (LEAD): Rexhep Rexhepi RRCHF Chronograph Flyback Aiguille d'Or; full list of 20 prizes (GS Ushio 300 Diver Sports, Parmigiani Tonda PF Chronographe Mystérieux, Chopard L.U.C 1860 + Mystery Nut, AP RD#5 + 150 Heritage, Cleguer, Otsuka Lotec No.8, SpaceOne X Baltic, etc.) | Revolution full list, Monochrome | Covered (standalone): gphg-2026-winners-rexhep-rexhepi-aiguille-dor-news, commit e6f0d8b, build 42424767853 passed, live 200 |
+| 2026-11-07 | Archi Works X AVW The Diplomat 1.87: 35mm x 10.05mm, 19mm lugs, LJP D100 Soigné, 50h, 50m, Aurora/Azure 100 pcs each, EUR 2,250 ex VAT, ships next week | Fratello | Grouped into GPHG post as "Also new today" |
+| 2026-11-07 | aBTW podcast #246; T+T Baume & Mercier NYC event | aBTW, T+T | Skipped: podcast/event |
+| 2026-11-07 | WatchPro feed | RSS | 403 again |
+| 2026-11-07 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | GPHG closed |
+
+Window checked: ~2026-11-07 12:25 PM ET through ~6:20 PM ET.
+
+## Check run 2026-11-08 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-05 | Timex Atelier Marine M1a blue (TW6A20500 $950 NBR / TW6A20400 $1,050 bracelet) and GMT24 M1a red and blue (TW6A20700 $1,350 NBR / TW6A20600 $1,450 bracelet). Official blog Nov 5; missed by earlier RSS-only runs; weekend writeups Nov 7-8. Specs from Timex product pages (Marine reserve ~38h on product pages vs 36h on the blog). | timex.com blog + product JS prices (in stock), The Gadgeteer | Covered (lead) in timex-atelier-marine-gmt24-m1a-gshock-mudman-earthwatch-news, commit c5219d7, build 42484530823 passed, live 200 |
+| 2026-11-07 | G-Shock Mudman Earthwatch Japan GW-9503KJ-2JR shoebill collab, ¥64,900 incl. tax, Japan, retailers list on sale Nov 13 2026, 56.7 x 52.7 x 14.8 mm, 88 g, module 3553, Tough Solar, Multiband 6 | Gadgeteer Nov 7, Notebookcheck, webChronos Nov 8, Clock House, oomiya | Covered (grouped, also new) |
+| 2026-11-07 | GPHG 2026 winners recaps (Hodinkee, Fratello, Monochrome, Revolution) | Main feeds | Already covered Nov 7 6 PM: gphg-2026-winners-rexhep-rexhepi-aiguille-dor-news |
+| 2026-11-07 | Archi Works x AVW Diplomat 1.87 (Fratello recap still in window) | Fratello | Already grouped into GPHG post |
+| 2026-11-08 | Monochrome racing chronograph buying guide; Fratello Breguet pocket watch mystery; Fratello Sinn U50 vs Oris Aquis Date; T+T wave dials | Monochrome, Fratello, T+T | Skipped: guides, features, not releases |
+| 2026-11-08 | aBTW hands-on Moser Pioneer Cylindrical Tourbillon Saquon Barkley | aBlogtoWatch | Skipped: launched Oct 19, already logged |
+| 2026-11-08 | Klokers KLOK-03 (Gadgeteer recap); Casio CMK-100 (wire recaps); Formex Essence Ceramica Redshift (updated page) | Various | Already covered or previously skipped |
+| 2026-11-08 | Omega Speedmaster Masters Green 310.60.42.50.10.002 | Gear Patrol, HiConsumption, Haute Time | Skipped: quiet catalog add covered around July 2026, old |
+| 2026-11-08 | Fossil Signature CS-1 | W&W earlier | Already skipped Nov 6/7 |
+| 2026-11-08 | X news / r/Watches | X search_news (18h); reddit JSON 403 | No actionable watch-release stories (G-Shock 2500 Singapore celebrity launch already covered; unrelated celebrity/political items) |
+| 2026-11-08 | WatchPro feed | RSS | 403 again |
+| 2026-11-08 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-07 6:20 PM ET through ~2026-11-08 8:20 AM ET.
+
+## Check run 2026-11-08 ~12:30 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-06 | Davosa Cupex Automatic (LEAD): 40.0 x 10.2 x 45.6 mm L2L, 23.8 mm integrated bracelet, 132 g, sapphire, 100 m, DAV 3021 (Sellita SW200-1) with date and hacking. Steel refs 161.597.10 silver / 161.597.40 blue / 161.597.50 black $1,150 on Davosa USA and €1,150 on davosa.com; bicolor gold IP 161.598.10 silver / 161.598.50 black $1,200 / €1,200. In stock both shops. WhoWatchWear (Nov 8) reports ~38h reserve and 28,800 vph; brand pages checked do not list those two figures. Quiet early Nov launch (Chronoscout tracked from Nov 6); missed by earlier RSS-only runs. | davosa.com, davosa-usa.com product JSON, WhoWatchWear | Covered (lead) in davosa-cupex-auret-mederi-news, commit dcd0322, build 42505072176 passed, live 200 |
+| 2026-11-08 | Auret Mederi (Origin black, Horizon blue, Legacy burgundy): T+T Micro Mondays today; announced ~Sep 19. Official auret.co countdown to Nov 9 2026 launch (first 100 collectors signup), no price on splash page. T+T: 40 x 10.5 x 46 mm L2L, 20 mm lugs, 12 sided bezel, 100 m, sapphire both sides, Sellita SW260 D4, 31 jewels, 41h, small seconds, no date window, US$2,200 from Nov 9. Earlier Sept coverage cited €1,750. | Time and Tide, auret.co | Covered (grouped, also new) |
+| 2026-10-29 | Raymond Weil Freelancer RW1212 Anthracite Skeleton 40 mm (2786-STC-60000 leather £3,395 / 2786-ST-60000 bracelet £3,495 per Oracle of Time) | Oracle of Time Oct 29, Texture.press Nov 8 | Skipped: launched Oct 29, old; Texture is a late writeup |
+| 2026-11-08 | Gear Patrol "28 New Watches You Missed" recap | Gear Patrol | Skipped: recap of already covered or previously skipped items (Timex Atelier, Yema Senans, Serica 8315-3, Omega ceramic Seamasters, Praesidus Montar, GPHG adjacent, Orient Star Skeleton, Casio CMK-100, etc.) |
+| 2026-11-08 | Deployant "The Grail Watch" essay; Monochrome racing chrono guide; Fratello GPHG recap; Fratello Breguet pocket watch mystery | Deployant, Monochrome, Fratello | Skipped: features/already covered (same as 8 AM run for the Fratello/Monochrome items) |
+| 2026-11-08 | WatchPro feed | RSS | 403 again |
+| 2026-11-08 | r/Watches new.json | reddit | Fetch returned empty/non-JSON |
+| 2026-11-08 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-08 8:20 AM ET through ~2026-11-08 12:30 PM ET.
+
+## Check run 2026-11-08 ~6:30 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-08 | Citizen Sorcerer Mickey's 100th Anniversary Macy's Parade AW1696-03W: 40 mm x 9.29 mm two tone steel, sapphire, J810 Eco-Drive with date, WR50, blue leather strap (Notebookcheck says black; Citizen page says blue), 500 numbered pieces, $395, Macy's and citizenwatch.com exclusive, orderable | citizenwatch.com product JSON, The Gadgeteer, Notebookcheck | Covered standalone in citizen-sorcerer-mickey-macys-parade-aw1696-news, commits 51d9474 + 1101d31 (date fix), build 42535038889 passed, live 200 |
+| 2025-12-04 | Ressence TYPE 3 MN Marc Newson (designwanted Nov 8 recap) | designwanted, W&W Dec 2025 | Skipped: launched Dec 4 2025, old |
+| 2026-11-08 | Casio CMK-100 (Antara wire), G-Shock Mudman Earthwatch (webChronos), Gear Patrol recap | Various | Already covered or skipped |
+| 2026-11-08 | RSS feeds (Hodinkee, Monochrome, Fratello, W&W, aBTW, T+T, Revolution, SJX, Deployant) | RSS 7h window | 0 new items; WatchPro 403 |
+| 2026-11-08 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-08 12:30 PM ET through ~2026-11-08 6:30 PM ET.
+
+## Check run 2026-11-09 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-09 | Ming 51.01 Halo (LEAD): crystallised grade 5 titanium with 5N rose gold tone coating, 37 x 8 mm, 43 mm L2L, 50 m (SJX), LJP 7380.M1 hand wound 2.7 mm, 3 Hz, 90h, no lume, 20 mm Jean Rousseau strap, 150 pcs, CHF 10,900 excl tax, orders Nov 10 1 PM GMT | Hodinkee, Monochrome, SJX (all Nov 9), ming.watch homepage features it | Covered (lead) in ming-51-01-halo-awake-son-mai-garrick-s8-news, commit 81c1872, build 42624503287 passed, live 200 |
+| 2026-11-09 | Awake Sơn Mài Silver Leaf Vignette dials: Java Green, Gentian Blue, Indian Red (~100/yr each), Purple Viola 200 pcs; 38 x 44.75 x 11.5 mm, 100 m, LJP G101 68h, €2,640 incl VAT (~$2,950 per Hodinkee), deliveries late Nov | Hodinkee, Time and Tide | Covered (grouped) |
+| 2026-11-09 | Garrick S8: 39 x 8 mm 904L, 100 m, Garrick S8 caliber 21,600 vph ~60h, 5/yr, from GBP 59,500 steel / GBP 73,000 precious metal excl VAT, debuts IAMWATCH Singapore Nov 12 to 15 | Monochrome, garrick.co.uk | Covered (grouped) |
+| 2026-09 | Glashütte Original 70s (T+T hands on Nov 9) | T+T, Monochrome Sep 16 | Skipped: launched Sept 2026 |
+| 2026-11-09 | Fratello hands on Rado DiaStar Original Skeleton (two) and Sinn EZM 19; aBTW Ariel CEO column; Revolution independents feature; SJX tourbillon history | Fratello, aBTW, Revolution, SJX | Skipped: hands ons and features, not fresh launch news |
+| 2026-11-09 | WatchPro feed 403; Deployant timeout | RSS | Not checked |
+| 2026-11-09 | Follow ups still open: Ming Halo orders open Nov 10, Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-08 6:30 PM ET through ~2026-11-09 8:20 AM ET.
+
+## Check run 2026-11-09 ~12:30 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-09 | Timex Marlin California Dial LE TW6A28700 (LEAD): 34 mm polished steel, domed acrylic, black California dial (Roman 10/11/1/2, Arabic 4/5/7/8, sticks 3/6/9), hand wound, 30 m, 33.2 g, brown leather QR, 200 numbered pcs, $299; 1 to 100 at Windup Watch Fair NYC, 101 to 200 timex.com only from Nov 9. Timex lists 13.5 mm height; Windup lists 10.5 mm, 41 mm L2L, 18 mm lugs, Seagull movement | timex.com product page and blog, Windup Watch Shop, Gizmochina | Covered (lead) in timex-marlin-california-dial-gshock-monochrome-mtm-news, commit 7462059, build 42664458270 passed, live 200 |
+| 2026-11 | G-Shock monochrome MTM: DW-5600MTM-8 / DW-5900MTM-8 ¥15,950, DW-6900MTM-8 ¥17,050, DWE-5600MTM-8 multi material band ¥28,050 (Japan, Nov 2026) | Oomiya, Notebookcheck x2, Gizmochina | Covered (grouped, also new) |
+| 2026-09 | Orient Bambino Version 7 36.4 mm RA-BB0101S etc. | orient-watch.com (Launch Sep 2026), Orient USA | Skipped: launched Sept 2026 |
+| 2026-10-29 | Bell & Ross BR-05 Chrono Snow Rocket (250 pcs, $7,200 rubber / $7,700 steel) | bellross.com, Haberdasher Oct 29, webChronos Nov 9 | Skipped: announced Oct 29, old |
+| 2026-11-09 | Gadgeteer weekly recap (Oris oxblood, Oceanus Manta MOP, CRW-002 already logged); Monochrome Auret Mederi first look; Hodinkee happy hour photo report; RSS rest repeats of morning items | Various | Skipped: already covered or features |
+| 2026-11-09 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-09 | Follow ups still open: Ming Halo orders open Nov 10, Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-09 8:20 AM ET through ~2026-11-09 12:30 PM ET.
+
+## Check run 2026-11-09 ~6:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-09 | WatchCharts November 2026 Market Update (LEAD): Oct overall index down 0.8%, Rolex down 1.1%, Patek down 0.4%, AP up 0.2%, Patek up 15.6% YoY, overall up 7.5% YoY; Ming up 3.1%, Parmigiani up 1.7%, Omega down 1.7%; Tudor Sub up 2.7%, Rolex GMT Master down 1.8%; IWC and Panerai ~40% below retail (IW371605 ~$5,100 vs $9,200, IW389101 ~$5,900 vs $10,200, PAM422 ~$5,500 vs $13,200, PAM01109 ~$6,100 vs $10,800) | watchcharts.com (Nov 9) | Covered standalone in watchcharts-november-2026-market-update-iwc-panerai-below-retail-news, commits a138ab2 + 932c876 (date fix), build 42720214146 passed, live 200 |
+| 2026-08-12 | Boldr x Windup Venture LE V3 Sand ($429, 100 pcs) via CasebackChron Nov 9 | Windup chronicle Aug 12, Gear Patrol, IMBOLDN | Skipped: announced Aug 12, now unavailable |
+| 2026-09-29 | Benlywatch Desktop 95 ($159, 500 pcs, Swiss quartz, 39 mm) via Gadgeteer Nov 9 | benlywatch.com product JSON (published Sep 29) | Skipped: listed since Sept, preorder not new |
+| 2026-11-09 | Fulton x Kamen Rider 55th Anniversary chronograph (1,971 pcs, ¥49,500, Japan) | Mantanweb | Skipped: minor, Japan only licensed piece |
+| 2026-11-09 | Junghans Windup showroom open house (W&W); Fratello Awake and W&W Ming repeats; Teddy SSK059 review and vintage Fifty Fathoms feature | RSS | Skipped: event or already covered or features |
+| 2026-11-09 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-09 | Follow ups still open: Ming Halo orders open Nov 10, Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-09 12:30 PM ET through ~2026-11-09 6:25 PM ET.
+
+## Check run 2026-11-10 ~8:15 AM ET (entry restored at noon run; the original row was missing from this file)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-10 | Vacheron Constantin Fiftysix Self Winding 4600E/000A-H177 $14,300 and Complete Calendar 4000E/000A-H178 $33,900, grey two tone dials (LEAD); MB&F LM101 Gabriel Colliard enamel trilogy $131,000 | Hodinkee, Monochrome, Fratello, SJX | Covered in vacheron-constantin-fiftysix-grey-two-tone-mbf-lm101-colliard-news, commits 2ae5bf9 + fc5f726, build 42823493691 passed, live |
+| 2026-11 | Yema Senans; Laurent Ferrier Iceberg | Prior | Skipped at 8 AM run (Yema covered Nov 6) |
+
+## Check run 2026-11-10 ~12:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-10 | Albishorn Voisin Aérosport (LEAD): first time only Albishorn, 38 x 9.6 mm steel, 45.2 mm L2L, crown at 10, 50 m, three level sector dial Classic / Ice Blue, ALB04 M (AMT base) hand wound COSC, 4 Hz, 60h, 20 mm lugs, 99 per color over three years, CHF 3,450 straps / CHF 3,900 bracelet excl tax, albishorn-watches.ch only from Nov 11 | SJX, Monochrome, W&W review (all Nov 10) | Covered (lead) in albishorn-voisin-aerosport-jlc-collectibles-angelier-news, commit 212b62b, build 42863963801 passed, live 200 |
+| 2026-11-10 | Jaeger-LeCoultre The Collectibles VIII (US market vintage capsule, Madison Ave boutique until Nov 20, no prices) | Time and Tide | Covered (grouped) |
+| 2026-11-10 | Angelier dress watch Kickstarter: 37.2 x 8.7 mm, Miyota 9039, EUR 479 pledge / EUR 699 retail, delivery Apr 2027 | Monochrome | Covered (grouped) |
+| 2026-11-10 | Nomos Club Sport neomatik 34 All Silver (W&W) | W&W | Skipped: already covered Nov 5 |
+| 2026-11-10 | Hodinkee Geneva auction takeaways; Fratello best Speedmaster 2026; T+T best time only; Revolution Chaykin SC02C; Teddy anOrdain review; Vacheron Fiftysix and MB&F repeats | RSS | Skipped: features or already covered |
+| 2026-11-10 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-10 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-10 8:15 AM ET through ~2026-11-10 12:25 PM ET.
+
+## Check run 2026-11-10 ~6:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-10 | Luminox Pacific Diver Automatic LE XS.3109.N (LEAD): 42 mm steel, burnt orange ceramic insert, black wave dial, Sellita SW200-1 ~38h, 200 m, 16 LLT, 24 mm rubber, 400 pcs, $1,745 / £1,489 / €1,395 / CAD 2,550 (store page live since Nov 5, official announcement Nov 10) | Luminox EU news, luminox.com, ca.luminox.com, Watch Insider, Gadgeteer Nov 6 | Covered (lead) in luminox-pacific-diver-orange-citizen-promaster-uncharted-waters-news |
+| 2026-11-10 | Citizen Promaster Dive Uncharted Waters US launch (Peter Miller): BN0251-04L 44 mm strap $425; BN0276-54L and BN0270-51E 40.6 mm bracelet $450; Citizen pages list conflicting calibers E118/E168, caliber not named | citizenwatch.com x3, Gizmochina | Covered (grouped) |
+| 2026-11-05 | Jack Mason Strat-o-timer GMT Triton Meteorite ($1,449, Miyota 9075) | jackmasonbrand.com (published Nov 6, sold out), Gear Patrol Nov 5 | Skipped: announced Nov 5, sold out |
+| 2026-10-29 | Norqain Wild ONE Skeleton X-Lite Turquoise ($13,900) | norqain.com, Time and Tide | Skipped: launched Oct 29 |
+| 2026-11-10 | W&W HU-02 (covered Nov 7), Nomos All Silver (covered Nov 5), Fratello On Air, Teddy Fiftysix (covered) | RSS | Skipped: already covered or features |
+| 2026-11-10 | WatchPro feed 403; Reddit JSON blocked | RSS | Not checked |
+| 2026-11-10 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-10 12:25 PM ET through ~2026-11-10 6:25 PM ET.
+
+## Check run 2026-11-11 ~8:15 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-11 | Panerai Submersible Marina Militare Destro PAM01757 (44 mm, P.980, no date) and GMT PAM01758 (42 x 14.38 mm, P.900/GMT24H caller GMT), black ceramic, 500 m, EUR 12,300 / 12,700, US AD $12,700 / $13,100 (LEAD) | Monochrome, Fratello, Panerai page, The 1916 Company | Covered (lead) in panerai-submersible-marina-militare-pam01757-pam01758-urwerk-krayon-tangens-news, commits 9aab9ac + 4616082 (time fix), build 43028143048 passed, live 200 |
+| 2026-11-11 | Urwerk UR-101 Green Mamba, 41 mm black PVD, 50 pcs, CHF 33,000 | Monochrome | Covered (grouped) |
+| 2026-11-10 | Krayon Anywhere Magnolia, 39 mm platinum, 15 pcs, CHF 178,000 | Hodinkee, Monochrome, Deployant | Covered (grouped) |
+| 2026-11-11 | Tangens Komposition Automatic Storm (Dusty Blue / Purple), EUR 469 (Monochrome sponsored post) | Monochrome | Covered (grouped) |
+| 2026-11 | Breguet Souscription Pt (SJX, skipped Nov 6); Lange Datograph Perpetual hands on; Fratello Albishorn repeat and Astron essay; aBTW CW C1 Jump Hour review; Revolution Tixier, Artisans Kipchoge, indie essay | RSS | Skipped: already logged, hands on or features |
+| 2026-11-11 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-11 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-10 6:25 PM ET through ~2026-11-11 8:15 AM ET.
+
+## Check run 2026-11-11 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-11 | Maen Grand Tonneau Jump Hour permanent collection (LEAD): 34 x 45 x 9.7 mm steel tonneau, modified Seagull ST1721 jump hour, display back, 50 m, refs M8.1.1 to M8.1.4, EUR 899 incl VAT (store EUR 719.20 ex VAT), on sale Dec 10 16:00 CET; collab was EUR 999 | Monochrome, maenwatches.com | Covered (lead) in maen-grand-tonneau-jump-hour-h-by-bohen-plongeur-530-moritz-grossmann-benu-1878-news, commit 9483909, build 43067671803 passed, live 200 |
+| 2026-11-11 | H by Bohen Plongeur 530: 39 x 46.5 x 12.6 mm, 530 m, Soprod P24, crown at 12 or 6, EUR 1,499 launch offer, deliveries Christmas 2026 (aBtW sponsored) | aBlogtoWatch, bohen-watches.com | Covered (grouped) |
+| 2026-11-11 | Moritz Grossmann Benu 1878: 41 x 11.35 mm steel, cal 100.1, 26 pcs, EUR 38,500 excl tax | Monochrome (grossmann-uhren.com blocked curl) | Covered (grouped) |
+| 2026-11-11 | Fratello Garrick S8 (covered Nov 9); Hodinkee GPHG podcast | RSS | Skipped: already covered or feature |
+| 2026-11-11 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-11 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-11 8:15 AM ET through ~2026-11-11 12:20 PM ET.
+
+## Check run 2026-11-11 ~6:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-11 | TAG Heuer Aquaracer Professional 300 x Time+Tide Sundowner II (LEAD): 42 x 12 x 48 mm sandblasted grade 2 Ti, grey ceramic bezel, black wave dial no date, COSC TH31-01 no date version 80h, 300 m, 21 mm lugs; WBP5184.FT6257 rubber 450 pcs $5,100 / WBP5185.BF0010 bracelet 50 pcs $5,750; priority sale Nov 12 11:00 EST, public 15:00 EST. Hodinkee says not chronometer, T+T, Fratello and dial say COSC | Time+Tide, Hodinkee, Fratello, W&W | Covered (lead) in tag-heuer-aquaracer-time-tide-sundowner-ii-news, commit 4e751c4, build 43119659980 passed, live 200 |
+| 2026-11-11 | G-Shock GMA-P2110B-1A / -5A compact CasiOak black and brown, 40.5 mm, $145 | Teddy Baldassarre (says added earlier this fall) | Skipped: not new this week, minor |
+| 2026-11-11 | W&W Seiko H601-5480 "Upside-Down Arnie"; Monochrome Benu 1878 (covered noon) | RSS | Skipped: vintage feature or already covered |
+| 2026-11-11 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-11 | Follow ups still open: Zenith after Nov 12, Swiss exports Nov 19, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-11 12:20 PM ET through ~2026-11-11 6:25 PM ET.
+
+## Check run 2026-11-13 ~8:20 AM ET (Nov 12 runs missed; window covers them)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-12 | Christopher Ward x Mr Jones C1 Bel Canto Lucia (LEAD): 41 mm Gr 5 Ti, 14.31 mm, 48 mm L2L, FS01 on SW200-2, 30 m, bird tail hammer, 19 pad printed colors, not limited; $5,550 leather / $5,895 Bader / $5,995 Consort (CW US store) | Worn & Wound, christopherward.com | Covered (lead) in christopher-ward-bel-canto-lucia-zenith-gfj-shapiro-petermann-bedat-2914-murakami-news, commit 2542591 |
+| 2026-11-12 | Zenith G.F.J. Calibre 135 Double Signed J.N. Shapiro: 39.15 x 10.5 mm RG, 25 pcs, CHF 68,900 (about $82,700; aBtW $83,150, bracelet +CHF 50,000, $143,500) | Monochrome, aBtW, Fratello, Hodinkee, T+T | Covered (grouped); closes "Zenith after Nov 12" follow up for releases |
+| 2026-11-11 | Petermann Bédat 2914 Monopusher: 36.5 x 9.9 mm Pt, cal 234, 56 h, 20 pcs, CHF 180,000 excl tax | Revolution, Hodinkee | Covered (grouped) |
+| 2026-11-12 | Takashi Murakami Time Objects Skull Flowers Cylindrical Jumping Hours Tourbillon, KM 7012 TM by Marco Tedeschi, CHF 85,000 to 148,000 | Monochrome | Covered (grouped) |
+| 2026-11-12/13 | UN Freak S Purple Enamel; Glashütte Original Senator Aventurine; Czapek Crossroads Lightning; Trilobe Une Folle Journée 2nd gen; Mickaël Gaspar Souscription; Brellum Duobox 39 TC blue; ArtyA Purity Curvy HMS; Fortis Novonaut N-42 TR; RZE Seeker; Anders & Co AC3 Lago; Vario Futurist Tantalum; Vander Avort Lovon; Blancpain Ladybird Zodiaque; IAMWATCH x Hour Glass LEs | RSS (Monochrome, W&W, aBtW, Fratello, T+T, Revolution) | Not covered this run; candidates for a later roundup if still fresh |
+| 2026-11-13 | Richemont H1 sales up 17%; Patek Philippe Museum 25th anniversary; Christie's HK; Hodinkee Rexhepi piece, Magazine Vol 17 | Monochrome, Revolution, Hodinkee | Skipped: business or features (Richemont possible industry item) |
+| 2026-11-13 | WatchPro feed returned 0 items | RSS | Not checked |
+| 2026-11-13 | Follow ups still open: Swiss exports Nov 19, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-11 6:25 PM ET through ~2026-11-13 8:20 AM ET.
+
+## Check run 2026-11-13 ~12:30 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-13 | Studio Underd0g 04SERIES Calendar (LEAD): first automatic and first calendar; 37 or 38.5 mm steel, 44.5 mm L2L both sizes, 13.5 mm, Seagull ST-2115B (ST-2100 base + 34 parts), 28,800 vph, 42 h, retrograde date, moonphase, manual weekend indicator, 50 m, 20 to 16 mm strap; $1,100 / GBP 750 / EUR 800 / CHF 800; not limited, on sale Nov 17 | Hodinkee, Monochrome, T+T, Fratello, underd0g.com | Covered (lead) in studio-underd0g-04series-calendar-brellum-duobox-39-tc-raul-pages-rp2-news, commit 29ca69b, build 43472988281 passed, live 200, all links tested 200 |
+| 2026-11-13 | Brellum Duobox 39 TC Moonphase Chronometer blue: 39 mm (Fratello 39.5), 48 L2L, 15.2 mm, BR-751 COSC (7751), 46 h, 100 m, 46 pcs, CHF 3,600 excl VAT (Fratello CHF 3,890) | Monochrome, Fratello, aBtW | Covered (grouped) |
+| 2026-11-13 | Raúl Pagès RP2 The Hour Glass Edition: 38.5 x 11.5 mm steel, 3 pcs, price on request (standard RP2 CHF 89,000) | Monochrome | Covered (grouped) |
+| 2026-11-12/13 | Fortis Novonaut N-42 TR Halo (F2040021/22/23, $5,950, CHF 5,450): WhoWatchWear article dated Oct 14, so launch may predate this week | Fratello, WatchTime, WhoWatchWear | Skipped: launch date unclear, possibly October |
+| 2026-11-13 | March LA.B Mansart Small Second Golden Hour (Hodinkee hands on); Hodinkee Bring a Loupe, happy hour; Fratello top 5 of 2026, Lange Saxonia AC video; Revolution material feature | RSS | Skipped: hands on of existing model or features |
+| 2026-11-13 | Earlier uncovered candidates (UN Freak S Purple, GO Senator Aventurine, Czapek Crossroads Lightning, etc.) | Prior | Still uncovered; aging out |
+| 2026-11-13 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-13 | Follow ups still open: Swiss exports Nov 19, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-13 8:20 AM ET through ~2026-11-13 12:30 PM ET.
+
+## Check run 2026-11-13 ~6:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-13 | W&W and Teddy Baldassarre on Studio Underd0g 04SERIES; Teddy on Zenith G.F.J. J.N. Shapiro; Monochrome Raúl Pagès RP2 Hour Glass | RSS | Skipped: already covered today |
+| 2026-11-13 | Hodinkee Vacheron Constantin Concours dispatch, vintage book review, happy hour | RSS | Skipped: features or events |
+| 2026-11-13 | Fratello, aBtW, T+T, Revolution, SJX, Deployant: no new items in window | RSS | Nothing new |
+| 2026-11-13 | WatchPro feed 403; r/Watches JSON blocked to curl | RSS | Not checked |
+| 2026-11-13 | Follow ups still open: Swiss exports Nov 19, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-13 12:30 PM ET through ~2026-11-13 6:25 PM ET. No post.
+
+## Check run 2026-11-14 ~8:25 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-12 | Citizen Attesa Death Star II BY1004-50E (LEAD): 41.5 mm black DLC Super Titanium, 10.8 mm, sapphire, 100 m, H874 Eco-Drive radio sync, perpetual calendar, world time, power reserve, Death Star moonphase; $1,500 USD Citizen US; limit 400 per Citizen US page vs 1,500 per Notebookcheck/Gadgeteer (flagged); Japan Nov 5 at JPY 162,800 (about $1,019) | citizenwatch.com, Gizmochina, The Gadgeteer, Notebookcheck, Esquire UK | Covered in citizen-attesa-death-star-ii-by1004-news, commits b842249 + 73a27c8 (time moved to 08:15, first build ran before 08:30 post time), build 43599916051 passed, live 200, links 200 except eBay 403 / Amazon 503 bot blocks |
+| 2026-11-14 | Nubeo Tranquility Automatic Star Trek 60th LE ($540, 3 x 150 pcs) aBtW hands on | aBtW, WatchOverviews | Skipped: launched Sept 4 |
+| 2026-11-13 | NOMOS Worldtimer Dark, Metro ice blue (DUW 4701, $4,500 / $5,390), Club 38 roundup on nxtmag | nxtmag, Fratello (Sept 29), nomos-glashuette.com | Skipped: NOMOS Forum releases from late September |
+| 2026-11-14 | Fratello Auret Mederi (covered Nov 8); aBtW Underd0g 04Series (covered Nov 13); SJX Krayon Magnolia (covered Nov 11); Monochrome Petrolhead, Fratello RAAF, T+T Rado event, Revolution IAMWATCH, SJX Phillips HK | RSS | Skipped: covered or features |
+| 2026-11-14 | WatchPro feed 403 | RSS | Not checked |
+| 2026-11-14 | Follow ups still open: Swiss exports Nov 19, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-13 6:25 PM ET through ~2026-11-14 8:25 AM ET.
+
+
+## Check run 2026-11-14 ~6:20 PM ET (12 PM run failed and logged nothing; window covers it)
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-13 | Kurono Tokyo "Structure" Chronograph S1 (LEAD): new Structure series by Hajime Asaoka; 40 mm high polished 316L steel, 13.15 mm incl box sapphire, 50.2 mm L2L, 22 mm lugs, 3 atm, rubber; NE86PWT auto chrono 34 jewels 28,800 vph about 45 h; four layer dial, near zero parallax; teal, salmon, white; $3,690 excl VAT/duties (JPY 632,500 incl tax); one online order window Nov 19 11 PM JST = 9 AM ET; limited, quantity not published, not repeated; deliveries mid Dec; 10% US tariff collected on delivery | kuronotokyo.com, Watch Media Online, The Gadgeteer, Hypebeast, Bersenti | Covered (lead) in kurono-tokyo-structure-chronograph-s1-citizen-promaster-air-champagne-news, commit 97b8379, build 43652804867 passed, live 200 |
+| 2026-11-14 | Citizen Promaster Air Automatic NK0040-58P champagne: 40 mm Super Titanium, slide rule bezel, sapphire, 200 m, cal 8310 auto 60 h hacking, $895 US / GBP 599 UK; Citizen page copy says champagne but spec table says Ivory (flagged) | citizenwatch.com, Gizmochina | Covered (grouped) |
+| 2026-11-14 | Davosa Cupex (covered Nov 8); Yema Senans Grande Lune (covered Nov 6); Vacheron Fiftysix steel grey (Deployant, covered Nov 10); aBtW Underd0g 04Series (covered Nov 13) | montre24, TWN, Deployant, aBtW | Skipped: already covered |
+| 2026-11-14 | T+T Last Week in Watches recap incl. Sartory Billard SB04-E Shanga (100 pcs EUR 4,800), Venezianico Redentore Baekma (800 pcs EUR 1,050), Hublot Big Bang Soldier All Black (50 pcs GBP 22,900), Straum x RTS Jan Mayen Ti Stormy Seas, MING 51.01 Halo | Time+Tide | Skipped: weekly recap of earlier week releases; candidates only if still fresh |
+| 2026-11-14 | Monochrome ABCs of Time dials; W&W Watches, Stories & Gear; Hodinkee, Fratello, Revolution, SJX, Teddy: nothing new in window | RSS | Skipped: features or nothing new |
+| 2026-11-14 | WatchPro feed returned 0 items; r/Watches JSON blocked to curl | RSS | Not checked |
+| 2026-11-14 | Follow ups still open: Swiss exports Nov 19, Kurono S1 order window Nov 19 9 AM ET, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Kurono S1 added |
+
+Window checked: ~2026-11-14 8:25 AM ET through ~2026-11-14 6:25 PM ET. Note: the 12 PM run failed and logged nothing.
+
+
+## Check run 2026-11-15 ~8:25 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-12/15 | Wren Diver One Titanium Glacier (LEAD): 41 mm clear DLC grade 5 Ti, 12.4 mm, 47 L2L, ice blue to grey gradient, no date, lumed ceramic bezel, 200 m, ETA 2824 38 h, Swiss Made; $1,495 USD; 100 numbered pcs first run; ships Nov 21; 14 left Nov 15; strap blue/white FKM per Wren vs grey per T+T (flagged); Shopify published Nov 12 | wrenwatches.com, Time+Tide, Wrist Enthusiast | Covered (lead) in wren-diver-one-titanium-glacier-chopard-mille-miglia-american-racing-stripes-news, commit 6d728c5, build 43718879070 passed, live 200 |
+| ~2026-11-01 (aBtW hands on 11-15) | Chopard Mille Miglia Classic Chronograph American Racing Stripes 168619-3021: 40.5 mm Lucent Steel, 12.9 mm, COSC, 54 h, 50 m, 50 pcs US only, $12,400 USD | chopard.com/en-us, aBlogtoWatch, Waqt | Covered (grouped), previously missed |
+| 2026-11-15 | Monochrome white dial buying guide; Fratello Casio MQ-24, Sunday Showdown PAM01757 vs Ploprof; Revolution IAMWATCH, Independent Watchmakers | RSS | Skipped: features |
+| 2026-11-15 | WatchPro feed 403; Hodinkee, W&W, SJX, Deployant, Teddy: nothing new | RSS | Not checked / nothing new |
+| 2026-11-15 | Follow ups still open: Swiss exports Nov 19, Kurono S1 order window Nov 19 9 AM ET, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-14 6:25 PM ET through ~2026-11-15 8:25 AM ET.
+
+
+## Check run 2026-11-15 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-15 | TAG Heuer Formula 1 Solargraph x Oracle Red Bull Racing WBY111F.BA0042 (LEAD): 10 years of partnership, 38 mm sandblasted steel, 10.2 mm, blue TH Polylight bidirectional bezel, blue sunray dial, red flange, yellow seconds and date frame, TH50-00 solar quartz, 100 m; $2,250 USD TAG US (EUR 2,200) | tagheuer.com/us, Time and Watches | Covered (lead) in tag-heuer-formula-1-solargraph-red-bull-vulcain-skindiver-mark-ii-citizen-news, commit 44deb88, build 43740645466 passed, live 200 (tagheuer.com returns 403 to curl, bot block) |
+| 2026-11-12/13 | Vulcain Skindiver Mark II: 39 mm, 13.2 mm, 300 m, sandwich dial, lumed ceramic bezel, COSC Soprod M300 60 h; $2,340 / $2,490 / $2,650 USD per Gear Patrol, CHF 1,950 / 2,070 / 2,210 (about $2,326 / $2,469 / $2,636, ECB Nov 13 CHF 1 = $1.1927); early access Nov 23, sale Nov 24; vulcain.ch launch page 404 | Gear Patrol, The Gadgeteer | Covered (grouped) |
+| 2026-11-15 | Citizen Promaster Land GMT BJ7150-50E: 39.5 mm, fixed 24 h bezel, sapphire, 200 m, B878 Eco-Drive, $595 US / GBP 399 UK | citizenwatch.com/us, Gizmochina | Covered (grouped) |
+| 2026-11-10 | Campanola Small Second Mechanical NZ4000-56E (100 pcs) / 56N (70 pcs), new Cal. Y520 (La Joux-Perret base), 40 mm, 13.9 mm, 60 h, JPY 825,000 incl tax (about $5,156), Japan Dec 3 | citizen.jp, The Gadgeteer, Gear Patrol | Covered (grouped), previously missed |
+| 2026-11-15 | Timex x Jacquie Aiche True Intentions TW6A15300 $400 / TW6A15400 $500 quartz; Garrack Demon Slayer 4 watches JPY 74,800 to 77,000, Japan preorder Nov 19 | Gizmochina, Notebookcheck | Skipped: fashion collab / Japan only anime |
+| 2026-11-15 | Gear Patrol 25 watches roundup: uncovered items Seiko 5 Sports HDB019K1 Alishan, Casio x A.P.C. AQ-240, Albishorn Voisin Aerosport Classic (99 pcs), Tissot PRX 35 Lee Dong Wook, G-Shock DWE-5600MTM-8, Timex Marlin California 200 pcs | Gear Patrol | Candidates only, release dates not verified; check next run |
+| 2026-11-15 | T+T Trey Stone Experience (debuted August); Deployant independents feature | RSS | Skipped: not new / feature |
+| 2026-11-15 | WatchPro feed 403; Hodinkee, Monochrome, Fratello, W&W, aBtW, Revolution, SJX, Teddy: nothing new | RSS | Not checked / nothing new |
+| 2026-11-15 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Vulcain Skindiver Mark II on sale Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Vulcain and Campanola added |
+
+Window checked: ~2026-11-15 8:25 AM ET through ~2026-11-15 12:20 PM ET.
+
+## Check run 2026-11-15 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-10/11 | Albishorn Voisin Aérosport (LEAD): first non chronograph from Sébastien Chaulmontet's brand; 38 mm 316L, 9.6 mm (8.9 w/o sapphire), 45.2 L2L, 20 mm lugs, 50 m, crown at 10; three layer dial with sunken 180 degree sector seconds (double ended hand), Classic silver opaline and Ice Blue; ALB04 M hand wound AMT based COSC, 4 Hz, 17 j, 60 h; 99 unnumbered pcs over 3 years; CHF 3,450 straps (about $4,115) / CHF 3,900 bamboo bracelet (about $4,652, Hodinkee), ECB Nov 13 CHF 1 = $1.1927; on sale Nov 11, deliveries end Nov | albishorn-watches.ch, Hodinkee (Nov 10), Monochrome, montre24 | Covered (lead) in albishorn-voisin-aerosport-seiko-5-sports-alishan-news, commit 51ebd8b, build 43774354208 passed, live 200; previously missed |
+| 2026-11-12 | Seiko 5 Sports HDB019K1 Alishan: Taiwan only, 42.5 mm, forest green dial, black/sand brown bezel, 4R36, 100 m, NT$13,000 (about $395 at 32.9), preorder open, deliveries early Dec, quantity not stated | Notebookcheck, Gear Patrol | Covered (grouped) |
+| 2026-11-15 | Seiko Year of the Sheep 2027 zodiac quartz chrono (I.E.I. Japan mail order, 2,027 pcs, JPY 54,780) | Notebookcheck | Skipped: Japan mail order minor |
+| 2026-11-15 | Remaining Gear Patrol candidates (Casio x A.P.C. AQ-240, Tissot PRX 35 Lee Dong Wook, G-Shock DWE-5600MTM-8, Timex Marlin California) | Gear Patrol | Not verified; low priority |
+| 2026-11-15 | Fratello Hublot Meca-10 feature; aBtW Weekly #247 podcast (GPHG talk) | RSS | Skipped: features |
+| 2026-11-15 | WatchPro 403; Hodinkee, Monochrome, W&W, T+T, Revolution, SJX, Deployant, Teddy: nothing new | RSS | Nothing new |
+| 2026-11-15 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Vulcain Skindiver Mark II on sale Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-15 12:20 PM ET through ~2026-11-15 6:20 PM ET.
+
+## Check run 2026-11-16 ~8:25 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-16 | Hamilton Khaki Pilot GMT Air Zermatt H76505930 (LEAD): 15 years with Air Zermatt, 42 mm forged carbon, 100 m, screw down crown at 4, city ring crown at 2, H-14 flyer GMT (Powermatic 80 base) 80 h, 20 mm lugs, red textile + black leather strap; $1,725 USD (Monochrome) / CHF 1,445 (hamiltonwatch.com en-ch) / EUR 1,645; special edition, no limit published; thickness 11.1 mm Hamilton vs 13.38 mm Monochrome (flagged in post); hamiltonwatch.com blocks curl | hamiltonwatch.com/en-ch, Monochrome, Europa Star | Covered (lead) in hamilton-khaki-pilot-gmt-air-zermatt-nordic-marine-havorn-news, commits 6411439 + edf20ce (time moved to 08:15), build 43875551500 passed, live 200 |
+| 2026-11-04 (aBtW review 11-16) | Nordic Marine Instruments Havørn: first dress watch, 38 x 29 mm 316L, 7.7 mm spec, 30 m, Ronda 1062 quartz, curved sapphire, Arctic Silver / Sky Blue / Ember Red, sailcloth 20 to 18 mm, $349 USD, ships mid Nov | nordicmarineinstruments.com, LinkedIn, aBlogtoWatch | Covered (grouped), previously missed |
+| 2026-08-24 (Fratello partnership post 11-16) | Peacock Black Hole III Curved Guilloché Central Tourbillon PBG0203, $5,099 | Fratello, Monochrome (Aug 24), Hen & Mills | Skipped: launched August, sponsored repost |
+| 2026-11-16 | Fratello Maen Grand Tonneau Jump Hour | Fratello | Skipped: already covered Nov 11 |
+| 2026-11-16 | Monochrome Knoop/Genta IWC Ingenieur interview; T+T Mann About Time book; SJX escapements Part II; Fratello Meca-10 feature | RSS | Skipped: features |
+| 2026-11-16 | WatchPro 403; Hodinkee, W&W, Revolution, Deployant, Teddy: nothing new | RSS | Nothing new |
+| 2026-11-16 | Possible duplicate found: Albishorn Voisin Aérosport covered twice (2026-11-10 albishorn-voisin-aerosport-jlc-collectibles-angelier-news and 2026-11-15 albishorn-voisin-aerosport-seiko-5-sports-alishan-news), with different CHF conversions | repo | Flagged to parent, not edited |
+| 2026-11-16 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Vulcain Skindiver Mark II on sale Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Unchanged |
+
+Window checked: ~2026-11-15 6:20 PM ET through ~2026-11-16 8:25 AM ET.
+
+
+## Check run 2026-11-16 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-16 | Robert Pattinson named the next James Bond by Amazon MGM (LEAD); JLC ambassador since Sept 2; Omega has supplied Bond since 1995; Bond's watch not announced | Amazon, AP, NPR, BBC | Covered (lead) in robert-pattinson-james-bond-omega-jaeger-lecoultre-g-shock-mudman-gdgb100-news, commits b6b2fbd + dc42806, build 43918384498 passed, live 200 |
+| 2026-11-16 | G-Shock Mudman GDGB100, $250 USD | RSS | Covered (grouped) |
+| 2026-11-16 | Simon Brette Confluence Ruby | RSS | Skipped: one off commission |
+| 2026-11-16 | Formex Redshift | RSS | Skipped: launched early Nov |
+| 2026-11-16 | Laurent Ferrier Iceberg, Garrick S8, Sundowner II, Kurono S1, UR-101 Green Mamba, Maen | RSS | Skipped: covered or skipped before |
+| 2026-11-16 | New follow up: confirmation of Bond's watch (Omega or JLC) | Prior | Open |
+
+## Check run 2026-11-16 ~6:15 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-03 (preorder 11-16 7 PM ET) | Kiwame Tokyo Asakusa Kubo Momiji KT304 (LEAD): 37 mm 316L, 9.3 mm (10.7 with domed sapphire), 45 mm L2L, 20 to 16 mm leather, regulated Miyota 82S5, 30 m, red lacquer dial, recessed small seconds with raised maple leaf; ¥84,700 ex tax (about $531 USD at ECB Nov 16 USD 1 = ¥159.60; Gear Patrol lists $630, discrepancy flagged in post); preorder Nov 17 9 AM JST, non cancellable, one per person, delivery early Jan 2027 | kiwametokyo.com, Gear Patrol, CasebackChron | Covered (lead) in kiwame-tokyo-kubo-momiji-straum-jan-mayen-stormy-seas-news, commits 05d0df7 + e0fa0b2 (time moved to 18:10), builds 43977902462/43977928028 passed, live 200; previously skipped Nov 3 as unverified |
+| 2026-11-03 (closes 11-17 noon ET) | Straum x TRTS Jan Mayen Titanium Stormy Seas final window: 38.7 mm Gr5 Ti, 11.5 mm, 45.7 L2L, 100 m, LJP G101 Soigné 68 h, Swiss Made; $2,500 USD rubber / $2,850 USD Ti bracelet incl taxes and duties, EUR 1,900 / 2,160; delivery Mar 2027; discontinued after window | straum.co press release + product page, W&W | Covered (grouped), last call angle |
+| 2026-11-16 | Bremont Supermarine 500 Full Ceramic Deep Blue (W&W hands on) | W&W, Hodinkee Oct 9, Haute Time | Skipped: launched Oct 8 |
+| 2026-11-16 | T+T TAG Aquaracer Sundowner II hands on (Monochrome); CW x Mr Jones Bel Canto Lucia interview (T+T); Teddy Maen Jump Hour | RSS | Skipped: already covered |
+| 2026-11-16 | Vanguart Orb ceramic (June), Formex Redshift (early Nov), Panerai PAM01757/58 (covered Nov 11), Czapek Crossroads Lightning (Nov 12/13 candidate), Seiko Selection HFH006P/007P (Japan, announced Oct 20, sale Nov 20), Premico Votoms | Web search, CasebackChron | Skipped: old, covered or minor regional |
+| 2026-11-16 | WatchPro 403; Hodinkee, Fratello, aBtW, Revolution, SJX, Deployant: nothing new | RSS | Nothing new |
+| 2026-11-16 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, Vulcain Skindiver Mark II on sale Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton around Dec 10, Maen Jump Hour on sale Dec 10 | Prior | Seiko Selection added |
+
+Window checked: ~2026-11-16 12:20 PM ET through ~2026-11-16 6:15 PM ET.
+
+
+## Check run 2026-11-17 ~8:25 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-17 | Arnold & Son Time Pyramid 42.5 Agate Editions (LEAD): 42.5 x 10.72 mm, red gold 1TPER.Z01A.C1488A red agate / platinum 1TPEX.Z01A.C1483X blue agate, 0.4 mm agate hour ring, 0.8 mm agate behind movement, manual A&S1615 3 Hz 90 h two barrels, 30 m, 8 pcs each; $63,400 / $77,200 USD (Hodinkee), CHF 49,700 / 60,500 incl tax (Monochrome); ECB Nov 16 0.8393 CHF/USD | Hodinkee, Monochrome | Covered (lead) in arnold-son-time-pyramid-agate-jaeger-lecoultre-valley-of-inventions-news, commit c49e617 |
+| 2026-11-17 | Jaeger-LeCoultre x Zain Memon The Valley of Inventions escape game (Made of Makers; browser + Android) | Monochrome, valleyofinventions.jaeger-lecoultre.com | Covered (grouped) |
+| 2026-11-05 | Citizen Promaster SKY Blue Angels CA4667-53L (Japan, ¥99,000; already a US Navihawk ref) | webChronos, Impress Watch, citizenwatch.com | Skipped: launched Nov 5, existing US model |
+| 2026-11-17 | Citizen Mickey football AW1739-02W $395 US; Meia Lua Meridian; Micromilspec Pilot Worldtimer | Notebookcheck, web search | Skipped: minor licensed/unverified micro, not enough sourcing |
+| 2026-11-17 | Casio CMK-100 (Fratello), Orient Star Skeleton 75th (Deployant), HU-02 (SJX), Sundowner II (T+T) | RSS | Skipped: already covered |
+| 2026-11-17 | Phillips HK Patek highlights, VC Concours d'Elégance (SJX), Fratello On Air Chinese watches, Benrus Type 3X review, Movado video, Revolution Parmigiani | RSS | Skipped: features/auction recap |
+| 2026-11-17 | WatchPro 403; W&W, Teddy: nothing new | RSS | Nothing new |
+| 2026-11-17 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, Vulcain Skindiver Mark II Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Bond watch confirmation | Prior | Unchanged |
+
+Window checked: ~2026-11-16 6:15 PM ET through ~2026-11-17 8:25 AM ET.
+
+## Check run 2026-11-17 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-17 | Leica ZM 11 Green Spirit (LEAD): 41 x 13 mm, 45.3 L2L, 316L, 100 m, dual layer 0.4 mm louvered green to gray gradient dial, LA-3001 (Chronode) auto 4 Hz 60 h +6/-4 s/d, Easy Change; on sale Nov 17; $7,000 USD Leica US store, EUR 6,800 incl VAT | leicacamerausa.com, Monochrome, Fratello | Covered (lead) in leica-zm-11-green-spirit-armin-strom-dual-time-gmt-meteorite-news, commit bd836f8, build 44135743752 passed, live 200 |
+| 2026-11-17 | Armin Strom Dual Time GMT Resonance Manufacture Edition Meteorite ST26-DT.MT: 39 x 9.05 mm steel, 44.5 L2L, 50 m, ARF22 manual 3.5 Hz 42 h, 15 pcs; CHF 105,000 (brand site; US contact sales) about $124,970 USD at ECB Nov 17 (USD 1.0989 / CHF 0.9233 per EUR); Hourstriker $138,000 flagged as unconfirmed | arminstrom.com, Monochrome, Hourstriker | Covered (grouped) |
+| 2026-11-17 | Wind Vintage book Vintage Watches: The Modern Guide (Fratello review, W&W) | RSS | Skipped: book feature, possible future accessory guide mention |
+| 2026-11-17 | Hodinkee Talking Watches Kevin Love; Hamilton Behind the Camera Awards; Movado HSNY exhibition; Dutch Speedmaster GTG; T+T Sundowner reactions; Teddy Chaykin brand review; Revolution Parmigiani | RSS | Skipped: features/events |
+| 2026-11-17 | WatchPro 403; SJX, Deployant: nothing new | RSS | Nothing new |
+| 2026-11-17 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, Vulcain Skindiver Mark II Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Bond watch confirmation | Prior | Unchanged |
+
+Window checked: ~2026-11-17 8:25 AM ET through ~2026-11-17 12:25 PM ET.
+
+## Check run 2026-11-17 ~6:15 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-17 | Union Glashütte Averin Date (LEAD): 37 x 37 mm 316L, 41.4 L2L, 9.85 mm (Monochrome; brand 10 mm), 100 m, integrated bracelet 12 mm lug, 140 g; UNG-07.S1 (ETA 2892 base) 25,200 vph, 21 j, silicon hairspring, 60 h; refs D015.507.11.041.00 blue / .091.00 aquamarine / .031.00 silver; EUR 2,450 incl VAT, about $2,692 USD at ECB Nov 17 (1.0989); no official US price found | union-glashuette.com, Monochrome | Covered (lead) in union-glashutte-averin-date-g-shock-sneaker-politics-oyster-news, commits 3069c8d + 3018966 (time fix 18:10), builds 44198094834/44198650202 passed, live 200 |
+| 2026-11-17 | G-Shock x Sneaker Politics DW6900SP26-6 Oyster: translucent purple, 20th anniversary caseback, 53.2 x 50 x 18.7 mm, 67 g, 200 m; $180 USD; online Nov 21 9 AM CST via random draw (G-Central); Casio US coming soon | sneakerpolitics.com, G-Central, Gizmochina | Covered (grouped) |
+| 2026-11-17 | Timex Deepwater roundup (Arctic 200 $259, Meridian 200 HEV $469, Meridian 200 Auto GMT TW2Y63900 $549, Reef 200 Ti Auto $559 rubber / $689 bracelet) | W&W, timex.com | Skipped: existing models (Reef Ti Jan 2026, Arctic gradient Oct 2026), not a new launch |
+| 2026-11-17 | Wind Vintage book (W&W) | RSS | Skipped: logged at 12 PM |
+| 2026-11-17 | Lorige BL-Evo.09/IEC (50 pcs, brake pad material) | Gentleman's Pursuits via search | Not verified; candidate for next run |
+| 2026-11-17 | WatchPro 403; Hodinkee, Fratello, aBtW, T+T, Revolution, SJX, Deployant, Teddy: nothing new | RSS | Nothing new |
+| 2026-11-17 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Bond watch confirmation | Prior | G-Shock draw added |
+
+Window checked: ~2026-11-17 12:25 PM ET through ~2026-11-17 6:15 PM ET.
+
+
+## Check run 2026-11-18 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-18 | Bangalore Watch Company Epoch (LEAD): Executive steel champagne / Statesman rose gold PVD anthracite, 39 x 11.6 mm, 47 L2L, 20 mm lugs, 50 m, hinged officer caseback with engravable perlage lid and sapphire window, Sellita SW261-1 hand wound 4 Hz 23 j, 45 h (BWC) vs 42 h min (Monochrome) flagged; $3,100 USD (Monochrome), Rs. 297,600 (BWC store); preorder Nov 18, ships Jan 6 2027 | bangalorewatchco.in, Monochrome | Covered (lead) in bangalore-watch-company-epoch-hublot-big-bang-denim-news, commit 14bce27 |
+| 2026-11-18 | Hublot Big Bang Denim x4 (non limited): BB Original Ti 43 mm 431.NXT.2710.NR.DENIM HUB1280 $24,000 USD / CHF 19,400; Spirit of BB Ti 42 mm HUB4700 $27,700; BB Steel Denim Diamonds 33 mm 485.SXT.2710.NR.1204.DENIM HUB1120 $19,000 / CHF 15,400; Spirit of BB Steel Diamonds 32 mm $21,500 | Robb Report, Time+Tide | Covered (grouped) |
+| 2026-11-18 | Peren One (Fratello hands on; released late 2025, CHF 485) | Fratello | Skipped: not new |
+| 2026-11-18 | ArtyA Purity Curvy HMS Sapphire Sport Edition; Daniel Roth Extra Plat rose gold gilt (aBtW); UN Freak S Purple (SJX; logged Nov 12/13); Sartory-Billard Shanga (T+T hands on; logged Nov 14) | Fratello, aBtW, SJX, T+T | Skipped: niche/older or already logged; ArtyA candidate if US price appears |
+| 2026-11-18 | UJ Rosenfield interview, VC Overseas shadow icons, Valjoux 7750 history, Christie's HK, IAMWATCH | RSS | Skipped: features/events |
+| 2026-11-18 | Lorige BL-Evo.09/IEC | Prior | Still unverified, dropped |
+| 2026-11-18 | WatchPro 403; Hodinkee, W&W, Deployant, Teddy: nothing new | RSS | Nothing new |
+| 2026-11-18 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Bond watch confirmation | Prior | Unchanged |
+
+Window checked: ~2026-11-17 6:15 PM ET through ~2026-11-18 8:20 AM ET.
+
+## Check run 2026-11-18 ~12:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-18 | Stowa Marine Arabic Blue Lume (LEAD): Marine Classic 36/40 polished steel 10 ATM, Marine Bronze Vintage 36/40 CuSn8 bronze 5 ATM; full Super-LumiNova BGW9 dial (light blue glow), Arabic numerals, heat blued hands, no date; 36 mm 44.6 L2L 18 mm strap, 40 mm 48.6 L2L 20 mm strap; heights auto (Stowa) 11.3/10.6/10.9/10.2, hand wound (Monochrome) 11.1/9.6/10.6/9.0; SW200 Basic/Top or SW210 Top, 4 Hz, 40 to 45 h per Monochrome (Stowa lists none); inspired by 1942 Stowa 57 mm deck instrument; EUR 1,040 / 1,240 incl 19% VAT, about $1,141 / $1,360 USD at ECB Nov 18 (1.0968); shop 0% VAT EUR 873.95 / 1,042.02 (about $959 / $1,143 USD); permanent, available immediately | stowa.de product pages, Monochrome, Stowa uhrforum post | Covered (standalone) in stowa-marine-arabic-blue-lume-full-lume-dial-news, commits 52e8d93 + ca17c7f (time 12:20), builds 44358825201/44358897445 passed, live 200 |
+| 2026-11-18 | Louis Moinet Time To Race Flash (aBtW sponsored post): launched around June 2026; aBtW $42,500 Ti / $65,000 RG vs Deployant $37,818 / $57,037 | aBtW, Deployant, thewatchpages | Skipped: old release, sponsored repost, price conflict |
+| 2026-11-18 | O&HoraPictor Duet Submarine Canyon (W&W hands on; 20 pcs, from $2,892) | W&W, horapictor.com, Chronoscout | Skipped: launched around Oct 2026, reported sold out |
+| 2026-11-16 | Micromilspec Pilot Worldtimer Single Date ($3,990 rubber / $4,020 leather / $4,790 Ti bracelet; EUR 3,555; Jan 2027 delivery; 15 pcs per color per year) | Gear Patrol (Nov 16), montre24 | Skipped: launched Nov 16, outside window |
+| 2026-11-18 | Panerai PAM01758 (Deployant), Omega Diver 300M ceramics (timeandwatches), Archi Works Diplomat 1.87 (montre24), Hublot Denim (T+T, Robb), Peren One (Fratello) | RSS, web search | Skipped: already covered or logged |
+| 2026-11-18 | Hodinkee magazine feature and A. Lange CEO podcast | Hodinkee | Skipped: features |
+| 2026-11-18 | WatchPro 403, r/Watches 403, WatchTime feed moved; SJX, Revolution, Teddy, G-Central: nothing new | RSS | Nothing new |
+| 2026-11-18 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Bond watch confirmation | Prior | Unchanged |
+
+Window checked: ~2026-11-18 8:20 AM ET through ~2026-11-18 12:25 PM ET.
+
+## Check run 2026-11-18 ~6:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-18 | Merci Super (LEAD): Merci (Paris concept store) third collection after LMM-01 and Beaumarchais; four non limited refs Plan 19.72 (black, Arabic numerals, Nakagin Capsule Tower), 19.74 (opaline/brushed silver sector, blue tip seconds, CDG Terminal 1), 19.70 (black, Brasília Cathedral), 19.63 (black, no numerals, lumed solid hands, Maison de la Radio); 36 x 9.9 mm steel, 42.8 L2L, 19 mm lugs, sapphire, screwed back, 5 bar, cordovan strap, assembled in France; Miyota 9039 auto 4 Hz about 42 h; EUR 550 each on merci-merci.com (product pages published Nov 18 9:56 AM ET), about $603 USD at ECB Nov 18 (1.0968); no USD price published | merci-merci.com product pages, Hodinkee | Covered (lead) in merci-super-algorithme-du-temps-reveries-des-secondes-news, commit 94c71da, build 44421066943 passed, live 200 |
+| 2026-11-18 | Algorithme du Temps Rêveries des Secondes (Étude Nº1) by Nadim Elgarhy: cam and differential module on Sellita SW200-1 no date, 4 Hz, 38 h; seconds hand from -1x to +3x, backwards 19% of time, 46 direction changes per 5 min cycle, crosses 12 every full minute; unique cam pair per piece; 38.0 x 42.1 x 10.53 mm 904L; 40 numbered pcs; approx CHF 16,800 excl taxes per Monochrome, final price TBC after prototype, register interest only; about $19,935 USD at ECB Nov 18 (USD 1.0968 / CHF 0.9243 per EUR) | algorithmedutemps.com, Monochrome | Covered (grouped), flagged as prototype with unconfirmed price |
+| 2026-11-18 | Waltham Field & Marine Dual Time (EIN Presswire PR, Nov 18): 43 mm, 300 m, bayonet crown, Soprod C115; CHF 2,950 to 3,150 on waltham.ch | einpresswire, waltham.ch, Fratello (older hands on) | Skipped: existing collection (waltham.ch listings dated Feb 2026, earlier Fratello hands on), PR push not a launch |
+| 2026-11-18 | JLC The Collectibles VIII (W&W) | W&W | Skipped: covered Nov 10 |
+| 2026-11-18 | Horologically Unique HU-02 (Hodinkee): new detail, preorders until Dec 1 2026, delivery June to July 2027 | Hodinkee | Skipped: covered Nov 7 (published post not edited) |
+| 2026-11-18 | Hublot Big Bang Denim (Hodinkee), O&HoraPictor (W&W), T+T French brands London Weekender | RSS | Skipped: already covered/logged, event |
+| 2026-11-18 | WatchPro 403, r/Watches 403; Fratello, aBtW, Revolution, SJX, Deployant, Teddy: nothing new in window; no new price increase, discontinuation or waitlist news found | RSS, web search | Nothing new |
+| 2026-11-18 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Algorithme du Temps final price, Bond watch confirmation | Prior | HU-02 deadline and Algorithme price added |
+
+Window checked: ~2026-11-18 12:25 PM ET through ~2026-11-18 6:25 PM ET.
+
+## Check run 2026-11-19 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-19 | Roger W. Smith Series Seven (LEAD): 25th anniversary, unveiled at Owners' Dinner at the V&A London; 40 x 14.6 mm precious metal (launch prototype platinum, silver engine turned dial; Hodinkee: prototypes platinum and rose gold, any precious metal on request; SJX: red gold or platinum); new calibre, manual, twin barrels, one minute tourbillon with Daniels slim line coaxial (SJX), 3 Hz, 48 h (Hodinkee/SJX); annual calendar, date at six, numerical month beneath twelve, first RWS center seconds; WR not published; not limited, about two a year (Hodinkee); price on request, SJX rumoured seven figures flagged as rumor | rwsmithwatches.com news, Hodinkee, SJX, Revolution | Covered (lead) in roger-w-smith-series-seven-nomos-noir-oris-doraemon-news, commit 091c274, build 44532444794 passed, live 200 |
+| 2026-11-19 | Nomos Noir series: Tangente 33 / Ludwig 33 (32.8 x 6.6) and Tetra 27 (27.5 x 6.4) noir, steel or 18k yellow gold, DUW 4001 hand wound 53 h, 30 m; US store listing prices steel from $2,210 (152/152.SB), $2,170 (226/227), $2,460 (416/416.GB); gold $12,500 (106), $12,500 (220), $12,700 (420); Tangente product page showed $2,500 (flagged in text) | nomos-glashuette.com/en-us, Monochrome | Covered (grouped) |
+| 2026-11-19 | Oris Big Crown Pointer Date Doraemon LE 01 754 7798 4085-Set: 40 mm, 5 bar, 20 mm lugs, Cal. 754-1, 41 h, 1,000 pcs; $2,750 USD (oris.ch US, Mayors, WatchTime), CHF 2,250; Oris US e-shop showed not available at check | oris.ch, Monochrome, Fratello, Teddy, Mayors | Covered (grouped) |
+| 2026-11-19 | Chronoswiss ReSec Final Edition; Norqain Independence Skeleton 40 Arctic Blue N3008.07S01.Q01.S01 (EUR 4,650 / CHF 4,300, new bracelet); Frederique Constant Tourbillon Perpetual Calendar 40 mm sapphire marquetry; Farer Field Watch Series III; HTD Aquatic GMT; RZE Seeker Solar | Monochrome, T+T, Fratello, aBtW | Skipped this run (post already carries three stories); candidates for 12 PM roundup if US prices verified |
+| 2026-11-19 | Merci Super (Fratello), BWC Epoch (aBtW) | RSS | Skipped: covered Nov 18 |
+| 2026-11-19 | Citizen Eco-Drive 50th hands on (T+T), Fratello gift guide, Gallet interview, Chopard L.U.C 1963 Heritage Chrono hands on, Sotheby's Zurich exhibit | RSS | Skipped: features/events/hands on |
+| 2026-11-19 | WatchPro 403; W&W, Deployant: nothing new | RSS | Nothing new |
+| 2026-11-19 | Follow ups still open: Kurono S1 order window Nov 19 9 AM ET, Swiss exports Nov 19, Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Algorithme du Temps final price, Bond watch confirmation | Prior | Unchanged |
+
+Window checked: ~2026-11-18 6:25 PM ET through ~2026-11-19 8:20 AM ET.
+
+## Check run 2026-11-19 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-19 | Swiss watch exports October 2026 (LEAD): total CHF 2,456.4m (+9.1%, fifth straight monthly rise, about $2.92bn USD at ECB Nov 19 USD 1.0992 / CHF 0.9262); wristwatches 1.55m units (+12.9%) CHF 2,343.8m (+9.5%); Jan to Oct close to CHF 22bn (+3.4%); US CHF 363.7m (+60.8% on tariff base, still -13.8% vs Oct 2024; YTD -0.1% vs 2025, +3.6% vs 2024); France +101.6% re exports, EU +9.2%, HK +7.3%, UK +6.5%, S Korea +22.8%, Japan -2.1%, China -12.1%, UAE -3.2%, Singapore -14.4%; FH caution on gold, franc, tariffs; next release Dec 17 | fhs.swiss PDF comm_261010_a + mt3_261010_a, Rapaport, WWD (WWD gives UAE -22.8%, FH says -3.2%, used FH) | Covered (lead) in swiss-watch-exports-october-chronoswiss-resec-final-norqain-farer-rze-news, commits 4ba34dc + 15bbcaa (eBay query broadened), builds 44577317824 + 44578190323 passed, live 200 |
+| 2026-11-19 | Chronoswiss ReSec Final Edition CH-6923T.1-BRAN: 42 x 14.2 mm, 51 L2L, Gr5 Ti 17 part case, 100 m, C.6005 (with La Joux-Perret) 31 j 4 Hz 55 h, rose gold CVD hand guilloché dial, 100 pcs; $17,300 USD (Chronoswiss US), CHF 14,400; $250 reservation ticket, $2,500 allocation deposit; T+T CHF 4,400 typo flagged | chronoswiss.com/en/us, Monochrome, T+T | Covered (grouped) |
+| 2026-11-19 | Norqain Independence Skeleton 40 Arctic Blue N3008.07S01.Q01.S01: 40 x 12.05 mm, 46.3 L2L, 100 m, N08S (SW200-1 base) COSC 41 h, redesigned semi integrated bracelet; $5,580 USD Norqain US store, CHF 4,300, EUR 4,650; T+T US$5,772 flagged | norqain.com (country=US), Monochrome, T+T | Covered (grouped) |
+| 2026-11-19 | Farer Field Watch Series III: Lomond III $1,150, Pembroke III $1,195, Lomond/Pembroke Midnight $1,250 USD (usd.farer.com, US tariffs added at checkout); 40 x 11.7 mm, 44 L2L, 20 mm lugs, 150 m, pointer date, SW221-2 Power+ about 65 h | usd.farer.com, T+T | Covered (grouped) |
+| 2026-11-19 | RZE Seeker solar (Carbon Black, Spruce Green, Metropolis Blue): 38 mm Ti UltraHex, 10 mm / 45.5 L2L per RZE (aBtW 10.2 / 45.7 flagged), 100 m, sapphire, AS01 solar per aBtW; $299 USD duties included where available, ships mid to late Dec | rzewatches.com, aBtW | Covered (grouped) |
+| 2026-11-19 | Frederique Constant Classic Tourbillon Perpetual Calendar 40 mm sapphire marquetry (88 pcs, CHF/EUR 26,995) | Monochrome | Skipped: no US price verified |
+| 2026-11-19 | HTD Aquatìc GMT (EUR 990 brand store, US$1,090 per Fratello) | Fratello, htdwatches.com | Skipped: Fratello partnership post, brand listings dated Oct 13 |
+| 2026-11-19 | Kurono S1 order window (Nov 19 9 AM ET) | kuronotokyo.com | No verifiable sell out/update found; closed as follow up |
+| 2026-11-19 | Hermès Slim d'Hermès Sous le charme d'Orphée (Deployant), Chopard L.U.C Grand Strike feature (aBtW), Hodinkee HK auctions preview, T+T Citizen Eco-Drive 50th hands on, W&W Oris Doraemon | RSS | Skipped: features, métiers d'art one off, or already covered |
+| 2026-11-19 | WatchPro feed empty; SJX, Revolution, Fratello: nothing new beyond covered items | RSS | Nothing new |
+| 2026-11-19 | Follow ups still open: Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation | Prior | Swiss exports Oct and Kurono closed; Dec 17 exports added |
+
+Window checked: ~2026-11-19 8:20 AM ET through ~2026-11-19 12:30 PM ET.
+
+## Check run 2026-11-19 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-18 | H. Moser Pioneer Tourbillon Arctic Fizz (LEAD, catch up: Gear Patrol published Nov 18 12:11 PM ET, never logged): ref 3805-0500, 40.0 mm titanium, 12 ATM, ratcheting titanium bezel (GP), titanium bracelet, frosted Arctic Blue fumé dial no logo, new HMC 805 auto double hairspring tourbillon 72 h (replaces HMC 804), 18k red gold skeleton rotor (Watch Insider, Hypebeast), 21,600 vph and 11.4 mm thick per Hypebeast only (flagged); 100 pcs; $69,000 USD SRP (Gear Patrol, Watch Insider, Hypebeast; Hypebeast also prints "around $65,950", flagged); brand CHF 54,900 excl VAT, about $65,154 USD at ECB Nov 19 (USD 1.0992 / CHF 0.9262) | h-moser.com, Gear Patrol, Watch Insider, Hypebeast | Covered (grouped) in h-moser-pioneer-tourbillon-arctic-fizz-brellum-pilot-39-black-dlc-news, commits 61b602b + d6a61ac, builds 44637455290 / 44637993483, live 200 |
+| 2026-11-19 | Brellum Pilot 39 Power Reserve Black DLC Chronometer: ref DB.CH.956, 46 pcs, black DLC 316L, 39.50 mm (Fratello 39), 48 L2L, 21 mm lugs, 15.20 mm with box sapphires, 10.90 without (Fratello 11.7, flagged), 100 m, BR-750RM Valjoux 7750 base COSC 25 j 4 Hz 46 h, date, PR indicator; DLC bracelet + calf strap both included; CHF 3,390 incl VAT about $4,023 USD; export CHF 3,135 excl tax about $3,721 USD per Fratello; no USD price published; Fratello post is preferred position (disclosed in text) | brellum.swiss product page, Fratello | Covered (grouped) |
+| 2026-11-19 | Hodinkee IAMWATCH 2026 recap: Rémy Cools second model (no specs, price "believe €70,000"), Raúl Pagès RP2 THG (POR), Murakami Skull Flowers (CHF 85k to 148k), Cleguer uniques (no price), Trilobe UFJ Gen Two (EUR 23,500), Anton Suhanov Flamingo SG (CHF 60k per "other sites"), UN Freak S Purple, UR-101 Green Mamba, GP Laureato Gold Bridges (POR), Krayon Magnolia, PB 2914, FVF Intrepido, Mickaël Gaspar, Garrick S8 | Hodinkee | Skipped: recap of Nov 12 to 15 fair items already covered/logged or unverifiable (no specs/prices) |
+| 2026-11-19 | ArtyA Purity Curvy HMS Sapphire Sport Edition (99 pcs, 38.5 x 12 mm) | aBtW Industry News Feed | Skipped: sponsored brand post, no price |
+| 2026-11-19 | W&W x Dennison LE (Zach Starr Weiss dials, 50 per colorway) launch event Dec 10 Brooklyn | W&W | Skipped: event announcement, watch specs/prices not out; follow up Dec 10 |
+| 2026-11-19 | HSNY Chronometry Talks (Hodinkee), W&W Windup panels, T+T best dive watches, Teddy Credor Goldfeather review, Hodinkee HK auctions, Omega Speedmaster 38 Bangkok event (X; collection launched Aug 2026), X trend pastor Rolex | RSS, X news | Skipped: features/events/old/not watch news |
+| 2026-11-19 | WatchPro 403, WatchTime feed moved, r/Watches JSON blocked; Monochrome, SJX, Revolution, Deployant: nothing new after ~12:30 PM ET; no new price increase, discontinuation or waitlist news found | RSS, web search | Nothing new |
+| 2026-11-19 | Follow ups still open: Seiko Selection HFH sale Nov 20, G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation | Prior | Dennison added |
+
+Window checked: ~2026-11-19 12:30 PM ET through ~2026-11-19 6:30 PM ET.
+
+## Check run 2026-11-20 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-19 | G-Shock x HIDDEN GM2110HDN-8A (LEAD, catch up: Casio America PR Nov 19 10:00 AM ET, never logged): first HIDDEN collab on the steel bezel GM-2110 (G-Central); silver with HIDDEN green at 3/6/9/12, "h" logo inset dial at 9, Statue of Liberty engraved on buckle and caseback, special packaging; G-Central adds steel band, "Past, Present & Future" / "Manhattan New York" caseback text, tin case, Canal Street box art, calls it limited (no number from Casio, flagged); $385 USD, on sale Nov 25 at gshock.casio.com, G-Shock SoHo, select retailers | prnewswire (Casio America), G-Central | Covered (lead) in g-shock-hidden-gm2110hdn-sushi-series-cimier-47-north-purple-dusk-news, commit 98b109c, build 44743472163 passed, live 200 |
+| 2026-11-18 | G-Shock Sushi Series US launch (catch up, never logged): GA-2100SSH-4A salmon $145, DW-5600SSH-4 tuna $155, DW-6900SSH-1 ikura $165 USD (G-Central, Notebookcheck, Hypebeast, G-Shock dealer price list; Casio US site 403 to our fetch); made at Yamagata Casio, 200 m, mineral crystal, yunomi teacup caseback, sushi takeaway box with hidden wasabi; Japan Oct, Europe early Nov; "limited" per G-Central, no numbers | G-Central, Notebookcheck, Hypebeast, gshockauthorizeddealer.com | Covered (grouped) |
+| 2026-11-20 | Cimier 47° North Purple Dusk: 38 mm 316L, 46 L2L, 20 mm lugs, 10.95 mm incl crystal per Cimier (Monochrome 11.25, flagged), box sapphire, screw down crown, 100 m, ETA 2824-2 38 h, leather or steel bracelet; CHF 850 / CHF 990 on cimier.com (Monochrome: excl taxes), about $1,009 / $1,175 USD at ECB Nov 19 (USD 1.0992 / CHF 0.9262; Nov 20 rates not yet published); no USD price | cimier.com product page, Monochrome | Covered (grouped) |
+| 2026-11-20 | Vaer C5 Postmaster USPS (aBtW review) | aBtW, vaerwatches.com | Skipped: launched Oct 14 2026, review not news (first batch sold out, restock mid Dec per Vaer) |
+| 2026-11-20 | Vacheron Constantin Overseas Perpetual Calendar Ultra-Thin 30th Anniversary 4300V/220G-H119 (Revolution closer look) | Revolution, Hodinkee | Skipped: launched Sept 24 2026 |
+| 2026-11-19 | Unimatic Modello Uno U1S-T-ICON / ICON-B (Le Nouveau Réveil) | lenouveaureveil.com, unimaticwatches.com | Skipped: brand store listings published Oct 11 2026 |
+| 2026-11-20 | Piaget Warhol Camouflage (ARTnews interview recap) | usaartnews.com | Skipped: covered Nov 5 |
+| 2026-11-20 | Filippo Loreti x Lord of the Rings (EIN Presswire, $485, 100 pcs each), Gc One forged carbon, Off-White TIME Japan | einpresswire, netty, prtimes | Skipped: fashion brand PR pushes |
+| 2026-11-20 | Tudor Jan 2027 price increase rumor (Rolex Forums, single anonymous boutique manager claim) | rolexforums.com | Skipped: Nov 6 thread, single unsourced claim, no new corroboration |
+| 2026-11-20 | Brellum Pilot 39 Black DLC (Monochrome, Fratello) | RSS | Skipped: covered Nov 19 |
+| 2026-11-20 | Fratello top 5 small brands, T+T Friday wind down (Pattinson Bond recap, JLC game), Revolution Lange chrono podcast and Anton Suhanov Flamingo SG closer look, SJX Paris Junior College and LV Tambour Convergence Mirror Steel hands on, Hodinkee HSNY Chronometry Talks | RSS | Skipped: features/recaps/already covered or skipped |
+| 2026-11-20 | WatchPro 403; Hodinkee, W&W, Deployant, Teddy: nothing new; X news: no watch industry story; no new price increase, discontinuation or waitlist news found | RSS, X, web search | Nothing new |
+| 2026-11-20 | Follow ups still open: G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation | Prior | Seiko Selection HFH (Japan sale Nov 20) closed; HIDDEN Nov 25 added |
+
+Window checked: ~2026-11-19 6:30 PM ET through ~2026-11-20 8:20 AM ET.
+
+## Check run 2026-11-20 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-20 | Nodus x Oracle Time Sector II Sport Red Jasper (LEAD): natural untreated red jasper dial, gilt markers, BGW9; 38 mm steel, 11.7 mm, 47 L2L, screw down hobnail crown, 100 m, AR underside sapphire (Fratello), numbered caseback with topo engraving + OT monogram; NH38 no date 3 Hz 41 h, assembled/regulated in LA (Monochrome); NodeX clasp up to 10 mm (Fratello); 100 pcs; $650 USD / £490 (Oracle Time, Monochrome, Fratello); general sale Nov 20 17:00 GMT (12 PM ET) after 24 h OT Club window (Monochrome). Not yet visible on noduswatches.com sitemap/Sector Sport collection at ~12:30 PM ET (regular Sector II Sport $525 to $600 there) | oracleoftime.com, Monochrome, Fratello, noduswatches.com | Covered (lead) in nodus-oracle-time-sector-ii-red-jasper-alpina-galaga-citizen-attesa-hazy-news, commit 39e0669, build 44783766569 passed, live 200 |
+| 2026-11-19 | Alpina Startimer Pilot Solarmetre Galaga AL-140NGA3S26 (catch up: brand store published Nov 19 4:05 AM ET, Watchonista Nov 19, Gear Patrol Nov 20 11:55 AM ET): 38 mm sandblasted steel, 100 m, AL-140 solar quartz (La Joux-Perret) 10 months dark, engraved AR sapphire, character aperture at 3 rotating daily per Alpina and Gear Patrol (Watchonista says monthly, flagged), 100 yen coin caseback "ONE OF 1981", rubber bumper, NATO with 3 keepers, arcade cabinet box, first 30 orders get collector's case; 1,981 pcs; CHF 1,295 alpinawatches.com (Swiss store) about $1,543 USD at ECB Nov 20 (USD 1.0990 / CHF 0.9223); Gear Patrol $1,573 not found on us.alpinawatches.com (flagged, not used); UK £1,095 (T3); 9.3 mm thickness only per WhoWatchWear (not used) | alpinawatches.com, Watchonista, Gear Patrol, Helveti, T3 | Covered (grouped) |
+| 2026-11-19 | Citizen Attesa Hazy White AT8400-53L / Hazy Black AT8404-52E (catch up: Citizen global release Nov 19, never logged): full sapphire bezel over mother of pearl ring, MOP subdials, Super Titanium Duratect Platinum / DLC, H800 Eco-Drive radio sync 4 regions, Direct Flight 26 zones, 1/20 s chrono, perpetual calendar, ±15 s/month, 10 months, 100 m; official USD 1,790 (2,400 pcs) / USD 1,900 (2,600 pcs), launch December 2026 (Japan Dec 3 per Notebookcheck); case 43.5 x 13.3 mm per Citizen global (design spec) vs 43.1 mm Citizen Canada page and Notebookcheck (flagged, both stated); US product pages 404; CAD 2,495 / 2,695 Citizen Canada | citizenwatch-global.com, citizenwatch.com/ca, Gear Patrol, Notebookcheck | Covered (grouped) |
+| 2026-11-20 | Seiko Prospex Marinemaster Save the Ocean HBF003 (Monochrome first look): green dial, 8L45, 900 pcs, EUR 3,800, USD 3,600 on Seiko US page, Dec 1 | Monochrome, seikowatches.com, uhren-nerd | Skipped: announced on Seiko's site in early Oct 2026 (uhren-nerd Oct 7); late first look |
+| 2026-11-20 | Panerai Submersible Marina Militare Destro PAM01757 (aBtW), Hublot Big Bang Denim (aBtW) | RSS | Skipped: covered Nov 11 and Nov 18 |
+| 2026-11-20 | Frederique Constant Classic Tourbillon Perpetual Calendar: Gear Patrol Today in Gear lists $32,000 | Gear Patrol | Skipped: previously skipped Nov 19; single retail listing price, not re-covered (possible follow up if FC US confirms) |
+| 2026-11-20 | Christopher Ward C63 Sealander Automatic $1,290 / GMT $1,620, Rolex OP 36 Candy Pink at Nordstrom, Oris Doraemon, Norqain Arctic Blue (Gear Patrol Today in Gear) | Gear Patrol | Skipped: existing models / already covered |
+| 2026-11-20 | Casio CMK-100 US availability (Gear Patrol) | Gear Patrol | Skipped: covered Nov 3 |
+| 2026-11-20 | Hodinkee Bring a Loupe and Patek Philippe Museum 25 years dispatch, W&W Time To Drive festival, T+T Antiquorum F.P. Journe brass, Deployant Breva Segreto di Lario dinner, Fratello top 5 small brands | RSS | Skipped: features, auctions, events (Patek Museum 25th logged Nov 13) |
+| 2026-11-20 | WatchPro 403, G-Central nothing new in window, r/Watches RSS 404; no new price increase, discontinuation or waitlist news found (only old Rolex Forums speculation) | RSS, web search | Nothing new |
+| 2026-11-20 | Follow ups still open: G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec (Japan Dec 3, US pages), Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out | Prior | Citizen Hazy and Nodus sell out added |
+
+Window checked: ~2026-11-20 8:20 AM ET through ~2026-11-20 12:30 PM ET.
+
+## Check run 2026-11-20 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-20 | Omega Seamaster Aqua Terra 150M teak dial new bracelet (LEAD): 8 steel refs (38/41 mm, blue/black/green/white) marked new; rounder tighter links, 2 mm taper, better case integration, micro adjust clasp 2 mm travel, same bracelet as 2024 lacquer/turquoise models; Summer Blue and Small Seconds unchanged (Gear Patrol, Omega confirmed to GP). Confirmed refs on Omega US: 220.10.41.21.01.003, 220.10.41.21.03.007, 220.10.41.21.10.002, 220.10.38.20.03.006; all $7,400 USD steel; 41 mm leather $6,700; 41 mm specs 13.26 mm, 47.91 L2L, 20 mm lugs, 8900, 60 h, 150 m; 38 mm 8800, 19 mm lugs (strap finder). WatchCharts outgoing 220.10.41.21.02.001 retail $7,100 (Sep 2026), market estimate $4,784 (Nov 19, estimate flagged). Other 4 refs not individually verified (omegawatches.com Cloudflare) | Gear Patrol, omegawatches.com, r/OmegaWatches, WatchCharts | Covered (lead) in omega-aqua-terra-teak-new-bracelet-atowak-cosmofleet-ascent-news, commit 1ddf4b7, build 44836618259 passed, live 200 |
+| 2026-11-20 | ATOWAK Cosmofleet Ascent green/purple: AK-A01 first in house auto, 65 h (was ~38 h), ±5 s/d; 37 part Grade 5 Ti star wheel module; white composite case 39 x 46.5 x 15.7 mm, 84.9 g; sapphire 11 edges; copper fish scale dial; $3,799 USD each (atowak.com, published Nov 20); 150 pcs each per W&W; no WR found | atowak.com, WatchPro (403, editorial), W&W and aBtW (both sponsored, disclosed in post) | Covered (grouped) |
+| 2026-11-20 | Hodinkee Ferdinand Berthoud FB 1R5-5 Edition 1785 pièce unique (2018 series, owner feature), Breitling Navitimer SoHo (partnership), W&W eBay Finds, aBtW Superlative podcast, Gear Patrol Leica ZM 11 Green Spirit (covered Nov 17) | RSS | Skipped: features, partnership, already covered |
+| 2026-11-20 | WatchPro RSS empty, r/Watches RSS empty; no new price increase, discontinuation or waitlist news found | RSS | Nothing new |
+| 2026-11-20 | Follow ups still open: G-Shock Sneaker Politics draw Nov 21, Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, ATOWAK water resistance | Prior | ATOWAK WR added |
+
+Window checked: ~2026-11-20 12:30 PM ET through ~2026-11-20 6:25 PM ET.
+
+## Check run 2026-11-21 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-21 | Qian GuoBiao Facing The Sky 2.0 Titanium (LEAD): ref AB-02Ti (OoT), Grade 5 Ti, 39 x 46 mm, 12.5 mm incl crystal, 50 m, 20 mm lugs; Lagoon / British Racing Green dials, off center silver subdial, heat blued hands, dial side balance under arrow bridge, swan neck regulator; in house hand wound AB-02-2.0 18,000 vph 40 h, 16 jewels (OoT); first in house titanium bracelet + JeaYou strap (Fratello "leather", OoT "alligator", flagged); 24 pcs per color (48); USD 43,500 / CHF 35,000 / HKD 340,000 excl VAT; ~18 month delivery. Independent Watcher HK lists both sold out; brand site not updated yet (flagged in post) | Fratello, Oracle of Time, Independent Watcher, qianguobiao.com | Covered (grouped) in qian-guobiao-facing-the-sky-titanium-citizen-washi-luminox-bronze-news, commit 9b8e79b, build 44908667158 passed, live 200 |
+| 2026-11-19 | The Citizen AQ4100-65F Tosa washi (unryu) gray dial (catch up: Citizen Japan news Nov 19, never logged): A060 ±5 s/year, perpetual calendar to 2100, ~1.5 yr reserve w/ power save, 38.3 x 12.2 mm Super Titanium Duratect Platinum, 10 bar, JIS class 1; 250 pcs; ¥440,000 incl tax (¥400,000 excl) about $2,774 USD at ECB Nov 20 (USD 1.0990 / JPY 174.35); Japan release Dec 17 2026; no US price (Gadgeteer) | citizen.jp, The Gadgeteer | Covered (grouped) |
+| 2026-11-19 | Luminox Sport Timer Automatic Bronze XS.0921.BR (catch up: Luminox Europe news Nov 19, US page published Nov 19, Gear Patrol Nov 20 12:34 PM ET, never logged): 42 mm bronze, bronze bezel black ceramic insert, 13 mm, 24 mm lugs, 95 g, 200 m, IP black steel exhibition back, 15 LLT, day/date; Sellita 38 h (US page SW200-1 vs EU page SW 220-1, flagged); 500 pcs (EU page); $1,895 USD / EUR 1,645 | luminox.com, eu/de.luminox.com, Gear Patrol | Covered (grouped) |
+| 2026-11-21 | Parmigiani Tonda PF Sport Chronograph Silver Verzasca (aBtW hands on) | aBtW, parmigiani.com, WatchPro | Skipped: launched Mar 26 2026 |
+| 2026-11-21 | Louis Moinet Moon Meteor LM-113.20.20 (aBtW hands on; 12 pcs, CHF 48,000, aBtW $79,900) | aBtW, louismoinet.com, Monochrome | Skipped: launched by Oct 2026 (Monochrome first look earlier) |
+| 2026-11-21 | Genus x Atelier Stauffacher x Tad Kozh "Les Flux du Temps" (5 pcs, CHF 83,000) | Fratello | Skipped: unveiled Geneva Watch Days 2026 (Sept) |
+| 2026-11-21 | Seiko "Pandagraph" HHK001 owner review | Fratello | Skipped: October launch, ownership review |
+| 2026-11-21 | Casio Oceanus Manta OCW-SG1000MC marble ceramic (300 pcs, ¥748,000) | webChronos, casio.co.jp | Skipped: announced Oct 6, released Nov 13 |
+| 2026-11-21 | G-Shock GM-110BD-1A9 / GM-110D-8A G-Steel India launch (INR) | forpressrelease | Skipped: regional launch of existing models |
+| 2026-11-21 | Oris Doraemon (GQ), ATOWAK Cosmofleet Ascent (Chronodaily; adds 3 ATM WR, deliveries from late Dec) | GQ, Chronodaily | Skipped: covered Nov 19 / Nov 20 (ATOWAK WR follow up answered by Chronodaily: 3 ATM) |
+| 2026-11-21 | Patek split seconds at Sotheby's Zurich exhibit (Hypebeast), Monochrome Petrolhead Corner, Fratello x Gallet photo report, T+T collaborations list, aBtW Superlative podcast, G-Central GMC2500 stock / GD350S discount, Gear Patrol Benrus Black Friday, best GMT / AP / Japanese lists | RSS | Skipped: auctions, features, deals, lists |
+| 2026-11-21 | Tudor Jan 2027 price increase rumor (Rolex Forums Nov 6 thread) | rolexforums.com | Skipped: previously skipped, no new corroboration |
+| 2026-11-21 | Hodinkee, W&W, SJX, Revolution, Deployant: nothing new after 6:25 PM ET Nov 20; WatchPro feed empty, WatchTime feed error, Gear Patrol feed error (site page checked), r/Watches RSS empty; no new price increase, discontinuation or waitlist news | RSS, web search | Nothing new |
+| 2026-11-21 | Follow ups still open: G-Shock Sneaker Politics DW6900SP26-6 draw today Nov 21 9 AM CST ($180), Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement (SW200-1 vs SW 220-1), Qian GuoBiao brand site listing | Prior | ATOWAK WR closed (3 ATM per Chronodaily); Citizen AQ4100, Luminox caliber, Qian listing added |
+
+Window checked: ~2026-11-20 6:25 PM ET through ~2026-11-21 8:25 AM ET.
+
+## Check run 2026-11-21 ~12:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-21 | Direnzo DRZ 08 Cosmonaire GMT on sale (LEAD): first Direnzo GMT, pre sale opened Nov 21 15:00 CET (9 AM ET); 39 mm 316L HV 800, 46 mm L2L, 10.5 mm per product pages and Isotope (launch page says 10 mm, flagged), 100 m, ~140 g, Sellita SW330-2 Elaboré caller GMT, 54 h per Direnzo vs 56 h per Sellita / Oracle of Time (flagged), 24 month warranty; blue/green/brown/gold PVD brown CHF 1,200 pre sale / 1,250 retail (about $1,430 / $1,490 USD), Meteorite LE 60 pcs and Isotope x Direnzo LE 40 pcs CHF 1,350 / 1,400 (about $1,609 / $1,668 USD) at ECB Nov 20 (USD 1.0990 / CHF 0.9223); deliveries mid Jan 2027; US ships domestically, no tariffs. At ~12:25 PM ET Isotope LE out of stock on Direnzo store API and Isotope Shopify; Meteorite 6 left | direnzowatches.com (launch page, /drz-08/, WC store API), isotopewatches.com, Oracle of Time, Fratello (Oct 31), W&W (Nov 2), Sellita | Covered in direnzo-drz-08-cosmonaire-gmt-isotope-on-sale-news, commit 0a58f0b, build 44930147924 passed, live 200 (Nov 3 skip resolved: sale date confirmed, thickness flagged) |
+| 2026-11-21 | MING 51.01 Halo (aBtW Industry News Feed) | aBtW | Skipped: covered Nov 9 |
+| 2026-11-21 | Armin Strom Dual Time GMT Resonance Meteorite (Deployant), T+T Last Week in Watches (Hermès Slim Orphée, FC Tourbillon QP, Alpina Galaga, Bamford x Popeye) | Deployant, Time+Tide | Skipped: covered or skipped Nov 17 to 20; Bamford London D-300 x Popeye (50 pcs, £1,900, launched Nov 19, no USD price) catch up, skipped as outside window and GBP only |
+| 2026-11-21 | Fossil Signature CS-1 (W&W partnership gear roundup), Monochrome Bond watches guide, Robb Report best of week, Gear Patrol EDC roundup, aBtW Parmigiani Verzasca hands on | RSS | Skipped: sponsored, features, previously skipped |
+| 2026-11-21 | TACS Automatic Cassette Track B Kickstarter (Gear Patrol Nov 13, ends Nov 23), Angelier Kickstarter, SGP Dragcon 40, Meia Lua Meridian (Q1 2027) | web search | Skipped: outside window |
+| 2026-11-21 | Hodinkee, Fratello, SJX, Revolution: nothing new in window; WatchPro feed 403, WatchTime and Chronodaily feeds malformed, r/Watches RSS/JSON 403, G-Central feed redirect; no new price increase, discontinuation or waitlist news (only Nov 1 to 9 market reports) | RSS, web search | Nothing new |
+| 2026-11-21 | G-Shock x Sneaker Politics DW6900SP26-6 draw | sneakerpolitics.com | Follow up closed: product page shows Sold out after the Nov 21 draw; no public winner count |
+| 2026-11-21 | Follow ups still open: Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement (SW200-1 vs SW 220-1), Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness (10 vs 10.5 mm) and meteorite LE sell out | Prior | Sneaker Politics closed; Direnzo added |
+
+Window checked: ~2026-11-21 8:25 AM ET through ~2026-11-21 12:30 PM ET.
+
+## Check run 2026-11-21 ~6:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-21 | aBlogtoWatch Weekly #248 podcast (Zenith x J.N. Shapiro, solar watches, Studio Underd0g) | aBtW | Skipped: podcast recap; Zenith G.F.J. J.N. Shapiro covered Nov 12, Underd0g 04SERIES covered Nov 13 |
+| 2026-11-21 | A. Lange & Söhne Anthony de Haas interview on Datograph Perpetual platinum bracelet | swisswatches-magazine.com | Skipped: interview about an existing model (hands on skipped early Nov) |
+| 2026-11-21 | Omega Seamaster Diver 300M blue ceramic/Ti and brown ceramic/Sedna Gold resurfacing on X ("quietly dropped") | X | Skipped: covered Nov 6 |
+| 2026-11-21 | NYPD Meatpacking District Royal Oak theft ($85,000) trending on X | NY Post (Nov 19), ABC7, Gothamist | Skipped: local crime report from Nov 1 / reported Nov 19, outside window and outside scope |
+| 2026-11-21 | Seiko x San-X Rilakkuma 7N01 (2,000 pcs, ¥49,280, Japan only via Premico, orders Nov 18) | Notebookcheck via Gizmo Guide | Skipped: Japan only character LE, orders opened Nov 18 (outside window), no USD price |
+| 2026-11-21 | Casio Edifice Windflow ECB-2200 India launch (INR 18,995 / 19,995), Oceanus Manta OCW-SG1000MC, Citizen Attesa Hazy (Gizmochina), The Citizen AQ4100-65F (the-gadgeteer), Nodus Red Jasper (TBWS), Armin Strom Resonance Meteorite, Genus x Tad Kozh, W&W Fossil CS-1 roundup | web search, RSS | Skipped: regional launch of existing model, or already covered / skipped earlier |
+| 2026-11-21 | Rolex / Tudor January 2027 price increase talk (miojewelry Nov 5 explainer, Rolex Forums Nov 6 thread, Causli Oct 9) | web search | Skipped: speculation, no new reporting or confirmation |
+| 2026-11-21 | Hodinkee, Monochrome (last post 10 AM ET), Fratello, W&W, T+T, Revolution, SJX, Deployant, Teddy Baldassarre, Robb Report, G-Central, Hypebeast: nothing new in window; WatchPro feed and site 403, Gear Patrol / WatchTime feeds 404, Chronodaily 520, Oracle of Time connection closed, r/Watches 403; X search found no new release, price increase, discontinuation or waitlist news | RSS, web search, X | Nothing new |
+| 2026-11-21 | Follow ups still open: Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement (SW200-1 vs SW 220-1), Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness (10 vs 10.5 mm) and meteorite LE sell out | Prior | Unchanged |
+
+Window checked: ~2026-11-21 12:30 PM ET through ~2026-11-21 6:35 PM ET. Nothing published.
+
+## Check run 2026-11-22 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-21/22 | Paolo Bulgari, Bvlgari Group chairman since 1984, dies in Rome at 89 (announced Nov 21; no cause disclosed; funeral Nov 23 Santa Croce in Gerusalemme per BBC); watch legacy: 1975 BULGARI ROMA gift, 1977 Bvlgari Bvlgari (Bvlgari heritage), 2000 Genta/Roth buy (WSJ), Octo Finissimo 2014, 10 records in 11 years (Haute Time) | WWD, BBC, People, Bvlgari, WSJ, Haute Time | Covered (LEAD): paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news (missed Nov 21 12 PM window, caught now) |
+| 2026-11-21 | Casio LF-40W US launch: LF-40W-1A / -2A / -8A (8A called gray by Gizmochina, beige by Notebookcheck, flagged), 37.8 x 33.7 x 8.6 mm, 23 g, CR1616 ~3 yr, ±30 s/month, $42.95 USD each on Casio US | Notebookcheck, The Gadgeteer, Gizmochina | Covered (grouped): paolo-bulgari-dies-89-bvlgari-watch-legacy-casio-lf-40w-us-news (Nov 3 Japan only skip resolved) |
+| 2026-11-22 | G-Shock MR-G MRG-B2100HR-1AJR Haruka 30th anniversary (800 pcs, ¥1.1m, Japan launch Nov 13 postponed, no new date) | webChronos, Notebookcheck | Skipped: delay reported before window, Japan only; follow up for new date |
+| 2026-11-22 | Heinrich Helicoprion Football Edition review (aBtW; launched Sept 2026, from EUR 1,199) | aBtW, Le Nouveau Reveil | Skipped: review of Sept launch |
+| 2026-11-22 | Citizen Promaster Air Automatic hands on (aBtW), Fratello limited editions op ed and Navitimer B09 vs Speedmaster showdown, Monochrome six divers buying guide, Gear Patrol 19 watches you missed (all already covered or skipped) | RSS | Skipped: features, hands ons, recaps |
+| 2026-11-22 | Hodinkee, W&W, Revolution, SJX, Deployant, WatchPro, Teddy Baldassarre, G-Central, Robb Report, Hypebeast: nothing new in window; T+T and WatchTime feeds malformed; X news search: nothing watch related beyond Bulgari | RSS, X, web search | Nothing new |
+| 2026-11-22 | Follow ups still open: Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date | Prior | MR-G Haruka added |
+
+Window checked: ~2026-11-21 6:35 PM ET through ~2026-11-22 8:20 AM ET.
+
+## Check run 2026-11-22 ~12:25 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-22 | ATOWAK Cosmofleet Ascent (T+T, 9:30 AM ET) | Time+Tide | Skipped: covered Nov 20 |
+| 2026-11-22 | Mido Multifort TV Big Date Chronometer, first COSC Multifort TV ($1,650 USD), resurfacing via time.news Nov 22 | time.news, Monochrome (Oct 16), T+T, Mido | Skipped: launched Oct 16, weeks outside window |
+| 2026-11-22 | G-Shock MR-G MRG-B2100HR-1AJR Haruka (webChronos English page dated Nov 22) | webChronos | Skipped: already logged 8 AM; page gives no new Japan launch date, follow up stays open |
+| 2026-11-24 | Protocol 001 Aposematic collection Kickstarter (Protocol Watches, Konstanz; 3 x 100 pcs, SW200, 38.5 mm per Kickstarter preview text), opens Nov 24 9 AM ET | Wrist League launches page, Kickstarter (403 to curl) | Skipped: pre launch, no price, no trusted outlet coverage; follow up Nov 24 |
+| 2026-11-22 | WristBuzz week in watches (Roger W. Smith Series Seven, Oris Doraemon, Hublot Denim, Arnold & Son Agate, Armin Strom Meteorite), Oracle of Time microbrand guide and Christmas gifts, Deployant IAMWATCH portraits, aBtW Citizen Promaster Air hands on | WristBuzz, Oracle of Time, Deployant, aBtW | Skipped: recaps, features, hands ons; all stories covered or skipped Nov 17 to 21 |
+| 2026-11-22 | Price increase search: only Oct/Nov increases already effective (VAGUE WATCH Oct 31, Ice-Watch Japan Nov 1, Citizen Japan Oct 1), Garmin CEO 2027 comment (Oct 31) | web search | Skipped: old or not a confirmed increase |
+| 2026-11-22 | Hodinkee, Monochrome, Fratello, W&W, Revolution, SJX, Teddy Baldassarre, Hypebeast, G-Central, Robb Report, Swisswatches: nothing new in window; WatchPro feed 403, Gear Patrol / WatchTime feeds 404, r/Watches 403; X post search returned 0 watch results, X news: nothing new | RSS, X, web search | Nothing new |
+| 2026-11-22 | Follow ups still open: Protocol 001 Kickstarter Nov 24, Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date | Prior | Protocol 001 added |
+
+Window checked: ~2026-11-22 8:20 AM ET through ~2026-11-22 12:30 PM ET. Nothing published.
+
+## Check run 2026-11-22 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-22 | Chronoswiss ReSec Final Edition (Fratello, 6:01 PM ET) | Fratello | Skipped: covered Nov 19 |
+| 2026-11-22 | Nomos Club Sport neomatik 39 tabac ref 760 framed as a launch by Simply Luxury (Nov 22) | Simply Luxury, nomos-glashuette.com (ref 760, existing model, $4,320 USD), T+T earlier hands on | Skipped: existing catalog model, not a new release; Simply Luxury text has errors (says acrylic crystal) |
+| 2026-11-22 | WristBuzz week in watches, Gear Patrol 19 watches you missed, Citizen Attesa Hazy (buyingtime.news), Mido Multifort TV (time.news), ATOWAK, Isotope x Direnzo, Nodus Red Jasper, Wren Glacier | web search | Skipped: recaps or already covered/skipped |
+| 2026-11-22 | Hodinkee, Monochrome, W&W, aBtW, T+T, Revolution, SJX, Deployant, Teddy Baldassarre: nothing new in window; WatchPro feed 403; X news (8 h): nothing watch related beyond Paolo Bulgari (covered) | RSS, X, web search | Nothing new |
+| 2026-11-22 | Follow ups still open: unchanged from 12 PM run (Protocol 001 and Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN Nov 25, etc.) | Prior | No change |
+
+Window checked: ~2026-11-22 12:30 PM ET through ~2026-11-22 6:20 PM ET. Nothing published.
+
+
+## Check run 2026-11-23 ~8:30 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-23 | Synchron Ti300M Poseidon Deep Black hands on (Fratello 5 AM ET): 41 mm Grade 5 Ti, 11.9 mm, SW200-1 38 h, 3D-BRYTE molded lume, $1,490 intro / $1,690 regular | Fratello, synchronusa.com (product page datePublished Oct 2 2026), uhrforum | Skipped: launched late Sept/Oct 2, hands on of earlier release |
+| 2026-11-23 | Kneijnsberg Hugenius hands on (Fratello): 40 mm Ti, cal 28.350, 350 pcs, EUR 1,495 ex VAT | Fratello, Brendan Horneman LinkedIn (launch June 24 2025), Monochrome, Gear Patrol | Skipped: launched June 2025 |
+| 2026-11-23 | G-Shock Monotone Mix DW-5600MTM-8JF / DW-6900MTM-8JF / DW-5900MTM-8JF (JPY 25,300) and DWE-5600MTM-8JF (JPY 28,050), webChronos English page Nov 23 | webChronos, Japanese retailers (release Nov 7 2026) | Skipped: Japan release Nov 7, weeks outside window |
+| 2026-11-23 | Mondaine Doppio Solar Skeleton ($465 leather / $495 IP gun mesh), Dezeen partnership content Nov 23 | Dezeen, mondaine.com, aBtW (Oct 12 2026) | Skipped: launched Oct 12, sponsored resurfacing |
+| 2026-11-23 | Hublot Middle East exclusive Classic Fusion Titanium Brown (Buro 24/7) | Buro 24/7 | Skipped: regional exclusive, no date or USD price confirmed |
+| 2026-11-23 | Qian GuoBiao Facing The Sky 2.0 Ti (Monochrome 3 AM ET, carryandwear), Campanola NZ4000 urushi (SJX), Patek Museum 25 years (SJX), Chronoswiss ReSec Final (Fratello) | Monochrome, SJX, Fratello | Skipped: covered Nov 21, Nov 10, Nov 19; Patek Museum logged Nov 13 |
+| 2026-11-23 | MB&F Catalogue Raisonne update (Monochrome), Fratello Nacho's best of 2026, aBtW Grinding Gears Zenith op ed, T+T best quartz list | RSS | Skipped: book, features, op eds |
+| 2026-11-23 | Hodinkee, W&W, Revolution, Deployant, Teddy Baldassarre: nothing new; WatchPro feed 403; X news (16 h): nothing watch related beyond Rado celebrity dinner; price increase search: nothing new (latest June 2026) | RSS, X, web search | Nothing new |
+| 2026-11-23 | Follow ups still open: Protocol 001 Kickstarter Nov 24, Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date | Prior | No change |
+
+Window checked: ~2026-11-22 6:20 PM ET through ~2026-11-23 8:30 AM ET. Nothing published.
+
+## Check run 2026-11-23 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-23 | Favre Leuba Deep Raider Ladies: 11 refs 00.20309.106.xx, 34 mm x 9.89 mm steel, 100 m, FLQ01 quartz (Ronda 783), $1,750 to $3,750 USD per brand US site | favreleuba.com, WatchTime, The Hour Markers, titanium.lv | Covered: favre-leuba-deep-raider-ladies-34mm-news |
+| 2026-11-23 | Micromilspec Pilot Worldtimer Single Date Edition (Monochrome intro, 9 AM ET) | Monochrome | Skipped: launched Nov 16, logged then |
+| 2026-11-23 | Lebois & Co Heritage Atelier Chronograph Bleu-sur-Blanc hands on (EUR 11,800, orders close Dec 31 2026) | Monochrome | Skipped: unveiled months ago, hands on of deliveries |
+| 2026-11-23 | Hodinkee Longines Heritage Workshop feature and vintage ads feature, W&W Sex and the City feature, Revolution Last Week in Watches recap | Hodinkee, W&W, Revolution | Skipped: features/recap |
+| 2026-11-23 | Citizen Attesa Hazy (Deployant) | Deployant | Skipped: covered Nov 20 |
+| 2026-11-23 | Tudor Jan 2027 price increase rumor | Rolex Forums (Nov 6 thread) | Skipped: no new corroboration |
+| 2026-11-23 | Louis Vuitton Tambour Convergence Mirror Steel W9ST11 (timeandwatches Nov 23) | timeandwatches, Monochrome (Nov 3), Hodinkee (Nov 5) | Skipped: launched early Nov, logged Nov 5 |
+| 2026-11-23 | Hublot Classic Fusion Titanium Brown Middle East Special Edition, G-Shock Monotone Mix, Mondaine Doppio Solar Skeleton, Qian GuoBiao Facing The Sky 2.0 Ti (resurfacing in web search) | Buro 24/7, webChronos, Dezeen, carryandwear | Skipped: logged 8 AM run |
+| 2026-11-23 | Filippo Loreti Mr Bean collection (web search mention) | web search | Skipped: fashion brand PR push |
+| 2026-11-23 | WatchPro feed 403; X news (5 h): nothing watch related | RSS, X | Nothing new |
+| 2026-11-23 | Follow ups still open: unchanged from 8 AM run | Prior | No change |
+
+Window checked: ~2026-11-23 8:30 AM ET through ~2026-11-23 12:20 PM ET. Published: favre-leuba-deep-raider-ladies-34mm-news.
+
+## Check run 2026-11-23 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-23 | Tusenö Shellback GMT: 39 mm case / 40 mm bezel, 47 mm L2L, 10.85 mm ex sapphire, 316L with 1200 HV hardening, Sellita SW330-2 Elaboré caller GMT ~56 h, 24 click bidirectional sapphire bezel, box sapphire, display back, 200 m, bracelet 20 to 16 mm; Blue Linen, Green Linen, Frozen White; $1,045 USD (12,495 SEK / EUR 1,095) on brand site, preorder Dec 3, $150 off + rubber strap preorder perks, launch price first 50 per color, delivery July/Aug 2027 | tuseno.com (product pages published Nov 23), Worn & Wound (Nov 23, 3 PM ET); CW C63 Sealander GMT 39 mm $1,395 USD strap config used as comparison (christopherward.com) | Covered: tuseno-shellback-gmt-news |
+| 2026-11-23 | Atelier Loreti Celestial Tourbillon Charoite / Snowflake Obsidian (aBtW, 1 PM ET): Miyota based L.1T, 50 pcs each, $980 / $1,180 | aBtW | Skipped: sponsored "produced in partnership" piece, Filippo Loreti fashion brand PR (pattern skipped Nov 20 and 12 PM), article contradicts itself on which dial costs $980 |
+| 2026-11-23 | Citizen Series8 831 NB6050-19W burgundy (Gizmochina "launched in US"): 40 mm, cal 9051, 600 pcs, $1,125 USD | Gizmochina, citizenwatch.com, uhren-nerd (Oct 2), Citizen US Instagram (Sept 3) | Skipped: announced early Sept 2026, not new |
+| 2026-11-23 | Christopher Ward C63 Sealander 42 mm Automatic / 44 mm GMT (montre24 Nov 23) | montre24, Gear Patrol (Nov 20) | Skipped: logged Nov 20 as existing models |
+| 2026-11-23 | Frederique Constant Classic Tourbillon Perpetual Calendar (A Timely Perspective), Brellum Pilot 39 Black DLC / Nodus Red Jasper / Luminox Sport Timer Bronze (MrStateless), Buying Time issue 296, Oris Doraemon (GMT India), Casio LF-40W (Gear Patrol), Qian GuoBiao Ti (carryandwear), G-Shock HIDDEN and Nodus Red Jasper (Gear Patrol) | web search, RSS | Skipped: all covered or logged Nov 19 to 22 (FC still no US price) |
+| 2026-11-23 | Gear Patrol 5 Bond watch brands, Robb Report F1 Las Vegas watches, Swisswatches Geneva Nov auction trends, Monochrome Lebois hands on | RSS | Skipped: features/recaps; Lebois logged 12 PM |
+| 2026-11-23 | Price increase search: no new announcement; Jan 2027 Rolex/Tudor pieces are speculative guides, Tudor rumor still only the Nov 6 Rolex Forums post | web search | Skipped: no new corroboration |
+| 2026-11-23 | Hodinkee, Fratello, T+T, Revolution, SJX, Deployant, Teddy Baldassarre, Hypebeast, G-Central: nothing new in window; WatchPro feed 403, r/Watches 403; X news (7 h): nothing watch related | RSS, X, web search | Nothing new |
+| 2026-11-23 | Follow ups still open: Protocol 001 Kickstarter Nov 24, Vulcain Skindiver Mark II Nov 24, G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3 (launch price confirm), Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date | Prior | Tusenö preorder added |
+
+Window checked: ~2026-11-23 12:20 PM ET through ~2026-11-23 6:20 PM ET. Published: tuseno-shellback-gmt-news.
+
+## Check run 2026-11-24 ~8:20 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-24 | Blancpain Carrousel Incliné (OWN POST): world's first inclined carrousel per Revolution (SJX: first to its knowledge); one minute flying carrousel at 30 degrees (22 + 8 degree two step train), 9 mm cage, 8 mm balance, cage 8.5% lighter / 30% less inertia, double ball bearing patent pending (Monochrome); manual cal. 222ISQ, 4 Hz, 100 h two barrels in series, E/F indication on back, 224 parts, 37 jewels, 35.2 x 5.3 mm (6.98 at cage), solid 5N gold mainplate/bridges rhodium plated or red gold; internal certificate 0/+2 s/d measured in 6 positions over 100 h (Revolution); 210 h hand finishing, 253 inward angles, 60+ tools; first full sapphire case for Blancpain (Comadur per SJX), 40.3 x 11.3 mm, 46.45 L2L (Fratello), 30 m, gold crown; blue grey leather strap, 22 mm per Fratello, gold folding clasp; refs 66222S 0000 55B (rhodium) / 66222S A 0000 55B (red gold); $502,600 USD (Hodinkee, Revolution), CHF 380,000 ex tax (SJX, Monochrome, Fratello); not limited, no annual quantity. blancpain.com unreachable from box (TLS drop), images are Blancpain press shots via Revolution | Revolution, Hodinkee, Monochrome, SJX, Fratello | Covered: blancpain-carrousel-incline-news, commits d353850 + 7c6f874 (time fix), build 45404205560 passed, live 200 |
+| 2026-11-24 | Hanhart 417 C Panna Flyback x The Real Time Show (LEAD of roundup): ref H701L.950 (Hodinkee; shop SKUs H701L.950-HFXX strap / -6428 bracelet), 39 mm, 13.3 mm (11.55 without crystal), 46 L2L, 20 mm lugs, steel with aluminum bronze bezel/crown/pushers ("C" = Copperhead per Hanhart), cream dial, Light Old Radium lume incl. bezel insert, screw down sapphire back numbered XXX/100, 10 bar; Sellita AMT5100 M hand wound flyback, column wheel (Monochrome), 23 j, 4 Hz, 58 h, 0/+8 s/d; 100 pcs; EUR 2,740 strap / EUR 2,940 bracelet incl 19% VAT = about $2,997 / $3,216 USD at ECB Nov 23 (1.0939); delivery early Feb 2027 (Hanhart shop). Flags: Hanhart spec sheet still says "red insert" and "AMT 5100 MB" while description/outlets/photos say cream lume insert and AMT5100 M (post follows description + outlets); Hanhart shop currency switcher displays $3,946.68 / $4,234.76 (not treated as official US MSRP, readers told to confirm at checkout) | hanhart.com product pages, Hodinkee, Monochrome | Covered (grouped) in hanhart-417-c-panna-flyback-sher-obtuse-news, commits d353850 + 7c6f874, build 45404205560 passed, live 200 |
+| 2026-11-24 | SHER Obtuse Numeric (blue fumé, lume cut out numerals) / Pure (black): 34 x 27 mm, 7.4 mm, L2L 34 mm (40 incl end links), 316L, trapezoid sapphire, three layer dial, Ronda 762 two hand quartz ~10 yr battery, 50 m (swimming not recommended), integrated bracelet 27 to 16 mm, butterfly clasp, UK final assembly; $759 USD Founders Edition (first 50 across both) then $899 USD (sherwatch.com, GBP 549/649, EUR 729/849); preorder Wed Nov 25 8:00 AM ET; pictured watches are prototypes. 300 piece first run and April 2027 deliveries per Time+Tide only (flagged as such in post) | sherwatch.com, Time+Tide, uhren-nerd | Covered (grouped) |
+| 2026-11-24 | Raymond Weil Millesime Small Seconds Japan LE 2130-STC-64001 (35 mm, RW4251, 30 pcs, JPY 374,000, Japan only from Nov 19) | SJX | Skipped: Japan exclusive 30 pieces, on sale since Nov 19, single source |
+| 2026-11-24 | Nodus Sector II Field Ti FDE (Fratello) | Fratello, noduswatches.com sitemap (Cerakote editions listed Aug 31 2026, FDE sold out) | Skipped: August release, sold out |
+| 2026-11-24 | OraOrea Coriolis Pointer Date review (aBtW) | aBtW, W&W/Hodinkee Apr 3 2026 | Skipped: launched Apr 3 2026, review |
+| 2026-11-24 | Nomos Noir series (Fratello hands on) | Fratello | Skipped: covered Nov 19 |
+| 2026-11-24 | Fratello On Air favorites of 2026, SJX HSNY talk, Hodinkee vintage ads / Longines Heritage workshop features, W&W Sex and the City watches, Gear Patrol Bond brands | RSS | Skipped: features/podcasts/events |
+| 2026-11-24 | X news (16 h, two searches): only celebrity jewelry stories and an influencer "platinum Nautilus" vlog claim (unverified, not news) | X search_news | Skipped |
+| 2026-11-24 | Price increase / waitlist search: nothing new (latest confirmed moves are Jan 2026 Rolex/AP/Tudor, Feb 2026 Patek US cut, Jun 1 Rolex gold; Tudor Jan 2027 rumor still uncorroborated) | web search | Nothing new |
+| 2026-11-24 | WatchPro feed 403; W&W, Deployant, Teddy Baldassarre, G-Central, Gear Patrol: nothing new in window | RSS | Nothing new |
+| 2026-11-24 | Follow up: Vulcain Skindiver Mark II on sale today ($2,340 / $2,490 / $2,650 USD per Gear Patrol, WatchTime); vulcain.ch launch page returns 404 to curl | Gear Patrol, WatchTime, Gadgeteer | Covered Nov 15; closed |
+| 2026-11-24 | Follow up: Protocol 001 Kickstarter opens 9 AM ET, after this run's window | Prior | Carried to 12 PM run |
+| 2026-11-24 | Follow ups still open: Protocol 001 Kickstarter (live 9 AM ET Nov 24, check price), SHER Obtuse preorder Nov 25 8 AM ET (Founders 50 sell out), G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date, Blancpain Carrousel Incliné official US listing, Hanhart 417 C Panna sell out | Prior | Vulcain closed; SHER, Blancpain, Hanhart added |
+
+Window checked: ~2026-11-23 6:20 PM ET through ~2026-11-24 8:30 AM ET. Published: blancpain-carrousel-incline-news, hanhart-417-c-panna-flyback-sher-obtuse-news. Note: first build 45403341814 ran at 8:25 AM before the original 8:35/8:45 post times, so the posts were re timed to 8:20/8:25 AM (7c6f874) before going live.
+
+## Check run 2026-11-24 ~12:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-24 | Bremont Supernova Perpetual Calendar GMT Monopusher (OWN POST): 41 x 13.9 mm, 49.7 L2L, 20 mm integrated lug width, Ultra Black DLC 904L, screwless sandwich case, 10 sided black ceramic bezel, domed sapphire + sapphire back, 100 m; cal. BHC9192MH manual, Agenhor developed perpetual calendar GMT module, 19 j, Glucydur, 50 h, -6/+6 s/d, 172 micro jumps over 4 yr cycle, assembled at The Wing, Henley on Thames; GMT globe at 12 set by crown monopusher, month/leap year at 3, moon disc date at 6, seconds at 9; correctors at 2 (date) and 4 (month/leap) per Monochrome/T+T; 20 pcs; $34,400 USD bracelet SN41-PER-DLC-BK-B / $34,100 USD rubber SN41-PER-DLC-BK-R-S (bremont.com US, fixed USD, not a conversion), GBP 29,950/29,700 (T+T), EUR 35,950/35,650 (Monochrome). Sellita AMT6900 base per Monochrome only (flagged in post); GMT display wording kept neutral (Monochrome says globe rotates, T+T says disc around globe) | bremont.com product pages, Monochrome, Time+Tide | Covered: bremont-supernova-perpetual-calendar-gmt-monopusher-news, commit 4511b83, build 45448484924 passed, live 200 |
+| 2026-11-24 | Holthinrichs Signature Ornament Heritage Hand Engraved (LEAD of roundup): 10th anniversary, 4 x 25 pcs, German silver dials hand engraved by Camille Jean-Mairet (~6 h/dial), yellow gold dragon scale / rose gold "tiger claws" (Monochrome) / black rhodium hagelslag / white rhodium unnamed; 38.5 x 9.85 mm (7.8 without crystal) x 46 L2L, Ti G5, 37.7 g, 5 ATM, strap 20/16; EUR 6,900 ex VAT incl intl shipping = about $7,564 USD at ECB Nov 24 (1.0963); first 30 before June 2027, rest through 2027. Movement: brand says modified Sellita SW300; Monochrome SW360 56 h 31 j vs Fratello SW300-1 50 h 25 j (conflict flagged, no PR or jewels stated) | holthinrichs.com, Hodinkee, Monochrome, Fratello | Covered (grouped) in holthinrichs-heritage-hand-engraved-timex-worn-wound-protocol-001-news, commit 4511b83, build 45448484924 passed, live 200 |
+| 2026-11-24 | Timex x Worn & Wound Field Watch w/a Twist Sunburst TW2Y89600 / Mist TW2Y89700: 37 mm steel, 43 L2L, 12.2 mm (8 without crystal), 20 mm, domed acrylic, Sea-Gull TY6 hand wound, C3 lume, 50 m, 578 pcs per color, $299 USD, ships now (Windup + Timex, Timex product pages published 7 AM ET Nov 24). W&W is the seller (disclosed in post) | windupwatchshop.com, timex.com blog + product pages | Covered (grouped) |
+| 2026-11-24 | Follow up: Protocol 001 Aposematic Kickstarter live 9 AM ET (15:00 CET): Steel / Phantom / Carbon, 100 numbered pcs each, Swiss Made, 38.5 x 14 x 47.3 mm, 20 mm, SW200 26 j 38 h no date, 100 m, screw down crown; retail after KS EUR 965 / 1,024 / 1,077 + VAT & shipping = about $1,058 / $1,123 / $1,181 USD (ECB 1.0963); early bird -25% first 25 per color, from EUR 724 (about $794 USD); US shipping EUR 45. Kickstarter page 403 to curl (pledge tiers, delivery date unverified, flagged); brand warranty 2 yr (product pages) vs 1 yr (FAQ) and strap options conflict, flagged in post | protocolwatches.com, BackerKit tracker (campaign live), Threads | Covered (grouped); follow up closed |
+| 2026-11-24 | Bangalore Watch Company Epoch (Hodinkee live pics) | Hodinkee | Skipped: covered Nov 18 |
+| 2026-11-24 | Casio CMK-100 titanium (aBtW), Garrick S8 hands on (Deployant) | aBtW, Deployant | Skipped: covered Nov 3 / Nov 9 |
+| 2026-11-24 | Citizen Promaster Land GMT khaki BJ7155-05X US availability ($525) | news.ondevice-tools (aggregator) | Skipped: existing model reaching US, single low trust source |
+| 2026-11-24 | Oris Doraemon, Synchron Ti300M Poseidon Deep Black (montre24 resurfacing) | montre24 | Skipped: covered Nov 19 / skipped Nov 23 |
+| 2026-11-24 | Huawei Watch Air (smartwatch, CNY) | Huawei Central | Skipped: smartwatch, China launch |
+| 2026-11-24 | Price increase / waitlist / discontinuation search: nothing new (latest still Jan 2026 Rolex/AP/Tudor, Feb 2026 Patek US cut, June Rolex gold) | web search | Nothing new |
+| 2026-11-24 | Revolution, SJX, Teddy Baldassarre: nothing in window; WatchPro feed 403; X news (5 h): only Rolex 24 racing and celebrity jewelry stories | RSS, X search_news | Nothing new |
+| 2026-11-24 | Follow ups still open: SHER Obtuse preorder Nov 25 8 AM ET (Founders 50 sell out), G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date, Blancpain Carrousel Incliné official US listing, Hanhart 417 C Panna sell out, Bremont Supernova PC GMT sell out, Holthinrichs movement data (SW300 vs SW360), Protocol 001 funding / delivery date / warranty | Prior | Protocol 001 closed (covered); Bremont, Holthinrichs, Protocol details added |
+
+Window checked: ~2026-11-24 8:20 AM ET through ~2026-11-24 12:25 PM ET. Published: bremont-supernova-perpetual-calendar-gmt-monopusher-news (12:15 PM ET), holthinrichs-heritage-hand-engraved-timex-worn-wound-protocol-001-news (12:20 PM ET).
+
+## Check run 2026-11-24 ~6:20 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-24 | Nivada Grenchen Colorama (OWN POST, catch up): 1965 "watch with many faces" revived for the 100th anniversary as the first collection of the new women's line; 17 mm 316L gold tone IP, 6.75 mm, flat white enamel dial, flat sapphire, Ronda 1042 Swiss quartz, 5 ATM, snap on back, 8 to 5 mm leather straps, 2 yr warranty; Golden Hour (Sunburst/Heart/Faceted gold bezels) and Color Pop (orange/green/white enamel, raised floral) sets $695 USD (SKUs 23001Q01 / 23002Q01, 4 straps), Collector sets $895 USD (23003Q01 / 23004Q01, 7 straps + 35 mm Golden Sun watch pendant); Time Capsule heart necklace with 1.5 mm diamond in every set; US store base currency USD, ships from US warehouse. WatchTime introduced Nov 18, store products published Nov 19 15:55 CET, W&W feature Nov 24 1 PM ET. Note: W&W/WatchTime imply both pendants hold the watch; brand product page says only Golden Sun does (followed brand). Never logged before, so covered as catch up | nivadagrenchenofficial.com (products.json, product pages, /pages/colorama-bdd), WatchTime, Worn & Wound | Covered in nivada-grenchen-colorama-womens-watch-sets-news (6:15 PM ET), commit ce4d40e, build 45509649823 passed, live 200 |
+| 2026-11-24 | Orient Star M45 F8 Mechanical Moon Phase Hand Winding RE-BW0008B, 75th anniversary, 140 pcs (Retail Jeweller Nov 24, T3 Nov 23) | orient-watch.com (PR EN-110 Aug 19, launch Sept 2026), Retail Jeweller | Skipped: announced Aug 19, launched Sept; UK trade resurfacing |
+| 2026-11-24 | Breitling x Watches of Switzerland green Navitimer B01 43 ($17,500) / Navitimer 32 ($9,450) (WatchTime related link) | Watch Insider (Oct 23), Haute Time (Oct 29) | Skipped: October release |
+| 2026-11-24 | Roger Dubuis Excalibur Lady of the Lake Hawthorn RDDBEX1196 (WhoWatchWear Nov 24) | rogerdubuis.com, Monochrome (earlier) | Skipped: resurfacing, price on application |
+| 2026-11-24 | Tusenö Shellback GMT (aBtW Industry News Feed, lists $1,045 launch / $1,095 preorder / $1,195 regular) | aBtW | Skipped: covered Nov 23 (price tiers noted for Dec 3 follow up) |
+| 2026-11-24 | Hublot Classic Fusion Tributo review (Teddy Baldassarre), W&W Micro Praha reminder, Robb Report Wind Vintage video, Coros Vertix 4 (sports smartwatch), Hypebeast G-Shock HIDDEN (covered) | RSS, web search | Skipped: Oct release review, event, feature, smartwatch, covered |
+| 2026-11-24 | Price increase / waitlist / discontinuation search: nothing new (Tudor Jan 2027 still only the Nov 6 Rolex Forums post; latest confirmed Rolex move June 2026 gold) | web search | Nothing new |
+| 2026-11-24 | Hodinkee, Monochrome, Fratello, T+T, Revolution, SJX, Deployant, G-Central, Gear Patrol/WatchTime feeds (HTML only): nothing new in window; WatchPro feed 403, r/Watches blocked; X news (7 h): nothing watch related | RSS, X search_news | Nothing new |
+| 2026-11-24 | Follow ups still open: SHER Obtuse preorder Nov 25 8 AM ET (Founders 50 sell out), G-Shock HIDDEN GM2110HDN-8A Nov 25, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date, Blancpain Carrousel Incliné official US listing, Hanhart 417 C Panna sell out, Bremont Supernova PC GMT sell out, Holthinrichs movement data (SW300 vs SW360), Protocol 001 funding / delivery date / warranty | Prior | Unchanged (Colorama not limited, no follow up) |
+
+Window checked: ~2026-11-24 12:25 PM ET through ~2026-11-24 6:25 PM ET. Published: nivada-grenchen-colorama-womens-watch-sets-news (6:15 PM ET).
+
+## Correction 2026-11-24 ~10:50 PM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-24 | Favre Leuba Deep Raider Ladies live correction: replaced "available now" with pre booking and delivery in November 2027, per Favre Leuba product pages (Pre Book Now, Delivery in Nov 2027). Will approved in his own words. No other post changes. | favreleuba.com product pages | Corrected: favre-leuba-deep-raider-ladies-34mm-news |
+
+## Check run 2026-11-25 ~8 AM ET
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-11-25 | Omega x Swatch MoonSwatch Mission to Earthphase Silver Snowflake (OWN POST): ref SSX01B701, 42 x 13.75 mm, 47.3 L2L, matte black Bioceramic, glossy black Bioceramic bezel, box shaped bio sourced crystal with S, black sun brushed dial, silver moonphase (Snoopy moon + laser engraved snowflake unique to each watch, digitally generated), earthphase with white Switzerland, Snoopy and Woodstock, skis at 11 for Speedmaster Apollo 11 50th, UV details, Grade A blue Super-LumiNova, quartz chronograph (ETA G10 family per Hodinkee), 30 m, Velcro strap; $450 USD (swatch.com en-us), EUR 400 / CHF 350 / GBP 350 (Fratello, Notebookcheck); launch Nov 27 (Black Friday) at selected Swatch stores, then only when it snows in Switzerland until Mar 20 2027; limited time, not numbered. Cold Moon Dec 4 2025 / $450 and black Snoopy resale claim attributed to Notebookcheck | Swatch press release (Nov 25) + US product page, Hodinkee, Time+Tide, Fratello, Notebookcheck, WatchTime | Covered: moonswatch-mission-to-earthphase-silver-snowflake-news (8:20 AM ET), commit 8f1a599, build 45622992983 passed, live 200 |
+| 2026-11-25 | Gagà Laboratorio Labormatic Arabia (LEAD of roundup): LMAR-001 (uhren-nerd, Watchonista), 42 x 13.3 mm steel with gold IP insert, aventurine cabochon crown at 12, sand gold dial with four blue aventurine sectors, Eastern Arabic hour disc, blue cabochon indices, sapphire front/back with calligraphy logo, 50 m, LJP G100 auto 68 h, ceramic ball bearing rotor, sand fabric strap; 100 pcs; $5,250 USD on Time+Tide Shop (US retailer, disclosed), early Dec 2026 via T+T Shop and T+T Studio NYC; CHF 4,300 ex tax (T+T, uhren-nerd), CHF 4,650 Watchonista (consistent with + Swiss VAT, noted) | Time+Tide, Time+Tide Shop, uhren-nerd, Watchonista | Covered (grouped) in gaga-labormatic-arabia-akhor-stone-dials-citizen-attesa-ever-since-news (8:22 AM ET), commit 8f1a599, build 45622992983 passed, live 200 |
+| 2026-11-25 | Akhor flagship boutique (3 rue du Rhône, Geneva) + boutique exclusive AK-10-OPB (steel, boulder opal) / AK-10-AU-CHY (4N/5N gold, chrysocolla): 39 x 11 mm cushion, 30 m, AK10 manual by Clamax 31.3 x 3.9 mm, 117 parts, 12 j, 4 Hz, 60 h, Poinçon de Genève + COSC/OCG chronometer; white alligator 20/18; CHF 33,800 (about $40,352 USD) / CHF 62,800 (about $74,973 USD) at ECB Nov 24 (USD 1.0963, CHF 0.9183); no limit stated, no US price | Monochrome, uhren-nerd, splendoreunique, akhor.ch | Covered (grouped) |
+| 2026-11-25 | Citizen Attesa Ever Since BY1000-69L US listing: 41.5 mm Super Titanium Duratect Platinum, 10.8 mm (Notebookcheck), H874 Eco-Drive radio controlled, perpetual calendar, world time 24 zones, moonphase, day date, sapphire, 100 m, 2,400 unnumbered; $1,195 USD (citizenwatch.com US); Japan ¥170,500 incl tax; first revealed in Japan about a month ago (never logged) | citizenwatch.com US, Notebookcheck (Nov 25) | Covered (grouped) |
+| 2026-11-25 | Benrus DTU-2A/P (aBtW review, $990) | aBtW, WatchPro (Mar 2025), Monochrome (Jul 2025), Gear Patrol | Skipped: 2025 reissue, review |
+| 2026-11-25 | Fratello Hanhart 417 C Panna, Fratello Alpina Galaga, Fratello Seiko HBF003 hands on, Monochrome Vulcain Skindiver Mark II chronometer, Revolution Krayon Magnolia, SJX Piaget Warhol Camouflage hands on, WatchPro USA Bremont Supernova PC GMT | RSS, web search | Skipped: covered Nov 24 / Nov 20 / logged Nov 20 / Nov 15 / Nov 10 / Nov 5 / Nov 24 |
+| 2026-11-25 | Hodinkee Talking Watches (Brad Pitt, David Fincher), Revolution Baume & Mercier festive style, aBtW Bosphorus Leather watch tray hands on | RSS | Skipped: video feature, styling feature, accessory |
+| 2026-11-25 | Price increase / waitlist / discontinuation search: nothing new (Rolex/Tudor Jan 2027 still speculation only, no official notice) | web search | Nothing new |
+| 2026-11-25 | W&W, Deployant, Teddy Baldassarre: nothing in window; WatchPro feed 403; X news (15 h): only celebrity jewelry / fashion stories | RSS, X search_news | Nothing new |
+| 2026-11-25 | Follow up: SHER Obtuse preorder (8 AM ET): sherwatch.com collection shows Obtuse Numeric and Pure at GBP 549 sale vs GBP 649 regular, "Limited Offer" at ~8:25 AM ET, so Founders pricing still live; site bot wall blocks product JSON | sherwatch.com (WebFetch) | Covered Nov 24; Founders sell out still open |
+| 2026-11-25 | Follow up: G-Shock x HIDDEN GM2110HDN-8A on sale today, $385 USD at gshock.casio.com, SoHo store, select retailers (Casio PR Nov 19) | Casio PR Newswire | Covered Nov 20; closed |
+| 2026-11-25 | Follow ups still open: MoonSwatch Silver Snowflake launch Nov 27 (stock / resale / snow days), SHER Obtuse Founders 50 sell out, HU-02 preorders close Dec 1, Campanola Y520 Dec 3, Tusenö Shellback GMT preorder Dec 3, Gagà Labormatic Arabia T+T Shop availability early Dec, Citizen Attesa Hazy Dec, Orient Star Skeleton ~Dec 10, Maen Jump Hour Dec 10, Dennison x W&W LE Dec 10, The Citizen AQ4100-65F Dec 17 (US price?), Swiss exports November Dec 17, Algorithme du Temps final price, Bond watch confirmation, Nodus Red Jasper sell out, Luminox movement, Qian GuoBiao brand site listing, Direnzo Cosmonaire thickness and meteorite LE sell out, MR-G Haruka new date, Blancpain Carrousel Incliné official US listing, Hanhart 417 C Panna sell out, Bremont Supernova PC GMT sell out, Holthinrichs movement data (SW300 vs SW360), Protocol 001 funding / delivery date / warranty | Prior | G-Shock HIDDEN closed; MoonSwatch and Gagà added |
+
+Window checked: ~2026-11-24 6:25 PM ET through ~2026-11-25 8:30 AM ET. Published: moonswatch-mission-to-earthphase-silver-snowflake-news (8:20 AM ET), gaga-labormatic-arabia-akhor-stone-dials-citizen-attesa-ever-since-news (8:22 AM ET).
 
 ## Check run 2026-11-25 ~12 PM ET
 | Date | Story | Sources | Status |
@@ -998,6 +1874,7 @@ Window checked: ~2026-12-15 8:30 AM ET through ~2026-12-15 12:30 PM ET. Publishe
 | 2026-12-15 | Follow ups still open: Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Dec 17 Swiss exports, Citizen AQ4100-65F Dec 17 | log | Open |
 
 Window checked: ~2026-12-15 12:30 PM ET through ~2026-12-15 6:30 PM ET. Published: seiko-star-time-the-moment-hhm001j-shohei-ohtani-limited-edition-news (6:30 PM ET).
+
 
 
 ## Check run 2026-12-16 ~8 AM ET
