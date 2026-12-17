@@ -1921,3 +1921,16 @@ Window checked: ~2026-12-16 8:25 AM ET through ~2026-12-16 6:20 PM ET. Published
 | 2026-12-17 | Follow ups still open: M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Swiss exports December Jan 28 2027 | log | Open (Dec 17 Swiss exports and AQ4100-65F release resolved) |
 
 Window checked: ~2026-12-16 6:20 PM ET through ~2026-12-17 8:20 AM ET. Published: mbf-mad3-vincent-calabrese-rudis-sylva-rs27-march-lab-dandy-mansart-swiss-watch-exports-november-news (8:25 AM ET).
+
+
+## Check run 2026-12-17 ~12 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-17 | CHECK RUN: Dec 17 12 PM news run. Window ~Dec 17 8:20 AM ET to ~Dec 17 12:25 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, Revolution, Deployant, Time+Tide RSS (WatchPro, r/Watches, WatchTime 403; The Wrist Review DNS failure); web search | Check |
+| 2026-12-17 | Vanguart Orb White Ceramic Titanium: third and final ceramic Orb of 2026; 41 x 10.5 mm grade 5 titanium with white ceramic flanks and crown pusher, 30 m; new polygonal hour ring with SLN blocks designed by Thierry Fischer with Andrey Rublev; in house automatic flying tourbillon with orbital oscillating mass, crown function selector, 31.2 mm, 21,600 vph, 60 h, 395 parts, 35 jewels; white rubber strap; 25 pcs; CHF 175,000 excl VAT (convert at the day's rate when written) | Monochrome (Dec 17), magmontres.fr | Held: single minor release, group into the Dec 17 6 PM roundup (not yet covered) |
+| 2026-12-17 | Luminox Green Sea Turtle 0320 Series (aBlogtoWatch Dec 17 feature) | aBlogtoWatch | Skipped: already logged Dec 1 and Dec 2 (US price conflict) |
+| 2026-12-17 | Hodinkee hands on Ferdinand Berthoud FB 2TV.1; Monochrome hands on Favre Leuba 1737 Triple Calendar; Hodinkee Found: Bibby Topaz dive watch; Revolution Patek Philippe Grand Exhibition Milan feature; T+T Farer at NYC studio; W&W Dennison x W&W showroom recap (series covered Dec 10); W&W My Year in Watches; Deployant wishlist; aBtW Victorinox Maverick straps | RSS | Skipped: hands on / features / retail / already covered |
+| 2026-12-17 | Follow ups still open: Vanguart Orb White (6 PM roundup), M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Formex / Chaykin / Ace F77 sell through, Barchetta yellow ship, Beaucroft sell through, Furlan Marri results, GM5600JB-9, Bonhams London official total, Swiss exports December Jan 28 2027 | log | Open |
+
+Window checked: ~2026-12-17 8:20 AM ET through ~2026-12-17 12:25 PM ET. Nothing published.
