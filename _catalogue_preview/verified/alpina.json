@@ -55,6 +55,7 @@
       "model": "Extreme Solarmetre",
       "reference": "AL-140BRG3AE6B",
       "product_code": "AL-140BRG3AE6B",
+      "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -77,6 +78,7 @@
       "reference": "AL-140BT3AE6",
       "product_code": "AL-140BT3AE6",
       "dial": "Black",
+      "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -121,6 +123,7 @@
       "model": "Extreme Solarmetre",
       "reference": "AL-140LGR3AE6B",
       "product_code": "AL-140LGR3AE6B",
+      "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -142,6 +145,7 @@
       "model": "Extreme Solarmetre",
       "reference": "AL-140LN3AE6",
       "product_code": "AL-140LN3AE6",
+      "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -163,6 +167,7 @@
       "model": "Extreme Solarmetre",
       "reference": "AL-140N3AE6",
       "product_code": "AL-140N3AE6",
+      "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -209,6 +214,7 @@
       "reference": "AL-140W3AE6",
       "product_code": "AL-140W3AE6",
       "dial": "White",
+      "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -231,6 +237,7 @@
       "reference": "AL-220BG2AE6B",
       "product_code": "AL-220BG2AE6B",
       "dial": "Beige",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -252,6 +259,7 @@
       "model": "Extreme Quartz",
       "reference": "AL-220K2AE6",
       "product_code": "AL-220K2AE6",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -275,6 +283,7 @@
       "product_code": "AL-220LB2AE6B",
       "dial": "Ice blue",
       "metal": "Stainless steel",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -297,6 +306,7 @@
       "reference": "AL-220LNWP2AED6",
       "product_code": "AL-220LNWP2AED6",
       "dial": "Ice blue",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -318,6 +328,7 @@
       "model": "Extreme Quartz",
       "reference": "AL-220PI2AE6B",
       "product_code": "AL-220PI2AE6B",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -340,6 +351,7 @@
       "reference": "AL-220S2AE2B",
       "product_code": "AL-220S2AE2B",
       "dial": "Silver",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -362,6 +374,7 @@
       "reference": "AL-220TB2AE6B",
       "product_code": "AL-220TB2AE6B",
       "dial": "Blue",
+      "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -431,6 +444,7 @@
       "product_code": "AL-480B2H6",
       "dial": "Black",
       "metal": "Brushed and polished stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -454,6 +468,7 @@
       "product_code": "AL-480S2H6",
       "dial": "White",
       "metal": "Brushed and polished stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -521,6 +536,7 @@
       "model": "Diver Extreme Automatic Alpina x The Real Time Show",
       "reference": "AL-520G3VE6",
       "product_code": "AL-520G3VE6",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -566,6 +582,7 @@
       "reference": "AL-520GSKT3AE6B",
       "product_code": "AL-520GSKT3AE6B",
       "dial": "Grey & skeleton",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -588,6 +605,7 @@
       "reference": "AL-520NSKT3AE6",
       "product_code": "AL-520NSKT3AE6",
       "dial": "Blue & skeleton",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -633,6 +651,7 @@
       "reference": "AL-525B3VE6",
       "product_code": "AL-525B3VE6",
       "dial": "Black",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -655,6 +674,7 @@
       "reference": "AL-525B4AE6",
       "product_code": "AL-525B4AE6",
       "dial": "Black",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -700,6 +720,7 @@
       "reference": "AL-525BG3AE6",
       "product_code": "AL-525BG3AE6",
       "dial": "Beige",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -722,6 +743,7 @@
       "reference": "AL-525BG3AE6B",
       "product_code": "AL-525BG3AE6B",
       "dial": "Beige",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -744,6 +766,7 @@
       "reference": "AL-525BO3VE6",
       "product_code": "AL-525BO3VE6",
       "dial": "Black & Orange",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -766,6 +789,7 @@
       "reference": "AL-525BRG3AE6",
       "product_code": "AL-525BRG3AE6",
       "dial": "Brown",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -856,6 +880,7 @@
       "model": "Extreme Automatic Freeride World Tour Special Edition",
       "reference": "AL-525FWT3AE6",
       "product_code": "AL-525FWT3AE6",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -877,6 +902,7 @@
       "model": "Diver Extreme Automatic",
       "reference": "AL-525G3VE6B",
       "product_code": "AL-525G3VE6B",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -899,6 +925,7 @@
       "reference": "AL-525GR3AE6B",
       "product_code": "AL-525GR3AE6B",
       "dial": "British racing green",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -921,6 +948,7 @@
       "reference": "AL-525GR4AE6",
       "product_code": "AL-525GR4AE6",
       "dial": "British racing green",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -942,6 +970,7 @@
       "model": "Extreme Automatic California",
       "reference": "AL-525GRG3AE6",
       "product_code": "AL-525GRG3AE6",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -963,6 +992,7 @@
       "model": "Diver Extreme Automatic",
       "reference": "AL-525K3VE6",
       "product_code": "AL-525K3VE6",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1007,6 +1037,7 @@
       "reference": "AL-525LB3AE6B",
       "product_code": "AL-525LB3AE6B",
       "dial": "Ice blue",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1029,6 +1060,7 @@
       "reference": "AL-525N3VE6",
       "product_code": "AL-525N3VE6",
       "dial": "Blue",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1051,6 +1083,7 @@
       "reference": "AL-525N4AE6",
       "product_code": "AL-525N4AE6",
       "dial": "Blue",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1164,6 +1197,7 @@
       "model": "Extreme Automatic Titanium",
       "reference": "AL-525S3AE1B",
       "product_code": "AL-525S3AE1B",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1209,6 +1243,7 @@
       "reference": "AL-525T3VE6",
       "product_code": "AL-525T3VE6",
       "dial": "Turquoise",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1231,6 +1266,7 @@
       "reference": "AL-525TB3AE6B",
       "product_code": "AL-525TB3AE6B",
       "dial": "Blue",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1253,6 +1289,7 @@
       "reference": "AL-525TB4AE6B",
       "product_code": "AL-525TB4AE6B",
       "dial": "Blue",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1275,6 +1312,7 @@
       "reference": "AL-530BA3C6",
       "product_code": "AL-530BA3C6",
       "dial": "Black",
+      "case_size_mm": "32.5 x 39",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1298,6 +1336,7 @@
       "product_code": "AL-530N3C6",
       "dial": "Dark blue",
       "metal": "Stainless steel",
+      "case_size_mm": "32.5 x 39",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1319,6 +1358,7 @@
       "model": "Carrée Automatic 140 Years",
       "reference": "AL-530SAC3C6",
       "product_code": "AL-530SAC3C6",
+      "case_size_mm": "32.5 x 39",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1341,6 +1381,7 @@
       "reference": "AL-560B3VE6",
       "product_code": "AL-560B3VE6",
       "dial": "Black",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1362,6 +1403,7 @@
       "model": "Diver Extreme Automatic GMT",
       "reference": "AL-560LG3VE6",
       "product_code": "AL-560LG3VE6",
+      "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1383,6 +1425,7 @@
       "model": "Extreme Regulator Automatic",
       "reference": "AL-650DGN4AE6",
       "product_code": "AL-650DGN4AE6",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1404,6 +1447,7 @@
       "model": "Alpina x Fratello Extreme Regulator Automatic",
       "reference": "AL-650GB4AE6B",
       "product_code": "AL-650GB4AE6B",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1427,6 +1471,7 @@
       "product_code": "AL-650LGLBL4AEBDLC",
       "dial": "White",
       "metal": "Stainless Steel",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1449,6 +1494,7 @@
       "reference": "AL-650NDG4AE6B",
       "product_code": "AL-650NDG4AE6B",
       "dial": "Blue",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1493,6 +1539,7 @@
       "model": "Extreme Chronograph Automatic",
       "reference": "AL-730SB4AE6B",
       "product_code": "AL-730SB4AE6B",
+      "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
