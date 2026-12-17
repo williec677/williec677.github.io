@@ -3,14 +3,15 @@ layout: vault-app
 permalink: /app/
 sitemap: false
 ---
-<main class="app-frame">
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="app-frame" tabindex="-1">
   <div id="update" class="notice" hidden>
-    <span>Update ready</span>
+    <span id="update-status" role="status"></span>
     <button id="reload" type="button" class="secondary">Reload</button>
   </div>
-  <p id="offline" class="notice" role="status" hidden>Offline. Your collection, wishlist and catalogue are available.</p>
+  <p id="offline" class="notice" role="status" hidden>Offline. Saved watches are on this device.</p>
   <div id="install-banner" class="notice install" hidden></div>
-  <p id="status" role="status" hidden></p>
+  <p id="status" role="status"></p>
 
   <section id="collection" aria-labelledby="collection-title">
     <h1 id="collection-title" tabindex="-1">My Collection</h1>
@@ -70,18 +71,29 @@ sitemap: false
   <section id="more" aria-labelledby="more-title" hidden>
     <h1 id="more-title" tabindex="-1">More</h1>
     <div class="surface">
-      <h2>Collection backup</h2>
-      <p>Your collection is saved on this phone only.</p>
+      <h2>Backups</h2>
+      <p>Your collection and Wishlist are saved on this device. Export each one to keep a copy.</p>
       <p id="backup-reminder" hidden>Keep a copy of your collection by exporting a backup.</p>
       <div class="actions">
         <button id="export-json" type="button" class="primary">Export backup (JSON)</button>
         <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV)</button>
+        <button id="export-wishlist" type="button" class="secondary">Export Wishlist (JSON)</button>
       </div>
+      <form id="backup-import">
+        <label for="backup-file">Restore a JSON backup</label>
+        <p id="backup-help">Import a collection or Wishlist backup. Existing watches are kept.</p>
+        <input id="backup-file" type="file" accept=".json,application/json" aria-describedby="backup-help" required>
+        <div class="actions">
+          <button id="import-backup" type="submit" class="primary">Import backup</button>
+          <button id="clear-backup-file" type="button" class="secondary" hidden>Clear selection</button>
+        </div>
+      </form>
+      <p id="backup-feedback" role="status" tabindex="-1"></p>
     </div>
     <div id="install-more" class="surface install" hidden></div>
     <div class="surface">
       <h2>Full Collector's Vault</h2>
-      <p>Log Wrist Check days, make a share card or insurance PDF, or import a backup.</p>
+      <p>Log Wrist Check days, make a share card, or create an insurance PDF.</p>
       <a class="secondary" href="/collector-vault/">Open the full Vault</a>
     </div>
   </section>
@@ -89,19 +101,19 @@ sitemap: false
 
 <nav class="tab-bar" aria-label="Vault app">
   <div class="app-frame">
-    <button type="button" data-open="collection" aria-current="page">
+    <button type="button" data-open="collection" aria-controls="collection" aria-current="page">
       <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="4"/><path d="M9 6V2h6v4m-6 12v4h6v-4m-3-9v3l2 1m3-2h2"/></svg>
       Collection
     </button>
-    <button type="button" data-open="add">
+    <button type="button" data-open="add" aria-controls="add">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
       Add
     </button>
-    <button type="button" data-open="wishlist">
+    <button type="button" data-open="wishlist" aria-controls="wishlist">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 5.6a4.6 4.6 0 0 0-6.5 0l-2 2-2-2a4.6 4.6 0 0 0-6.5 6.5l8.5 8.5 8.5-8.5a4.6 4.6 0 0 0 0-6.5Z"/></svg>
       Wishlist
     </button>
-    <button type="button" data-open="more">
+    <button type="button" data-open="more" aria-controls="more">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
       More
     </button>

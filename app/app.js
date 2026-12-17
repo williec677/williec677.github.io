@@ -1,14 +1,13 @@
-import { backupText, collectionNotice, dollarsToCents, moneyInput, needsBackup,
-  openCollection, ownsKey, today, vaultCSV, vaultEdit } from '../watch-search/collection-store.js';
+import { collectionNotice, dollarsToCents, moneyInput, needsBackup,
+  openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { button, itemOf, make } from '../watch-search/collection-actions.js';
 import { loadPhotos, watchPhoto } from '../watch-search/photos.js';
-import { searchCatalogue } from '../watch-search/search-box.js';
 import { display, referenceKey } from '../watch-search/lookup.js';
-import { openPhotoStore, withPhotos } from '../assets/js/vault-photos.js';
-import { openExtras, withExtras } from '../assets/js/vault-wear-log.js';
+import { openPhotoStore } from '../assets/js/vault-photos.js';
 import { collectionValue, formatValue, retailPrices } from './values.mjs';
 import { setupInstall, setupWorker } from './install.js';
 import { setupWishlist } from './wishlist-view.js';
+import { setupBackup } from './backup.js';
 
 const byId = id => document.getElementById(id);
 const db = openCollection();
@@ -20,7 +19,7 @@ const valueForm = byId('value-form');
 const watchName = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unidentified watch';
 const tabs = ['collection', 'add', 'wishlist', 'more'];
 const pageSize = 10;
-let state, photos, catalogue, photoData, photoRefresh;
+let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
 let tab = 'collection', selected, editing, duplicateRevision;
 let results = [], shown = 0, searchTimer, searchRequest = 0;
 
@@ -29,13 +28,28 @@ function message(node, text = '') {
   node.hidden = !text;
 }
 
-const status = text => message(byId('status'), text);
+const status = (text = '') => { byId('status').textContent = text; };
 const wishlist = setupWishlist({ status });
+const backup = setupBackup({
+  db, latestPhotos, reload: reloadCollection, reloadWishlist: wishlist.reload, refreshControls: refreshBackupControls
+});
 setupInstall({ banner: byId('install-banner'), more: byId('install-more') });
 setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
-  editing: () => wishlist.editing() || valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
+  editing: () => backup.editing() || wishlist.editing() || valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled)')]
+      .filter(control => control.getClientRects().length > 0);
+    const first = controls[0], last = controls.at(-1);
+    if (!first || document.activeElement !== (event.shiftKey ? first : last)) return;
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  });
+}
 
 function showTab(next, { focus = true } = {}) {
   tab = next;
@@ -82,7 +96,7 @@ function render() {
     : missing ? missing + ' of ' + watches.length + ' watches have no value yet' : '';
   byId('empty').hidden = Boolean(error || watches.length);
   byId('backup-reminder').hidden = !needsBackup(state);
-  byId('export-json').disabled = byId('export-csv').disabled = Boolean(error);
+  refreshBackupControls();
   const list = byId('watches');
   const focusId = list.contains(document.activeElement) ? document.activeElement.dataset.watch : null;
   list.replaceChildren(...watches.map((watch, index) => {
@@ -100,12 +114,26 @@ function render() {
   if (focusId) list.querySelector('[data-watch="' + focusId + '"]')?.focus({ preventScroll: true });
 }
 
+function refreshBackupControls() {
+  byId('export-json').disabled = byId('export-csv').disabled = backup.busy() || Boolean(state.error);
+}
+
+function warmCollection() {
+  if (!state.watches.length) return;
+  if (!photos) latestPhotos().catch(() => {});
+  if (!catalogue) preloadCatalogue().then(render).catch(() => {});
+}
+
 function reloadCollection() {
   try { state = db.load(); }
   catch (error) { state = { error: error.message, watches: [] }; }
   render();
   const note = collectionNotice(state);
   if (note) status(note);
+  if (state.watches.length && (!catalogue || !photos)) {
+    if (window.requestIdleCallback) window.requestIdleCallback(warmCollection, { timeout: 500 });
+    else window.setTimeout(warmCollection, 0);
+  }
 }
 
 async function latestPhotos() {
@@ -175,10 +203,11 @@ function appendResults() {
 }
 
 function preloadCatalogue() {
-  return Promise.all([searchCatalogue(), loadPhotos().catch(() => undefined)]).then(([data, images]) => {
-    catalogue = data;
-    photoData = images;
-  });
+  catalogueRequest ??= import('../watch-search/search-box.js').then(module => module.searchCatalogue())
+    .then(data => { catalogue = data; })
+    .catch(error => { catalogueRequest = undefined; throw error; });
+  if (!photoData) loadPhotos().then(data => { photoData = data; }).catch(() => {});
+  return catalogueRequest;
 }
 
 function search({ immediate = false } = {}) {
@@ -297,35 +326,6 @@ addForm.addEventListener('submit', async event => {
   } finally { submit.disabled = byId('cancel-add').disabled = false; }
 });
 
-async function download(format) {
-  try {
-    const current = db.load();
-    if (current.error) throw Error(current.error);
-    const json = format === 'json';
-    const content = json
-      ? withPhotos(withExtras(backupText(current, today()), openExtras().load()), await (await latestPhotos()).exportAll())
-      : vaultCSV(current);
-    const url = URL.createObjectURL(new Blob([content], { type: json ? 'application/json' : 'text/csv;charset=utf-8' }));
-    const link = make('a');
-    link.href = url;
-    link.download = 'MrTicTocTalk-Vault.' + format;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    let note = 'Your export is ready to download.';
-    if (json) {
-      try { state = await db.markBackedUp(current.revision); }
-      catch { note += ' The backup reminder could not be updated.'; }
-      render();
-    }
-    status(note);
-  } catch (error) { status(error.message); }
-}
-
-for (const format of ['json', 'csv']) {
-  byId('export-' + format).addEventListener('click', () => download(format));
-}
 const updateOnline = () => { byId('offline').hidden = navigator.onLine; };
 window.addEventListener('online', updateOnline);
 window.addEventListener('offline', updateOnline);
@@ -334,12 +334,10 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     reloadCollection();
     wishlist.reload();
-    latestPhotos().catch(() => {});
+    if (state.watches.length) latestPhotos().catch(() => {});
   }
 });
 
 showTab('collection', { focus: false });
 updateOnline();
 reloadCollection();
-latestPhotos().catch(() => {});
-preloadCatalogue().then(render).catch(() => {});

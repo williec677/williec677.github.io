@@ -4,25 +4,45 @@ import { newId } from '../watch-search/collection-store.js';
 const Vault = vaultModule.default ?? globalThis.VaultStore;
 export const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 
+const BACKUP_FORMAT = 'mrtictoctalk.app-wishlist';
 const unreadable = 'Your wishlist could not be read. Changes have been paused to protect your saved watches.';
 const changed = 'This watch changed in another tab. Close this editor and open the watch again.';
 
 function validWatch(watch) {
-  return typeof watch?.id === 'string' && watch.id.length > 0 &&
+  return typeof watch?.id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(watch.id) &&
     typeof watch.brand === 'string' && watch.brand.length <= 120 &&
     typeof watch.model === 'string' && watch.model.trim().length > 0 && watch.model.length <= 160 &&
     typeof watch.reference === 'string' && watch.reference.length <= 120 &&
     Number.isSafeInteger(watch.target) && watch.target >= 0;
 }
 
+function validate(watches) {
+  if (!Array.isArray(watches) || !watches.every(validWatch) ||
+      new Set(watches.map(watch => watch.id)).size !== watches.length) throw Error(unreadable);
+  return watches;
+}
+
+export const wishlistBackup = watches => JSON.stringify({ format: BACKUP_FORMAT, version: 1, watches }, null, 2);
+
+export function readWishlistBackup(raw) {
+  let data;
+  try { data = JSON.parse(raw); }
+  catch { return null; }
+  if (data?.format !== BACKUP_FORMAT) return null;
+  try {
+    if (data.version !== 1) throw Error(unreadable);
+    return validate(data.watches).map(({ id, brand, model, reference, target }) =>
+      ({ id, brand, model, reference, target }));
+  } catch {
+    throw Error('This Wishlist backup could not be read. Your saved watches are unchanged.');
+  }
+}
+
 export function openWishlist() {
   function load() {
     try {
       const raw = localStorage.getItem(WISHLIST_KEY);
-      const watches = raw === null ? [] : JSON.parse(raw);
-      if (!Array.isArray(watches) || !watches.every(validWatch) ||
-          new Set(watches.map(watch => watch.id)).size !== watches.length) throw Error(unreadable);
-      return watches;
+      return raw === null ? [] : validate(JSON.parse(raw));
     } catch {
       throw Error(unreadable);
     }
@@ -59,6 +79,10 @@ export function openWishlist() {
       if (!validWatch(watch)) throw Error('Check the watch details and target price.');
       return original ? edit(original, watch) : write(watches => [watch, ...watches]);
     },
+    merge: incoming => write(watches => {
+      const existing = new Set(watches.map(watch => watch.id));
+      return [...watches, ...validate(incoming).filter(watch => !existing.has(watch.id))];
+    }),
     remove: original => edit(original)
   };
 }

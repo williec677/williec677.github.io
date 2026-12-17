@@ -1,0 +1,397 @@
+"""Launch checks for the built Vault app using Python Playwright and local Chromium.
+
+Run python app/_checks/launch.py /path/to/jekyll/build [--screens /path/to/output].
+The Android pass uses a 412 × 892 CSS pixel viewport at 3.5 DPR. It does not install
+on a physical device or validate the Android OS install sheet.
+"""
+
+import argparse
+from contextlib import contextmanager
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import traceback
+
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location(
+    'vault_phase_checks', Path(__file__).resolve().parents[2] / '_tools/tests/vault-app-browser.py')
+phase = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(phase)
+expect = phase.expect
+WIDTH, HEIGHT = 412, 892
+ANDROID = ('Mozilla/5.0 (Linux; Android 15; SM-S938U) AppleWebKit/537.36 '
+           '(KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36')
+REF = 'H69439931'
+
+
+def phone(browser, origin, height=HEIGHT):
+    context = browser.new_context(viewport={'width': WIDTH, 'height': height}, device_scale_factor=3.5,
+                                  is_mobile=True, has_touch=True, user_agent=ANDROID,
+                                  accept_downloads=True)
+    context.route(re.compile(r'^https?://(?!' + re.escape(phase.urlsplit(origin).netloc) + r'/)'),
+                  lambda route: route.abort())
+    return context
+
+
+@contextmanager
+def install_profile(browser, origin):
+    with phase.TemporaryDirectory(dir=phase.StaticBuild.directory.parent) as profile:
+        with browser.browser_type.launch_persistent_context(
+                profile, executable_path=shutil.which('chromium'),
+                viewport={'width': WIDTH, 'height': HEIGHT}, device_scale_factor=3.5,
+                is_mobile=True, has_touch=True, user_agent=ANDROID,
+                args=['--bypass-app-banner-engagement-checks']) as context:
+            context.route(re.compile(r'^https?://(?!' + re.escape(phase.urlsplit(origin).netloc) + r'/)'),
+                          lambda route: route.abort())
+            context.add_init_script("""window.addEventListener('beforeinstallprompt', event => {
+                if (!event.isTrusted) return;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            });""")
+            yield context
+
+
+def capture(page, output, name):
+    if output:
+        page.screenshot(path=str(output / (name + '.png')), animations='disabled', scale='css')
+
+
+def tab(page, name):
+    page.locator('nav').get_by_role('button', name=name, exact=True).click()
+
+
+def phone_layout(browser, origin, output):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        phase.check_layout(page, WIDTH, HEIGHT)
+        assert page.evaluate('devicePixelRatio') == 3.5
+        capture(page, output, 's25-collection')
+        tab(page, 'Wishlist')
+        page.get_by_role('button', name='Add to Wishlist').tap()
+        editor = page.get_by_role('dialog', name='Add to Wishlist')
+        editor.get_by_label('Model', exact=True).fill('A' * 160)
+        editor.get_by_label('Target price (USD)').fill('1234.50')
+        capture(page, output, 's25-wishlist-editor')
+        # Shrink the layout viewport to exercise the available height with a keyboard open.
+        context.new_cdp_session(page).send('Emulation.setDeviceMetricsOverride', {
+            'width': WIDTH, 'height': 480, 'deviceScaleFactor': 3.5, 'mobile': True})
+        editor.get_by_role('button', name='Save watch').tap()
+        expect(page.locator('#wanted-watches')).to_contain_text('$1,234.50')
+        phase.check_layout(page, WIDTH, 480)
+        tab(page, 'More')
+        phase.check_layout(page, WIDTH, 480)
+        assert page.evaluate("document.querySelector('meta[name=viewport]').content.includes('interactive-widget=resizes-content')")
+        page.get_by_role('button', name='Import backup').scroll_into_view_if_needed()
+        assert page.get_by_role('button', name='Import backup').bounding_box()['y'] < page.locator('nav').bounding_box()['y']
+
+
+def pwa(browser, origin, output):
+    with install_profile(browser, origin) as context:
+        page = context.pages[0]
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        phase.goto_app(page, origin)
+        cdp = context.new_cdp_session(page)
+        manifest = cdp.send('Page.getAppManifest')
+        assert not manifest['errors'], manifest
+        eligibility = cdp.send('Page.getInstallabilityErrors')
+        assert not eligibility['installabilityErrors'], eligibility
+        response = page.request.get(origin + '/app/manifest.webmanifest')
+        assert response.headers['content-type'].split(';')[0] == 'application/manifest+json'
+        data = response.json()
+        assert (data['id'], data['start_url'], data['scope'], data['display']) == ('/app/', '/app/', '/app/', 'standalone')
+        for icon in data['icons']:
+            width, height = map(int, icon['sizes'].split('x'))
+            asset = page.request.get(origin + icon['src'])
+            data_png = asset.body()
+            assert asset.ok and data_png[:8] == b'\x89PNG\r\n\x1a\n'
+            assert (int.from_bytes(data_png[16:20]), int.from_bytes(data_png[20:24])) == (width, height)
+        assert {icon['purpose'] for icon in data['icons']} == {'any', 'maskable'}
+        tab(page, 'More')
+        expect(page.locator('#install-more')).to_contain_text('Open the browser menu')
+        capture(page, output, 's25-install-help')
+        page.evaluate("""() => {
+            window.promptCalls = 0;
+            const event = new Event('beforeinstallprompt', {cancelable: true});
+            event.prompt = async () => { window.promptCalls++; return {outcome: 'dismissed'}; };
+            dispatchEvent(event);
+        }""")
+        install = page.get_by_role('button', name='Install the Vault app')
+        install.click()
+        expect(page.locator('#install-more')).to_contain_text('Open the browser menu')
+        assert page.evaluate('promptCalls') == 1
+        manifest_id = origin + '/app/'
+        cdp.send('PWA.install', {'manifestId': manifest_id, 'installUrlOrBundleUrl': manifest_id})
+        try:
+            assert cdp.send('PWA.getOsAppState', {'manifestId': manifest_id})['badgeCount'] == 0
+            with context.expect_page() as app_window:
+                assert cdp.send('PWA.launch', {'manifestId': manifest_id})['targetId']
+            expect(app_window.value).to_have_url(manifest_id)
+            app_window.value.close()
+            # The protocol install registers the app without dispatching Android's
+            # appinstalled event in this tab. Test the app's event handler separately.
+            page.evaluate("dispatchEvent(new Event('appinstalled'))")
+            expect(page.locator('#install-more')).to_be_hidden()
+        finally:
+            cdp.send('PWA.uninstall', {'manifestId': manifest_id})
+        tab(page, 'Collection')
+        context.set_offline(True)
+        network = {'offline': True, 'latency': 0, 'downloadThroughput': -1, 'uploadThroughput': -1}
+        cdp.send('Network.enable')
+        cdp.send('Network.emulateNetworkConditions', network)
+        cdp.send('Network.overrideNetworkState', network)
+        page.wait_for_function('navigator.onLine === false')
+        assert page.evaluate("fetch('/collector-vault/', {cache:'no-store'}).then(() => false, () => true)")
+        page.reload()
+        expect(page.locator('#offline')).to_be_visible()
+        phase.choose_watch(page, REF)
+        page.get_by_role('button', name='Add to My Collection').click()
+        expect(page.locator('#watches')).to_contain_text(REF)
+        assert page.evaluate("navigator.serviceWorker.controller.scriptURL.endsWith('/app/sw.js')")
+        assert not errors, errors
+
+
+def updates(browser, origin, _):
+    with phone(browser, origin) as context:
+        one, two = context.new_page(), context.new_page()
+        phase.goto_app(one, origin)
+        phase.goto_app(two, origin)
+        tab(two, 'Add')
+        two.get_by_role('button', name='Add a watch manually').click()
+        model = two.locator('#add-form').get_by_label('Model', exact=True)
+        model.fill('Unfinished offline draft')
+        tab(two, 'More')
+        source = phase.StaticBuild.directory.joinpath('app/sw.js').read_text()
+        version = re.search(r"const VERSION = '([^']+)';", source)[1]
+        phase.StaticBuild.updated_worker = source.replace(f"const VERSION = '{version}';", "const VERSION = 'launch-check';").encode()
+        try:
+            one.evaluate('navigator.serviceWorker.getRegistration().then(r => r.update())')
+            with one.expect_navigation():
+                one.get_by_role('button', name='Reload', exact=True).click()
+            reload = two.get_by_role('button', name='Reload', exact=True)
+            expect(reload).to_be_visible()
+            reload.click()
+            expect(two.locator('#status')).to_have_text('Finish editing before reloading.')
+            tab(two, 'Add')
+            expect(model).to_have_value('Unfinished offline draft')
+            two.get_by_role('button', name='Back to search').click()
+            with two.expect_navigation():
+                reload.click()
+            assert two.evaluate(f"""caches.keys().then(keys =>
+                keys.includes('mrtictoctalk-vault-app-shell-launch-check') &&
+                !keys.includes('mrtictoctalk-vault-app-shell-{version}'))""")
+        finally:
+            phase.StaticBuild.updated_worker = None
+
+
+def select_backup(page, data, name='restore.json'):
+    page.locator('#backup-file').set_input_files({'name': name, 'mimeType': 'application/json', 'buffer': data})
+    page.get_by_role('button', name='Import backup', exact=True).click()
+
+
+def backups(browser, origin, output):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        phase.choose_watch(page, REF)
+        page.get_by_role('button', name='Add to My Collection').click()
+        page.evaluate("""async () => {
+          const { openCollection } = await import('/watch-search/collection-store.js');
+          const { openExtras } = await import('/assets/js/vault-wear-log.js');
+          const { openPhotoStore, preparePhoto } = await import('/assets/js/vault-photos.js');
+          const [{id}] = openCollection().load().watches;
+          openExtras().toggle('2025-02-03', id);
+          openExtras().serial(id, 'LAUNCH-PRIVATE-123');
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 24;
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg'));
+          await openPhotoStore().set(id, await preparePhoto(blob));
+        }""")
+        tab(page, 'Wishlist')
+        page.get_by_role('button', name='Add to Wishlist').click()
+        editor = page.get_by_role('dialog')
+        editor.get_by_label('Model', exact=True).fill('Speedmaster')
+        editor.get_by_label('Target price (USD)').fill('4000.25')
+        editor.get_by_role('button', name='Save watch').click()
+        tab(page, 'More')
+        owned = phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+        wanted = phase.save_download(page, page.get_by_role('button', name='Export Wishlist (JSON)'))
+        csv = phase.save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
+        assert REF.encode() in csv and b'Speedmaster' not in owned and b'Speedmaster' in wanted
+        collection = json.loads(owned)
+        [watch] = collection['watches']
+        assert collection['vault_extras']['serials'][watch['id']] == 'LAUNCH-PRIVATE-123'
+        assert collection['vault_extras']['wear']['2025-02-03'] == [watch['id']]
+        assert watch['id'] in collection['vault_photos']['photos']
+
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        context.set_offline(True)
+        page.reload()
+        tab(page, 'More')
+        feedback = page.locator('#backup-feedback')
+        select_backup(page, b'{"invalid": true}')
+        expect(feedback).to_contain_text('could be read')
+        page.get_by_role('button', name='Clear selection').click()
+        expect(page.locator('#backup-file')).to_be_focused()
+        select_backup(page, owned)
+        expect(feedback).to_have_text('Backup imported.')
+        select_backup(page, wanted)
+        expect(feedback).to_have_text('Wishlist backup imported.')
+        select_backup(page, owned)
+        expect(feedback).to_have_text('Backup imported.')
+        select_backup(page, wanted)
+        expect(feedback).to_have_text('Wishlist backup imported.')
+        capture(page, output, 's25-backups')
+        page.reload()
+        expect(page.locator('#watches li')).to_have_count(1)
+        expect(page.get_by_alt_text('Owner photo')).to_be_visible()
+        tab(page, 'Wishlist')
+        expect(page.locator('#wanted-watches li')).to_have_count(1)
+        expect(page.locator('#wanted-watches')).to_contain_text('$4,000.25')
+        tab(page, 'More')
+        restored = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        for field in ('watches', 'vault_extras', 'vault_photos'):
+            assert collection[field] == restored[field], field
+        page.evaluate("localStorage.setItem('mrtictoctalk:collection:v1', '{broken')")
+        page.reload()
+        tab(page, 'More')
+        page.once('dialog', lambda dialog: dialog.dismiss())
+        select_backup(page, owned)
+        expect(feedback).to_have_text('Restore cancelled.')
+        page.once('dialog', lambda dialog: dialog.accept())
+        select_backup(page, owned)
+        expect(feedback).to_contain_text('Backup imported.')
+        tab(page, 'Collection')
+        expect(page.locator('#watches li')).to_have_count(1)
+
+
+def contrast(fg, bg):
+    def luminance(color):
+        channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        rgb = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in channels]
+        return sum(x * weight for x, weight in zip(rgb, (.2126, .7152, .0722)))
+    low, high = sorted((luminance(fg), luminance(bg)))
+    return (high + .05) / (low + .05)
+
+
+def axe_scan(page, script):
+    if not script:
+        return
+    page.add_script_tag(path=str(script))
+    issues = page.evaluate("""async () => (await axe.run({runOnly: {
+      type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']
+    }})).violations.map(({id, nodes}) => ({id, nodes: nodes.map(node => node.target)}))""")
+    assert not issues, issues
+
+
+def accessibility(browser, origin, _, axe=None):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        assert page.locator('html').get_attribute('lang') == 'en'
+        assert page.get_by_role('main').count() == 1
+        axe_scan(page, axe)
+        page.keyboard.press('Tab')
+        skip = page.get_by_role('link', name='Skip to content')
+        expect(skip).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(page.get_by_role('main')).to_be_focused()
+        wishlist = page.locator('nav').get_by_role('button', name='Wishlist')
+        wishlist.focus()
+        page.keyboard.press('Enter')
+        expect(page.get_by_role('heading', name='Wishlist')).to_be_focused()
+        expect(wishlist).to_have_attribute('aria-current', 'page')
+        add = page.get_by_role('button', name='Add to Wishlist')
+        add.focus()
+        page.keyboard.press('Enter')
+        modal = page.get_by_role('dialog', name='Add to Wishlist')
+        expect(modal.get_by_label('Brand (optional)')).to_be_focused()
+        axe_scan(page, axe)
+        for _ in range(8):
+            page.keyboard.press('Tab')
+            assert page.evaluate("document.querySelector('#wanted-dialog').contains(document.activeElement)")
+        page.keyboard.press('Escape')
+        expect(add).to_be_focused()
+        tab(page, 'More')
+        expect(page.get_by_label('Restore a JSON backup')).to_be_visible()
+        axe_scan(page, axe)
+        assert page.evaluate("""() => [...document.querySelectorAll('input')].every(input => input.labels.length)""")
+        palette = page.evaluate("""() => Object.fromEntries(['base', 'surface', 'text', 'muted', 'gold'].map(key =>
+            [key, getComputedStyle(document.documentElement).getPropertyValue('--' + key).trim()]))""")
+        for fg in ('text', 'muted', 'gold'):
+            for bg in ('base', 'surface'):
+                assert contrast(palette[fg], palette[bg]) >= 4.5, (fg, bg)
+        assert contrast('#201a10', palette['gold']) >= 4.5
+
+
+def speed(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        cdp = context.new_cdp_session(page)
+        cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4})
+        cdp.send('Network.enable')
+        cdp.send('Network.emulateNetworkConditions', {
+            'offline': False, 'latency': 150, 'downloadThroughput': 200000, 'uploadThroughput': 90000})
+        page.goto(origin + '/app/')
+        expect(page.locator('#empty')).to_be_visible()
+        page.wait_for_function("performance.getEntriesByName('first-contentful-paint').length > 0")
+        stats = page.evaluate("""() => ({
+          paint: performance.getEntriesByName('first-contentful-paint')[0].startTime,
+          bytes: [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')]
+            .reduce((sum, entry) => sum + entry.transferSize, 0),
+          resources: performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname)
+        })""")
+        assert stats['paint'] < 3000 and stats['bytes'] < 300 * 1024, stats
+        assert not any(path.startswith('/watch-search/data/') for path in stats['resources']), stats
+        page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
+        page.reload()
+        expect(page.locator('#empty')).to_be_visible()
+        page.wait_for_function("performance.getEntriesByName('first-contentful-paint').length > 0")
+        warm = page.evaluate("performance.getEntriesByName('first-contentful-paint')[0].startTime")
+        assert warm < 1500, warm
+        print(f"  Cold FCP {stats['paint']:.0f} ms, {stats['bytes']/1024:.0f} KiB. Cached FCP {warm:.0f} ms.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('--screens', type=Path)
+    parser.add_argument('--axe', type=Path, help='Path to a local axe-core axe.min.js file')
+    args = parser.parse_args()
+    if args.screens:
+        args.screens.mkdir(parents=True, exist_ok=True)
+    phase.StaticBuild.directory = args.build.resolve()
+    with phase.ThreadingHTTPServer(('127.0.0.1', 0), phase.partial(
+            phase.StaticBuild, directory=args.build.resolve())) as server:
+        phase.Thread(target=server.serve_forever, daemon=True).start()
+        origin = f'http://127.0.0.1:{server.server_port}'
+        with phase.sync_playwright() as playwright:
+            browser = playwright.chromium.launch(executable_path=shutil.which('chromium'),
+                                                 args=['--bypass-app-banner-engagement-checks'])
+            failures = []
+            for name, check in [
+                ('Galaxy S25 Ultra layout', phone_layout), ('PWA eligibility, prompt handling and offline use', pwa),
+                ('Update prompt and draft protection across tabs', updates), ('Backup export and offline restore', backups),
+                ('Accessibility basics', phase.partial(accessibility, axe=args.axe)), ('Cold and cached startup', speed),
+            ]:
+                try:
+                    check(browser, origin, args.screens)
+                    print(f'PASS {name}', flush=True)
+                except Exception:
+                    failures.append(name)
+                    print(f'FAIL {name}', flush=True)
+                    traceback.print_exc()
+            browser.close()
+        server.shutdown()
+    if failures:
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()
