@@ -10,7 +10,7 @@ import { assertVerified, officialCaseSize, MAKER_HOSTS, FORMAT, VERSION } from '
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-export const slug = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const officialId = (maker, code) => slug(maker) + '-' + slug(code);
 const RESULT = /_match$/;
 

@@ -917,7 +917,7 @@ test('manufacturer identification rejects unsupported domains, look-alikes and u
   assert.doesNotThrow(() => assertVerified(good()));
   assert.throws(() => assertVerified(omega({ verification: { ...omega().verification, source_url: good().verification.source_url } })), /official maker page/);
   // A maker with no allowlist entry (even with its own domain) is refused.
-  assert.throws(() => assertVerified(omega({ maker: 'Cartier', id: 'cartier-1', verification: { ...omega().verification, source_url: 'https://www.cartier.com/en-us/x' } })), /official maker page|maker/i);
+  assert.throws(() => assertVerified(omega({ maker: 'Panerai', id: 'panerai-1', verification: { ...omega().verification, source_url: 'https://www.panerai.com/us/en/x' } })), /official maker page|maker/i);
   // Ingestion also refuses an unsupported domain for either maker.
   const row = { collection: 'Speedmaster', model: 'Speedmaster Moonwatch Professional', reference: '310.30.42.50.04.001', dial: 'Black', bracelet: 'Steel', case_size_mm: '42', metal: 'Steel', extracted_on: '2026-12-03' };
   const second = url => ({ collection: 'Speedmaster', source_url: url, reference_page: row.reference, model_page: row.model, dial_page: 'Black', bracelet_page: 'Steel', case_size_page: '42 mm', metal_page: 'Steel', reference_csv_match: 'yes', dial_match: 'yes',
@@ -947,7 +947,7 @@ test('all configurations in the committed verified files and the public data hav
     assert.ok(own.length > 0);
     assert.equal(new Set(own.map(record => record.product_code)).size, own.length, maker);
   }
-  assert.ok(shown.every(record => record.id.startsWith(record.maker.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-')));
+  assert.ok(shown.every(record => record.id.startsWith(record.maker.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-')));
 });
 
 test('Omega Batch 2: 25 PASS configurations are public with printed model names; the FAIL Observatory stays held after the corrected review also recorded FAIL', async () => {

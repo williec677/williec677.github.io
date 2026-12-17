@@ -26,7 +26,7 @@ function budget(kind, data, name) {
   return measured;
 }
 const encode = object => Buffer.from(JSON.stringify(object) + '\n');
-const slug = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export async function readVerified(dir = join(here, 'verified')) {
   let names = [];
