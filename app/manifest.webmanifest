@@ -1,6 +1,8 @@
 {
   "id": "/app/",
   "name": "MrTicTocTalk Collector's Vault",
+  "description": "Organize your watches, track collection value and keep a private wishlist on your device.",
+  "categories": ["lifestyle", "utilities"],
   "short_name": "Vault",
   "start_url": "/app/",
   "scope": "/app/",

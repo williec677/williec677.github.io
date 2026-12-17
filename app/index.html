@@ -10,47 +10,122 @@ sitemap: false
     <button id="reload" type="button" class="secondary">Reload</button>
   </div>
   <p id="offline" class="notice" role="status" hidden>Offline. Saved watches are on this device.</p>
-  <div id="install-banner" class="notice install" hidden></div>
   <p id="status" role="status"></p>
 
-  <section id="collection" aria-labelledby="collection-title">
-    <h1 id="collection-title" tabindex="-1">My Collection</h1>
+  <section id="home" aria-labelledby="home-title">
+    <h1 id="home-title" class="sr-only" tabindex="-1">Home</h1>
+    <div id="onboarding" class="surface onboarding" hidden>
+      <img src="/assets/img/brand/logo-mark.png" width="52" height="52" alt="">
+      <p id="onboarding-step" class="label" aria-live="polite"></p>
+      <h2 id="onboarding-title"></h2>
+      <div class="actions">
+        <button type="button" id="onboarding-next" class="primary">Next</button>
+        <button type="button" id="onboarding-add" class="primary" hidden>Add my first watch</button>
+        <button type="button" data-install class="secondary" hidden>Install the app</button>
+        <button type="button" id="onboarding-skip" class="secondary">Skip</button>
+      </div>
+    </div>
     <div class="value-summary">
-      <p class="label">Total collection value</p>
+      <div class="section-heading">
+        <p class="label">Total collection value</p>
+        <p id="count" class="count-pill"></p>
+      </div>
       <p id="total" class="total">—</p>
-      <p id="count"></p>
-      <p id="missing"></p>
+      <p id="value-change" class="value-change"></p>
+      <div class="chart-wrap">
+        <svg id="value-chart" viewBox="0 0 360 116" role="img" aria-label="Collection value history. Use the arrow keys to explore dates.">
+          <defs><linearGradient id="chart-fill" x2="0" y2="1"><stop stop-color="#f3ca79" stop-opacity=".32"/><stop offset="1" stop-color="#f3ca79" stop-opacity="0"/></linearGradient></defs>
+          <path d="M8 20H352M8 56H352M8 92H352" class="chart-grid"/>
+          <polygon id="chart-area" fill="url(#chart-fill)"/>
+          <polyline id="chart-line" class="chart-line"/>
+          <circle id="chart-marker" r="5" fill="#f3ca79"/>
+        </svg>
+        <p id="chart-readout" class="chart-readout" aria-live="polite"></p>
+      </div>
+      <div id="ranges" class="chips range-chips" aria-label="Chart range">
+        <button type="button" data-days="7">1W</button><button type="button" data-days="30">1M</button>
+        <button type="button" data-days="90" aria-pressed="true">3M</button>
+        <button type="button" data-days="365">1Y</button><button type="button" data-days="Infinity">All</button>
+      </div>
+      <p id="paid-summary" class="paid-summary"></p>
+    </div>
+    <p id="value-method" class="value-method">Values use your estimates, catalogue retail and purchase prices. They are not live market prices.</p>
+    <button type="button" id="missing" class="text-button" hidden></button>
+    <div id="empty" class="surface empty" hidden>
+      <img src="/assets/img/models/silhouette-sport.svg" width="76" height="76" alt="">
+      <h2>Your collection starts here</h2>
+      <div class="actions"><button type="button" class="primary" data-open="add">Add a watch</button>
+        <button type="button" data-install class="secondary">Install the app</button></div>
+    </div>
+    <div id="install-banner" class="surface install" hidden></div>
+    <section id="leaders" class="home-group" aria-labelledby="leaders-title" hidden>
+      <div class="section-heading"><h2 id="leaders-title">Most valuable</h2><button type="button" id="view-all" class="text-button">View all</button></div>
+      <ul id="most-valuable" class="cards compact"></ul>
+    </section>
+    <section class="home-group" aria-labelledby="home-binders-title">
+      <h2 id="home-binders-title">Binders</h2>
+      <div id="home-binders" class="binder-strip"></div>
+    </section>
+  </section>
+
+  <section id="collection" aria-labelledby="collection-title" hidden>
+    <div class="section-heading">
+      <h1 id="collection-title" tabindex="-1">Collection</h1>
+      <button id="layout-toggle" type="button" class="secondary">List view</button>
+    </div>
+    <label for="owned-query" class="sr-only">Search your collection</label>
+    <input id="owned-query" type="search" placeholder="Search your collection" maxlength="180">
+    <div id="binder-chips" class="chips scroll-chips" aria-label="Binders"></div>
+    <div class="collection-controls">
+      <label>Sort <select id="watch-sort">
+        <option value="recent">Recently added</option><option value="high">Value high to low</option>
+        <option value="low">Value low to high</option><option value="brand">Brand A to Z</option>
+        <option value="date">Purchase date</option>
+      </select></label>
+      <label>Brand <select id="brand-filter"><option value="">All brands</option></select></label>
+    </div>
+    <div class="chips collection-filters">
+      <button id="reset-filters" type="button">All</button>
+      <button id="unvalued" type="button" aria-pressed="false">No value yet</button>
+      <button id="select-watches" type="button" aria-pressed="false">Select</button>
+    </div>
+    <div id="selection-actions" class="actions" hidden>
+      <span id="selected-count"></span>
+      <button id="move-selected" type="button" class="secondary">Move</button>
+      <button id="delete-selected" type="button" class="danger">Delete</button>
     </div>
     <div id="ownership-notice" class="notice" hidden>
       <p>Some ownership records have conflicting details. Your collection keeps the saved details, and both versions stay in your JSON backup.</p>
       <button id="dismiss-ownership" type="button" class="secondary">Dismiss notice</button>
     </div>
-    <div id="empty" class="surface empty" hidden>
-      <img src="/assets/img/models/silhouette-sport.svg" width="76" height="76" alt="">
-      <h2>Your collection starts here</h2>
-      <button type="button" class="primary" data-open="add">Add a watch</button>
-    </div>
+    <p id="collection-empty" class="surface empty" hidden></p>
     <ul id="watches" class="cards" aria-label="Saved watches"></ul>
   </section>
 
   <section id="add" aria-labelledby="add-title" hidden>
     <h1 id="add-title" tabindex="-1">Add a watch</h1>
     <div id="search">
+      <p id="add-destination" class="label"></p>
       <label for="query">Search the watch catalogue</label>
       <input id="query" type="search" maxlength="180" placeholder="Brand, model, nickname or reference" autocomplete="off" enterkeyhint="search">
       <p id="search-status" role="status"></p>
+      <div id="browse" hidden>
+        <section id="recent-adds" class="home-group" hidden><h2>Recently added</h2><ul id="recent-watches" class="cards compact"></ul></section>
+        <h2>Browse brands</h2><div id="brand-tiles" class="brand-tiles"></div>
+      </div>
       <ul id="results" class="cards" aria-label="Search results"></ul>
       <button id="more-results" type="button" class="secondary" hidden>Show more watches</button>
       <button id="manual" type="button" class="secondary">Add a watch manually</button>
     </div>
     <form id="add-form" class="surface" autocomplete="off" hidden>
       <h2 id="confirmation" tabindex="-1"></h2>
-      <div id="selected"></div>
       <div id="identity">
         <label>Brand <input name="brand" maxlength="120"></label>
         <label>Model <input name="model" maxlength="120"></label>
         <label>Reference <input name="reference" maxlength="100"></label>
       </div>
+      <label>Binder <select name="binder"><option value="">No binder</option></select></label>
+      <label>Owner photo (optional) <input name="photo" type="file" accept="image/*"></label>
       <label>Purchase price (USD, optional) <input name="price" inputmode="decimal"></label>
       <label>Purchase date (optional) <input name="date" type="date"></label>
       <p id="add-error" role="alert" hidden></p>
@@ -68,12 +143,16 @@ sitemap: false
       <p>Save a watch you want and set a target price.</p>
     </div>
     <p id="wishlist-error" role="alert" hidden></p>
-    <button id="add-wanted" type="button" class="primary" hidden>Add to Wishlist</button>
+    <div class="actions">
+      <button id="add-wanted" type="button" class="primary" hidden>Add to Wishlist</button>
+      <button id="manual-wanted" type="button" class="secondary" hidden>Add manually</button>
+    </div>
     <ul id="wanted-watches" class="cards" aria-label="Wishlist watches"></ul>
   </section>
 
   <section id="more" aria-labelledby="more-title" hidden>
     <h1 id="more-title" tabindex="-1">More</h1>
+    <div id="install-more" class="surface install" hidden></div>
     <div class="surface">
       <h2>Backups</h2>
       <p>Collection and Wishlist backups are separate.</p>
@@ -94,19 +173,39 @@ sitemap: false
       </form>
       <p id="backup-feedback" role="status" tabindex="-1"></p>
     </div>
-    <div id="install-more" class="surface install" hidden></div>
     <div class="surface">
       <h2>Full Collector's Vault</h2>
       <p>Log Wrist Check days, make a share card, or create an insurance PDF.</p>
       <a class="secondary" href="/collector-vault/" data-full-vault>Open the full Vault</a>
       <p class="vault-offline" data-vault-offline role="status"></p>
     </div>
+    <div class="surface">
+      <h2>Settings</h2>
+      <label>Collection layout <select id="layout-setting"><option value="grid">Grid</option><option value="list">List</option></select></label>
+      <button type="button" id="clear-history" class="secondary">Clear value history</button>
+    </div>
+    <div class="surface"><h2>About and privacy</h2><p>Your collection stays on this device.</p><a href="/privacy/">Privacy policy</a></div>
   </section>
+
+  <section id="pushed" aria-labelledby="pushed-title" hidden>
+    <div class="section-heading pushed-heading">
+      <button type="button" id="back-view" class="secondary" aria-label="Back">←</button>
+      <h1 id="pushed-title" tabindex="-1"></h1>
+      <button type="button" id="view-options" class="secondary" aria-label="More actions" aria-expanded="false">⋯</button>
+    </div>
+    <div id="view-menu" class="actions" hidden></div>
+    <div id="view-content"></div>
+  </section>
+  <aside id="snackbars" class="snackbars" aria-label="Recent actions"></aside>
 </main>
 
 <nav class="tab-bar" aria-label="Vault app">
   <div class="app-frame">
-    <button type="button" data-open="collection" aria-controls="collection" aria-current="page">
+    <button type="button" data-open="home" aria-controls="home" aria-current="page">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg>
+      Home
+    </button>
+    <button type="button" data-open="collection" aria-controls="collection">
       <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="4"/><path d="M9 6V2h6v4m-6 12v4h6v-4m-3-9v3l2 1m3-2h2"/></svg>
       Collection
     </button>
@@ -133,8 +232,13 @@ sitemap: false
     <label>Model <textarea class="wrap-field" name="model" rows="1" maxlength="160"></textarea></label>
     <label>Reference <input name="reference" maxlength="120"></label>
     <label>Purchase price (USD) <input name="purchase" inputmode="decimal"></label>
+    <label>Purchase date <input name="date" type="date"></label>
     <label>Personal estimate (USD) <input name="estimate" inputmode="decimal"></label>
     <label>Notes <textarea name="notes" rows="3" maxlength="5000"></textarea></label>
+    <div id="quick-edit-fields" hidden>
+      <label>Binder <select name="binder"></select></label>
+      <label>Owner photo <input name="photo" type="file" accept="image/*"></label>
+    </div>
     <div class="actions">
       <button type="submit" class="primary">Save changes</button>
       <button id="cancel-value" type="button" class="secondary">Cancel</button>
@@ -172,6 +276,25 @@ sitemap: false
     </div>
   </form>
   <p id="wanted-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="preview-dialog" class="sheet" aria-labelledby="preview-title">
+  <h2 id="preview-title"></h2><div id="preview-content"></div>
+</dialog>
+<dialog id="install-dialog" class="sheet" aria-labelledby="install-title">
+  <h2 id="install-title">Install Collector’s Vault</h2>
+  <ol id="install-steps"></ol>
+  <button type="button" id="close-install" class="secondary">Done</button>
+</dialog>
+<dialog id="binder-dialog" aria-labelledby="binder-title">
+  <h2 id="binder-title"></h2>
+  <form id="binder-form">
+    <label id="binder-name-label">Binder name <input name="name" maxlength="60"></label>
+    <label id="binder-target-label">Move to <select name="target"></select></label>
+    <p id="binder-error" role="alert" hidden></p>
+    <div class="actions"><button type="submit" class="primary">Save</button>
+      <button type="button" id="cancel-binder" class="secondary">Cancel</button></div>
+  </form>
 </dialog>
 
 <script id="retail-data" type="application/json">

@@ -149,7 +149,7 @@ function readPayload(data, onDamage) {
   }
   if (![FORMAT, UNIFIED_FORMAT].includes(data.format)) fail(NOT_BACKUP);
   const fields = ['format', 'version', 'watches', 'revision', 'held', 'exported_on', 'backed_up_on'];
-  if (data.format === UNIFIED_FORMAT) fields.push('conflicts');
+  if (data.format === UNIFIED_FORMAT) fields.push('conflicts', 'value_history', 'binders');
   if (Object.keys(data).some(field => !fields.includes(field))) fail(NOT_BACKUP);
   const state = empty(validateList(data.watches, watch, onDamage));
   if ('held' in data && !Array.isArray(data.held)) fail(NOT_BACKUP);
@@ -316,6 +316,15 @@ export function openCollection(storage) {
   function modify(expected, apply) {
     return write(expected, ({ revision, ...state }) => ({ ...state, watches: apply(state.watches) }));
   }
+  function removeMany(ids, expected) {
+    const removing = new Set(ids);
+    return write(expected, ({ watches, conflicts, held, backed_up_on }) => {
+      if (watches.filter(watch => removing.has(watch.id)).length !== removing.size) fail(stale);
+      return { watches: watches.filter(watch => !removing.has(watch.id)),
+        conflicts: conflicts.filter(([watch]) => !removing.has(watch.id)), held, backed_up_on };
+    });
+  }
+
   return {
     load,
     async markBackedUp(expected) {
@@ -334,10 +343,8 @@ export function openCollection(storage) {
       if (!watches.some(w => w.id === item.id)) fail(stale);
       return watches.map(w => w.id === item.id ? watch({ ...w, ...item }) : w);
     }),
-    remove: (id, expected) => write(expected, ({ watches, conflicts, held, backed_up_on }) => {
-      if (!watches.some(w => w.id === id)) fail(stale);
-      return { watches: watches.filter(w => w.id !== id), conflicts: conflicts.filter(([w]) => w.id !== id), held, backed_up_on };
-    }),
+    remove: (id, expected) => removeMany([id], expected),
+    removeMany,
     clear: expected => write(expected, state => ({ ...empty(), held: state.held })),
     restore(incoming, mode, expected) {
       if (mode === 'replace') return write(expected, current => ({ ...incoming, held: distinct([...current.held, ...incoming.held]) }), true);

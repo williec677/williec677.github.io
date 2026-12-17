@@ -1,18 +1,22 @@
 import { button, make } from '../watch-search/collection-actions.js';
 
-const PREFS = 'mrtictoctalk:app-prefs:v1';
+import { PREFS, readLocal, savePreference } from './portfolio.mjs';
 
-export function setupInstall({ banner, more }) {
+export function setupInstall({ banner, more, showSteps, status }) {
   const standalone = matchMedia('(display-mode: standalone)');
   const installed = () => standalone.matches || navigator.standalone === true;
   const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
     /Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
-  const androidChrome = /Android/i.test(navigator.userAgent) && /Chrome\//i.test(navigator.userAgent);
-  let promptEvent;
-  let dismissed = false;
-  let justInstalled = false;
-  try { dismissed = JSON.parse(localStorage.getItem(PREFS))?.installDismissed === true; }
-  catch { /* Installation works when preferences are unavailable. */ }
+  const samsung = /SamsungBrowser/i.test(navigator.userAgent);
+  const android = /Android/i.test(navigator.userAgent);
+  const steps = ios ? ['Tap Share in Safari.', 'Tap Add to Home Screen.', 'Tap Add.']
+    : samsung ? ['Tap the ☰ menu.', 'Tap Add page to.', 'Tap Home screen, then Add.']
+    : android ? ['Tap the ⋮ menu in the top right.', 'Tap Add to Home screen.', 'Tap Install.']
+    : ['Open your browser menu.', 'Choose Install app or Add to Home screen.', 'Confirm to install.'];
+  const controls = [...document.querySelectorAll('[data-install]')];
+  const dismissDays = 14 * 86400000;
+  let promptEvent, justInstalled = false;
+  let dismissed = Number(readLocal(PREFS, {}).installDismissedAt) || 0;
 
   async function persist() {
     try {
@@ -21,55 +25,61 @@ export function setupInstall({ banner, more }) {
   }
 
   async function promptInstall() {
+    if (installed() || justInstalled) return;
     const event = promptEvent;
-    if (!event) return;
     promptEvent = undefined;
-    try { await event.prompt(); } catch { /* The menu remains available if the event expired. */ }
-    finally { render(); }
+    if (!event) { showSteps(steps); return; }
+    try { await event.prompt(); }
+    catch { showSteps(steps); }
   }
 
   function dismiss() {
-    dismissed = true;
-    try { localStorage.setItem(PREFS, JSON.stringify({ installDismissed: true })); }
-    catch { /* Hide the banner for this session. */ }
+    dismissed = Date.now();
+    savePreference('installDismissedAt', dismissed);
     render();
   }
 
   function render() {
     const available = !installed() && !justInstalled;
-    banner.hidden = !available || dismissed || !(promptEvent || ios);
-    more.hidden = !available || !(promptEvent || ios || androidChrome);
+    banner.hidden = !available || Date.now() - dismissed < dismissDays;
+    more.hidden = !available;
     for (const root of [banner, more]) {
       root.replaceChildren();
       if (root.hidden) continue;
-      if (root === more && androidChrome && !promptEvent) {
-        root.append(make('h2', 'Install the Vault app'),
-          make('p', 'Open the browser menu, tap Add to Home screen or Install app, then follow the prompts.'));
-      }
-      if (ios && !promptEvent) root.append(make('p', 'Tap Share, then Add to Home Screen.'));
+      const heading = make('div', undefined, 'install-heading');
+      const icon = make('img');
+      icon.src = '/assets/img/brand/android-chrome-192x192.png';
+      icon.alt = '';
+      icon.width = icon.height = 46;
+      heading.append(icon, make('h2', 'Install Collector’s Vault'));
       const actions = make('div', undefined, 'actions');
-      if (promptEvent) actions.append(button('Install the Vault app', promptInstall, 'primary'));
+      actions.append(button('Install app', promptInstall, 'primary'));
       if (root === banner) actions.append(button('Dismiss', dismiss, 'secondary'));
-      if (actions.childElementCount) root.append(actions);
+      root.append(heading, make('p', 'Add it to your home screen and open it like any app. Free, no account.'), actions);
+    }
+    for (const control of controls) {
+      control.dataset.installAvailable = String(available);
+      control.hidden = !available || Boolean(control.closest('#onboarding') && control.dataset.onboardingReady !== 'true');
     }
   }
 
+  controls.forEach(control => control.addEventListener('click', promptInstall));
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
-    if (ios) return;
-    promptEvent = event;
-    render();
+    if (!ios && !samsung) promptEvent = event;
   });
   window.addEventListener('appinstalled', () => {
     justInstalled = true;
     promptEvent = undefined;
     render();
+    status('Installed. Open Collector’s Vault from your home screen.');
     persist();
   });
   standalone.addEventListener?.('change', () => {
     render();
     if (installed()) persist();
   });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
   if (installed()) persist();
   render();
 }

@@ -19,6 +19,8 @@ export function retailPrices({ retail, available }) {
   return prices;
 }
 
+export const retailValue = (watch, prices) => prices.get(retailKey(watch.brand, watch.reference));
+
 export function collectionValue(watches, prices) {
   let missing = 0;
   let total = 0n;
@@ -27,7 +29,7 @@ export function collectionValue(watches, prices) {
       total += BigInt(watch.estimate);
       return { cents: watch.estimate, label: 'Personal estimate' };
     }
-    const retail = prices.get(retailKey(watch.brand, watch.reference));
+    const retail = retailValue(watch, prices);
     if (retail != null) {
       total += BigInt(retail);
       return { cents: retail, label: 'Retail price' };
