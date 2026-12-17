@@ -75,6 +75,15 @@ def phone_layout(browser, origin, output):
         assert opener.evaluate("node => getComputedStyle(node).webkitTapHighlightColor") == 'rgba(0, 0, 0, 0)'
         opener.tap()
         editor = page.get_by_role('dialog', name='Add to Wishlist')
+        brand = editor.get_by_label('Brand (optional)')
+        long_brand = 'IndependentWatchmaker' * 5
+        brand.fill(long_brand)
+        expect(brand).to_have_value(long_brand)
+        assert brand.evaluate("""field => field.scrollWidth <= field.clientWidth &&
+          field.scrollHeight <= field.clientHeight + 1 &&
+          field.clientHeight > 2 * parseFloat(getComputedStyle(field).lineHeight)""")
+        for field in (brand, editor.get_by_label('Target price (USD)')):
+            assert field.evaluate("node => getComputedStyle(node).webkitTapHighlightColor") == 'rgba(0, 0, 0, 0)'
         model = editor.get_by_label('Model', exact=True)
         name = 'UnbrokenModel' * 12
         model.fill(name)
@@ -90,8 +99,9 @@ def phone_layout(browser, origin, output):
             'width': WIDTH, 'height': 480, 'deviceScaleFactor': 3.5, 'mobile': True})
         editor.get_by_role('button', name='Save watch').tap()
         expect(page.locator('#wanted-watches')).to_contain_text('$1,234.50')
-        page.get_by_role('button', name='Edit ' + name).tap()
+        page.get_by_role('button', name='Edit ' + long_brand + ' ' + name).tap()
         expect(page.get_by_role('dialog').get_by_label('Model', exact=True)).to_have_value(name)
+        expect(page.get_by_role('dialog').get_by_label('Brand (optional)')).to_have_value(long_brand)
         page.get_by_role('dialog').get_by_role('button', name='Cancel', exact=True).tap()
         page.wait_for_function('!history.state?.vaultDialog')
         phase.check_layout(page, WIDTH, 480)
@@ -309,17 +319,11 @@ def ownership_and_offline_management(browser, origin, _):
         watch = page.get_by_role('button', name=re.compile('Independent Workshop watch'))
         expect(watch).to_contain_text('Purchase price')
         watch.click()
-        editor = page.get_by_role('dialog', name='Edit value')
-        expect(editor.locator('#value-purchase')).to_have_text('Purchase price $9,500')
-        edit = editor.get_by_role('link', name='Edit or remove in the full Vault')
-        expect(edit).to_have_attribute('href', '/collector-vault/#register')
+        editor = page.get_by_role('dialog', name='Edit watch')
+        expect(editor.get_by_label('Purchase price (USD)', exact=True)).to_have_value('9500')
+        editor.get_by_role('button', name='Cancel', exact=True).click()
         context.set_offline(True)
         page.wait_for_function('!navigator.onLine')
-        edit.click()
-        expect(editor.get_by_role('status')).to_contain_text('Reconnect and try again.')
-        assert page.url == origin + '/app/'
-        editor.get_by_role('button', name='Cancel', exact=True).click()
-        page.wait_for_function('!history.state?.vaultDialog')
         tab(page, 'More')
         expect(page.locator('#backup-help')).to_have_text('Import either JSON backup. If a Wishlist ID matches, your saved entry is kept.')
         expect(page.locator('#backup-reminder')).to_have_text('Your collection is due for a backup.')
@@ -367,6 +371,152 @@ def history_navigation(browser, origin, _):
         expect(editor).to_be_hidden()
         expect(card).to_be_focused()
         assert page.url == origin + '/app/'
+
+
+def offline_owned_edit_delete(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        phase.choose_watch(page, REF)
+        page.get_by_label('Purchase date (optional)').fill('2025-02-03')
+        page.get_by_role('button', name='Add to My Collection').click()
+        expect(page.locator('#total')).to_have_text('$675')
+        page.evaluate("""async () => {
+            const { openCollection } = await import('/watch-search/collection-store.js');
+            const { openExtras } = await import('/assets/js/vault-wear-log.js');
+            const [{id}] = openCollection().load().watches;
+            openExtras().toggle('2025-02-03', id);
+            openExtras().serial(id, 'OWNED-TEST-123');
+        }""")
+        context.set_offline(True)
+        page.wait_for_function('!navigator.onLine')
+        page.reload()
+        page.locator('#watches button').first.click()
+        editor = page.get_by_role('dialog')
+        fields = {'Brand': 'Independent', 'Model': 'Offline Model', 'Reference': 'OFFLINE-EDIT',
+                  'Purchase price (USD)': '9500.25', 'Personal estimate (USD)': '10000.50',
+                  'Notes': 'First line\nSecond line'}
+        for label, value in fields.items():
+            editor.get_by_label(label, exact=True).fill(value)
+        editor.get_by_role('button', name='Save changes').click()
+        expect(editor).to_be_hidden()
+        expect(page.locator('#total')).to_have_text('$10,000.50')
+        page.reload()
+        row = page.locator('#watches button').filter(has_text='Offline Model')
+        expect(row).to_contain_text('OFFLINE-EDIT')
+        expect(row).to_contain_text('Purchase price $9,500.25')
+        row.click()
+        for label, value in fields.items():
+            expect(editor.get_by_label(label, exact=True)).to_have_value(value)
+        editor.get_by_role('button', name='Delete watch', exact=True).click()
+        expect(editor.get_by_role('heading')).to_have_text('Delete this watch?')
+        editor.get_by_role('button', name='Keep watch').click()
+        expect(editor.get_by_label('Notes', exact=True)).to_have_value(fields['Notes'])
+        editor.get_by_role('button', name='Cancel').click()
+        tab(page, 'More')
+        before = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        assert before['watches'][0]['purchase_date'] == '2025-02-03'
+        assert before['watches'][0]['catalogue_id'] is None
+        assert 'collection' not in before['watches'][0]
+        tab(page, 'Collection')
+        row.click()
+        editor.get_by_role('button', name='Delete watch', exact=True).click()
+        editor.get_by_role('button', name='Delete from collection').click()
+        expect(editor).to_be_hidden()
+        expect(page.locator('#total')).to_have_text('—')
+        page.reload()
+        expect(page.locator('#watches li')).to_have_count(0)
+        expect(page.locator('#total')).to_have_text('—')
+        tab(page, 'More')
+        after = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        assert after['watches'] == [] and 'vault_extras' not in after
+
+
+def dirty_dialog_back(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        tab(page, 'Wishlist')
+        page.get_by_role('button', name='Add to Wishlist').click()
+        editor = page.get_by_role('dialog')
+        model = editor.get_by_label('Model', exact=True)
+        model.fill('Unsaved wishlist')
+        prompts = []
+
+        def reply(dialog, discard):
+            prompts.append(dialog.message)
+            dialog.accept() if discard else dialog.dismiss()
+
+        page.once('dialog', lambda dialog: reply(dialog, False))
+        page.go_back()
+        expect(editor).to_be_visible()
+        expect(model).to_have_value('Unsaved wishlist')
+        page.once('dialog', lambda dialog: reply(dialog, True))
+        page.go_back()
+        expect(editor).to_be_hidden()
+        expect(page.get_by_role('heading', name='Wishlist', exact=True)).to_be_visible()
+        phase.choose_watch(page, REF)
+        page.get_by_role('button', name='Add to My Collection').click()
+        page.locator('#watches button').first.click()
+        notes = editor.get_by_label('Notes')
+        notes.fill('Unsaved notes')
+        page.once('dialog', lambda dialog: reply(dialog, False))
+        page.keyboard.press('Escape')
+        expect(notes).to_have_value('Unsaved notes')
+        page.once('dialog', lambda dialog: reply(dialog, True))
+        page.keyboard.press('Escape')
+        expect(editor).to_be_hidden()
+        assert prompts == ['Discard changes?'] * 4
+        page.locator('#watches button').first.click()
+        expect(editor.get_by_label('Notes')).to_have_value('')
+
+
+def immediate_dialog_reload(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        page.add_init_script("""(() => {
+          const back = history.back.bind(history);
+          history.back = () => {
+            sessionStorage.setItem('unexpectedBack', '1');
+            return back();
+          };
+          window.testBootId = crypto.randomUUID();
+        })();""")
+        phase.goto_app(page, origin)
+        for attempt in range(15):
+            tab(page, 'Wishlist')
+            editor = page.get_by_role('dialog')
+            removing = attempt % 2 == 1
+            if removing:
+                page.get_by_role('button', name='Edit Reload watch').click()
+                editor.get_by_role('button', name='Remove watch', exact=True).click()
+                submit = editor.get_by_role('button', name='Remove from Wishlist')
+            else:
+                page.get_by_role('button', name='Add to Wishlist').click()
+                editor.get_by_label('Model', exact=True).fill('Reload watch')
+                editor.get_by_label('Target price (USD)').fill('5')
+                submit = editor.get_by_role('button', name='Save watch')
+            boot = page.evaluate('window.testBootId')
+            assert boot
+            page.evaluate("""() => {
+                const dialog = document.getElementById('wanted-dialog');
+                const observer = new MutationObserver(() => {
+                    if (dialog.open) return;
+                    observer.disconnect();
+                    location.reload();
+                });
+                observer.observe(dialog, {attributes: true, attributeFilter: ['open']});
+            }""")
+            # Replacing history can satisfy wait-for-navigation without reloading.
+            # Only a new document fires the load event.
+            with page.expect_event('load', timeout=8000):
+                submit.click()
+            expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
+            assert page.evaluate('window.testBootId') != boot, attempt
+            assert page.evaluate("performance.getEntriesByType('navigation')[0].type") == 'reload', attempt
+            assert page.evaluate("sessionStorage.getItem('unexpectedBack')") is None
+            tab(page, 'Wishlist')
+            expect(page.locator('#wanted-watches li')).to_have_count(0 if removing else 1)
 
 
 def ownership_conflict_dismissal(browser, origin, _):
@@ -512,6 +662,9 @@ def main():
                 ('Update prompt and draft protection across tabs', updates), ('Backup export and offline restore', backups),
                 ('Purchase, manual add, and offline watch management', ownership_and_offline_management),
                 ('Tab and dialog Back and Forward history', history_navigation),
+                ('Offline owned watch edit and confirmed delete', offline_owned_edit_delete),
+                ('Discard confirmation on Back and Escape', dirty_dialog_back),
+                ('Immediate reloading after Wishlist save and remove', immediate_dialog_reload),
                 ('Older backup conflict dismissal', ownership_conflict_dismissal),
                 ('Accessibility basics', phase.partial(accessibility, axe=args.axe)), ('Cold and cached startup', speed),
             ]:

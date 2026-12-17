@@ -6,7 +6,7 @@ import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-export function setupWishlist({ status, showDialog }) {
+export function setupWishlist({ status, showDialog, closeDialog, requestClose }) {
   const store = openWishlist();
   const list = byId('wanted-watches');
   const add = byId('add-wanted');
@@ -72,7 +72,7 @@ export function setupWishlist({ status, showDialog }) {
     remove.hidden = !watch;
     setConfirm(false);
     status('');
-    showDialog(dialog);
+    showDialog(dialog, form, () => busy);
   }
 
   async function submit(action, notice, focusId) {
@@ -82,7 +82,7 @@ export function setupWishlist({ status, showDialog }) {
     controls.forEach(control => { control.disabled = true; });
     try {
       await action();
-      dialog.close();
+      closeDialog();
       load();
       focusWatch(focusId);
       status(notice);
@@ -97,7 +97,7 @@ export function setupWishlist({ status, showDialog }) {
   }
 
   add.addEventListener('click', () => open());
-  byId('cancel-wanted').addEventListener('click', () => dialog.close());
+  byId('cancel-wanted').addEventListener('click', requestClose);
   remove.addEventListener('click', () => {
     byId('wanted-remove-name').textContent = nameOf(original);
     setConfirm(true);
@@ -107,7 +107,6 @@ export function setupWishlist({ status, showDialog }) {
     setConfirm(false);
     remove.focus();
   });
-  dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const { brand, model, reference, target } = form.elements;

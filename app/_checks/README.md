@@ -36,3 +36,8 @@ data use their existing browser stores.
 The launch checks also cover purchase price fallback, browser history for tabs
 and dialogs, wrapped Wishlist model names, older backup conflict dismissal,
 and the offline route to existing collection management.
+
+The owned watch checks edit all six fields and confirm deletion while offline,
+then reload to verify the record or its removal and the collection total. The
+dialog checks cover a discarded or retained draft and 15 immediate reloads
+triggered by Wishlist saves and removals.

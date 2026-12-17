@@ -97,7 +97,7 @@ sitemap: false
     <div id="install-more" class="surface install" hidden></div>
     <div class="surface">
       <h2>Full Collector's Vault</h2>
-      <p>Edit watch details, remove watches from your collection, log Wrist Check days, or create an insurance PDF.</p>
+      <p>Log Wrist Check days, make a share card, or create an insurance PDF.</p>
       <a class="secondary" href="/collector-vault/" data-full-vault>Open the full Vault</a>
       <p class="vault-offline" data-vault-offline role="status"></p>
     </div>
@@ -126,28 +126,36 @@ sitemap: false
 </nav>
 
 <dialog id="value-dialog" aria-labelledby="value-title">
+  <h2 id="value-title">Edit watch</h2>
+  <p id="value-watch"></p>
   <form id="value-form" autocomplete="off">
-    <h2 id="value-title">Edit value</h2>
-    <p id="value-watch"></p>
-    <p id="value-purchase" hidden></p>
-    <label>Personal estimate (USD) <input name="estimate" inputmode="decimal" autofocus></label>
-    <p>Leave blank to clear your estimate.</p>
-    <p id="value-error" role="alert" hidden></p>
+    <label>Brand <textarea class="wrap-field" name="brand" rows="1" maxlength="120" autofocus></textarea></label>
+    <label>Model <textarea class="wrap-field" name="model" rows="1" maxlength="160"></textarea></label>
+    <label>Reference <input name="reference" maxlength="120"></label>
+    <label>Purchase price (USD) <input name="purchase" inputmode="decimal"></label>
+    <label>Personal estimate (USD) <input name="estimate" inputmode="decimal"></label>
+    <label>Notes <textarea name="notes" rows="3" maxlength="5000"></textarea></label>
     <div class="actions">
-      <button id="save-value" type="submit" class="primary">Save value</button>
+      <button type="submit" class="primary">Save changes</button>
       <button id="cancel-value" type="button" class="secondary">Cancel</button>
+      <button id="delete-watch" type="button" class="secondary">Delete watch</button>
     </div>
   </form>
-  <p class="watch-management">To edit watch details or remove this watch, open My Watches in the full Vault.</p>
-  <a class="secondary" href="/collector-vault/#register" data-full-vault>Edit or remove in the full Vault</a>
-  <p class="vault-offline" data-vault-offline role="status"></p>
+  <form id="value-delete" hidden>
+    <p>This will remove the watch and its saved details from your collection.</p>
+    <div class="actions">
+      <button id="keep-watch" type="button" class="secondary">Keep watch</button>
+      <button type="submit" class="danger">Delete from collection</button>
+    </div>
+  </form>
+  <p id="value-error" role="alert" hidden></p>
 </dialog>
 
 <dialog id="wanted-dialog" aria-labelledby="wanted-title">
   <h2 id="wanted-title">Add to Wishlist</h2>
   <form id="wanted-form" autocomplete="off">
-    <label>Brand (optional) <input name="brand" maxlength="120" autofocus></label>
-    <label>Model <textarea name="model" rows="2" maxlength="160" required></textarea></label>
+    <label>Brand (optional) <textarea class="wrap-field" name="brand" rows="1" maxlength="120" autofocus></textarea></label>
+    <label>Model <textarea class="wrap-field" name="model" rows="2" maxlength="160" required></textarea></label>
     <label>Reference (optional) <input name="reference" maxlength="120"></label>
     <label>Target price (USD) <input name="target" inputmode="decimal" required></label>
     <div class="actions">

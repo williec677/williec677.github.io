@@ -59,7 +59,7 @@ def mobile(chromium, width, height, origin, user_agent=CHROME):
 def check_layout(page, width, height):
     measured = page.evaluate("""() => [
       document.documentElement.clientWidth, document.documentElement.scrollWidth,
-      ...[...document.querySelectorAll('button, main a, input')].filter(node => node.getClientRects().length)
+      ...[...document.querySelectorAll('button, main a, input, textarea')].filter(node => node.getClientRects().length)
         .map(node => { const rect = node.getBoundingClientRect(); return Math.min(rect.width, rect.height); })
     ]""")
     assert measured[:2] == [width, width], measured
@@ -229,7 +229,7 @@ def main_flow(browser, origin, width, height, output):
 
     page.locator('#watches button').filter(has_text=REF).click()
     page.get_by_label('Personal estimate (USD)').fill('810.25')
-    page.get_by_role('button', name='Save value').click()
+    page.get_by_role('button', name='Save changes').click()
     expect(page.locator('#total')).to_have_text('$810.25')
     choose_watch(page)
     page.get_by_role('button', name='Add to My Collection').click()
@@ -237,9 +237,9 @@ def main_flow(browser, origin, width, height, output):
     expect(page.get_by_role('button', name='Add another')).to_be_visible()
     page.get_by_role('button', name='Back to search').click()
     page.get_by_role('button', name='Add a watch manually').click()
-    page.get_by_label('Brand', exact=True).fill('Independent')
+    page.locator('#add-form').get_by_label('Brand', exact=True).fill('Independent')
     page.locator('#add-form').get_by_label('Model', exact=True).fill('Private workshop piece')
-    page.get_by_label('Reference', exact=True).fill('PRIVATE-FIXTURE')
+    page.locator('#add-form').get_by_label('Reference', exact=True).fill('PRIVATE-FIXTURE')
     page.get_by_role('button', name='Add to My Collection').click()
     expect(page.locator('#watches')).to_contain_text('Add value')
     choose_watch(page, '124060')
@@ -359,10 +359,15 @@ def legacy_collection(browser, origin):
     context.close()
 
 
-def install_ios(browser, origin):
-    context = mobile(browser, 390, 844, origin, SAFARI)
+def install_ios(browser, origin, width, height):
+    context = mobile(browser, width, height, origin, SAFARI)
     page = context.new_page()
     goto_app(page, origin)
+    page.evaluate("""() => {
+        const event = new Event('beforeinstallprompt', {cancelable: true});
+        event.prompt = () => Promise.reject(new Error('iOS must use the Share menu'));
+        dispatchEvent(event);
+    }""")
     expect(page.locator('#install-banner').get_by_text('Tap Share, then Add to Home Screen.')).to_be_visible()
     page.locator('#install-banner').get_by_role('button', name='Dismiss').click()
     page.reload()
@@ -426,7 +431,9 @@ def main():
                     round_trip(browser, origin, backup)
                 print(f'{width} × {height}: collection, offline Wishlist, installability and layout passed', flush=True)
             legacy_collection(browser, origin)
-            install_ios(browser, origin)
+            for width, height in VIEWPORTS:
+                install_ios(browser, origin, width, height)
+                print(f'{width} × {height}: iOS install hint, dismissal and standalone mode passed', flush=True)
             update_flow(browser, origin, (args.build / 'app/sw.js').read_text())
             print('Backup restore, legacy storage, iOS hint, storage persistence request and safe update passed', flush=True)
         server.shutdown()

@@ -56,6 +56,7 @@ export function setupInstall({ banner, more }) {
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
+    if (ios) return;
     promptEvent = event;
     render();
   });

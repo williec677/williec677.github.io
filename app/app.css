@@ -86,7 +86,7 @@ main { padding-top: 24px; }
 .tab-bar [aria-current] { color: var(--gold); background: #332d23; }
 
 button, input, textarea { font: inherit; color: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 button:active, a:active { filter: brightness(0.86); }
 button, .primary, .secondary, .danger { min-height: 48px; min-width: 48px; cursor: pointer; }
 button:disabled { cursor: wait; opacity: 0.65; }
@@ -218,11 +218,9 @@ dialog::backdrop { background: rgb(0 0 0 / 70%); }
 #backup-feedback { scroll-margin-block: 12px; }
 #wanted-remove-name, #wanted-error, #backup-feedback { margin-top: 12px; }
 
-#ownership-notice button, .vault-offline, .watch-management { margin-top: 10px; }
-.watch-management { margin-bottom: 8px; }
-#wanted-form textarea {
+#ownership-notice button, .vault-offline, #value-error, #value-delete { margin-top: 10px; }
+.wrap-field {
   field-sizing: content;
-  min-height: 72px;
   overflow-wrap: anywhere;
   resize: vertical;
 }
