@@ -197,3 +197,35 @@ test('an "x" between two numbers is read as a size separator, so "32 x 50" finds
   assert.deepEqual((await run('Rolex')).terms, words('Rolex'));
   assert.deepEqual((await run('32 x')).terms, words('32 x'));
 });
+
+test('decimal case-size parts such as "39.3" stay size terms, while dotted references such as NOMOS "701.1" still match', async () => {
+  const { createLookup } = await modulePromise;
+  const sample = [
+    { id: 'cartier-wjcs0011', maker: 'Cartier', collection: 'Coussin de Cartier', model: 'Coussin de Cartier', reference: 'WJCS0011', product_code: 'WJCS0011', case_size_mm: '39.3 x 31.9' },
+    { id: 'nomos-glashutte-393', maker: 'NOMOS Glashütte', collection: 'Orion', model: 'Orion neomatik champagne', reference: '393', product_code: '393', case_size_mm: 36.4 },
+    { id: 'nomos-glashutte-319', maker: 'NOMOS Glashütte', collection: 'Orion', model: 'Orion 33 duo doré', reference: '319', product_code: '319', case_size_mm: 32.8 },
+    { id: 'nomos-glashutte-701-1', maker: 'NOMOS Glashütte', collection: 'Club', model: 'Club', reference: '701.1', product_code: '701.1', case_size_mm: 36 }
+  ];
+  const lookup = createLookup(sample, []);
+  const found = query => lookup.query(query).watches.map(record => record.id);
+  for (const query of ['39.3 x 31.9', '39.3x31.9', '39.3 31.9', '39.3 × 31.9', 'Cartier 39.3 x 31.9']) {
+    assert.deepEqual(found(query), ['cartier-wjcs0011'], query);
+  }
+  assert.deepEqual(found('393'), ['nomos-glashutte-393']);
+  assert.deepEqual(found('319'), ['nomos-glashutte-319']);
+  assert.deepEqual(found('701.1'), ['nomos-glashutte-701-1']);
+  assert.deepEqual(found('NOMOS 701.1'), ['nomos-glashutte-701-1']);
+  // Every decimal two-dimension size in the catalogue returns its own watches in the "a x b", "axb" and "a b" forms.
+  for (const size of new Set(records.map(record => record.case_size_mm).filter(size => typeof size === 'string' && /\d\.\d/.test(size) && size.includes(' x ')))) {
+    const [a, b] = size.split(' x ');
+    const own = records.filter(record => record.case_size_mm === size).map(record => record.id);
+    for (const query of [`${a} x ${b}`, `${a}x${b}`, `${a} ${b}`]) {
+      const got = ids(await run(query));
+      assert.ok(own.every(id => got.includes(id)), `${size} as "${query}"`);
+    }
+  }
+  // Dotted references in the catalogue still find themselves.
+  for (const record of records.filter(record => /\d\.\d/.test(record.reference ?? ''))) {
+    assert.ok(ids(await run(record.reference)).includes(record.id), record.reference);
+  }
+});

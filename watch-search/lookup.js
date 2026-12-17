@@ -193,7 +193,10 @@ export function createLookup(records, aliases = []) {
     if (!originalTerms.length) return result;
     const brandOnly = brands.find(({ maker }) => words(maker).join(' ') === originalTerms.join(' '));
     const presentBrands = brands.filter(({ maker }) => words(maker).every(word => originalTerms.includes(word)));
-    const windows = candidateWindows(pieces);
+    // A decimal number such as "39.3" is a case-size part, not a reference with the dot removed ("393"),
+    // unless the dotted text is itself a printed reference such as NOMOS "701.1".
+    const decimalSize = piece => /^\d+\.\d+$/.test(piece) && !punctuatedRefs.has(piece);
+    const windows = candidateWindows(pieces).filter(({ start, end }) => !pieces.slice(start, end).some(decimalSize));
     const exact = windows.filter(({ raw, key }) => punctuatedRefs.has(raw) || refTable.has(key));
     const refs = exact.length ? exact : windows.filter(({ key }) => prefixes.has(key));
 
