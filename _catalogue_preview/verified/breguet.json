@@ -10,6 +10,8 @@
       "model": "Classique Grande Sonnerie Métiers d'Art 1905",
       "reference": "1905BH/2H",
       "product_code": "1905BH/2H",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 56.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -31,6 +33,8 @@
       "model": "Montre de poche 1907",
       "reference": "1907BA/12/",
       "product_code": "1907BA/12/",
+      "metal": "18K rose gold",
+      "case_size_mm": 57.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -52,6 +56,8 @@
       "model": "Classique Souscription",
       "reference": "2025BH/28/9W6",
       "product_code": "2025BH/28/9W6",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -73,6 +79,8 @@
       "model": "Classique Souscription",
       "reference": "2026PT289W6",
       "product_code": "2026PT289W6",
+      "metal": "Platinum",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -94,6 +102,8 @@
       "model": "Type 20 Chronographe 2057",
       "reference": "2057ST/92/3WU",
       "product_code": "2057ST/92/3WU",
+      "metal": "Steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -115,6 +125,8 @@
       "model": "Type 20 Chronographe 2057",
       "reference": "2057ST/92/SW0",
       "product_code": "2057ST/92/SW0",
+      "metal": "Steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -136,6 +148,8 @@
       "model": "Type XX Chronographe 2067",
       "reference": "2067RK/Y9/9WU",
       "product_code": "2067RK/Y9/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -157,6 +171,8 @@
       "model": "Type XX Chronographe 2067",
       "reference": "2067ST/92/3WU",
       "product_code": "2067ST/92/3WU",
+      "metal": "Steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -178,6 +194,8 @@
       "model": "Type XX Chronographe 2067",
       "reference": "2067ST/92/SW0",
       "product_code": "2067ST/92/SW0",
+      "metal": "Steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -199,6 +217,8 @@
       "model": "Type XX Chronographe 2075",
       "reference": "2075BH/99/398",
       "product_code": "2075BH/99/398",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 38.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -220,6 +240,8 @@
       "model": "Type XX Chronographe 2075",
       "reference": "2075BH/G9/398",
       "product_code": "2075BH/G9/398",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 38.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -241,6 +263,8 @@
       "model": "Classique Tourbillon 3358",
       "reference": "3358BB/2P/986 DD0D",
       "product_code": "3358BB/2P/986 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -262,6 +286,8 @@
       "model": "Classique Tourbillon 3358",
       "reference": "3358BR/8D/986 D0",
       "product_code": "3358BR/8D/986 D0",
+      "metal": "18K rose gold",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -283,6 +309,8 @@
       "model": "Classique Tourbillon Squelette 3755",
       "reference": "3755PR/1E/9V6",
       "product_code": "3755PR/1E/9V6",
+      "metal": "Platinum",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -304,6 +332,8 @@
       "model": "Classique Tourbillon 3757",
       "reference": "3757PT/1E/9V6",
       "product_code": "3757PT/1E/9V6",
+      "metal": "Platinum",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -325,6 +355,8 @@
       "model": "Classique Tourbillon Squelette 3795",
       "reference": "3795BR/1E/9WU",
       "product_code": "3795BR/1E/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -346,6 +378,8 @@
       "model": "Classique Tourbillon Squelette 3795",
       "reference": "3795PT/1E/9WU",
       "product_code": "3795PT/1E/9WU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -367,6 +401,8 @@
       "model": "Classique Tourbillon 3797",
       "reference": "3797BR/1E/9WU",
       "product_code": "3797BR/1E/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -388,6 +424,8 @@
       "model": "Classique Tourbillon 3797",
       "reference": "3797PT/1E/9WU",
       "product_code": "3797PT/1E/9WU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -409,6 +447,8 @@
       "model": "Classique 5157",
       "reference": "5157BB/11/9V6",
       "product_code": "5157BB/11/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -430,6 +470,8 @@
       "model": "Classique 5157",
       "reference": "5157BR/11/9V6",
       "product_code": "5157BR/11/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -451,6 +493,8 @@
       "model": "Classique 5177",
       "reference": "5177BA/12/9V6",
       "product_code": "5177BA/12/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -472,6 +516,8 @@
       "model": "Classique 5177",
       "reference": "5177BA/15/9V6",
       "product_code": "5177BA/15/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -493,6 +539,8 @@
       "model": "Classique 5177",
       "reference": "5177BA/29/9V6",
       "product_code": "5177BA/29/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -514,6 +562,8 @@
       "model": "Classique 5177",
       "reference": "5177BB/29/9V6",
       "product_code": "5177BB/29/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -535,6 +585,8 @@
       "model": "Classique 5177",
       "reference": "5177BB/2Y/9V6",
       "product_code": "5177BB/2Y/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -556,6 +608,8 @@
       "model": "Classique 5177",
       "reference": "5177BR/15/9V6",
       "product_code": "5177BR/15/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -577,6 +631,8 @@
       "model": "Classique 5177",
       "reference": "5177BR/15/RV0",
       "product_code": "5177BR/15/RV0",
+      "metal": "18K rose gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -598,6 +654,8 @@
       "model": "Classique 5177",
       "reference": "5177BR/29/9V6",
       "product_code": "5177BR/29/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -619,6 +677,8 @@
       "model": "Classique 5177",
       "reference": "5177BR/2N/9V602",
       "product_code": "5177BR/2N/9V602",
+      "metal": "18K rose gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -640,6 +700,8 @@
       "model": "Classique 5177",
       "reference": "5177PT/2N/9V601",
       "product_code": "5177PT/2N/9V601",
+      "metal": "Platinum",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -661,6 +723,8 @@
       "model": "Classique 5178",
       "reference": "5178BA/29/9V6 D000",
       "product_code": "5178BA/29/9V6 D000",
+      "metal": "18K yellow gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -682,6 +746,8 @@
       "model": "Classique 5178",
       "reference": "5178BB/29/9V6 D000",
       "product_code": "5178BB/29/9V6 D000",
+      "metal": "18K white gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -703,6 +769,8 @@
       "model": "Classique 5178",
       "reference": "5178BR/29/9V6 D000",
       "product_code": "5178BR/29/9V6 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -724,6 +792,8 @@
       "model": "Classique 5207",
       "reference": "5207BA/12/9V6",
       "product_code": "5207BA/12/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -745,6 +815,8 @@
       "model": "Classique Chronographe 5238",
       "reference": "5238BB/10/9V6 DD00",
       "product_code": "5238BB/10/9V6 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 40.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -766,6 +838,8 @@
       "model": "Classique Tourbillon 5317",
       "reference": "5317BA/12/9V6",
       "product_code": "5317BA/12/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -787,6 +861,8 @@
       "model": "Classique Tourbillon 5317",
       "reference": "5317BR/12/9V6",
       "product_code": "5317BR/12/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -808,6 +884,8 @@
       "model": "Classique Tourbillon 5317",
       "reference": "5317PT/12/9V6",
       "product_code": "5317PT/12/9V6",
+      "metal": "Platinum",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -829,6 +907,8 @@
       "model": "Classique Quantième Perpétuel 5327",
       "reference": "5327BA/1E/9V6",
       "product_code": "5327BA/1E/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -850,6 +930,8 @@
       "model": "Classique Quantième Perpétuel 5327",
       "reference": "5327BB/1E/9V6",
       "product_code": "5327BB/1E/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -871,6 +953,8 @@
       "model": "Classique Quantième Perpétuel 5327",
       "reference": "5327BR/1E/9V6",
       "product_code": "5327BR/1E/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -892,6 +976,8 @@
       "model": "Classique Tourbillon Messidor 5335",
       "reference": "5335BR/42/9W6",
       "product_code": "5335BR/42/9W6",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -913,6 +999,8 @@
       "model": "Classique Tourbillon Messidor 5335",
       "reference": "5335PT/42/9W6",
       "product_code": "5335PT/42/9W6",
+      "metal": "Platinum",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -934,6 +1022,8 @@
       "model": "Classique Double Tourbillon Quai de l'Horloge 5345",
       "reference": "5345BR/1S/5XU",
       "product_code": "5345BR/1S/5XU",
+      "metal": "18K rose gold",
+      "case_size_mm": 46,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -955,6 +1045,8 @@
       "model": "Classique Double Tourbillon Quai de l'Horloge 5345",
       "reference": "5345PT/1S/7XU",
       "product_code": "5345PT/1S/7XU",
+      "metal": "Platinum",
+      "case_size_mm": 46,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -976,6 +1068,8 @@
       "model": "Classique Double Tourbillon Quai de l'Horloge 5345",
       "reference": "5345PT/1S/9XU 05",
       "product_code": "5345PT/1S/9XU 05",
+      "metal": "Platinum",
+      "case_size_mm": 46,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -997,6 +1091,8 @@
       "model": "Classique Double Tourbillon 5347",
       "reference": "5347BR/11/9ZU",
       "product_code": "5347BR/11/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1018,6 +1114,8 @@
       "model": "Classique Double Tourbillon 5347",
       "reference": "5347BR/2A/9ZU",
       "product_code": "5347BR/2A/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1039,6 +1137,8 @@
       "model": "Classique Double Tourbillon 5347",
       "reference": "5347PT/11/9ZU",
       "product_code": "5347PT/11/9ZU",
+      "metal": "Platinum",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1060,6 +1160,8 @@
       "model": "Classique Double Tourbillon 5349",
       "reference": "5349PT/11/9YV DD0D",
       "product_code": "5349PT/11/9YV DD0D",
+      "metal": "Platinum",
+      "case_size_mm": 50,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1081,6 +1183,8 @@
       "model": "Classique Double Tourbillon 5349",
       "reference": "5349PT/2Y/9YV DD0D",
       "product_code": "5349PT/2Y/9YV DD0D",
+      "metal": "Platinum",
+      "case_size_mm": 50,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1102,6 +1206,8 @@
       "model": "Classique Tourbillon 5359",
       "reference": "5359BB/6B/9V6 DD0D",
       "product_code": "5359BB/6B/9V6 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": 40.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1123,6 +1229,8 @@
       "model": "Classique Tourbillon Extra-Plat 5367",
       "reference": "5367BR/29/9WU",
       "product_code": "5367BR/29/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1144,6 +1252,8 @@
       "model": "Classique Tourbillon Extra-Plat 5367",
       "reference": "5367PT/29/9WU",
       "product_code": "5367PT/29/9WU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1165,6 +1275,8 @@
       "model": "Classique Tourbillon Extra-Plat 5367",
       "reference": "5367PT/2Y/9WU",
       "product_code": "5367PT/2Y/9WU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1186,6 +1298,8 @@
       "model": "Classique Tourbillon Extra-Plat 5377",
       "reference": "5377BR/12/9WU",
       "product_code": "5377BR/12/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1207,6 +1321,8 @@
       "model": "Classique Tourbillon Extra-Plat 5377",
       "reference": "5377PT/12/9WU",
       "product_code": "5377PT/12/9WU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1228,6 +1344,8 @@
       "model": "Classique Tourbillon Extra-Plat Squelette 5395",
       "reference": "5395BR/1S/9WU",
       "product_code": "5395BR/1S/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1249,6 +1367,8 @@
       "model": "Classique Tourbillon Extra-Plat Squelette 5395",
       "reference": "5395PT/RS/9WU",
       "product_code": "5395PT/RS/9WU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1270,6 +1390,8 @@
       "model": "Héritage Chronographe 5400",
       "reference": "5400BB/12/9V6",
       "product_code": "5400BB/12/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": "36 x 42",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1291,6 +1413,8 @@
       "model": "Héritage Chronographe 5400",
       "reference": "5400BR/12/9V6",
       "product_code": "5400BR/12/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": "36 x 42",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1312,6 +1436,8 @@
       "model": "Héritage 5410",
       "reference": "5410BB/12/9VV",
       "product_code": "5410BB/12/9VV",
+      "metal": "18K white gold",
+      "case_size_mm": "36 x 51.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1333,6 +1459,8 @@
       "model": "Héritage 5410",
       "reference": "5410BR/12/9VV",
       "product_code": "5410BR/12/9VV",
+      "metal": "18K rose gold",
+      "case_size_mm": "36 x 51.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1354,6 +1482,8 @@
       "model": "Classique Répétition Minutes 5447",
       "reference": "5447BB/1E/9V6",
       "product_code": "5447BB/1E/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1375,6 +1505,8 @@
       "model": "Classique Répétition Minutes 5447",
       "reference": "5447BR/1E/9V6",
       "product_code": "5447BR/1E/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1396,6 +1528,8 @@
       "model": "Classique Répétition Minutes 5447",
       "reference": "5447PT/1E/9V6",
       "product_code": "5447PT/1E/9V6",
+      "metal": "Platinum",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1417,6 +1551,8 @@
       "model": "Marine 5517",
       "reference": "5517BB/Y2/5ZU",
       "product_code": "5517BB/Y2/5ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1438,6 +1574,8 @@
       "model": "Marine 5517",
       "reference": "5517BB/Y2/9ZU",
       "product_code": "5517BB/Y2/9ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1459,6 +1597,8 @@
       "model": "Marine 5517",
       "reference": "5517BB/Y2/BZ0",
       "product_code": "5517BB/Y2/BZ0",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1480,6 +1620,8 @@
       "model": "Marine 5517",
       "reference": "5517BBYA5ZU",
       "product_code": "5517BBYA5ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1501,6 +1643,8 @@
       "model": "Marine 5517",
       "reference": "5517BBYABZ0",
       "product_code": "5517BBYABZ0",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1522,6 +1666,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/12/5ZU",
       "product_code": "5517BR/12/5ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1543,6 +1689,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/12/9ZU",
       "product_code": "5517BR/12/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1564,6 +1712,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/12/RZ0",
       "product_code": "5517BR/12/RZ0",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1585,6 +1735,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/G3/5ZU",
       "product_code": "5517BR/G3/5ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1606,6 +1758,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/G3/9ZU",
       "product_code": "5517BR/G3/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1627,6 +1781,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/G3/RZ0",
       "product_code": "5517BR/G3/RZ0",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1648,6 +1804,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/Y2/5ZU",
       "product_code": "5517BR/Y2/5ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1669,6 +1827,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/Y2/9ZU",
       "product_code": "5517BR/Y2/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1690,6 +1850,8 @@
       "model": "Marine 5517",
       "reference": "5517BR/Y2/RZ0",
       "product_code": "5517BR/Y2/RZ0",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1711,6 +1873,8 @@
       "model": "Marine 5517",
       "reference": "5517BR995ZU",
       "product_code": "5517BR995ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1732,6 +1896,8 @@
       "model": "Marine 5517",
       "reference": "5517BR99RZ0",
       "product_code": "5517BR99RZ0",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1753,6 +1919,8 @@
       "model": "Marine 5517",
       "reference": "5517TI/G2/5ZU",
       "product_code": "5517TI/G2/5ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1774,6 +1942,8 @@
       "model": "Marine 5517",
       "reference": "5517TI/G2/9ZU",
       "product_code": "5517TI/G2/9ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1795,6 +1965,8 @@
       "model": "Marine 5517",
       "reference": "5517TI/G2/TZ0",
       "product_code": "5517TI/G2/TZ0",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1816,6 +1988,8 @@
       "model": "Marine 5517",
       "reference": "5517TI/Y1/5ZU",
       "product_code": "5517TI/Y1/5ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1837,6 +2011,8 @@
       "model": "Marine 5517",
       "reference": "5517TI/Y1/9ZU",
       "product_code": "5517TI/Y1/9ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1858,6 +2034,8 @@
       "model": "Marine 5517",
       "reference": "5517TI/Y1/TZ0",
       "product_code": "5517TI/Y1/TZ0",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1879,6 +2057,8 @@
       "model": "Marine 5517",
       "reference": "5517TIY95ZU",
       "product_code": "5517TIY95ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1900,6 +2080,8 @@
       "model": "Marine 5517",
       "reference": "5517TIY9TZ0",
       "product_code": "5517TIY9TZ0",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1921,6 +2103,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BB/Y2/5WV",
       "product_code": "5527BB/Y2/5WV",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1942,6 +2126,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BB/Y2/9WV",
       "product_code": "5527BB/Y2/9WV",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1963,6 +2149,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BB/Y2/BW0",
       "product_code": "5527BB/Y2/BW0",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1984,6 +2172,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BBYA5WV",
       "product_code": "5527BBYA5WV",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2005,6 +2195,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BBYABW0",
       "product_code": "5527BBYABW0",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2026,6 +2218,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BR/12/5WV",
       "product_code": "5527BR/12/5WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2047,6 +2241,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BR/12/9WV",
       "product_code": "5527BR/12/9WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2068,6 +2264,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BR/12/RW0",
       "product_code": "5527BR/12/RW0",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2089,6 +2287,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BR/G3/5WV",
       "product_code": "5527BR/G3/5WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2110,6 +2310,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BR/G3/9WV",
       "product_code": "5527BR/G3/9WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2131,6 +2333,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BR/G3/RW0",
       "product_code": "5527BR/G3/RW0",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2152,6 +2356,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BRY95WV",
       "product_code": "5527BRY95WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2173,6 +2379,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527BRY9RW0",
       "product_code": "5527BRY9RW0",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2194,6 +2402,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TI/G2/5WV",
       "product_code": "5527TI/G2/5WV",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2215,6 +2425,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TI/G2/9WV",
       "product_code": "5527TI/G2/9WV",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2236,6 +2448,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TI/G2/TW0",
       "product_code": "5527TI/G2/TW0",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2257,6 +2471,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TI/Y1/5WV",
       "product_code": "5527TI/Y1/5WV",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2278,6 +2494,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TI/Y1/9WV",
       "product_code": "5527TI/Y1/9WV",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2299,6 +2517,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TI/Y1/TW0",
       "product_code": "5527TI/Y1/TW0",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2320,6 +2540,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TIGA5WV",
       "product_code": "5527TIGA5WV",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2341,6 +2563,8 @@
       "model": "Marine Chronographe 5527",
       "reference": "5527TIGATW0",
       "product_code": "5527TIGATW0",
+      "metal": "Titanium",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2362,6 +2586,8 @@
       "model": "Marine Chronographe 5529",
       "reference": "5529BB/YD/5WV D0",
       "product_code": "5529BB/YD/5WV D0",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2383,6 +2609,8 @@
       "model": "Marine Chronographe 5529",
       "reference": "5529BB/YD/9WV D0",
       "product_code": "5529BB/YD/9WV D0",
+      "metal": "18K white gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2404,6 +2632,8 @@
       "model": "Marine Chronographe 5529",
       "reference": "5529BR/YD/5WV D0",
       "product_code": "5529BR/YD/5WV D0",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2425,6 +2655,8 @@
       "model": "Marine Chronographe 5529",
       "reference": "5529BR/YD/9WV D0",
       "product_code": "5529BR/YD/9WV D0",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2446,6 +2678,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547BB/Y2/5ZU",
       "product_code": "5547BB/Y2/5ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2467,6 +2701,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547BB/Y2/9ZU",
       "product_code": "5547BB/Y2/9ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2488,6 +2724,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547BB/Y2/BZ0",
       "product_code": "5547BB/Y2/BZ0",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2509,6 +2747,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547BR/12/5ZU",
       "product_code": "5547BR/12/5ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2530,6 +2770,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547BR/12/9ZU",
       "product_code": "5547BR/12/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2551,6 +2793,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547BR/12/RZ0",
       "product_code": "5547BR/12/RZ0",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2572,6 +2816,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547TI/G2/5ZU",
       "product_code": "5547TI/G2/5ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2593,6 +2839,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547TI/G2/9ZU",
       "product_code": "5547TI/G2/9ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2614,6 +2862,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547TI/G2/TZ0",
       "product_code": "5547TI/G2/TZ0",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2635,6 +2885,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547TI/Y1/5ZU",
       "product_code": "5547TI/Y1/5ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2656,6 +2908,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547TI/Y1/9ZU",
       "product_code": "5547TI/Y1/9ZU",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2677,6 +2931,8 @@
       "model": "Marine Alarme Musicale 5547",
       "reference": "5547TI/Y1/TZ0",
       "product_code": "5547TI/Y1/TZ0",
+      "metal": "Titanium",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2698,6 +2954,8 @@
       "model": "Marine Hora Mundi 5555",
       "reference": "5555BH/YS/9WV",
       "product_code": "5555BH/YS/9WV",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2719,6 +2977,8 @@
       "model": "Marine Hora Mundi 5557",
       "reference": "5557BB/YS/5WV",
       "product_code": "5557BB/YS/5WV",
+      "metal": "18K white gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2740,6 +3000,8 @@
       "model": "Marine Hora Mundi 5557",
       "reference": "5557BB/YS/9WV",
       "product_code": "5557BB/YS/9WV",
+      "metal": "18K white gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2761,6 +3023,8 @@
       "model": "Marine Hora Mundi 5557",
       "reference": "5557BB/YS/BW0",
       "product_code": "5557BB/YS/BW0",
+      "metal": "18K white gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2782,6 +3046,8 @@
       "model": "Marine Hora Mundi 5557",
       "reference": "5557BR/YS/5WV",
       "product_code": "5557BR/YS/5WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2803,6 +3069,8 @@
       "model": "Marine Hora Mundi 5557",
       "reference": "5557BR/YS/9WV",
       "product_code": "5557BR/YS/9WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2824,6 +3092,8 @@
       "model": "Marine Tourbillon 5577",
       "reference": "5577BR/G2/5WV",
       "product_code": "5577BR/G2/5WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2845,6 +3115,8 @@
       "model": "Marine Tourbillon 5577",
       "reference": "5577BR/G2/9WV",
       "product_code": "5577BR/G2/9WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2866,6 +3138,8 @@
       "model": "Marine Tourbillon 5577",
       "reference": "5577PT/Y2/5WV",
       "product_code": "5577PT/Y2/5WV",
+      "metal": "Platinum",
+      "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2887,6 +3161,8 @@
       "model": "Marine Tourbillon 5577",
       "reference": "5577PT/Y2/9WV",
       "product_code": "5577PT/Y2/9WV",
+      "metal": "Platinum",
+      "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2908,6 +3184,8 @@
       "model": "Classique Hora Mundi 5727",
       "reference": "5727BB/12/9ZU",
       "product_code": "5727BB/12/9ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2929,6 +3207,8 @@
       "model": "Classique Hora Mundi 5727",
       "reference": "5727BR/12/9ZU",
       "product_code": "5727BR/12/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2950,6 +3230,8 @@
       "model": "Marine Tourbillon Equation Marchante 5887",
       "reference": "5887BR/12/9WV",
       "product_code": "5887BR/12/9WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2971,6 +3253,8 @@
       "model": "Marine Tourbillon Equation Marchante 5887",
       "reference": "5887BR/G2/9WV",
       "product_code": "5887BR/G2/9WV",
+      "metal": "18K rose gold",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2992,6 +3276,8 @@
       "model": "Marine Tourbillon Equation Marchante 5887",
       "reference": "5887PT/92/5WV",
       "product_code": "5887PT/92/5WV",
+      "metal": "Platinum",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3013,6 +3299,8 @@
       "model": "Marine Tourbillon Equation Marchante 5887",
       "reference": "5887PT/Y2/9WV",
       "product_code": "5887PT/Y2/9WV",
+      "metal": "Platinum",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3034,6 +3322,8 @@
       "model": "Marine Tourbillon Equation Marchante 5887",
       "reference": "5887PT/YS/5WVSL",
       "product_code": "5887PT/YS/5WVSL",
+      "metal": "Platinum",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3055,6 +3345,8 @@
       "model": "Marine Tourbillon Equation Marchante 5887",
       "reference": "5887PT/YS/PW0 SL",
       "product_code": "5887PT/YS/PW0 SL",
+      "metal": "Platinum",
+      "case_size_mm": 43.9,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3076,6 +3368,8 @@
       "model": "Tradition Seconde Rétrograde 7035",
       "reference": "7035BH/H2/9V6",
       "product_code": "7035BH/H2/9V6",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3097,6 +3391,8 @@
       "model": "Tradition 7038",
       "reference": "7038BB/1T/9V6 D00D",
       "product_code": "7038BB/1T/9V6 D00D",
+      "metal": "18K white gold",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3118,6 +3414,8 @@
       "model": "Tradition 7038",
       "reference": "7038BB/N9/7V6 D0",
       "product_code": "7038BB/N9/7V6 D0",
+      "metal": "18K white gold",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3139,6 +3437,8 @@
       "model": "Tradition 7038",
       "reference": "7038BR/18/9V6 D00D",
       "product_code": "7038BR/18/9V6 D00D",
+      "metal": "18K rose gold",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3160,6 +3460,8 @@
       "model": "Tradition 7038",
       "reference": "7038BR/CT/3V6 D00D",
       "product_code": "7038BR/CT/3V6 D00D",
+      "metal": "18K rose gold",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3181,6 +3483,8 @@
       "model": "Tradition Tourbillon 7047",
       "reference": "7047BA/11/9ZU",
       "product_code": "7047BA/11/9ZU",
+      "metal": "18K yellow gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3202,6 +3506,8 @@
       "model": "Tradition Tourbillon 7047",
       "reference": "7047BR/G9/9ZU",
       "product_code": "7047BR/G9/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3223,6 +3529,8 @@
       "model": "Tradition Tourbillon 7047",
       "reference": "7047BR/R9/9ZU",
       "product_code": "7047BR/R9/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3244,6 +3552,8 @@
       "model": "Tradition Tourbillon 7047",
       "reference": "7047PT/11/9ZU",
       "product_code": "7047PT/11/9ZU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3265,6 +3575,8 @@
       "model": "Tradition Tourbillon 7047",
       "reference": "7047PT/1Y/9ZU",
       "product_code": "7047PT/1Y/9ZU",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3286,6 +3598,8 @@
       "model": "Tradition Tourbillon 7047",
       "reference": "7047PT/YY/5ZU SL",
       "product_code": "7047PT/YY/5ZU SL",
+      "metal": "Platinum",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3307,6 +3621,8 @@
       "model": "Tradition 7057",
       "reference": "7057BB/11/9W6",
       "product_code": "7057BB/11/9W6",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3328,6 +3644,8 @@
       "model": "Tradition 7057",
       "reference": "7057BB/G9/9W6",
       "product_code": "7057BB/G9/9W6",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3349,6 +3667,8 @@
       "model": "Tradition 7057",
       "reference": "7057BR/G9/9W6",
       "product_code": "7057BR/G9/9W6",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3370,6 +3690,8 @@
       "model": "Tradition 7057",
       "reference": "7057BR/R9/9W6",
       "product_code": "7057BR/R9/9W6",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3391,6 +3713,8 @@
       "model": "Tradition GMT 7067",
       "reference": "7067BB/G1/9W6",
       "product_code": "7067BB/G1/9W6",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3412,6 +3736,8 @@
       "model": "Tradition GMT 7067",
       "reference": "7067BR/G1/9W6",
       "product_code": "7067BR/G1/9W6",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3433,6 +3759,8 @@
       "model": "Tradition GMT 7067",
       "reference": "7067PT/NM/5W6",
       "product_code": "7067PT/NM/5W6",
+      "metal": "Platinum",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3454,6 +3782,8 @@
       "model": "Tradition GMT 7067",
       "reference": "7067PT/NM/5W601",
       "product_code": "7067PT/NM/5W601",
+      "metal": "Platinum",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3475,6 +3805,8 @@
       "model": "Tradition Chronographe 7077",
       "reference": "7077BB/G1/9XV",
       "product_code": "7077BB/G1/9XV",
+      "metal": "18K white gold",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3496,6 +3828,8 @@
       "model": "Tradition Chronographe 7077",
       "reference": "7077BB/GY/9XV",
       "product_code": "7077BB/GY/9XV",
+      "metal": "18K white gold",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3517,6 +3851,8 @@
       "model": "Tradition Chronographe 7077",
       "reference": "7077BR/G1/9XV",
       "product_code": "7077BR/G1/9XV",
+      "metal": "18K rose gold",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3538,6 +3874,8 @@
       "model": "Tradition Seconde Rétrograde 7097",
       "reference": "7097BB/G1/9WU",
       "product_code": "7097BB/G1/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3559,6 +3897,8 @@
       "model": "Tradition Seconde Rétrograde 7097",
       "reference": "7097BB/GY/9WU",
       "product_code": "7097BB/GY/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3580,6 +3920,8 @@
       "model": "Tradition Seconde Rétrograde 7097",
       "reference": "7097BR/G1/9WU",
       "product_code": "7097BR/G1/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3601,6 +3943,8 @@
       "model": "Tradition Seconde Rétrograde 7097",
       "reference": "7097BR/GB/3WU",
       "product_code": "7097BR/GB/3WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3622,6 +3966,8 @@
       "model": "Classique Phase de Lune 7137",
       "reference": "7137BB/11/9V6",
       "product_code": "7137BB/11/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3643,6 +3989,8 @@
       "model": "Classique Phase de Lune 7137",
       "reference": "7137BB/Y5/9VU",
       "product_code": "7137BB/Y5/9VU",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3664,6 +4012,8 @@
       "model": "Classique Phase de Lune 7137",
       "reference": "7137BR/15/9VU",
       "product_code": "7137BR/15/9VU",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3685,6 +4035,8 @@
       "model": "Classique 7145",
       "reference": "7145BA/15/9WU06",
       "product_code": "7145BA/15/9WU06",
+      "metal": "18K yellow gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3706,6 +4058,8 @@
       "model": "Classique 7145",
       "reference": "7145BB/15/9WU06",
       "product_code": "7145BB/15/9WU06",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3727,6 +4081,8 @@
       "model": "Classique 7147",
       "reference": "7147BB/12/9WU",
       "product_code": "7147BB/12/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3748,6 +4104,8 @@
       "model": "Classique 7147",
       "reference": "7147BB/29/9WU",
       "product_code": "7147BB/29/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3769,6 +4127,8 @@
       "model": "Classique 7147",
       "reference": "7147BR/12/9WU",
       "product_code": "7147BR/12/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3790,6 +4150,8 @@
       "model": "Classique 7147",
       "reference": "7147BR/29/9WU",
       "product_code": "7147BR/29/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3811,6 +4173,8 @@
       "model": "Classique 7155",
       "reference": "7155BH/55/996 08",
       "product_code": "7155BH/55/996 08",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3832,6 +4196,8 @@
       "model": "Classique 7185",
       "reference": "7185BH/159/W6 07",
       "product_code": "7185BH/159/W6 07",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3853,6 +4219,8 @@
       "model": "Classique Régulateur à Pivot Magnétique 7225",
       "reference": "7225BH/0H/9V6",
       "product_code": "7225BH/0H/9V6",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3874,6 +4242,8 @@
       "model": "Classique Tourbillon Sidéral 7255",
       "reference": "7255BH/2Y/9VU",
       "product_code": "7255BH/2Y/9VU",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3895,6 +4265,8 @@
       "model": "Classique Tourbillon Sidéral 7255",
       "reference": "7255PT/2N/9VU",
       "product_code": "7255PT/2N/9VU",
+      "metal": "Platinum",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3916,6 +4288,8 @@
       "model": "Classique Quantième Perpétuel 7327",
       "reference": "7327BB/11/9VU",
       "product_code": "7327BB/11/9VU",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3937,6 +4311,8 @@
       "model": "Classique Quantième Perpétuel 7327",
       "reference": "7327BR/11/9VU",
       "product_code": "7327BR/11/9VU",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3958,6 +4334,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BA/1E/9V6",
       "product_code": "7337BA/1E/9V6",
+      "metal": "18K yellow gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3979,6 +4357,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BB/12/9VU",
       "product_code": "7337BB/12/9VU",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4000,6 +4380,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BB/1E/9V6",
       "product_code": "7337BB/1E/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4021,6 +4403,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BB/Y5/9VU",
       "product_code": "7337BB/Y5/9VU",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4042,6 +4426,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BR/12/9VU",
       "product_code": "7337BR/12/9VU",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4063,6 +4449,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BR/15/9VU",
       "product_code": "7337BR/15/9VU",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4084,6 +4472,8 @@
       "model": "Classique Calendrier 7337",
       "reference": "7337BR/1E/9V6",
       "product_code": "7337BR/1E/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4105,6 +4495,8 @@
       "model": "Classique Tourbillon 7357",
       "reference": "7357BH/1H/386",
       "product_code": "7357BH/1H/386",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4126,6 +4518,8 @@
       "model": "Classique Tourbillon 7357",
       "reference": "7357PT/1A/386",
       "product_code": "7357PT/1A/386",
+      "metal": "Platinum",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4147,6 +4541,8 @@
       "model": "Classique Répétition Minutes 7365",
       "reference": "7365BH/2Y/986",
       "product_code": "7365BH/2Y/986",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 39.1,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4168,6 +4564,8 @@
       "model": "Tradition Quantième Rétrograde 7597",
       "reference": "7597BB/G1/9WU",
       "product_code": "7597BB/G1/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4189,6 +4587,8 @@
       "model": "Tradition Quantième Rétrograde 7597",
       "reference": "7597BB/GY/9WU",
       "product_code": "7597BB/GY/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4210,6 +4610,8 @@
       "model": "Tradition Quantième Rétrograde 7597",
       "reference": "7597BR/G1/9WU",
       "product_code": "7597BR/G1/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4231,6 +4633,8 @@
       "model": "Classique Répétition Minutes 7637",
       "reference": "7637BB/12/9ZU",
       "product_code": "7637BB/12/9ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4252,6 +4656,8 @@
       "model": "Classique Répétition Minutes 7637",
       "reference": "7637BB/2Y/9ZU",
       "product_code": "7637BB/2Y/9ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4273,6 +4679,8 @@
       "model": "Classique Répétition Minutes 7637",
       "reference": "7637BR/12/9ZU",
       "product_code": "7637BR/12/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4294,6 +4702,8 @@
       "model": "Classique Répétition Minutes 7637",
       "reference": "7637BR/2N/9ZU",
       "product_code": "7637BR/2N/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4315,6 +4725,8 @@
       "model": "Classique Répétition Minutes 7637",
       "reference": "7637EB/10/9ZU",
       "product_code": "7637EB/10/9ZU",
+      "metal": "18K white gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4336,6 +4748,8 @@
       "model": "Classique Répétition Minutes 7637",
       "reference": "7637ER/10/9ZU",
       "product_code": "7637ER/10/9ZU",
+      "metal": "18K rose gold",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4357,6 +4771,8 @@
       "model": "Classique Répétition Minutes 7639",
       "reference": "7639BB/6D/9XV DD0D",
       "product_code": "7639BB/6D/9XV DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": 44.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4378,6 +4794,8 @@
       "model": "Classique Chronométrie 7727",
       "reference": "7727BB/12/9WU",
       "product_code": "7727BB/12/9WU",
+      "metal": "18K white gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4399,6 +4817,8 @@
       "model": "Classique Chronométrie 7727",
       "reference": "7727BR/12/9WU",
       "product_code": "7727BR/12/9WU",
+      "metal": "18K rose gold",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4420,6 +4840,8 @@
       "model": "Classique Phase de Lune 7787",
       "reference": "7787BB/12/9V6",
       "product_code": "7787BB/12/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4441,6 +4863,8 @@
       "model": "Classique Phase de Lune 7787",
       "reference": "7787BB/29/9V6",
       "product_code": "7787BB/29/9V6",
+      "metal": "18K white gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4462,6 +4886,8 @@
       "model": "Classique Phase de Lune 7787",
       "reference": "7787BR/12/9V6",
       "product_code": "7787BR/12/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4483,6 +4909,8 @@
       "model": "Classique Phase de Lune 7787",
       "reference": "7787BR/29/9V6",
       "product_code": "7787BR/29/9V6",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4504,6 +4932,8 @@
       "model": "Classique Phase de Lune 7787",
       "reference": "7787PT/2N/9VU",
       "product_code": "7787PT/2N/9VU",
+      "metal": "Platinum",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4525,6 +4955,8 @@
       "model": "Classique Phase de Lune 7788",
       "reference": "7788BR/29/9V6 DD00",
       "product_code": "7788BR/29/9V6 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4546,6 +4978,8 @@
       "model": "Classique La Musicale 7800",
       "reference": "7800BA/11/9YV",
       "product_code": "7800BA/11/9YV",
+      "metal": "18K yellow gold",
+      "case_size_mm": 48.1,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4567,6 +5001,8 @@
       "model": "Classique La Musicale 7800",
       "reference": "7800BB/11/9YV",
       "product_code": "7800BB/11/9YV",
+      "metal": "18K white gold",
+      "case_size_mm": 48.1,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4588,6 +5024,8 @@
       "model": "Classique La Musicale 7800",
       "reference": "7800BR/AA/9YV 02",
       "product_code": "7800BR/AA/9YV 02",
+      "metal": "18K rose gold",
+      "case_size_mm": 48.1,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4609,6 +5047,8 @@
       "model": "Classique 8067",
       "reference": "8067BA/52/964",
       "product_code": "8067BA/52/964",
+      "metal": "18K yellow gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4630,6 +5070,8 @@
       "model": "Classique 8067",
       "reference": "8067BB/52/964",
       "product_code": "8067BB/52/964",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4651,6 +5093,8 @@
       "model": "Classique 8067",
       "reference": "8067BB/52/BC0",
       "product_code": "8067BB/52/BC0",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4672,6 +5116,8 @@
       "model": "Classique 8068",
       "reference": "8068BA/52/964 DD00",
       "product_code": "8068BA/52/964 DD00",
+      "metal": "18K yellow gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4693,6 +5139,8 @@
       "model": "Classique 8068",
       "reference": "8068BB/52/964 DD00",
       "product_code": "8068BB/52/964 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4714,6 +5162,8 @@
       "model": "Classique 8068",
       "reference": "8068BB/52/BC0 DD00",
       "product_code": "8068BB/52/BC0 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4735,6 +5185,8 @@
       "model": "Classique 8068",
       "reference": "8068BB/59/764 DD00",
       "product_code": "8068BB/59/764 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4756,6 +5208,8 @@
       "model": "Classique 8068",
       "reference": "8068BR/59/764 DD00",
       "product_code": "8068BR/59/764 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4777,6 +5231,8 @@
       "model": "Classique Phase de Lune 8788",
       "reference": "8788BB/12/986 DD00",
       "product_code": "8788BB/12/986 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4798,6 +5254,8 @@
       "model": "Classique Phase de Lune 8788",
       "reference": "8788BR/12/986 DD00",
       "product_code": "8788BR/12/986 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4819,6 +5277,8 @@
       "model": "Classique Phase de Lune 8788",
       "reference": "8788BR/29/986 DD00",
       "product_code": "8788BR/29/986 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4840,6 +5300,8 @@
       "model": "Héritage Phase de Lune 8860",
       "reference": "8860BB/11/386",
       "product_code": "8860BB/11/386",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 35",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4861,6 +5323,8 @@
       "model": "Héritage Phase de Lune 8860",
       "reference": "8860BR/11/386",
       "product_code": "8860BR/11/386",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 35",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4882,6 +5346,8 @@
       "model": "Héritage Phase de Lune 8861",
       "reference": "8861BB/11/386 D000",
       "product_code": "8861BB/11/386 D000",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 35",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4903,6 +5369,8 @@
       "model": "Héritage Phase de Lune 8861",
       "reference": "8861BB/15/986 D000",
       "product_code": "8861BB/15/986 D000",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 35",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4924,6 +5392,8 @@
       "model": "Héritage Phase de Lune 8861",
       "reference": "8861BR/11/386 D000",
       "product_code": "8861BR/11/386 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 35",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4945,6 +5415,8 @@
       "model": "Héritage Phase de Lune 8861",
       "reference": "8861BR/15/986 D000",
       "product_code": "8861BR/15/986 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 35",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4966,6 +5438,8 @@
       "model": "Reine de Naples Phase de Lune 8908",
       "reference": "8908BB/5T/J70 D0DD",
       "product_code": "8908BB/5T/J70 D0DD",
+      "metal": "18K white gold",
+      "case_size_mm": "29.1 x 37.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4987,6 +5461,8 @@
       "model": "Reine de Naples Phase de Lune 8908",
       "reference": "8908BR/5T/964 D00D 3L",
       "product_code": "8908BR/5T/964 D00D 3L",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5008,6 +5484,8 @@
       "model": "Reine de Naples Phase de Lune 8908",
       "reference": "8908BR/5T/J20 D000",
       "product_code": "8908BR/5T/J20 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5029,6 +5507,8 @@
       "model": "Reine de Naples Phase de Lune 8909",
       "reference": "8909BB/5D/J21 RRRR",
       "product_code": "8909BB/5D/J21 RRRR",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5050,6 +5530,8 @@
       "model": "Reine de Naples Phase de Lune 8909",
       "reference": "8909BB/VD/964 D00D 3L",
       "product_code": "8909BB/VD/964 D00D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5071,6 +5553,8 @@
       "model": "Reine de Naples Phase de Lune 8909",
       "reference": "8909BB/VD/J29 DDD0",
       "product_code": "8909BB/VD/J29 DDD0",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5092,6 +5576,8 @@
       "model": "Reine de Naples Phase de Lune 8909",
       "reference": "8909BB/VD/J29 DDDD",
       "product_code": "8909BB/VD/J29 DDDD",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5113,6 +5599,8 @@
       "model": "Reine de Naples Phase de Lune 8909",
       "reference": "8909BR/8T/J29 DDDR",
       "product_code": "8909BR/8T/J29 DDDR",
+      "metal": "18K rose gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5134,6 +5622,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BA/58/964 D00D 3L",
       "product_code": "8918BA/58/964 D00D 3L",
+      "metal": "18K yellow gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5155,6 +5645,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/28/964 D00D",
       "product_code": "8918BB/28/964 D00D",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5176,6 +5668,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/2N/764 D00D",
       "product_code": "8918BB/2N/764 D00D",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5197,6 +5691,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/58/964 D00D 3L",
       "product_code": "8918BB/58/964 D00D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5218,6 +5714,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/58/J20 D000",
       "product_code": "8918BB/58/J20 D000",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5239,6 +5737,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/58/J39 D00D",
       "product_code": "8918BB/58/J39 D00D",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 33.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5260,6 +5760,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/5D/964 D0",
       "product_code": "8918BB/5D/964 D0",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5281,6 +5783,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/5P/964 D00D 3L",
       "product_code": "8918BB/5P/964 D00D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5302,6 +5806,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BB/5R/964 R00R",
       "product_code": "8918BB/5R/964 R00R",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5323,6 +5829,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BR/2A/364 D0",
       "product_code": "8918BR/2A/364 D0",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5344,6 +5852,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BR/2C/364 D00D",
       "product_code": "8918BR/2C/364 D00D",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5365,6 +5875,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BR/58/964 D00D 3L",
       "product_code": "8918BR/58/964 D00D 3L",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5386,6 +5898,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BR/58/J20 D000",
       "product_code": "8918BR/58/J20 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5407,6 +5921,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BR/5T/964 D00D 3L",
       "product_code": "8918BR/5T/964 D00D 3L",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5428,6 +5944,8 @@
       "model": "Reine de Naples 8918",
       "reference": "8918BR/5T/J20 D000",
       "product_code": "8918BR/5T/J20 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5449,6 +5967,8 @@
       "model": "Reine de Naples 8925",
       "reference": "8925BH/0H/J40 D0",
       "product_code": "8925BH/0H/J40 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5470,6 +5990,8 @@
       "model": "Reine de Naples 8925",
       "reference": "8925BH/4N/J40 D0",
       "product_code": "8925BH/4N/J40 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5491,6 +6013,8 @@
       "model": "Reine de Naples 8925",
       "reference": "8925BH/5W/J40 D0",
       "product_code": "8925BH/5W/J40 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5512,6 +6036,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BA/51/944 DD0D 3L",
       "product_code": "8928BA/51/944 DD0D 3L",
+      "metal": "18K yellow gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5533,6 +6059,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BA/51/J20 DD00",
       "product_code": "8928BA/51/J20 DD00",
+      "metal": "18K yellow gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5554,6 +6082,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BA/51/J60 DD0D",
       "product_code": "8928BA/51/J60 DD0D",
+      "metal": "18K yellow gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5575,6 +6105,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BA/8D/J20 DD00",
       "product_code": "8928BA/8D/J20 DD00",
+      "metal": "18K yellow gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5596,6 +6128,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/51/944 DD0D 3L",
       "product_code": "8928BB/51/944 DD0D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5617,6 +6151,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/51/J20 DD00",
       "product_code": "8928BB/51/J20 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5638,6 +6174,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/5P/J20 DD00",
       "product_code": "8928BB/5P/J20 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5659,6 +6197,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/5W/944 DD0D 3L",
       "product_code": "8928BB/5W/944 DD0D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5680,6 +6220,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/5W/J20 DD00",
       "product_code": "8928BB/5W/J20 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5701,6 +6243,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/8D/944 DD0D 3L",
       "product_code": "8928BB/8D/944 DD0D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5722,6 +6266,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BB/8D/J20 DD00",
       "product_code": "8928BB/8D/J20 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5743,6 +6289,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BR/51/944 DD0D 3L",
       "product_code": "8928BR/51/944 DD0D 3L",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5764,6 +6312,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BR/51/J20 DD00",
       "product_code": "8928BR/51/J20 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5785,6 +6335,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BR/5W/944 DD0D 3L",
       "product_code": "8928BR/5W/944 DD0D 3L",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5806,6 +6358,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BR/5W/J20 DD00",
       "product_code": "8928BR/5W/J20 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5827,6 +6381,8 @@
       "model": "Reine de Naples 8928",
       "reference": "8928BR/8D/J20 DD00",
       "product_code": "8928BR/8D/J20 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": "25 x 33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5848,6 +6404,8 @@
       "model": "Reine de Naples 8938",
       "reference": "8938BB/8D/964 DD0D",
       "product_code": "8938BB/8D/964 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5869,6 +6427,8 @@
       "model": "Reine de Naples 8938",
       "reference": "8938BB/8D/J20 D0",
       "product_code": "8938BB/8D/J20 D0",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5890,6 +6450,8 @@
       "model": "Reine de Naples 8938",
       "reference": "8938BR/8D/964 DD0D",
       "product_code": "8938BR/8D/964 DD0D",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5911,6 +6473,8 @@
       "model": "Reine de Naples 8938",
       "reference": "8938BR/8D/J20 D0",
       "product_code": "8938BR/8D/J20 D0",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5932,6 +6496,8 @@
       "model": "Reine de Naples 8939",
       "reference": "8939BB/6D/964 DD0D 3L",
       "product_code": "8939BB/6D/964 DD0D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5953,6 +6519,8 @@
       "model": "Reine de Naples 8939",
       "reference": "8939BB/6D/J49 DD0D",
       "product_code": "8939BB/6D/J49 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5974,6 +6542,8 @@
       "model": "Reine de Naples 8939",
       "reference": "8939BB/6D/J61 DDDD",
       "product_code": "8939BB/6D/J61 DDDD",
+      "metal": "18K white gold",
+      "case_size_mm": "30.5 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5995,6 +6565,8 @@
       "model": "Reine de Naples 8965",
       "reference": "8965BR/5W/986 DD0D",
       "product_code": "8965BR/5W/986 DD0D",
+      "metal": "18K rose gold",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6016,6 +6588,8 @@
       "model": "Reine de Naples 8965",
       "reference": "8965BR/5W/J53 DDD0",
       "product_code": "8965BR/5W/J53 DDD0",
+      "metal": "18K rose gold",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6037,6 +6611,8 @@
       "model": "Reine de Naples 8967",
       "reference": "8967ST/58/986 3L",
       "product_code": "8967ST/58/986 3L",
+      "metal": "Steel",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6058,6 +6634,8 @@
       "model": "Reine de Naples 8967",
       "reference": "8967ST/58/J50",
       "product_code": "8967ST/58/J50",
+      "metal": "Steel",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6079,6 +6657,8 @@
       "model": "Reine de Naples 8967",
       "reference": "8967ST/G1/986",
       "product_code": "8967ST/G1/986",
+      "metal": "Steel",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6100,6 +6680,8 @@
       "model": "Reine de Naples 8967",
       "reference": "8967ST/G1/J50",
       "product_code": "8967ST/G1/J50",
+      "metal": "Steel",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6121,6 +6703,8 @@
       "model": "Reine de Naples 8968",
       "reference": "8968BR/11/986 0D00",
       "product_code": "8968BR/11/986 0D00",
+      "metal": "18K rose gold",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6142,6 +6726,8 @@
       "model": "Reine de Naples 8968",
       "reference": "8968BR/11/J50 0D00",
       "product_code": "8968BR/11/J50 0D00",
+      "metal": "18K rose gold",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6163,6 +6749,8 @@
       "model": "Reine de Naples 8968",
       "reference": "8968BR/X1/986 0D00",
       "product_code": "8968BR/X1/986 0D00",
+      "metal": "18K rose gold",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6184,6 +6772,8 @@
       "model": "Reine de Naples 8968",
       "reference": "8968BR/X1/J50 0D00",
       "product_code": "8968BR/X1/J50 0D00",
+      "metal": "18K rose gold",
+      "case_size_mm": "35 x 43",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6205,6 +6795,8 @@
       "model": "Reine de Naples Sonnerie 8978",
       "reference": "8978BB/58/974 D00D 3L",
       "product_code": "8978BB/58/974 D00D 3L",
+      "metal": "18K white gold",
+      "case_size_mm": "31.1 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6226,6 +6818,8 @@
       "model": "Reine de Naples Jour/Nuit 8998",
       "reference": "8998BB/11/974 D00D",
       "product_code": "8998BB/11/974 D00D",
+      "metal": "18K white gold",
+      "case_size_mm": "32 x 40.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6247,6 +6841,8 @@
       "model": "Reine de Naples Jour/Nuit 8998",
       "reference": "8998BR/11/974 D00D",
       "product_code": "8998BR/11/974 D00D",
+      "metal": "18K rose gold",
+      "case_size_mm": "32 x 40.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6268,6 +6864,8 @@
       "model": "Reine de Naples Jour/Nuit 8999",
       "reference": "8999BB/8D/974 DD0D",
       "product_code": "8999BB/8D/974 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": "34 x 42.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6289,6 +6887,8 @@
       "model": "Classique 9067",
       "reference": "9067BB/12/976",
       "product_code": "9067BB/12/976",
+      "metal": "18K white gold",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6310,6 +6910,8 @@
       "model": "Classique 9067",
       "reference": "9067BR/12/976",
       "product_code": "9067BR/12/976",
+      "metal": "18K rose gold",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6331,6 +6933,8 @@
       "model": "Classique 9068",
       "reference": "9068BB/12/976 DD00",
       "product_code": "9068BB/12/976 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6352,6 +6956,8 @@
       "model": "Classique 9068",
       "reference": "9068BB/52/976 DD00",
       "product_code": "9068BB/52/976 DD00",
+      "metal": "18K white gold",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6373,6 +6979,8 @@
       "model": "Classique 9068",
       "reference": "9068BR/12/976 DD00",
       "product_code": "9068BR/12/976 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6394,6 +7002,8 @@
       "model": "Classique 9068",
       "reference": "9068BR/52/976 DD00",
       "product_code": "9068BR/52/976 DD00",
+      "metal": "18K rose gold",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6415,6 +7025,8 @@
       "model": "Classique Phase de Lune 9087",
       "reference": "9087BB/29/964",
       "product_code": "9087BB/29/964",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6436,6 +7048,8 @@
       "model": "Classique Phase de Lune 9087",
       "reference": "9087BB/52/964",
       "product_code": "9087BB/52/964",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6457,6 +7071,8 @@
       "model": "Classique Phase de Lune 9087",
       "reference": "9087BR/29/964",
       "product_code": "9087BR/29/964",
+      "metal": "18K rose gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6478,6 +7094,8 @@
       "model": "Classique Phase de Lune 9087",
       "reference": "9087BR/52/964",
       "product_code": "9087BR/52/964",
+      "metal": "18K rose gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6499,6 +7117,8 @@
       "model": "Classique Phase de Lune 9088",
       "reference": "9088BB/29/964 DD0D",
       "product_code": "9088BB/29/964 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6520,6 +7140,8 @@
       "model": "Classique Phase de Lune 9088",
       "reference": "9088BB/52/964 DD0D",
       "product_code": "9088BB/52/964 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6541,6 +7163,8 @@
       "model": "Classique Phase de Lune 9088",
       "reference": "9088BR/29/964 DD0D",
       "product_code": "9088BR/29/964 DD0D",
+      "metal": "18K rose gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6562,6 +7186,8 @@
       "model": "Classique Phase de Lune 9088",
       "reference": "9088BR/52/964 DD0D",
       "product_code": "9088BR/52/964 DD0D",
+      "metal": "18K rose gold",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6583,6 +7209,8 @@
       "model": "Marine Haute Joaillerie 9509 Poseidonia",
       "reference": "9509BB/5E/984 ED0E",
       "product_code": "9509BB/5E/984 ED0E",
+      "metal": "18K white gold",
+      "case_size_mm": 35.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6604,6 +7232,8 @@
       "model": "Marine Haute Joaillerie 9509 Poseidonia",
       "reference": "9509BB/5R/984 RD0R",
       "product_code": "9509BB/5R/984 RD0R",
+      "metal": "18K white gold",
+      "case_size_mm": 35.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6625,6 +7255,8 @@
       "model": "Marine Haute Joaillerie 9509 Poseidonia",
       "reference": "9509BB/5S/984 SD0S",
       "product_code": "9509BB/5S/984 SD0S",
+      "metal": "18K white gold",
+      "case_size_mm": 35.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6646,6 +7278,8 @@
       "model": "Marine Haute Joaillerie 9509 Poseidonia",
       "reference": "9509BB/TD/984 DD0D",
       "product_code": "9509BB/TD/984 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": 35.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6667,6 +7301,8 @@
       "model": "Marine 9517",
       "reference": "9517ST/5W/584",
       "product_code": "9517ST/5W/584",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6688,6 +7324,8 @@
       "model": "Marine 9517",
       "reference": "9517ST/5W/984",
       "product_code": "9517ST/5W/984",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6709,6 +7347,8 @@
       "model": "Marine 9517",
       "reference": "9517ST/E2/584",
       "product_code": "9517ST/E2/584",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6730,6 +7370,8 @@
       "model": "Marine 9517",
       "reference": "9517ST/E2/984",
       "product_code": "9517ST/E2/984",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6751,6 +7393,8 @@
       "model": "Marine 9518",
       "reference": "9518BB/V2/584 D000",
       "product_code": "9518BB/V2/584 D000",
+      "metal": "18K white gold",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6772,6 +7416,8 @@
       "model": "Marine 9518",
       "reference": "9518BB/V2/984 D000",
       "product_code": "9518BB/V2/984 D000",
+      "metal": "18K white gold",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6793,6 +7439,8 @@
       "model": "Marine 9518",
       "reference": "9518BR/52/584 D000",
       "product_code": "9518BR/52/584 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6814,6 +7462,8 @@
       "model": "Marine 9518",
       "reference": "9518BR/52/984 D000",
       "product_code": "9518BR/52/984 D000",
+      "metal": "18K rose gold",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6835,6 +7485,8 @@
       "model": "Marine 9518",
       "reference": "9518ST/1D/S80 D0 01",
       "product_code": "9518ST/1D/S80 D0 01",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6856,6 +7508,8 @@
       "model": "Marine 9518",
       "reference": "9518ST/5W/584 D000",
       "product_code": "9518ST/5W/584 D000",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6877,6 +7531,8 @@
       "model": "Marine 9518",
       "reference": "9518ST/E2/584 D000",
       "product_code": "9518ST/E2/584 D000",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6898,6 +7554,8 @@
       "model": "Marine 9518",
       "reference": "9518ST/E2/984 D000",
       "product_code": "9518ST/E2/984 D000",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6919,6 +7577,8 @@
       "model": "Marine 9518",
       "reference": "9518ST/YD/S80 D0 01",
       "product_code": "9518ST/YD/S80 D0 01",
+      "metal": "Steel",
+      "case_size_mm": 33.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6940,6 +7600,8 @@
       "model": "Reine de Naples 9807",
       "reference": "9807ST/5W/922",
       "product_code": "9807ST/5W/922",
+      "metal": "Steel",
+      "case_size_mm": "26.7 x 32.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6961,6 +7623,8 @@
       "model": "Reine de Naples 9807",
       "reference": "9807ST/5W/J50",
       "product_code": "9807ST/5W/J50",
+      "metal": "Steel",
+      "case_size_mm": "26.7 x 32.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6982,6 +7646,8 @@
       "model": "Reine de Naples 9808",
       "reference": "9808BR/5T/922 0D00",
       "product_code": "9808BR/5T/922 0D00",
+      "metal": "18K rose gold",
+      "case_size_mm": "26.7 x 32.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7003,6 +7669,8 @@
       "model": "Reine de Naples 9808",
       "reference": "9808BR/5T/J50 0D00",
       "product_code": "9808BR/5T/J50 0D00",
+      "metal": "18K rose gold",
+      "case_size_mm": "26.7 x 32.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7024,6 +7692,8 @@
       "model": "Reine de Naples 9818",
       "reference": "9818BB/5V/922 DD0D",
       "product_code": "9818BB/5V/922 DD0D",
+      "metal": "18K white gold",
+      "case_size_mm": "26.7 x 32.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7045,6 +7715,8 @@
       "model": "Reine de Naples 9915",
       "reference": "9915BB/58/964 D0",
       "product_code": "9915BB/58/964 D0",
+      "metal": "18K white gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7066,6 +7738,8 @@
       "model": "Reine de Naples 9915",
       "reference": "9915BR/58/964 D0",
       "product_code": "9915BR/58/964 D0",
+      "metal": "18K rose gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7087,6 +7761,8 @@
       "model": "Reine de Naples Phase de Lune 9935",
       "reference": "9935BH/4Y/964 D0",
       "product_code": "9935BH/4Y/964 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7108,6 +7784,8 @@
       "model": "Reine de Naples Phase de Lune 9935",
       "reference": "9935BH/4Y/J40 D0",
       "product_code": "9935BH/4Y/J40 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7129,6 +7807,8 @@
       "model": "Reine de Naples Phase de Lune 9935",
       "reference": "9935BH/5W/964 D0",
       "product_code": "9935BH/5W/964 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7150,6 +7830,8 @@
       "model": "Reine de Naples Phase de Lune 9935",
       "reference": "9935BH/5W/J40 D0",
       "product_code": "9935BH/5W/J40 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7171,6 +7853,8 @@
       "model": "Reine de Naples Phase de Lune 9935",
       "reference": "9935BH/8D/J41 D0",
       "product_code": "9935BH/8D/J41 D0",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "28.5 x 36.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7192,6 +7876,8 @@
       "model": "Breguet Expérimentale 1",
       "reference": "E001BH/S9/5ZV",
       "product_code": "E001BH/S9/5ZV",
+      "metal": "18K Breguet gold",
+      "case_size_mm": 43.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7255,6 +7941,8 @@
       "model": "Reine de Naples Crazy Flower",
       "reference": "GJE25BH20.8985DB",
       "product_code": "GJE25BH20.8985DB",
+      "metal": "18K Breguet gold",
+      "case_size_mm": "24.5 x 32.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

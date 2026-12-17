@@ -10,6 +10,7 @@
       "model": "Altitude 39 Date, Black Dial, Steel Bracelet",
       "reference": "ALT39-DT-SS-BK-B",
       "product_code": "ALT39-DT-SS-BK-B",
+      "metal": "Satin & polished 904L Stainless Steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -32,6 +33,7 @@
       "model": "Altitude 39 Date, Black Dial, Leather Strap",
       "reference": "ALT39-DT-SS-BK-L-S",
       "product_code": "ALT39-DT-SS-BK-L-S",
+      "metal": "Satin & polished 904L Stainless Steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -51,9 +53,10 @@
       "id": "bremont-alt39-dt-ss-bl-b",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude 39mm Blue Dial Bracelet Watch 904L Steel | Bremont",
+      "model": "Altitude 39mm Blue Dial Bracelet",
       "reference": "ALT39-DT-SS-BL-B",
       "product_code": "ALT39-DT-SS-BL-B",
+      "metal": "904L Stainless Steel Trip-Tick case construction with Brushed DLC Black barrel.",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -73,9 +76,10 @@
       "id": "bremont-alt39-dt-ss-bl-l-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude 39mm Blue Dial Leather Strap | Bremont",
+      "model": "Altitude 39mm Blue Dial Leather Strap",
       "reference": "ALT39-DT-SS-BL-L-S",
       "product_code": "ALT39-DT-SS-BL-L-S",
+      "metal": "Satin & polished 904L Stainless Steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -98,6 +102,7 @@
       "model": "Altitude 39 Date, Silver Dial, Steel Bracelet",
       "reference": "ALT39-DT-SS-SI-B",
       "product_code": "ALT39-DT-SS-SI-B",
+      "metal": "Satin & polished 904L Stainless Steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -120,6 +125,7 @@
       "model": "Altitude 39 Date, Silver Dial, Leather Strap",
       "reference": "ALT39-DT-SS-SI-L-S",
       "product_code": "ALT39-DT-SS-SI-L-S",
+      "metal": "Satin & polished 904L Stainless Steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -142,6 +148,7 @@
       "model": "Altitude Chronograph GMT, Black Dial, Steel Bracelet",
       "reference": "ALT42-CHR-G-SS-BK-B",
       "product_code": "ALT42-CHR-G-SS-BK-B",
+      "metal": "Satin & polished 904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -164,6 +171,7 @@
       "model": "Altitude Chronograph GMT, Black Dial, Leather Strap",
       "reference": "ALT42-CHR-G-SS-BK-L-S",
       "product_code": "ALT42-CHR-G-SS-BK-L-S",
+      "metal": "Satin & polished 904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -186,6 +194,7 @@
       "model": "Altitude Chronograph GMT, Black Dial, NATO Strap",
       "reference": "ALT42-CHR-G-SS-BK-N-S",
       "product_code": "ALT42-CHR-G-SS-BK-N-S",
+      "metal": "Satin & polished 904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -205,9 +214,10 @@
       "id": "bremont-alt42-chr-g-ss-bl-b",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude 42mm Chronograph GMT Blue Dial Bracelet | Bremont",
+      "model": "Altitude 42mm Chronograph GMT Blue Dial Bracelet",
       "reference": "ALT42-CHR-G-SS-BL-B",
       "product_code": "ALT42-CHR-G-SS-BL-B",
+      "metal": "904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -227,9 +237,10 @@
       "id": "bremont-alt42-chr-g-ss-bl-l-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude 42mm Chronograph GMT Blue Dial Leather Strap | Bremont",
+      "model": "Altitude 42mm Chronograph GMT Blue Dial Leather Strap",
       "reference": "ALT42-CHR-G-SS-BL-L-S",
       "product_code": "ALT42-CHR-G-SS-BL-L-S",
+      "metal": "904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -249,9 +260,10 @@
       "id": "bremont-alt42-chr-g-ss-bl-n-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude 42mm Chronograph GMT Blue Dial Nato Strap | Bremont",
+      "model": "Altitude 42mm Chronograph GMT Blue Dial Nato Strap",
       "reference": "ALT42-CHR-G-SS-BL-N-S",
       "product_code": "ALT42-CHR-G-SS-BL-N-S",
+      "metal": "904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -274,6 +286,7 @@
       "model": "Altitude Chronograph GMT, Silver Dial, Steel Bracelet",
       "reference": "ALT42-CHR-G-SS-SI-B",
       "product_code": "ALT42-CHR-G-SS-SI-B",
+      "metal": "Satin & polished 904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -296,6 +309,7 @@
       "model": "Altitude Chronograph GMT, Silver Dial, Leather Strap",
       "reference": "ALT42-CHR-G-SS-SI-L-S",
       "product_code": "ALT42-CHR-G-SS-SI-L-S",
+      "metal": "Satin & polished 904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -318,6 +332,7 @@
       "model": "Altitude Chronograph GMT, Silver Dial, NATO Strap",
       "reference": "ALT42-CHR-G-SS-SI-N-S",
       "product_code": "ALT42-CHR-G-SS-SI-N-S",
+      "metal": "Satin & polished 904L stainless steel Trip-Tick case construction with Brushed Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -337,9 +352,10 @@
       "id": "bremont-alt42-chr-v-ti-sm-l-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude Chronograph Pulsograph Valjoux 23 | Bremont",
+      "model": "Altitude Chronograph Pulsograph Valjoux 23",
       "reference": "ALT42-CHR-V-TI-SM-L-S",
       "product_code": "ALT42-CHR-V-TI-SM-L-S",
+      "metal": "Titanium Trip-Trick case construction with Brushed titanium barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -362,6 +378,7 @@
       "model": "Altitude MB Meteor, Black Dial, Titanium Bracelet",
       "reference": "ALT42-MT-TI-BKBK-B",
       "product_code": "ALT42-MT-TI-BKBK-B",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -384,6 +401,7 @@
       "model": "Altitude MB Meteor, Black Dial, Leather Strap",
       "reference": "ALT42-MT-TI-BKBK-L-S",
       "product_code": "ALT42-MT-TI-BKBK-L-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -406,6 +424,7 @@
       "model": "Altitude MB Meteor, Black Dial, NATO Strap",
       "reference": "ALT42-MT-TI-BKBK-N-S",
       "product_code": "ALT42-MT-TI-BKBK-N-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -428,6 +447,7 @@
       "model": "Altitude MB Meteor Orange, Black Dial, Orange Barrel, Titanium Bracelet",
       "reference": "ALT42-MT-TI-BKOR-B",
       "product_code": "ALT42-MT-TI-BKOR-B",
+      "metal": "Titanium Trip-Tick case construction with knurled Orange CERAKOTE® barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -450,6 +470,7 @@
       "model": "Altitude MB Meteor Orange, Black Dial, Orange Barrel, Leather Strap",
       "reference": "ALT42-MT-TI-BKOR-L-S",
       "product_code": "ALT42-MT-TI-BKOR-L-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -472,6 +493,7 @@
       "model": "Altitude MB Meteor Orange, Black Dial, Orange Barrel, NATO Fabric Strap",
       "reference": "ALT42-MT-TI-BKOR-N-S",
       "product_code": "ALT42-MT-TI-BKOR-N-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Black DLC barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -491,9 +513,10 @@
       "id": "bremont-alt42-mt-ti-blbl-b",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude MB Meteor Blue Dial Blue Barrel Bracelet | Bremont",
+      "model": "Altitude MB Meteor Blue Dial Blue Barrel Bracelet",
       "reference": "ALT42-MT-TI-BLBL-B",
       "product_code": "ALT42-MT-TI-BLBL-B",
+      "metal": "Titanium Trip-Tick case construction with knurled Blue PVD barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -513,9 +536,10 @@
       "id": "bremont-alt42-mt-ti-blbl-l-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude MB Meteor Blue Dial Blue Barrel Leather Strap | Bremont",
+      "model": "Altitude MB Meteor Blue Dial Blue Barrel Leather Strap",
       "reference": "ALT42-MT-TI-BLBL-L-S",
       "product_code": "ALT42-MT-TI-BLBL-L-S",
+      "metal": "Titanium Trip-Tick case construction with knurled Blue PVD barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -535,9 +559,10 @@
       "id": "bremont-alt42-mt-ti-blbl-n-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude MB Meteor Blue Dial Blue Barrel Nato Strap | Bremont",
+      "model": "Altitude MB Meteor Blue Dial Blue Barrel Nato Strap",
       "reference": "ALT42-MT-TI-BLBL-N-S",
       "product_code": "ALT42-MT-TI-BLBL-N-S",
+      "metal": "Titanium Trip-Tick case construction with knurled Blue PVD barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -560,6 +585,7 @@
       "model": "Altitude MB Meteor Orange, Silver Dial, Orange Barrel, Titanium Bracelet",
       "reference": "ALT42-MT-TI-SIOR-B",
       "product_code": "ALT42-MT-TI-SIOR-B",
+      "metal": "Titanium Trip-Tick case construction with knurled Orange CERAKOTE® barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -582,6 +608,7 @@
       "model": "Altitude MB Meteor Orange, Silver Dial, Orange Barrel, Leather Strap",
       "reference": "ALT42-MT-TI-SIOR-L-S",
       "product_code": "ALT42-MT-TI-SIOR-L-S",
+      "metal": "Titanium Trip-Tick case construction with knurled Orange CERAKOTE® barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -604,6 +631,7 @@
       "model": "Altitude MB Meteor, Silver Dial, Orange Barrel, NATO Fabric Strap",
       "reference": "ALT42-MT-TI-SIOR-N-S",
       "product_code": "ALT42-MT-TI-SIOR-N-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Titanium barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -626,6 +654,7 @@
       "model": "Altitude MB Meteor, Silver Dial, Titanium Bracelet",
       "reference": "ALT42-MT-TI-SITI-B",
       "product_code": "ALT42-MT-TI-SITI-B",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Titanium barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -648,6 +677,7 @@
       "model": "Altitude MB Meteor, Silver Dial, Leather Strap",
       "reference": "ALT42-MT-TI-SITI-L-S",
       "product_code": "ALT42-MT-TI-SITI-L-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Titanium barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -670,6 +700,7 @@
       "model": "Altitude MB Meteor, Silver Dial, NATO Strap",
       "reference": "ALT42-MT-TI-SITI-N-S",
       "product_code": "ALT42-MT-TI-SITI-N-S",
+      "metal": "Satin & polished titanium Trip-Tick case construction with knurled Titanium barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -689,9 +720,10 @@
       "id": "bremont-alt42-mt-z-ti-blbl-b",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude MB Meteor Time Zones Bracelet | Titanium GMT Watch | Bremont",
+      "model": "Altitude MB Meteor Time Zones Blue Dial Bracelet",
       "reference": "ALT42-MT-Z-TI-BLBL-B",
       "product_code": "ALT42-MT-Z-TI-BLBL-B",
+      "metal": "Titanium Trip-Tick case construction with knurled Blue PVD barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -711,9 +743,10 @@
       "id": "bremont-alt42-mt-z-ti-blbl-l-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude MB Meteor Time Zones Leather Strap | Bremont",
+      "model": "Altitude MB Meteor Time Zones Blue Dial Leather Strap",
       "reference": "ALT42-MT-Z-TI-BLBL-L-S",
       "product_code": "ALT42-MT-Z-TI-BLBL-L-S",
+      "metal": "Titanium Trip-Tick case construction with knurled Blue PVD barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -733,9 +766,10 @@
       "id": "bremont-alt42-mt-z-ti-blbl-n-s",
       "maker": "Bremont",
       "collection": "Altitude",
-      "model": "Altitude MB Meteor Time Zones Nato Strap | Bremont",
+      "model": "Altitude MB Meteor Time Zones Blue Dial Nato Strap",
       "reference": "ALT42-MT-Z-TI-BLBL-N-S",
       "product_code": "ALT42-MT-Z-TI-BLBL-N-S",
+      "metal": "Titanium Trip-Tick case construction with knurled Blue PVD barrel.",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -758,6 +792,7 @@
       "model": "Altitude Perpetual Calendar GMT, Titanium Bracelet & Leather Strap",
       "reference": "ALT42-PER-TI-BL-B",
       "product_code": "ALT42-PER-TI-BL-B",
+      "metal": "Satin and polished two-piece titanium case",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -780,6 +815,7 @@
       "model": "Altitude Skeletonised Perpetual Calendar GMT, Titanium Bracelet & Leather Strap",
       "reference": "ALT42-PER-TI-BLSKL-B",
       "product_code": "ALT42-PER-TI-BLSKL-B",
+      "metal": "Satin and polished two-piece titanium case",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -802,6 +838,7 @@
       "model": "Supermarine 300M Date, Bi-Colour, Leather Strap",
       "reference": "SM40-DT-BI-BR-L-S",
       "product_code": "SM40-DT-BI-BR-L-S",
+      "metal": "Case construction made from 904L stainless steel and rose gold",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -821,9 +858,10 @@
       "id": "bremont-sm40-dt-ss-bk-b",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine 300M Date | Black Dial | Bracelet",
+      "model": "Supermarine 300M Date",
       "reference": "SM40-DT-SS-BK-B",
       "product_code": "SM40-DT-SS-BK-B",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -843,9 +881,10 @@
       "id": "bremont-sm40-dt-ss-bk-l-s",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine 300M Date | Black Dial | Leather Strap",
+      "model": "Supermarine 300M Date",
       "reference": "SM40-DT-SS-BK-L-S",
       "product_code": "SM40-DT-SS-BK-L-S",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -865,9 +904,10 @@
       "id": "bremont-sm40-dt-ss-bk-r-s",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine 300M Date | Black Dial | Rubber Strap",
+      "model": "Supermarine 300M Date",
       "reference": "SM40-DT-SS-BK-R-S",
       "product_code": "SM40-DT-SS-BK-R-S",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -890,6 +930,7 @@
       "model": "Supermarine 300M GMT, 'Glacier' Blue, Bracelet",
       "reference": "SM40-GMT-SS-BLBK-B",
       "product_code": "SM40-GMT-SS-BLBK-B",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -912,6 +953,7 @@
       "model": "Supermarine 300M GMT, 'Glacier' Blue, Rubber Strap",
       "reference": "SM40-GMT-SS-BLBK-R-S",
       "product_code": "SM40-GMT-SS-BLBK-R-S",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -934,6 +976,7 @@
       "model": "Supermarine 300M GMT, 'Tundra' Green, Bracelet",
       "reference": "SM40-GMT-SS-GNBK-B",
       "product_code": "SM40-GMT-SS-GNBK-B",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -956,6 +999,7 @@
       "model": "Supermarine 300M GMT, 'Tundra' Green, Rubber Strap",
       "reference": "SM40-GMT-SS-GNBK-R-S",
       "product_code": "SM40-GMT-SS-GNBK-R-S",
+      "metal": "Case construction made from 904L stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -978,6 +1022,7 @@
       "model": "Supermarine Full Ceramic Tactical Black, NATO Strap",
       "reference": "SM43-DT-BKCER-BK-N-S",
       "product_code": "SM43-DT-BKCER-BK-N-S",
+      "metal": "Black ceramic and titanium case construction, black ceramic bezel insert inside a knurled detail PVD treated titanium bezel, automatic helium escape valve and crown protector. Screw down PVD treated titanium crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1000,6 +1045,7 @@
       "model": "Supermarine Full Ceramic Tactical Black, Rubber Strap",
       "reference": "SM43-DT-BKCER-BK-R-S",
       "product_code": "SM43-DT-BKCER-BK-R-S",
+      "metal": "Black ceramic and titanium case construction, black ceramic bezel insert inside a knurled detail PVD treated titanium bezel, automatic helium escape valve and crown protector. Screw down PVD treated titanium crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1019,9 +1065,10 @@
       "id": "bremont-sm43-dt-bkcer-wh-n-s",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine Full Ceramic Polar White | NATO Strap",
+      "model": "Supermarine Full Ceramic, Polar White",
       "reference": "SM43-DT-BKCER-WH-N-S",
       "product_code": "SM43-DT-BKCER-WH-N-S",
+      "metal": "Ceramic and Titanium case construction, Black ceramic Bezel insert inside a Titanium uni-directional bezel, helium escape valve, Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1041,9 +1088,10 @@
       "id": "bremont-sm43-dt-bkcer-wh-r-s",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine Full Ceramic Polar White | Rubber Strap",
+      "model": "Supermarine Full Ceramic, Polar White",
       "reference": "SM43-DT-BKCER-WH-R-S",
       "product_code": "SM43-DT-BKCER-WH-R-S",
+      "metal": "Ceramic and Titanium case construction, Black ceramic Bezel insert inside a Titanium uni-directional bezel, helium escape valve, Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1066,6 +1114,8 @@
       "model": "Supermarine Full Ceramic Deep Blue Leather Strap",
       "reference": "SM43-DT-BLCER-BK-L-S",
       "product_code": "SM43-DT-BLCER-BK-L-S",
+      "metal": "Blue Ceramic and Titanium case construction",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1087,6 +1137,8 @@
       "model": "Supermarine Full Ceramic Deep Blue Nato Strap",
       "reference": "SM43-DT-BLCER-BK-N-S",
       "product_code": "SM43-DT-BLCER-BK-N-S",
+      "metal": "Blue Ceramic and Titanium case construction",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1108,6 +1160,8 @@
       "model": "Supermarine Full Ceramic Deep Blue Rubber Strap",
       "reference": "SM43-DT-BLCER-BK-R-S",
       "product_code": "SM43-DT-BLCER-BK-R-S",
+      "metal": "Blue Ceramic and Titanium case construction",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1129,6 +1183,7 @@
       "model": "Supermarine 500m, 904L Steel Bracelet",
       "reference": "SM43-DT-SS-BK-B",
       "product_code": "SM43-DT-SS-BK-B",
+      "metal": "904L stainless steel case construction, black ceramic bezel insert inside a knurled detail 904L stainless steel bezel, automatic helium escape valve and crown protector. Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1151,6 +1206,7 @@
       "model": "Supermarine 500m, NATO Strap",
       "reference": "SM43-DT-SS-BK-N-S",
       "product_code": "SM43-DT-SS-BK-N-S",
+      "metal": "904L stainless steel case construction, black ceramic bezel insert inside a knurled detail 904L stainless steel bezel, automatic helium escape valve and crown protector. Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1173,6 +1229,7 @@
       "model": "Supermarine 500m, Black Rubber Strap",
       "reference": "SM43-DT-SS-BK-R-S",
       "product_code": "SM43-DT-SS-BK-R-S",
+      "metal": "904L stainless steel case construction, black ceramic bezel insert inside a knurled detail 904L stainless steel bezel, automatic helium escape valve and crown protector. Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1195,6 +1252,8 @@
       "model": "Supermarine 500m, Caribbean Exclusive",
       "reference": "SM43-DT-SS-TR-TQ-B",
       "product_code": "SM43-DT-SS-TR-TQ-B",
+      "metal": "Stainless steel 904L case construction.",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1213,9 +1272,10 @@
       "id": "bremont-sm43-dt-ss-wh-b",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine 500m | Men's Diving Watch | White Dial | 904L Stainless Steel",
+      "model": "Supermarine 500m, Polar White",
       "reference": "SM43-DT-SS-WH-B",
       "product_code": "SM43-DT-SS-WH-B",
+      "metal": "904L stainless steel case construction, white ceramic bezel insert inside a knurled detail 904L stainless steel bezel, automatic helium escape valve and crown protector. Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1235,9 +1295,10 @@
       "id": "bremont-sm43-dt-ss-wh-n-s",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine 500m | Men's Diving Watch | White Dial | NATO Fabric Strap",
+      "model": "Supermarine 500m, Polar White",
       "reference": "SM43-DT-SS-WH-N-S",
       "product_code": "SM43-DT-SS-WH-N-S",
+      "metal": "904L stainless steel case construction, white ceramic bezel insert inside a knurled detail 904L stainless steel bezel, automatic helium escape valve and crown protector. Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1257,9 +1318,10 @@
       "id": "bremont-sm43-dt-ss-wh-r-s",
       "maker": "Bremont",
       "collection": "Supermarine",
-      "model": "Supermarine 500m | Men's Diving Watch | White Dial | Rubber Strap",
+      "model": "Supermarine 500m, Polar White",
       "reference": "SM43-DT-SS-WH-R-S",
       "product_code": "SM43-DT-SS-WH-R-S",
+      "metal": "904L stainless steel case construction, white ceramic bezel insert inside a knurled detail 904L stainless steel bezel, automatic helium escape valve and crown protector. Screw down crown.",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1282,6 +1344,7 @@
       "model": "Terra Nova Jumping Hour 35mm Frosted",
       "reference": "TN35-JH-FS-CC-L-S",
       "product_code": "TN35-JH-FS-CC-L-S",
+      "metal": "Frosted and polished two-piece 904L Stainless Steel steel case",
       "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
@@ -1304,6 +1367,7 @@
       "model": "Terra Nova Jumping Hour 35mm Frosted Pink",
       "reference": "TN35-JH-FS-PK-L-S",
       "product_code": "TN35-JH-FS-PK-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
@@ -1326,6 +1390,7 @@
       "model": "Terra Nova Jumping Hour Burgundy 35mm Steel Bracelet",
       "reference": "TN35-JH-SS-BG-B",
       "product_code": "TN35-JH-SS-BG-B",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
@@ -1348,6 +1413,7 @@
       "model": "Terra Nova 35mm Jumping Hour Burgundy Leather Strap",
       "reference": "TN35-JH-SS-BG-L-S",
       "product_code": "TN35-JH-SS-BG-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
@@ -1370,6 +1436,7 @@
       "model": "Terra Nova Jumping Hour 35mm Steel Bracelet",
       "reference": "TN35-JH-SS-CC-B",
       "product_code": "TN35-JH-SS-CC-B",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
@@ -1392,6 +1459,7 @@
       "model": "Terra Nova Jumping Hour 35mm Leather Strap",
       "reference": "TN35-JH-SS-CC-L-S",
       "product_code": "TN35-JH-SS-CC-L-S",
+      "metal": "Satin and polished two-piece Stainless Steel 904L case",
       "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
@@ -1414,6 +1482,7 @@
       "model": "Terra Nova 38 Jumping Hour, Stealth Black DLC, Bracelet",
       "reference": "TN38-JH-DLC-CC-B",
       "product_code": "TN38-JH-DLC-CC-B",
+      "metal": "DLC coated satin and polished two-piece Stainless Steel 904L case",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1436,6 +1505,7 @@
       "model": "Terra Nova 38 Jumping Hour, Stealth Black DLC, Black Leather Bund Strap",
       "reference": "TN38-JH-DLC-CC-L-S",
       "product_code": "TN38-JH-DLC-CC-L-S",
+      "metal": "DLC coated satin and polished two-piece Stainless Steel 904L case",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1458,6 +1528,7 @@
       "model": "Terra Nova Jumping Hour Steel, Bracelet",
       "reference": "TN38-JH-SS-CC-B",
       "product_code": "TN38-JH-SS-CC-B",
+      "metal": "Satin and polished two-piece 904L stainless steel case",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1480,6 +1551,7 @@
       "model": "Terra Nova Jumping Hour Steel, Leather Strap",
       "reference": "TN38-JH-SS-CC-L-S",
       "product_code": "TN38-JH-SS-CC-L-S",
+      "metal": "Satin and polished two-piece 904L stainless steel case",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1502,6 +1574,7 @@
       "model": "Terra Nova 40.5 Date Bronze, Bracelet",
       "reference": "TN40-DT-BZ-GN-B",
       "product_code": "TN40-DT-BZ-GN-B",
+      "metal": "Satin and polished two-piece Cupro-Aluminium bronze case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1524,6 +1597,7 @@
       "model": "Terra Nova 40.5 Date Bronze, Leather Strap",
       "reference": "TN40-DT-BZ-GN-L-S",
       "product_code": "TN40-DT-BZ-GN-L-S",
+      "metal": "Satin and polished two-piece Cupro-Aluminium bronze case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1546,6 +1620,7 @@
       "model": "Terra Nova 40.5 Date Bronze, NATO Strap",
       "reference": "TN40-DT-BZ-GN-N-S",
       "product_code": "TN40-DT-BZ-GN-N-S",
+      "metal": "Satin and polished two-piece Cupro-Aluminium bronze case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1565,9 +1640,10 @@
       "id": "bremont-tn40-dt-ss-bk-l-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5 Date | Black Dial | Leather Strap",
+      "model": "Terra Nova 40.5 Date",
       "reference": "TN40-DT-SS-BK-L-S",
       "product_code": "TN40-DT-SS-BK-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1587,9 +1663,10 @@
       "id": "bremont-tn40-dt-ss-bk-n-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5 Date | Black Dial | NATO Strap",
+      "model": "Terra Nova 40.5 Date",
       "reference": "TN40-DT-SS-BK-N-S",
       "product_code": "TN40-DT-SS-BK-N-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1609,9 +1686,10 @@
       "id": "bremont-tn40-dt-ss-br-b",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5 Date 'Caramel' | Bracelet",
+      "model": "Terra Nova 40.5 Date 'Caramel'",
       "reference": "TN40-DT-SS-BR-B",
       "product_code": "TN40-DT-SS-BR-B",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1631,9 +1709,10 @@
       "id": "bremont-tn40-dt-ss-br-l-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5 Date 'Caramel' | Leather Strap",
+      "model": "Terra Nova 40.5 Date 'Caramel'",
       "reference": "TN40-DT-SS-BR-L-S",
       "product_code": "TN40-DT-SS-BR-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1653,9 +1732,10 @@
       "id": "bremont-tn40-dt-ss-gn-l-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5 Date | Green Dial | Leather Strap",
+      "model": "Terra Nova 40.5 Date",
       "reference": "TN40-DT-SS-GN-L-S",
       "product_code": "TN40-DT-SS-GN-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1675,9 +1755,10 @@
       "id": "bremont-tn40-dt-ss-gn-n-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5 Date | Green Dial | Nato Strap",
+      "model": "Terra Nova 40.5 Date",
       "reference": "TN40-DT-SS-GN-N-S",
       "product_code": "TN40-DT-SS-GN-N-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1700,6 +1781,7 @@
       "model": "Terra Nova Jumping Hour Aventurine",
       "reference": "TN40-JH-FS-BLAV-L-S",
       "product_code": "TN40-JH-FS-BLAV-L-S",
+      "metal": "Delicately grained and polished two-piece 904L stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1722,6 +1804,7 @@
       "model": "Terra Nova 40.5 Jumping Hour Burgundy Steel Bracelet",
       "reference": "TN40-JH-SS-BG-B",
       "product_code": "TN40-JH-SS-BG-B",
+      "metal": "Satin and polished two-piece 904L Stainless Steel steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1744,6 +1827,7 @@
       "model": "Terra Nova 40.5 Jumping Hour Burgundy Leather Strap",
       "reference": "TN40-JH-SS-BG-L-S",
       "product_code": "TN40-JH-SS-BG-L-S",
+      "metal": "Satin and polished two-piece 904L Stainless Steel steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1766,6 +1850,7 @@
       "model": "Terra Nova 40.5 Jumping Hour, Steel Bracelet",
       "reference": "TN40-JH-SS-BK-B",
       "product_code": "TN40-JH-SS-BK-B",
+      "metal": "Satin and polished two-piece 904L stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1788,6 +1873,7 @@
       "model": "Terra Nova 40.5 Jumping Hour, Leather Strap",
       "reference": "TN40-JH-SS-BK-L-S",
       "product_code": "TN40-JH-SS-BK-L-S",
+      "metal": "Satin and polished two-piece 904L stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1807,9 +1893,10 @@
       "id": "bremont-tn40-jh-ss-bl-1776-b",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5mm Jumping Hour 1776 Bracelet | Limited Edition",
+      "model": "Terra Nova 40.5mm Jumping Hour 1776 Bracelet",
       "reference": "TN40-JH-SS-BL-1776-B",
       "product_code": "TN40-JH-SS-BL-1776-B",
+      "metal": "Satin and polished two-piece 904L stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1829,9 +1916,10 @@
       "id": "bremont-tn40-jh-ss-bl-1776-l-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 40.5mm Jumping Hour 1776 Leather Strap | Limited Edition",
+      "model": "Terra Nova 40.5mm Jumping Hour 1776 Leather Strap",
       "reference": "TN40-JH-SS-BL-1776-L-S",
       "product_code": "TN40-JH-SS-BL-1776-L-S",
+      "metal": "Satin and polished two-piece 904L stainless steel case",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1854,6 +1942,7 @@
       "model": "Terra Nova 42.5 Chronograph Bronze, Bracelet",
       "reference": "TN42-CHR-BZ-GN-B",
       "product_code": "TN42-CHR-BZ-GN-B",
+      "metal": "Satin and polished two-piece Cupro-Aluminium bronze case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -1876,6 +1965,7 @@
       "model": "Terra Nova 42.5 Chronograph Bronze, Leather Strap",
       "reference": "TN42-CHR-BZ-GN-L-S",
       "product_code": "TN42-CHR-BZ-GN-L-S",
+      "metal": "Satin and polished two-piece Cupro-Aluminium bronze case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -1898,6 +1988,7 @@
       "model": "Terra Nova 42.5 Chronograph Bronze, NATO Strap",
       "reference": "TN42-CHR-BZ-GN-N-S",
       "product_code": "TN42-CHR-BZ-GN-N-S",
+      "metal": "Satin and polished two-piece Cupro-Aluminium bronze case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -1920,6 +2011,7 @@
       "model": "Terra Nova 42.5 Chronograph, Bracelet",
       "reference": "TN42-CHR-SS-BK-B",
       "product_code": "TN42-CHR-SS-BK-B",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -1942,6 +2034,7 @@
       "model": "Terra Nova 42.5 Chronograph, Leather Strap",
       "reference": "TN42-CHR-SS-BK-L-S",
       "product_code": "TN42-CHR-SS-BK-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -1964,6 +2057,7 @@
       "model": "Terra Nova 42.5 Chronograph, Nato Strap",
       "reference": "TN42-CHR-SS-BK-N-S",
       "product_code": "TN42-CHR-SS-BK-N-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -1983,9 +2077,10 @@
       "id": "bremont-tn42-chr-ss-hrr-b",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 42.5MM HRR Chronograph Bracelet | Limited Edition",
+      "model": "Terra Nova 42.5MM HRR Chronograph Bracelet",
       "reference": "TN42-CHR-SS-HRR-B",
       "product_code": "TN42-CHR-SS-HRR-B",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -2005,9 +2100,10 @@
       "id": "bremont-tn42-chr-ss-hrr-l-s",
       "maker": "Bremont",
       "collection": "Terra Nova",
-      "model": "Terra Nova 42.5MM HRR Chronograph Leather Strap | Limited Edition",
+      "model": "Terra Nova 42.5MM HRR Chronograph Leather Strap",
       "reference": "TN42-CHR-SS-HRR-L-S",
       "product_code": "TN42-CHR-SS-HRR-L-S",
+      "metal": "Satin and polished two-piece stainless steel case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
@@ -2030,6 +2126,7 @@
       "model": "Terra Nova Dual-Time Tourbillon",
       "reference": "TN42-TOR-BKTI-BK-L-S",
       "product_code": "TN42-TOR-BKTI-BK-L-S",
+      "metal": "Satin and polished black DLC titanium case",
       "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",

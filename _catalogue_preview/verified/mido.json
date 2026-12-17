@@ -780,6 +780,7 @@
       "product_code": "M024.307.22.116.00",
       "dial": "Silver",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": 33.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -803,6 +804,7 @@
       "product_code": "M024.307.37.116.00",
       "dial": "Silver",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": 33.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3370,6 +3372,7 @@
       "product_code": "M047.507.11.051.00",
       "dial": "Black",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3393,6 +3396,7 @@
       "product_code": "M047.507.11.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3416,6 +3420,7 @@
       "product_code": "M047.507.17.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3439,6 +3444,7 @@
       "product_code": "M047.507.37.051.00",
       "dial": "Black",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3462,6 +3468,7 @@
       "product_code": "M049.110.11.096.00",
       "dial": "Green",
       "metal": "316L stainless steel",
+      "case_size_mm": "28 x 27.6",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3485,6 +3492,7 @@
       "product_code": "M049.110.11.116.00",
       "dial": "White mother-of-pearl",
       "metal": "316L stainless steel",
+      "case_size_mm": "28 x 27.6",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3508,6 +3516,7 @@
       "product_code": "M049.110.11.263.00",
       "dial": "Ivory",
       "metal": "316L stainless steel",
+      "case_size_mm": "28 x 27.6",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3531,6 +3540,7 @@
       "product_code": "M049.110.33.263.00",
       "dial": "Ivory",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "28 x 27.6",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3554,6 +3564,7 @@
       "product_code": "M049.110.33.296.00",
       "dial": "Brown",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "28 x 27.6",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3577,6 +3588,7 @@
       "product_code": "M049.307.11.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel",
+      "case_size_mm": "35 x 34.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3600,6 +3612,7 @@
       "product_code": "M049.307.11.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel",
+      "case_size_mm": "35 x 34.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3623,6 +3636,7 @@
       "product_code": "M049.307.11.106.00",
       "dial": "White mother-of-pearl",
       "metal": "316L stainless steel",
+      "case_size_mm": "35 x 34.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3646,6 +3660,7 @@
       "product_code": "M049.307.11.136.00",
       "dial": "Blue mother-of-pearl",
       "metal": "316L stainless steel",
+      "case_size_mm": "35 x 34.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3669,6 +3684,7 @@
       "product_code": "M049.307.33.296.00",
       "dial": "Brown",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "35 x 34.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3692,6 +3708,7 @@
       "product_code": "M049.526.11.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3715,6 +3732,7 @@
       "product_code": "M049.526.11.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3738,6 +3756,7 @@
       "product_code": "M049.526.11.081.02",
       "dial": "Grey gradient",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3761,6 +3780,7 @@
       "product_code": "M049.526.11.091.00",
       "dial": "Green",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3784,6 +3804,7 @@
       "product_code": "M049.526.17.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3807,6 +3828,7 @@
       "product_code": "M049.526.17.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3830,6 +3852,7 @@
       "product_code": "M049.526.17.081.01",
       "dial": "Grey gradient",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3853,6 +3876,7 @@
       "product_code": "M049.526.33.021.00",
       "dial": "Champagne",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3876,6 +3900,7 @@
       "product_code": "M049.526.33.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3899,6 +3924,7 @@
       "product_code": "M049.526.33.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3922,6 +3948,7 @@
       "product_code": "M049.526.33.081.01",
       "dial": "Grey gradient",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3945,6 +3972,7 @@
       "product_code": "M049.526.36.081.00",
       "dial": "Grey gradient",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3968,6 +3996,7 @@
       "product_code": "M049.526.37.041.00",
       "dial": "Blue gradient",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3991,6 +4020,7 @@
       "product_code": "M049.526.37.291.00",
       "dial": "Brown",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4014,6 +4044,7 @@
       "product_code": "M049.526.44.081.00",
       "dial": "Grey gradient",
       "metal": "Titanium",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4037,6 +4068,7 @@
       "product_code": "M049.527.11.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 41.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4060,6 +4092,7 @@
       "product_code": "M049.527.11.041.01",
       "dial": "Blue",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 41.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4083,6 +4116,7 @@
       "product_code": "M049.527.11.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 41.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4106,6 +4140,7 @@
       "product_code": "M049.527.33.081.00",
       "dial": "Grey",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "42 x 41.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4129,6 +4164,7 @@
       "product_code": "M049.567.11.051.00",
       "dial": "Black",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 39.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4152,6 +4188,7 @@
       "product_code": "M055.507.11.041.00",
       "dial": "Turquoise",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4175,6 +4212,7 @@
       "product_code": "M055.507.11.051.00",
       "dial": "Black",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4198,6 +4236,7 @@
       "product_code": "M055.507.17.051.00",
       "dial": "Black",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4221,6 +4260,7 @@
       "product_code": "M055.507.17.091.00",
       "dial": "Green",
       "metal": "316L stainless steel",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4244,6 +4284,7 @@
       "product_code": "M055.507.22.051.00",
       "dial": "Black",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4267,6 +4308,7 @@
       "product_code": "M055.507.33.041.00",
       "dial": "Blue",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4290,6 +4332,7 @@
       "product_code": "M055.507.37.051.00",
       "dial": "Black",
       "metal": "316L stainless steel & PVD coating",
+      "case_size_mm": "40 x 38.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4313,6 +4356,7 @@
       "product_code": "M055.517.11.031.00",
       "dial": "Grey",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 40.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4336,6 +4380,7 @@
       "product_code": "M055.517.11.051.00",
       "dial": "Black",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 40.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4359,6 +4404,7 @@
       "product_code": "M055.517.11.091.00",
       "dial": "Khaki",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 40.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4382,6 +4428,7 @@
       "product_code": "M055.517.17.051.00",
       "dial": "Black",
       "metal": "316L stainless steel",
+      "case_size_mm": "42 x 40.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
