@@ -187,7 +187,8 @@ export function createLookup(records, aliases = []) {
 
   function query(text, { autocorrect = true } = {}) {
     const pieces = normalize(text).trim().split(/\s+/).filter(Boolean);
-    const originalTerms = words(text);
+    // A two-dimension case size can be typed with "x" ("35 x 43", "35x43"); records index each dimension, so read the "x" as a separator.
+    const originalTerms = words(String(text ?? '').replace(/(\d)\s*[x×]\s*(?=\d)/gi, (_, digit) => digit + ' '));
     const result = { watches: [], brands: [], models: [], ignored: [], corrections: [], brandOnly: false, terms: originalTerms };
     if (!originalTerms.length) return result;
     const brandOnly = brands.find(({ maker }) => words(maker).join(' ') === originalTerms.join(' '));
