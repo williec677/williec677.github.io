@@ -229,3 +229,35 @@ test('decimal case-size parts such as "39.3" stay size terms, while dotted refer
     assert.ok(ids(await run(record.reference)).includes(record.id), record.reference);
   }
 });
+
+test('a partial dotted reference such as Omega "310.20" still matches by reference prefix, while decimal size parts stay size terms', async () => {
+  const dotted = records.filter(record => /^\d{3}\.\d{2}\./.test(record.reference ?? ''));
+  assert.ok(dotted.length, 'catalogue has dotted references');
+  const prefixesSeen = new Set(dotted.map(record => record.reference.slice(0, 6)));
+  for (const prefix of prefixesSeen) {
+    const own = records.filter(record => (record.reference ?? '').startsWith(prefix + '.')).map(record => record.id);
+    for (const query of [prefix, `Omega ${prefix}`]) {
+      const got = ids(await run(query));
+      assert.ok(own.every(id => got.includes(id)), `${query} finds every reference starting ${prefix}`);
+    }
+  }
+  for (const record of records.filter(record => /\d\.\d/.test(record.reference ?? ''))) {
+    assert.ok(ids(await run(record.reference)).includes(record.id), record.reference);
+  }
+  // Decimal size parts are still size terms, including "21.5", whose digits start other references but are too short to be a reference prefix.
+  const { createLookup } = await modulePromise;
+  const sample = [
+    { id: 'cartier-wjcs0011', maker: 'Cartier', collection: 'Coussin de Cartier', model: 'Coussin de Cartier', reference: 'WJCS0011', product_code: 'WJCS0011', case_size_mm: '39.3 x 31.9' },
+    { id: 'longines-l5-200-0-71-0', maker: 'Longines', collection: 'DolceVita', model: 'DolceVita', reference: 'L5.200.0.71.0', product_code: 'L5.200.0.71.0', case_size_mm: '21.5 x 29' },
+    { id: 'nomos-glashutte-393', maker: 'NOMOS Glashütte', collection: 'Orion', model: 'Orion', reference: '393', product_code: '393', case_size_mm: 36.4 },
+    { id: 'nomos-glashutte-215', maker: 'NOMOS Glashütte', collection: 'Tangente', model: 'Tangente', reference: '215', product_code: '215', case_size_mm: 35 },
+    { id: 'omega-310-20-42-50-02-001', maker: 'Omega', collection: 'Speedmaster', model: 'Speedmaster', reference: '310.20.42.50.02.001', product_code: '31020425002001', case_size_mm: 42 }
+  ];
+  const lookup = createLookup(sample, []);
+  const found = query => lookup.query(query).watches.map(record => record.id).sort();
+  for (const query of ['39.3 x 31.9', '39.3 31.9', '39.3x31.9']) assert.deepEqual(found(query), ['cartier-wjcs0011'], query);
+  for (const query of ['21.5 x 29', '21.5 29']) assert.deepEqual(found(query), ['longines-l5-200-0-71-0'], query);
+  assert.deepEqual(found('310.20'), ['omega-310-20-42-50-02-001']);
+  assert.deepEqual(found('Omega 310.20'), ['omega-310-20-42-50-02-001']);
+  assert.deepEqual(found('310.20.42'), ['omega-310-20-42-50-02-001']);
+});
