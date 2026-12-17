@@ -90,7 +90,7 @@ const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/'
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
   assert(baseSite && previewSite && baseRef, 'Supply the base build, branch build and base revision');
-  const git = (...args) => execFileSync('git', args, { encoding: 'utf8', cwd });
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8', cwd, maxBuffer: 256 * 1024 * 1024 });
   const base = git('rev-parse', baseRef).trim();
   const get = (root, path) => readFile(join(root, path), 'utf8');
   const baseline = (await readdir(baseSite, { recursive: true })).sort();
