@@ -149,7 +149,7 @@ function readPayload(data, onDamage) {
   }
   if (![FORMAT, UNIFIED_FORMAT].includes(data.format)) fail(NOT_BACKUP);
   const fields = ['format', 'version', 'watches', 'revision', 'held', 'exported_on', 'backed_up_on'];
-  if (data.format === UNIFIED_FORMAT) fields.push('conflicts');
+  if (data.format === UNIFIED_FORMAT) fields.push('conflicts', 'value_history', 'binders', 'vault_photos', 'vault_extras');
   if (Object.keys(data).some(field => !fields.includes(field))) fail(NOT_BACKUP);
   const state = empty(validateList(data.watches, watch, onDamage));
   if ('held' in data && !Array.isArray(data.held)) fail(NOT_BACKUP);

@@ -98,6 +98,22 @@ test('the backup carries Wrist Check data, drops bad entries and leaves old back
   assert.equal(merged.serials.a, 'MINE1', 'this phone wins on the same serial');
 });
 
+test('app portfolio fields are extracted before validating a collection backup', async () => {
+  const {splitBackup, withExtras, emptyExtras} = await load('vault-wear-log.js');
+  const {parseBackup} = await import(pathToFileURL(path.join(__dirname, '../../watch-search/collection-store.js')).href);
+  const records = {format: 'mrtictoctalk.collection', version: 1, watches: [], conflicts: []};
+  const portfolio = {binders: {binders: [], assign: {}}, value_history: []};
+  const file = JSON.stringify({...records, ...portfolio});
+  const extras = {...emptyExtras(), serials: {a: 'X123'}};
+  for (const [backup, expectedExtras] of [[file, null], [withExtras(file, extras), extras]]) {
+    const split = splitBackup(backup);
+    assert.deepEqual(JSON.parse(split.main), records);
+    assert.deepEqual(parseBackup(split.main).watches, []);
+    assert.deepEqual(split.extras, expectedExtras);
+    assert.deepEqual(split.portfolio, portfolio);
+  }
+});
+
 test('a full export and restore round trip brings back watches, wear days and serial numbers', async () => {
   const store = await import(pathToFileURL(path.join(__dirname, '../../watch-search/collection-store.js')).href);
   const log = await load('vault-wear-log.js');

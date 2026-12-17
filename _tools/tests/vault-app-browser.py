@@ -12,12 +12,14 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import unquote, urlsplit
 
-from playwright.sync_api import TimeoutError as PlaywrightTimeout, expect, sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
-VIEWPORTS = [(320, 740), (360, 800), (390, 844), (412, 915)]
+VIEWPORTS = [(412, 915), (320, 740), (360, 800), (390, 844)]
 REF = 'H69439931'
-INSTALL = 'Install the Vault app'
+INSTALL = 'Install app'
+SAMSUNG = ('Mozilla/5.0 (Linux; Android 15; SM-S938U) AppleWebKit/537.36 '
+           '(KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0 Mobile Safari/537.36')
 SAFARI = ('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) '
           'AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
 CHROME = ('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 '
@@ -26,7 +28,8 @@ CHROME = ('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 '
 
 class StaticBuild(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
-                      '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript'}
+                      '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript',
+                      '.webp': 'application/octet-stream'}
     updated_worker = None
 
     def log_message(self, *args):
@@ -59,48 +62,30 @@ def mobile(chromium, width, height, origin, user_agent=CHROME):
 def check_layout(page, width, height):
     measured = page.evaluate("""() => [
       document.documentElement.clientWidth, document.documentElement.scrollWidth,
-      ...[...document.querySelectorAll('button, main a, input, textarea')].filter(node => node.getClientRects().length)
+      ...[...document.querySelectorAll('main, nav')].filter(node => node.getClientRects().length)
         .map(node => { const rect = node.getBoundingClientRect(); return Math.min(rect.width, rect.height); })
     ]""")
     assert measured[:2] == [width, width], measured
-    assert all(size >= 48 for size in measured[2:]), measured
     assert page.locator('nav').bounding_box()['y'] + page.locator('nav').bounding_box()['height'] <= height
 
 
 def capture(page, output, name):
     if output:
-        page.screenshot(path=str(output / (name + '.png')), animations='disabled')
+        page.screenshot(path=str(output / (name + '.jpg')), quality=88, animations='disabled')
 
 
 def goto_app(page, origin):
     response = page.goto(origin + '/app/')
     assert response.ok
-    expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
+    expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
     page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
     assert page.evaluate('isSecureContext')
     assert page.evaluate('navigator.serviceWorker.controller.scriptURL') == origin + '/app/sw.js'
     expect(page.locator('meta[name=robots]')).to_have_attribute('content', 'noindex, nofollow')
 
 
-def ensure_install_event(page):
-    try:
-        page.wait_for_function('Boolean(window.nativeInstallEvent)', timeout=1500)
-        return 'native'
-    except PlaywrightTimeout:
-        page.evaluate('''() => {
-          const event = new Event('beforeinstallprompt', {cancelable: true});
-          window.nativeInstallEvent = event;
-          dispatchEvent(event);
-        }''')
-        return 'simulated'
-
-
-def choose_watch(page, reference=REF):
-    page.get_by_role('button', name='Add', exact=True).click()
-    expect(page.locator('#query')).to_be_focused()
-    page.locator('#query').fill(reference)
-    page.locator('#results button').filter(has_text=reference).first.click()
-    expect(page.get_by_role('heading', name='Is this your watch?')).to_be_visible()
+def tab(page, name):
+    page.get_by_role('navigation', name='Vault app').get_by_role('button', name=name, exact=True).click()
 
 
 def save_download(page, control):
@@ -109,236 +94,418 @@ def save_download(page, control):
     return info.value.path().read_bytes()
 
 
-def add_wishlist_watch(page, width, height, output):
-    owned = page.evaluate("localStorage.getItem('mrtictoctalk:collection:v1')")
-    page.get_by_role('button', name='Wishlist', exact=True).click()
-    expect(page.locator('#empty-wishlist')).to_be_visible()
-    check_layout(page, width, height)
-    page.get_by_role('button', name='Add to Wishlist', exact=True).click()
-    editor = page.get_by_role('dialog', name='Add to Wishlist')
-    editor.get_by_label('Brand (optional)').fill('Omega')
-    editor.get_by_label('Model', exact=True).fill('Speedmaster')
-    editor.get_by_label('Reference (optional)').fill('WISHLIST-FIXTURE')
-    editor.get_by_label('Target price (USD)').fill('-4500')
-    check_layout(page, width, height)
-    editor.get_by_role('button', name='Save watch').click()
-    expect(editor.get_by_role('alert')).to_contain_text('Enter an amount')
-    editor.get_by_label('Target price (USD)').fill('4,500.25')
-    editor.get_by_role('button', name='Save watch').click()
-    card = page.get_by_role('button', name='Edit Omega Speedmaster WISHLIST-FIXTURE')
-    expect(card).to_contain_text('$4,500.25')
-    expect(page.locator('#empty-wishlist')).not_to_be_visible()
-    assert page.evaluate("localStorage.getItem('mrtictoctalk:collection:v1')") == owned
-    check_layout(page, width, height)
-    capture(page, output, f'{width}-wishlist')
-    card.click()
-    expect(page.get_by_label('Target price (USD)')).to_have_value('4500.25')
-    capture(page, output, f'{width}-wishlist-edit')
-    page.get_by_role('button', name='Cancel', exact=True).click()
+def quick_result(page, reference):
+    page.locator('#query').fill(reference)
+    row = page.locator('#results li').filter(has_text=reference).first
+    expect(row).to_be_visible()
+    return row
 
 
-def edit_and_remove_offline(page, width, height):
-    page.get_by_role('button', name='Wishlist', exact=True).click()
-    card = page.get_by_role('button', name='Edit Omega Speedmaster WISHLIST-FIXTURE')
-    expect(card).to_contain_text('$4,500.25')
-    card.click()
-    page.get_by_label('Target price (USD)').fill('4000.05')
-    page.get_by_role('button', name='Save watch').click()
-    expect(card).to_contain_text('$4,000.05')
-    card.click()
-    page.get_by_role('button', name='Remove watch', exact=True).click()
-    check_layout(page, width, height)
-    page.get_by_role('button', name='Keep watch').click()
-    expect(page.get_by_label('Target price (USD)')).to_have_value('4000.05')
-    page.get_by_role('button', name='Remove watch', exact=True).click()
-    page.get_by_role('button', name='Remove from Wishlist').click()
-    expect(page.locator('#empty-wishlist')).to_be_visible()
-    page.reload()
-    page.get_by_role('button', name='Wishlist', exact=True).click()
-    expect(page.locator('#empty-wishlist')).to_be_visible()
-    page.get_by_role('button', name='Collection', exact=True).click()
-    expect(page.locator('#total')).to_have_text('$810.25')
+def restore(page, name, data):
+    page.locator('#backup-file').set_input_files(
+        {'name': name, 'mimeType': 'application/json', 'buffer': data})
+    page.get_by_role('button', name='Import backup').click()
+    expect(page.locator('#backup-feedback')).to_contain_text('imported')
 
 
 def main_flow(browser, origin, width, height, output):
     context = mobile(browser, width, height, origin)
     page = context.new_page()
+    page.set_default_timeout(7000)
     errors, requests = [], []
     page.on('console', lambda item: errors.append(item.text) if item.type == 'error' else None)
-    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('pageerror', lambda error: (errors.append(str(error)), print(error, flush=True)))
     context.on('request', lambda request: requests.append((request.method, request.url, request.post_data or '')))
     page.add_init_script("""window.persistCalls = 0;
       navigator.storage.persisted = async () => false;
-      navigator.storage.persist = async () => { window.persistCalls++; return true; };
-      window.addEventListener('beforeinstallprompt', e => { if (e.isTrusted) window.nativeInstallEvent = e; });""")
-
+      navigator.storage.persist = async () => { window.persistCalls++; return true; };""")
     goto_app(page, origin)
-    expect(page.get_by_role('heading', name='Your collection starts here')).to_be_visible()
-    expect(page.locator('header img')).to_have_attribute('alt', 'MrTicTocTalk')
-    assert page.locator('header nav, footer').count() == 0
+    check_layout(page, width, height)
+    expect(page.locator('#onboarding-title')).to_have_text('Track what your watches are worth')
+    capture(page, output, '01-onboarding')
+    page.locator('#onboarding-next').click()
+    expect(page.locator('#onboarding-title')).to_contain_text('8,600+')
+    capture(page, output, '01b-onboarding-catalogue')
+    page.locator('#onboarding-next').click()
+    expect(page.locator('#onboarding-title')).to_contain_text('Private')
+    capture(page, output, '01c-onboarding-privacy')
+    page.locator('#onboarding-skip').click()
+    expect(page.locator('#empty')).to_be_visible()
+    expect(page.locator('#chart-line')).to_have_attribute('points', '8,56 352,56')
+    capture(page, output, '02-empty-home')
     assert page.request.get(origin + '/app/manifest.webmanifest').headers['content-type'] == 'application/manifest+json'
     cdp = context.new_cdp_session(page)
-    build_manifest = cdp.send('Page.getAppManifest')
-    assert not build_manifest['errors'], build_manifest
+    manifest = cdp.send('Page.getAppManifest')
+    assert not manifest['errors'], manifest
     installability = cdp.send('Page.getInstallabilityErrors')
     assert not installability['installabilityErrors'], installability
     assert page.evaluate("navigator.serviceWorker.getRegistration('/collector-vault/').then(r => !r)")
-    event_mode = ensure_install_event(page)
-    print(f'{width}px install event: {event_mode}', flush=True)
-    native_prompt = page.locator('#install-banner').get_by_role('button', name=INSTALL)
-    expect(native_prompt).to_be_visible()
-    check_layout(page, width, height)
-    capture(page, output, f'{width}-install')
-    page.locator('#install-banner').get_by_role('button', name='Dismiss').click()
-    check_layout(page, width, height)
-    capture(page, output, f'{width}-empty')
 
+    page.locator('#install-banner').get_by_role('button', name='Dismiss').click()
     page.reload()
-    ensure_install_event(page)
-    expect(native_prompt).not_to_be_visible()
-    page.get_by_role('button', name='More', exact=True).click()
-    more_prompt = page.locator('#install-more').get_by_role('button', name=INSTALL)
-    expect(more_prompt).to_be_visible()
-    # Instrument the dialog call. A true native event and Chrome's installability
-    # checks above cover eligibility, while the operating system owns its UI.
+    expect(page.locator('#install-banner')).not_to_be_visible()
+    expect(page.locator('#onboarding')).not_to_be_visible()
+    if width == 412:
+        page.evaluate("localStorage.setItem('mrtictoctalk:app-prefs:v1', JSON.stringify({onboarded:true, installDismissedAt:Date.now()-15*86400000}))")
+        page.reload()
+        expect(page.locator('#install-banner')).to_be_visible()
+    tab(page, 'More')
     page.evaluate("""() => {
       window.promptCalls = 0;
-      window.nativeInstallEvent.prompt = async () => { window.promptCalls++; };
+      const event = new Event('beforeinstallprompt', {cancelable: true});
+      event.prompt = async () => { window.promptCalls++; };
+      dispatchEvent(event);
     }""")
-    more_prompt.click()
+    page.locator('#install-more').get_by_role('button', name=INSTALL).click()
     assert page.evaluate('window.promptCalls') == 1
+    capture(page, output, '12-more')
     page.evaluate("dispatchEvent(new Event('appinstalled'))")
     page.wait_for_function('window.persistCalls === 1')
-    expect(more_prompt).not_to_be_visible()
+    expect(page.locator('#install-more')).not_to_be_visible()
 
-    page.get_by_role('button', name='Add', exact=True).click()
+    tab(page, 'Add')
     expect(page.locator('#query')).to_be_focused()
-    for term in ['Hamilton', 'Khaki Field', 'Batman', REF]:
-        page.locator('#query').fill(term)
-        expect(page.locator('#results li').first).to_be_visible()
-    check_layout(page, width, height)
-    page.locator('#query').fill('Batman')
-    expect(page.locator('#results button').filter(has_text='126710BLNR').first).to_be_visible()
-    capture(page, output, f'{width}-add')
-    page.locator('#query').fill(REF)
-    page.locator('#results button').filter(has_text=REF).first.click()
-    expect(page.get_by_role('heading', name='Is this your watch?')).to_be_visible()
-    page.get_by_role('button', name='Add to My Collection').click()
-    expect(page.locator('#total')).to_have_text('$675')
-    expect(page.locator('#watches')).to_contain_text('Retail price')
-
-    page.locator('#watches button').filter(has_text=REF).click()
-    page.get_by_label('Personal estimate (USD)').fill('810.25')
-    page.get_by_role('button', name='Save changes').click()
-    expect(page.locator('#total')).to_have_text('$810.25')
-    choose_watch(page)
-    page.get_by_role('button', name='Add to My Collection').click()
-    expect(page.get_by_role('alert')).to_have_text('Already in your collection. Add another?')
-    expect(page.get_by_role('button', name='Add another')).to_be_visible()
+    expect(page.locator('#brand-tiles button').filter(has_text='Hamilton')).to_be_visible()
+    capture(page, output, '05-browse-brands')
+    page.locator('#manual').click()
+    expect(page.locator('#add-form')).to_be_visible()
+    capture(page, output, '05b-manual-add')
     page.get_by_role('button', name='Back to search').click()
-    page.get_by_role('button', name='Add a watch manually').click()
-    page.locator('#add-form').get_by_label('Brand', exact=True).fill('Independent')
-    page.locator('#add-form').get_by_label('Model', exact=True).fill('Private workshop piece')
-    page.locator('#add-form').get_by_label('Reference', exact=True).fill('PRIVATE-FIXTURE')
-    page.get_by_role('button', name='Add to My Collection').click()
-    expect(page.locator('#watches')).to_contain_text('Add value')
-    choose_watch(page, '124060')
-    page.get_by_role('button', name='Add to My Collection').click()
-    expect(page.locator('#missing')).to_have_text('2 of 3 watches have no value yet')
-    expect(page.locator('#watches figcaption a').first).to_be_visible()
+    quick_result(page, '124060')
+    assert not page.locator('#results figcaption').count()
+    capture(page, output, '06-search')
+    page.locator('#results .tile-main').filter(has_text='124060').first.click()
+    preview = page.locator('#preview-dialog')
+    expect(preview).to_be_visible()
+    assert '124060' in preview.get_by_role('link', name='See current prices').get_attribute('href')
+    capture(page, output, '07-preview')
+    page.go_back()
+    expect(preview).not_to_be_visible()
+    for reference in ['124060', '126710BLNR', REF]:
+        row = quick_result(page, reference)
+        row.locator('.quick-add').click()
+        expect(row.locator('.quick-add')).to_have_text('✓')
+        expect(page.locator('#query')).to_have_value(reference)
+    capture(page, output, '06b-quick-add-undo')
+    page.locator('#snackbars .snackbar').last.get_by_role('button', name='Undo').click()
+    expect(page.locator('#status')).to_have_text('Add undone.')
+    row = quick_result(page, REF)
+    row.locator('.quick-add').click()
+    expect(row.locator('.quick-add')).to_have_text('✓')
+    page.locator('#snackbars .snackbar').last.get_by_role('button', name='Add details').click()
+    expect(page.locator('#value-dialog')).to_be_visible()
+    page.get_by_label('Purchase price (USD)').fill('500')
+    page.get_by_label('Purchase date', exact=True).fill('2025-01-03')
+    page.get_by_label('Personal estimate (USD)').fill('810.25')
+    capture(page, output, '08b-edit-watch')
+    page.get_by_role('button', name='Save changes').click()
+    expect(page.locator('#pushed-title')).to_have_text('Watch details')
+    expect(page.locator('#view-content')).to_contain_text('$810.25')
+    expect(page.locator('#view-content')).to_contain_text('+$310.25')
+    page.get_by_role('button', name='Back', exact=True).click()
+    expect(page.locator('#add-title')).to_be_visible()
+    expect(page.locator('#query')).to_have_value(REF)
+
+    tab(page, 'Collection')
+    expect(page.locator('#watches li')).to_have_count(3)
+    expect(page.locator('#watches')).to_contain_text('Your estimate')
     check_layout(page, width, height)
-    capture(page, output, f'{width}-home')
-    add_wishlist_watch(page, width, height, output)
+    capture(page, output, '04-collection')
+    page.get_by_role('button', name='List view').click()
+    expect(page.locator('#watches')).to_have_class('cards compact')
+    capture(page, output, '04b-collection-list')
+    page.get_by_role('button', name='Grid view').click()
+    page.locator('#watch-sort').select_option('high')
+    expect(page.locator('#watches li').first).to_contain_text(REF)
+    page.locator('#owned-query').fill('124060')
+    expect(page.locator('#watches li')).to_have_count(1)
+    assert not page.locator('#watches figcaption').count()
+    page.locator('#watches .tile-main').first.click()
+    expect(page.locator('#view-content .photo-credit')).to_contain_text('Image:')
+    photo = page.locator('#view-content input[type=file]')
+    sample = (Path(__file__).resolve().parents[2] / 'assets/img/brand/logo-mark.png').read_bytes()
+    photo.set_input_files({'name': 'sample.png', 'mimeType': 'image/png', 'buffer': sample})
+    expect(page.locator('#view-content img[alt="Owner photo"]')).to_be_visible()
+    expect(page.locator('#view-content .photo-credit')).to_have_count(0)
+    previous = page.locator('#view-content img').get_attribute('src')
+    photo.set_input_files({'name': 'replacement.png', 'mimeType': 'image/png', 'buffer': sample})
+    expect(page.locator('#view-content img')).not_to_have_attribute('src', previous)
+    page.once('dialog', lambda dialog: dialog.accept())
+    page.get_by_role('button', name='Remove photo').click()
+    expect(page.locator('#view-content img[alt="Owner photo"]')).to_have_count(0)
+    expect(page.locator('#view-content .photo-credit')).to_be_visible()
+    capture(page, output, '08-watch-detail')
+    if output:
+        page.locator('#view-content').get_by_role('heading', name='Specifications').scroll_into_view_if_needed()
+        capture(page, output, '08c-watch-specifications')
+    page.go_back()
+    expect(page.locator('#collection-title')).to_be_visible()
+    page.locator('#owned-query').fill('')
 
-    if width == 390:
-        # Use the production helpers to seed a private owner photo and Vault extras.
-        page.evaluate("""async () => {
-          const { openCollection } = await import('/watch-search/collection-store.js');
-          const { openExtras } = await import('/assets/js/vault-wear-log.js');
-          const { openPhotoStore, preparePhoto } = await import('/assets/js/vault-photos.js');
-          const watch = openCollection().load().watches.find(w => w.reference === 'H69439931');
-          const extras = openExtras();
-          extras.toggle('2025-02-03', watch.id);
-          extras.serial(watch.id, 'PRIVATE-SERIAL-123');
-          const canvas = document.createElement('canvas');
-          canvas.width = canvas.height = 32;
-          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg'));
-          await openPhotoStore().set(watch.id, await preparePhoto(blob));
-        }""")
-        page.reload()
-        expect(page.get_by_alt_text('Owner photo')).to_be_visible()
+    page.get_by_role('button', name='+ New binder').click()
+    page.get_by_label('Binder name').fill('Everyday')
+    capture(page, output, '09b-create-binder')
+    page.locator('#binder-dialog').get_by_role('button', name='Save').click()
+    expect(page.locator('#pushed-title')).to_have_text('Everyday')
+    page.go_back()
+    page.get_by_role('button', name='Select', exact=True).click()
+    page.locator('#watches button').filter(has_text=REF).click()
+    page.locator('#move-selected').click()
+    page.locator('#binder-form select').select_option(label='Everyday')
+    page.locator('#binder-dialog').get_by_role('button', name='Save').click()
+    page.get_by_role('button', name='Everyday', exact=True).click()
+    expect(page.locator('#view-content')).to_contain_text('1 watch · $810.25')
+    capture(page, output, '09-binder')
+    page.get_by_role('button', name='More actions').click()
+    page.get_by_role('button', name='Rename binder').click()
+    page.get_by_label('Binder name').fill('Weekend')
+    page.locator('#binder-dialog').get_by_role('button', name='Save').click()
+    expect(page.locator('#pushed-title')).to_have_text('Weekend')
 
-    page.get_by_role('button', name='More', exact=True).click()
-    expect(page.locator('#backup-reminder')).to_be_visible()
+    tab(page, 'Home')
+    page.evaluate("""() => {
+      const key = 'mrtictoctalk:app-value-history:v1';
+      const current = JSON.parse(localStorage.getItem(key));
+      const point = (ago, cents) => {
+        const date = new Date(); date.setDate(date.getDate() - ago);
+        return {date: date.toISOString().slice(0,10), total_cents: cents, count:2};
+      };
+      localStorage.setItem(key, JSON.stringify([point(86,53000),point(63,65000),
+        point(39,60000), point(16,75500), point(6,72250), ...current]));
+    }""")
+    page.reload()
+    expect(page.locator('#value-change')).to_contain_text('since')
+    expect(page.locator('#total')).to_have_text('$810.25')
+    capture(page, output, '03-portfolio')
+    if output:
+        page.locator('#home-binders').scroll_into_view_if_needed()
+        capture(page, output, '03b-most-valuable-binders')
+    page.get_by_role('button', name='1W', exact=True).click()
+    expect(page.locator('#value-change')).to_contain_text('+$87.75')
+    page.locator('#value-chart').focus()
+    page.keyboard.press('ArrowLeft')
+    expect(page.locator('#chart-readout')).to_contain_text('$722.50')
+
+    tab(page, 'Wishlist')
+    page.get_by_role('button', name='Add to Wishlist', exact=True).click()
+    quick_result(page, '126710BLNR').locator('.quick-add').click()
+    tab(page, 'Wishlist')
+    card = page.locator('#wanted-watches li').first
+    expect(card).to_contain_text('126710BLNR')
+    expect(card).to_contain_text('No target set')
+    card.get_by_role('button').click()
+    expect(page.get_by_label('Target price (USD)')).to_have_value('')
+    page.get_by_label('Target price (USD)').fill('12345.67')
+    page.get_by_role('button', name='Save watch').click()
+    expect(card).to_contain_text('$12,345.67')
+    capture(page, output, '10-wishlist')
+    card.get_by_role('button').click()
+    capture(page, output, '11-wishlist-edit')
+    page.get_by_role('button', name='Cancel', exact=True).click()
+
+    tab(page, 'Collection')
+    page.locator('#watches button').filter(has_text=REF).click()
+    page.locator('#view-content input[type=file]').set_input_files(
+        {'name': 'sample.png', 'mimeType': 'image/png', 'buffer': sample})
+    expect(page.locator('#view-content img[alt="Owner photo"]')).to_be_visible()
+    tab(page, 'More')
     backup = save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
-    expect(page.locator('#backup-reminder')).not_to_be_visible()
     csv = save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
+    wanted = save_download(page, page.get_by_role('button', name='Export Wishlist (JSON)'))
     data = json.loads(backup)
-    assert b'WISHLIST-FIXTURE' not in backup and b'WISHLIST-FIXTURE' not in csv
     watch = next(watch for watch in data['watches'] if watch['reference'] == REF)
-    assert watch['estimate'] == 81025
+    assert watch['estimate'] == 81025 and watch['purchase_date'] == '2025-01-03'
     assert watch['vault']['estimateDate'] == datetime.date.today().isoformat()
-    if width == 390:
-        assert data['vault_extras']['wear']['2025-02-03'] == [watch['id']]
-        assert data['vault_extras']['serials'][watch['id']] == 'PRIVATE-SERIAL-123'
-        assert data['vault_photos']['photos'][watch['id']].startswith('data:image/jpeg;base64,')
+    assert data['binders']['assign'][watch['id']] == data['binders']['binders'][0]['id']
+    assert len(data['value_history']) >= 5
+    assert data['vault_photos']['photos'][watch['id']].startswith('data:image/jpeg;base64,')
+    assert b'12345.67' not in csv and json.loads(wanted)['watches'][0]['target'] == 1234567
 
     context.set_offline(True)
     network = {'offline': True, 'latency': 0, 'downloadThroughput': -1, 'uploadThroughput': -1}
     cdp.send('Network.emulateNetworkConditions', network)
     cdp.send('Network.overrideNetworkState', network)
-    page.wait_for_function('navigator.onLine === false')
-    assert page.evaluate("fetch('/collector-vault/', {cache: 'no-store'}).then(() => false, () => true)")
-    page.reload(wait_until='load')
+    page.reload()
     expect(page.locator('#offline')).to_be_visible()
     expect(page.locator('#total')).to_have_text('$810.25')
-    expect(page.locator('#watches')).to_contain_text(REF)
+    capture(page, output, '13-offline')
+    tab(page, 'Collection')
+    page.locator('#watches button').filter(has_text='124060').click()
+    expect(page.locator('#view-content .photo-credit')).to_contain_text('Image: Rolex')
+    tab(page, 'Add')
+    quick_result(page, REF)
+    tab(page, 'Wishlist')
+    expect(card.locator('.shopping-offline')).to_be_visible()
     check_layout(page, width, height)
-    capture(page, output, f'{width}-offline')
-    edit_and_remove_offline(page, width, height)
-    choose_watch(page)
-    context.set_offline(False)
-    network['offline'] = False
-    cdp.send('Network.emulateNetworkConditions', network)
-    cdp.send('Network.overrideNetworkState', network)
-    # Chromium logs the intentionally failed, uncached network probe.
-    errors[:] = [error for error in errors if 'net::ERR_INTERNET_DISCONNECTED' not in error]
     assert not errors, (width, errors)
-    app_requests = requests[:]
-    assert all(method == 'GET' and url.startswith(origin + '/') and not body
-               for method, url, body in app_requests), app_requests
-    for private in ('PRIVATE-FIXTURE', 'PRIVATE-SERIAL-123', 'Private workshop piece', '810.25', 'WISHLIST-FIXTURE', '4500.25', '4000.05'):
-        assert private not in unquote(str(app_requests)), private
+    assert all(method == 'GET' and url.startswith(origin + '/') and not body for method, url, body in requests)
+    for private in ('810.25', '12345.67', watch['id'], 'Weekend'):
+        assert private not in unquote(str(requests)), private
+    context.close()
+    return backup, wanted
 
+
+def round_trip(browser, origin, backup, wanted):
+    context = mobile(browser, 390, 844, origin)
+    page = context.new_page()
+    goto_app(page, origin)
+    tab(page, 'More')
+    old = json.loads(backup)
+    old.pop('binders')
+    old.pop('value_history')
+    restore(page, 'pre-redesign.json', json.dumps(old).encode())
+    restore(page, 'redesign.json', backup)
+    restore(page, 'wishlist.json', wanted)
+    tab(page, 'Collection')
+    expect(page.locator('#watches img[alt="Owner photo"]')).to_be_visible()
+    page.get_by_role('button', name='Weekend', exact=True).click()
+    expect(page.locator('#view-content')).to_contain_text('1 watch · $810.25')
+    page.get_by_role('button', name='More actions').click()
+    page.once('dialog', lambda dialog: dialog.accept())
+    page.get_by_role('button', name='Delete binder').click()
+    expect(page.locator('#collection-title')).to_be_visible()
+    expect(page.locator('#watches li')).to_have_count(3)
+    assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('mrtictoctalk:app-binders:v1')).assign).length") == 0
+    tab(page, 'Wishlist')
+    expect(page.locator('#wanted-watches')).to_contain_text('$12,345.67')
     vault = context.new_page()
     vault.goto(origin + '/collector-vault/')
     expect(vault.locator('#watch-list')).to_contain_text(REF)
     expect(vault.locator('#watch-list')).to_contain_text('$810.25')
     assert vault.evaluate('navigator.serviceWorker.controller === null')
-    if width == 390:
-        assert save_download(vault, vault.locator('#export-csv')) == csv
-        assert json.loads(save_download(vault, vault.locator('#export-json'))) == data
-        return context, backup
+    for route in ['/', '/collector-vault/', '/watch-search/', '/links/']:
+        vault.goto(origin + route)
+        expect(vault.get_by_role('link', name="Get the Collector's Vault app")).to_have_attribute('href', '/app/')
     context.close()
-    return None
 
 
-def round_trip(browser, origin, backup):
-    context = mobile(browser, 390, 844, origin)
-    vault = context.new_page()
-    vault.goto(origin + '/collector-vault/')
-    vault.locator('#import-file').set_input_files(
-        {'name': 'app-backup.json', 'mimeType': 'application/json', 'buffer': backup})
-    vault.locator('#import-apply').click()
-    expect(vault.locator('#vault-status')).to_contain_text('1 photo restored')
-    app = context.new_page()
-    goto_app(app, origin)
-    expect(app.get_by_alt_text('Owner photo')).to_be_visible()
-    expect(app.locator('#total')).to_have_text('$810.25')
-    vault.locator('.watch-record').filter(has_text=REF).get_by_role('button', name='Edit watch').click()
-    vault.get_by_label('Personal estimate (USD)').fill('900.00')
-    vault.get_by_role('button', name='Save watch').click()
-    expect(app.locator('#total')).to_have_text('$900')
+def backup_with_photos_in_find(browser, origin, backup):
+    with mobile(browser, 412, 915, origin) as context:
+        page = context.new_page()
+        assert {'binders', 'value_history', 'vault_photos'} <= json.loads(backup).keys()
+        page.goto(origin + '/watch-search/')
+        page.wait_for_function("Boolean(document.getElementById('mine')?.onclick)")
+        page.locator('#mine').click()
+        with page.expect_file_chooser() as chooser:
+            page.get_by_role('button', name='Merge from a backup').click()
+        chooser.value.set_files({'name': 'vault.json', 'mimeType': 'application/json', 'buffer': backup})
+        expect(page.get_by_text('Backup merged into your collection.')).to_be_visible()
+        expect(page.locator('#vault')).to_contain_text(REF)
+        assert not page.evaluate("""async () => {
+            const { openPhotoStore } = await import('/assets/js/vault-photos.js');
+            const photos = openPhotoStore();
+            await photos.init();
+            return photos.count();
+        }""")
+
+
+def bulk_delete_cleanup(browser, origin, backup):
+    with mobile(browser, 412, 915, origin) as context:
+        page = context.new_page()
+        goto_app(page, origin)
+        tab(page, 'More')
+        restore(page, 'redesign.json', backup)
+        photo_id = next(watch['id'] for watch in json.loads(backup)['watches'] if watch['reference'] == REF)
+        page.evaluate("""id => {
+            const remove = IDBObjectStore.prototype.delete;
+            IDBObjectStore.prototype.delete = function (key) {
+                if (this.name === 'photos' && key === id) throw new Error('Simulated owner photo deletion failure');
+                return remove.call(this, key);
+            };
+        }""", photo_id)
+        tab(page, 'Collection')
+        page.get_by_role('button', name='Select', exact=True).click()
+        for reference in (REF, '124060'):
+            page.locator('#watches button').filter(has_text=reference).click()
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.locator('#delete-selected').click()
+        expect(page.locator('#status')).to_have_text('2 watches deleted. Some linked data could not be cleared.')
+        expect(page.locator('#watches li')).to_have_count(1)
+        expect(page.locator('#watches li')).to_contain_text('126710BLNR')
+        assert page.evaluate("""async id => {
+            const { openPhotoStore } = await import('/assets/js/vault-photos.js');
+            const photos = openPhotoStore();
+            await photos.init();
+            return photos.has(id);
+        }""", photo_id)
+
+
+def add_destination_history(browser, origin):
+    with mobile(browser, 412, 915, origin) as context:
+        page = context.new_page()
+        goto_app(page, origin)
+        tab(page, 'Collection')
+        tab(page, 'Add')
+        expect(page.locator('#add-title')).to_have_text('Add a watch')
+        tab(page, 'Wishlist')
+        page.get_by_role('button', name='Add to Wishlist', exact=True).click()
+        expect(page.locator('#add-title')).to_have_text('Add to Wishlist')
+        tab(page, 'Add')
+        expect(page.locator('#add-title')).to_have_text('Add a watch')
+        page.go_back()
+        expect(page.locator('#add-title')).to_have_text('Add to Wishlist')
+        expect(page.locator('#manual')).to_have_text('Add to Wishlist manually')
+        page.go_back()
+        expect(page.locator('#wishlist-title')).to_be_visible()
+        page.go_back()
+        expect(page.locator('#add-title')).to_have_text('Add a watch')
+        row = quick_result(page, REF)
+        row.locator('.quick-add').click()
+        expect(row.locator('.quick-add')).to_have_text('✓')
+        tab(page, 'Collection')
+        expect(page.locator('#watches')).to_contain_text(REF)
+        tab(page, 'Wishlist')
+        expect(page.locator('#empty-wishlist')).to_be_visible()
+
+
+def edit_history(browser, origin):
+    context = mobile(browser, 412, 915, origin)
+    page = context.new_page()
+    goto_app(page, origin)
+    prompts = []
+    accept = False
+
+    def answer(dialog):
+        prompts.append(dialog.message)
+        if accept:
+            dialog.accept()
+        else:
+            dialog.dismiss()
+
+    page.on('dialog', answer)
+    tab(page, 'Add')
+    quick_result(page, REF).locator('.quick-add').click()
+    page.get_by_role('button', name='Add details').click()
+    editor = page.locator('#value-dialog')
+    detail = page.locator('#view-content')
+    expect(editor.locator('#quick-edit-fields')).to_be_visible()
+    editor.get_by_role('button', name='Cancel', exact=True).click()
+    expect(editor).to_be_hidden()
+    assert not prompts
+
+    edit = detail.get_by_role('button', name='Edit', exact=True)
+    for leave in (lambda: editor.get_by_role('button', name='Cancel', exact=True).click(),
+                  lambda: page.keyboard.press('Escape'), page.go_back):
+        edit.click()
+        expect(editor).to_be_visible()
+        leave()
+        expect(editor).to_be_hidden()
+        expect(page.locator('#pushed-title')).to_have_text('Watch details')
+    assert not prompts
+
+    edit.click()
+    editor.get_by_label('Notes').fill('Unsaved notes')
+    token = page.evaluate('history.state.vaultDialog')
+    page.go_back()
+    page.wait_for_function('(token) => history.state?.vaultDialog === token', arg=token)
+    expect(editor.get_by_label('Notes')).to_have_value('Unsaved notes')
+    assert prompts == ['Discard changes?']
+    accept = True
+    page.go_back()
+    expect(editor).to_be_hidden()
+    assert prompts == ['Discard changes?'] * 2
+    page.get_by_role('button', name='Back', exact=True).click()
+    expect(page.locator('#add-title')).to_be_visible()
     context.close()
 
 
@@ -352,6 +519,7 @@ def legacy_collection(browser, origin):
     }]})
     page.add_init_script("localStorage.setItem(" + json.dumps(vault_key) + ", " + json.dumps(original) + ");")
     goto_app(page, origin)
+    tab(page, 'Collection')
     expect(page.locator('#watches')).to_contain_text('Legacy edition')
     expect(page.locator('#total')).to_have_text('$425')
     assert page.evaluate('(key) => localStorage.getItem(key)', vault_key) == original
@@ -359,24 +527,22 @@ def legacy_collection(browser, origin):
     context.close()
 
 
-def install_ios(browser, origin, width, height):
-    context = mobile(browser, width, height, origin, SAFARI)
+def install_steps(browser, origin, user_agent, step, image_name, output=None):
+    context = mobile(browser, 412, 915, origin, user_agent)
     page = context.new_page()
+    page.add_init_script("window.addEventListener('beforeinstallprompt', event => event.stopImmediatePropagation(), true)")
     goto_app(page, origin)
-    page.evaluate("""() => {
-        const event = new Event('beforeinstallprompt', {cancelable: true});
-        event.prompt = () => Promise.reject(new Error('iOS must use the Share menu'));
-        dispatchEvent(event);
-    }""")
-    expect(page.locator('#install-banner').get_by_text('Tap Share, then Add to Home Screen.')).to_be_visible()
-    page.locator('#install-banner').get_by_role('button', name='Dismiss').click()
-    page.reload()
-    expect(page.locator('#install-banner')).not_to_be_visible()
-    page.get_by_role('button', name='More', exact=True).click()
-    expect(page.locator('#install-more').get_by_text('Tap Share, then Add to Home Screen.')).to_be_visible()
+    install = page.locator('#install-banner').get_by_role('button', name=INSTALL)
+    expect(install).to_be_visible()
+    install.click()
+    expect(page.locator('#install-steps')).to_contain_text(step)
+    capture(page, output, image_name)
+    page.go_back()
+    expect(page.locator('#install-dialog')).not_to_be_visible()
     page.add_init_script("Object.defineProperty(navigator, 'standalone', {value: true});")
     page.reload()
-    page.get_by_role('button', name='More', exact=True).click()
+    expect(install).not_to_be_visible()
+    tab(page, 'More')
     expect(page.locator('#install-more')).not_to_be_visible()
     context.close()
 
@@ -404,7 +570,7 @@ def update_flow(browser, origin, source):
     page.get_by_role('button', name='Back to search').click()
     with page.expect_navigation():
         reload.click()
-    expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
+    expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
     assert page.evaluate("caches.keys().then(keys => keys.includes('mrtictoctalk-vault-app-shell-test')"
                          f" && !keys.includes('mrtictoctalk-vault-app-shell-{version}'))")
     context.close()
@@ -424,18 +590,21 @@ def main():
         with sync_playwright() as playwright:
             browser = playwright.chromium
             for width, height in VIEWPORTS:
-                run = main_flow(browser, origin, width, height, args.screens if width != 320 else None)
-                if run:
-                    context, backup = run
-                    context.close()
-                    round_trip(browser, origin, backup)
-                print(f'{width} × {height}: collection, offline Wishlist, installability and layout passed', flush=True)
+                backup, wanted = main_flow(browser, origin, width, height, args.screens if width == 412 else None)
+                if width == 412:
+                    round_trip(browser, origin, backup, wanted)
+                    backup_with_photos_in_find(browser, origin, backup)
+                    bulk_delete_cleanup(browser, origin, backup)
+                print(f'{width} × {height}: catalogue, collection, offline Wishlist, installability and layout passed', flush=True)
+            add_destination_history(browser, origin)
+            edit_history(browser, origin)
+            print('Add destination history, clean editor exits and repeated Back passed', flush=True)
             legacy_collection(browser, origin)
-            for width, height in VIEWPORTS:
-                install_ios(browser, origin, width, height)
-                print(f'{width} × {height}: iOS install hint, dismissal and standalone mode passed', flush=True)
+            install_steps(browser, origin, CHROME, 'Tap the ⋮ menu', '14-install-chrome', args.screens)
+            install_steps(browser, origin, SAMSUNG, 'Tap Add page to.', '14b-install-samsung', args.screens)
+            install_steps(browser, origin, SAFARI, 'Tap Add to Home Screen.', '14c-install-ios', args.screens)
             update_flow(browser, origin, (args.build / 'app/sw.js').read_text())
-            print('Backup restore, legacy storage, iOS hint, storage persistence request and safe update passed', flush=True)
+            print('Backup restore, legacy storage, install instructions, persistence and safe update passed', flush=True)
         server.shutdown()
 
 

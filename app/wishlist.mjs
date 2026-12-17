@@ -13,7 +13,7 @@ function validWatch(watch) {
     typeof watch.brand === 'string' && watch.brand.length <= 120 &&
     typeof watch.model === 'string' && watch.model.trim().length > 0 && watch.model.length <= 160 &&
     typeof watch.reference === 'string' && watch.reference.length <= 120 &&
-    Number.isSafeInteger(watch.target) && watch.target >= 0;
+    (watch.target === null || Number.isSafeInteger(watch.target) && watch.target >= 0);
 }
 
 function validate(watches) {
@@ -75,7 +75,6 @@ export function openWishlist() {
       const watch = { id: original?.id ?? newId(), brand: brand.trim(), model: model.trim(),
         reference: reference.trim(), target };
       if (!watch.model) throw Error('Enter the model or name of the watch.');
-      if (target == null) throw Error('Enter a target price.');
       if (!validWatch(watch)) throw Error('Check the watch details and target price.');
       return original ? edit(original, watch) : write(watches => [watch, ...watches]);
     },

@@ -298,6 +298,20 @@ test('stale deletion is rejected, including during migration', async () => {
   assert.equal(db.load().watches.length, 1);
 });
 
+test('unified app backups import through the shared parser with portfolio metadata', async () => {
+  const s = await api;
+  const records = { format: 'mrtictoctalk.collection', version: 1, watches: [findWatch], conflicts: [] };
+  const portfolio = {
+    value_history: [{ date: '2026-12-17', total_cents: 12500, count: 1 }],
+    binders: { binders: [{ id: 'daily', name: 'Daily', created: '2026-12-17' }], assign: { [findWatch.id]: 'daily' } },
+    vault_photos: { version: 1, photos: { [findWatch.id]: 'data:image/jpeg;base64,AA==' } },
+    vault_extras: { version: 1, wear: { '2026-12-17': [findWatch.id] }, serials: {} }
+  };
+  assert.deepEqual(s.parseBackup(JSON.stringify({ ...records, ...portfolio })), s.parseBackup(JSON.stringify(records)));
+  assert.throws(() => s.parseBackup(JSON.stringify({ ...records, unknown: true })), /backup/i);
+  assert.throws(() => s.parseBackup(JSON.stringify({ format: s.FORMAT, version: 1, watches: [findWatch], ...portfolio })), /backup/i);
+});
+
 test('historical Vault and Find files load and unified backups round-trip', async () => {
   const { s, db } = await setup();
   const oldFind = { format: s.FORMAT, version: 1, watches: [findWatch], held: [{ kept: true }] };

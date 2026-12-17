@@ -3,6 +3,8 @@ import { jpegFromDataUrl, splitPhotos, thumbFromBlob, withPhotos } from '../asse
 import { mergeExtras, openExtras, splitBackup, withExtras } from '../assets/js/vault-wear-log.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
 
+import { backupPortfolio, restorePortfolio } from './portfolio.mjs';
+
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
 
@@ -54,7 +56,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     if (json) {
       const records = backupText(current, today());
       if (new Blob([records]).size > MAX_FILE) throw Error('The collection is larger than the 16 MB restore limit.');
-      content = withPhotos(withExtras(records, openExtras().load()), await (await latestPhotos()).exportAll());
+      const data = JSON.stringify({ ...JSON.parse(records), ...backupPortfolio(current.watches) });
+      content = withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll());
     } else content = vaultCSV(current);
     download(content, 'MrTicTocTalk-Vault.' + format, json ? 'application/json' : 'text/csv;charset=utf-8');
     if (!json) return 'Your export is ready to download.';
@@ -66,7 +69,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
   async function importCollection(raw) {
     const apart = splitPhotos(raw);
-    const { main, extras } = splitBackup(apart.rest);
+    const { main, extras, portfolio } = splitBackup(apart.rest);
     const incoming = parseBackup(main);
     const current = db.load();
     const recovering = Boolean(current.error);
@@ -95,8 +98,9 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         const store = openExtras();
         store.save(mergeExtras(store.load(), extras));
       }
+      if (portfolio) restorePortfolio(portfolio, restored.watches);
     } catch {
-      throw Error('Watches were restored, but some photos or Wrist Check data could not be saved. Free up browser space and try this backup again.');
+      throw Error('Watches were restored, but some photos, Wrist Check data or portfolio data could not be saved. Free up browser space and try this backup again.');
     } finally {
       reload();
       if (photoStore) await latestPhotos().catch(() => {});

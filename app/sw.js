@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = '5';
+const VERSION = '9';
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -8,7 +8,7 @@ const MAX_PHOTO_BYTES = 512 * 1024;
 const CATALOGUE = '/watch-search/data/index.json';
 const SILHOUETTE = '/assets/img/models/silhouette-sport.svg';
 const STATIC = [
-  '/app/', '/app/app.css', '/app/app.js', '/app/install.js', '/app/values.mjs',
+  '/app/', '/app/app.css', '/app/app.js', '/app/install.js', '/app/values.mjs', '/app/portfolio.mjs',
   '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/backup.js',
   '/app/manifest.webmanifest', '/app/maskable-512.png',
   '/assets/img/brand/logo-mark.png', '/assets/img/brand/favicon-32x32.png',
@@ -56,11 +56,17 @@ async function cachedPhoto(path) {
   if (cached) return cached;
   try {
     const response = await fetch(publicRequest(path));
-    if (response.ok && response.headers.get('content-type')?.startsWith('image/')) {
+    const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+    if (response.ok && (type?.startsWith('image/') || type === 'application/octet-stream')) {
       const copy = response.clone();
       // Serialize writes so concurrent results cannot exceed the cap.
       photoWrites = photoWrites.catch(() => {}).then(async () => {
-        if ((await copy.clone().blob()).size > MAX_PHOTO_BYTES) return;
+        const blob = await copy.clone().blob();
+        if (blob.size < 20 || blob.size > MAX_PHOTO_BYTES) return;
+        const header = new DataView(await blob.slice(0, 12).arrayBuffer());
+        // A .webp URL can still return a generic error page or another binary.
+        if (header.getUint32(0) !== 0x52494646 || header.getUint32(8) !== 0x57454250 ||
+          header.getUint32(4, true) !== blob.size - 8) return;
         await cache.put(path, copy);
         const keys = await cache.keys();
         for (const oldest of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(oldest);
@@ -69,7 +75,9 @@ async function cachedPhoto(path) {
     }
     if (response.ok) return response;
   } catch { /* A photo may not have been viewed before going offline. */ }
-  return (await caches.open(SHELL)).match(SILHOUETTE);
+  // The thumbnail loader already shows a silhouette. An empty response keeps
+  // the fallback from being displayed and credited as a catalogue photo.
+  return new Response(null, { status: 204 });
 }
 
 self.addEventListener('fetch', event => {

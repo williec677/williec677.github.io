@@ -7,3 +7,6 @@
   </div>
   {% unless include.status %}<p class="visually-hidden" data-search-announcement role="status"></p>{% endunless %}
 </div>
+{% if page.url == '/watch-search/' and include.mode == 'find' %}
+<p><a href="{{ '/app/' | relative_url }}">Get the Collector's Vault app</a></p>
+{% endif -%}

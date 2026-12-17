@@ -1,14 +1,16 @@
-import { collectionNotice, dollarsToCents, moneyInput, needsBackup, newId,
+import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { button, itemOf, make } from '../watch-search/collection-actions.js';
-import { clearPhotoAfterIdentityEdit, loadPhotos, watchPhoto } from '../watch-search/photos.js';
+import { clearPhotoAfterIdentityEdit, loadPhotos, matchWatch, photoFor, watchPhoto } from '../watch-search/photos.js';
 import { display, referenceKey } from '../watch-search/lookup.js';
-import { openPhotoStore } from '../assets/js/vault-photos.js';
+import { openPhotoStore, preparePhoto } from '../assets/js/vault-photos.js';
 import { openExtras } from '../assets/js/vault-wear-log.js';
-import { collectionValue, formatValue, retailPrices } from './values.mjs';
+import { collectionValue, formatValue, retailPrices, retailValue } from './values.mjs';
 import { setupInstall, setupWorker } from './install.js';
 import { setupWishlist } from './wishlist-view.js';
 import { setupBackup } from './backup.js';
+import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
+  signedValue, snapshot } from './portfolio.mjs';
 
 const byId = id => document.getElementById(id);
 const db = openCollection();
@@ -19,10 +21,21 @@ const valueDialog = byId('value-dialog');
 const valueForm = byId('value-form');
 const deleteForm = byId('value-delete');
 const watchName = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unidentified watch';
-const tabs = ['collection', 'add', 'wishlist', 'more'];
-const pageSize = 10;
+const tabs = ['home', 'collection', 'add', 'wishlist', 'more'];
+const pageSize = 12;
 let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
-let tab = 'collection', selected, editing, duplicateRevision, savingWatch = false;
+let tab = 'home', view, editing, duplicateRevision, savingWatch = false, photoBusy = false;
+let destination = 'collection', range = 90, points = [], onboardingStep = 0;
+const prefs = readLocal(PREFS, {});
+let layout = prefs.layout === 'list' ? 'list' : 'grid';
+let onboarded = prefs.onboarded === true;
+let unvalued = false, selecting = false, binderOperation;
+const selection = new Set();
+const sourceLabels = { 'Personal estimate': 'Your estimate', 'Retail price': 'Retail', 'Purchase price': 'Paid' };
+const chartElements = {
+  chart: byId('value-chart'), line: byId('chart-line'), area: byId('chart-area'),
+  marker: byId('chart-marker'), readout: byId('chart-readout'), change: byId('value-change')
+};
 let activeDialog;
 let closedDialogSlot = false;
 const ownershipKey = 'mrtictoctalk:app-dismissed-ownership:v1';
@@ -36,27 +49,35 @@ function message(node, text = '') {
 }
 
 const status = (text = '') => { byId('status').textContent = text; };
-const wishlist = setupWishlist({ status, showDialog, closeDialog, requestClose });
+const wishlist = setupWishlist({ status, showDialog, closeDialog, requestClose,
+  photoOf: watch => photoOf(watch, { owner: false }), shoppingLink, startSearch: () => startAdd('wishlist') });
 const backup = setupBackup({
   db, latestPhotos, reload: reloadCollection, reloadWishlist: wishlist.reload, refreshControls: refreshBackupControls
 });
-setupInstall({ banner: byId('install-banner'), more: byId('install-more') });
+setupInstall({ banner: byId('install-banner'), more: byId('install-more'), status, showSteps: steps => {
+  byId('install-steps').replaceChildren(...steps.map(step => make('li', step)));
+  showDialog(byId('install-dialog'));
+} });
+byId('close-install').addEventListener('click', requestClose);
 setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
-  editing: () => backup.editing() || wishlist.editing() || valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
+  editing: () => backup.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
 
-const formSnapshot = form => JSON.stringify([...new FormData(form)]);
+const formSnapshot = form => JSON.stringify([...new FormData(form)]
+  .filter(([, value]) => !(value instanceof File) || value.name)
+  .map(([key, value]) => [key, value instanceof File ? [value.name, value.size] : value]));
 
-function showDialog(dialog, form, busy) {
+function showDialog(dialog, form, busy = () => false) {
   const token = newId();
-  const before = formSnapshot(form);
+  const before = form && formSnapshot(form);
   const entry = { ...history.state, vaultTab: tab, vaultDialog: token };
   delete entry.vaultClosedDialog;
-  if (closedDialogSlot) history.replaceState(entry, '');
-  else history.pushState(entry, '');
-  closedDialogSlot = false;
-  activeDialog = { dialog, token, busy, dirty: () => before !== formSnapshot(form) };
+  pushEntry(entry);
+  activeDialog = {
+    dialog, token, busy, index: history.state.vaultIndex,
+    dirty: () => form && before !== formSnapshot(form)
+  };
   dialog.showModal();
 }
 
@@ -88,7 +109,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
   });
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href]')]
+    const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href]')]
       .filter(control => control.getClientRects().length > 0);
     const first = controls[0], last = controls.at(-1);
     if (!first || document.activeElement !== (event.shiftKey ? first : last)) return;
@@ -99,40 +120,60 @@ for (const dialog of document.querySelectorAll('dialog')) {
 
 function showTab(next, { focus = true, focusSearch = true } = {}) {
   tab = next;
+  view = history.state?.vaultView;
+  if (next === 'add') setAddDestination(history.state?.vaultAddDestination ?? 'collection');
   for (const name of tabs) {
-    byId(name).hidden = name !== next;
+    byId(name).hidden = Boolean(view) || name !== next;
     const control = document.querySelector('.tab-bar [data-open="' + name + '"]');
     if (name === next) control.setAttribute('aria-current', 'page');
     else control.removeAttribute('aria-current');
   }
-  byId('install-banner').classList.toggle('outside-collection', next !== 'collection');
+  byId('pushed').hidden = !view;
+  if (view) renderView();
+  if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
   window.scrollTo(0, 0);
-  if (focus) {
-    if (next === 'add' && focusSearch) (addForm.hidden ? query : byId('confirmation')).focus();
-    else byId(next + '-title').focus();
-  }
+  if (!focus) return;
+  if (view) byId('pushed-title').focus();
+  else if (next === 'add' && focusSearch) (addForm.hidden ? query : byId('confirmation')).focus();
+  else byId(next + '-title').focus();
 }
 
-function navigateTab(next) {
-  if (next !== tab) {
-    // Replace a retired dialog slot with the next tab so it leaves no extra step.
-    const entry = { vaultTab: next, vaultHasPreviousTab: true };
-    if (closedDialogSlot) history.replaceState(entry, '');
-    else history.pushState(entry, '');
-    closedDialogSlot = false;
+function pushEntry(entry) {
+  entry.vaultIndex = history.state.vaultIndex + (closedDialogSlot ? 0 : 1);
+  if (closedDialogSlot) history.replaceState(entry, '');
+  else history.pushState(entry, '');
+  closedDialogSlot = false;
+}
+
+function navigateTab(next, addDestination = 'collection') {
+  if (next !== tab || view || next === 'add' && addDestination !== destination) {
+    pushEntry({ vaultTab: next, vaultHasPreviousTab: true,
+      ...(next === 'add' && { vaultAddDestination: addDestination }) });
   }
   showTab(next);
 }
 
+function openView(type, id, parentTab = tab) {
+  pushEntry({ vaultTab: parentTab, vaultView: { type, id }, vaultHasPreviousTab: true,
+    ...(parentTab === 'add' && { vaultAddDestination: destination }) });
+  showTab(parentTab);
+}
+
+byId('back-view').addEventListener('click', () => history.back());
+
 window.addEventListener('popstate', event => {
   const entry = event.state;
-  const next = tabs.includes(entry?.vaultTab) ? entry.vaultTab : 'collection';
+  const next = tabs.includes(entry?.vaultTab) ? entry.vaultTab : 'home';
+  const sameView = entry?.vaultView?.id === view?.id && entry?.vaultView?.type === view?.type;
+  const sameDestination = next !== 'add' || (entry?.vaultAddDestination ?? 'collection') === destination;
   const wasClosedSlot = closedDialogSlot;
   closedDialogSlot = Boolean(entry?.vaultClosedDialog);
-  if (activeDialog && entry?.vaultDialog !== activeDialog.token) {
+  if (activeDialog) {
+    if (entry?.vaultDialog === activeDialog.token) return;
     if (!mayCloseDialog()) {
-      history.pushState({ ...entry, vaultTab: tab, vaultDialog: activeDialog.token }, '');
-      closedDialogSlot = false;
+      // Return to the original dialog entry without adding a step or losing Forward history.
+      const destination = entry?.vaultIndex ?? activeDialog.index - 1;
+      history.go(activeDialog.index - destination || 1);
       return;
     }
     closeDialog();
@@ -142,12 +183,11 @@ window.addEventListener('popstate', event => {
     history.replaceState({ ...base, vaultClosedDialog: true }, '');
     closedDialogSlot = true;
   }
-  if (wasClosedSlot && !closedDialogSlot && next === tab && entry?.vaultHasPreviousTab) {
-    // Only skip the retired slot in response to a Back navigation already in progress.
+  if (wasClosedSlot && !closedDialogSlot && next === tab && sameView && sameDestination && entry?.vaultHasPreviousTab) {
     history.back();
     return;
   }
-  if (next !== tab) {
+  if (next !== tab || !sameView || !sameDestination) {
     status('');
     showTab(next, { focusSearch: false });
   }
@@ -155,52 +195,197 @@ window.addEventListener('popstate', event => {
 
 document.querySelectorAll('[data-open]').forEach(control => control.addEventListener('click', () => {
   status('');
-  navigateTab(control.dataset.open);
+  if (control.dataset.open === 'add') startAdd('collection');
+  else navigateTab(control.dataset.open);
 }));
 
-function photoOf(watch, size = 76) {
-  const owner = photos?.thumb(watch.id);
-  if (owner) {
-    const figure = make('figure', undefined, 'watch-photo');
+function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
+  const source = owner && (large ? photos?.full(watch.id) : photos?.thumb(watch.id));
+  const size = large ? 340 : 160;
+  if (source) {
+    const figure = make('figure', undefined, 'watch-photo owner-photo');
     const img = make('img');
-    img.src = owner;
+    img.src = source;
     img.alt = 'Owner photo';
     img.width = img.height = size;
     figure.append(img);
     return figure;
   }
-  // The shared private view warms the same approved public thumbnails for everyone.
-  return watchPhoto(watch, { size, data: photoData, context: catalogue, caption: true, privateView: true });
+  const figure = watchPhoto(watch, { size, data: photoData, context: catalogue, privateView: true });
+  if (credit && photoData) {
+    const photo = photoFor(watch, photoData, catalogue);
+    if (photo.matched) {
+      const creditLine = make('p', undefined, 'photo-credit');
+      const link = make('a', 'Image: ' + photo.credit + (photo.kind === 'open_license' ? ', ' + photo.license : ''));
+      link.href = '/photo-credits/#' + photo.matched;
+      if (photo.level === 'family') creditLine.append('Photo shows the ' + photo.brand + ' ' + photo.family + ' family. ');
+      creditLine.append(link);
+      const img = figure.querySelector('img');
+      img.addEventListener('load', () => {
+        if (img.src.startsWith('blob:')) figure.append(creditLine);
+      });
+    }
+  }
+  return figure;
+}
+
+function shoppingLink(watch) {
+  const root = make('div', undefined, 'shopping');
+  const link = make('a', 'See current prices', 'secondary');
+  const keywords = [watch.brand ?? watch.maker, watch.model || watch.collection, watch.reference].filter(Boolean).join(' ');
+  link.href = 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(keywords);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  const offline = make('p', 'Connect to the internet to see current prices.', 'label shopping-offline');
+  link.addEventListener('click', event => {
+    if (!navigator.onLine) event.preventDefault();
+  });
+  root.append(link, offline);
+  return root;
+}
+
+function binderData() {
+  return normalizeBinders(readLocal(BINDERS, {}), new Set(state.watches.map(watch => watch.id)));
+}
+
+function saveBinders(data) {
+  localStorage.setItem(BINDERS, JSON.stringify(data));
+}
+
+function ownedEntries() {
+  const { watches } = state;
+  const { values } = collectionValue(watches, prices);
+  return watches.map((watch, index) => ({ watch, ...values[index] })).reverse();
+}
+
+function ownedCard({ watch, cents, label }, { selectable = false } = {}) {
+  const li = make('li', undefined, 'card');
+  const control = button('', () => {
+    if (selectable && selecting) toggleSelected(watch.id);
+    else openView('watch', watch.id);
+  }, 'tile-main');
+  control.dataset.watch = watch.id;
+  const copy = make('span', undefined, 'tile-copy');
+  copy.append(make('strong', watchName(watch)));
+  if (watch.reference) copy.append(make('span', watch.reference, 'reference'));
+  copy.append(make('span', cents == null ? label : formatValue(cents), 'watch-value'));
+  if (cents != null) copy.append(make('span', sourceLabels[label], 'reference'));
+  control.append(photoOf(watch), copy);
+  if (selectable) {
+    if (selecting) control.setAttribute('aria-pressed', String(selection.has(watch.id)));
+    let hold, start;
+    control.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || selecting) return;
+      start = [event.clientX, event.clientY];
+      hold = setTimeout(() => {
+        selecting = true;
+        toggleSelected(watch.id);
+      }, 480);
+    });
+    control.addEventListener('pointermove', event => {
+      if (start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 12) clearTimeout(hold);
+    });
+    for (const name of ['pointerup', 'pointercancel', 'pointerleave']) {
+      control.addEventListener(name, () => clearTimeout(hold));
+    }
+    control.addEventListener('contextmenu', event => event.preventDefault());
+  }
+  li.append(control);
+  return li;
+}
+
+function countLabel(count) {
+  return count + (count === 1 ? ' watch' : ' watches');
+}
+
+function compareValue(a, b) {
+  return (b.cents ?? -1) - (a.cents ?? -1);
+}
+
+function renderHome(entries, totals) {
+  const { total, missing } = totals;
+  const { watches, error } = state;
+  byId('total').textContent = total == null ? '—' : formatValue(total);
+  byId('count').textContent = error ? '' : countLabel(watches.length);
+  const hint = byId('missing');
+  hint.hidden = !missing;
+  hint.textContent = countLabel(missing) + (missing === 1 ? ' has' : ' have') + ' no value yet. Add estimates';
+  byId('empty').hidden = Boolean(error || watches.length);
+  let paid = 0n, gain = 0n, hasPaid = false;
+  for (const { watch, cents } of entries) {
+    if (watch.purchase == null || cents == null) continue;
+    hasPaid = true;
+    paid += BigInt(watch.purchase);
+    gain += BigInt(cents) - BigInt(watch.purchase);
+  }
+  byId('paid-summary').hidden = !hasPaid;
+  byId('paid-summary').textContent = 'Paid ' + formatValue(paid) + ' · Gain/loss ' + signedValue(gain);
+  byId('paid-summary').dataset.trend = gain === 0n ? '' : gain > 0n ? 'up' : 'down';
+  const leaders = entries.filter(entry => entry.cents != null).sort(compareValue).slice(0, 4);
+  byId('leaders').hidden = !leaders.length;
+  byId('most-valuable').replaceChildren(...leaders.map(entry => ownedCard(entry)));
+  const { binders, assign } = binderData();
+  byId('home-binders').replaceChildren(...[{ name: 'All watches' }, ...binders].map(({ id, name }) => {
+    const items = id ? entries.filter(({ watch }) => assign[watch.id] === id) : entries;
+    const subtotal = items.reduce((sum, entry) => sum + BigInt(entry.cents ?? 0), 0n);
+    const control = button('', () => id ? openView('binder', id, 'collection') : openCollectionView(), 'binder-card');
+    control.append(make('strong', name), make('span', countLabel(items.length), 'label'),
+      make('span', items.some(entry => entry.cents != null) ? formatValue(subtotal) : '—', 'watch-value'));
+    return control;
+  }));
+  if (!error) points = snapshot(total, watches.length);
+  refreshChart();
+  renderOnboarding();
+}
+
+function renderCollection(entries = ownedEntries()) {
+  const { binders } = binderData();
+  const chips = byId('binder-chips');
+  chips.replaceChildren(...binders.map(binder => button(binder.name, () => openView('binder', binder.id))),
+    button('+ New binder', () => openBinderEditor({ action: 'create' })));
+  if (!state.error) chips.prepend(button('All watches', () => openCollectionView()));
+  const search = byId('owned-query').value.trim().toLocaleLowerCase();
+  const brand = byId('brand-filter');
+  const currentBrand = brand.value;
+  const brands = [...new Set(entries.map(({ watch }) => watch.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  brand.replaceChildren(new Option('All brands', ''), ...brands.map(name => new Option(name, name)));
+  if (brands.includes(currentBrand)) brand.value = currentBrand;
+  const sort = byId('watch-sort').value;
+  const sorters = {
+    high: compareValue, low: (a, b) => (a.cents ?? Infinity) - (b.cents ?? Infinity),
+    brand: (a, b) => watchName(a.watch).localeCompare(watchName(b.watch)),
+    date: (a, b) => b.watch.purchase_date.localeCompare(a.watch.purchase_date)
+  };
+  const visible = entries.filter(({ watch, cents }) =>
+    (!brand.value || watch.brand === brand.value) && (!unvalued || cents == null) &&
+    [watch.brand, watch.model, watch.reference].join(' ').toLocaleLowerCase().includes(search));
+  if (sorters[sort]) visible.sort(sorters[sort]);
+  const list = byId('watches');
+  const focusId = list.contains(document.activeElement) ? document.activeElement.dataset.watch : null;
+  list.classList.toggle('compact', layout === 'list');
+  list.replaceChildren(...visible.map(entry => ownedCard(entry, { selectable: true })));
+  if (focusId) list.querySelector('[data-watch="' + focusId + '"]')?.focus({ preventScroll: true });
+  message(byId('collection-empty'), !state.error && !visible.length
+    ? state.watches.length ? 'No watches match these filters.' : 'Your collection starts here.' : '');
+  byId('unvalued').setAttribute('aria-pressed', String(unvalued));
+  byId('select-watches').setAttribute('aria-pressed', String(selecting));
+  byId('select-watches').textContent = selecting ? 'Done' : 'Select';
+  byId('selection-actions').hidden = !selecting;
+  byId('selected-count').textContent = selection.size + ' selected';
+  byId('move-selected').disabled = byId('delete-selected').disabled = !selection.size;
+  byId('layout-toggle').textContent = layout === 'grid' ? 'List view' : 'Grid view';
+  byId('layout-setting').value = layout;
 }
 
 function render() {
-  const { watches, error } = state;
-  const { total, missing, values } = collectionValue(watches, prices);
-  byId('total').textContent = total == null ? '—' : formatValue(total);
-  byId('count').textContent = error ? '' : watches.length + (watches.length === 1 ? ' watch' : ' watches');
-  byId('missing').textContent = missing === 1 && watches.length === 1 ? '1 watch has no value yet'
-    : missing ? missing + ' of ' + watches.length + ' watches ' + (missing === 1 ? 'has' : 'have') + ' no value yet' : '';
-  byId('empty').hidden = Boolean(error || watches.length);
+  const { watches } = state;
+  const entries = ownedEntries();
+  renderHome(entries, collectionValue(watches, prices));
+  renderCollection(entries);
+  if (view && !photoBusy) renderView();
+  if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
   byId('backup-reminder').hidden = !needsBackup(state);
   refreshBackupControls();
-  const list = byId('watches');
-  const focusId = list.contains(document.activeElement) ? document.activeElement.dataset.watch : null;
-  list.replaceChildren(...watches.map((watch, index) => {
-    const { cents, label } = values[index];
-    const card = make('li', undefined, 'card');
-    const open = button('', () => openValue(watch));
-    open.dataset.watch = watch.id;
-    open.append(make('strong', watchName(watch)));
-    if (watch.reference) open.append(make('span', watch.reference, 'reference'));
-    open.append(make('span', cents == null ? label : formatValue(cents), 'watch-value'));
-    if (cents != null) open.append(make('span', label, 'reference'));
-    if (watch.purchase != null && label !== 'Purchase price') {
-      open.append(make('span', 'Purchase price ' + formatValue(watch.purchase), 'reference'));
-    }
-    card.append(photoOf(watch), open);
-    return card;
-  }).reverse());
-  if (focusId) list.querySelector('[data-watch="' + focusId + '"]')?.focus({ preventScroll: true });
 }
 
 function refreshBackupControls() {
@@ -208,9 +393,8 @@ function refreshBackupControls() {
 }
 
 function warmCollection() {
-  if (!state.watches.length) return;
-  if (!photos) latestPhotos().catch(() => {});
-  if (!catalogue) preloadCatalogue().then(render).catch(() => {});
+  if (!photos && state.watches.length) latestPhotos().catch(() => {});
+  if (!catalogue || !photoData) preloadCatalogue().then(() => { render(); wishlist.reload(); }).catch(() => {});
 }
 
 function reloadCollection() {
@@ -220,7 +404,7 @@ function reloadCollection() {
   const note = collectionNotice({ ...state, conflicts: [] });
   if (note) status(note);
   refreshOwnershipNotice(state.conflicts);
-  if (state.watches.length && (!catalogue || !photos)) {
+  if (!catalogue || !photoData || state.watches.length && !photos) {
     if (window.requestIdleCallback) window.requestIdleCallback(warmCollection, { timeout: 500 });
     else window.setTimeout(warmCollection, 0);
   }
@@ -279,10 +463,14 @@ function confirmWatchDeletion(active) {
   message(byId('value-error'));
 }
 
-function openValue(watch) {
-  editing = { watch, revision: state.revision };
+function openValue(watch, quick = false) {
+  editing = { watch, revision: state.revision, quick };
+  valueForm.reset();
+  byId('quick-edit-fields').hidden = !quick;
+  if (quick) fillBinders(valueForm.elements.binder, binderData().assign[watch.id]);
   byId('value-watch').textContent = watchName(watch);
   for (const field of ['brand', 'model', 'reference', 'notes']) valueForm.elements[field].value = watch[field];
+  valueForm.elements.date.value = watch.purchase_date;
   valueForm.elements.purchase.value = moneyInput(watch.purchase);
   valueForm.elements.estimate.value = moneyInput(watch.estimate);
   confirmWatchDeletion(false);
@@ -291,18 +479,27 @@ function openValue(watch) {
 
 async function commitWatch(change, deleting = false) {
   if (savingWatch) return;
-  const controls = valueDialog.querySelectorAll('button, input, textarea');
+  const controls = valueDialog.querySelectorAll('button, input, textarea, select');
   savingWatch = true;
   controls.forEach(control => { control.disabled = true; });
   try {
-    const { watch, revision } = editing;
+    const { watch, revision, quick } = editing;
+    const file = !deleting && quick && valueForm.elements.photo.files[0];
+    const prepared = file ? await preparePhoto(file) : null;
     state = await change(watch, revision);
-    const notice = deleting ? await cleanDeletedWatch(watch.id) : 'Watch updated.';
+    let notice = deleting ? deletionNotice(1, await cleanDeletedWatch(watch.id)) : 'Watch updated.';
+    if (quick && !deleting) {
+      try {
+        assignWatches([watch.id], valueForm.elements.binder.value);
+        if (prepared) await (await latestPhotos()).set(watch.id, prepared);
+      } catch { notice = 'Watch updated. Check its binder and photo in watch details.'; }
+    }
     closeDialog();
     render();
     refreshOwnershipNotice(state.conflicts);
-    if (deleting) byId('collection-title').focus();
-    else byId('watches').querySelector('[data-watch="' + watch.id + '"]')?.focus({ preventScroll: true });
+    if (deleting && view?.type === 'watch') history.back();
+    else if (view) byId('pushed-title').focus();
+    else byId('collection-title').focus();
     status(notice);
   } catch (error) {
     reloadCollection();
@@ -315,6 +512,9 @@ async function commitWatch(change, deleting = false) {
 
 async function cleanDeletedWatch(id) {
   let complete = true;
+  selection.delete(id);
+  try { saveBinders(binderData()); }
+  catch { complete = false; }
   try {
     const extras = openExtras();
     const data = extras.load();
@@ -330,7 +530,12 @@ async function cleanDeletedWatch(id) {
   } catch { complete = false; }
   try { await (await latestPhotos()).remove(id); }
   catch { complete = false; }
-  return complete ? 'Watch deleted.' : 'Watch deleted. Some linked data could not be cleared.';
+  return complete;
+}
+
+function deletionNotice(count, complete) {
+  return (count === 1 ? 'Watch' : countLabel(count)) + ' deleted.' +
+    (complete ? '' : ' Some linked data could not be cleared.');
 }
 
 byId('cancel-value').addEventListener('click', requestClose);
@@ -351,7 +556,7 @@ valueForm.addEventListener('submit', event => {
     if (!model && watch.model) throw Error('Enter the model or name of the watch.');
     const updated = vaultEdit({
       brand: fields.brand.value.trim(), model, reference: fields.reference.value.trim(),
-      purchase: dollarsToCents(fields.purchase.value), valuation, notes: fields.notes.value,
+      purchase: dollarsToCents(fields.purchase.value), purchaseDate: fields.date.value, valuation, notes: fields.notes.value,
       estimateDate: valuation === watch.estimate ? watch.vault?.estimateDate : valuation == null ? '' : today()
     }, watch);
     clearPhotoAfterIdentityEdit(updated, watch);
@@ -366,13 +571,21 @@ deleteForm.addEventListener('submit', event => {
 
 function appendResults() {
   const rows = results.slice(shown, shown + pageSize).map(record => {
-    const row = make('li', undefined, 'card');
-    const pick = button('', () => openAdd(record));
-    pick.append(make('strong', watchName({ brand: record.maker, model: record.model || record.collection })),
-      make('span', record.reference, 'reference'));
+    const row = make('li', undefined, 'card search-card');
+    const item = itemOf(record, photoData);
+    const name = watchName(item);
+    const pick = button('', () => openPreview(record), 'tile-main');
+    const copy = make('span', undefined, 'tile-copy');
+    copy.append(make('strong', name), make('span', record.reference, 'reference'));
     const details = [record.dial, record.bracelet].filter(Boolean).map(display).join(' · ');
-    if (details) pick.append(make('span', details, 'reference'));
-    row.append(photoOf(record), pick);
+    if (details) copy.append(make('span', details, 'reference'));
+    const price = retailValue(item, prices);
+    if (price != null) copy.append(make('span', formatValue(price) + ' retail', 'watch-value'));
+    pick.append(photoOf(record, { owner: false }), copy);
+    const quick = button('+', () => quickAdd(item, destination, quick), 'quick-add');
+    quick.setAttribute('aria-label', 'Add ' + name + ' ' + record.reference);
+    if (recentlyAdded.has(destination + ':' + record.id)) markAdded(quick);
+    row.append(pick, quick);
     return row;
   });
   byId('results').append(...rows);
@@ -382,11 +595,171 @@ function appendResults() {
 }
 
 function preloadCatalogue() {
-  catalogueRequest ??= import('../watch-search/search-box.js').then(module => module.searchCatalogue())
-    .then(data => { catalogue = data; })
+  catalogueRequest ??= Promise.all([
+    import('../watch-search/search-box.js').then(module => module.searchCatalogue()),
+    loadPhotos().catch(() => undefined)
+  ]).then(([data, images]) => { catalogue = data; photoData = images; })
     .catch(error => { catalogueRequest = undefined; throw error; });
-  if (!photoData) loadPhotos().then(data => { photoData = data; }).catch(() => {});
   return catalogueRequest;
+}
+
+function refreshBrowse() {
+  const browse = byId('browse');
+  browse.hidden = Boolean(query.value.trim()) || !catalogue;
+  if (browse.hidden) return;
+  if (!byId('brand-tiles').childElementCount) {
+    byId('brand-tiles').replaceChildren(...catalogue.index.brands.map(({ name, count }) => {
+      const tile = button('', () => { query.value = name; search({ immediate: true }); }, 'brand-tile');
+      tile.append(make('strong', name), make('span', countLabel(count), 'label'));
+      return tile;
+    }));
+  }
+  const recent = ownedEntries().slice(0, 3);
+  byId('recent-adds').hidden = !recent.length || destination === 'wishlist';
+  byId('recent-watches').replaceChildren(...recent.map(entry => ownedCard(entry)));
+}
+
+function setAddDestination(target) {
+  if (destination === target) return;
+  destination = target;
+  closeAdd({ focus: false });
+  search({ immediate: true });
+  byId('confirmation').textContent = 'Enter watch details';
+  byId('add-title').textContent = target === 'wishlist' ? 'Add to Wishlist' : 'Add a watch';
+  byId('add-destination').textContent = target === 'wishlist' ? 'Search the catalogue for your wishlist' : '';
+  byId('manual').textContent = target === 'wishlist' ? 'Add to Wishlist manually' : 'Add a watch manually';
+}
+
+function startAdd(target) {
+  navigateTab('add', target);
+  preloadCatalogue().then(refreshBrowse).catch(() => {
+    if (!query.value.trim()) message(byId('search-status'), 'Search is unavailable. You can still add a watch manually.');
+  });
+}
+
+const recentlyAdded = new Map();
+const pendingAdds = new Set();
+
+function markAdded(control) {
+  control.textContent = '✓';
+  if (control.dataset.marked) return;
+  control.dataset.marked = 'true';
+  control.setAttribute('aria-label', control.getAttribute('aria-label') + ' (added)');
+  setTimeout(() => {
+    control.textContent = '+';
+    control.setAttribute('aria-label', control.getAttribute('aria-label').replace(/ \(added\)$/, ''));
+    delete control.dataset.marked;
+  }, 5500);
+}
+
+function snackbar(text, undo, details) {
+  const row = make('div', undefined, 'snackbar');
+  const label = make('p', text);
+  label.setAttribute('role', 'status');
+  row.append(label);
+  const undoButton = button('Undo', async () => {
+    undoButton.disabled = true;
+    try { await undo(); row.remove(); status('Add undone.'); }
+    catch (error) { label.textContent = error.message; undoButton.disabled = false; }
+  }, 'text-button');
+  row.append(undoButton, button('Add details', () => { row.remove(); details(); }, 'text-button'));
+  byId('snackbars').replaceChildren(row);
+  let timer = setTimeout(() => row.remove(), 5500);
+  row.addEventListener('focusin', () => clearTimeout(timer));
+  row.addEventListener('focusout', event => {
+    if (!row.contains(event.relatedTarget)) timer = setTimeout(() => row.remove(), 5500);
+  });
+}
+
+async function quickAdd(item, target, control, fromPreview = false) {
+  const key = target + ':' + item.catalogue_id;
+  if (pendingAdds.has(key) || fromPreview && activeDialog?.busy()) return;
+  pendingAdds.add(key);
+  control.disabled = true;
+  try {
+    let watch;
+    if (target === 'wishlist') {
+      watch = await wishlist.quickAdd(item);
+    } else {
+      const current = db.load();
+      if (current.error) throw Error(current.error);
+      const reference = referenceKey(item.reference);
+      if (reference && current.watches.some(saved => referenceKey(saved.reference) === reference) &&
+        !window.confirm('Already in your collection. Add another?')) return;
+      state = await db.add(item, current.revision);
+      watch = state.watches.at(-1);
+      render();
+    }
+    if (fromPreview && activeDialog?.dialog === byId('preview-dialog')) closeDialog();
+    recentlyAdded.set(key, watch.id);
+    setTimeout(() => { if (recentlyAdded.get(key) === watch.id) recentlyAdded.delete(key); }, 5500);
+    if (!fromPreview) markAdded(control);
+    snackbar(target === 'wishlist' ? 'Added to Wishlist' : 'Added', async () => {
+      if (target === 'wishlist') await wishlist.remove(watch);
+      else {
+        const current = db.load();
+        const saved = current.watches.find(entry => entry.id === watch.id);
+        if (JSON.stringify(saved) !== JSON.stringify(watch)) throw Error('This watch changed after it was added.');
+        state = await db.remove(watch.id, current.revision);
+        await cleanDeletedWatch(watch.id);
+        render();
+      }
+      recentlyAdded.delete(key);
+      if (!fromPreview) control.textContent = '+';
+    }, () => {
+      if (target === 'wishlist') wishlist.open(watch);
+      else {
+        const saved = state.watches.find(entry => entry.id === watch.id);
+        if (!saved) { status('This watch is no longer in your collection.'); return; }
+        openView('watch', watch.id);
+        openValue(saved, true);
+      }
+    });
+  } catch (error) {
+    if (fromPreview) message(byId('preview-error'), error.message);
+    else message(byId('search-status'), error.message);
+  } finally {
+    pendingAdds.delete(key);
+    control.disabled = false;
+  }
+}
+
+function renderSpecs(root, record, watch = {}) {
+  const list = make('dl', undefined, 'facts');
+  const specs = watch.specs ?? {};
+  const fields = {
+    Collection: record?.collection ?? watch.collection,
+    'Case size': record?.case_size_mm ? record.case_size_mm + ' mm' : specs.size,
+    Dial: display(record?.dial) || specs.dial,
+    Bezel: display(record?.bezel) || specs.bezel,
+    'Bracelet / strap': display(record?.bracelet) || specs.bracelet,
+    Metal: display(record?.metal) || specs.metal
+  };
+  addFacts(list, fields);
+  if (list.childElementCount) root.append(make('h2', 'Specifications'), list);
+}
+
+function openPreview(record) {
+  const root = byId('preview-content');
+  const item = itemOf(record, photoData);
+  byId('preview-title').textContent = watchName(item);
+  const hero = photoOf(record, { large: true, owner: false, credit: true });
+  hero.classList.add('detail-photo');
+  root.replaceChildren(hero, make('p', item.reference, 'reference'));
+  const price = retailValue(item, prices);
+  if (price != null) root.append(make('p', formatValue(price) + ' retail', 'watch-value'));
+  renderSpecs(root, record);
+  root.append(shoppingLink(item));
+  const actions = make('div', undefined, 'actions');
+  const add = button('Add to Collection', () => quickAdd(item, 'collection', add, true), 'primary');
+  const want = button('Add to Wishlist', () => quickAdd(item, 'wishlist', want, true), 'secondary');
+  actions.append(add, want, button('Close', requestClose, 'secondary'));
+  const error = make('p');
+  error.id = 'preview-error';
+  error.setAttribute('role', 'alert');
+  error.hidden = true;
+  root.append(actions, error);
+  showDialog(byId('preview-dialog'), undefined, () => add.disabled || want.disabled);
 }
 
 function search({ immediate = false } = {}) {
@@ -396,6 +769,7 @@ function search({ immediate = false } = {}) {
   byId('results').replaceChildren();
   byId('more-results').hidden = true;
   message(byId('search-status'));
+  refreshBrowse();
   if (text.length < 2) return;
   searchTimer = setTimeout(async () => {
     try {
@@ -432,30 +806,19 @@ query.addEventListener('keydown', event => {
   }
 });
 byId('more-results').addEventListener('click', () => appendResults()?.focus());
-byId('manual').addEventListener('click', () => openAdd());
+byId('manual').addEventListener('click', () => destination === 'wishlist' ? wishlist.open() : openAdd());
 
-function openAdd(record) {
-  selected = record;
+function openAdd() {
   duplicateRevision = undefined;
-  const title = byId('confirmation');
-  title.textContent = record ? 'Is this your watch?' : 'Enter watch details';
+  byId('confirmation').textContent = 'Enter watch details';
   addForm.reset();
-  addForm.elements.model.required = !record;
-  byId('identity').hidden = Boolean(record);
-  byId('selected').replaceChildren();
-  if (record) {
-    byId('selected').append(make('p', watchName({ brand: record.maker, model: record.model || record.collection })),
-      make('p', record.reference), photoOf(record, 108));
-    const details = [record.dial, record.bracelet, record.case_size_mm && record.case_size_mm + ' mm']
-      .filter(Boolean).map(display).join(' · ');
-    if (details) byId('selected').append(make('p', details));
-  }
+  addForm.elements.model.required = true;
+  fillBinders(addForm.elements.binder);
   byId('save-watch').textContent = 'Add to My Collection';
   message(byId('add-error'));
   byId('search').hidden = true;
   addForm.hidden = false;
-  if (record) title.focus();
-  else addForm.elements.brand.focus();
+  addForm.elements.brand.focus();
 }
 
 function closeAdd({ focus = true } = {}) {
@@ -479,7 +842,7 @@ addForm.addEventListener('submit', async event => {
     const current = db.load();
     if (current.error) throw Error(current.error);
     const fields = addForm.elements;
-    const item = selected ? itemOf(selected, photoData) : {
+    const item = {
       brand: fields.brand.value.trim(), model: fields.model.value.trim(), reference: fields.reference.value.trim(),
       source: 'manual'
     };
@@ -493,13 +856,23 @@ addForm.addEventListener('submit', async event => {
       submit.textContent = 'Add another';
       return;
     }
+    const file = fields.photo.files[0];
+    const prepared = file ? await preparePhoto(file) : null;
     state = await db.add({ ...item, purchase, purchase_date: fields.date.value }, current.revision);
-    closeAdd({ focus: false });
-    query.value = '';
-    search();
+    const watch = state.watches.at(-1);
+    let notice = 'Watch added.';
+    try {
+      if (fields.binder.value) assignWatches([watch.id], fields.binder.value);
+      if (prepared) {
+        const store = await latestPhotos();
+        await store.set(watch.id, prepared);
+      }
+    } catch {
+      notice = 'Watch added. Check its binder and photo in watch details.';
+    }
+    closeAdd();
     render();
-    navigateTab('collection');
-    status('Watch added.');
+    status(notice);
   } catch (error) {
     message(byId('add-error'), error.message);
   } finally { submit.disabled = byId('cancel-add').disabled = false; }
@@ -516,13 +889,15 @@ for (const link of document.querySelectorAll('[data-full-vault]')) {
 
 const updateOnline = () => {
   byId('offline').hidden = navigator.onLine;
+  document.body.classList.toggle('is-offline', !navigator.onLine);
   if (navigator.onLine) {
     for (const feedback of document.querySelectorAll('[data-vault-offline]')) feedback.textContent = '';
   }
 };
 window.addEventListener('online', updateOnline);
 window.addEventListener('offline', updateOnline);
-window.addEventListener('storage', event => { if (ownsKey(event.key)) reloadCollection(); });
+window.addEventListener('storage', event => { if (ownsKey(event.key)) reloadCollection();
+  else if (event.key === BINDERS || event.key === HISTORY) render(); });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     reloadCollection();
@@ -531,7 +906,342 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-history.replaceState({ vaultTab: 'collection' }, '');
-showTab('collection', { focus: false });
+function refreshChart() {
+  for (const chip of byId('ranges').querySelectorAll('button')) {
+    chip.setAttribute('aria-pressed', String(Number(chip.dataset.days) === range));
+  }
+  renderChart(points, range, chartElements);
+}
+
+byId('ranges').addEventListener('click', event => {
+  const chip = event.target.closest('[data-days]');
+  if (chip) { range = Number(chip.dataset.days); refreshChart(); }
+});
+
+const onboardingCards = [
+  'Track what your watches are worth',
+  'Add a watch in seconds from 8,600+ watches',
+  'Private: saved on your phone, no account'
+];
+function renderOnboarding() {
+  const root = byId('onboarding');
+  if (!onboarded && state.watches.length) {
+    onboarded = true;
+    savePreference('onboarded', true);
+  }
+  root.hidden = onboarded || Boolean(state.error || state.watches.length);
+  if (root.hidden) return;
+  const last = onboardingStep === onboardingCards.length - 1;
+  byId('onboarding-title').textContent = onboardingCards[onboardingStep];
+  byId('onboarding-step').textContent = (onboardingStep + 1) + ' of ' + onboardingCards.length;
+  byId('onboarding-next').hidden = last;
+  byId('onboarding-add').hidden = !last;
+  const install = root.querySelector('[data-install]');
+  install.dataset.onboardingReady = String(last);
+  install.hidden = !last || install.dataset.installAvailable !== 'true';
+}
+
+function finishOnboarding(add) {
+  onboarded = true;
+  savePreference('onboarded', true);
+  renderOnboarding();
+  if (add) startAdd('collection');
+  else byId('home-title').focus();
+}
+
+byId('onboarding-next').addEventListener('click', () => { onboardingStep++; renderOnboarding(); });
+byId('onboarding-skip').addEventListener('click', () => finishOnboarding(false));
+byId('onboarding-add').addEventListener('click', () => finishOnboarding(true));
+let swipeStart;
+byId('onboarding').addEventListener('touchstart', event => {
+  swipeStart = [event.touches[0].clientX, event.touches[0].clientY];
+}, { passive: true });
+byId('onboarding').addEventListener('touchend', event => {
+  if (!swipeStart) return;
+  const [x, y] = swipeStart;
+  const { clientX, clientY } = event.changedTouches[0];
+  const dx = clientX - x;
+  if (Math.abs(dx) > 45 && Math.abs(clientY - y) < 35) {
+    onboardingStep = Math.max(0, Math.min(onboardingCards.length - 1, onboardingStep - Math.sign(dx)));
+    renderOnboarding();
+  }
+  swipeStart = undefined;
+});
+
+function openCollectionView({ missing = false, sort = 'recent' } = {}) {
+  byId('owned-query').value = byId('brand-filter').value = '';
+  byId('watch-sort').value = sort;
+  unvalued = missing;
+  selection.clear();
+  selecting = false;
+  renderCollection();
+  navigateTab('collection');
+}
+
+byId('view-all').addEventListener('click', () => openCollectionView({ sort: 'high' }));
+byId('missing').addEventListener('click', () => openCollectionView({ missing: true }));
+byId('owned-query').addEventListener('input', () => renderCollection());
+for (const id of ['watch-sort', 'brand-filter']) {
+  byId(id).addEventListener('change', () => renderCollection());
+}
+byId('reset-filters').addEventListener('click', () => {
+  byId('owned-query').value = byId('brand-filter').value = '';
+  unvalued = false;
+  renderCollection();
+});
+byId('unvalued').addEventListener('click', () => { unvalued = !unvalued; renderCollection(); });
+
+function setLayout(value) {
+  layout = value;
+  savePreference('layout', value);
+  renderCollection();
+}
+byId('layout-toggle').addEventListener('click', () => setLayout(layout === 'grid' ? 'list' : 'grid'));
+byId('layout-setting').addEventListener('change', event => setLayout(event.target.value));
+byId('clear-history').addEventListener('click', () => {
+  if (!window.confirm('Clear saved collection value history?')) return;
+  try {
+    localStorage.removeItem(HISTORY);
+    render();
+    status('Value history cleared.');
+  } catch { status('Value history could not be cleared.'); }
+});
+
+function toggleSelected(id) {
+  if (selection.has(id)) selection.delete(id);
+  else selection.add(id);
+  renderCollection();
+}
+
+byId('select-watches').addEventListener('click', () => {
+  selecting = !selecting;
+  if (!selecting) selection.clear();
+  renderCollection();
+});
+
+function fillBinders(select, current = '') {
+  const { binders } = binderData();
+  select.replaceChildren(new Option('No binder', ''), ...binders.map(binder => new Option(binder.name, binder.id)));
+  select.value = current;
+}
+
+function assignWatches(ids, binderId) {
+  const data = binderData();
+  if (binderId && !data.binders.some(binder => binder.id === binderId)) throw Error('This binder no longer exists.');
+  for (const id of ids) {
+    if (!state.watches.some(watch => watch.id === id)) continue;
+    if (binderId) data.assign[id] = binderId;
+    else delete data.assign[id];
+  }
+  saveBinders(data);
+}
+
+function openBinderEditor(operation) {
+  const { action, binder, ids } = operation;
+  const dialog = byId('binder-dialog');
+  const form = byId('binder-form');
+  binderOperation = operation;
+  const moving = action === 'move';
+  byId('binder-title').textContent = moving ? 'Move to binder' : binder ? 'Rename binder' : 'New binder';
+  byId('binder-name-label').hidden = moving;
+  byId('binder-target-label').hidden = !moving;
+  form.elements.name.required = !moving;
+  form.elements.name.value = binder?.name ?? '';
+  fillBinders(form.elements.target, moving && ids.length === 1 ? binderData().assign[ids[0]] : '');
+  message(byId('binder-error'));
+  showDialog(dialog, form);
+  (moving ? form.elements.target : form.elements.name).focus();
+}
+
+byId('cancel-binder').addEventListener('click', requestClose);
+byId('binder-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const { action, binder, ids } = binderOperation;
+  const fields = event.currentTarget.elements;
+  try {
+    let created;
+    if (action === 'move') {
+      assignWatches(ids, fields.target.value);
+      selection.clear();
+      selecting = false;
+    } else {
+      const data = binderData();
+      const name = fields.name.value.trim();
+      if (!name) throw Error('Enter a binder name.');
+      if (action === 'rename') {
+        const saved = data.binders.find(entry => entry.id === binder.id);
+        if (!saved) throw Error('This binder no longer exists.');
+        saved.name = name;
+      } else {
+        created = newId();
+        data.binders.push({ id: created, name, created: today() });
+      }
+      saveBinders(data);
+    }
+    closeDialog();
+    render();
+    if (created) openView('binder', created);
+    status(action === 'move' ? 'Binder updated.' : binder ? 'Binder renamed.' : 'Binder created.');
+  } catch (error) { message(byId('binder-error'), error.message); }
+});
+
+function deleteBinder(binder) {
+  if (!window.confirm('Delete ' + binder.name + '? Its watches will stay in your collection.')) return;
+  try {
+    const data = binderData();
+    data.binders = data.binders.filter(entry => entry.id !== binder.id);
+    data.assign = Object.fromEntries(Object.entries(data.assign).filter(([, id]) => id !== binder.id));
+    saveBinders(data);
+    render();
+    history.back();
+    status('Binder deleted.');
+  } catch (error) { status(error.message); }
+}
+
+byId('move-selected').addEventListener('click', () => openBinderEditor({ action: 'move', ids: [...selection] }));
+byId('delete-selected').addEventListener('click', async () => {
+  const ids = [...selection];
+  const current = state;
+  if (!ids.length || !window.confirm('Delete ' + countLabel(ids.length) + ' from your collection?')) return;
+  try {
+    if (current.error) throw Error(current.error);
+    const removing = new Set(ids);
+    const watches = current.watches.filter(watch => !removing.has(watch.id));
+    if (current.watches.length - watches.length !== removing.size) throw Error('The collection changed. Select the watches again.');
+    const conflicts = current.conflicts.filter(([watch]) => !removing.has(watch.id));
+    // Keep the revision check and commit every deletion in one store write.
+    const { held, backed_up_on } = current;
+    state = await db.restore({ watches, conflicts, held, backed_up_on }, 'replace', current.revision);
+    let complete = true;
+    for (const id of ids) {
+      if (!await cleanDeletedWatch(id)) complete = false;
+    }
+    selection.clear();
+    selecting = false;
+    render();
+    status(deletionNotice(ids.length, complete));
+  } catch (error) { reloadCollection(); status(error.message); }
+});
+
+function addFacts(list, facts) {
+  for (const [label, value] of Object.entries(facts)) {
+    if (value == null || value === '') continue;
+    const item = make('div');
+    item.append(make('dt', label), make('dd', value));
+    list.append(item);
+  }
+}
+
+function setViewMenu(...controls) {
+  const menu = byId('view-menu');
+  menu.replaceChildren(...controls);
+  menu.hidden = true;
+  byId('view-options').hidden = !controls.length;
+  byId('view-options').setAttribute('aria-expanded', 'false');
+}
+
+byId('view-options').addEventListener('click', () => {
+  const menu = byId('view-menu');
+  menu.hidden = !menu.hidden;
+  byId('view-options').setAttribute('aria-expanded', String(!menu.hidden));
+});
+
+function renderView() {
+  const root = byId('view-content');
+  if (view.type === 'watch') {
+    const entry = ownedEntries().find(({ watch }) => watch.id === view.id);
+    if (entry) { renderDetail(root, entry); return; }
+  } else {
+    const { binders, assign } = binderData();
+    const binder = binders.find(entry => entry.id === view.id);
+    if (binder) {
+      const watches = ownedEntries().filter(({ watch }) => assign[watch.id] === binder.id);
+      const summary = collectionValue(watches.map(entry => entry.watch), prices);
+      byId('pushed-title').textContent = binder.name;
+      setViewMenu(button('Rename binder', () => openBinderEditor({ action: 'rename', binder }), 'secondary'),
+        button('Delete binder', () => deleteBinder(binder), 'danger'));
+      const grid = make('ul', undefined, 'cards' + (layout === 'list' ? ' compact' : ''));
+      grid.append(...watches.map(entry => ownedCard(entry)));
+      root.replaceChildren(make('p', countLabel(watches.length) + ' · ' +
+        (summary.total == null ? 'No values yet' : formatValue(summary.total)), 'binder-total'), grid);
+      return;
+    }
+  }
+  byId('pushed-title').textContent = view.type === 'watch' ? 'Watch details' : 'Binder';
+  setViewMenu();
+  root.replaceChildren(make('p', 'This item is no longer available.'));
+}
+
+function renderDetail(root, { watch, cents, label }) {
+  byId('pushed-title').textContent = 'Watch details';
+  const details = button('Edit', () => openValue(watch), 'secondary');
+  setViewMenu(button('Edit', () => openValue(watch), 'secondary'),
+    button('Move to binder', () => openBinderEditor({ action: 'move', ids: [watch.id] }), 'secondary'),
+    button('Delete', () => { openValue(watch); confirmWatchDeletion(true); byId('keep-watch').focus(); }, 'danger'));
+  const photo = photoOf(watch, { large: true, credit: true });
+  photo.classList.add('detail-photo');
+  const controls = make('div', undefined, 'actions photo-actions');
+  const input = make('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.hidden = true;
+  input.addEventListener('change', () => {
+    if (input.files[0]) updatePhoto(watch, input.files[0]);
+  });
+  const hasPhoto = photos?.has(watch.id);
+  controls.append(input, button(hasPhoto ? 'Change photo' : 'Add your photo', () => input.click(), 'secondary'));
+  if (hasPhoto) controls.append(button('Remove photo', () => {
+    if (window.confirm('Remove your photo from this watch?')) updatePhoto(watch);
+  }, 'secondary'));
+  const overview = make('div', undefined, 'detail-overview');
+  overview.append(make('h2', watchName(watch)), make('p', watch.reference, 'reference'),
+    make('p', cents == null ? 'Add value' : formatValue(cents), 'detail-value'));
+  if (cents != null) overview.append(make('p', sourceLabels[label], 'label'));
+  const values = make('section', undefined, 'surface detail-section');
+  const list = make('dl', undefined, 'facts');
+  const retail = retailValue(watch, prices);
+  const difference = cents != null && watch.purchase != null ? BigInt(cents) - BigInt(watch.purchase) : null;
+  addFacts(list, {
+    'Personal estimate': watch.estimate == null ? 'Add an estimate' : formatValue(watch.estimate),
+    'Purchase price': watch.purchase == null ? 'Not entered' : formatValue(watch.purchase),
+    'Purchase date': watch.purchase_date ? longDate(watch.purchase_date) : '',
+    'Catalogue retail': retail == null ? '' : formatValue(retail),
+    'Gain/loss': difference == null ? '' : signedValue(difference)
+  });
+  if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
+  values.append(make('h2', 'Value'), list, shoppingLink(watch));
+  const info = make('section', undefined, 'surface detail-section');
+  const match = matchWatch(watch, catalogue);
+  const reference = referenceKey(watch.reference);
+  const exact = match && (match.id === watch.catalogue_id ||
+    reference && [match.reference, match.product_code].some(value => referenceKey(value) === reference));
+  renderSpecs(info, exact ? match : undefined, watch);
+  const ownership = make('dl', undefined, 'facts');
+  const { binders, assign } = binderData();
+  addFacts(ownership, {
+    Binder: binders.find(entry => entry.id === assign[watch.id])?.name ?? 'No binder',
+    Condition: watch.condition, 'Box and papers': watch.box_papers, Notes: watch.notes
+  });
+  info.append(make('h2', 'Ownership'), ownership);
+  root.replaceChildren(photo, controls, overview, values, info, details);
+}
+
+async function updatePhoto(watch, file) {
+  if (photoBusy) return;
+  photoBusy = true;
+  status(file ? 'Saving your photo…' : 'Removing your photo…');
+  try {
+    const store = await latestPhotos();
+    const prepared = file && await preparePhoto(file);
+    if (!db.load().watches.some(entry => entry.id === watch.id)) throw Error('This watch is no longer in your collection.');
+    if (prepared) await store.set(watch.id, prepared);
+    else await store.remove(watch.id);
+    status(file ? 'Photo saved.' : 'Photo removed.');
+  } catch (error) { status(error.message); }
+  finally { photoBusy = false; render(); }
+}
+
+history.replaceState({ vaultTab: 'home', vaultIndex: 0 }, '');
+showTab('home', { focus: false });
 updateOnline();
 reloadCollection();

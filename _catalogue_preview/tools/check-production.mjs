@@ -23,6 +23,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText } from '../verified.mjs';
 import { INTERNAL, plan, PUBLIC_UI } from '../public-build.mjs';
+import { checkVaultAppIntegration } from '../../_tools/check-vault-app-integration.mjs';
 
 import { validPhotos } from '../../watch-search/photos.js';
 
@@ -105,7 +106,8 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     paths.every(path => searchUiPaths.has(path));
   const takedownOnly = paths.includes(takedownSource) &&
     paths.every(path => path === takedownSource || path === publicPhotos || isDirectoryPage(path));
-  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && !takedownOnly && paths.some(isCatalogue);
+  const appIntegration = await checkVaultAppIntegration({ git, base, head, changes, baseSite, previewSite, baseline, built });
+  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && !takedownOnly && !appIntegration && paths.some(isCatalogue);
 
 
   // Every pull request: the checks themselves may not be weakened.

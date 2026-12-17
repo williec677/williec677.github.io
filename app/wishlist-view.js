@@ -6,10 +6,11 @@ import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-export function setupWishlist({ status, showDialog, closeDialog, requestClose }) {
+export function setupWishlist({ status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch }) {
   const store = openWishlist();
   const list = byId('wanted-watches');
   const add = byId('add-wanted');
+  const manual = byId('manual-wanted');
   const empty = byId('empty-wishlist');
   const panelError = byId('wishlist-error');
   const dialog = byId('wanted-dialog');
@@ -28,11 +29,14 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose })
       edit.setAttribute('aria-label', 'Edit ' + nameOf(watch) + (watch.reference ? ' ' + watch.reference : ''));
       const heading = make('span', undefined, 'wanted-heading');
       heading.append(make('strong', nameOf(watch)), make('span', 'Edit', 'wanted-edit'));
-      edit.append(heading);
-      if (watch.reference) edit.append(make('span', watch.reference, 'reference'));
-      edit.append(make('span', 'Target price', 'reference'),
+      const copy = make('span', undefined, 'wanted-copy');
+      copy.append(heading);
+      edit.append(photoOf(watch), copy);
+      if (watch.reference) copy.append(make('span', watch.reference, 'reference'));
+      if (watch.target === null) copy.append(make('span', 'No target set', 'reference'));
+      else copy.append(make('span', 'Target price', 'reference'),
         make('span', formatValue(watch.target), 'watch-value'));
-      row.append(edit);
+      row.append(edit, shoppingLink(watch));
       return row;
     }));
     if (focused) focusWatch(focused);
@@ -46,12 +50,12 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose })
   function load() {
     try {
       const watches = store.load();
-      add.hidden = false;
+      add.hidden = manual.hidden = false;
       empty.hidden = watches.length > 0;
       panelError.hidden = true;
       render(watches);
     } catch (error) {
-      add.hidden = empty.hidden = true;
+      add.hidden = manual.hidden = empty.hidden = true;
       panelError.textContent = error.message;
       panelError.hidden = false;
       render([]);
@@ -96,7 +100,8 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose })
     }
   }
 
-  add.addEventListener('click', () => open());
+  add.addEventListener('click', startSearch);
+  manual.addEventListener('click', () => open());
   byId('cancel-wanted').addEventListener('click', requestClose);
   remove.addEventListener('click', () => {
     byId('wanted-remove-name').textContent = nameOf(original);
@@ -119,5 +124,6 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose })
   });
   window.addEventListener('storage', event => { if (event.key === WISHLIST_KEY || event.key === null) load(); });
   load();
-  return { reload: load, editing: () => dialog.open };
+  return { reload: load, open, remove: async watch => { await store.remove(watch); load(); },
+    quickAdd: async item => { const [watch] = await store.save({ ...item, target: null }); load(); return watch; }, editing: () => dialog.open };
 }
