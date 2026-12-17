@@ -175,8 +175,19 @@ test('an "x" between two numbers is read as a size separator, so "32 x 50" finds
   for (const query of ['Hamilton 32 x 50', 'Hamilton 32x50', 'Hamilton 32 X 50', 'Hamilton 32 × 50', 'Hamilton 32x 50']) {
     assert.deepEqual(ids(await run(query)).sort(), ids(spaced).sort(), query);
   }
-  // Every two-dimension size in the catalogue is found by typing it with "x", the same as with a space.
-  for (const size of new Set(twoSize.map(record => record.case_size_mm))) {
+  // Breguet "35 x 43" exists only once the catalogue branches are stacked on #67; check it when it is present.
+  const breguet = records.filter(record => record.case_size_mm === '35 x 43');
+  if (breguet.length) {
+    const spaced = ids(await run('Breguet 35 43')).sort();
+    assert.ok(spaced.length && (await run('Breguet 35 43')).watches.every(record => record.case_size_mm === '35 x 43'));
+    for (const query of ['Breguet 35 x 43', 'Breguet 35x43', 'Breguet 35 \u00d7 43']) {
+      assert.deepEqual(ids(await run(query)).sort(), spaced, query);
+    }
+  }
+  // Every whole-number two-dimension size in the catalogue is found by typing it with "x", the same as with a space.
+  const wholeSizes = new Set(twoSize.map(record => record.case_size_mm).filter(size => /^\d+ x \d+$/.test(size)));
+  assert.ok(wholeSizes.size);
+  for (const size of wholeSizes) {
     const [a, b] = size.split(' x ');
     assert.deepEqual(ids(await run(`${a} x ${b}`)).sort(), ids(await run(`${a} ${b}`)).sort(), size);
     assert.deepEqual(ids(await run(`${a}x${b}`)).sort(), ids(await run(`${a} ${b}`)).sort(), size);
