@@ -10,7 +10,7 @@
 //   - once /watch-search/ is live it may never be removed: the page and its data, its Find a Watch nav link on every page
 //     that has one, and the robots directive must agree with its sitemap entry.
 //
-// Extra protections for a CATALOGUE change (any changed path under _catalogue_preview/ or watch-search/):
+// Extra protections for a CATALOGUE change (paths under _catalogue_preview/ or watch-search/, except scoped tool integrations):
 //   - it may change only _catalogue_preview/, watch-search/ and the workflow's catalogue step;
 //   - the rest of the built site must stay byte-for-byte what main publishes. Only the generated feed, sitemap
 //     and search index may differ in timestamp or order, and their entries must not change.
@@ -105,7 +105,18 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     paths.every(path => searchUiPaths.has(path));
   const takedownOnly = paths.includes(takedownSource) &&
     paths.every(path => path === takedownSource || path === publicPhotos || isDirectoryPage(path));
-  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && !takedownOnly && paths.some(isCatalogue);
+  const collectionStore = 'watch-search/collection-store.js';
+  const backupIntegration = paths.includes('app/backup.js') &&
+    changes.some(([status, path]) => status === 'M' && path === collectionStore) &&
+    paths.every(path => !isCatalogue(path) || [
+      collectionStore, '_catalogue_preview/tools/check-production.mjs', '_catalogue_preview/check-production.test.mjs'
+    ].includes(path)) &&
+    // Allow only these optional backup fields in the app integration. Every
+    // other change to the shared store follows the regular integration rules.
+    git('show', head + ':' + collectionStore) === git('show', git('merge-base', base, head).trim() + ':' + collectionStore)
+      .replace("fields.push('conflicts');", "fields.push('conflicts', 'value_history', 'binders');");
+  const catalogue = !collectionOnly && !searchIntegration && !browseIntegration && !takedownOnly &&
+    !backupIntegration && paths.some(isCatalogue);
 
 
   // Every pull request: the checks themselves may not be weakened.

@@ -18,6 +18,8 @@ const checkoutBaseline = [
   ''
 ].join('\n');
 const workflow = checkoutBaseline + '      - name: Check catalogue fixtures and payload sizes\n        run: node a\n      - name: Compare and check\n        run: python b\n';
+const COLLECTION_STORE = 'watch-search/collection-store.js';
+const BACKUP_FIELDS = "if (data.format === UNIFIED_FORMAT) fields.push('conflicts');\n";
 const NAV = '<a href="/watch-search/">Find a Watch</a>\n';
 const verified = (id, over = {}, status = 'verified') => ({
   id, maker: 'Rolex', collection: 'Submariner', model: 'Submariner', reference: id.split('-')[1].replace('m', '').slice(0, 6), product_code: id.split('-')[1].toUpperCase() + '-0001',
@@ -69,6 +71,7 @@ async function scenario({ head = async () => {}, site = async () => {}, source =
   await put(repo, WORKFLOW, workflow);
   await put(repo, '_layouts/default.html', 'Original layout\n');
   await put(repo, 'about.md', 'About\n');
+  await put(repo, COLLECTION_STORE, BACKUP_FIELDS);
   await put(repo, '_catalogue_preview/verified/rolex.json', sourceFile(RECORDS));
   await put(repo, '_catalogue_preview/notes.md', 'Notes\n');
   git('add', '-A'); git('commit', '-q', '-m', 'base');
@@ -175,6 +178,22 @@ test('the always-on protections still stop an unrelated pull request: preview pa
   await fails({ head: unrelated, site: async (s, w) => w(s, 'watch-search/data/rolex-1.json', [{ ...outputsFor(RECORDS)[1].object[0], price: 9000 }]) }, /price|differs/i);
   await fails({ head: unrelated, site: async (s, w) => w(s, 'watch-search/extra.html', '<p>x</p>\n') }, /not planned/);
   await fails({ head: async (repo, write) => write(repo, WORKFLOW, workflow.replace('python b', 'echo skipped')) }, /may not change outside its catalogue step/);
+});
+
+test('the app backup integration can add portfolio fields while catalogue isolation still applies', async () => {
+  const head = async (repo, write) => {
+    await write(repo, 'app/backup.js', '// app backup\n');
+    await write(repo, COLLECTION_STORE, BACKUP_FIELDS.replace("'conflicts'", "'conflicts', 'value_history', 'binders'"));
+  };
+  await passes({ head }, { catalogue: false });
+  await fails({ head: async (repo, write) => {
+    await head(repo, write);
+    await catalogueEdit(repo, write);
+  } }, /Unexpected branch change app\/backup\.js/);
+  await fails({ head: async (repo, write) => {
+    await head(repo, write);
+    await write(repo, COLLECTION_STORE, BACKUP_FIELDS + '// another change\n');
+  } }, /Unexpected branch change app\/backup\.js/);
 });
 
 test('catalogue changes cannot be mixed with other site changes', async () => {
