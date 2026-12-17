@@ -379,6 +379,7 @@
       "reference": "L1.650.4.02.2",
       "product_code": "L1.650.4.02.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -401,6 +402,7 @@
       "reference": "L1.650.4.02.6",
       "product_code": "L1.650.4.02.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -423,6 +425,7 @@
       "reference": "L1.650.4.52.2",
       "product_code": "L1.650.4.52.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -445,6 +448,7 @@
       "reference": "L1.650.4.52.6",
       "product_code": "L1.650.4.52.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -467,6 +471,7 @@
       "reference": "L1.650.4.62.2",
       "product_code": "L1.650.4.62.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -489,6 +494,7 @@
       "reference": "L1.650.4.72.0",
       "product_code": "L1.650.4.72.0",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -511,6 +517,7 @@
       "reference": "L1.650.4.72.2",
       "product_code": "L1.650.4.72.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -533,6 +540,7 @@
       "reference": "L1.650.4.72.6",
       "product_code": "L1.650.4.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -555,6 +563,7 @@
       "reference": "L1.650.4.92.2",
       "product_code": "L1.650.4.92.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -577,6 +586,7 @@
       "reference": "L1.650.4.92.6",
       "product_code": "L1.650.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -782,6 +792,7 @@
       "model": "THE LONGINES MASTER COLLECTION",
       "reference": "L2.128.8.78.3",
       "product_code": "L2.128.8.78.3",
+      "metal": "18 karat rose gold",
       "case_size_mm": 25.5,
       "human_review": {
         "status": "reviewed",
@@ -804,6 +815,7 @@
       "model": "THE LONGINES MASTER COLLECTION",
       "reference": "L2.128.8.87.3",
       "product_code": "L2.128.8.87.3",
+      "metal": "18 karat rose gold",
       "case_size_mm": 25.5,
       "human_review": {
         "status": "reviewed",
@@ -941,6 +953,7 @@
       "model": "LONGINES EVIDENZA",
       "reference": "L2.142.8.73.2",
       "product_code": "L2.142.8.73.2",
+      "metal": "18 karat rose gold",
       "case_size_mm": "26 x 30.6",
       "human_review": {
         "status": "reviewed",
@@ -964,6 +977,7 @@
       "reference": "L2.257.4.77.6",
       "product_code": "L2.257.4.77.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1009,6 +1023,7 @@
       "reference": "L2.257.4.78.6",
       "product_code": "L2.257.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1031,6 +1046,7 @@
       "reference": "L2.257.4.87.6",
       "product_code": "L2.257.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1053,6 +1069,7 @@
       "reference": "L2.257.4.97.6",
       "product_code": "L2.257.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1098,6 +1115,7 @@
       "reference": "L2.257.5.77.7",
       "product_code": "L2.257.5.77.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1120,6 +1138,7 @@
       "reference": "L2.257.5.79.7",
       "product_code": "L2.257.5.79.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1142,6 +1161,7 @@
       "reference": "L2.257.5.87.7",
       "product_code": "L2.257.5.87.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1164,6 +1184,7 @@
       "reference": "L2.257.5.89.7",
       "product_code": "L2.257.5.89.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1185,6 +1206,8 @@
       "model": "THE LONGINES MASTER COLLECTION",
       "reference": "L2.257.8.78.3",
       "product_code": "L2.257.8.78.3",
+      "metal": "18 karat rose gold",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1206,6 +1229,8 @@
       "model": "THE LONGINES MASTER COLLECTION",
       "reference": "L2.257.8.87.3",
       "product_code": "L2.257.8.87.3",
+      "metal": "18 karat rose gold",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1573,6 +1598,7 @@
       "reference": "L2.321.0.87.6",
       "product_code": "L2.321.0.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1595,6 +1621,7 @@
       "reference": "L2.321.4.11.6",
       "product_code": "L2.321.4.11.6",
       "metal": "Stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1617,6 +1644,7 @@
       "reference": "L2.321.4.87.6",
       "product_code": "L2.321.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1639,6 +1667,7 @@
       "reference": "L2.321.5.87.7",
       "product_code": "L2.321.5.87.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1684,6 +1713,7 @@
       "reference": "L2.357.4.78.3",
       "product_code": "L2.357.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1706,6 +1736,7 @@
       "reference": "L2.357.4.78.6",
       "product_code": "L2.357.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1774,6 +1805,7 @@
       "reference": "L2.357.4.87.6",
       "product_code": "L2.357.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1796,6 +1828,7 @@
       "reference": "L2.357.4.97.6",
       "product_code": "L2.357.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1841,6 +1874,7 @@
       "reference": "L2.357.5.87.7",
       "product_code": "L2.357.5.87.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1863,6 +1897,7 @@
       "reference": "L2.386.0.72.6",
       "product_code": "L2.386.0.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1885,6 +1920,7 @@
       "reference": "L2.386.0.87.6",
       "product_code": "L2.386.0.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1907,6 +1943,7 @@
       "reference": "L2.386.3.72.7",
       "product_code": "L2.386.3.72.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1929,6 +1966,7 @@
       "reference": "L2.386.3.87.7",
       "product_code": "L2.386.3.87.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1951,6 +1989,7 @@
       "reference": "L2.386.3.92.7",
       "product_code": "L2.386.3.92.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1973,6 +2012,7 @@
       "reference": "L2.386.4.52.6",
       "product_code": "L2.386.4.52.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1995,6 +2035,7 @@
       "reference": "L2.386.4.72.6",
       "product_code": "L2.386.4.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2017,6 +2058,7 @@
       "reference": "L2.386.4.87.6",
       "product_code": "L2.386.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2039,6 +2081,7 @@
       "reference": "L2.386.4.88.6",
       "product_code": "L2.386.4.88.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2061,6 +2104,7 @@
       "reference": "L2.386.4.92.6",
       "product_code": "L2.386.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2289,6 +2333,7 @@
       "model": "THE LONGINES MASTER COLLECTION MOONPHASE",
       "reference": "L2.409.8.87.2",
       "product_code": "L2.409.8.87.2",
+      "metal": "18 karat rose gold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -2519,6 +2564,7 @@
       "reference": "L2.450.4.73.6",
       "product_code": "L2.450.4.73.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2541,6 +2587,7 @@
       "reference": "L2.450.4.87.2",
       "product_code": "L2.450.4.87.2",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2563,6 +2610,7 @@
       "reference": "L2.450.4.87.6",
       "product_code": "L2.450.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2585,6 +2633,7 @@
       "reference": "L2.450.4.97.6",
       "product_code": "L2.450.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2607,6 +2656,7 @@
       "reference": "L2.450.5.87.2",
       "product_code": "L2.450.5.87.2",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2629,6 +2679,7 @@
       "reference": "L2.450.5.87.7",
       "product_code": "L2.450.5.87.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2651,6 +2702,7 @@
       "reference": "L2.450.5.89.2",
       "product_code": "L2.450.5.89.2",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2673,6 +2725,7 @@
       "reference": "L2.450.5.89.7",
       "product_code": "L2.450.5.89.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2833,6 +2886,7 @@
       "reference": "L2.642.4.73.4",
       "product_code": "L2.642.4.73.4",
       "metal": "Stainless steel",
+      "case_size_mm": "33.1 x 38.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2855,6 +2909,7 @@
       "reference": "L2.642.4.73.6",
       "product_code": "L2.642.4.73.6",
       "metal": "Stainless steel",
+      "case_size_mm": "33.1 x 38.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3130,6 +3185,7 @@
       "reference": "L2.759.4.78.3",
       "product_code": "L2.759.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3152,6 +3208,7 @@
       "reference": "L2.759.4.78.6",
       "product_code": "L2.759.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3174,6 +3231,7 @@
       "reference": "L2.759.4.92.0",
       "product_code": "L2.759.4.92.0",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3196,6 +3254,7 @@
       "reference": "L2.759.4.92.6",
       "product_code": "L2.759.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3218,6 +3277,7 @@
       "reference": "L2.773.4.61.2",
       "product_code": "L2.773.4.61.2",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3240,6 +3300,7 @@
       "reference": "L2.773.4.61.6",
       "product_code": "L2.773.4.61.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3262,6 +3323,7 @@
       "reference": "L2.773.4.71.2",
       "product_code": "L2.773.4.71.2",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3284,6 +3346,7 @@
       "reference": "L2.773.4.71.6",
       "product_code": "L2.773.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3306,6 +3369,7 @@
       "reference": "L2.773.4.78.3",
       "product_code": "L2.773.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3328,6 +3392,7 @@
       "reference": "L2.773.4.78.6",
       "product_code": "L2.773.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3350,6 +3415,7 @@
       "reference": "L2.773.4.92.0",
       "product_code": "L2.773.4.92.0",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3372,6 +3438,7 @@
       "reference": "L2.773.4.92.6",
       "product_code": "L2.773.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3486,6 +3553,7 @@
       "reference": "L2.793.4.77.6",
       "product_code": "L2.793.4.77.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3508,6 +3576,7 @@
       "reference": "L2.793.4.78.3",
       "product_code": "L2.793.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3530,6 +3599,7 @@
       "reference": "L2.793.4.78.6",
       "product_code": "L2.793.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3621,6 +3691,7 @@
       "reference": "L2.793.4.97.6",
       "product_code": "L2.793.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3643,6 +3714,7 @@
       "reference": "L2.793.5.37.7",
       "product_code": "L2.793.5.37.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3734,6 +3806,7 @@
       "reference": "L2.793.5.77.7",
       "product_code": "L2.793.5.77.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3778,6 +3851,8 @@
       "model": "THE LONGINES MASTER COLLECTION",
       "reference": "L2.793.8.78.3",
       "product_code": "L2.793.8.78.3",
+      "metal": "18 karat rose gold",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3869,6 +3944,7 @@
       "reference": "L2.820.4.11.6",
       "product_code": "L2.820.4.11.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3936,6 +4012,7 @@
       "model": "RECORD",
       "reference": "L2.820.8.11.2",
       "product_code": "L2.820.8.11.2",
+      "metal": "18 karat rose gold",
       "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
@@ -3958,6 +4035,7 @@
       "model": "RECORD",
       "reference": "L2.820.8.72.2",
       "product_code": "L2.820.8.72.2",
+      "metal": "18 karat rose gold",
       "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
@@ -3980,6 +4058,7 @@
       "model": "RECORD",
       "reference": "L2.820.8.92.2",
       "product_code": "L2.820.8.92.2",
+      "metal": "18 karat rose gold",
       "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
@@ -4026,6 +4105,7 @@
       "reference": "L2.821.4.11.6",
       "product_code": "L2.821.4.11.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4094,6 +4174,7 @@
       "reference": "L2.821.5.11.7",
       "product_code": "L2.821.5.11.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4116,6 +4197,7 @@
       "reference": "L2.821.5.72.7",
       "product_code": "L2.821.5.72.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4390,6 +4472,7 @@
       "model": "THE LONGINES MASTER COLLECTION GMT",
       "reference": "L2.844.6.71.2",
       "product_code": "L2.844.6.71.2",
+      "metal": "18 karat yellow gold",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -4412,6 +4495,7 @@
       "model": "THE LONGINES MASTER COLLECTION GMT",
       "reference": "L2.844.8.71.2",
       "product_code": "L2.844.8.71.2",
+      "metal": "18 karat rose gold",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -4435,6 +4519,7 @@
       "reference": "L2.859.4.78.3",
       "product_code": "L2.859.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4457,6 +4542,7 @@
       "reference": "L2.859.4.78.6",
       "product_code": "L2.859.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4479,6 +4565,7 @@
       "reference": "L2.859.4.92.0",
       "product_code": "L2.859.4.92.0",
       "metal": "Stainless steel",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4501,6 +4588,7 @@
       "reference": "L2.859.4.92.6",
       "product_code": "L2.859.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4523,6 +4611,7 @@
       "reference": "L2.893.4.09.6",
       "product_code": "L2.893.4.09.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4545,6 +4634,7 @@
       "reference": "L2.893.4.57.6",
       "product_code": "L2.893.4.57.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4567,6 +4657,7 @@
       "reference": "L2.893.4.59.6",
       "product_code": "L2.893.4.59.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4589,6 +4680,7 @@
       "reference": "L2.893.4.77.6",
       "product_code": "L2.893.4.77.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4611,6 +4703,7 @@
       "reference": "L2.893.4.78.3",
       "product_code": "L2.893.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4633,6 +4726,7 @@
       "reference": "L2.893.4.78.6",
       "product_code": "L2.893.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4655,6 +4749,7 @@
       "reference": "L2.893.4.79.2",
       "product_code": "L2.893.4.79.2",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4677,6 +4772,7 @@
       "reference": "L2.893.4.79.6",
       "product_code": "L2.893.4.79.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4699,6 +4795,7 @@
       "reference": "L2.893.4.92.6",
       "product_code": "L2.893.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4721,6 +4818,7 @@
       "reference": "L2.893.4.97.6",
       "product_code": "L2.893.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4743,6 +4841,7 @@
       "reference": "L2.893.5.37.7",
       "product_code": "L2.893.5.37.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4765,6 +4864,7 @@
       "reference": "L2.893.5.77.7",
       "product_code": "L2.893.5.77.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4787,6 +4887,7 @@
       "reference": "L2.893.5.97.7",
       "product_code": "L2.893.5.97.7",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4878,6 +4979,7 @@
       "reference": "L2.909.4.78.3",
       "product_code": "L2.909.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4900,6 +5002,7 @@
       "reference": "L2.909.4.78.6",
       "product_code": "L2.909.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4945,6 +5048,7 @@
       "reference": "L2.909.4.97.6",
       "product_code": "L2.909.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5036,6 +5140,7 @@
       "reference": "L2.919.4.77.3",
       "product_code": "L2.919.4.77.3",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5058,6 +5163,7 @@
       "reference": "L2.919.4.77.6",
       "product_code": "L2.919.4.77.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5080,6 +5186,7 @@
       "reference": "L2.919.4.78.3",
       "product_code": "L2.919.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5102,6 +5209,7 @@
       "reference": "L2.919.4.78.6",
       "product_code": "L2.919.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5124,6 +5232,7 @@
       "reference": "L2.919.4.92.6",
       "product_code": "L2.919.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5146,6 +5255,7 @@
       "reference": "L2.919.4.97.6",
       "product_code": "L2.919.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5168,6 +5278,7 @@
       "reference": "L2.920.4.78.3",
       "product_code": "L2.920.4.78.3",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5190,6 +5301,7 @@
       "reference": "L2.920.4.78.6",
       "product_code": "L2.920.4.78.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5212,6 +5324,7 @@
       "reference": "L2.937.4.72.2",
       "product_code": "L2.937.4.72.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5234,6 +5347,7 @@
       "reference": "L2.937.4.72.6",
       "product_code": "L2.937.4.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5279,6 +5393,7 @@
       "reference": "L2.949.4.73.6",
       "product_code": "L2.949.4.73.6",
       "metal": "Stainless steel",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5416,6 +5531,7 @@
       "reference": "L2.950.4.73.2",
       "product_code": "L2.950.4.73.2",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5438,6 +5554,7 @@
       "reference": "L2.950.4.73.6",
       "product_code": "L2.950.4.73.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5506,6 +5623,7 @@
       "reference": "L2.950.4.93.2",
       "product_code": "L2.950.4.93.2",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5528,6 +5646,7 @@
       "reference": "L2.950.4.93.6",
       "product_code": "L2.950.4.93.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5550,6 +5669,7 @@
       "reference": "L2.950.4.99.2",
       "product_code": "L2.950.4.99.2",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5572,6 +5692,7 @@
       "reference": "L2.950.4.99.6",
       "product_code": "L2.950.4.99.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6353,6 +6474,7 @@
       "reference": "L3.430.0.87.6",
       "product_code": "L3.430.0.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6444,6 +6566,7 @@
       "reference": "L3.430.4.07.6",
       "product_code": "L3.430.4.07.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6489,6 +6612,7 @@
       "reference": "L3.430.4.72.6",
       "product_code": "L3.430.4.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6511,6 +6635,7 @@
       "reference": "L3.430.4.87.6",
       "product_code": "L3.430.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6579,6 +6704,7 @@
       "reference": "L3.430.4.97.6",
       "product_code": "L3.430.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6647,6 +6773,7 @@
       "reference": "L3.430.5.02.6",
       "product_code": "L3.430.5.02.6",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6692,6 +6819,7 @@
       "reference": "L3.430.5.70.6",
       "product_code": "L3.430.5.70.6",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6714,6 +6842,7 @@
       "reference": "L3.430.5.72.6",
       "product_code": "L3.430.5.72.6",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6759,6 +6888,7 @@
       "reference": "L3.430.5.80.6",
       "product_code": "L3.430.5.80.6",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6781,6 +6911,7 @@
       "reference": "L3.430.5.87.6",
       "product_code": "L3.430.5.87.6",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6803,6 +6934,7 @@
       "reference": "L3.430.5.92.6",
       "product_code": "L3.430.5.92.6",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6894,6 +7026,7 @@
       "reference": "L3.460.3.12.7",
       "product_code": "L3.460.3.12.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6916,6 +7049,7 @@
       "reference": "L3.460.3.18.7",
       "product_code": "L3.460.3.18.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6938,6 +7072,7 @@
       "reference": "L3.460.4.02.6",
       "product_code": "L3.460.4.02.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6960,6 +7095,7 @@
       "reference": "L3.460.4.09.6",
       "product_code": "L3.460.4.09.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6982,6 +7118,7 @@
       "reference": "L3.460.4.12.6",
       "product_code": "L3.460.4.12.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7004,6 +7141,7 @@
       "reference": "L3.460.4.18.6",
       "product_code": "L3.460.4.18.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7026,6 +7164,7 @@
       "reference": "L3.460.4.87.6",
       "product_code": "L3.460.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7048,6 +7187,7 @@
       "reference": "L3.460.4.92.6",
       "product_code": "L3.460.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7070,6 +7210,7 @@
       "reference": "L3.720.4.02.6",
       "product_code": "L3.720.4.02.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7092,6 +7233,7 @@
       "reference": "L3.720.4.02.9",
       "product_code": "L3.720.4.02.9",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7160,6 +7302,7 @@
       "reference": "L3.720.4.62.6",
       "product_code": "L3.720.4.62.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7182,6 +7325,7 @@
       "reference": "L3.720.4.72.6",
       "product_code": "L3.720.4.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7204,6 +7348,7 @@
       "reference": "L3.720.4.92.6",
       "product_code": "L3.720.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7226,6 +7371,7 @@
       "reference": "L3.720.4.92.9",
       "product_code": "L3.720.4.92.9",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7478,6 +7624,7 @@
       "reference": "L3.750.4.09.6",
       "product_code": "L3.750.4.09.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7500,6 +7647,7 @@
       "reference": "L3.750.4.12.6",
       "product_code": "L3.750.4.12.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7545,6 +7693,7 @@
       "reference": "L3.750.4.92.6",
       "product_code": "L3.750.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7659,6 +7808,7 @@
       "reference": "L3.760.4.76.6",
       "product_code": "L3.760.4.76.6",
       "metal": "Stainless steel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7681,6 +7831,7 @@
       "reference": "L3.760.4.96.6",
       "product_code": "L3.760.4.96.6",
       "metal": "Stainless steel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8669,6 +8820,7 @@
       "reference": "L3.781.4.56.6",
       "product_code": "L3.781.4.56.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8737,6 +8889,7 @@
       "reference": "L3.781.4.96.6",
       "product_code": "L3.781.4.96.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8782,6 +8935,7 @@
       "reference": "L3.782.3.56.7",
       "product_code": "L3.782.3.56.7",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8827,6 +8981,7 @@
       "reference": "L3.782.3.58.9",
       "product_code": "L3.782.3.58.9",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8849,6 +9004,7 @@
       "reference": "L3.782.3.78.7",
       "product_code": "L3.782.3.78.7",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8871,6 +9027,7 @@
       "reference": "L3.782.3.78.9",
       "product_code": "L3.782.3.78.9",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8893,6 +9050,7 @@
       "reference": "L3.782.3.96.7",
       "product_code": "L3.782.3.96.7",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8915,6 +9073,7 @@
       "reference": "L3.782.3.98.7",
       "product_code": "L3.782.3.98.7",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8937,6 +9096,7 @@
       "reference": "L3.782.4.06.6",
       "product_code": "L3.782.4.06.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8959,6 +9119,7 @@
       "reference": "L3.782.4.56.6",
       "product_code": "L3.782.4.56.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8981,6 +9142,7 @@
       "reference": "L3.782.4.56.9",
       "product_code": "L3.782.4.56.9",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9003,6 +9165,7 @@
       "reference": "L3.782.4.76.6",
       "product_code": "L3.782.4.76.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9025,6 +9188,7 @@
       "reference": "L3.782.4.96.6",
       "product_code": "L3.782.4.96.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9047,6 +9211,7 @@
       "reference": "L3.782.4.96.9",
       "product_code": "L3.782.4.96.9",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9092,6 +9257,7 @@
       "reference": "L3.788.4.06.6",
       "product_code": "L3.788.4.06.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9114,6 +9280,7 @@
       "reference": "L3.788.4.56.6",
       "product_code": "L3.788.4.56.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9136,6 +9303,7 @@
       "reference": "L3.788.4.70.6",
       "product_code": "L3.788.4.70.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9158,6 +9326,7 @@
       "reference": "L3.788.4.90.6",
       "product_code": "L3.788.4.90.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9180,6 +9349,7 @@
       "reference": "L3.788.4.96.6",
       "product_code": "L3.788.4.96.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9202,6 +9372,7 @@
       "reference": "L3.788.4.98.6",
       "product_code": "L3.788.4.98.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9224,6 +9395,7 @@
       "reference": "L3.788.4.99.6",
       "product_code": "L3.788.4.99.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9867,6 +10039,7 @@
       "reference": "L3.810.4.53.6",
       "product_code": "L3.810.4.53.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9912,6 +10085,7 @@
       "reference": "L3.810.4.93.6",
       "product_code": "L3.810.4.93.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9934,6 +10108,7 @@
       "reference": "L3.811.1.53.6",
       "product_code": "L3.811.1.53.6",
       "metal": "Titanium",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9956,6 +10131,7 @@
       "reference": "L3.811.4.03.6",
       "product_code": "L3.811.4.03.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9978,6 +10154,7 @@
       "reference": "L3.811.4.53.6",
       "product_code": "L3.811.4.53.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10000,6 +10177,7 @@
       "reference": "L3.811.4.73.6",
       "product_code": "L3.811.4.73.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10022,6 +10200,7 @@
       "reference": "L3.811.4.93.6",
       "product_code": "L3.811.4.93.6",
       "metal": "Stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10044,6 +10223,7 @@
       "reference": "L3.812.4.50.6",
       "product_code": "L3.812.4.50.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10066,6 +10246,7 @@
       "reference": "L3.812.4.53.2",
       "product_code": "L3.812.4.53.2",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10088,6 +10269,7 @@
       "reference": "L3.812.4.53.6",
       "product_code": "L3.812.4.53.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10110,6 +10292,7 @@
       "reference": "L3.812.4.60.6",
       "product_code": "L3.812.4.60.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10132,6 +10315,7 @@
       "reference": "L3.812.4.63.2",
       "product_code": "L3.812.4.63.2",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10154,6 +10338,7 @@
       "reference": "L3.812.4.63.6",
       "product_code": "L3.812.4.63.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10176,6 +10361,7 @@
       "reference": "L3.812.4.93.2",
       "product_code": "L3.812.4.93.2",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10198,6 +10384,7 @@
       "reference": "L3.812.4.93.6",
       "product_code": "L3.812.4.93.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10220,6 +10407,7 @@
       "reference": "L3.812.5.53.2",
       "product_code": "L3.812.5.53.2",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10242,6 +10430,7 @@
       "reference": "L3.812.5.53.6",
       "product_code": "L3.812.5.53.6",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10264,6 +10453,7 @@
       "reference": "L3.812.5.53.9",
       "product_code": "L3.812.5.53.9",
       "metal": "Stainless steel and 18 karat yellow gold cap 200",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10562,6 +10752,7 @@
       "reference": "L3.830.4.02.6",
       "product_code": "L3.830.4.02.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10584,6 +10775,7 @@
       "reference": "L3.830.4.02.9",
       "product_code": "L3.830.4.02.9",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10606,6 +10798,7 @@
       "reference": "L3.830.4.07.6",
       "product_code": "L3.830.4.07.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10628,6 +10821,7 @@
       "reference": "L3.830.4.52.6",
       "product_code": "L3.830.4.52.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10650,6 +10844,7 @@
       "reference": "L3.830.4.52.9",
       "product_code": "L3.830.4.52.9",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10695,6 +10890,7 @@
       "reference": "L3.830.4.62.6",
       "product_code": "L3.830.4.62.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10717,6 +10913,7 @@
       "reference": "L3.830.4.72.6",
       "product_code": "L3.830.4.72.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10739,6 +10936,7 @@
       "reference": "L3.830.4.92.6",
       "product_code": "L3.830.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10761,6 +10959,7 @@
       "reference": "L3.830.4.92.9",
       "product_code": "L3.830.4.92.9",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10783,6 +10982,7 @@
       "reference": "L3.830.4.97.6",
       "product_code": "L3.830.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11058,6 +11258,7 @@
       "reference": "L3.841.4.56.6",
       "product_code": "L3.841.4.56.6",
       "metal": "Stainless steel",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11080,6 +11281,7 @@
       "reference": "L3.841.4.96.6",
       "product_code": "L3.841.4.96.6",
       "metal": "Stainless steel",
+      "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11102,6 +11304,7 @@
       "reference": "L3.860.3.52.7",
       "product_code": "L3.860.3.52.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11124,6 +11327,7 @@
       "reference": "L3.860.3.98.7",
       "product_code": "L3.860.3.98.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11146,6 +11350,7 @@
       "reference": "L3.860.4.09.6",
       "product_code": "L3.860.4.09.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11168,6 +11373,7 @@
       "reference": "L3.860.4.12.6",
       "product_code": "L3.860.4.12.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11190,6 +11396,7 @@
       "reference": "L3.860.4.52.6",
       "product_code": "L3.860.4.52.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11212,6 +11419,7 @@
       "reference": "L3.860.4.92.6",
       "product_code": "L3.860.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11234,6 +11442,7 @@
       "reference": "L3.890.4.06.6",
       "product_code": "L3.890.4.06.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11256,6 +11465,7 @@
       "reference": "L3.890.4.56.6",
       "product_code": "L3.890.4.56.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11278,6 +11488,7 @@
       "reference": "L3.890.4.56.9",
       "product_code": "L3.890.4.56.9",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11300,6 +11511,7 @@
       "reference": "L3.890.4.96.6",
       "product_code": "L3.890.4.96.6",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11322,6 +11534,7 @@
       "reference": "L3.890.4.96.9",
       "product_code": "L3.890.4.96.9",
       "metal": "Stainless steel and ceramic bezel",
+      "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12356,6 +12569,7 @@
       "reference": "L4.310.0.80.6",
       "product_code": "L4.310.0.80.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12378,6 +12592,7 @@
       "reference": "L4.310.4.18.6",
       "product_code": "L4.310.4.18.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12400,6 +12615,7 @@
       "reference": "L4.310.4.19.6",
       "product_code": "L4.310.4.19.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12422,6 +12638,7 @@
       "reference": "L4.310.4.79.6",
       "product_code": "L4.310.4.79.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12444,6 +12661,7 @@
       "reference": "L4.310.4.80.6",
       "product_code": "L4.310.4.80.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12466,6 +12684,7 @@
       "reference": "L4.310.4.90.6",
       "product_code": "L4.310.4.90.6",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12488,6 +12707,7 @@
       "reference": "L4.310.5.18.7",
       "product_code": "L4.310.5.18.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12510,6 +12730,7 @@
       "reference": "L4.310.5.19.7",
       "product_code": "L4.310.5.19.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12532,6 +12753,7 @@
       "reference": "L4.310.5.79.7",
       "product_code": "L4.310.5.79.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12554,6 +12776,7 @@
       "reference": "L4.310.5.80.7",
       "product_code": "L4.310.5.80.7",
       "metal": "Stainless steel and 18 karat rose gold cap 200",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12576,6 +12799,7 @@
       "reference": "L4.310.5.81.7",
       "product_code": "L4.310.5.81.7",
       "metal": "Stainless steel and 18 karat rose gold",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13149,6 +13373,7 @@
       "model": "LONGINES ELEGANT COLLECTION",
       "reference": "L4.378.8.11.4",
       "product_code": "L4.378.8.11.4",
+      "metal": "18 karat rose gold",
       "case_size_mm": 27.2,
       "human_review": {
         "status": "reviewed",
@@ -13171,6 +13396,7 @@
       "model": "LONGINES ELEGANT COLLECTION",
       "reference": "L4.378.8.87.4",
       "product_code": "L4.378.8.87.4",
+      "metal": "18 karat rose gold",
       "case_size_mm": 27.2,
       "human_review": {
         "status": "reviewed",
@@ -13263,6 +13489,7 @@
       "reference": "L4.512.1.90.E",
       "product_code": "L4.512.1.90.E",
       "metal": "Red PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13285,6 +13512,7 @@
       "reference": "L4.512.1.91.B",
       "product_code": "L4.512.1.91.B",
       "metal": "Red PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13307,6 +13535,7 @@
       "reference": "L4.512.1.91.D",
       "product_code": "L4.512.1.91.D",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13329,6 +13558,7 @@
       "reference": "L4.512.1.93.E",
       "product_code": "L4.512.1.93.E",
       "metal": "Red PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13351,6 +13581,7 @@
       "reference": "L4.512.1.97.D",
       "product_code": "L4.512.1.97.D",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13373,6 +13604,7 @@
       "reference": "L4.512.1.97.E",
       "product_code": "L4.512.1.97.E",
       "metal": "Red PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13395,6 +13627,7 @@
       "reference": "L4.512.2.11.B",
       "product_code": "L4.512.2.11.B",
       "metal": "Yellow PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13417,6 +13650,7 @@
       "reference": "L4.512.2.11.D",
       "product_code": "L4.512.2.11.D",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13439,6 +13673,7 @@
       "reference": "L4.512.2.33.E",
       "product_code": "L4.512.2.33.E",
       "metal": "Yellow PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13461,6 +13696,7 @@
       "reference": "L4.512.2.37.E",
       "product_code": "L4.512.2.37.E",
       "metal": "Yellow PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13483,6 +13719,7 @@
       "reference": "L4.512.2.87.D",
       "product_code": "L4.512.2.87.D",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13505,6 +13742,7 @@
       "reference": "L4.512.2.87.E",
       "product_code": "L4.512.2.87.E",
       "metal": "Yellow PVD coating",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13527,6 +13765,7 @@
       "reference": "L4.512.4.11.B",
       "product_code": "L4.512.4.11.B",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13549,6 +13788,7 @@
       "reference": "L4.512.4.11.C",
       "product_code": "L4.512.4.11.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13571,6 +13811,7 @@
       "reference": "L4.512.4.58.C",
       "product_code": "L4.512.4.58.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13593,6 +13834,7 @@
       "reference": "L4.512.4.70.C",
       "product_code": "L4.512.4.70.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13615,6 +13857,7 @@
       "reference": "L4.512.4.74.C",
       "product_code": "L4.512.4.74.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13660,6 +13903,7 @@
       "reference": "L4.512.4.81.C",
       "product_code": "L4.512.4.81.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13682,6 +13926,7 @@
       "reference": "L4.512.4.87.C",
       "product_code": "L4.512.4.87.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13750,6 +13995,7 @@
       "reference": "L4.512.4.97.C",
       "product_code": "L4.512.4.97.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13772,6 +14018,7 @@
       "reference": "L4.523.0.11.C",
       "product_code": "L4.523.0.11.C",
       "metal": "Stainless steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13817,6 +14064,7 @@
       "reference": "L4.755.2.11.B",
       "product_code": "L4.755.2.11.B",
       "metal": "Yellow PVD coating",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13839,6 +14087,7 @@
       "reference": "L4.755.2.11.D",
       "product_code": "L4.755.2.11.D",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13861,6 +14110,7 @@
       "reference": "L4.755.4.11.B",
       "product_code": "L4.755.4.11.B",
       "metal": "Stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13883,6 +14133,7 @@
       "reference": "L4.755.4.11.C",
       "product_code": "L4.755.4.11.C",
       "metal": "Stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13950,6 +14201,8 @@
       "model": "LONGINES ELEGANT COLLECTION",
       "reference": "L4.787.8.11.4",
       "product_code": "L4.787.8.11.4",
+      "metal": "18 karat rose gold",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -13971,6 +14224,7 @@
       "model": "LONGINES ELEGANT COLLECTION",
       "reference": "L4.787.8.12.4",
       "product_code": "L4.787.8.12.4",
+      "metal": "18 karat rose gold",
       "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
@@ -14224,6 +14478,7 @@
       "reference": "L4.866.4.11.B",
       "product_code": "L4.866.4.11.B",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14246,6 +14501,7 @@
       "reference": "L4.866.4.11.C",
       "product_code": "L4.866.4.11.C",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14268,6 +14524,7 @@
       "reference": "L4.866.4.58.C",
       "product_code": "L4.866.4.58.C",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14290,6 +14547,7 @@
       "reference": "L4.866.4.92.C",
       "product_code": "L4.866.4.92.C",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14312,6 +14570,7 @@
       "reference": "L4.866.4.94.C",
       "product_code": "L4.866.4.94.C",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14334,6 +14593,7 @@
       "reference": "L4.866.4.97.C",
       "product_code": "L4.866.4.97.C",
       "metal": "Stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14425,6 +14685,7 @@
       "reference": "L4.910.4.18.6",
       "product_code": "L4.910.4.18.6",
       "metal": "Stainless steel",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14447,6 +14708,7 @@
       "reference": "L4.910.4.19.6",
       "product_code": "L4.910.4.19.6",
       "metal": "Stainless steel",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14515,6 +14777,7 @@
       "reference": "L4.910.4.79.6",
       "product_code": "L4.910.4.79.6",
       "metal": "Stainless steel",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14537,6 +14800,7 @@
       "reference": "L4.910.4.90.6",
       "product_code": "L4.910.4.90.6",
       "metal": "Stainless steel",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14605,6 +14869,7 @@
       "reference": "L4.974.3.21.7",
       "product_code": "L4.974.3.21.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14650,6 +14915,7 @@
       "reference": "L4.974.3.27.7",
       "product_code": "L4.974.3.27.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14695,6 +14961,7 @@
       "reference": "L4.974.3.37.7",
       "product_code": "L4.974.3.37.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14717,6 +14984,7 @@
       "reference": "L4.974.3.92.7",
       "product_code": "L4.974.3.92.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14739,6 +15007,7 @@
       "reference": "L4.974.3.99.7",
       "product_code": "L4.974.3.99.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14761,6 +15030,7 @@
       "reference": "L4.974.4.12.6",
       "product_code": "L4.974.4.12.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14806,6 +15076,7 @@
       "reference": "L4.974.4.57.6",
       "product_code": "L4.974.4.57.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14851,6 +15122,7 @@
       "reference": "L4.974.4.92.6",
       "product_code": "L4.974.4.92.6",
       "metal": "Stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14873,6 +15145,7 @@
       "reference": "L4.984.3.07.7",
       "product_code": "L4.984.3.07.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14895,6 +15168,7 @@
       "reference": "L4.984.3.17.7",
       "product_code": "L4.984.3.17.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14963,6 +15237,7 @@
       "reference": "L4.984.3.38.7",
       "product_code": "L4.984.3.38.7",
       "metal": "Stainless steel and yellow PVD coating",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -14985,6 +15260,7 @@
       "reference": "L4.984.3.77.7",
       "product_code": "L4.984.3.77.7",
       "metal": "Stainless steel and red PVD coating",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15007,6 +15283,7 @@
       "reference": "L4.984.4.02.6",
       "product_code": "L4.984.4.02.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15029,6 +15306,7 @@
       "reference": "L4.984.4.18.6",
       "product_code": "L4.984.4.18.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15074,6 +15352,7 @@
       "reference": "L4.984.4.59.6",
       "product_code": "L4.984.4.59.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15119,6 +15398,7 @@
       "reference": "L4.984.4.79.2",
       "product_code": "L4.984.4.79.2",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15141,6 +15421,7 @@
       "reference": "L4.984.4.97.6",
       "product_code": "L4.984.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15163,6 +15444,7 @@
       "reference": "L4.984.4.98.6",
       "product_code": "L4.984.4.98.6",
       "metal": "Stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15621,6 +15903,7 @@
       "model": "LONGINES MINI DOLCEVITA",
       "reference": "L5.200.6.71.0",
       "product_code": "L5.200.6.71.0",
+      "metal": "18 karat yellow gold",
       "case_size_mm": "21.5 x 29",
       "human_review": {
         "status": "reviewed",
@@ -15643,6 +15926,7 @@
       "model": "LONGINES MINI DOLCEVITA",
       "reference": "L5.200.7.71.6",
       "product_code": "L5.200.7.71.6",
+      "metal": "18 karat yellow gold",
       "case_size_mm": "21.5 x 29",
       "human_review": {
         "status": "reviewed",
@@ -15665,6 +15949,7 @@
       "model": "LONGINES MINI DOLCEVITA",
       "reference": "L5.200.8.71.0",
       "product_code": "L5.200.8.71.0",
+      "metal": "18 karat rose gold",
       "case_size_mm": "21.5 x 29",
       "human_review": {
         "status": "reviewed",
@@ -15687,6 +15972,7 @@
       "model": "LONGINES MINI DOLCEVITA",
       "reference": "L5.200.9.71.6",
       "product_code": "L5.200.9.71.6",
+      "metal": "18 karat rose gold",
       "case_size_mm": "21.5 x 29",
       "human_review": {
         "status": "reviewed",
@@ -15733,6 +16019,7 @@
       "reference": "L5.255.0.71.6",
       "product_code": "L5.255.0.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": "20.8 x 32",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -15916,6 +16203,7 @@
       "reference": "L5.255.4.71.6",
       "product_code": "L5.255.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": "20.8 x 32",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16076,6 +16364,7 @@
       "reference": "L5.255.5.71.7",
       "product_code": "L5.255.5.71.7",
       "metal": "Stainless steel with 18 karat rose gold crown",
+      "case_size_mm": "20.8 x 32",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16144,6 +16433,7 @@
       "reference": "L5.255.5.79.7",
       "product_code": "L5.255.5.79.7",
       "metal": "Stainless steel with 18 karat rose gold crown",
+      "case_size_mm": "20.8 x 32",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16188,6 +16478,7 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.255.6.71.0",
       "product_code": "L5.255.6.71.0",
+      "metal": "18 karat yellow gold",
       "case_size_mm": "20.5 x 32",
       "human_review": {
         "status": "reviewed",
@@ -16210,6 +16501,7 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.255.7.71.0",
       "product_code": "L5.255.7.71.0",
+      "metal": "18 karat yellow gold",
       "case_size_mm": "20.5 x 32",
       "human_review": {
         "status": "reviewed",
@@ -16232,6 +16524,8 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.255.8.71.0",
       "product_code": "L5.255.8.71.0",
+      "metal": "18 karat rose gold",
+      "case_size_mm": "20.5 x 32",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16345,6 +16639,7 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.258.8.71.0",
       "product_code": "L5.258.8.71.0",
+      "metal": "18 karat rose gold",
       "case_size_mm": "17.7 x 27",
       "human_review": {
         "status": "reviewed",
@@ -16367,6 +16662,7 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.258.8.87.0",
       "product_code": "L5.258.8.87.0",
+      "metal": "18 karat rose gold",
       "case_size_mm": "17.7 x 27",
       "human_review": {
         "status": "reviewed",
@@ -16390,6 +16686,7 @@
       "reference": "L5.512.0.71.5",
       "product_code": "L5.512.0.71.5",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16412,6 +16709,7 @@
       "reference": "L5.512.0.71.6",
       "product_code": "L5.512.0.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16434,6 +16732,7 @@
       "reference": "L5.512.0.71.7",
       "product_code": "L5.512.0.71.7",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16456,6 +16755,7 @@
       "reference": "L5.512.4.08.2",
       "product_code": "L5.512.4.08.2",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16478,6 +16778,7 @@
       "reference": "L5.512.4.28.2",
       "product_code": "L5.512.4.28.2",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16500,6 +16801,7 @@
       "reference": "L5.512.4.70.2",
       "product_code": "L5.512.4.70.2",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16522,6 +16824,7 @@
       "reference": "L5.512.4.70.6",
       "product_code": "L5.512.4.70.6",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16544,6 +16847,7 @@
       "reference": "L5.512.4.71.0",
       "product_code": "L5.512.4.71.0",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16566,6 +16870,7 @@
       "reference": "L5.512.4.71.5",
       "product_code": "L5.512.4.71.5",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16588,6 +16893,7 @@
       "reference": "L5.512.4.71.6",
       "product_code": "L5.512.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16610,6 +16916,7 @@
       "reference": "L5.512.4.71.7",
       "product_code": "L5.512.4.71.7",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16632,6 +16939,7 @@
       "reference": "L5.512.4.71.A",
       "product_code": "L5.512.4.71.A",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16654,6 +16962,7 @@
       "reference": "L5.512.4.75.2",
       "product_code": "L5.512.4.75.2",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16676,6 +16985,7 @@
       "reference": "L5.512.4.75.6",
       "product_code": "L5.512.4.75.6",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16698,6 +17008,7 @@
       "reference": "L5.512.4.87.6",
       "product_code": "L5.512.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16720,6 +17031,7 @@
       "reference": "L5.512.5.70.7",
       "product_code": "L5.512.5.70.7",
       "metal": "Stainless steel with 18 karat yellow gold crown",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16742,6 +17054,7 @@
       "reference": "L5.512.5.71.7",
       "product_code": "L5.512.5.71.7",
       "metal": "Stainless steel with 18 karat rose gold crown",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16764,6 +17077,7 @@
       "reference": "L5.512.5.75.7",
       "product_code": "L5.512.5.75.7",
       "metal": "Stainless steel with 18 karat rose gold crown",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16786,6 +17100,7 @@
       "reference": "L5.512.5.78.7",
       "product_code": "L5.512.5.78.7",
       "metal": "Stainless steel with 18 karat yellow gold crown",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16808,6 +17123,7 @@
       "reference": "L5.512.5.79.7",
       "product_code": "L5.512.5.79.7",
       "metal": "Stainless steel with 18 karat rose gold crown",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16830,6 +17146,7 @@
       "reference": "L5.512.5.87.7",
       "product_code": "L5.512.5.87.7",
       "metal": "Stainless steel with 18 karat rose gold crown",
+      "case_size_mm": "23.3 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16851,6 +17168,8 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.512.6.71.0",
       "product_code": "L5.512.6.71.0",
+      "metal": "18 karat yellow gold",
+      "case_size_mm": "23 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16872,6 +17191,8 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.512.7.71.0",
       "product_code": "L5.512.7.71.0",
+      "metal": "18 karat yellow gold",
+      "case_size_mm": "23 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16893,6 +17214,8 @@
       "model": "LONGINES DOLCEVITA",
       "reference": "L5.512.8.71.0",
       "product_code": "L5.512.8.71.0",
+      "metal": "18 karat rose gold",
+      "case_size_mm": "23 x 37",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -16984,6 +17307,7 @@
       "reference": "L5.767.4.71.0",
       "product_code": "L5.767.4.71.0",
       "metal": "Stainless steel",
+      "case_size_mm": "28.2 x 47",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17006,6 +17330,7 @@
       "reference": "L5.767.4.71.6",
       "product_code": "L5.767.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": "28.2 x 47",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17028,6 +17353,7 @@
       "reference": "L5.767.4.71.9",
       "product_code": "L5.767.4.71.9",
       "metal": "Stainless steel",
+      "case_size_mm": "28.2 x 47",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17142,6 +17468,7 @@
       "reference": "L8.113.4.71.6",
       "product_code": "L8.113.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17164,6 +17491,7 @@
       "reference": "L8.113.4.87.6",
       "product_code": "L8.113.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17393,6 +17721,7 @@
       "reference": "L8.116.4.71.6",
       "product_code": "L8.116.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17415,6 +17744,7 @@
       "reference": "L8.116.4.87.6",
       "product_code": "L8.116.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17460,6 +17790,7 @@
       "reference": "L8.122.4.71.6",
       "product_code": "L8.122.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17689,6 +18020,7 @@
       "reference": "L8.124.4.07.6",
       "product_code": "L8.124.4.07.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17734,6 +18066,7 @@
       "reference": "L8.124.4.71.6",
       "product_code": "L8.124.4.71.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17779,6 +18112,7 @@
       "reference": "L8.124.4.87.6",
       "product_code": "L8.124.4.87.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -17801,6 +18135,7 @@
       "reference": "L8.124.4.97.6",
       "product_code": "L8.124.4.97.6",
       "metal": "Stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

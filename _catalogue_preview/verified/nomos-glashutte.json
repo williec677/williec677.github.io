@@ -10,6 +10,8 @@
       "model": "Tangente",
       "reference": "101",
       "product_code": "101",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -31,6 +33,8 @@
       "model": "Tangente gold 33",
       "reference": "104",
       "product_code": "104",
+      "metal": "gold 18 kt",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -52,6 +56,8 @@
       "model": "Tangente gold 33 doré",
       "reference": "105",
       "product_code": "105",
+      "metal": "gold 18 kt",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -73,6 +79,8 @@
       "model": "Tangente gold 33 noir",
       "reference": "106",
       "product_code": "106",
+      "metal": "gold 18 kt",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -94,6 +102,8 @@
       "model": "Metro date power reserve",
       "reference": "1101",
       "product_code": "1101",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -115,6 +125,8 @@
       "model": "Metro 38 date",
       "reference": "1102",
       "product_code": "1102",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -136,6 +148,8 @@
       "model": "Metro neomatik",
       "reference": "1106",
       "product_code": "1106",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -157,6 +171,8 @@
       "model": "Metro 38",
       "reference": "1108",
       "product_code": "1108",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -178,6 +194,8 @@
       "model": "Metro neomatik midnight blue",
       "reference": "1110",
       "product_code": "1110",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -199,6 +217,8 @@
       "model": "Metro neomatik 39",
       "reference": "1113",
       "product_code": "1113",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -220,6 +240,8 @@
       "model": "Metro neomatik 39 silvercut",
       "reference": "1114",
       "product_code": "1114",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -241,6 +263,8 @@
       "model": "Metro neomatik 39 silvercut – refurbished",
       "reference": "1114.2",
       "product_code": "1114.2",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -262,6 +286,8 @@
       "model": "Metro neomatik 39 midnight blue",
       "reference": "1115",
       "product_code": "1115",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -283,6 +309,8 @@
       "model": "Metro date power reserve ice blue",
       "reference": "1121",
       "product_code": "1121",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -304,6 +332,8 @@
       "model": "Metro 33 all silver",
       "reference": "1122",
       "product_code": "1122",
+      "metal": "stainless steel",
+      "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -325,6 +355,8 @@
       "model": "Metro 33 muted red",
       "reference": "1123",
       "product_code": "1123",
+      "metal": "stainless steel",
+      "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -346,6 +378,8 @@
       "model": "Metro 33 sage",
       "reference": "1124",
       "product_code": "1124",
+      "metal": "stainless steel",
+      "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -367,6 +401,8 @@
       "model": "Metro neomatik 41 Update",
       "reference": "1165",
       "product_code": "1165",
+      "metal": "stainless steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -388,6 +424,8 @@
       "model": "Metro neomatik 41 Update ice blue",
       "reference": "1166",
       "product_code": "1166",
+      "metal": "stainless steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -409,6 +447,8 @@
       "model": "Metro rose gold 33",
       "reference": "1170",
       "product_code": "1170",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -430,6 +470,8 @@
       "model": "Metro rose gold neomatik 39",
       "reference": "1180",
       "product_code": "1180",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -451,6 +493,8 @@
       "model": "Tangente 33 duo doré",
       "reference": "120",
       "product_code": "120",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -472,6 +516,8 @@
       "model": "Minimatik",
       "reference": "1203",
       "product_code": "1203",
+      "metal": "stainless steel",
+      "case_size_mm": 35.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -493,6 +539,8 @@
       "model": "Minimatik midnight blue",
       "reference": "1205",
       "product_code": "1205",
+      "metal": "stainless steel",
+      "case_size_mm": 35.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -514,6 +562,8 @@
       "model": "Tangente 33",
       "reference": "122",
       "product_code": "122",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -535,6 +585,8 @@
       "model": "Tangente 33",
       "reference": "123",
       "product_code": "123",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -556,6 +608,8 @@
       "model": "Minimatik 39 date",
       "reference": "1250",
       "product_code": "1250",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -577,6 +631,8 @@
       "model": "Minimatik 39 date gold",
       "reference": "1251",
       "product_code": "1251",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -598,6 +654,8 @@
       "model": "Minimatik 39 date blue",
       "reference": "1252",
       "product_code": "1252",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -619,6 +677,8 @@
       "model": "Tangente 33 karat",
       "reference": "126",
       "product_code": "126",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -640,6 +700,8 @@
       "model": "Tangente 33 duo doré",
       "reference": "127",
       "product_code": "127",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -661,6 +723,8 @@
       "model": "Tangente 38 date",
       "reference": "130",
       "product_code": "130",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -682,6 +746,8 @@
       "model": "Autobahn neomatik 41 date sports gray",
       "reference": "1303",
       "product_code": "1303",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -703,6 +769,8 @@
       "model": "Tangente date power reserve",
       "reference": "131",
       "product_code": "131",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -724,6 +792,8 @@
       "model": "Tangente midnight blue",
       "reference": "132",
       "product_code": "132",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -745,6 +815,8 @@
       "model": "Tangente midnight blue",
       "reference": "133",
       "product_code": "133",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -766,6 +838,8 @@
       "model": "Tangente midnight blue – refurbished",
       "reference": "133.2",
       "product_code": "133.2",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -787,6 +861,8 @@
       "model": "Tangente 2date",
       "reference": "135",
       "product_code": "135",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -808,6 +884,8 @@
       "model": "Tangente 2date blue",
       "reference": "136",
       "product_code": "136",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -829,6 +907,8 @@
       "model": "Tangente",
       "reference": "139",
       "product_code": "139",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -850,6 +930,8 @@
       "model": "Tangente neomatik 39",
       "reference": "140",
       "product_code": "140",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -871,6 +953,8 @@
       "model": "Tangente neomatik 39 silvercut",
       "reference": "141",
       "product_code": "141",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -892,6 +976,8 @@
       "model": "Tangente neomatik 39 midnight blue",
       "reference": "142",
       "product_code": "142",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -913,6 +999,8 @@
       "model": "Tangente neomatik 39 platinum gray",
       "reference": "143",
       "product_code": "143",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -934,6 +1022,8 @@
       "model": "Tangente neomatik 39 platinum gray",
       "reference": "144",
       "product_code": "144",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -955,6 +1045,8 @@
       "model": "Tangente neomatik 39 blue gold",
       "reference": "145",
       "product_code": "145",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -976,6 +1068,8 @@
       "model": "Tangente neomatik 39 blue gold",
       "reference": "146",
       "product_code": "146",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -997,6 +1091,8 @@
       "model": "Tangente neomatik 38 Update",
       "reference": "147",
       "product_code": "147",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1018,6 +1114,8 @@
       "model": "Tangente neomatik 38 Update forest green",
       "reference": "148",
       "product_code": "148",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1039,6 +1137,8 @@
       "model": "Tangente neomatik 39",
       "reference": "149",
       "product_code": "149",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1060,6 +1160,8 @@
       "model": "Tangente 33 champagne",
       "reference": "150",
       "product_code": "150",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1081,6 +1183,8 @@
       "model": "Tangente 33 champagne",
       "reference": "151",
       "product_code": "151",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1102,6 +1206,8 @@
       "model": "Tangente 33 noir",
       "reference": "152",
       "product_code": "152",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1123,6 +1229,8 @@
       "model": "Tangente gold neomatik",
       "reference": "161",
       "product_code": "161",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1144,6 +1252,8 @@
       "model": "Tangente gold neomatik doré",
       "reference": "162",
       "product_code": "162",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1165,6 +1275,8 @@
       "model": "Tangente gold neomatik ruthenium",
       "reference": "163",
       "product_code": "163",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1186,6 +1298,8 @@
       "model": "Tangente 38",
       "reference": "164",
       "product_code": "164",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1207,6 +1321,8 @@
       "model": "Tangente 38",
       "reference": "165",
       "product_code": "165",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1228,6 +1344,8 @@
       "model": "Tangente 38 midnight blue",
       "reference": "166",
       "product_code": "166",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1249,6 +1367,8 @@
       "model": "Tangente 38 midnight blue",
       "reference": "167",
       "product_code": "167",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1270,6 +1390,8 @@
       "model": "Tangente power reserve",
       "reference": "172",
       "product_code": "172",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1291,6 +1413,8 @@
       "model": "Tangente neomatik",
       "reference": "175",
       "product_code": "175",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1312,6 +1436,8 @@
       "model": "Tangente neomatik champagne",
       "reference": "176",
       "product_code": "176",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1333,6 +1459,8 @@
       "model": "Tangente neomatik midnight blue",
       "reference": "177",
       "product_code": "177",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1354,6 +1482,8 @@
       "model": "Tangente neomatik 41 Update",
       "reference": "180",
       "product_code": "180",
+      "metal": "stainless steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1375,6 +1505,8 @@
       "model": "Tangente neomatik 41 Update midnight blue",
       "reference": "182",
       "product_code": "182",
+      "metal": "stainless steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1396,6 +1528,8 @@
       "model": "Tangente neomatik platinum gray",
       "reference": "188",
       "product_code": "188",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1417,6 +1551,8 @@
       "model": "Tangente neomatik platinum gray",
       "reference": "189",
       "product_code": "189",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1438,6 +1574,8 @@
       "model": "Tangente neomatik blue gold",
       "reference": "190",
       "product_code": "190",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1459,6 +1597,8 @@
       "model": "Tangente neomatik blue gold",
       "reference": "191",
       "product_code": "191",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1480,6 +1620,8 @@
       "model": "Tangente neomatik doré",
       "reference": "192",
       "product_code": "192",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1501,6 +1643,8 @@
       "model": "Tangente gold neomatik 38 Update",
       "reference": "195",
       "product_code": "195",
+      "metal": "gold 18 kt",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1522,6 +1666,8 @@
       "model": "Tangente gold neomatik 38 Update doré",
       "reference": "196",
       "product_code": "196",
+      "metal": "gold 18 kt",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1543,6 +1689,8 @@
       "model": "Ludwig",
       "reference": "201",
       "product_code": "201",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1564,6 +1712,8 @@
       "model": "Ludwig",
       "reference": "205",
       "product_code": "205",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1585,6 +1735,8 @@
       "model": "Ludwig gold 33 doré",
       "reference": "210",
       "product_code": "210",
+      "metal": "gold 18 kt",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1606,6 +1758,8 @@
       "model": "Ludwig gold",
       "reference": "211",
       "product_code": "211",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1627,6 +1781,8 @@
       "model": "Ludwig gold doré",
       "reference": "212",
       "product_code": "212",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1648,6 +1804,8 @@
       "model": "Ludwig gold enamel white",
       "reference": "215",
       "product_code": "215",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1669,6 +1827,8 @@
       "model": "Ludwig gold enamel white doré",
       "reference": "216",
       "product_code": "216",
+      "metal": "gold 18 kt",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1690,6 +1850,8 @@
       "model": "Ludwig gold 33 noir",
       "reference": "220",
       "product_code": "220",
+      "metal": "gold 18 kt",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1711,6 +1873,8 @@
       "model": "Ludwig 33 noir",
       "reference": "226",
       "product_code": "226",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1732,6 +1896,8 @@
       "model": "Ludwig 33 noir",
       "reference": "227",
       "product_code": "227",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1753,6 +1919,8 @@
       "model": "Ludwig 38 date",
       "reference": "231",
       "product_code": "231",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1774,6 +1942,8 @@
       "model": "Ludwig 38",
       "reference": "234",
       "product_code": "234",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1795,6 +1965,8 @@
       "model": "Ludwig 38",
       "reference": "235",
       "product_code": "235",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1816,6 +1988,8 @@
       "model": "Ludwig 38 enamel white",
       "reference": "236",
       "product_code": "236",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1837,6 +2011,8 @@
       "model": "Ludwig 38 enamel white",
       "reference": "237",
       "product_code": "237",
+      "metal": "stainless steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1858,6 +2034,8 @@
       "model": "Ludwig 33 duo doré",
       "reference": "240",
       "product_code": "240",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1879,6 +2057,8 @@
       "model": "Ludwig 33 duo doré",
       "reference": "241",
       "product_code": "241",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1900,6 +2080,8 @@
       "model": "Ludwig 33 duo enamel white",
       "reference": "242",
       "product_code": "242",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1921,6 +2103,8 @@
       "model": "Ludwig 33",
       "reference": "243",
       "product_code": "243",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1942,6 +2126,8 @@
       "model": "Ludwig 33",
       "reference": "244",
       "product_code": "244",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1963,6 +2149,8 @@
       "model": "Ludwig 33 champagne",
       "reference": "247",
       "product_code": "247",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1984,6 +2172,8 @@
       "model": "Ludwig 33 champagne",
       "reference": "248",
       "product_code": "248",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2005,6 +2195,8 @@
       "model": "Ludwig 33 duo enamel white",
       "reference": "249",
       "product_code": "249",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2026,6 +2218,8 @@
       "model": "Ludwig neomatik 39",
       "reference": "250",
       "product_code": "250",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2047,6 +2241,8 @@
       "model": "Ludwig automatic",
       "reference": "251",
       "product_code": "251",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2068,6 +2264,8 @@
       "model": "Ludwig neomatik 41 date",
       "reference": "262",
       "product_code": "262",
+      "metal": "stainless steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2089,6 +2287,8 @@
       "model": "Ludwig neomatik",
       "reference": "282",
       "product_code": "282",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2110,6 +2310,8 @@
       "model": "Ludwig neomatik champagne",
       "reference": "283",
       "product_code": "283",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2131,6 +2333,8 @@
       "model": "Orion",
       "reference": "301",
       "product_code": "301",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2152,6 +2356,8 @@
       "model": "Orion",
       "reference": "309",
       "product_code": "309",
+      "metal": "stainless steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2173,6 +2379,8 @@
       "model": "Orion 33 rose",
       "reference": "315",
       "product_code": "315",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2194,6 +2402,8 @@
       "model": "Orion 33 duo doré",
       "reference": "319",
       "product_code": "319",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2215,6 +2425,8 @@
       "model": "Orion 33 duo doré",
       "reference": "320",
       "product_code": "320",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2236,6 +2448,8 @@
       "model": "Orion 33 white",
       "reference": "324",
       "product_code": "324",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2257,6 +2471,8 @@
       "model": "Orion 33 rose",
       "reference": "325",
       "product_code": "325",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2278,6 +2494,8 @@
       "model": "Orion 1989",
       "reference": "326",
       "product_code": "326",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2299,6 +2517,8 @@
       "model": "Orion 33 midnight blue",
       "reference": "329",
       "product_code": "329",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2320,6 +2540,8 @@
       "model": "Orion 33 midnight blue",
       "reference": "330",
       "product_code": "330",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2341,6 +2563,8 @@
       "model": "Orion neomatik 39 new black",
       "reference": "346",
       "product_code": "346",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2362,6 +2586,8 @@
       "model": "Orion gold neomatik",
       "reference": "348",
       "product_code": "348",
+      "metal": "gold 18 kt",
+      "case_size_mm": 36.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2383,6 +2609,8 @@
       "model": "Orion gold neomatik doré",
       "reference": "349",
       "product_code": "349",
+      "metal": "gold 18 kt",
+      "case_size_mm": 36.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2404,6 +2632,8 @@
       "model": "Orion gold neomatik new black",
       "reference": "350",
       "product_code": "350",
+      "metal": "gold 18 kt",
+      "case_size_mm": 36.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2425,6 +2655,8 @@
       "model": "Orion 33 gold",
       "reference": "358",
       "product_code": "358",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2446,6 +2678,8 @@
       "model": "Orion 33 gold",
       "reference": "359",
       "product_code": "359",
+      "metal": "stainless steel",
+      "case_size_mm": 32.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2467,6 +2701,8 @@
       "model": "Orion neomatik 41 date new black",
       "reference": "366",
       "product_code": "366",
+      "metal": "stainless steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2488,6 +2724,8 @@
       "model": "Orion 38 silver",
       "reference": "378",
       "product_code": "378",
+      "metal": "stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2509,6 +2747,8 @@
       "model": "Orion 38 silver",
       "reference": "379",
       "product_code": "379",
+      "metal": "stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2530,6 +2770,8 @@
       "model": "Orion 38 gray",
       "reference": "383",
       "product_code": "383",
+      "metal": "stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2551,6 +2793,8 @@
       "model": "Orion 38",
       "reference": "384",
       "product_code": "384",
+      "metal": "stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2572,6 +2816,8 @@
       "model": "Orion 38",
       "reference": "387",
       "product_code": "387",
+      "metal": "stainless steel",
+      "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2593,6 +2839,8 @@
       "model": "Orion neomatik champagne",
       "reference": "393",
       "product_code": "393",
+      "metal": "stainless steel",
+      "case_size_mm": 36.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2614,6 +2862,8 @@
       "model": "Orion neomatik new black",
       "reference": "396",
       "product_code": "396",
+      "metal": "stainless steel",
+      "case_size_mm": 36.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2635,6 +2885,8 @@
       "model": "Orion neomatik doré",
       "reference": "397",
       "product_code": "397",
+      "metal": "stainless steel",
+      "case_size_mm": 36.4,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2656,6 +2908,8 @@
       "model": "Tetra 27",
       "reference": "401",
       "product_code": "401",
+      "metal": "stainless steel",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2677,6 +2931,8 @@
       "model": "Tetra 27 white",
       "reference": "402",
       "product_code": "402",
+      "metal": "stainless steel",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2698,6 +2954,8 @@
       "model": "Tetra 27 duo doré",
       "reference": "405",
       "product_code": "405",
+      "metal": "stainless steel",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2719,6 +2977,8 @@
       "model": "Tetra",
       "reference": "406",
       "product_code": "406",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2740,6 +3000,8 @@
       "model": "Tetra",
       "reference": "408",
       "product_code": "408",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2761,6 +3023,8 @@
       "model": "Tetra 27 duo",
       "reference": "410",
       "product_code": "410",
+      "metal": "stainless steel",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2782,6 +3046,8 @@
       "model": "Tetra 27 noir",
       "reference": "416",
       "product_code": "416",
+      "metal": "stainless steel",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2803,6 +3069,8 @@
       "model": "Tetra gold 27",
       "reference": "418",
       "product_code": "418",
+      "metal": "gold 18 kt",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2824,6 +3092,8 @@
       "model": "Tetra gold 27 doré",
       "reference": "419",
       "product_code": "419",
+      "metal": "gold 18 kt",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2845,6 +3115,8 @@
       "model": "Tetra gold 27 noir",
       "reference": "420",
       "product_code": "420",
+      "metal": "gold 18 kt",
+      "case_size_mm": "27.5 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2866,6 +3138,8 @@
       "model": "Tetra – Die Fuchsteufelswilde",
       "reference": "425",
       "product_code": "425",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2887,6 +3161,8 @@
       "model": "Tetra – Die Wildentschlossene",
       "reference": "426",
       "product_code": "426",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2908,6 +3184,8 @@
       "model": "Tetra – Die Unerreichbare",
       "reference": "427",
       "product_code": "427",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2929,6 +3207,8 @@
       "model": "Tetra Ochra",
       "reference": "437",
       "product_code": "437",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2950,6 +3230,8 @@
       "model": "Tetra Terra",
       "reference": "438",
       "product_code": "438",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2971,6 +3253,8 @@
       "model": "Tetra Salvia",
       "reference": "439",
       "product_code": "439",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2992,6 +3276,8 @@
       "model": "Tetra Basalt",
       "reference": "440",
       "product_code": "440",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3013,6 +3299,8 @@
       "model": "Tetra – Die Fuchsteufelswilde",
       "reference": "475",
       "product_code": "475",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3034,6 +3322,8 @@
       "model": "Tetra – Die Unerreichbare",
       "reference": "477",
       "product_code": "477",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3055,6 +3345,8 @@
       "model": "Tetra Matcha",
       "reference": "478",
       "product_code": "478",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3076,6 +3368,8 @@
       "model": "Tetra Clärchen",
       "reference": "489",
       "product_code": "489",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3097,6 +3391,8 @@
       "model": "Tetra Nachtijall",
       "reference": "490",
       "product_code": "490",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3118,6 +3414,8 @@
       "model": "Tetra Pearl",
       "reference": "493",
       "product_code": "493",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3139,6 +3437,8 @@
       "model": "Tetra Grenadine",
       "reference": "494",
       "product_code": "494",
+      "metal": "stainless steel",
+      "case_size_mm": "29.5 x 29.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3160,6 +3460,8 @@
       "model": "Ahoi neomatik 38 date sky",
       "reference": "516",
       "product_code": "516",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3181,6 +3483,8 @@
       "model": "Ahoi neomatik 38 date sand",
       "reference": "517",
       "product_code": "517",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3202,6 +3506,8 @@
       "model": "Ahoi neomatik 38 date Atlantic",
       "reference": "518",
       "product_code": "518",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3223,6 +3529,8 @@
       "model": "Ahoi neomatik 38 date",
       "reference": "525",
       "product_code": "525",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3244,6 +3552,8 @@
       "model": "Ahoi neomatik 38 date sky",
       "reference": "526",
       "product_code": "526",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3265,6 +3575,8 @@
       "model": "Ahoi neomatik 38 date sand",
       "reference": "527",
       "product_code": "527",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3286,6 +3598,8 @@
       "model": "Ahoi neomatik 38 date Atlantic",
       "reference": "528",
       "product_code": "528",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3307,6 +3621,8 @@
       "model": "Ahoi",
       "reference": "550",
       "product_code": "550",
+      "metal": "stainless steel",
+      "case_size_mm": 40.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3328,6 +3644,8 @@
       "model": "Ahoi",
       "reference": "555",
       "product_code": "555",
+      "metal": "stainless steel",
+      "case_size_mm": 40.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3349,6 +3667,8 @@
       "model": "Ahoi neomatik",
       "reference": "560",
       "product_code": "560",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3370,6 +3690,8 @@
       "model": "Ahoi neomatik siren blue",
       "reference": "562",
       "product_code": "562",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3391,6 +3713,8 @@
       "model": "Ahoi neomatik siren red",
       "reference": "563",
       "product_code": "563",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3412,6 +3736,8 @@
       "model": "Ahoi neomatik siren white",
       "reference": "564",
       "product_code": "564",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3433,6 +3759,8 @@
       "model": "Ahoi neomatik Atlantic",
       "reference": "566",
       "product_code": "566",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3454,6 +3782,8 @@
       "model": "Ahoi neomatik Atlantic",
       "reference": "567",
       "product_code": "567",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3475,6 +3805,8 @@
       "model": "Ahoi neomatik sky",
       "reference": "568",
       "product_code": "568",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3496,6 +3828,8 @@
       "model": "Ahoi neomatik sand",
       "reference": "569",
       "product_code": "569",
+      "metal": "stainless steel",
+      "case_size_mm": 36.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3517,6 +3851,8 @@
       "model": "Tangente Sport neomatik 42 date",
       "reference": "580",
       "product_code": "580",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3538,6 +3874,8 @@
       "model": "Tangente Sport neomatik 42 date marine black",
       "reference": "581",
       "product_code": "581",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3559,6 +3897,8 @@
       "model": "Tangomat",
       "reference": "601",
       "product_code": "601",
+      "metal": "stainless steel",
+      "case_size_mm": 38.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3580,6 +3920,8 @@
       "model": "Tangomat ruthenium",
       "reference": "603",
       "product_code": "603",
+      "metal": "stainless steel",
+      "case_size_mm": 38.3,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3601,6 +3943,8 @@
       "model": "Tangomat GMT",
       "reference": "635",
       "product_code": "635",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3622,6 +3966,8 @@
       "model": "Club",
       "reference": "701.1",
       "product_code": "701.1",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3643,6 +3989,8 @@
       "model": "Club",
       "reference": "703.1",
       "product_code": "703.1",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3664,6 +4012,8 @@
       "model": "Club Campus full rose",
       "reference": "706",
       "product_code": "706",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3685,6 +4035,8 @@
       "model": "Club Campus all olive",
       "reference": "707",
       "product_code": "707",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3706,6 +4058,8 @@
       "model": "Club Campus",
       "reference": "708",
       "product_code": "708",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3727,6 +4081,8 @@
       "model": "Club Campus",
       "reference": "709",
       "product_code": "709",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3748,6 +4104,8 @@
       "model": "Club Campus deep pink",
       "reference": "711",
       "product_code": "711",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3769,6 +4127,8 @@
       "model": "Club Campus blue purple",
       "reference": "713",
       "product_code": "713",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3790,6 +4150,8 @@
       "model": "Club Campus cream coral",
       "reference": "714",
       "product_code": "714",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3811,6 +4173,8 @@
       "model": "Club Campus electric green",
       "reference": "715",
       "product_code": "715",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3832,6 +4196,8 @@
       "model": "Club Campus nonstop red",
       "reference": "716",
       "product_code": "716",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3853,6 +4219,8 @@
       "model": "Club Campus endless blue",
       "reference": "717",
       "product_code": "717",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3874,6 +4242,8 @@
       "model": "Club Campus starlight",
       "reference": "718",
       "product_code": "718",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3895,6 +4265,8 @@
       "model": "Club Campus night sky",
       "reference": "719",
       "product_code": "719",
+      "metal": "stainless steel",
+      "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3916,6 +4288,8 @@
       "model": "Club Campus 38 full rose",
       "reference": "720",
       "product_code": "720",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3937,6 +4311,8 @@
       "model": "Club Campus 38 starlight",
       "reference": "721",
       "product_code": "721",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3958,6 +4334,8 @@
       "model": "Club Campus 38 night sky",
       "reference": "722",
       "product_code": "722",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3979,6 +4357,8 @@
       "model": "Club Campus 38 nonstop red",
       "reference": "723",
       "product_code": "723",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4000,6 +4380,8 @@
       "model": "Club Campus 38 endless blue",
       "reference": "724",
       "product_code": "724",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4021,6 +4403,8 @@
       "model": "Club Campus 38 cream coral",
       "reference": "725",
       "product_code": "725",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4042,6 +4426,8 @@
       "model": "Club Campus 38 electric green",
       "reference": "726",
       "product_code": "726",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4063,6 +4449,8 @@
       "model": "Club Campus 38 deep pink",
       "reference": "728",
       "product_code": "728",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4084,6 +4472,8 @@
       "model": "Club Campus 38 future orange",
       "reference": "729",
       "product_code": "729",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4105,6 +4495,8 @@
       "model": "Club Campus 38 blue purple",
       "reference": "730",
       "product_code": "730",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4126,6 +4518,8 @@
       "model": "Club Campus 38",
       "reference": "735",
       "product_code": "735",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4147,6 +4541,8 @@
       "model": "Club Campus 38 night",
       "reference": "736",
       "product_code": "736",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4168,6 +4564,8 @@
       "model": "Club Campus 38",
       "reference": "737",
       "product_code": "737",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4189,6 +4587,8 @@
       "model": "Club Campus 38 night",
       "reference": "738",
       "product_code": "738",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4210,6 +4610,8 @@
       "model": "Club Campus 38 all olive",
       "reference": "739",
       "product_code": "739",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4231,6 +4633,8 @@
       "model": "Club Sport neomatik petrol",
       "reference": "745",
       "product_code": "745",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4252,6 +4656,8 @@
       "model": "Club Sport neomatik petrol",
       "reference": "746",
       "product_code": "746",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4273,6 +4679,8 @@
       "model": "Club Sport neomatik polar",
       "reference": "747",
       "product_code": "747",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4294,6 +4702,8 @@
       "model": "Club Sport neomatik polar",
       "reference": "750",
       "product_code": "750",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4315,6 +4725,8 @@
       "model": "Club Sport neomatik 34 gold",
       "reference": "755",
       "product_code": "755",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4336,6 +4748,8 @@
       "model": "Club Sport neomatik 34 rosé",
       "reference": "756",
       "product_code": "756",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4357,6 +4771,8 @@
       "model": "Club Sport neomatik 34 purple",
       "reference": "757",
       "product_code": "757",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4378,6 +4794,8 @@
       "model": "Club Sport neomatik 34 all silver",
       "reference": "758",
       "product_code": "758",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4399,6 +4817,8 @@
       "model": "Club Sport neomatik 39 tabac",
       "reference": "759",
       "product_code": "759",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4420,6 +4840,8 @@
       "model": "Club Sport neomatik 39 tabac",
       "reference": "760",
       "product_code": "760",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4441,6 +4863,8 @@
       "model": "Club Sport neomatik 39 ember",
       "reference": "761",
       "product_code": "761",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4462,6 +4886,8 @@
       "model": "Club Sport neomatik 39 ember",
       "reference": "762",
       "product_code": "762",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4483,6 +4909,8 @@
       "model": "Club Sport neomatik 39 smoke",
       "reference": "763",
       "product_code": "763",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4504,6 +4932,8 @@
       "model": "Club Sport neomatik 39 smoke",
       "reference": "764",
       "product_code": "764",
+      "metal": "stainless steel",
+      "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4525,6 +4955,8 @@
       "model": "Club 38",
       "reference": "769",
       "product_code": "769",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4546,6 +4978,8 @@
       "model": "Club 38 ruthenium",
       "reference": "770",
       "product_code": "770",
+      "metal": "stainless steel",
+      "case_size_mm": 38.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4567,6 +5001,8 @@
       "model": "Club automatic date dark – refurbished",
       "reference": "772.2",
       "product_code": "772.2",
+      "metal": "stainless steel",
+      "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4588,6 +5024,8 @@
       "model": "Club automatic date",
       "reference": "775",
       "product_code": "775",
+      "metal": "stainless steel",
+      "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4609,6 +5047,8 @@
       "model": "Club automatic date Atlantic",
       "reference": "776",
       "product_code": "776",
+      "metal": "stainless steel",
+      "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4630,6 +5070,8 @@
       "model": "Club automatic date siren blue",
       "reference": "777",
       "product_code": "777",
+      "metal": "stainless steel",
+      "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4651,6 +5093,8 @@
       "model": "Club Sport neomatik 42 date black",
       "reference": "781",
       "product_code": "781",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4672,6 +5116,8 @@
       "model": "Club Sport neomatik 42 date blue",
       "reference": "782",
       "product_code": "782",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4693,6 +5139,8 @@
       "model": "Club Sport neomatik Worldtimer blue",
       "reference": "790",
       "product_code": "790",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4714,6 +5162,8 @@
       "model": "Club Sport neomatik Worldtimer silver",
       "reference": "791",
       "product_code": "791",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4735,6 +5185,8 @@
       "model": "Club Sport neomatik Worldtimer",
       "reference": "792",
       "product_code": "792",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4756,6 +5208,8 @@
       "model": "Club Sport neomatik Worldtimer dark",
       "reference": "793",
       "product_code": "793",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4777,6 +5231,8 @@
       "model": "Lux white gold",
       "reference": "920",
       "product_code": "920",
+      "metal": "white gold 18 kt",
+      "case_size_mm": "36 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4798,6 +5254,8 @@
       "model": "Lux white gold light",
       "reference": "921",
       "product_code": "921",
+      "metal": "white gold 18 kt",
+      "case_size_mm": "36 x 40.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4819,6 +5277,8 @@
       "model": "Lambda rose gold",
       "reference": "930",
       "product_code": "930",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4840,6 +5300,8 @@
       "model": "Lambda white gold",
       "reference": "931",
       "product_code": "931",
+      "metal": "white gold 18 kt",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4861,6 +5323,8 @@
       "model": "Lambda rose gold",
       "reference": "932",
       "product_code": "932",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4882,6 +5346,8 @@
       "model": "Lambda white gold",
       "reference": "933",
       "product_code": "933",
+      "metal": "white gold 18 kt",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4903,6 +5369,8 @@
       "model": "Lambda deep blue",
       "reference": "935",
       "product_code": "935",
+      "metal": "white gold 18 kt",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4924,6 +5392,8 @@
       "model": "Lux Hermelin",
       "reference": "940",
       "product_code": "940",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": "34 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4945,6 +5415,8 @@
       "model": "Lux Zikade",
       "reference": "941",
       "product_code": "941",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": "34 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4966,6 +5438,8 @@
       "model": "Lux Zobel",
       "reference": "942",
       "product_code": "942",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": "34 x 38.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4987,6 +5461,8 @@
       "model": "Lambda 39",
       "reference": "952",
       "product_code": "952",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5008,6 +5484,8 @@
       "model": "Lambda 39",
       "reference": "953",
       "product_code": "953",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5029,6 +5507,8 @@
       "model": "Lambda 39 velvet black",
       "reference": "954",
       "product_code": "954",
+      "metal": "rose gold 18 kt",
+      "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

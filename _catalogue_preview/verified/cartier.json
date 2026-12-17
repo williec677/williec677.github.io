@@ -10,6 +10,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01129",
       "product_code": "HPI01129",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -31,6 +33,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01130",
       "product_code": "HPI01130",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -52,6 +56,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01325",
       "product_code": "HPI01325",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "25.15 x 18.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -73,6 +79,8 @@
       "model": "Tank Asymétrique skeleton",
       "reference": "HPI01370",
       "product_code": "HPI01370",
+      "metal": "Platinum",
+      "case_size_mm": "47.17 x 26.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -94,6 +102,7 @@
       "model": "Pasha de Cartier skeleton",
       "reference": "HPI01435",
       "product_code": "HPI01435",
+      "metal": "White gold 750/1000",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -116,6 +125,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01451",
       "product_code": "HPI01451",
+      "metal": "Gold",
+      "case_size_mm": 22.2,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -137,6 +148,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01453",
       "product_code": "HPI01453",
+      "metal": "Gold",
+      "case_size_mm": 22.2,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -158,6 +171,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01454",
       "product_code": "HPI01454",
+      "metal": "White gold 750/1000",
+      "case_size_mm": 22.2,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -179,6 +194,7 @@
       "model": "Pasha de Cartier",
       "reference": "HPI01505",
       "product_code": "HPI01505",
+      "metal": "White gold 750/1000",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -201,6 +217,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "HPI01515",
       "product_code": "HPI01515",
+      "metal": "White gold 750/1000",
       "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
@@ -223,6 +240,8 @@
       "model": "Baignoire jewellery",
       "reference": "HPI01528",
       "product_code": "HPI01528",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "24.76 x 17.12",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -244,6 +263,8 @@
       "model": "Tank Normale",
       "reference": "HPI01558",
       "product_code": "HPI01558",
+      "metal": "Platinum",
+      "case_size_mm": "35.2 x 27.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -265,6 +286,8 @@
       "model": "Baignoire Jewelry",
       "reference": "HPI01572",
       "product_code": "HPI01572",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "28.66 x 19.84",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -286,6 +309,8 @@
       "model": "Tank Jewelry",
       "reference": "HPI01592",
       "product_code": "HPI01592",
+      "metal": "Gold",
+      "case_size_mm": "31 x 24",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -307,6 +332,8 @@
       "model": "Baignoire",
       "reference": "HPI01607",
       "product_code": "HPI01607",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -328,6 +355,8 @@
       "model": "Santos-Dumont skeleton",
       "reference": "HPI01631",
       "product_code": "HPI01631",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -349,6 +378,8 @@
       "model": "Santos de Cartier",
       "reference": "HPI01687",
       "product_code": "HPI01687",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -370,6 +401,8 @@
       "model": "Tressage",
       "reference": "HPI01689",
       "product_code": "HPI01689",
+      "metal": "Gold",
+      "case_size_mm": "30.5 x 14.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -391,6 +424,8 @@
       "model": "Tressage",
       "reference": "HPI01690",
       "product_code": "HPI01690",
+      "metal": "Gold",
+      "case_size_mm": "30.5 x 14.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -412,6 +447,8 @@
       "model": "Tressage",
       "reference": "HPI01691",
       "product_code": "HPI01691",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "30.5 x 14.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -433,6 +470,8 @@
       "model": "Tressage",
       "reference": "HPI01693",
       "product_code": "HPI01693",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "30.5 x 14.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -454,6 +493,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01698",
       "product_code": "HPI01698",
+      "metal": "Rose gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -475,6 +516,8 @@
       "model": "Baignoire",
       "reference": "HPI01701",
       "product_code": "HPI01701",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "31.4 x 23.08",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -496,6 +539,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01719",
       "product_code": "HPI01719",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "25.15 x 18.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -517,6 +562,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01720",
       "product_code": "HPI01720",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -538,6 +585,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01721",
       "product_code": "HPI01721",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -559,6 +608,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01722",
       "product_code": "HPI01722",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -580,6 +631,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01749",
       "product_code": "HPI01749",
+      "metal": "Gold",
+      "case_size_mm": 22.2,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -601,6 +654,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01750",
       "product_code": "HPI01750",
+      "metal": "White gold 750/1000",
+      "case_size_mm": 22.2,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -622,6 +677,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01751",
       "product_code": "HPI01751",
+      "metal": "Gold",
+      "case_size_mm": 22.2,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -643,6 +700,8 @@
       "model": "Indomptables de Cartier",
       "reference": "HPI01783",
       "product_code": "HPI01783",
+      "metal": "Gold",
+      "case_size_mm": 25.41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -664,6 +723,8 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01801",
       "product_code": "HPI01801",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -685,6 +746,8 @@
       "model": "Santos-Dumont skeleton",
       "reference": "HPI01826",
       "product_code": "HPI01826",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "43.5 x 31.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -706,6 +769,8 @@
       "model": "Tortue",
       "reference": "HPI01830",
       "product_code": "HPI01830",
+      "metal": "Platinum 950/1000 - White gold 750/1000",
+      "case_size_mm": "41.1 x 32.93",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -727,6 +792,8 @@
       "model": "Myst de Cartier",
       "reference": "HPI01840",
       "product_code": "HPI01840",
+      "metal": "Gold",
+      "case_size_mm": "19.75 x 15.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -748,6 +815,8 @@
       "model": "Tank Américaine",
       "reference": "HPI01847",
       "product_code": "HPI01847",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -769,6 +838,8 @@
       "model": "Baignoire",
       "reference": "HPI01853",
       "product_code": "HPI01853",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -790,6 +861,8 @@
       "model": "Myst de Cartier",
       "reference": "HPI01860",
       "product_code": "HPI01860",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "19.75 x 15.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -811,6 +884,8 @@
       "model": "Tank",
       "reference": "HPI01861",
       "product_code": "HPI01861",
+      "metal": "Rose gold",
+      "case_size_mm": "31 x 24",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -832,6 +907,8 @@
       "model": "Tank",
       "reference": "HPI01862",
       "product_code": "HPI01862",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "31 x 24.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -853,6 +930,8 @@
       "model": "Myst de Cartier",
       "reference": "HPI01866",
       "product_code": "HPI01866",
+      "metal": "Gold",
+      "case_size_mm": "19.75 x 15.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -874,6 +953,8 @@
       "model": "Grain de Café",
       "reference": "HPI01888",
       "product_code": "HPI01888",
+      "metal": "White gold - Yellow gold",
+      "case_size_mm": "41.5 x 33.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -895,6 +976,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W2BB0023",
       "product_code": "W2BB0023",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -917,6 +999,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W2BB0032",
       "product_code": "W2BB0032",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -939,6 +1022,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W2BB0033",
       "product_code": "W2BB0033",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -961,6 +1045,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W2BB0034",
       "product_code": "W2BB0034",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -983,6 +1068,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W2BB0037",
       "product_code": "W2BB0037",
+      "metal": "Stainless steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1005,6 +1091,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W2BB0039",
       "product_code": "W2BB0039",
+      "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1027,6 +1114,8 @@
       "model": "Panthère de Cartier",
       "reference": "W2PN0016",
       "product_code": "W2PN0016",
+      "metal": "Stainless steel",
+      "case_size_mm": "42 x 31",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1048,6 +1137,8 @@
       "model": "Panthère de Cartier",
       "reference": "W2PN0018",
       "product_code": "W2PN0018",
+      "metal": "Stainless steel",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1069,6 +1160,8 @@
       "model": "Panthère de Cartier",
       "reference": "W2PN0019",
       "product_code": "W2PN0019",
+      "metal": "Stainless steel",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1090,6 +1183,8 @@
       "model": "Roadster",
       "reference": "W2RD0009",
       "product_code": "W2RD0009",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.5 x 34.92",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1111,6 +1206,8 @@
       "model": "Roadster",
       "reference": "W2RD0010",
       "product_code": "W2RD0010",
+      "metal": "Stainless steel",
+      "case_size_mm": "47.2 x 38.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1132,6 +1229,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0006",
       "product_code": "W2SA0006",
+      "metal": "Stainless steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1153,6 +1252,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0007",
       "product_code": "W2SA0007",
+      "metal": "Stainless steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1174,6 +1275,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0009",
       "product_code": "W2SA0009",
+      "metal": "Stainless steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1195,6 +1298,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0016",
       "product_code": "W2SA0016",
+      "metal": "Stainless steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1216,6 +1321,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0030",
       "product_code": "W2SA0030",
+      "metal": "Stainless steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1237,6 +1344,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0033",
       "product_code": "W2SA0033",
+      "metal": "Stainless steel",
+      "case_size_mm": "34.5 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1258,6 +1367,8 @@
       "model": "Santos-Dumont",
       "reference": "W2SA0034",
       "product_code": "W2SA0034",
+      "metal": "Stainless steel",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1279,6 +1390,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0035",
       "product_code": "W2SA0035",
+      "metal": "Stainless steel",
+      "case_size_mm": "47.5 x 37.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1300,6 +1413,8 @@
       "model": "Santos-Dumont",
       "reference": "W2SA0036",
       "product_code": "W2SA0036",
+      "metal": "Stainless steel",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1321,6 +1436,8 @@
       "model": "Santos-Dumont",
       "reference": "W2SA0037",
       "product_code": "W2SA0037",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1342,6 +1459,8 @@
       "model": "Santos-Dumont",
       "reference": "W2SA0038",
       "product_code": "W2SA0038",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
+      "case_size_mm": "38 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1363,6 +1482,8 @@
       "model": "Santos-Dumont",
       "reference": "W2SA0046",
       "product_code": "W2SA0046",
+      "metal": "Stainless steel",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1384,6 +1505,8 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0051",
       "product_code": "W2SA0051",
+      "metal": "Stainless steel",
+      "case_size_mm": "34.5 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1405,6 +1528,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W3BB0023",
       "product_code": "W3BB0023",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1427,6 +1551,8 @@
       "model": "Panthère de Cartier",
       "reference": "W3PN0014",
       "product_code": "W3PN0014",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1448,6 +1574,8 @@
       "model": "Panthère de Cartier",
       "reference": "W3PN0015",
       "product_code": "W3PN0015",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1469,6 +1597,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0021",
       "product_code": "W4BB0021",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1491,6 +1620,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0024",
       "product_code": "W4BB0024",
+      "metal": "Steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1513,6 +1643,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0028",
       "product_code": "W4BB0028",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1535,6 +1666,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0029",
       "product_code": "W4BB0029",
+      "metal": "Steel",
       "case_size_mm": 28,
       "human_review": {
         "status": "reviewed",
@@ -1557,6 +1689,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0034",
       "product_code": "W4BB0034",
+      "metal": "Steel",
       "case_size_mm": 28,
       "human_review": {
         "status": "reviewed",
@@ -1579,6 +1712,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0035",
       "product_code": "W4BB0035",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1601,6 +1735,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W4BB0036",
       "product_code": "W4BB0036",
+      "metal": "Steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1623,6 +1758,8 @@
       "model": "Panthère de Cartier",
       "reference": "W4PN0016",
       "product_code": "W4PN0016",
+      "metal": "Steel",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1644,6 +1781,8 @@
       "model": "Panthère de Cartier",
       "reference": "W4PN0018",
       "product_code": "W4PN0018",
+      "metal": "Steel",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1665,6 +1804,8 @@
       "model": "Santos de Cartier",
       "reference": "W4SA0005",
       "product_code": "W4SA0005",
+      "metal": "Steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1686,6 +1827,8 @@
       "model": "Tank Must de Cartier",
       "reference": "W4TA0017",
       "product_code": "W4TA0017",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1707,6 +1850,8 @@
       "model": "Tank Française",
       "reference": "W4TA0029",
       "product_code": "W4TA0029",
+      "metal": "Steel",
+      "case_size_mm": "25.7 x 21.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1728,6 +1873,8 @@
       "model": "Tank Must de Cartier",
       "reference": "W4TA0030",
       "product_code": "W4TA0030",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1749,6 +1896,8 @@
       "model": "Tank Must de Cartier",
       "reference": "W4TA0031",
       "product_code": "W4TA0031",
+      "metal": "Steel",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1770,6 +1919,8 @@
       "model": "Tank Must de Cartier",
       "reference": "W4TA0035",
       "product_code": "W4TA0035",
+      "metal": "Steel",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1791,6 +1942,8 @@
       "model": "Tank Must de Cartier",
       "reference": "W4TA0036",
       "product_code": "W4TA0036",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1812,6 +1965,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W6900651",
       "product_code": "W6900651",
+      "metal": "Rose gold",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1834,6 +1988,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W69012Z4",
       "product_code": "W69012Z4",
+      "metal": "Steel",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1856,6 +2011,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W6920046",
       "product_code": "W6920046",
+      "metal": "Steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1878,6 +2034,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W6920069",
       "product_code": "W6920069",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1900,6 +2057,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "W6920071",
       "product_code": "W6920071",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1922,6 +2080,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WE902074",
       "product_code": "WE902074",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1944,6 +2103,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WE902077",
       "product_code": "WE902077",
+      "metal": "Acier inoxydable et or rose 18 K (750/1000)",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1966,6 +2126,8 @@
       "model": "Baignoire",
       "reference": "WGBA0059",
       "product_code": "WGBA0059",
+      "metal": "Gold",
+      "case_size_mm": "36 x 26",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1987,6 +2149,8 @@
       "model": "Baignoire",
       "reference": "WGBA0068",
       "product_code": "WGBA0068",
+      "metal": "Gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2008,6 +2172,8 @@
       "model": "Baignoire",
       "reference": "WGBA0071",
       "product_code": "WGBA0071",
+      "metal": "Gold",
+      "case_size_mm": "24.5 x 19.33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2029,6 +2195,8 @@
       "model": "Baignoire",
       "reference": "WGBA0074",
       "product_code": "WGBA0074",
+      "metal": "Gold",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2050,6 +2218,8 @@
       "model": "Baignoire",
       "reference": "WGBA0075",
       "product_code": "WGBA0075",
+      "metal": "Gold",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2071,6 +2241,8 @@
       "model": "Baignoire",
       "reference": "WGBA0078",
       "product_code": "WGBA0078",
+      "metal": "Gold",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2092,6 +2264,8 @@
       "model": "Baignoire",
       "reference": "WGBA0081",
       "product_code": "WGBA0081",
+      "metal": "Rose gold",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2113,6 +2287,8 @@
       "model": "Baignoire",
       "reference": "WGBA0092",
       "product_code": "WGBA0092",
+      "metal": "Gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2134,6 +2310,8 @@
       "model": "Baignoire",
       "reference": "WGBA0095",
       "product_code": "WGBA0095",
+      "metal": "Gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2155,6 +2333,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0009",
       "product_code": "WGBB0009",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2177,6 +2356,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0017",
       "product_code": "WGBB0017",
+      "metal": "Rose gold",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2199,6 +2379,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0030",
       "product_code": "WGBB0030",
+      "metal": "Rose gold",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2221,6 +2402,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0042",
       "product_code": "WGBB0042",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -2243,6 +2425,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0052",
       "product_code": "WGBB0052",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -2265,6 +2448,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0053",
       "product_code": "WGBB0053",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2287,6 +2471,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0062",
       "product_code": "WGBB0062",
+      "metal": "Gold",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2309,6 +2494,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WGBB0063",
       "product_code": "WGBB0063",
+      "metal": "Gold",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2331,6 +2517,8 @@
       "model": "Crash",
       "reference": "WGCH0050",
       "product_code": "WGCH0050",
+      "metal": "Platinum",
+      "case_size_mm": "41.9 x 23.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2352,6 +2540,8 @@
       "model": "Reflection de Cartier",
       "reference": "WGMC0002",
       "product_code": "WGMC0002",
+      "metal": "Rose gold",
+      "case_size_mm": "18.35 x 32.77",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2373,6 +2563,8 @@
       "model": "Reflection de Cartier",
       "reference": "WGMC0003",
       "product_code": "WGMC0003",
+      "metal": "Gold",
+      "case_size_mm": "18.35 x 32.77",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2394,6 +2586,8 @@
       "model": "Reflection de Cartier",
       "reference": "WGMC0004",
       "product_code": "WGMC0004",
+      "metal": "Gold",
+      "case_size_mm": "18.35 x 32.77",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2415,6 +2609,8 @@
       "model": "Reflection de Cartier",
       "reference": "WGMC0005",
       "product_code": "WGMC0005",
+      "metal": "Rose gold",
+      "case_size_mm": "18.35 x 32.77",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2436,6 +2632,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0046",
       "product_code": "WGPN0046",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2457,6 +2655,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0048",
       "product_code": "WGPN0048",
+      "metal": "Gold",
+      "case_size_mm": "25.15 x 18.51",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2478,6 +2678,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0051",
       "product_code": "WGPN0051",
+      "metal": "Gold",
+      "case_size_mm": "42 x 31",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2499,6 +2701,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0058",
       "product_code": "WGPN0058",
+      "metal": "Gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2520,6 +2724,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0059",
       "product_code": "WGPN0059",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2541,6 +2747,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0060",
       "product_code": "WGPN0060",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2562,6 +2770,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0061",
       "product_code": "WGPN0061",
+      "metal": "Rose gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2583,6 +2793,8 @@
       "model": "Roadster",
       "reference": "WGRD0011",
       "product_code": "WGRD0011",
+      "metal": "Gold",
+      "case_size_mm": "42.5 x 34.92",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2604,6 +2816,8 @@
       "model": "Roadster",
       "reference": "WGRD0012",
       "product_code": "WGRD0012",
+      "metal": "Gold",
+      "case_size_mm": "47.2 x 38.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2625,6 +2839,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0007",
       "product_code": "WGSA0007",
+      "metal": "Rose gold",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2646,6 +2862,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0009",
       "product_code": "WGSA0009",
+      "metal": "Gold",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2667,6 +2885,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0010",
       "product_code": "WGSA0010",
+      "metal": "Gold",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2688,6 +2908,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0011",
       "product_code": "WGSA0011",
+      "metal": "Rose gold",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2709,6 +2931,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0012",
       "product_code": "WGSA0012",
+      "metal": "Rose gold",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2730,6 +2954,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0018",
       "product_code": "WGSA0018",
+      "metal": "Rose gold",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2751,6 +2977,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0019",
       "product_code": "WGSA0019",
+      "metal": "Rose gold",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2772,6 +3000,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0028",
       "product_code": "WGSA0028",
+      "metal": "Rose gold",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2793,6 +3023,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0029",
       "product_code": "WGSA0029",
+      "metal": "Gold",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2814,6 +3046,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0030",
       "product_code": "WGSA0030",
+      "metal": "Gold",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2835,6 +3069,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0082",
       "product_code": "WGSA0082",
+      "metal": "Platinum",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2856,6 +3092,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0083",
       "product_code": "WGSA0083",
+      "metal": "Rose gold",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2877,6 +3115,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0084",
       "product_code": "WGSA0084",
+      "metal": "Gold",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2898,6 +3138,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0096",
       "product_code": "WGSA0096",
+      "metal": "Platinum",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2919,6 +3161,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0097",
       "product_code": "WGSA0097",
+      "metal": "Gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2940,6 +3184,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0098",
       "product_code": "WGSA0098",
+      "metal": "Rose gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2961,6 +3207,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0107",
       "product_code": "WGSA0107",
+      "metal": "Gold",
+      "case_size_mm": "34.5 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2982,6 +3230,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0108",
       "product_code": "WGSA0108",
+      "metal": "Gold",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3003,6 +3253,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0110",
       "product_code": "WGSA0110",
+      "metal": "Gold",
+      "case_size_mm": "47.5 x 37.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3024,6 +3276,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0111",
       "product_code": "WGSA0111",
+      "metal": "Gold",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3045,6 +3299,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0112",
       "product_code": "WGSA0112",
+      "metal": "Rose gold",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3066,6 +3322,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0113",
       "product_code": "WGSA0113",
+      "metal": "Platinum",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3087,6 +3345,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0115",
       "product_code": "WGSA0115",
+      "metal": "Gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3108,6 +3368,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0116",
       "product_code": "WGSA0116",
+      "metal": "Rose gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3129,6 +3391,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0117",
       "product_code": "WGSA0117",
+      "metal": "Rose gold",
+      "case_size_mm": "38 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3150,6 +3414,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0122",
       "product_code": "WGSA0122",
+      "metal": "Gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3171,6 +3437,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0123",
       "product_code": "WGSA0123",
+      "metal": "Gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3192,6 +3460,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0124",
       "product_code": "WGSA0124",
+      "metal": "Platinum 950/1000 - White gold 750/1000",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3213,6 +3483,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0139",
       "product_code": "WGSA0139",
+      "metal": "Gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3234,6 +3506,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0010",
       "product_code": "WGTA0010",
+      "metal": "Rose gold",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3255,6 +3529,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0011",
       "product_code": "WGTA0011",
+      "metal": "Rose gold",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3276,6 +3552,8 @@
       "model": "Tank Chinoise",
       "reference": "WGTA0075",
       "product_code": "WGTA0075",
+      "metal": "Rose gold",
+      "case_size_mm": "39.49 x 29.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3297,6 +3575,8 @@
       "model": "Tank Chinoise",
       "reference": "WGTA0088",
       "product_code": "WGTA0088",
+      "metal": "Gold",
+      "case_size_mm": "39.49 x 29.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3318,6 +3598,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0091",
       "product_code": "WGTA0091",
+      "metal": "Gold",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3339,6 +3621,8 @@
       "model": "Tank Normale",
       "reference": "WGTA0108",
       "product_code": "WGTA0108",
+      "metal": "Gold",
+      "case_size_mm": "32.6 x 25.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3360,6 +3644,8 @@
       "model": "Tank Normale",
       "reference": "WGTA0109",
       "product_code": "WGTA0109",
+      "metal": "Platinum",
+      "case_size_mm": "32.6 x 25.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3381,6 +3667,8 @@
       "model": "Tank Normale",
       "reference": "WGTA0110",
       "product_code": "WGTA0110",
+      "metal": "Gold",
+      "case_size_mm": "32.6 x 25.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3402,6 +3690,8 @@
       "model": "Tank Normale",
       "reference": "WGTA0111",
       "product_code": "WGTA0111",
+      "metal": "Platinum",
+      "case_size_mm": "32.6 x 25.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3423,6 +3713,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0134",
       "product_code": "WGTA0134",
+      "metal": "Rose gold",
+      "case_size_mm": "44.4 x 24.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3444,6 +3736,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0211",
       "product_code": "WGTA0211",
+      "metal": "Gold",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3465,6 +3759,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0269",
       "product_code": "WGTA0269",
+      "metal": "Gold",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3486,6 +3782,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0296",
       "product_code": "WGTA0296",
+      "metal": "Platinum",
+      "case_size_mm": "44.4 x 24.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3507,6 +3805,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0297",
       "product_code": "WGTA0297",
+      "metal": "Platinum",
+      "case_size_mm": "44.4 x 24.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3528,6 +3828,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0300",
       "product_code": "WGTA0300",
+      "metal": "Gold",
+      "case_size_mm": "44.4 x 24.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3549,6 +3851,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0303",
       "product_code": "WGTA0303",
+      "metal": "Platinum",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3570,6 +3874,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0340",
       "product_code": "WGTA0340",
+      "metal": "Rose gold",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3591,6 +3897,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0342",
       "product_code": "WGTA0342",
+      "metal": "Gold",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3612,6 +3920,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0343",
       "product_code": "WGTA0343",
+      "metal": "Gold",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3633,6 +3943,8 @@
       "model": "Tank Française",
       "reference": "WGTA0344",
       "product_code": "WGTA0344",
+      "metal": "Gold",
+      "case_size_mm": "25.7 x 21.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3654,6 +3966,8 @@
       "model": "Tank Française",
       "reference": "WGTA0345",
       "product_code": "WGTA0345",
+      "metal": "Gold",
+      "case_size_mm": "32 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3675,6 +3989,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0346",
       "product_code": "WGTA0346",
+      "metal": "Rose gold",
+      "case_size_mm": "38.1 x 27.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3696,6 +4012,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0352",
       "product_code": "WGTA0352",
+      "metal": "Gold",
+      "case_size_mm": "24 x 16.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3717,6 +4035,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0353",
       "product_code": "WGTA0353",
+      "metal": "Gold",
+      "case_size_mm": "27.95 x 15.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3738,6 +4058,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0356",
       "product_code": "WGTA0356",
+      "metal": "Gold",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3759,6 +4081,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0357",
       "product_code": "WGTA0357",
+      "metal": "Gold",
+      "case_size_mm": "38.1 x 27.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3780,6 +4104,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0371",
       "product_code": "WGTA0371",
+      "metal": "Platinum",
+      "case_size_mm": "44.4 x 24.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3801,6 +4127,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WGTA0373",
       "product_code": "WGTA0373",
+      "metal": "Platinum",
+      "case_size_mm": "38.1 x 27.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3822,6 +4150,8 @@
       "model": "Tortue",
       "reference": "WGTO0009",
       "product_code": "WGTO0009",
+      "metal": "Gold",
+      "case_size_mm": "26.15 x 23.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3843,6 +4173,8 @@
       "model": "Tortue",
       "reference": "WGTO0015",
       "product_code": "WGTO0015",
+      "metal": "Gold",
+      "case_size_mm": "33.4 x 26.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3864,6 +4196,7 @@
       "model": "Pasha de Cartier skeleton",
       "reference": "WHPA0006",
       "product_code": "WHPA0006",
+      "metal": "Rose gold",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -3886,6 +4219,7 @@
       "model": "Pasha de Cartier",
       "reference": "WHPA0010",
       "product_code": "WHPA0010",
+      "metal": "Rose gold",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -3908,6 +4242,8 @@
       "model": "Santos de Cartier skeleton",
       "reference": "WHSA0015",
       "product_code": "WHSA0015",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.74",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3929,6 +4265,8 @@
       "model": "Santos de Cartier skeleton",
       "reference": "WHSA0016",
       "product_code": "WHSA0016",
+      "metal": "Rose gold",
+      "case_size_mm": "47.5 x 39.74",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3950,6 +4288,8 @@
       "model": "Santos de Cartier skeleton",
       "reference": "WHSA0028",
       "product_code": "WHSA0028",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.74",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3971,6 +4311,8 @@
       "model": "Santos-Dumont skeleton",
       "reference": "WHSA0030",
       "product_code": "WHSA0030",
+      "metal": "Rose gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3992,6 +4334,8 @@
       "model": "Santos-Dumont skeleton",
       "reference": "WHSA0032",
       "product_code": "WHSA0032",
+      "metal": "Steel",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4013,6 +4357,8 @@
       "model": "Santos-Dumont skeleton",
       "reference": "WHSA0043",
       "product_code": "WHSA0043",
+      "metal": "Gold",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4034,6 +4380,8 @@
       "model": "Santos-Dumont skeleton",
       "reference": "WHSA0044",
       "product_code": "WHSA0044",
+      "metal": "Steel",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4055,6 +4403,8 @@
       "model": "Tank Asymétrique skeleton",
       "reference": "WHTA0011",
       "product_code": "WHTA0011",
+      "metal": "Rose gold",
+      "case_size_mm": "47.17 x 26.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4076,6 +4426,8 @@
       "model": "Tank Asymétrique skeleton",
       "reference": "WHTA0012",
       "product_code": "WHTA0012",
+      "metal": "Platinum",
+      "case_size_mm": "47.17 x 26.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4097,6 +4449,8 @@
       "model": "Tank Chinoise",
       "reference": "WHTA0015",
       "product_code": "WHTA0015",
+      "metal": "Platinum",
+      "case_size_mm": "39.5 x 29.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4118,6 +4472,8 @@
       "model": "Tank Chinoise",
       "reference": "WHTA0016",
       "product_code": "WHTA0016",
+      "metal": "Gold",
+      "case_size_mm": "39.5 x 29.17",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4139,6 +4495,8 @@
       "model": "Tank Normale",
       "reference": "WHTA0020",
       "product_code": "WHTA0020",
+      "metal": "Platinum",
+      "case_size_mm": "35.2 x 27.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4160,6 +4518,8 @@
       "model": "Tank Normale",
       "reference": "WHTA0021",
       "product_code": "WHTA0021",
+      "metal": "Gold",
+      "case_size_mm": "35.2 x 27.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4181,6 +4541,8 @@
       "model": "Baignoire Allongée",
       "reference": "WJBA0006",
       "product_code": "WJBA0006",
+      "metal": "Rose gold",
+      "case_size_mm": "47 x 20.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4202,6 +4564,8 @@
       "model": "Baignoire Allongée",
       "reference": "WJBA0007",
       "product_code": "WJBA0007",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "47 x 20.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4223,6 +4587,8 @@
       "model": "Baignoire",
       "reference": "WJBA0046",
       "product_code": "WJBA0046",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "36 x 26",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4244,6 +4610,8 @@
       "model": "Baignoire",
       "reference": "WJBA0048",
       "product_code": "WJBA0048",
+      "metal": "Gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4265,6 +4633,8 @@
       "model": "Baignoire",
       "reference": "WJBA0049",
       "product_code": "WJBA0049",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4286,6 +4656,8 @@
       "model": "Baignoire",
       "reference": "WJBA0054",
       "product_code": "WJBA0054",
+      "metal": "Gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4307,6 +4679,8 @@
       "model": "Baignoire",
       "reference": "WJBA0060",
       "product_code": "WJBA0060",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "36 x 26",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4328,6 +4702,8 @@
       "model": "Baignoire",
       "reference": "WJBA0064",
       "product_code": "WJBA0064",
+      "metal": "Gold",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4349,6 +4725,8 @@
       "model": "Baignoire",
       "reference": "WJBA0068",
       "product_code": "WJBA0068",
+      "metal": "Gold",
+      "case_size_mm": "24.5 x 19.33",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4370,6 +4748,8 @@
       "model": "Baignoire",
       "reference": "WJBA0070",
       "product_code": "WJBA0070",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "24.6 x 18.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4391,6 +4771,8 @@
       "model": "Baignoire",
       "reference": "WJBA0079",
       "product_code": "WJBA0079",
+      "metal": "Rose gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4412,6 +4794,8 @@
       "model": "Baignoire",
       "reference": "WJBA0083",
       "product_code": "WJBA0083",
+      "metal": "Rose gold",
+      "case_size_mm": "31.4 x 23.09",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4433,6 +4817,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0033",
       "product_code": "WJBB0033",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4455,6 +4840,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0034",
       "product_code": "WJBB0034",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -4477,6 +4863,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0063",
       "product_code": "WJBB0063",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4499,6 +4886,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0064",
       "product_code": "WJBB0064",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -4521,6 +4909,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0080",
       "product_code": "WJBB0080",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4543,6 +4932,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0081",
       "product_code": "WJBB0081",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -4565,6 +4955,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0082",
       "product_code": "WJBB0082",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4587,6 +4978,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0083",
       "product_code": "WJBB0083",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -4609,6 +5001,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0086",
       "product_code": "WJBB0086",
+      "metal": "Rose gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -4631,6 +5024,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0099",
       "product_code": "WJBB0099",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4653,6 +5047,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0100",
       "product_code": "WJBB0100",
+      "metal": "White gold 750/1000",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4675,6 +5070,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WJBB0101",
       "product_code": "WJBB0101",
+      "metal": "Rose gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -4697,6 +5093,8 @@
       "model": "Coussin de Cartier",
       "reference": "WJCS0009",
       "product_code": "WJCS0009",
+      "metal": "Gold",
+      "case_size_mm": "30.44 x 31.06",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4718,6 +5116,8 @@
       "model": "Coussin de Cartier",
       "reference": "WJCS0011",
       "product_code": "WJCS0011",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "39.3 x 31.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4739,6 +5139,8 @@
       "model": "Coussin de Cartier",
       "reference": "WJCS0012",
       "product_code": "WJCS0012",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "39.3 x 31.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4760,6 +5162,8 @@
       "model": "Reflection de Cartier",
       "reference": "WJMC0004",
       "product_code": "WJMC0004",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "18.35 x 32.77",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4781,6 +5185,8 @@
       "model": "Reflection de Cartier",
       "reference": "WJMC0005",
       "product_code": "WJMC0005",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "18.35 x 32.77",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4802,6 +5208,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0057",
       "product_code": "WJPN0057",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4823,6 +5231,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0058",
       "product_code": "WJPN0058",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4844,6 +5254,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0059",
       "product_code": "WJPN0059",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4865,6 +5277,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0060",
       "product_code": "WJPN0060",
+      "metal": "Gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4886,6 +5300,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0061",
       "product_code": "WJPN0061",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4907,6 +5323,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0062",
       "product_code": "WJPN0062",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4928,6 +5346,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0063",
       "product_code": "WJPN0063",
+      "metal": "Rose gold",
+      "case_size_mm": "25.15 x 18.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4949,6 +5369,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0069",
       "product_code": "WJPN0069",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4970,6 +5392,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0070",
       "product_code": "WJPN0070",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "25.15 x 18.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4991,6 +5415,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0085",
       "product_code": "WJPN0085",
+      "metal": "Gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5012,6 +5438,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0086",
       "product_code": "WJPN0086",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5033,6 +5461,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0087",
       "product_code": "WJPN0087",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5054,6 +5484,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0088",
       "product_code": "WJPN0088",
+      "metal": "Rose gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5075,6 +5507,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0090",
       "product_code": "WJPN0090",
+      "metal": "Gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5096,6 +5530,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0091",
       "product_code": "WJPN0091",
+      "metal": "Rose gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5117,6 +5553,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0092",
       "product_code": "WJPN0092",
+      "metal": "Rose gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5138,6 +5576,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0093",
       "product_code": "WJPN0093",
+      "metal": "Gold",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5159,6 +5599,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0094",
       "product_code": "WJPN0094",
+      "metal": "Gold",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5180,6 +5622,8 @@
       "model": "Santos de Cartier",
       "reference": "WJSA0006",
       "product_code": "WJSA0006",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5201,6 +5645,8 @@
       "model": "Santos de Cartier",
       "reference": "WJSA0014",
       "product_code": "WJSA0014",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5222,6 +5668,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WJTA0037",
       "product_code": "WJTA0037",
+      "metal": "Rose gold",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5243,6 +5691,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0056",
       "product_code": "WJTA0056",
+      "metal": "Rose gold",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5264,6 +5714,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0057",
       "product_code": "WJTA0057",
+      "metal": "Rose gold",
+      "case_size_mm": "27.95 x 15.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5285,6 +5737,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0058",
       "product_code": "WJTA0058",
+      "metal": "Rose gold",
+      "case_size_mm": "27.95 x 15.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5306,6 +5760,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0059",
       "product_code": "WJTA0059",
+      "metal": "Rose gold",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5327,6 +5783,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0060",
       "product_code": "WJTA0060",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "27.95 x 15.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5348,6 +5806,8 @@
       "model": "Tank Française",
       "reference": "WJTA0061",
       "product_code": "WJTA0061",
+      "metal": "Gold",
+      "case_size_mm": "32 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5369,6 +5829,8 @@
       "model": "Tank Française",
       "reference": "WJTA0062",
       "product_code": "WJTA0062",
+      "metal": "Gold",
+      "case_size_mm": "25.7 x 21.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5390,6 +5852,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0067",
       "product_code": "WJTA0067",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "27.95 x 15.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5411,6 +5875,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0068",
       "product_code": "WJTA0068",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5432,6 +5898,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WJTA0073",
       "product_code": "WJTA0073",
+      "metal": "Gold",
+      "case_size_mm": "24 x 16.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5453,6 +5921,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WJTA0074",
       "product_code": "WJTA0074",
+      "metal": "Gold",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5474,6 +5944,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WJTA0078",
       "product_code": "WJTA0078",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "24 x 16.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5495,6 +5967,8 @@
       "model": "Tank Louis Cartier",
       "reference": "WJTA0079",
       "product_code": "WJTA0079",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5516,6 +5990,8 @@
       "model": "Tortue",
       "reference": "WJTO0010",
       "product_code": "WJTO0010",
+      "metal": "Platinum 950/1000 - White gold 750/1000",
+      "case_size_mm": "41.1 x 32.87",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5537,6 +6013,8 @@
       "model": "Tortue",
       "reference": "WJTO0011",
       "product_code": "WJTO0011",
+      "metal": "Rose gold",
+      "case_size_mm": "26.15 x 20.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5558,6 +6036,8 @@
       "model": "Tortue",
       "reference": "WJTO0012",
       "product_code": "WJTO0012",
+      "metal": "Rose gold",
+      "case_size_mm": "33.4 x 26.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5579,6 +6059,8 @@
       "model": "Tortue",
       "reference": "WJTO0013",
       "product_code": "WJTO0013",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "26.15 x 20.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5600,6 +6082,8 @@
       "model": "Tortue",
       "reference": "WJTO0014",
       "product_code": "WJTO0014",
+      "metal": "White gold 750/1000",
+      "case_size_mm": "33.4 x 26.75",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5621,6 +6105,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0026",
       "product_code": "WSBB0026",
+      "metal": "Steel",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5643,6 +6128,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0027",
       "product_code": "WSBB0027",
+      "metal": "Steel",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5665,6 +6151,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0028",
       "product_code": "WSBB0028",
+      "metal": "Steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5687,6 +6174,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0030",
       "product_code": "WSBB0030",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -5709,6 +6197,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0039",
       "product_code": "WSBB0039",
+      "metal": "Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5731,6 +6220,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0040",
       "product_code": "WSBB0040",
+      "metal": "Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5753,6 +6243,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0044",
       "product_code": "WSBB0044",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -5775,6 +6266,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0048",
       "product_code": "WSBB0048",
+      "metal": "Steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5797,6 +6289,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0049",
       "product_code": "WSBB0049",
+      "metal": "Steel",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5819,6 +6312,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0060",
       "product_code": "WSBB0060",
+      "metal": "Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5841,6 +6335,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0061",
       "product_code": "WSBB0061",
+      "metal": "Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5863,6 +6358,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0062",
       "product_code": "WSBB0062",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -5885,6 +6381,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0068",
       "product_code": "WSBB0068",
+      "metal": "Steel",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -5907,6 +6404,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0071",
       "product_code": "WSBB0071",
+      "metal": "Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5929,6 +6427,7 @@
       "model": "Ballon Bleu de Cartier",
       "reference": "WSBB0073",
       "product_code": "WSBB0073",
+      "metal": "Steel",
       "case_size_mm": 28,
       "human_review": {
         "status": "reviewed",
@@ -5951,6 +6450,8 @@
       "model": "Panthère de Cartier",
       "reference": "WSPN0012",
       "product_code": "WSPN0012",
+      "metal": "Steel",
+      "case_size_mm": "25.15 x 18.51",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5972,6 +6473,8 @@
       "model": "Panthère de Cartier",
       "reference": "WSPN0013",
       "product_code": "WSPN0013",
+      "metal": "Steel",
+      "case_size_mm": "30.3 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5993,6 +6496,8 @@
       "model": "Panthère de Cartier",
       "reference": "WSPN0015",
       "product_code": "WSPN0015",
+      "metal": "Steel",
+      "case_size_mm": "36.5 x 26.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6014,6 +6519,8 @@
       "model": "Panthère de Cartier",
       "reference": "WSPN0016",
       "product_code": "WSPN0016",
+      "metal": "Steel",
+      "case_size_mm": "42 x 31",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6035,6 +6542,8 @@
       "model": "Roadster",
       "reference": "WSRD0014",
       "product_code": "WSRD0014",
+      "metal": "Steel",
+      "case_size_mm": "47.2 x 38.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6056,6 +6565,8 @@
       "model": "Roadster",
       "reference": "WSRD0019",
       "product_code": "WSRD0019",
+      "metal": "Steel",
+      "case_size_mm": "42.5 x 34.92",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6077,6 +6588,8 @@
       "model": "Roadster",
       "reference": "WSRD0020",
       "product_code": "WSRD0020",
+      "metal": "Steel",
+      "case_size_mm": "47.2 x 38.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6098,6 +6611,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0009",
       "product_code": "WSSA0009",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6119,6 +6634,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0010",
       "product_code": "WSSA0010",
+      "metal": "Steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6140,6 +6657,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0013",
       "product_code": "WSSA0013",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6161,6 +6680,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0018",
       "product_code": "WSSA0018",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6182,6 +6703,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0029",
       "product_code": "WSSA0029",
+      "metal": "Steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6203,6 +6726,8 @@
       "model": "Santos-Dumont",
       "reference": "WSSA0032",
       "product_code": "WSSA0032",
+      "metal": "Steel",
+      "case_size_mm": "46.6 x 33.9",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6224,6 +6749,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0037",
       "product_code": "WSSA0037",
+      "metal": "Steel & black ADLC",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6245,6 +6772,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0039",
       "product_code": "WSSA0039",
+      "metal": "Steel & black ADLC",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6266,6 +6795,8 @@
       "model": "Santos-Dumont",
       "reference": "WSSA0046",
       "product_code": "WSSA0046",
+      "metal": "Steel",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6287,6 +6818,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0061",
       "product_code": "WSSA0061",
+      "metal": "Steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6308,6 +6841,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0062",
       "product_code": "WSSA0062",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6329,6 +6864,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0063",
       "product_code": "WSSA0063",
+      "metal": "Steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6350,6 +6887,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0071",
       "product_code": "WSSA0071",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6371,6 +6910,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0076",
       "product_code": "WSSA0076",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 37.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6392,6 +6933,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0082",
       "product_code": "WSSA0082",
+      "metal": "Steel",
+      "case_size_mm": "34.5 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6413,6 +6956,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0083",
       "product_code": "WSSA0083",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 37.7",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6434,6 +6979,8 @@
       "model": "Santos-Dumont",
       "reference": "WSSA0085",
       "product_code": "WSSA0085",
+      "metal": "Steel",
+      "case_size_mm": "43.5 x 31.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6455,6 +7002,8 @@
       "model": "Santos-Dumont",
       "reference": "WSSA0086",
       "product_code": "WSSA0086",
+      "metal": "Steel",
+      "case_size_mm": "38 x 27.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6476,6 +7025,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0089",
       "product_code": "WSSA0089",
+      "metal": "Titanium",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6497,6 +7048,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0096",
       "product_code": "WSSA0096",
+      "metal": "Steel",
+      "case_size_mm": "47.5 x 39.8",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6518,6 +7071,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0107",
       "product_code": "WSSA0107",
+      "metal": "Steel",
+      "case_size_mm": "41.9 x 35.1",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6539,6 +7094,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0040",
       "product_code": "WSTA0040",
+      "metal": "Steel",
+      "case_size_mm": "41 x 31",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6560,6 +7117,8 @@
       "model": "Tank Must",
       "reference": "WSTA0053",
       "product_code": "WSTA0053",
+      "metal": "Steel",
+      "case_size_mm": "41 x 31",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6581,6 +7140,8 @@
       "model": "Tank Française",
       "reference": "WSTA0067",
       "product_code": "WSTA0067",
+      "metal": "Steel",
+      "case_size_mm": "36.7 x 30.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6602,6 +7163,8 @@
       "model": "Tank Française",
       "reference": "WSTA0074",
       "product_code": "WSTA0074",
+      "metal": "Steel",
+      "case_size_mm": "32 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6623,6 +7186,8 @@
       "model": "Tank Américaine",
       "reference": "WSTA0083",
       "product_code": "WSTA0083",
+      "metal": "Steel",
+      "case_size_mm": "44.4 x 24.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6644,6 +7209,8 @@
       "model": "Tank must SolarBeat™",
       "reference": "WSTA0092",
       "product_code": "WSTA0092",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6665,6 +7232,8 @@
       "model": "Tank Française",
       "reference": "WSTA0105",
       "product_code": "WSTA0105",
+      "metal": "Steel",
+      "case_size_mm": "32 x 27",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6686,6 +7255,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0106",
       "product_code": "WSTA0106",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6707,6 +7278,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0107",
       "product_code": "WSTA0107",
+      "metal": "Steel",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6728,6 +7301,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0108",
       "product_code": "WSTA0108",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6749,6 +7324,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0113",
       "product_code": "WSTA0113",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6770,6 +7347,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0115",
       "product_code": "WSTA0115",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6791,6 +7370,8 @@
       "model": "Tank Américaine",
       "reference": "WSTA0116",
       "product_code": "WSTA0116",
+      "metal": "Steel",
+      "case_size_mm": "27.95 x 15.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6812,6 +7393,8 @@
       "model": "Tank Américaine",
       "reference": "WSTA0117",
       "product_code": "WSTA0117",
+      "metal": "Steel",
+      "case_size_mm": "35.35 x 19.4",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6833,6 +7416,8 @@
       "model": "Tank must SolarBeat™",
       "reference": "WSTA0121",
       "product_code": "WSTA0121",
+      "metal": "Steel",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6854,6 +7439,8 @@
       "model": "Tank must SolarBeat™",
       "reference": "WSTA0122",
       "product_code": "WSTA0122",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6875,6 +7462,8 @@
       "model": "Tank Française",
       "reference": "WSTA0129",
       "product_code": "WSTA0129",
+      "metal": "Steel",
+      "case_size_mm": "25.7 x 21.2",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6896,6 +7485,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0135",
       "product_code": "WSTA0135",
+      "metal": "Steel",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6917,6 +7508,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0136",
       "product_code": "WSTA0136",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6938,6 +7531,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0137",
       "product_code": "WSTA0137",
+      "metal": "Steel",
+      "case_size_mm": "29.5 x 22",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6959,6 +7554,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0138",
       "product_code": "WSTA0138",
+      "metal": "Steel",
+      "case_size_mm": "33.7 x 25.5",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6980,6 +7577,8 @@
       "model": "Tank Must de Cartier",
       "reference": "WSTA0141",
       "product_code": "WSTA0141",
+      "metal": "Steel",
+      "case_size_mm": "41 x 31",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
