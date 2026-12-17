@@ -1,0 +1,88 @@
+// Bump VERSION when the app shell or one of its shared static dependencies changes.
+const VERSION = '5';
+const PREFIX = 'mrtictoctalk-vault-app-';
+const SHELL = PREFIX + 'shell-' + VERSION;
+const PHOTOS = PREFIX + 'photos-' + VERSION;
+const PHOTO_LIMIT = 80;
+const MAX_PHOTO_BYTES = 512 * 1024;
+const CATALOGUE = '/watch-search/data/index.json';
+const SILHOUETTE = '/assets/img/models/silhouette-sport.svg';
+const STATIC = [
+  '/app/', '/app/app.css', '/app/app.js', '/app/install.js', '/app/values.mjs',
+  '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/backup.js',
+  '/app/manifest.webmanifest', '/app/maskable-512.png',
+  '/assets/img/brand/logo-mark.png', '/assets/img/brand/favicon-32x32.png',
+  '/assets/img/brand/android-chrome-192x192.png', '/assets/img/brand/android-chrome-512x512.png',
+  '/assets/img/brand/apple-touch-icon.png',
+  SILHOUETTE, '/assets/img/models/silhouette-chrono.svg', '/assets/img/models/silhouette-dress.svg',
+  '/assets/js/vault-store.js', '/assets/js/vault-photos.js', '/assets/js/vault-wear-log.js',
+  '/assets/vendor/minisearch-7.2.0.mjs',
+  '/watch-search/catalogue.js', '/watch-search/search-box.js', '/watch-search/lookup.js',
+  '/watch-search/collection-store.js', '/watch-search/collection-actions.js', '/watch-search/photos.js',
+  '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json'
+];
+const brandFile = /^[a-z0-9]+(?:-[a-z0-9]+)*-[1-9]\d*\.json$/;
+const photoPath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
+const publicRequest = path => new Request(new URL(path, self.location.origin), {
+  credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer'
+});
+
+async function precache() {
+  const index = await fetch(publicRequest(CATALOGUE));
+  if (!index.ok) throw Error('Catalogue index unavailable');
+  const { brands } = await index.clone().json();
+  const files = brands.flatMap(brand => brand.files);
+  if (!files.length || files.some(file => !brandFile.test(file))) throw Error('Invalid catalogue files');
+  const cache = await caches.open(SHELL);
+  await cache.addAll([...STATIC, ...new Set(files.map(file => '/watch-search/data/' + file))].map(publicRequest));
+  await cache.put(CATALOGUE, index);
+}
+
+self.addEventListener('install', event => event.waitUntil(precache()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== SHELL && key !== PHOTOS)
+    .map(key => caches.delete(key)));
+  await self.clients.claim();
+})()));
+self.addEventListener('message', event => {
+  if (event.data === 'activate-vault-update') event.waitUntil(self.skipWaiting());
+});
+
+let photoWrites = Promise.resolve();
+async function cachedPhoto(path) {
+  const cache = await caches.open(PHOTOS);
+  const cached = await cache.match(path);
+  if (cached) return cached;
+  try {
+    const response = await fetch(publicRequest(path));
+    if (response.ok && response.headers.get('content-type')?.startsWith('image/')) {
+      const copy = response.clone();
+      // Serialize writes so concurrent results cannot exceed the cap.
+      photoWrites = photoWrites.catch(() => {}).then(async () => {
+        if ((await copy.clone().blob()).size > MAX_PHOTO_BYTES) return;
+        await cache.put(path, copy);
+        const keys = await cache.keys();
+        for (const oldest of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(oldest);
+      });
+      await photoWrites.catch(() => {}); // A storage quota must not prevent displaying the photo.
+    }
+    if (response.ok) return response;
+  } catch { /* A photo may not have been viewed before going offline. */ }
+  return (await caches.open(SHELL)).match(SILHOUETTE);
+}
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const path = url.pathname;
+  const home = request.mode === 'navigate' && (path === '/app/' || path === '/app/index.html');
+  if (request.mode === 'navigate' && !home || url.search && !home) return;
+  if (home || STATIC.includes(path) || path === CATALOGUE ||
+      path.startsWith('/watch-search/data/') && brandFile.test(path.slice('/watch-search/data/'.length))) {
+    event.respondWith(caches.open(SHELL).then(async cache => (await cache.match(home ? '/app/' : path)) ?? fetch(request)));
+  } else if (photoPath.test(path)) {
+    event.respondWith(cachedPhoto(path));
+  }
+});
