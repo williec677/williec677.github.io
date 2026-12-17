@@ -1,0 +1,1204 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Luminox",
+  "records": [
+    {
+      "id": "luminox-xa-6442-h",
+      "maker": "Luminox",
+      "collection": "F-117 Nighthawk",
+      "model": "F-117 NIGHTHAWK® x Skunk Works® 6440 Heritage, 44 mm, Pilot Watch",
+      "reference": "XA.6442.H",
+      "product_code": "XA.6442.H",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/f-117-nighthawk-x-skunk-works-6440-heritage-pilot-watch-44-mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xb-3716",
+      "maker": "Luminox",
+      "collection": "Bear Grylls",
+      "model": "Bear Grylls Survival Land 3710 Series, 43 mm, Outdoor Watch",
+      "reference": "XB.3716",
+      "product_code": "XB.3716",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/bear-grylls-survival-land-3710-series-43-mm-outdoor-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xb-3717",
+      "maker": "Luminox",
+      "collection": "Bear Grylls",
+      "model": "Bear Grylls Survival Land 3710 Series, 43 mm, Outdoor Watch",
+      "reference": "XB.3717",
+      "product_code": "XB.3717",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/bear-grylls-survival-land-3710-series-43-mm-outdoor-watch-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xb-3749",
+      "maker": "Luminox",
+      "collection": "Bear Grylls",
+      "model": "Bear Grylls Survival, 45 mm, Outdoor Explorer Watch - 3749",
+      "reference": "XB.3749",
+      "product_code": "XB.3749",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/bear-grylls-survival-master-series-3749",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-1081",
+      "maker": "Luminox",
+      "collection": "ICE-SAR",
+      "model": "ICE-SAR 1080 Series, 45 mm, Outdoor Search & Rescue Watch",
+      "reference": "XL.1081",
+      "product_code": "XL.1081",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/ice-sar-1080-series-45-mm-outdoor-search-rescue-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-1083",
+      "maker": "Luminox",
+      "collection": "ICE-SAR",
+      "model": "ICE-SAR 1080 Series, 45 mm, Outdoor Search & Rescue Watch",
+      "reference": "XL.1083",
+      "product_code": "XL.1083",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/ice-sar-1080-series-45-mm-outdoor-search-rescue-watch-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-1301",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Adventure Watch, 43 mm, Outdoor Explorer Watch",
+      "reference": "XL.1301",
+      "product_code": "XL.1301",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/adventure-watch-43-mm-outdoor-explorer-watch-1301",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-3351-1-set",
+      "maker": "Luminox",
+      "collection": "MIL-SPEC",
+      "model": "MIL-SPEC, 46 mm, Military Dive Watch",
+      "reference": "XL.3351.1.SET",
+      "product_code": "XL.3351.1.SET",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/mil-spec-military-watch-46mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-3355-2",
+      "maker": "Luminox",
+      "collection": "MIL-SPEC",
+      "model": "MIL-SPEC, 46 mm, Military Dive Watch",
+      "reference": "XL.3355.2",
+      "product_code": "XL.3355.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/mil-spec-46-mm-military-dive-watch-3355",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-3359-set",
+      "maker": "Luminox",
+      "collection": "MIL-SPEC",
+      "model": "MIL-SPEC, 46 mm, Military Dive Watch",
+      "reference": "XL.3359.SET",
+      "product_code": "XL.3359.SET",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/mil-spec-46-mm-military-dive-watch-3359",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-8825-h-set",
+      "maker": "Luminox",
+      "collection": "Recon",
+      "model": "RECON Point Man 8820 Series Heritage Wristwatch, 45 mm, Outdoor Watch",
+      "reference": "XL.8825.H.SET",
+      "product_code": "XL.8825.H.SET",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/recon-point-man-8820-series-heritage-wristwatch-45-mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-8833",
+      "maker": "Luminox",
+      "collection": "Recon",
+      "model": "RECON Nav Spec, 46 mm, Outdoor Watch",
+      "reference": "XL.8833",
+      "product_code": "XL.8833",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/recon-nav-spec-46-mm-outdoor-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xl-8837-2",
+      "maker": "Luminox",
+      "collection": "Recon",
+      "model": "RECON Nav Spec, 46 mm, Outdoor Watch",
+      "reference": "XL.8837.2",
+      "product_code": "XL.8837.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/recon-nav-spec-46-mm-outdoor-watch-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0301-bo-l",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Leatherback SEA Turtle, 39 mm, Outdoor Watch, Blackout",
+      "reference": "XS.0301.BO.L",
+      "product_code": "XS.0301.BO.L",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/leatherback-sea-turtle-0301-bo",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0301-l",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Leatherback SEA Turtle, 39 mm, Outdoor Watch",
+      "reference": "XS.0301.L",
+      "product_code": "XS.0301.L",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/leatherback-sea-turtle-0301",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0330",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Leatherback Sea Turtle Giant, 44 mm, Outdoor Watch",
+      "reference": "XS.0330",
+      "product_code": "XS.0330",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/leatherback-sea-turtle-giant-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0333",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Leatherback Sea Turtle Giant, 44 mm, Outdoor Watch",
+      "reference": "XS.0333",
+      "product_code": "XS.0333",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/leatherback-sea-turtle-giant-0333",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0337",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Leatherback Sea Turtle Giant, 44 mm, Outdoor Watch",
+      "reference": "XS.0337",
+      "product_code": "XS.0337",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/leatherback-sea-turtle-giant-0337",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0341",
+      "maker": "Luminox",
+      "collection": "Sea Turtle",
+      "model": "Green Sea Turtle",
+      "reference": "XS.0341",
+      "product_code": "XS.0341",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/green-sea-turtle",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0341-bo",
+      "maker": "Luminox",
+      "collection": "Sea Turtle",
+      "model": "Green Sea Turtle",
+      "reference": "XS.0341.BO",
+      "product_code": "XS.0341.BO",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/green-sea-turtle-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0343",
+      "maker": "Luminox",
+      "collection": "Sea Turtle",
+      "model": "Green Sea Turtle",
+      "reference": "XS.0343",
+      "product_code": "XS.0343",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/green-sea-turtle-2",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0347",
+      "maker": "Luminox",
+      "collection": "Sea Turtle",
+      "model": "Green Sea Turtle",
+      "reference": "XS.0347",
+      "product_code": "XS.0347",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/green-sea-turtle-3",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0357",
+      "maker": "Luminox",
+      "collection": "Sea Turtle",
+      "model": "Green Sea Turtle",
+      "reference": "XS.0357",
+      "product_code": "XS.0357",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/green-sea-turtle-4",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0914-vol",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "VOLITION AMERICA 'Minuteman', 42 mm, Dress Watch",
+      "reference": "XS.0914.VOL",
+      "product_code": "XS.0914.VOL",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/volition-america-minuteman-dress-watch-42-mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-0921-br",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Sport Timer Automatic Bronze",
+      "reference": "XS.0921.BR",
+      "product_code": "XS.0921.BR",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/sport-timer-automatic-bronze",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3001-h",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Original 3001 Heritage, 43 mm, Military Dive Watch",
+      "reference": "XS.3001.H",
+      "product_code": "XS.3001.H",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-original-3001-heritage-dive-watch-43-mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3101",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Automatic, 42mm, Dive Watch",
+      "reference": "XS.3101",
+      "product_code": "XS.3101",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-automatic-xs-3101",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3101-h",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Automatic, Midnight Mariner, 42mm",
+      "reference": "XS.3101.H",
+      "product_code": "XS.3101.H",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-automatic-midnight-mariner",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3104",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Automatic, 42mm, Dive Watch",
+      "reference": "XS.3104",
+      "product_code": "XS.3104",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-automatic",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3109-n",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Automatic 3100 Series (Limited Edition)",
+      "reference": "XS.3109.N",
+      "product_code": "XS.3109.N",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-automatic-3100-series-limited-edition",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3121-bo-vol-fr",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "VOLITION AMERICA 'Freedom Isn't Free', 44 mm, Dive Watch",
+      "reference": "XS.3121.BO.VOL.FR",
+      "product_code": "XS.3121.BO.VOL.FR",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/volition-america-freedom-isnt-free-dive-watch-44-mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3121-bo-vol-n",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "Volition America Continuum 250, 44 mm, Dive Watch, Limited Edition",
+      "reference": "XS.3121.BO.VOL.N",
+      "product_code": "XS.3121.BO.VOL.N",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/volition-america-250-44-mm-dive-watch-limited-edition",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3123-b",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver, 44 mm, Dive Watch, Midnight Tides",
+      "reference": "XS.3123.B",
+      "product_code": "XS.3123.B",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-44-mm-dive-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3125-fb",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "FORCE BLUE Pacific Diver, 44 mm, Dive Watch",
+      "reference": "XS.3125.FB",
+      "product_code": "XS.3125.FB",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/force-blue-pacific-diver-44-mm-dive-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3127m",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Ripple, Dive Watch, 39mm - 3127M",
+      "reference": "XS.3127M",
+      "product_code": "XS.3127M",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-ripple-dive-watch-39mm-3127m",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3135-b",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver, 44 mm, Dive Watch, Crimson Surge",
+      "reference": "XS.3135.B",
+      "product_code": "XS.3135.B",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-44-mm-dive-watch-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3137-b",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver, 44 mm, Dive Watch, Emerald Depths",
+      "reference": "XS.3137.B",
+      "product_code": "XS.3137.B",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-44-mm-dive-watch-2",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3147",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Chronograph, 44mm, Dive Watch, Forest Green",
+      "reference": "XS.3147",
+      "product_code": "XS.3147",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-chronograph-44mm-dive-watch-forest-green",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3148",
+      "maker": "Luminox",
+      "collection": "Pacific Diver",
+      "model": "Pacific Diver Chronograph, 44mm, Dive Watch, Graphite Grey",
+      "reference": "XS.3148",
+      "product_code": "XS.3148",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/pacific-diver-chronograph-44mm-dive-watch-graphite-grey",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3228-nsf",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Foundation 3220, 43 mm, Military Dive Watch",
+      "reference": "XS.3228.NSF",
+      "product_code": "XS.3228.NSF",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-foundation-3220-43-mm-military-dive-watch-3228",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3251-cb-vol",
+      "maker": "Luminox",
+      "collection": "Leatherback Sea Turtle",
+      "model": "VOLITION AMERICA 3250 Series, 45 mm, Military Watch",
+      "reference": "XS.3251.CB.VOL",
+      "product_code": "XS.3251.CB.VOL",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/volition-america-3250-series-45-mm-military-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3251-cbnsf-set",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Foundation 3250, 45 mm, Military Dive Watch",
+      "reference": "XS.3251.CBNSF.SET",
+      "product_code": "XS.3251.CBNSF.SET",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-foundation-45-mm-xs-3251-cbnsf-set",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3255-cb-nsf",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Foundation 'Back to the Blue', 45 mm, Military Dive Watch",
+      "reference": "XS.3255.CB.NSF",
+      "product_code": "XS.3255.CB.NSF",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-foundation-back-to-the-blue-military-watch-45mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3515-n",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 3500, 45mm, Military Dive Watch, Semper Fortis",
+      "reference": "XS.3515.N",
+      "product_code": "XS.3515.N",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-3500-45mm-military-dive-watch-semper-fortis",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3551",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 3550, 44 mm, Military Dive Watch",
+      "reference": "XS.3551",
+      "product_code": "XS.3551",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-3550-44-mm-military-dive-watch-3551",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3551-bo",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 3550, 44 mm, Military Dive Watch, Blackout",
+      "reference": "XS.3551.BO",
+      "product_code": "XS.3551.BO",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-3550-44-mm-military-dive-watch-blackout-3551-bo",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3553",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 3550, 44 mm, Military Dive Watch",
+      "reference": "XS.3553",
+      "product_code": "XS.3553",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-3550-44-mm-military-dive-watch-3553",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3565",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 3550, 44 mm, Military Dive Watch",
+      "reference": "XS.3565",
+      "product_code": "XS.3565",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-3550-44-mm-military-dive-watch-3565",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3567",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 3550, 44 mm, Military Dive Watch",
+      "reference": "XS.3567",
+      "product_code": "XS.3567",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-3550-44-mm-military-dive-watch-3567",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3581-bo",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Chronograph, 45 mm, Military Dive Watch, Blackout",
+      "reference": "XS.3581.BO",
+      "product_code": "XS.3581.BO",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-chronograph-3581-bo",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3583",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Chronograph, 45mm, Military Dive Watch, Blue",
+      "reference": "XS.3583",
+      "product_code": "XS.3583",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-chronograph-3583",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3587",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Chronograph, 45 mm, Military Dive Watch",
+      "reference": "XS.3587",
+      "product_code": "XS.3587",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-chronograph-45-mm-military-dive-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3590-nsf-set",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL Foundation Chronograph, 45 mm, Military Watch",
+      "reference": "XS.3590.NSF.SET",
+      "product_code": "XS.3590.NSF.SET",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-foundation-chronograph-military-watch-45mm-3590-nsf-set",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3862",
+      "maker": "Luminox",
+      "collection": "Master Carbon SEAL",
+      "model": "Master Carbon SEAL Automatic, 45 mm, Military Dive Watch",
+      "reference": "XS.3862",
+      "product_code": "XS.3862",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/master-carbon-seal-automatic-3862",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3877",
+      "maker": "Luminox",
+      "collection": "Master Carbon SEAL",
+      "model": "Master Carbon SEAL Automatic, 45mm, Military Dive Watch",
+      "reference": "XS.3877",
+      "product_code": "XS.3877",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/master-carbon-seal-automatic-3877",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-3881",
+      "maker": "Luminox",
+      "collection": "Master Carbon SEAL",
+      "model": "Master Carbon SEAL Chronograph Automatic, 45 mm, Military Dive Watch",
+      "reference": "XS.3881",
+      "product_code": "XS.3881",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/master-carbon-seal-chronograph-automatic-45-mm-military-dive-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "luminox-xs-4231-set",
+      "maker": "Luminox",
+      "collection": "Navy SEAL",
+      "model": "Navy SEAL 4230, 45mm, Military Dive Watch",
+      "reference": "XS.4231.SET",
+      "product_code": "XS.4231.SET",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "luminox_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://luminox.com/products/navy-seal-4230-45mm-military-dive-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
