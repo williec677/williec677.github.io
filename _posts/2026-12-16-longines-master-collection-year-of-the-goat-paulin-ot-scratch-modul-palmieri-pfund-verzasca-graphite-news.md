@@ -107,4 +107,6 @@ My take: around five grand for a hand wound watch with a 90 hour movement, an in
 
 Burgundy Longines, scratched Paulin or the graphite pebble? Tell us which one you would take home in the comments.
 
+Related: [Year of the Goat watches 2027 guide](/year-of-the-goat-watches-2027-guide/) · [CIGA Design Year of the Goat regulator tourbillon](/ciga-design-year-of-the-goat-regulator-tourbillon-news/) · [Swatch Soaring Goat SUOZ377](/swatch-soaring-goat-suoz377-isotope-flyway-its-a-baby-casio-edifice-efr-109-news/) · [Breguet Classique 7155 Year of the Goat](/breguet-classique-7155-chinese-new-year-2027-year-of-the-goat-news/)
+
 [YouTube @MrTicTocTalk](https://www.youtube.com/@MrTicTocTalk) · [Instagram @mrtictoctalk](https://www.instagram.com/mrtictoctalk) · [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk) · [X @MrTicTocTalk](https://x.com/MrTicTocTalk) · [Facebook Mr. Tictoctalk](https://www.facebook.com/profile.php?id=61583792139178)

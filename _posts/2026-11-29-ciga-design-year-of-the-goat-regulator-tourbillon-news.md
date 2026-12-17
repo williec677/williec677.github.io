@@ -77,3 +77,5 @@ A tourbillon is meant to be stared at, and a {% include aff.html network="amazon
 * **Edition and price:** 365 pieces, $2,699 USD (EUR 2,799) per Fratello
 
 Would you wear a tourbillon with three gold goats on it? Tell us below.
+
+Related: [Year of the Goat watches 2027 guide](/year-of-the-goat-watches-2027-guide/) · [Swatch Soaring Goat SUOZ377](/swatch-soaring-goat-suoz377-isotope-flyway-its-a-baby-casio-edifice-efr-109-news/) · [Breguet Classique 7155 Year of the Goat](/breguet-classique-7155-chinese-new-year-2027-year-of-the-goat-news/) · [Longines Master Collection Year of the Goat](/longines-master-collection-year-of-the-goat-paulin-ot-scratch-modul-palmieri-pfund-verzasca-graphite-news/)

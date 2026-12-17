@@ -92,4 +92,6 @@ Gifting the Isotope or the Casio? A {% include aff.html network="amazon" url="ht
 
 Which one is going under your tree: the goat, the baby feet or the $135 USD Casio? Tell us in the comments.
 
+Related: [Year of the Goat watches 2027 guide](/year-of-the-goat-watches-2027-guide/) · [CIGA Design Year of the Goat regulator tourbillon](/ciga-design-year-of-the-goat-regulator-tourbillon-news/) · [Breguet Classique 7155 Year of the Goat](/breguet-classique-7155-chinese-new-year-2027-year-of-the-goat-news/) · [Longines Master Collection Year of the Goat](/longines-master-collection-year-of-the-goat-paulin-ot-scratch-modul-palmieri-pfund-verzasca-graphite-news/)
+
 [YouTube @MrTicTocTalk](https://www.youtube.com/@MrTicTocTalk) · [Instagram @mrtictoctalk](https://www.instagram.com/mrtictoctalk) · [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk) · [X @MrTicTocTalk](https://x.com/MrTicTocTalk) · [Facebook Mr. Tictoctalk](https://www.facebook.com/profile.php?id=61583792139178)

@@ -90,4 +90,6 @@ The 7155 uses **19 mm** lugs, a less common size, so double check before you buy
 
 Gift watch, tourbillon or Breguet? Which goat are you picking? Tell us in the comments.
 
+Related: [Year of the Goat watches 2027 guide](/year-of-the-goat-watches-2027-guide/) · [CIGA Design Year of the Goat regulator tourbillon](/ciga-design-year-of-the-goat-regulator-tourbillon-news/) · [Swatch Soaring Goat SUOZ377](/swatch-soaring-goat-suoz377-isotope-flyway-its-a-baby-casio-edifice-efr-109-news/) · [Longines Master Collection Year of the Goat](/longines-master-collection-year-of-the-goat-paulin-ot-scratch-modul-palmieri-pfund-verzasca-graphite-news/)
+
 [YouTube @MrTicTocTalk](https://www.youtube.com/@MrTicTocTalk) · [Instagram @mrtictoctalk](https://www.instagram.com/mrtictoctalk) · [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk) · [X @MrTicTocTalk](https://x.com/MrTicTocTalk) · [Facebook Mr. Tictoctalk](https://www.facebook.com/profile.php?id=61583792139178)
