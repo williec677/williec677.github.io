@@ -4,7 +4,8 @@ export const normalize = value => String(value ?? '').normalize('NFKD').replace(
 export const referenceKey = value => normalize(value).replace(/[^\p{L}\p{N}]/gu, '');
 export const slug = value => normalize(value).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 export const watchCount = count => count + (count === 1 ? ' watch' : ' watches');
-export const display = value => String(value ?? '').replaceAll(' - ', ' and ');
+// Show the official text as printed; a spaced dash (for example "Steel - yellow gold") is kept, not rewritten as "and".
+export const display = value => String(value ?? '');
 export const titleOf = record => {
   const model = record.model || record.collection;
   return [normalize(model).startsWith(normalize(record.maker) + ' ') ? model : record.maker + ' ' + model,
