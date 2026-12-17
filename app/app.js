@@ -32,7 +32,7 @@ const status = text => message(byId('status'), text);
 setupInstall({ banner: byId('install-banner'), more: byId('install-more') });
 setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
-  editing: () => valueDialog.open || tab === 'add' && (!addForm.hidden || query.value.length > 0)
+  editing: () => valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
 
 function showTab(next, { focus = true } = {}) {

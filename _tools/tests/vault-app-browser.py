@@ -336,6 +336,11 @@ def update_flow(browser, origin, source):
     reload.click()
     expect(page.get_by_label('Model', exact=True)).to_have_value('Unfinished entry')
     expect(page.locator('#status')).to_have_text('Finish editing before reloading.')
+    page.get_by_role('button', name='More', exact=True).click()
+    reload.click()
+    expect(page.locator('#status')).to_have_text('Finish editing before reloading.')
+    page.get_by_role('button', name='Add', exact=True).click()
+    expect(page.get_by_label('Model', exact=True)).to_have_value('Unfinished entry')
     page.get_by_role('button', name='Back to search').click()
     with page.expect_navigation():
         reload.click()
