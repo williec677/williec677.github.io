@@ -1,0 +1,3457 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Raymond Weil",
+  "records": [
+    {
+      "id": "raymond-weil-2125-p5-45001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Central Seconds Watch",
+      "reference": "2125-P5-45001",
+      "product_code": "2125-P5-45001",
+      "metal": "Stainless steel with rose gold PVD coating",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-central-seconds-watch-35-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2125-st-52011",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Central Seconds Sage Green Dial Watch",
+      "reference": "2125-ST-52011",
+      "product_code": "2125-ST-52011",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-central-seconds-sage-green-dial-watch-35-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2125-sts-50011",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Central Seconds Diamonds Watch",
+      "reference": "2125-STS-50011",
+      "product_code": "2125-STS-50011",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-central-seconds-diamonds-watch-35-mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2125-sts-64001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Central Seconds Diamonds Watch",
+      "reference": "2125-STS-64001",
+      "product_code": "2125-STS-64001",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-central-seconds-diamonds-watch-35-mm-2",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-c5s-64001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Small Seconds Diamonds Watch",
+      "reference": "2130-C5S-64001",
+      "product_code": "2130-C5S-64001",
+      "metal": "Stainless steel with rose gold PVD coating",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-diamonds-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-p5s-64001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Small Seconds Diamonds Watch",
+      "reference": "2130-P5S-64001",
+      "product_code": "2130-P5S-64001",
+      "metal": "Stainless steel with rose gold PVD coating",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-diamonds-watch-35mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-st-60521",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Automatic Small Seconds Anthracite Sector Dial Watch",
+      "reference": "2130-ST-60521",
+      "product_code": "2130-ST-60521",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-menthol-minute-track-bracelet-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-st-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Small Seconds Silver Dial Watch",
+      "reference": "2130-ST-65001",
+      "product_code": "2130-ST-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-silver-dial-watch-35mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-st-80001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Small Seconds Salmon Dial Bracelet Watch",
+      "reference": "2130-ST-80001",
+      "product_code": "2130-ST-80001",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-salmon-dial-bracelet-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-stc-60521",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Automatic Small Seconds Anthracite Sector Dial Watch",
+      "reference": "2130-STC-60521",
+      "product_code": "2130-STC-60521",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-menthol-minute-track-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-stc-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Small Seconds Silver Dial Watch",
+      "reference": "2130-STC-65001",
+      "product_code": "2130-STC-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-silver-dial-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2130-stc-80001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Small Seconds Salmon Dial Watch",
+      "reference": "2130-STC-80001",
+      "product_code": "2130-STC-80001",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-small-seconds-salmon-dial-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2145-scs-05511",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Moon Phase Denim Blue Dial Watch",
+      "reference": "2145-SCS-05511",
+      "product_code": "2145-SCS-05511",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-moon-phase-denim-blue-dial-watch-35-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2145-st-10001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Limited Edition Honey-Moon Watch",
+      "reference": "2145-ST-10001",
+      "product_code": "2145-ST-10001",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-limited-edition-honey-moon-watch-35mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2145-sts-05511",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Moon Phase Denim Blue Dial Watch",
+      "reference": "2145-STS-05511",
+      "product_code": "2145-STS-05511",
+      "metal": "Stainless steel",
+      "case_size_mm": 35,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-moon-phase-denim-blue-dial-watch-35-mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2490-p5-52061",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Ladies Automatic Green Dial Rose Gold Bracelet Cushion Shape Watch",
+      "reference": "2490-P5-52061",
+      "product_code": "2490-P5-52061",
+      "metal": "Stainless steel rose gold PVD plating",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-green-dial-rose-gold-bracelet-cushion-shape-watch-34-x-34-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2490-scs-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Ladies Automatic Blue Dial Leather Cushion Shape Watch",
+      "reference": "2490-SCS-50051",
+      "product_code": "2490-SCS-50051",
+      "metal": "Stainless steel set with 60 laboratory-grown diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-blue-dial-leather-watch-34-5-x-34-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2490-scs-52051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Ladies Automatic Green Dial Leather Cushion Shape Watch",
+      "reference": "2490-SCS-52051",
+      "product_code": "2490-SCS-52051",
+      "metal": "Stainless steel set with 60 laboratory-grown diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-green-dial-leather-watch-34-5-x-34-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2490-sts-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Ladies Automatic Blue Dial Bracelet Cushion Shape Watch",
+      "reference": "2490-STS-50051",
+      "product_code": "2490-STS-50051",
+      "metal": "Stainless steel set with 60 laboratory-grown diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-blue-dial-bracelet-watch-34-5-x-34-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2490-sts-50061",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Ladies Automatic Ice Blue Dial Bracelet Cushion Shape Watch",
+      "reference": "2490-STS-50061",
+      "product_code": "2490-STS-50061",
+      "metal": "Stainless steel set with 60 laboratory-grown diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-ice-blue-dial-bracelet-cushion-shape-watch-34-x-34-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2490-sts-52051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Ladies Automatic Green Dial Bracelet Cushion Shape Watch",
+      "reference": "2490-STS-52051",
+      "product_code": "2490-STS-52051",
+      "metal": "Stainless steel set with 60 laboratory-grown diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-green-dial-bracelet-watch-34-5-x-34-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2496-c5s-40051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Automatic Cushion-Shaped Moon Phase Cream Dial Watch",
+      "reference": "2496-C5S-40051",
+      "product_code": "2496-C5S-40051",
+      "metal": "Stainless steel with rose gold PVD and set with 60 laboratory-diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-automatic-moon-phase-and-leather-strap-watch-34-x-34-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2496-p5s-40051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Automatic Cushion-Shaped Moon Phase Cream Dial Watch",
+      "reference": "2496-P5S-40051",
+      "product_code": "2496-P5S-40051",
+      "metal": "Stainless steel with rose gold PVD and set with 60 laboratory-diamonds (0.399 ct)",
+      "case_size_mm": "34 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-ladies-automatic-moon-phase-watch-34-x-34-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2741-p5-64001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Cream Dial Stainless Steel Bracelet Watch",
+      "reference": "2741-P5-64001",
+      "product_code": "2741-P5-64001",
+      "metal": "stainless steel rose gold plating",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-cream-dial-stainless-steel-bracelet-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2741-pc5-64001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Cream Dial Leather Strap Watch",
+      "reference": "2741-PC5-64001",
+      "product_code": "2741-PC5-64001",
+      "metal": "stainless steel rose gold PVD plating",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-cream-dial-leather-strap-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2741-st-30001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic White Dial Stainless Steel Bracelet Watch",
+      "reference": "2741-ST-30001",
+      "product_code": "2741-ST-30001",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-white-dial-stainless-steel-bracelet-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2741-st-50001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Blue Dial Stainless Steel Bracelet Watch",
+      "reference": "2741-ST-50001",
+      "product_code": "2741-ST-50001",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-blue-dial-stainless-steel-bracelet-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2741-st-52001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Green Dial Stainless Steel Bracelet Watch",
+      "reference": "2741-ST-52001",
+      "product_code": "2741-ST-52001",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-green-dial-stainless-steel-bracelet-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2741-stc-30001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic White Dial Leather Strap Watch",
+      "reference": "2741-STC-30001",
+      "product_code": "2741-STC-30001",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-white-dial-leather-strap-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2755-s51-97001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Diver Rose Gold PVD Two-Tone Automatic Watch",
+      "reference": "2755-S51-97001",
+      "product_code": "2755-S51-97001",
+      "metal": "Stainless steel with rose gold PVD plating and black ceramic bezel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-diver-rose-gold-pvd-two-tone-bracelet-watch-36mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2755-st3-30001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Diver Automatic White Dial Bracelet Watch",
+      "reference": "2755-ST3-30001",
+      "product_code": "2755-ST3-30001",
+      "metal": "Stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-diver-white-dial-bracelet-watch-36mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2765-bkc-20001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's GMT Worldtimer Black Leather Automatic Watch",
+      "reference": "2765-BKC-20001",
+      "product_code": "2765-BKC-20001",
+      "metal": "Stainless steel with black DLC coating",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-gmt-worldtimer-black-leather-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2765-sbc-52001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's GMT Worldtimer Green Leather Automatic Watch",
+      "reference": "2765-SBC-52001",
+      "product_code": "2765-SBC-52001",
+      "metal": "Stainless steel and bronze",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-gmt-worldtimer-green-leather-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2766-pc5-64001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Automatic Complete Calendar Dune Sunray Dial Watch",
+      "reference": "2766-PC5-64001",
+      "product_code": "2766-PC5-64001",
+      "metal": "Stainless steel with rose gold PVD coating, brushed and polished finishes",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-complete-calendar-dune-sunray-dial-watch-40mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2766-st-50001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Automatic Complete Calendar Blue Sunray Dial Watch",
+      "reference": "2766-ST-50001",
+      "product_code": "2766-ST-50001",
+      "metal": "Stainless steel with brushed and polished finishes",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-complete-calendar-blue-sunray-dial-watch-40mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2766-st-60001",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Automatic Complete Calendar Anthracite Sunray Dial Watch",
+      "reference": "2766-ST-60001",
+      "product_code": "2766-ST-60001",
+      "metal": "Stainless steel with brushed and polished finishes",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-automatic-complete-calendar-anthracite-sunray-dial-watch-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2771-st-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Automatic Blue Dial Stainless Steel Bracelet Watch",
+      "reference": "2771-ST-50051",
+      "product_code": "2771-ST-50051",
+      "metal": "Stainless steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-automatic-blue-dial-stainless-steel-bracelet-watch-38-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2771-st-52051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Automatic Olive Green Dial Stainless Steel Bracelet Watch",
+      "reference": "2771-ST-52051",
+      "product_code": "2771-ST-52051",
+      "metal": "Stainless steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-automatic-olive-green-dial-stainless-steel-bracelet-watch-38-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2775-s51-20051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Diver Men's Two-Tone Gradient Black Dial Automatic Watch",
+      "reference": "2775-S51-20051",
+      "product_code": "2775-S51-20051",
+      "metal": "Stainless steel with rose gold PVD plating and black ceramic bezel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-diver-mens-two-tone-gradient-black-dial-bracelet-watch-42-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2775-sp3-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Diver Men's Two-Tone Gradient Blue Dial Automatic Watch",
+      "reference": "2775-SP3-50051",
+      "product_code": "2775-SP3-50051",
+      "metal": "Stainless steel with yellow gold PVD plating and blue ceramic bezel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-diver-mens-two-tone-gradient-blue-dial-bracelet-watch-42-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2775-sr1-20051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Diver Black Dial & Rubber Strap Automatic Watch",
+      "reference": "2775-SR1-20051",
+      "product_code": "2775-SR1-20051",
+      "metal": "Stainless steel with black ceramic bezel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-diver-black-dial-rubber-strap-stainless-steel-watch-42-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2775-st1-20051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Diver Men's Stainless Steel Gradient Black Dial Automatic Watch",
+      "reference": "2775-ST1-20051",
+      "product_code": "2775-ST1-20051",
+      "metal": "Stainless steel with black ceramic bezel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-diver-mens-stainless-steel-gradient-black-dial-bracelet-watch-42-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2781-sp5-20051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men's Rose Gold Automatic Watch",
+      "reference": "2781-SP5-20051",
+      "product_code": "2781-SP5-20051",
+      "metal": "stainless steel with rose gold PVD plating",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-mens-rose-gold-watch-42-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2781-st-20051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men's Automatic Black Steel Watch",
+      "reference": "2781-ST-20051",
+      "product_code": "2781-ST-20051",
+      "metal": "Stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-mens-automatic-black-steel-watch-42-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2781-st-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men's Automatic Blue Steel Watch",
+      "reference": "2781-ST-50051",
+      "product_code": "2781-ST-50051",
+      "metal": "Stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-mens-automatic-blue-steel-watch-42-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2781-st-52051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men's Automatic Green Steel Watch",
+      "reference": "2781-ST-52051",
+      "product_code": "2781-ST-52051",
+      "metal": "Polished and satinated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-mens-automatic-green-steel-watch-42-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2781-stp-60051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Grey Dial Two-Tone Bracelet Watch",
+      "reference": "2781-STP-60051",
+      "product_code": "2781-STP-60051",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-grey-dial-two-tone-bracelet-watch-42-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2783-st-50000",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Skeleton Automatic Watch",
+      "reference": "2783-ST-50000",
+      "product_code": "2783-ST-50000",
+      "metal": "Stainless steel",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-skeleton-automatic-watch-38-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2785-bkr-20000",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Skeleton Men's Automatic Black Watch",
+      "reference": "2785-BKR-20000",
+      "product_code": "2785-BKR-20000",
+      "metal": "Stainless steel with black PVD coating",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-skeleton-mens-automatic-black-watch-42mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2790-st-20051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men’s Automatic Black Steel Cushion Shape Watch",
+      "reference": "2790-ST-20051",
+      "product_code": "2790-ST-20051",
+      "metal": "Stainless steel",
+      "case_size_mm": "40 x 40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-men-s-automatic-black-steel-cushion-shape-watch-40-x-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2790-st-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men’s Automatic Blue Steel Cushion Shape Watch",
+      "reference": "2790-ST-50051",
+      "product_code": "2790-ST-50051",
+      "metal": "Stainless steel",
+      "case_size_mm": "40 x 40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-men-s-automatic-blue-steel-watch-40-x-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2790-st-52051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men’s Automatic Green Steel Cushion Shape Watch",
+      "reference": "2790-ST-52051",
+      "product_code": "2790-ST-52051",
+      "metal": "Stainless steel",
+      "case_size_mm": "40 x 40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-men-s-automatic-green-steel-watch-40-x-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2790-stc-50051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men’s Automatic Black Leather Strap Cushion Shape Watch",
+      "reference": "2790-STC-50051",
+      "product_code": "2790-STC-50051",
+      "metal": "Stainless steel",
+      "case_size_mm": "40 x 40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-men-s-automatic-black-leather-strap-watch-40-x-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2790-stc-52051",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Calibre RW1212 Men’s Automatic Green Leather Strap Cushion Shape Watch",
+      "reference": "2790-STC-52051",
+      "product_code": "2790-STC-52051",
+      "metal": "Stainless steel",
+      "case_size_mm": "40 x 40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-calibre-rw1212-men-s-automatic-green-leather-strap-watch-40-x-40-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2795-bkc-20000",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Automatic Cushion Skeleton Limited Edition Watch",
+      "reference": "2795-BKC-20000",
+      "product_code": "2795-BKC-20000",
+      "metal": "Black PVD-coated stainless steel",
+      "case_size_mm": "40 x 40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-automatic-cushion-skeleton-limited-edition-watch-40-x-40mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-pc5-45001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Central Seconds Red Grape Dial Watch",
+      "reference": "2925-PC5-45001",
+      "product_code": "2925-PC5-45001",
+      "metal": "Stainless steel with rose gold PVD",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-central-seconds-red-grape-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-pc5-60001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Grey dial, Grey Leather Strap Watch",
+      "reference": "2925-PC5-60001",
+      "product_code": "2925-PC5-60001",
+      "metal": "Stainless steel with rose gold PVD plating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-grey-dial-grey-leather-strap-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-pc5-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Brown Leather Strap Watch",
+      "reference": "2925-PC5-65001",
+      "product_code": "2925-PC5-65001",
+      "metal": "Stainless steel with rose gold PVD plating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-brown-leather-strap-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-st-50001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Blue Sector Dial Bracelet Watch",
+      "reference": "2925-ST-50001",
+      "product_code": "2925-ST-50001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-blue-sector-dial-bracelet-watch-39-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-st-60001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Anthracite Sector Dial Bracelet Watch",
+      "reference": "2925-ST-60001",
+      "product_code": "2925-ST-60001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-anthracite-sector-dial-bracelet-watch-39-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-st-60011",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Central Seconds Anthracite Sector Dial Watch",
+      "reference": "2925-ST-60011",
+      "product_code": "2925-ST-60011",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-central-seconds-anthracite-sector-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-st-80001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Salmon Sector Dial Bracelet Watch",
+      "reference": "2925-ST-80001",
+      "product_code": "2925-ST-80001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-salmon-sector-dial-bracelet-watch-39-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-stc-50001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Blue Leather Strap Watch",
+      "reference": "2925-STC-50001",
+      "product_code": "2925-STC-50001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-blue-leather-strap-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-stc-60001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Black Leather Strap Watch",
+      "reference": "2925-STC-60001",
+      "product_code": "2925-STC-60001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-black-leather-strap-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2925-stc-80001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Grey Leather Strap Watch",
+      "reference": "2925-STC-80001",
+      "product_code": "2925-STC-80001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-grey-leather-strap-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-05450",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Men's Automatic Small Seconds Tuxedo Red Grape and Light Grey Bracelet Watch",
+      "reference": "2930-ST-05450",
+      "product_code": "2930-ST-05450",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-tuxedo-burgundy-and-light-grey-dial-bracelet-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-05502",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Tuxedo Midnight Blue and Black Dial Bracelet Watch",
+      "reference": "2930-ST-05502",
+      "product_code": "2930-ST-05502",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-tuxedo-midnight-blue-and-black-dial-bracelet-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-05642",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Tuxedo Black and White Dial Bracelet Watch",
+      "reference": "2930-ST-05642",
+      "product_code": "2930-ST-05642",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-tuxedo-black-and-white-dial-bracelet-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-11001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Champagne Dial Bracelet Watch",
+      "reference": "2930-ST-11001",
+      "product_code": "2930-ST-11001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-champagne-dial-bracelet-watch-39mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-50011",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Denim Blue Dial Bracelet Watch",
+      "reference": "2930-ST-50011",
+      "product_code": "2930-ST-50011",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-denim-blue-dial-bracelet-watch-39-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-60001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Anthracite Sector Dial Bracelet Watch",
+      "reference": "2930-ST-60001",
+      "product_code": "2930-ST-60001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-anthracite-sector-dial-bracelet-watch-39-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-st-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Silver Sector Dial Bracelet Watch",
+      "reference": "2930-ST-65001",
+      "product_code": "2930-ST-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-silver-sector-dial-bracelet-watch-39-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-stc-05450",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Men's Automatic Small Seconds Tuxedo Red Grape and Light Grey Watch",
+      "reference": "2930-STC-05450",
+      "product_code": "2930-STC-05450",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-tuxedo-burgundy-and-light-grey-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-stc-05502",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Tuxedo Midnight Blue and Black Dial Watch",
+      "reference": "2930-STC-05502",
+      "product_code": "2930-STC-05502",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-tuxedo-midnight-blue-and-black-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-stc-05642",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Tuxedo Black and White Dial Watch",
+      "reference": "2930-STC-05642",
+      "product_code": "2930-STC-05642",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-tuxedo-black-and-white-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-stc-11001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Champagne Dial Watch",
+      "reference": "2930-STC-11001",
+      "product_code": "2930-STC-11001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-champagne-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-stc-60001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Watch",
+      "reference": "2930-STC-60001",
+      "product_code": "2930-STC-60001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-watch-39-5-mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2930-stc-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Men's Automatic Small Seconds Watch",
+      "reference": "2930-STC-65001",
+      "product_code": "2930-STC-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-mens-automatic-small-seconds-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2945-pc5-50001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Moon Phase Midnight Blue Dial Watch",
+      "reference": "2945-PC5-50001",
+      "product_code": "2945-PC5-50001",
+      "metal": "Stainless steel with rose gold PVD coating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-moon-phase-midnight-blue-dial-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2945-pc5-70001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Moon Phase Brown Dial Watch",
+      "reference": "2945-PC5-70001",
+      "product_code": "2945-PC5-70001",
+      "metal": "Stainless steel with rose gold PVD coating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-moon-phase-brown-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2945-st-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Moon Phase Silver Dial Watch",
+      "reference": "2945-ST-65001",
+      "product_code": "2945-ST-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-moon-phase-silver-dial-watch-39-5-mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-2945-stc-65001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Moon Phase Silver Dial Watch",
+      "reference": "2945-STC-65001",
+      "product_code": "2945-STC-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-moon-phase-silver-dial-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-p-10001",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Classic Ladies Stainless Steel With Yellow Gold PVD Case Gold Dial Quartz Watch",
+      "reference": "5024-P-10001",
+      "product_code": "5024-P-10001",
+      "metal": "stainless steel with yellow gold PVD",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-gold-dial-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-p-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Gold Diamond Steel Quartz Watch",
+      "reference": "5024-P-97081",
+      "product_code": "5024-P-97081",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-gold-diamond-steel-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-p5-80001",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Stainless Steel Rose Gold Dial Quartz Watch",
+      "reference": "5024-P5-80001",
+      "product_code": "5024-P5-80001",
+      "metal": "stainless steel with rose gold PVD",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-stainless-steel-rose-gold-dial-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-ps-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Gold 60 Diamond Steel Quartz Watch",
+      "reference": "5024-PS-97081",
+      "product_code": "5024-PS-97081",
+      "metal": "stainless steel with yellow gold PVD plating and set with 48 laboratory-grown diamonds",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-gold-60-diamonds-steel-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-sps-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Two-tone Gold 60 Diamond Steel Quartz Watch",
+      "reference": "5024-SPS-97081",
+      "product_code": "5024-SPS-97081",
+      "metal": "stainless steel with yellow gold PVD plating and set with 48 laboratory-grown diamonds",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-two-tone-gold-60-diamond-steel-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-st-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Stainless Steel Diamond Quartz Watch",
+      "reference": "5024-ST-97081",
+      "product_code": "5024-ST-97081",
+      "metal": "Stainless steel",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-stainless-steel-diamond-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-stp-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Two-Tone Gold Diamond Steel Quartz Watch",
+      "reference": "5024-STP-97081",
+      "product_code": "5024-STP-97081",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-two-tone-gold-diamond-steel-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-sts-60001",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Diamond Stainless Steel Black Dial Quartz Watch",
+      "reference": "5024-STS-60001",
+      "product_code": "5024-STS-60001",
+      "metal": "stainless steel and set with 48 laboratory-grown diamonds",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-diamond-stainless-steel-black-dial-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-sts-64001",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Diamond Stainless Steel Old Silver Dial Quartz Watch",
+      "reference": "5024-STS-64001",
+      "product_code": "5024-STS-64001",
+      "metal": "stainless steel and set with 48 laboratory-grown diamonds",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-diamond-stainless-steel-old-silver-dial-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5024-sts-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic 60 Diamonds Stainless Steel Quartz Watch",
+      "reference": "5024-STS-97081",
+      "product_code": "5024-STS-97081",
+      "metal": "stainless steel, set with 48 laboratory-grown diamonds",
+      "case_size_mm": 24,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-60-diamonds-stainless-steel-quartz-watch-24-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5385-c5s-00859",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies 80 Diamonds Grey Satin Quartz Watch",
+      "reference": "5385-C5S-00859",
+      "product_code": "5385-C5S-00859",
+      "metal": "Stainless steel with rose gold PVD plating and set with 80 diamonds",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-80-diamonds-grey-satin-quartz-watch-34-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5385-sts-00653",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies 80 Diamonds Quartz Watch",
+      "reference": "5385-STS-00653",
+      "product_code": "5385-STS-00653",
+      "metal": "Stainless steel set with 80 diamonds",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-80-diamonds-quartz-watch-34-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5425-pc-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Gold PVD White Dial Leather Square Quartz Watch",
+      "reference": "5425-PC-00300",
+      "product_code": "5425-PC-00300",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": "37 x 29",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-rectangular-gold-pvd-white-dial-leather-watch-37-x-29-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5425-st-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Stainless Steel Square Quartz Watch",
+      "reference": "5425-ST-00300",
+      "product_code": "5425-ST-00300",
+      "metal": "Stainless steel",
+      "case_size_mm": "37 x 29",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-rectangular-stainless-steel-watch-37-x-29-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5425-stc-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Rectangular White Dial Leather Watch",
+      "reference": "5425-STC-00300",
+      "product_code": "5425-STC-00300",
+      "metal": "Stainless steel",
+      "case_size_mm": "37 x 29",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-rectangular-stainless-steel-leather-watch-37-x-29-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-p-00359",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Classic Gold PVD White Dial Quartz Watch",
+      "reference": "5485-P-00359",
+      "product_code": "5485-P-00359",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-gold-pvd-white-dial-quartz-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-pc-00359",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Classic Gold PVD Leather Quartz Watch",
+      "reference": "5485-PC-00359",
+      "product_code": "5485-PC-00359",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-gold-pvd-leather-quartz-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-sl5-65001",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Men's Silver Brown Leather Strap Quartz Watch",
+      "reference": "5485-SL5-65001",
+      "product_code": "5485-SL5-65001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-brown-leather-strap-quartz-watch-39mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-st-00359",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Classic White Dial Stainless Steel Quartz Watch",
+      "reference": "5485-ST-00359",
+      "product_code": "5485-ST-00359",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-white-dial-stainless-steel-quartz-watch-39-mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-st-50001",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Classic Steel Blue Dial Quartz Watch",
+      "reference": "5485-ST-50001",
+      "product_code": "5485-ST-50001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-steel-blue-dial-quartz-watch-39mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-stc-00359",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Classic White Dial Leather Quartz Watch",
+      "reference": "5485-STC-00359",
+      "product_code": "5485-STC-00359",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-white-dial-leather-quartz-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5485-stp-00359",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Men's Classic Two-Tone Gold PVD Quartz Watch",
+      "reference": "5485-STP-00359",
+      "product_code": "5485-STP-00359",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-mens-classic-two-tone-gold-pvd-quartz-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-p-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Gold Quartz Watch",
+      "reference": "5925-P-00300",
+      "product_code": "5925-P-00300",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-gold-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-p-00995",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Gold Diamond Quartz Watch",
+      "reference": "5925-P-00995",
+      "product_code": "5925-P-00995",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-gold-diamond-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-pc-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Gold Quartz Leather Watch",
+      "reference": "5925-PC-00300",
+      "product_code": "5925-PC-00300",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-gold-quartz-leather-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-ps-00995",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies 68 diamonds Gold Quartz Watch",
+      "reference": "5925-PS-00995",
+      "product_code": "5925-PS-00995",
+      "metal": "Stainless steel with yellow gold PVD plating set with 60 diamonds",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-68-diamonds-gold-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-sp5-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Two-tone Rose Gold Quartz Steel Watch",
+      "reference": "5925-SP5-00300",
+      "product_code": "5925-SP5-00300",
+      "metal": "Stainless steel with rose gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-two-tone-rose-gold-quartz-steel-watch-22-6-x-28-1mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-sp5-00995",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Two-tone Rose Gold Quartz Watch",
+      "reference": "5925-SP5-00995",
+      "product_code": "5925-SP5-00995",
+      "metal": "Stainless steel with rose gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-two-tone-rose-gold-quartz-watch-22-6-x-28-1mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-sps-00995",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies 68 diamonds Two-tone Quartz Watch",
+      "reference": "5925-SPS-00995",
+      "product_code": "5925-SPS-00995",
+      "metal": "Stainless steel with yellow gold PVD plating set with 60 diamonds",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-68-diamonds-two-tone-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-st-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Stainless Steel Quartz Watch",
+      "reference": "5925-ST-00300",
+      "product_code": "5925-ST-00300",
+      "metal": "Stainless steel",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-stainless-steel-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-stc-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Stainless Steel Quartz Leather Watch",
+      "reference": "5925-STC-00300",
+      "product_code": "5925-STC-00300",
+      "metal": "Stainless steel",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-stainless-steel-quartz-leather-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-stp-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Two-tone Quartz Watch",
+      "reference": "5925-STP-00300",
+      "product_code": "5925-STP-00300",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-two-tone-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5925-stp-00995",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Two-tone Diamond Quartz Watch",
+      "reference": "5925-STP-00995",
+      "product_code": "5925-STP-00995",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": "22 x 28",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-two-tone-diamond-quartz-watch-22-6-x-28-1-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5960-st-00300",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Ladies Quartz White Dial Steel Date Watch",
+      "reference": "5960-ST-00300",
+      "product_code": "5960-ST-00300",
+      "metal": "Stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-ladies-quartz-white-dial-steel-date-watch-30mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5960-st-00520",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Ladies Quartz Green Dial Steel Date Watch",
+      "reference": "5960-ST-00520",
+      "product_code": "5960-ST-00520",
+      "metal": "Stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-ladies-quartz-green-dial-steel-date-watch-30mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5960-st-46001",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Ladies Quartz Lavender Dial Steel Date Watch",
+      "reference": "5960-ST-46001",
+      "product_code": "5960-ST-46001",
+      "metal": "Stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-ladies-quartz-lavender-dial-steel-date-watch-30-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5960-st-80001",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Ladies Quartz Pink Dial Steel Date Watch",
+      "reference": "5960-ST-80001",
+      "product_code": "5960-ST-80001",
+      "metal": "Stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-ladies-quartz-pink-dial-steel-date-watch-30mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5960-stp-00995",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Ladies Quartz Gold Two-Tone Stainless Steel Diamond Watch",
+      "reference": "5960-STP-00995",
+      "product_code": "5960-STP-00995",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-ladies-quartz-gold-two-tone-stainless-steel-diamond-watch-30mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5985-p-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Classic Gold Diamond Steel Quartz Watch",
+      "reference": "5985-P-97081",
+      "product_code": "5985-P-97081",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-gold-diamond-steel-watch-29mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5985-pc-00359",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Gold PVD Leather Quartz Watch",
+      "reference": "5985-PC-00359",
+      "product_code": "5985-PC-00359",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-gold-pvd-leather-quartz-watch-29-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5985-st-00300",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Ladies Classic Steel White Dial Watch",
+      "reference": "5985-ST-00300",
+      "product_code": "5985-ST-00300",
+      "metal": "Stainless steel",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-classic-steel-quartz-watch-29mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5985-st-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies White Mother-of-Pearl Diamond Quartz Watch",
+      "reference": "5985-ST-97081",
+      "product_code": "5985-ST-97081",
+      "metal": "Stainless steel",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-white-mother-of-pearl-diamond-quartz-watch-29mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5985-stc-00659",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Black Leather Quartz Watch",
+      "reference": "5985-STC-00659",
+      "product_code": "5985-STC-00659",
+      "metal": "Stainless steel",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-black-leather-quartz-watch-29-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-5985-stp-97081",
+      "maker": "Raymond Weil",
+      "collection": "Toccata",
+      "model": "Toccata Ladies Quartz Two-tone Gold 11 Diamond Watch",
+      "reference": "5985-STP-97081",
+      "product_code": "5985-STP-97081",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/toccata-ladies-quartz-two-tone-gold-11-diamond-watch-29mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-sc1-20021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Leather Strap Watch",
+      "reference": "7741-SC1-20021",
+      "product_code": "7741-SC1-20021",
+      "metal": "Stainless steel case with black ceramic tachymeter bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-leather-strap-watch-43-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-sc1-30021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Black Leather Watch",
+      "reference": "7741-SC1-30021",
+      "product_code": "7741-SC1-30021",
+      "metal": "Stainless steel case with black ceramic tachometer bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-black-leather-watch-43-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-sc3-50021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Blue Leather Watch",
+      "reference": "7741-SC3-50021",
+      "product_code": "7741-SC3-50021",
+      "metal": "Stainless steel case with blue ceramic tachymeter bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-blue-leather-watch-43-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-sc7-52021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Green Leather Watch",
+      "reference": "7741-SC7-52021",
+      "product_code": "7741-SC7-52021",
+      "metal": "Stainless steel with green ceramic tachymeter bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-green-leather-watch-43-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-st1-20021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Bracelet Watch",
+      "reference": "7741-ST1-20021",
+      "product_code": "7741-ST1-20021",
+      "metal": "Stainless steel case with black ceramic tachymeter bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-bracelet-watch-43-5mm-3",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-st1-30021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Bracelet Watch",
+      "reference": "7741-ST1-30021",
+      "product_code": "7741-ST1-30021",
+      "metal": "Stainless steel case with black ceramic tachometer bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-bracelet-watch-43-5mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-st3-50021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Bracelet Watch",
+      "reference": "7741-ST3-50021",
+      "product_code": "7741-ST3-50021",
+      "metal": "Stainless steel case with blue ceramic tachymeter bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-bracelet-watch-43-5mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7741-st7-52021",
+      "maker": "Raymond Weil",
+      "collection": "Freelancer",
+      "model": "Freelancer Men's Automatic Chronograph Bracelet Watch",
+      "reference": "7741-ST7-52021",
+      "product_code": "7741-ST7-52021",
+      "metal": "Stainless steel case with green ceramic tachymeter bezel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/freelancer-mens-automatic-chronograph-bracelet-watch-43-5mm-2",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-pc5-20631",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Tri-Compax Chronograph Black Sector Dial Watch",
+      "reference": "7765-PC5-20631",
+      "product_code": "7765-PC5-20631",
+      "metal": "Stainless steel with rose gold PVD coating",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-tri-compax-chronograph-black-sector-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-st-20001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Chronograph Black Dial Watch",
+      "reference": "7765-ST-20001",
+      "product_code": "7765-ST-20001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-chronograph-black-dial-watch-39-5-mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-st-50651",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Chronograph Midnight Blue Dial Watch",
+      "reference": "7765-ST-50651",
+      "product_code": "7765-ST-50651",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-chronograph-midnight-blue-dial-watch-39-5-mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-st-60651",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Tri-Compax Chronograph Anthracite Sector Dial Watch",
+      "reference": "7765-ST-60651",
+      "product_code": "7765-ST-60651",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-tri-compax-chronograph-anthracite-sector-dial-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-stc-20001",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Chronograph Black Dial Watch",
+      "reference": "7765-STC-20001",
+      "product_code": "7765-STC-20001",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-chronograph-black-dial-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-stc-50651",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Chronograph Midnight Blue Dial Watch",
+      "reference": "7765-STC-50651",
+      "product_code": "7765-STC-50651",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-chronograph-midnight-blue-dial-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-stc-60651",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Automatic Tri-Compax Chronograph Leather Strap Watch",
+      "reference": "7765-STC-60651",
+      "product_code": "7765-STC-60651",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-automatic-tri-compax-chronograph-leather-strap-watch-39-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-7765-stc-lar01",
+      "maker": "Raymond Weil",
+      "collection": "Millesime",
+      "model": "Millesime Tri-compax Chronograph Largo Winch Limited Edition Automatic Watch",
+      "reference": "7765-STC-LAR01",
+      "product_code": "7765-STC-LAR01",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/millesime-tri-compax-chronograph-largo-winch-limited-edition-automatic-watch-39-5-mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-st-00508",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Men's Quartz Steel Blue Bracelet Watch",
+      "reference": "8160-ST-00508",
+      "product_code": "8160-ST-00508",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-steel-blue-bracelet-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-st-30041",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Men's Quartz White Dial Bracelet Watch",
+      "reference": "8160-ST-30041",
+      "product_code": "8160-ST-30041",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-white-dial-bracelet-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-st-50041",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Men's Quartz Blue Dial Bracelet Watch",
+      "reference": "8160-ST-50041",
+      "product_code": "8160-ST-50041",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-blue-dial-bracelet-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-st-52041",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Men's Quartz Green Dial Bracelet Watch",
+      "reference": "8160-ST-52041",
+      "product_code": "8160-ST-52041",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-green-dial-bracelet-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-stp-00308",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Men's Quartz Two-tone Gold Steel Bracelet Watch",
+      "reference": "8160-STP-00308",
+      "product_code": "8160-STP-00308",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-two-tone-gold-steel-bracelet-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-stp-00508",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Tango Classic Men's Quartz Two-tone Gold Steel Bracelet Watch",
+      "reference": "8160-STP-00508",
+      "product_code": "8160-STP-00508",
+      "metal": "stainless steel with yellow gold PVD plating",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-two-tone-gold-steel-bracelet-watch-41mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-stp-30041",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Men's Classic Two-Tone White Dial Bracelet Watch",
+      "reference": "8160-STP-30041",
+      "product_code": "8160-STP-30041",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-two-tone-bracelet-watch-41mm",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "raymond-weil-8160-stp-50041",
+      "maker": "Raymond Weil",
+      "collection": "Tango",
+      "model": "Men's Classic Two-Tone Blue Dial Bracelet Watch",
+      "reference": "8160-STP-50041",
+      "product_code": "8160-STP-50041",
+      "metal": "Stainless steel with yellow gold PVD plating",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "raymond-weil_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.raymond-weil.com/en-us/products/tango-classic-mens-quartz-two-tone-bracelet-watch-41mm-1",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
