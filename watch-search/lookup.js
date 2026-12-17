@@ -4,7 +4,8 @@ export const normalize = value => String(value ?? '').normalize('NFKD').replace(
 export const referenceKey = value => normalize(value).replace(/[^\p{L}\p{N}]/gu, '');
 export const slug = value => normalize(value).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 export const watchCount = count => count + (count === 1 ? ' watch' : ' watches');
-export const display = value => String(value ?? '').replaceAll(' - ', ' and ');
+// Show the official text as printed; a spaced dash (for example "Steel - yellow gold") is kept, not rewritten as "and".
+export const display = value => String(value ?? '');
 export const titleOf = record => {
   const model = record.model || record.collection;
   return [normalize(model).startsWith(normalize(record.maker) + ' ') ? model : record.maker + ' ' + model,
@@ -125,7 +126,8 @@ function candidateWindows(pieces) {
 
 function recordWords(record) {
   return [...[record.maker, record.collection, record.model].flatMap(identityWords),
-    ...words([record.dial, record.bezel, record.bracelet, record.metal].join(' ')), ...sizeWords(record.case_size_mm)];
+    // Detail text keeps written numbers as printed ("two-piece", "three-blade"), so they do not answer a model-number query such as "GMT 2".
+    ...rawWords([record.dial, record.bezel, record.bracelet, record.metal].join(' ')), ...sizeWords(record.case_size_mm)];
 }
 
 export function createLookup(records, aliases = []) {
@@ -185,12 +187,17 @@ export function createLookup(records, aliases = []) {
 
   function query(text, { autocorrect = true } = {}) {
     const pieces = normalize(text).trim().split(/\s+/).filter(Boolean);
-    const originalTerms = words(text);
+    // A two-dimension case size can be typed with "x" ("35 x 43", "35x43"); records index each dimension, so read the "x" as a separator.
+    const originalTerms = words(String(text ?? '').replace(/(\d)\s*[x×]\s*(?=\d)/gi, (_, digit) => digit + ' '));
     const result = { watches: [], brands: [], models: [], ignored: [], corrections: [], brandOnly: false, terms: originalTerms };
     if (!originalTerms.length) return result;
     const brandOnly = brands.find(({ maker }) => words(maker).join(' ') === originalTerms.join(' '));
     const presentBrands = brands.filter(({ maker }) => words(maker).every(word => originalTerms.includes(word)));
-    const windows = candidateWindows(pieces);
+    // A decimal number such as "39.3" is a case-size part, not a reference with the dot removed ("393"),
+    // unless the dotted text is itself a printed reference such as NOMOS "701.1".
+    // ...and not when the digits without the dot are the start of a longer reference, such as Omega "310.20".
+    const decimalSize = piece => /^\d+\.\d+$/.test(piece) && !punctuatedRefs.has(piece) && !prefixes.has(referenceKey(piece));
+    const windows = candidateWindows(pieces).filter(({ start, end }) => !pieces.slice(start, end).some(decimalSize));
     const exact = windows.filter(({ raw, key }) => punctuatedRefs.has(raw) || refTable.has(key));
     const refs = exact.length ? exact : windows.filter(({ key }) => prefixes.has(key));
 

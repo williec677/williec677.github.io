@@ -166,3 +166,98 @@ test('cached site chrome keeps the active links and analytics specific to each p
     assert.match(html, /<footer class="site-footer">/);
   }
 });
+
+test('an "x" between two numbers is read as a size separator, so "32 x 50" finds the same watches as "32 50"', async () => {
+  const twoSize = records.filter(record => typeof record.case_size_mm === 'string' && /^\d+(?:\.\d+)? x \d+(?:\.\d+)?$/.test(record.case_size_mm));
+  assert.ok(twoSize.length, 'catalogue has two-dimension sizes');
+  const spaced = await run('Hamilton 32 50');
+  assert.ok(spaced.watches.length && spaced.watches.every(record => record.case_size_mm === '32 x 50'), 'Hamilton 32 50 returns the 32 x 50 watches');
+  for (const query of ['Hamilton 32 x 50', 'Hamilton 32x50', 'Hamilton 32 X 50', 'Hamilton 32 × 50', 'Hamilton 32x 50']) {
+    assert.deepEqual(ids(await run(query)).sort(), ids(spaced).sort(), query);
+  }
+  // Breguet "35 x 43" exists only once the catalogue branches are stacked on #67; check it when it is present.
+  const breguet = records.filter(record => record.case_size_mm === '35 x 43');
+  if (breguet.length) {
+    const spaced = ids(await run('Breguet 35 43')).sort();
+    assert.ok(spaced.length && (await run('Breguet 35 43')).watches.every(record => record.case_size_mm === '35 x 43'));
+    for (const query of ['Breguet 35 x 43', 'Breguet 35x43', 'Breguet 35 \u00d7 43']) {
+      assert.deepEqual(ids(await run(query)).sort(), spaced, query);
+    }
+  }
+  // Every whole-number two-dimension size in the catalogue is found by typing it with "x", the same as with a space.
+  const wholeSizes = new Set(twoSize.map(record => record.case_size_mm).filter(size => /^\d+ x \d+$/.test(size)));
+  assert.ok(wholeSizes.size);
+  for (const size of wholeSizes) {
+    const [a, b] = size.split(' x ');
+    assert.deepEqual(ids(await run(`${a} x ${b}`)).sort(), ids(await run(`${a} ${b}`)).sort(), size);
+    assert.deepEqual(ids(await run(`${a}x${b}`)).sort(), ids(await run(`${a} ${b}`)).sort(), size);
+  }
+  // An "x" that is not between two numbers stays a word: brand collaborations such as "Timex" or "x" in a name are untouched.
+  const { words } = await modulePromise;
+  assert.deepEqual((await run('Rolex')).terms, words('Rolex'));
+  assert.deepEqual((await run('32 x')).terms, words('32 x'));
+});
+
+test('decimal case-size parts such as "39.3" stay size terms, while dotted references such as NOMOS "701.1" still match', async () => {
+  const { createLookup } = await modulePromise;
+  const sample = [
+    { id: 'cartier-wjcs0011', maker: 'Cartier', collection: 'Coussin de Cartier', model: 'Coussin de Cartier', reference: 'WJCS0011', product_code: 'WJCS0011', case_size_mm: '39.3 x 31.9' },
+    { id: 'nomos-glashutte-393', maker: 'NOMOS Glashütte', collection: 'Orion', model: 'Orion neomatik champagne', reference: '393', product_code: '393', case_size_mm: 36.4 },
+    { id: 'nomos-glashutte-319', maker: 'NOMOS Glashütte', collection: 'Orion', model: 'Orion 33 duo doré', reference: '319', product_code: '319', case_size_mm: 32.8 },
+    { id: 'nomos-glashutte-701-1', maker: 'NOMOS Glashütte', collection: 'Club', model: 'Club', reference: '701.1', product_code: '701.1', case_size_mm: 36 }
+  ];
+  const lookup = createLookup(sample, []);
+  const found = query => lookup.query(query).watches.map(record => record.id);
+  for (const query of ['39.3 x 31.9', '39.3x31.9', '39.3 31.9', '39.3 × 31.9', 'Cartier 39.3 x 31.9']) {
+    assert.deepEqual(found(query), ['cartier-wjcs0011'], query);
+  }
+  assert.deepEqual(found('393'), ['nomos-glashutte-393']);
+  assert.deepEqual(found('319'), ['nomos-glashutte-319']);
+  assert.deepEqual(found('701.1'), ['nomos-glashutte-701-1']);
+  assert.deepEqual(found('NOMOS 701.1'), ['nomos-glashutte-701-1']);
+  // Every decimal two-dimension size in the catalogue returns its own watches in the "a x b", "axb" and "a b" forms.
+  for (const size of new Set(records.map(record => record.case_size_mm).filter(size => typeof size === 'string' && /\d\.\d/.test(size) && size.includes(' x ')))) {
+    const [a, b] = size.split(' x ');
+    const own = records.filter(record => record.case_size_mm === size).map(record => record.id);
+    for (const query of [`${a} x ${b}`, `${a}x${b}`, `${a} ${b}`]) {
+      const got = ids(await run(query));
+      assert.ok(own.every(id => got.includes(id)), `${size} as "${query}"`);
+    }
+  }
+  // Dotted references in the catalogue still find themselves.
+  for (const record of records.filter(record => /\d\.\d/.test(record.reference ?? ''))) {
+    assert.ok(ids(await run(record.reference)).includes(record.id), record.reference);
+  }
+});
+
+test('a partial dotted reference such as Omega "310.20" still matches by reference prefix, while decimal size parts stay size terms', async () => {
+  const dotted = records.filter(record => /^\d{3}\.\d{2}\./.test(record.reference ?? ''));
+  assert.ok(dotted.length, 'catalogue has dotted references');
+  const prefixesSeen = new Set(dotted.map(record => record.reference.slice(0, 6)));
+  for (const prefix of prefixesSeen) {
+    const own = records.filter(record => (record.reference ?? '').startsWith(prefix + '.')).map(record => record.id);
+    for (const query of [prefix, `Omega ${prefix}`]) {
+      const got = ids(await run(query));
+      assert.ok(own.every(id => got.includes(id)), `${query} finds every reference starting ${prefix}`);
+    }
+  }
+  for (const record of records.filter(record => /\d\.\d/.test(record.reference ?? ''))) {
+    assert.ok(ids(await run(record.reference)).includes(record.id), record.reference);
+  }
+  // Decimal size parts are still size terms, including "21.5", whose digits start other references but are too short to be a reference prefix.
+  const { createLookup } = await modulePromise;
+  const sample = [
+    { id: 'cartier-wjcs0011', maker: 'Cartier', collection: 'Coussin de Cartier', model: 'Coussin de Cartier', reference: 'WJCS0011', product_code: 'WJCS0011', case_size_mm: '39.3 x 31.9' },
+    { id: 'longines-l5-200-0-71-0', maker: 'Longines', collection: 'DolceVita', model: 'DolceVita', reference: 'L5.200.0.71.0', product_code: 'L5.200.0.71.0', case_size_mm: '21.5 x 29' },
+    { id: 'nomos-glashutte-393', maker: 'NOMOS Glashütte', collection: 'Orion', model: 'Orion', reference: '393', product_code: '393', case_size_mm: 36.4 },
+    { id: 'nomos-glashutte-215', maker: 'NOMOS Glashütte', collection: 'Tangente', model: 'Tangente', reference: '215', product_code: '215', case_size_mm: 35 },
+    { id: 'omega-310-20-42-50-02-001', maker: 'Omega', collection: 'Speedmaster', model: 'Speedmaster', reference: '310.20.42.50.02.001', product_code: '31020425002001', case_size_mm: 42 }
+  ];
+  const lookup = createLookup(sample, []);
+  const found = query => lookup.query(query).watches.map(record => record.id).sort();
+  for (const query of ['39.3 x 31.9', '39.3 31.9', '39.3x31.9']) assert.deepEqual(found(query), ['cartier-wjcs0011'], query);
+  for (const query of ['21.5 x 29', '21.5 29']) assert.deepEqual(found(query), ['longines-l5-200-0-71-0'], query);
+  assert.deepEqual(found('310.20'), ['omega-310-20-42-50-02-001']);
+  assert.deepEqual(found('Omega 310.20'), ['omega-310-20-42-50-02-001']);
+  assert.deepEqual(found('310.20.42'), ['omega-310-20-42-50-02-001']);
+});
