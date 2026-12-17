@@ -109,6 +109,57 @@ def save_download(page, control):
     return info.value.path().read_bytes()
 
 
+def add_wishlist_watch(page, width, height, output):
+    owned = page.evaluate("localStorage.getItem('mrtictoctalk:collection:v1')")
+    page.get_by_role('button', name='Wishlist', exact=True).click()
+    expect(page.locator('#empty-wishlist')).to_be_visible()
+    check_layout(page, width, height)
+    page.get_by_role('button', name='Add to Wishlist', exact=True).click()
+    editor = page.get_by_role('dialog', name='Add to Wishlist')
+    editor.get_by_label('Brand (optional)').fill('Omega')
+    editor.get_by_label('Model', exact=True).fill('Speedmaster')
+    editor.get_by_label('Reference (optional)').fill('WISHLIST-FIXTURE')
+    editor.get_by_label('Target price (USD)').fill('-4500')
+    check_layout(page, width, height)
+    editor.get_by_role('button', name='Save watch').click()
+    expect(editor.get_by_role('alert')).to_contain_text('Enter an amount')
+    editor.get_by_label('Target price (USD)').fill('4,500.25')
+    editor.get_by_role('button', name='Save watch').click()
+    card = page.get_by_role('button', name='Edit Omega Speedmaster WISHLIST-FIXTURE')
+    expect(card).to_contain_text('$4,500.25')
+    expect(page.locator('#empty-wishlist')).not_to_be_visible()
+    assert page.evaluate("localStorage.getItem('mrtictoctalk:collection:v1')") == owned
+    check_layout(page, width, height)
+    capture(page, output, f'{width}-wishlist')
+    card.click()
+    expect(page.get_by_label('Target price (USD)')).to_have_value('4500.25')
+    capture(page, output, f'{width}-wishlist-edit')
+    page.get_by_role('button', name='Cancel', exact=True).click()
+
+
+def edit_and_remove_offline(page, width, height):
+    page.get_by_role('button', name='Wishlist', exact=True).click()
+    card = page.get_by_role('button', name='Edit Omega Speedmaster WISHLIST-FIXTURE')
+    expect(card).to_contain_text('$4,500.25')
+    card.click()
+    page.get_by_label('Target price (USD)').fill('4000.05')
+    page.get_by_role('button', name='Save watch').click()
+    expect(card).to_contain_text('$4,000.05')
+    card.click()
+    page.get_by_role('button', name='Remove watch', exact=True).click()
+    check_layout(page, width, height)
+    page.get_by_role('button', name='Keep watch').click()
+    expect(page.get_by_label('Target price (USD)')).to_have_value('4000.05')
+    page.get_by_role('button', name='Remove watch', exact=True).click()
+    page.get_by_role('button', name='Remove from Wishlist').click()
+    expect(page.locator('#empty-wishlist')).to_be_visible()
+    page.reload()
+    page.get_by_role('button', name='Wishlist', exact=True).click()
+    expect(page.locator('#empty-wishlist')).to_be_visible()
+    page.get_by_role('button', name='Collection', exact=True).click()
+    expect(page.locator('#total')).to_have_text('$810.25')
+
+
 def main_flow(browser, origin, width, height, output):
     context = mobile(browser, width, height, origin)
     page = context.new_page()
@@ -187,7 +238,7 @@ def main_flow(browser, origin, width, height, output):
     page.get_by_role('button', name='Back to search').click()
     page.get_by_role('button', name='Add a watch manually').click()
     page.get_by_label('Brand', exact=True).fill('Independent')
-    page.get_by_label('Model', exact=True).fill('Private workshop piece')
+    page.locator('#add-form').get_by_label('Model', exact=True).fill('Private workshop piece')
     page.get_by_label('Reference', exact=True).fill('PRIVATE-FIXTURE')
     page.get_by_role('button', name='Add to My Collection').click()
     expect(page.locator('#watches')).to_contain_text('Add value')
@@ -197,6 +248,7 @@ def main_flow(browser, origin, width, height, output):
     expect(page.locator('#watches figcaption a').first).to_be_visible()
     check_layout(page, width, height)
     capture(page, output, f'{width}-home')
+    add_wishlist_watch(page, width, height, output)
 
     if width == 390:
         # Use the production helpers to seed a private owner photo and Vault extras.
@@ -222,6 +274,7 @@ def main_flow(browser, origin, width, height, output):
     expect(page.locator('#backup-reminder')).not_to_be_visible()
     csv = save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
     data = json.loads(backup)
+    assert b'WISHLIST-FIXTURE' not in backup and b'WISHLIST-FIXTURE' not in csv
     watch = next(watch for watch in data['watches'] if watch['reference'] == REF)
     assert watch['estimate'] == 81025
     assert watch['vault']['estimateDate'] == datetime.date.today().isoformat()
@@ -242,6 +295,7 @@ def main_flow(browser, origin, width, height, output):
     expect(page.locator('#watches')).to_contain_text(REF)
     check_layout(page, width, height)
     capture(page, output, f'{width}-offline')
+    edit_and_remove_offline(page, width, height)
     choose_watch(page)
     context.set_offline(False)
     network['offline'] = False
@@ -253,7 +307,7 @@ def main_flow(browser, origin, width, height, output):
     app_requests = requests[:]
     assert all(method == 'GET' and url.startswith(origin + '/') and not body
                for method, url, body in app_requests), app_requests
-    for private in ('PRIVATE-FIXTURE', 'PRIVATE-SERIAL-123', 'Private workshop piece', '810.25'):
+    for private in ('PRIVATE-FIXTURE', 'PRIVATE-SERIAL-123', 'Private workshop piece', '810.25', 'WISHLIST-FIXTURE', '4500.25', '4000.05'):
         assert private not in unquote(str(app_requests)), private
 
     vault = context.new_page()
@@ -328,25 +382,26 @@ def update_flow(browser, origin, source):
     goto_app(page, origin)
     page.get_by_role('button', name='Add', exact=True).click()
     page.get_by_role('button', name='Add a watch manually').click()
-    page.get_by_label('Model', exact=True).fill('Unfinished entry')
-    StaticBuild.updated_worker = source.replace("const VERSION = '1';", "const VERSION = 'test';").encode()
+    page.locator('#add-form').get_by_label('Model', exact=True).fill('Unfinished entry')
+    version = re.search(r"const VERSION = '([^']+)';", source)[1]
+    StaticBuild.updated_worker = source.replace(f"const VERSION = '{version}';", "const VERSION = 'test';").encode()
     page.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
     reload = page.get_by_role('button', name='Reload', exact=True)
     expect(reload).to_be_visible()
     reload.click()
-    expect(page.get_by_label('Model', exact=True)).to_have_value('Unfinished entry')
+    expect(page.locator('#add-form').get_by_label('Model', exact=True)).to_have_value('Unfinished entry')
     expect(page.locator('#status')).to_have_text('Finish editing before reloading.')
     page.get_by_role('button', name='More', exact=True).click()
     reload.click()
     expect(page.locator('#status')).to_have_text('Finish editing before reloading.')
     page.get_by_role('button', name='Add', exact=True).click()
-    expect(page.get_by_label('Model', exact=True)).to_have_value('Unfinished entry')
+    expect(page.locator('#add-form').get_by_label('Model', exact=True)).to_have_value('Unfinished entry')
     page.get_by_role('button', name='Back to search').click()
     with page.expect_navigation():
         reload.click()
     expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
     assert page.evaluate("caches.keys().then(keys => keys.includes('mrtictoctalk-vault-app-shell-test')"
-                         " && !keys.includes('mrtictoctalk-vault-app-shell-1'))")
+                         f" && !keys.includes('mrtictoctalk-vault-app-shell-{version}'))")
     context.close()
 
 
@@ -369,7 +424,7 @@ def main():
                     context, backup = run
                     context.close()
                     round_trip(browser, origin, backup)
-                print(f'{width} × {height}: offline flow, installability and layout passed', flush=True)
+                print(f'{width} × {height}: collection, offline Wishlist, installability and layout passed', flush=True)
             legacy_collection(browser, origin)
             install_ios(browser, origin)
             update_flow(browser, origin, (args.build / 'app/sw.js').read_text())

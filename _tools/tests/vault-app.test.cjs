@@ -72,7 +72,8 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
   await run('install');
   const shards = JSON.parse(index).brands.flatMap(brand => brand.files.map(file => '/watch-search/data/' + file));
   for (const url of ['/app/', '/app/app.js', '/app/install.js', '/app/app.css', '/app/values.mjs',
-    '/app/manifest.webmanifest', '/app/maskable-512.png', '/watch-search/data/index.json',
+    '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/manifest.webmanifest', '/app/maskable-512.png',
+    '/watch-search/data/index.json',
     '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json',
     '/watch-search/collection-store.js', '/assets/js/vault-photos.js', ...shards]) assert.ok(cached.includes(url), url);
   for (const url of cached.filter(url => url !== '/app/')) assert.ok(fs.existsSync(path.join(root, url.slice(1))), url);
@@ -92,4 +93,60 @@ test('Vault worker ignores writes, private or unrelated paths, and cross origin 
   ]) {
     handlers.get('fetch')({ request: { method, url, mode }, respondWith: () => assert.fail(url) });
   }
+});
+
+
+test('Wishlist stores exact prices separately and preserves records on stale or failed writes', async t => {
+  const { openWishlist, WISHLIST_KEY } = await import('../../app/wishlist.mjs');
+  const { KEY, dollarsToCents } = await import('../../watch-search/collection-store.js');
+  const owned = 'existing collection data';
+  const data = new Map([[KEY, owned]]);
+  let unavailable = false;
+  const originalLocks = Object.getOwnPropertyDescriptor(navigator, 'locks');
+  Object.defineProperty(navigator, 'locks', { configurable: true, value: {
+    async request(name, write) {
+      assert.equal(name, WISHLIST_KEY);
+      return write();
+    }
+  } });
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => data.get(key) ?? null,
+    setItem(key, value) {
+      if (unavailable) throw Error('Quota exceeded');
+      data.set(key, value);
+    }
+  } });
+  t.after(() => {
+    if (originalLocks) Object.defineProperty(navigator, 'locks', originalLocks);
+    else delete navigator.locks;
+    if (originalStorage) Object.defineProperty(globalThis, 'localStorage', originalStorage);
+    else delete globalThis.localStorage;
+  });
+
+  const db = openWishlist();
+  assert.deepEqual(db.load(), []);
+  assert.equal(data.has(WISHLIST_KEY), false);
+  const watch = { brand: ' Omega ', model: ' Speedmaster ', reference: ' 310.30 ', target: dollarsToCents('4,250.05') };
+  await assert.rejects(db.save({ ...watch, target: null }), /Enter a target price/);
+  await assert.rejects(db.save({ ...watch, model: ' ' }), /Enter the model/);
+  await assert.rejects(db.save({ ...watch, target: -10 }), /Check the watch details/);
+  const [saved] = await db.save(watch);
+  assert.deepEqual(openWishlist().load(), [{ id: saved.id, brand: 'Omega', model: 'Speedmaster',
+    reference: '310.30', target: 425005 }]);
+  const [other] = await db.save({ brand: '', model: 'Other', reference: '', target: 0 });
+  const [, updated] = await db.save({ ...saved, target: 400000 }, saved);
+  assert.equal(updated.id, saved.id);
+  await assert.rejects(db.remove(saved), /changed in another tab/);
+  unavailable = true;
+  await assert.rejects(db.remove(updated), /could not be saved/);
+  assert.deepEqual(db.load(), [other, updated]);
+  unavailable = false;
+  assert.deepEqual(await db.remove(updated), [other]);
+  assert.equal(data.get(KEY), owned);
+
+  data.set(WISHLIST_KEY, '{"bad":"shape"}');
+  assert.throws(() => db.load(), /could not be read/);
+  await assert.rejects(db.save(watch), /could not be read/);
+  assert.equal(data.get(WISHLIST_KEY), '{"bad":"shape"}');
 });

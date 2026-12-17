@@ -6,6 +6,11 @@ The app does not send collection data over the network. An installed browser
 profile can request persistent storage. Whether it gets that protection is up to
 the browser.
 
+Wishlist watches use the app's separate `mrtictoctalk:app-wishlist:v1`
+localStorage key. Target prices are stored in integer USD cents. Wishlist
+entries stay on this device and are outside the collection totals and full
+Vault backups.
+
 Bump the version in `app/sw.js` whenever you release changes to the shell or its
 pre-cached shared assets, including the public catalogue, photos metadata, and
 retail data rendered into the shell. A waiting update activates when the user

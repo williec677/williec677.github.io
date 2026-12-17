@@ -8,7 +8,7 @@ sitemap: false
     <span>Update ready</span>
     <button id="reload" type="button" class="secondary">Reload</button>
   </div>
-  <p id="offline" class="notice" role="status" hidden>Offline. Your collection and catalogue are available.</p>
+  <p id="offline" class="notice" role="status" hidden>Offline. Your collection, wishlist and catalogue are available.</p>
   <div id="install-banner" class="notice install" hidden></div>
   <p id="status" role="status" hidden></p>
 
@@ -56,6 +56,17 @@ sitemap: false
     </form>
   </section>
 
+  <section id="wishlist" aria-labelledby="wishlist-title" hidden>
+    <h1 id="wishlist-title" tabindex="-1">Wishlist</h1>
+    <div id="empty-wishlist" class="surface empty" hidden>
+      <h2>What watch are you looking for?</h2>
+      <p>Save a watch you want and set a target price.</p>
+    </div>
+    <p id="wishlist-error" role="alert" hidden></p>
+    <button id="add-wanted" type="button" class="primary" hidden>Add to Wishlist</button>
+    <ul id="wanted-watches" class="cards" aria-label="Wishlist watches"></ul>
+  </section>
+
   <section id="more" aria-labelledby="more-title" hidden>
     <h1 id="more-title" tabindex="-1">More</h1>
     <div class="surface">
@@ -86,6 +97,10 @@ sitemap: false
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
       Add
     </button>
+    <button type="button" data-open="wishlist">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 5.6a4.6 4.6 0 0 0-6.5 0l-2 2-2-2a4.6 4.6 0 0 0-6.5 6.5l8.5 8.5 8.5-8.5a4.6 4.6 0 0 0 0-6.5Z"/></svg>
+      Wishlist
+    </button>
     <button type="button" data-open="more">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
       More
@@ -105,6 +120,29 @@ sitemap: false
       <button id="cancel-value" type="button" class="secondary">Cancel</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="wanted-dialog" aria-labelledby="wanted-title">
+  <h2 id="wanted-title">Add to Wishlist</h2>
+  <form id="wanted-form" autocomplete="off">
+    <label>Brand (optional) <input name="brand" maxlength="120" autofocus></label>
+    <label>Model <input name="model" maxlength="160" required></label>
+    <label>Reference (optional) <input name="reference" maxlength="120"></label>
+    <label>Target price (USD) <input name="target" inputmode="decimal" required></label>
+    <div class="actions">
+      <button type="submit" class="primary">Save watch</button>
+      <button id="cancel-wanted" type="button" class="secondary">Cancel</button>
+      <button id="remove-wanted" type="button" class="secondary" hidden>Remove watch</button>
+    </div>
+  </form>
+  <form id="wanted-confirm" hidden>
+    <p id="wanted-remove-name"></p>
+    <div class="actions">
+      <button id="keep-wanted" type="button" class="secondary">Keep watch</button>
+      <button type="submit" class="danger">Remove from Wishlist</button>
+    </div>
+  </form>
+  <p id="wanted-error" role="alert" hidden></p>
 </dialog>
 
 <script id="retail-data" type="application/json">

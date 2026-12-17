@@ -53,7 +53,7 @@ main { padding-top: 24px; }
   background: #1c2329;
   border-top: 1px solid var(--border);
 }
-.tab-bar .app-frame { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.tab-bar .app-frame { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
 .tab-bar button {
   display: flex;
   flex-direction: column;
@@ -79,9 +79,9 @@ main { padding-top: 24px; }
 .tab-bar [aria-current] { color: var(--gold); background: #332d23; }
 
 button, input { font: inherit; color: inherit; }
-button, .primary, .secondary { min-height: 48px; min-width: 48px; cursor: pointer; }
+button, .primary, .secondary, .danger { min-height: 48px; min-width: 48px; cursor: pointer; }
 button:disabled { cursor: wait; opacity: 0.65; }
-.primary, .secondary {
+.primary, .secondary, .danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -95,6 +95,7 @@ button:disabled { cursor: wait; opacity: 0.65; }
 }
 .primary { background: var(--gold); color: #201a10; border-color: var(--gold); }
 .secondary { background: #2d3840; color: var(--text); }
+.danger { background: #4b2d2b; color: #ffd0c6; border-color: #a16d65; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
 .value-summary {
@@ -181,3 +182,11 @@ dialog {
 dialog::backdrop { background: rgb(0 0 0 / 70%); }
 [role="alert"] { color: #ffbeb0; margin-bottom: 8px; }
 .install.outside-collection { display: none; }
+
+#add-wanted { margin-bottom: 16px; }
+#empty-wishlist h2 { margin-bottom: 6px; }
+.wanted-card { grid-template-columns: minmax(0, 1fr); }
+.wanted-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.wanted-edit { flex: none; color: var(--gold); }
+.wanted-card .watch-value { font-variant-numeric: tabular-nums; }
+#wanted-remove-name, #wanted-error { margin-top: 12px; }

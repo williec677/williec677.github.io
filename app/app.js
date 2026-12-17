@@ -8,6 +8,7 @@ import { openPhotoStore, withPhotos } from '../assets/js/vault-photos.js';
 import { openExtras, withExtras } from '../assets/js/vault-wear-log.js';
 import { collectionValue, formatValue, retailPrices } from './values.mjs';
 import { setupInstall, setupWorker } from './install.js';
+import { setupWishlist } from './wishlist-view.js';
 
 const byId = id => document.getElementById(id);
 const db = openCollection();
@@ -17,7 +18,7 @@ const addForm = byId('add-form');
 const valueDialog = byId('value-dialog');
 const valueForm = byId('value-form');
 const watchName = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unidentified watch';
-const tabs = ['collection', 'add', 'more'];
+const tabs = ['collection', 'add', 'wishlist', 'more'];
 const pageSize = 10;
 let state, photos, catalogue, photoData, photoRefresh;
 let tab = 'collection', selected, editing, duplicateRevision;
@@ -29,10 +30,11 @@ function message(node, text = '') {
 }
 
 const status = text => message(byId('status'), text);
+const wishlist = setupWishlist({ status });
 setupInstall({ banner: byId('install-banner'), more: byId('install-more') });
 setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
-  editing: () => valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
+  editing: () => wishlist.editing() || valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
 
 function showTab(next, { focus = true } = {}) {
@@ -331,6 +333,7 @@ window.addEventListener('storage', event => { if (ownsKey(event.key)) reloadColl
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     reloadCollection();
+    wishlist.reload();
     latestPhotos().catch(() => {});
   }
 });
