@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = '8';
+const VERSION = '9';
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -56,11 +56,17 @@ async function cachedPhoto(path) {
   if (cached) return cached;
   try {
     const response = await fetch(publicRequest(path));
-    if (response.ok && response.headers.get('content-type')?.startsWith('image/')) {
+    const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+    if (response.ok && (type?.startsWith('image/') || type === 'application/octet-stream')) {
       const copy = response.clone();
       // Serialize writes so concurrent results cannot exceed the cap.
       photoWrites = photoWrites.catch(() => {}).then(async () => {
-        if ((await copy.clone().blob()).size > MAX_PHOTO_BYTES) return;
+        const blob = await copy.clone().blob();
+        if (blob.size < 20 || blob.size > MAX_PHOTO_BYTES) return;
+        const header = new DataView(await blob.slice(0, 12).arrayBuffer());
+        // A .webp URL can still return a generic error page or another binary.
+        if (header.getUint32(0) !== 0x52494646 || header.getUint32(8) !== 0x57454250 ||
+          header.getUint32(4, true) !== blob.size - 8) return;
         await cache.put(path, copy);
         const keys = await cache.keys();
         for (const oldest of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(oldest);

@@ -82,6 +82,68 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
   assert.deepEqual(removed, ['mrtictoctalk-vault-app-shell-old']);
 });
 
+test('Vault worker caches real binary WebP thumbnails for offline use', async () => {
+  const data = JSON.parse(read('watch-search/data/photos.json'));
+  const photo = Object.values(data.photos).find(entry => entry.thumb.startsWith('/assets/img/models/'));
+  const path = photo.thumb;
+  const webp = fs.readFileSync(root + path);
+  const cache = new Map();
+  const handlers = new Map();
+  const origin = 'https://example.test';
+  let offline = false;
+  const self = { location: { origin }, addEventListener: (name, fn) => handlers.set(name, fn) };
+  vm.runInNewContext(read('app/sw.js'), {
+    self, URL, Request, Response, DataView,
+    caches: { open: async () => ({
+      match: key => cache.get(key)?.clone(),
+      put: (key, response) => cache.set(key, response.clone()),
+      keys: () => [...cache.keys()]
+    }) },
+    fetch: async request => {
+      if (offline) throw Error('Offline');
+      return new Response(request.url.endsWith('/invalid.webp') ? 'A generic response' : webp,
+        { headers: { 'content-type': 'application/octet-stream' } });
+    }
+  });
+  const get = path => new Promise(resolve => handlers.get('fetch')({
+    request: new Request(origin + path), respondWith: resolve
+  }));
+  const invalid = '/assets/img/models/invalid.webp';
+  assert.equal((await get(path)).status, 200);
+  assert.equal((await get(invalid)).status, 200);
+  offline = true;
+  const result = await get(path);
+  assert.equal(result.status, 200);
+  assert.deepEqual(Buffer.from(await result.arrayBuffer()), webp);
+  assert.equal((await get(invalid)).status, 204);
+});
+
+test('portfolio backup round-trips value history and binder assignments', async t => {
+  const { backupPortfolio, restorePortfolio, HISTORY, BINDERS } = await import('../../app/portfolio.mjs');
+  const date = '2026-01-01';
+  const points = [{ date, total_cents: 15000, count: 2 }];
+  const binders = [{ id: 'daily', name: 'Daily', created: date }];
+  const watches = [{ id: 'one' }, { id: 'two' }];
+  const storage = new Map([
+    [HISTORY, JSON.stringify(points)],
+    [BINDERS, JSON.stringify({ binders, assign: { one: 'daily', missing: 'daily', two: 'absent' } })]
+  ]);
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => storage.get(key) ?? null,
+    setItem: (key, value) => storage.set(key, value)
+  } });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  });
+  const backup = JSON.parse(JSON.stringify(backupPortfolio(watches)));
+  assert.deepEqual(backup, { value_history: points, binders: { binders, assign: { one: 'daily' } } });
+  storage.clear();
+  restorePortfolio(backup, watches);
+  assert.deepEqual(JSON.parse(JSON.stringify(backupPortfolio(watches))), backup);
+});
+
 test('Vault worker ignores writes, private or unrelated paths, and cross origin requests', () => {
   const { handlers, origin } = worker();
   for (const [method, url, mode] of [

@@ -28,7 +28,8 @@ CHROME = ('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 '
 
 class StaticBuild(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
-                      '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript'}
+                      '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript',
+                      '.webp': 'application/octet-stream'}
     updated_worker = None
 
     def log_message(self, *args):
@@ -328,6 +329,9 @@ def main_flow(browser, origin, width, height, output):
     expect(page.locator('#offline')).to_be_visible()
     expect(page.locator('#total')).to_have_text('$810.25')
     capture(page, output, '13-offline')
+    tab(page, 'Collection')
+    page.locator('#watches button').filter(has_text='124060').click()
+    expect(page.locator('#view-content .photo-credit')).to_contain_text('Image: Rolex')
     tab(page, 'Add')
     quick_result(page, REF)
     tab(page, 'Wishlist')
@@ -373,6 +377,85 @@ def round_trip(browser, origin, backup, wanted):
         vault.goto(origin + route)
         expect(vault.get_by_role('link', name="Get the Collector's Vault app")).to_have_attribute('href', '/app/')
     context.close()
+
+
+def backup_with_photos_in_find(browser, origin, backup):
+    with mobile(browser, 412, 915, origin) as context:
+        page = context.new_page()
+        assert {'binders', 'value_history', 'vault_photos'} <= json.loads(backup).keys()
+        page.goto(origin + '/watch-search/')
+        page.wait_for_function("Boolean(document.getElementById('mine')?.onclick)")
+        page.locator('#mine').click()
+        with page.expect_file_chooser() as chooser:
+            page.get_by_role('button', name='Merge from a backup').click()
+        chooser.value.set_files({'name': 'vault.json', 'mimeType': 'application/json', 'buffer': backup})
+        expect(page.get_by_text('Backup merged into your collection.')).to_be_visible()
+        expect(page.locator('#vault')).to_contain_text(REF)
+        assert not page.evaluate("""async () => {
+            const { openPhotoStore } = await import('/assets/js/vault-photos.js');
+            const photos = openPhotoStore();
+            await photos.init();
+            return photos.count();
+        }""")
+
+
+def bulk_delete_cleanup(browser, origin, backup):
+    with mobile(browser, 412, 915, origin) as context:
+        page = context.new_page()
+        goto_app(page, origin)
+        tab(page, 'More')
+        restore(page, 'redesign.json', backup)
+        photo_id = next(watch['id'] for watch in json.loads(backup)['watches'] if watch['reference'] == REF)
+        page.evaluate("""id => {
+            const remove = IDBObjectStore.prototype.delete;
+            IDBObjectStore.prototype.delete = function (key) {
+                if (this.name === 'photos' && key === id) throw new Error('Simulated owner photo deletion failure');
+                return remove.call(this, key);
+            };
+        }""", photo_id)
+        tab(page, 'Collection')
+        page.get_by_role('button', name='Select', exact=True).click()
+        for reference in (REF, '124060'):
+            page.locator('#watches button').filter(has_text=reference).click()
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.locator('#delete-selected').click()
+        expect(page.locator('#status')).to_have_text('2 watches deleted. Some linked data could not be cleared.')
+        expect(page.locator('#watches li')).to_have_count(1)
+        expect(page.locator('#watches li')).to_contain_text('126710BLNR')
+        assert page.evaluate("""async id => {
+            const { openPhotoStore } = await import('/assets/js/vault-photos.js');
+            const photos = openPhotoStore();
+            await photos.init();
+            return photos.has(id);
+        }""", photo_id)
+
+
+def add_destination_history(browser, origin):
+    with mobile(browser, 412, 915, origin) as context:
+        page = context.new_page()
+        goto_app(page, origin)
+        tab(page, 'Collection')
+        tab(page, 'Add')
+        expect(page.locator('#add-title')).to_have_text('Add a watch')
+        tab(page, 'Wishlist')
+        page.get_by_role('button', name='Add to Wishlist', exact=True).click()
+        expect(page.locator('#add-title')).to_have_text('Add to Wishlist')
+        tab(page, 'Add')
+        expect(page.locator('#add-title')).to_have_text('Add a watch')
+        page.go_back()
+        expect(page.locator('#add-title')).to_have_text('Add to Wishlist')
+        expect(page.locator('#manual')).to_have_text('Add to Wishlist manually')
+        page.go_back()
+        expect(page.locator('#wishlist-title')).to_be_visible()
+        page.go_back()
+        expect(page.locator('#add-title')).to_have_text('Add a watch')
+        row = quick_result(page, REF)
+        row.locator('.quick-add').click()
+        expect(row.locator('.quick-add')).to_have_text('✓')
+        tab(page, 'Collection')
+        expect(page.locator('#watches')).to_contain_text(REF)
+        tab(page, 'Wishlist')
+        expect(page.locator('#empty-wishlist')).to_be_visible()
 
 
 def edit_history(browser, origin):
@@ -510,9 +593,12 @@ def main():
                 backup, wanted = main_flow(browser, origin, width, height, args.screens if width == 412 else None)
                 if width == 412:
                     round_trip(browser, origin, backup, wanted)
+                    backup_with_photos_in_find(browser, origin, backup)
+                    bulk_delete_cleanup(browser, origin, backup)
                 print(f'{width} × {height}: catalogue, collection, offline Wishlist, installability and layout passed', flush=True)
+            add_destination_history(browser, origin)
             edit_history(browser, origin)
-            print('Clean edit exits and repeated Back after declining discard passed', flush=True)
+            print('Add destination history, clean editor exits and repeated Back passed', flush=True)
             legacy_collection(browser, origin)
             install_steps(browser, origin, CHROME, 'Tap the ⋮ menu', '14-install-chrome', args.screens)
             install_steps(browser, origin, SAMSUNG, 'Tap Add page to.', '14b-install-samsung', args.screens)

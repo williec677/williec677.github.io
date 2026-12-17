@@ -121,6 +121,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
 function showTab(next, { focus = true, focusSearch = true } = {}) {
   tab = next;
   view = history.state?.vaultView;
+  if (next === 'add') setAddDestination(history.state?.vaultAddDestination ?? 'collection');
   for (const name of tabs) {
     byId(name).hidden = Boolean(view) || name !== next;
     const control = document.querySelector('.tab-bar [data-open="' + name + '"]');
@@ -144,13 +145,17 @@ function pushEntry(entry) {
   closedDialogSlot = false;
 }
 
-function navigateTab(next) {
-  if (next !== tab || view) pushEntry({ vaultTab: next, vaultHasPreviousTab: true });
+function navigateTab(next, addDestination = 'collection') {
+  if (next !== tab || view || next === 'add' && addDestination !== destination) {
+    pushEntry({ vaultTab: next, vaultHasPreviousTab: true,
+      ...(next === 'add' && { vaultAddDestination: addDestination }) });
+  }
   showTab(next);
 }
 
 function openView(type, id, parentTab = tab) {
-  pushEntry({ vaultTab: parentTab, vaultView: { type, id }, vaultHasPreviousTab: true });
+  pushEntry({ vaultTab: parentTab, vaultView: { type, id }, vaultHasPreviousTab: true,
+    ...(parentTab === 'add' && { vaultAddDestination: destination }) });
   showTab(parentTab);
 }
 
@@ -160,6 +165,7 @@ window.addEventListener('popstate', event => {
   const entry = event.state;
   const next = tabs.includes(entry?.vaultTab) ? entry.vaultTab : 'home';
   const sameView = entry?.vaultView?.id === view?.id && entry?.vaultView?.type === view?.type;
+  const sameDestination = next !== 'add' || (entry?.vaultAddDestination ?? 'collection') === destination;
   const wasClosedSlot = closedDialogSlot;
   closedDialogSlot = Boolean(entry?.vaultClosedDialog);
   if (activeDialog) {
@@ -177,11 +183,11 @@ window.addEventListener('popstate', event => {
     history.replaceState({ ...base, vaultClosedDialog: true }, '');
     closedDialogSlot = true;
   }
-  if (wasClosedSlot && !closedDialogSlot && next === tab && sameView && entry?.vaultHasPreviousTab) {
+  if (wasClosedSlot && !closedDialogSlot && next === tab && sameView && sameDestination && entry?.vaultHasPreviousTab) {
     history.back();
     return;
   }
-  if (next !== tab || !sameView) {
+  if (next !== tab || !sameView || !sameDestination) {
     status('');
     showTab(next, { focusSearch: false });
   }
@@ -481,7 +487,7 @@ async function commitWatch(change, deleting = false) {
     const file = !deleting && quick && valueForm.elements.photo.files[0];
     const prepared = file ? await preparePhoto(file) : null;
     state = await change(watch, revision);
-    let notice = deleting ? await cleanDeletedWatch(watch.id) : 'Watch updated.';
+    let notice = deleting ? deletionNotice(1, await cleanDeletedWatch(watch.id)) : 'Watch updated.';
     if (quick && !deleting) {
       try {
         assignWatches([watch.id], valueForm.elements.binder.value);
@@ -524,7 +530,12 @@ async function cleanDeletedWatch(id) {
   } catch { complete = false; }
   try { await (await latestPhotos()).remove(id); }
   catch { complete = false; }
-  return complete ? 'Watch deleted.' : 'Watch deleted. Some linked data could not be cleared.';
+  return complete;
+}
+
+function deletionNotice(count, complete) {
+  return (count === 1 ? 'Watch' : countLabel(count)) + ' deleted.' +
+    (complete ? '' : ' Some linked data could not be cleared.');
 }
 
 byId('cancel-value').addEventListener('click', requestClose);
@@ -608,17 +619,19 @@ function refreshBrowse() {
   byId('recent-watches').replaceChildren(...recent.map(entry => ownedCard(entry)));
 }
 
-function startAdd(target) {
-  if (destination !== target) {
-    destination = target;
-    closeAdd({ focus: false });
-    search({ immediate: true });
-  }
+function setAddDestination(target) {
+  if (destination === target) return;
+  destination = target;
+  closeAdd({ focus: false });
+  search({ immediate: true });
   byId('confirmation').textContent = 'Enter watch details';
   byId('add-title').textContent = target === 'wishlist' ? 'Add to Wishlist' : 'Add a watch';
   byId('add-destination').textContent = target === 'wishlist' ? 'Search the catalogue for your wishlist' : '';
   byId('manual').textContent = target === 'wishlist' ? 'Add to Wishlist manually' : 'Add a watch manually';
-  navigateTab('add');
+}
+
+function startAdd(target) {
+  navigateTab('add', target);
   preloadCatalogue().then(refreshBrowse).catch(() => {
     if (!query.value.trim()) message(byId('search-status'), 'Search is unavailable. You can still add a watch manually.');
   });
@@ -1099,11 +1112,14 @@ byId('delete-selected').addEventListener('click', async () => {
     // Keep the revision check and commit every deletion in one store write.
     const { held, backed_up_on } = current;
     state = await db.restore({ watches, conflicts, held, backed_up_on }, 'replace', current.revision);
-    for (const id of ids) await cleanDeletedWatch(id);
+    let complete = true;
+    for (const id of ids) {
+      if (!await cleanDeletedWatch(id)) complete = false;
+    }
     selection.clear();
     selecting = false;
     render();
-    status(countLabel(ids.length) + ' deleted.');
+    status(deletionNotice(ids.length, complete));
   } catch (error) { reloadCollection(); status(error.message); }
 });
 
