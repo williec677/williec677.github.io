@@ -969,27 +969,6 @@
       }
     },
     {
-      "id": "shinola-s0120262428-1-wht-24-usa",
-      "maker": "Shinola",
-      "collection": "Runwell",
-      "model": "Runwell Watch Pendant Necklace - White",
-      "reference": "S0120262428-1-Wht-24-USA",
-      "product_code": "S0120262428-1-Wht-24-USA",
-      "human_review": {
-        "status": "reviewed",
-        "verdict": "PASS",
-        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
-      },
-      "verification": {
-        "status": "verified",
-        "source_url": "https://www.shinola.com/products/runwell-watch-pendant-white",
-        "extracted_on": "2026-12-17",
-        "checked_on": "2026-12-17",
-        "checker": "scripted two-read comparison of the official page"
-      }
-    },
-    {
       "id": "shinola-s0120266178-1-ltsil-34-usa",
       "maker": "Shinola",
       "collection": "Birdy",
