@@ -1,4 +1,4 @@
-import { collectionNotice, dollarsToCents, moneyInput, needsBackup,
+import { collectionNotice, dollarsToCents, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { button, itemOf, make } from '../watch-search/collection-actions.js';
 import { loadPhotos, watchPhoto } from '../watch-search/photos.js';
@@ -21,6 +21,10 @@ const tabs = ['collection', 'add', 'wishlist', 'more'];
 const pageSize = 10;
 let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
 let tab = 'collection', selected, editing, duplicateRevision;
+let activeDialog, activeDialogId;
+const ownershipKey = 'mrtictoctalk:app-dismissed-ownership:v1';
+let dismissedConflict, currentConflict;
+try { dismissedConflict = localStorage.getItem(ownershipKey); } catch { /* Dismiss for the current session. */ }
 let results = [], shown = 0, searchTimer, searchRequest = 0;
 
 function message(node, text = '') {
@@ -29,7 +33,7 @@ function message(node, text = '') {
 }
 
 const status = (text = '') => { byId('status').textContent = text; };
-const wishlist = setupWishlist({ status });
+const wishlist = setupWishlist({ status, showDialog });
 const backup = setupBackup({
   db, latestPhotos, reload: reloadCollection, reloadWishlist: wishlist.reload, refreshControls: refreshBackupControls
 });
@@ -39,10 +43,23 @@ setupWorker({
   editing: () => backup.editing() || wishlist.editing() || valueDialog.open || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
 
+function showDialog(dialog) {
+  dialog.showModal();
+  activeDialog = dialog;
+  activeDialogId = newId();
+  history.pushState({ vaultTab: tab, vaultDialog: activeDialogId }, '');
+}
+
 for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('close', () => {
+    if (activeDialog !== dialog || dialog.open) return;
+    const goBack = history.state?.vaultDialog === activeDialogId;
+    activeDialog = activeDialogId = undefined;
+    if (goBack) history.back();
+  });
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled)')]
+    const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href]')]
       .filter(control => control.getClientRects().length > 0);
     const first = controls[0], last = controls.at(-1);
     if (!first || document.activeElement !== (event.shiftKey ? first : last)) return;
@@ -51,7 +68,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
   });
 }
 
-function showTab(next, { focus = true } = {}) {
+function showTab(next, { focus = true, focusSearch = true } = {}) {
   tab = next;
   for (const name of tabs) {
     byId(name).hidden = name !== next;
@@ -62,14 +79,38 @@ function showTab(next, { focus = true } = {}) {
   byId('install-banner').classList.toggle('outside-collection', next !== 'collection');
   window.scrollTo(0, 0);
   if (focus) {
-    if (next === 'add') (addForm.hidden ? query : byId('confirmation')).focus();
+    if (next === 'add' && focusSearch) (addForm.hidden ? query : byId('confirmation')).focus();
     else byId(next + '-title').focus();
   }
 }
 
+function navigateTab(next) {
+  if (next !== tab) history.pushState({ vaultTab: next }, '');
+  showTab(next);
+}
+
+window.addEventListener('popstate', event => {
+  const next = tabs.includes(event.state?.vaultTab) ? event.state.vaultTab : 'collection';
+  if (activeDialog?.open && event.state?.vaultDialog !== activeDialogId) {
+    const canClose = activeDialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    if (!canClose) {
+      history.pushState({ vaultTab: tab, vaultDialog: activeDialogId }, '');
+      return;
+    }
+    activeDialog.close();
+  }
+  if (event.state?.vaultDialog && event.state.vaultDialog !== activeDialogId) {
+    history.replaceState({ vaultTab: next }, '');
+  }
+  if (next !== tab) {
+    status('');
+    showTab(next, { focusSearch: false });
+  }
+});
+
 document.querySelectorAll('[data-open]').forEach(control => control.addEventListener('click', () => {
   status('');
-  showTab(control.dataset.open);
+  navigateTab(control.dataset.open);
 }));
 
 function photoOf(watch, size = 76) {
@@ -93,7 +134,7 @@ function render() {
   byId('total').textContent = total == null ? '—' : formatValue(total);
   byId('count').textContent = error ? '' : watches.length + (watches.length === 1 ? ' watch' : ' watches');
   byId('missing').textContent = missing === 1 && watches.length === 1 ? '1 watch has no value yet'
-    : missing ? missing + ' of ' + watches.length + ' watches have no value yet' : '';
+    : missing ? missing + ' of ' + watches.length + ' watches ' + (missing === 1 ? 'has' : 'have') + ' no value yet' : '';
   byId('empty').hidden = Boolean(error || watches.length);
   byId('backup-reminder').hidden = !needsBackup(state);
   refreshBackupControls();
@@ -108,6 +149,9 @@ function render() {
     if (watch.reference) open.append(make('span', watch.reference, 'reference'));
     open.append(make('span', cents == null ? label : formatValue(cents), 'watch-value'));
     if (cents != null) open.append(make('span', label, 'reference'));
+    if (watch.purchase != null && label !== 'Purchase price') {
+      open.append(make('span', 'Purchase price ' + formatValue(watch.purchase), 'reference'));
+    }
     card.append(photoOf(watch), open);
     return card;
   }).reverse());
@@ -128,13 +172,41 @@ function reloadCollection() {
   try { state = db.load(); }
   catch (error) { state = { error: error.message, watches: [] }; }
   render();
-  const note = collectionNotice(state);
+  const note = collectionNotice({ ...state, conflicts: [] });
   if (note) status(note);
+  refreshOwnershipNotice(state.conflicts);
   if (state.watches.length && (!catalogue || !photos)) {
     if (window.requestIdleCallback) window.requestIdleCallback(warmCollection, { timeout: 500 });
     else window.setTimeout(warmCollection, 0);
   }
 }
+
+async function refreshOwnershipNotice(conflicts) {
+  const notice = byId('ownership-notice');
+  if (!conflicts?.length) {
+    currentConflict = undefined;
+    notice.hidden = true;
+    return;
+  }
+  const text = JSON.stringify(conflicts.map(pair => JSON.stringify(pair)).sort());
+  let fingerprint = text;
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  } catch { /* An insecure context can dismiss for this session. */ }
+  if (state.conflicts !== conflicts) return;
+  currentConflict = fingerprint;
+  notice.hidden = fingerprint === dismissedConflict;
+}
+
+byId('dismiss-ownership').addEventListener('click', () => {
+  dismissedConflict = currentConflict;
+  byId('ownership-notice').hidden = true;
+  byId('collection-title').focus();
+  if (/^[0-9a-f]{64}$/.test(dismissedConflict ?? '')) {
+    try { localStorage.setItem(ownershipKey, dismissedConflict); } catch { /* Keep the session dismissal. */ }
+  }
+});
 
 async function latestPhotos() {
   if (!photoRefresh) {
@@ -158,9 +230,11 @@ async function latestPhotos() {
 function openValue(watch) {
   editing = { watch, revision: state.revision };
   byId('value-watch').textContent = watchName(watch);
+  message(byId('value-purchase'), watch.purchase == null ? '' : 'Purchase price ' + formatValue(watch.purchase));
+  byId('value-dialog').querySelector('[data-vault-offline]').textContent = '';
   valueForm.elements.estimate.value = moneyInput(watch.estimate);
   message(byId('value-error'));
-  valueDialog.showModal();
+  showDialog(valueDialog);
 }
 
 byId('cancel-value').addEventListener('click', () => valueDialog.close());
@@ -259,7 +333,7 @@ function openAdd(record) {
   selected = record;
   duplicateRevision = undefined;
   const title = byId('confirmation');
-  title.textContent = record ? 'Is this your watch?' : 'Add a watch manually';
+  title.textContent = record ? 'Is this your watch?' : 'Enter watch details';
   addForm.reset();
   addForm.elements.model.required = !record;
   byId('identity').hidden = Boolean(record);
@@ -319,14 +393,28 @@ addForm.addEventListener('submit', async event => {
     query.value = '';
     search();
     render();
-    showTab('collection');
+    navigateTab('collection');
     status('Watch added.');
   } catch (error) {
     message(byId('add-error'), error.message);
   } finally { submit.disabled = byId('cancel-add').disabled = false; }
 });
 
-const updateOnline = () => { byId('offline').hidden = navigator.onLine; };
+for (const link of document.querySelectorAll('[data-full-vault]')) {
+  link.addEventListener('click', event => {
+    if (navigator.onLine) return;
+    event.preventDefault();
+    link.parentElement.querySelector('[data-vault-offline]').textContent =
+      'The full Vault needs an internet connection. Reconnect and try again.';
+  });
+}
+
+const updateOnline = () => {
+  byId('offline').hidden = navigator.onLine;
+  if (navigator.onLine) {
+    for (const feedback of document.querySelectorAll('[data-vault-offline]')) feedback.textContent = '';
+  }
+};
 window.addEventListener('online', updateOnline);
 window.addEventListener('offline', updateOnline);
 window.addEventListener('storage', event => { if (ownsKey(event.key)) reloadCollection(); });
@@ -338,6 +426,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+history.replaceState({ vaultTab: 'collection' }, '');
 showTab('collection', { focus: false });
 updateOnline();
 reloadCollection();

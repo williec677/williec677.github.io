@@ -6,7 +6,7 @@ import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-export function setupWishlist({ status }) {
+export function setupWishlist({ status, showDialog }) {
   const store = openWishlist();
   const list = byId('wanted-watches');
   const add = byId('add-wanted');
@@ -72,12 +72,12 @@ export function setupWishlist({ status }) {
     remove.hidden = !watch;
     setConfirm(false);
     status('');
-    dialog.showModal();
+    showDialog(dialog);
   }
 
   async function submit(action, notice, focusId) {
     if (busy) return;
-    const controls = dialog.querySelectorAll('button, input');
+    const controls = dialog.querySelectorAll('button, input, textarea');
     busy = true;
     controls.forEach(control => { control.disabled = true; });
     try {

@@ -32,6 +32,10 @@ export function collectionValue(watches, prices) {
       total += BigInt(retail);
       return { cents: retail, label: 'Retail price' };
     }
+    if (watch.purchase != null) {
+      total += BigInt(watch.purchase);
+      return { cents: watch.purchase, label: 'Purchase price' };
+    }
     missing++;
     return { cents: null, label: 'Add value' };
   });

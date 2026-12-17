@@ -101,7 +101,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       reload();
       if (photoStore) await latestPhotos().catch(() => {});
     }
-    const note = collectionNotice(restored);
+    const note = collectionNotice({ ...restored, conflicts: [] });
     return ['Backup imported.', skipped ? skipped + (skipped === 1 ? ' photo was skipped.' : ' photos were skipped.') : '', note]
       .filter(Boolean).join(' ');
   }
@@ -131,7 +131,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       if (wanted) {
         await wishlist.merge(wanted);
         reloadWishlist();
-        note = 'Wishlist backup imported.';
+        note = 'Wishlist backup imported. For matching IDs, the saved Wishlist entry was kept.';
       } else note = await importCollection(raw);
       if (note) { input.value = ''; clear.hidden = true; }
       return note ?? 'Restore cancelled.';

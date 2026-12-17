@@ -18,7 +18,7 @@ test('Vault app values precede retail, match the full identity and add exact cen
   const grand = { brand: 'Grand Seiko', reference: 'sbga211' };
   const seiko = { brand: 'Seiko', reference: 'SRPD55' };
   const unknown = [{ brand: 'Seiko', reference: 'SBGA211' }, { brand: 'Tissot', reference: 'T137407' },
-    { brand: 'Seiko', reference: 'SRPD' }, { brand: 'Seiko', purchase: 40000 }];
+    { brand: 'Seiko', reference: 'SRPD' }, { brand: 'Seiko' }];
   assert.deepEqual(collectionValue([grand, seiko, { ...grand, estimate: 0 }, ...unknown], prices), {
     total: 725000n, missing: 4,
     values: [{ cents: 690000, label: 'Retail price' }, { cents: 35000, label: 'Retail price' },
@@ -149,4 +149,16 @@ test('Wishlist stores exact prices separately and preserves records on stale or 
   assert.throws(() => db.load(), /could not be read/);
   await assert.rejects(db.save(watch), /could not be read/);
   assert.equal(data.get(WISHLIST_KEY), '{"bad":"shape"}');
+});
+
+test('Vault app counts purchase prices when an estimate and exact retail match are absent', async () => {
+  const { collectionValue, retailPrices } = await import('../../app/values.mjs');
+  const prices = retailPrices({ retail: [{ brand: 'Hamilton', reference: 'H1', price: 675 }], available: [] });
+  const priced = { brand: 'Hamilton', reference: 'H1', purchase: 950000 };
+  assert.deepEqual(collectionValue([priced, { ...priced, estimate: 0 }, { purchase: 950025 }, { purchase: 0 }, {}], prices), {
+    total: 1017525n, missing: 1,
+    values: [{ cents: 67500, label: 'Retail price' }, { cents: 0, label: 'Personal estimate' },
+      { cents: 950025, label: 'Purchase price' }, { cents: 0, label: 'Purchase price' },
+      { cents: null, label: 'Add value' }]
+  });
 });

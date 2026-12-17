@@ -32,3 +32,7 @@ own format and uses the same Restore control. Import merges local and backup
 records by watch ID. A damaged collection is recovered only after confirmation,
 and the original damaged data is retained for recovery. Photos and Wrist Check
 data use their existing browser stores.
+
+The launch checks also cover purchase price fallback, browser history for tabs
+and dialogs, wrapped Wishlist model names, older backup conflict dismissal,
+and the offline route to existing collection management.

@@ -25,7 +25,7 @@ h1 { font: 700 clamp(2rem, 8vw, 2.6rem)/1.08 Georgia, serif; margin-bottom: 20px
 h2 { font: 700 1.35rem/1.25 Georgia, serif; }
 p + p { margin-top: 4px; }
 .skip-link { position: absolute; inset: 8px auto auto 16px; z-index: 1; padding: 12px; background: var(--base); }
-.skip-link:not(:focus), :is(#status, #backup-feedback):empty {
+.skip-link:not(:focus), :is(#status, #backup-feedback, .vault-offline):empty {
   position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%);
 }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -85,7 +85,9 @@ main { padding-top: 24px; }
 }
 .tab-bar [aria-current] { color: var(--gold); background: #332d23; }
 
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:active, a:active { filter: brightness(0.86); }
 button, .primary, .secondary, .danger { min-height: 48px; min-width: 48px; cursor: pointer; }
 button:disabled { cursor: wait; opacity: 0.65; }
 .primary, .secondary, .danger {
@@ -165,7 +167,7 @@ button:disabled { cursor: wait; opacity: 0.65; }
 #selected figure { width: fit-content; margin: 10px 0; }
 label { display: block; font-weight: 650; }
 form label { margin: 12px 0; }
-input {
+input, textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -215,3 +217,12 @@ dialog::backdrop { background: rgb(0 0 0 / 70%); }
 }
 #backup-feedback { scroll-margin-block: 12px; }
 #wanted-remove-name, #wanted-error, #backup-feedback { margin-top: 12px; }
+
+#ownership-notice button, .vault-offline, .watch-management { margin-top: 10px; }
+.watch-management { margin-bottom: 8px; }
+#wanted-form textarea {
+  field-sizing: content;
+  min-height: 72px;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}

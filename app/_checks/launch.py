@@ -71,9 +71,18 @@ def phone_layout(browser, origin, output):
         assert page.evaluate('devicePixelRatio') == 3.5
         capture(page, output, 's25-collection')
         tab(page, 'Wishlist')
-        page.get_by_role('button', name='Add to Wishlist').tap()
+        opener = page.get_by_role('button', name='Add to Wishlist')
+        assert opener.evaluate("node => getComputedStyle(node).webkitTapHighlightColor") == 'rgba(0, 0, 0, 0)'
+        opener.tap()
         editor = page.get_by_role('dialog', name='Add to Wishlist')
-        editor.get_by_label('Model', exact=True).fill('A' * 160)
+        model = editor.get_by_label('Model', exact=True)
+        name = 'UnbrokenModel' * 12
+        model.fill(name)
+        expect(model).to_have_value(name)
+        assert model.evaluate("""input => input.tagName === 'TEXTAREA' &&
+            input.scrollWidth <= input.clientWidth && input.scrollHeight <= input.clientHeight + 1 &&
+            input.clientHeight > 2 * parseFloat(getComputedStyle(input).lineHeight)
+        """)
         editor.get_by_label('Target price (USD)').fill('1234.50')
         capture(page, output, 's25-wishlist-editor')
         # Shrink the layout viewport to exercise the available height with a keyboard open.
@@ -81,6 +90,10 @@ def phone_layout(browser, origin, output):
             'width': WIDTH, 'height': 480, 'deviceScaleFactor': 3.5, 'mobile': True})
         editor.get_by_role('button', name='Save watch').tap()
         expect(page.locator('#wanted-watches')).to_contain_text('$1,234.50')
+        page.get_by_role('button', name='Edit ' + name).tap()
+        expect(page.get_by_role('dialog').get_by_label('Model', exact=True)).to_have_value(name)
+        page.get_by_role('dialog').get_by_role('button', name='Cancel', exact=True).tap()
+        page.wait_for_function('!history.state?.vaultDialog')
         phase.check_layout(page, WIDTH, 480)
         tab(page, 'More')
         phase.check_layout(page, WIDTH, 480)
@@ -242,18 +255,22 @@ def backups(browser, origin, output):
         select_backup(page, owned)
         expect(feedback).to_have_text('Backup imported.')
         select_backup(page, wanted)
-        expect(feedback).to_have_text('Wishlist backup imported.')
+        expect(feedback).to_contain_text('Wishlist backup imported.')
         select_backup(page, owned)
         expect(feedback).to_have_text('Backup imported.')
-        select_backup(page, wanted)
-        expect(feedback).to_have_text('Wishlist backup imported.')
+        incoming = json.loads(wanted)
+        incoming['watches'][0]['target'] = 900
+        incoming['watches'].append({'id': 'new-wanted', 'brand': '', 'model': 'Roadster', 'reference': '', 'target': 155000})
+        select_backup(page, json.dumps(incoming).encode())
+        expect(feedback).to_contain_text('For matching IDs, the saved Wishlist entry was kept.')
         capture(page, output, 's25-backups')
         page.reload()
         expect(page.locator('#watches li')).to_have_count(1)
         expect(page.get_by_alt_text('Owner photo')).to_be_visible()
         tab(page, 'Wishlist')
-        expect(page.locator('#wanted-watches li')).to_have_count(1)
+        expect(page.locator('#wanted-watches li')).to_have_count(2)
         expect(page.locator('#wanted-watches')).to_contain_text('$4,000.25')
+        expect(page.locator('#wanted-watches')).to_contain_text('Roadster')
         tab(page, 'More')
         restored = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
         for field in ('watches', 'vault_extras', 'vault_photos'):
@@ -269,6 +286,121 @@ def backups(browser, origin, output):
         expect(feedback).to_contain_text('Backup imported.')
         tab(page, 'Collection')
         expect(page.locator('#watches li')).to_have_count(1)
+
+
+def ownership_and_offline_management(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        tab(page, 'Add')
+        page.get_by_role('button', name='Add a watch manually').click()
+        form = page.locator('#add-form')
+        expect(form.get_by_role('heading')).to_have_text('Enter watch details')
+        form.get_by_label('Brand', exact=True).fill('Independent')
+        form.get_by_label('Model', exact=True).fill('Workshop watch')
+        form.get_by_label('Purchase price (USD, optional)').fill('$9,500')
+        page.get_by_role('button', name='Add to My Collection').click()
+        expect(page.locator('#total')).to_have_text('$9,500')
+        phase.choose_watch(page, '124060')
+        page.get_by_role('button', name='Add to My Collection').click()
+        expect(page.locator('#missing')).to_have_text('1 of 2 watches has no value yet')
+        page.reload()
+        expect(page.locator('#total')).to_have_text('$9,500')
+        watch = page.get_by_role('button', name=re.compile('Independent Workshop watch'))
+        expect(watch).to_contain_text('Purchase price')
+        watch.click()
+        editor = page.get_by_role('dialog', name='Edit value')
+        expect(editor.locator('#value-purchase')).to_have_text('Purchase price $9,500')
+        edit = editor.get_by_role('link', name='Edit or remove in the full Vault')
+        expect(edit).to_have_attribute('href', '/collector-vault/#register')
+        context.set_offline(True)
+        page.wait_for_function('!navigator.onLine')
+        edit.click()
+        expect(editor.get_by_role('status')).to_contain_text('Reconnect and try again.')
+        assert page.url == origin + '/app/'
+        editor.get_by_role('button', name='Cancel', exact=True).click()
+        page.wait_for_function('!history.state?.vaultDialog')
+        tab(page, 'More')
+        expect(page.locator('#backup-help')).to_have_text('Import either JSON backup. If a Wishlist ID matches, your saved entry is kept.')
+        expect(page.locator('#backup-reminder')).to_have_text('Your collection is due for a backup.')
+        assert page.get_by_text('Keep a copy of your collection by exporting a backup.').count() == 0
+        page.get_by_role('link', name='Open the full Vault').click()
+        expect(page.locator('#more [data-vault-offline]')).to_contain_text('Reconnect and try again.')
+        assert page.url == origin + '/app/'
+        context.set_offline(False)
+        page.wait_for_function('navigator.onLine')
+        expect(page.locator('#more [data-vault-offline]')).to_be_empty()
+        with page.expect_navigation(url=origin + '/collector-vault/'):
+            page.get_by_role('link', name='Open the full Vault').click()
+
+
+def history_navigation(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        tab(page, 'Wishlist')
+        tab(page, 'More')
+        page.go_back()
+        expect(page.get_by_role('heading', name='Wishlist', exact=True)).to_be_visible()
+        page.go_forward()
+        expect(page.get_by_role('heading', name='More', exact=True)).to_be_visible()
+        page.go_back()
+        opener = page.get_by_role('button', name='Add to Wishlist')
+        opener.tap()
+        editor = page.get_by_role('dialog')
+        expect(editor).to_be_visible()
+        page.go_back()
+        expect(editor).to_be_hidden()
+        expect(opener).to_be_focused()
+        opener.tap()
+        page.keyboard.press('Escape')
+        expect(editor).to_be_hidden()
+        page.wait_for_function('!history.state?.vaultDialog')
+        page.go_back()
+        expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
+        phase.choose_watch(page, REF)
+        page.get_by_role('button', name='Add to My Collection').click()
+        card = page.locator('#watches button').first
+        card.tap()
+        expect(editor).to_be_visible()
+        page.go_back()
+        expect(editor).to_be_hidden()
+        expect(card).to_be_focused()
+        assert page.url == origin + '/app/'
+
+
+def ownership_conflict_dismissal(browser, origin, _):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        tab(page, 'More')
+        legacy = {'format': 'mrtictoctalk.collector-vault', 'version': 2, 'watches': [
+            {'id': 'legacy-owned-watch', 'brand': 'Independent', 'model': 'Workshop watch', 'purchase': 950000}]}
+        select_backup(page, json.dumps(legacy).encode())
+        expect(page.locator('#backup-feedback')).to_have_text('Backup imported.')
+        legacy['watches'][0]['purchase'] = 910000
+        select_backup(page, json.dumps(legacy).encode())
+        expect(page.locator('#backup-feedback')).to_have_text('Backup imported.')
+        tab(page, 'Collection')
+        notice = page.locator('#ownership-notice')
+        expect(notice).to_be_visible()
+        expect(page.locator('#total')).to_have_text('$9,500')
+        page.get_by_role('button', name='Dismiss notice').click()
+        expect(notice).to_be_hidden()
+        page.reload()
+        # Confirm a subsequent render processed the stored dismissal before creating a new conflict.
+        page.wait_for_function("Boolean(localStorage.getItem('mrtictoctalk:app-dismissed-ownership:v1'))")
+        tab(page, 'More')
+        data = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        assert [watch['purchase'] for watch in data['conflicts'][0]] == [950000, 910000]
+        tab(page, 'Collection')
+        expect(notice).to_be_hidden()
+        tab(page, 'More')
+        legacy['watches'][0]['purchase'] = 930000
+        select_backup(page, json.dumps(legacy).encode())
+        expect(page.locator('#backup-feedback')).to_have_text('Backup imported.')
+        tab(page, 'Collection')
+        expect(notice).to_be_visible()
 
 
 def contrast(fg, bg):
@@ -378,6 +510,9 @@ def main():
             for name, check in [
                 ('Galaxy S25 Ultra layout', phone_layout), ('PWA eligibility, prompt handling and offline use', pwa),
                 ('Update prompt and draft protection across tabs', updates), ('Backup export and offline restore', backups),
+                ('Purchase, manual add, and offline watch management', ownership_and_offline_management),
+                ('Tab and dialog Back and Forward history', history_navigation),
+                ('Older backup conflict dismissal', ownership_conflict_dismissal),
                 ('Accessibility basics', phase.partial(accessibility, axe=args.axe)), ('Cold and cached startup', speed),
             ]:
                 try:
