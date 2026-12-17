@@ -291,7 +291,9 @@ def main_flow(browser, origin, width, height, output):
     tab(page, 'Wishlist')
     card = page.locator('#wanted-watches li').first
     expect(card).to_contain_text('126710BLNR')
+    expect(card).to_contain_text('No target set')
     card.get_by_role('button').click()
+    expect(page.get_by_label('Target price (USD)')).to_have_value('')
     page.get_by_label('Target price (USD)').fill('12345.67')
     page.get_by_role('button', name='Save watch').click()
     expect(card).to_contain_text('$12,345.67')
@@ -370,6 +372,57 @@ def round_trip(browser, origin, backup, wanted):
     for route in ['/', '/collector-vault/', '/watch-search/', '/links/']:
         vault.goto(origin + route)
         expect(vault.get_by_role('link', name="Get the Collector's Vault app")).to_have_attribute('href', '/app/')
+    context.close()
+
+
+def edit_history(browser, origin):
+    context = mobile(browser, 412, 915, origin)
+    page = context.new_page()
+    goto_app(page, origin)
+    prompts = []
+    accept = False
+
+    def answer(dialog):
+        prompts.append(dialog.message)
+        if accept:
+            dialog.accept()
+        else:
+            dialog.dismiss()
+
+    page.on('dialog', answer)
+    tab(page, 'Add')
+    quick_result(page, REF).locator('.quick-add').click()
+    page.get_by_role('button', name='Add details').click()
+    editor = page.locator('#value-dialog')
+    detail = page.locator('#view-content')
+    expect(editor.locator('#quick-edit-fields')).to_be_visible()
+    editor.get_by_role('button', name='Cancel', exact=True).click()
+    expect(editor).to_be_hidden()
+    assert not prompts
+
+    edit = detail.get_by_role('button', name='Edit', exact=True)
+    for leave in (lambda: editor.get_by_role('button', name='Cancel', exact=True).click(),
+                  lambda: page.keyboard.press('Escape'), page.go_back):
+        edit.click()
+        expect(editor).to_be_visible()
+        leave()
+        expect(editor).to_be_hidden()
+        expect(page.locator('#pushed-title')).to_have_text('Watch details')
+    assert not prompts
+
+    edit.click()
+    editor.get_by_label('Notes').fill('Unsaved notes')
+    token = page.evaluate('history.state.vaultDialog')
+    page.go_back()
+    page.wait_for_function('(token) => history.state?.vaultDialog === token', arg=token)
+    expect(editor.get_by_label('Notes')).to_have_value('Unsaved notes')
+    assert prompts == ['Discard changes?']
+    accept = True
+    page.go_back()
+    expect(editor).to_be_hidden()
+    assert prompts == ['Discard changes?'] * 2
+    page.get_by_role('button', name='Back', exact=True).click()
+    expect(page.locator('#add-title')).to_be_visible()
     context.close()
 
 
@@ -458,6 +511,8 @@ def main():
                 if width == 412:
                     round_trip(browser, origin, backup, wanted)
                 print(f'{width} × {height}: catalogue, collection, offline Wishlist, installability and layout passed', flush=True)
+            edit_history(browser, origin)
+            print('Clean edit exits and repeated Back after declining discard passed', flush=True)
             legacy_collection(browser, origin)
             install_steps(browser, origin, CHROME, 'Tap the ⋮ menu', '14-install-chrome', args.screens)
             install_steps(browser, origin, SAMSUNG, 'Tap Add page to.', '14b-install-samsung', args.screens)

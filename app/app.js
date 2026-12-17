@@ -64,18 +64,20 @@ setupWorker({
   editing: () => backup.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
 
-const formSnapshot = form => JSON.stringify([...new FormData(form)].map(([key, value]) =>
-  [key, value instanceof File ? [value.name, value.size, value.lastModified] : value]));
+const formSnapshot = form => JSON.stringify([...new FormData(form)]
+  .filter(([, value]) => !(value instanceof File) || value.name)
+  .map(([key, value]) => [key, value instanceof File ? [value.name, value.size] : value]));
 
 function showDialog(dialog, form, busy = () => false) {
   const token = newId();
   const before = form && formSnapshot(form);
   const entry = { ...history.state, vaultTab: tab, vaultDialog: token };
   delete entry.vaultClosedDialog;
-  if (closedDialogSlot) history.replaceState(entry, '');
-  else history.pushState(entry, '');
-  closedDialogSlot = false;
-  activeDialog = { dialog, token, busy, dirty: () => form && before !== formSnapshot(form) };
+  pushEntry(entry);
+  activeDialog = {
+    dialog, token, busy, index: history.state.vaultIndex,
+    dirty: () => form && before !== formSnapshot(form)
+  };
   dialog.showModal();
 }
 
@@ -136,6 +138,7 @@ function showTab(next, { focus = true, focusSearch = true } = {}) {
 }
 
 function pushEntry(entry) {
+  entry.vaultIndex = history.state.vaultIndex + (closedDialogSlot ? 0 : 1);
   if (closedDialogSlot) history.replaceState(entry, '');
   else history.pushState(entry, '');
   closedDialogSlot = false;
@@ -159,10 +162,12 @@ window.addEventListener('popstate', event => {
   const sameView = entry?.vaultView?.id === view?.id && entry?.vaultView?.type === view?.type;
   const wasClosedSlot = closedDialogSlot;
   closedDialogSlot = Boolean(entry?.vaultClosedDialog);
-  if (activeDialog && entry?.vaultDialog !== activeDialog.token) {
+  if (activeDialog) {
+    if (entry?.vaultDialog === activeDialog.token) return;
     if (!mayCloseDialog()) {
-      history.pushState({ ...entry, vaultTab: tab, vaultView: view, vaultDialog: activeDialog.token }, '');
-      closedDialogSlot = false;
+      // Return to the original dialog entry without adding a step or losing Forward history.
+      const destination = entry?.vaultIndex ?? activeDialog.index - 1;
+      history.go(activeDialog.index - destination || 1);
       return;
     }
     closeDialog();
@@ -210,13 +215,9 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
       if (photo.level === 'family') creditLine.append('Photo shows the ' + photo.brand + ' ' + photo.family + ' family. ');
       creditLine.append(link);
       const img = figure.querySelector('img');
-      const observer = new MutationObserver(() => {
-        if (img.src.startsWith('blob:')) {
-          figure.append(creditLine);
-          observer.disconnect();
-        }
+      img.addEventListener('load', () => {
+        if (img.src.startsWith('blob:')) figure.append(creditLine);
       });
-      observer.observe(img, { attributes: true, attributeFilter: ['src'] });
     }
   }
   return figure;
@@ -1087,9 +1088,17 @@ function deleteBinder(binder) {
 byId('move-selected').addEventListener('click', () => openBinderEditor({ action: 'move', ids: [...selection] }));
 byId('delete-selected').addEventListener('click', async () => {
   const ids = [...selection];
+  const current = state;
   if (!ids.length || !window.confirm('Delete ' + countLabel(ids.length) + ' from your collection?')) return;
   try {
-    state = await db.removeMany(ids, state.revision);
+    if (current.error) throw Error(current.error);
+    const removing = new Set(ids);
+    const watches = current.watches.filter(watch => !removing.has(watch.id));
+    if (current.watches.length - watches.length !== removing.size) throw Error('The collection changed. Select the watches again.');
+    const conflicts = current.conflicts.filter(([watch]) => !removing.has(watch.id));
+    // Keep the revision check and commit every deletion in one store write.
+    const { held, backed_up_on } = current;
+    state = await db.restore({ watches, conflicts, held, backed_up_on }, 'replace', current.revision);
     for (const id of ids) await cleanDeletedWatch(id);
     selection.clear();
     selecting = false;
@@ -1216,7 +1225,7 @@ async function updatePhoto(watch, file) {
   finally { photoBusy = false; render(); }
 }
 
-history.replaceState({ vaultTab: 'home' }, '');
+history.replaceState({ vaultTab: 'home', vaultIndex: 0 }, '');
 showTab('home', { focus: false });
 updateOnline();
 reloadCollection();

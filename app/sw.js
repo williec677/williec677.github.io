@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = '6';
+const VERSION = '7';
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -69,7 +69,9 @@ async function cachedPhoto(path) {
     }
     if (response.ok) return response;
   } catch { /* A photo may not have been viewed before going offline. */ }
-  return (await caches.open(SHELL)).match(SILHOUETTE);
+  // The thumbnail loader already shows a silhouette. An empty response keeps
+  // the fallback from being displayed and credited as a catalogue photo.
+  return new Response(null, { status: 204 });
 }
 
 self.addEventListener('fetch', event => {

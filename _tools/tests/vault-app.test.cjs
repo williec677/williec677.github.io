@@ -97,7 +97,7 @@ test('Vault worker ignores writes, private or unrelated paths, and cross origin 
 
 
 test('Wishlist stores exact prices separately and preserves records on stale or failed writes', async t => {
-  const { openWishlist, WISHLIST_KEY } = await import('../../app/wishlist.mjs');
+  const { openWishlist, WISHLIST_KEY, wishlistBackup, readWishlistBackup } = await import('../../app/wishlist.mjs');
   const { KEY, dollarsToCents } = await import('../../watch-search/collection-store.js');
   const owned = 'existing collection data';
   const data = new Map([[KEY, owned]]);
@@ -128,13 +128,17 @@ test('Wishlist stores exact prices separately and preserves records on stale or 
   assert.deepEqual(db.load(), []);
   assert.equal(data.has(WISHLIST_KEY), false);
   const watch = { brand: ' Omega ', model: ' Speedmaster ', reference: ' 310.30 ', target: dollarsToCents('4,250.05') };
-  await assert.rejects(db.save({ ...watch, target: null }), /Enter a target price/);
+  const [withoutTarget] = await db.save({ ...watch, target: null });
+  assert.equal(db.load()[0].target, null);
+  assert.deepEqual(readWishlistBackup(wishlistBackup([withoutTarget])), [withoutTarget]);
+  await db.remove(withoutTarget);
   await assert.rejects(db.save({ ...watch, model: ' ' }), /Enter the model/);
   await assert.rejects(db.save({ ...watch, target: -10 }), /Check the watch details/);
   const [saved] = await db.save(watch);
   assert.deepEqual(openWishlist().load(), [{ id: saved.id, brand: 'Omega', model: 'Speedmaster',
     reference: '310.30', target: 425005 }]);
   const [other] = await db.save({ brand: '', model: 'Other', reference: '', target: 0 });
+  assert.equal(readWishlistBackup(wishlistBackup([other]))[0].target, 0);
   const [, updated] = await db.save({ ...saved, target: 400000 }, saved);
   assert.equal(updated.id, saved.id);
   await assert.rejects(db.remove(saved), /changed in another tab/);

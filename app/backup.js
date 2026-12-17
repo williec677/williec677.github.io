@@ -69,9 +69,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
   async function importCollection(raw) {
     const apart = splitPhotos(raw);
-    const { main, extras } = splitBackup(apart.rest);
+    const { main, extras, portfolio } = splitBackup(apart.rest);
     const incoming = parseBackup(main);
-    const data = JSON.parse(main);
     const current = db.load();
     const recovering = Boolean(current.error);
     if (recovering && !window.confirm('Restore this backup to recover your unreadable collection? The original records will be kept for recovery.')) {
@@ -99,7 +98,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         const store = openExtras();
         store.save(mergeExtras(store.load(), extras));
       }
-      restorePortfolio(data ?? {}, restored.watches);
+      if (portfolio) restorePortfolio(portfolio, restored.watches);
     } catch {
       throw Error('Watches were restored, but some photos, Wrist Check data or portfolio data could not be saved. Free up browser space and try this backup again.');
     } finally {

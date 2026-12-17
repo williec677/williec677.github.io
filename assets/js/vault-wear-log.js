@@ -91,14 +91,23 @@ export function withExtras(backupJson, extras) {
   return JSON.stringify(data, null, 2) + '\n';
 }
 
-// Splits a backup file into the main Vault backup text and the Wrist Check data (null for older backups).
+// Separate optional app and Wrist Check data before the shared records parser runs.
 export function splitBackup(raw) {
   let data;
   try { data = JSON.parse(raw); } catch { return { main: raw, extras: null }; }
-  if (!data || typeof data !== 'object' || Array.isArray(data) || !(BACKUP_FIELD in data)) return { main: raw, extras: null };
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return { main: raw, extras: null };
+  let portfolio;
+  if (data.format === 'mrtictoctalk.collection' && ('binders' in data || 'value_history' in data)) {
+    const { binders, value_history, ...records } = data;
+    portfolio = { binders, value_history };
+    data = records;
+  }
+  if (!(BACKUP_FIELD in data)) {
+    return portfolio ? { main: JSON.stringify(data), extras: null, portfolio } : { main: raw, extras: null };
+  }
   const { [BACKUP_FIELD]: part, ...rest } = data;
   if (!part || typeof part !== 'object' || Array.isArray(part) || part.version !== EXTRAS_VERSION) throw Error(unreadable);
-  return { main: JSON.stringify(rest), extras: cleanExtras(part) };
+  return { main: JSON.stringify(rest), extras: cleanExtras(part), ...(portfolio && { portfolio }) };
 }
 
 export function openExtras(storage = globalThis.localStorage) {

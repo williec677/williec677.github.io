@@ -33,7 +33,8 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose, p
       copy.append(heading);
       edit.append(photoOf(watch), copy);
       if (watch.reference) copy.append(make('span', watch.reference, 'reference'));
-      copy.append(make('span', 'Target price', 'reference'),
+      if (watch.target === null) copy.append(make('span', 'No target set', 'reference'));
+      else copy.append(make('span', 'Target price', 'reference'),
         make('span', formatValue(watch.target), 'watch-value'));
       row.append(edit, shoppingLink(watch));
       return row;
@@ -124,5 +125,5 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose, p
   window.addEventListener('storage', event => { if (event.key === WISHLIST_KEY || event.key === null) load(); });
   load();
   return { reload: load, open, remove: async watch => { await store.remove(watch); load(); },
-    quickAdd: async item => { const [watch] = await store.save({ ...item, target: 0 }); load(); return watch; }, editing: () => dialog.open };
+    quickAdd: async item => { const [watch] = await store.save({ ...item, target: null }); load(); return watch; }, editing: () => dialog.open };
 }

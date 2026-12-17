@@ -115,7 +115,7 @@ const blobs = new Map();
 function thumbnailBlob(path) {
   if (!blobs.has(path)) {
     blobs.set(path, fetch(path, { mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
-      .then(response => response.ok && response.headers.get('content-type')?.startsWith('image/webp') ? response.blob() : null)
+      .then(response => response.ok ? response.blob() : null)
       .then(blob => blob ? URL.createObjectURL(blob) : null).catch(() => null));
   }
   return blobs.get(path);
