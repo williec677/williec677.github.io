@@ -22,7 +22,10 @@ export const PRICE_TEXT = new RegExp(
 export const hasPriceText = value => typeof value === 'string' && PRICE_TEXT.test(value);
 export const MAKER_HOSTS = { Omega: ['www.omegawatches.com'], Rolex: ['www.rolex.com'], 'Audemars Piguet': ['www.audemarspiguet.com'],
   'Patek Philippe': ['www.patek.com'], 'Grand Seiko': ['www.grand-seiko.com'], Seiko: ['www.seikowatches.com'], Breitling: ['www.breitling.com'],
-  Hamilton: ['www.hamiltonwatch.com'] };
+  Hamilton: ['www.hamiltonwatch.com'], Longines: ['www.longines.com'], Tissot: ['www.tissotwatches.com'], Mido: ['www.midowatches.com'],
+  Rado: ['www.rado.com'], Breguet: ['www.breguet.com'], 'Glashütte Original': ['www.glashuette-original.com'], 'Ulysse Nardin': ['www.ulysse-nardin.com'],
+  Oris: ['www.oris.ch'], Cartier: ['www.cartier.com'], 'Frederique Constant': ['frederiqueconstant.com'], 'Raymond Weil': ['www.raymond-weil.com'],
+  Bremont: ['www.bremont.com'], 'NOMOS Glashütte': ['nomos-glashuette.com'], Chopard: ['www.chopard.com'], Timex: ['timex.com'] };
 
 const fail = (id, field, reason) => { throw new Error(id + ' · ' + field + ' · ' + reason); };
 const calendar = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && (() => {
