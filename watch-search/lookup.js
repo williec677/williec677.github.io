@@ -126,7 +126,8 @@ function candidateWindows(pieces) {
 
 function recordWords(record) {
   return [...[record.maker, record.collection, record.model].flatMap(identityWords),
-    ...words([record.dial, record.bezel, record.bracelet, record.metal].join(' ')), ...sizeWords(record.case_size_mm)];
+    // Detail text keeps written numbers as printed ("two-piece", "three-blade"), so they do not answer a model-number query such as "GMT 2".
+    ...rawWords([record.dial, record.bezel, record.bracelet, record.metal].join(' ')), ...sizeWords(record.case_size_mm)];
 }
 
 export function createLookup(records, aliases = []) {
