@@ -1,0 +1,123 @@
+import { dollarsToCents, moneyInput } from '../watch-search/collection-store.js';
+import { button, make } from '../watch-search/collection-actions.js';
+import { formatValue } from './values.mjs';
+import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
+
+const byId = id => document.getElementById(id);
+const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
+
+export function setupWishlist({ status, showDialog, closeDialog, requestClose }) {
+  const store = openWishlist();
+  const list = byId('wanted-watches');
+  const add = byId('add-wanted');
+  const empty = byId('empty-wishlist');
+  const panelError = byId('wishlist-error');
+  const dialog = byId('wanted-dialog');
+  const title = byId('wanted-title');
+  const form = byId('wanted-form');
+  const confirm = byId('wanted-confirm');
+  const remove = byId('remove-wanted');
+  let original, busy = false;
+
+  function render(watches) {
+    const focused = list.contains(document.activeElement) && document.activeElement.dataset.wanted;
+    list.replaceChildren(...watches.map(watch => {
+      const row = make('li', undefined, 'card wanted-card');
+      const edit = button('', () => open(watch));
+      edit.dataset.wanted = watch.id;
+      edit.setAttribute('aria-label', 'Edit ' + nameOf(watch) + (watch.reference ? ' ' + watch.reference : ''));
+      const heading = make('span', undefined, 'wanted-heading');
+      heading.append(make('strong', nameOf(watch)), make('span', 'Edit', 'wanted-edit'));
+      edit.append(heading);
+      if (watch.reference) edit.append(make('span', watch.reference, 'reference'));
+      edit.append(make('span', 'Target price', 'reference'),
+        make('span', formatValue(watch.target), 'watch-value'));
+      row.append(edit);
+      return row;
+    }));
+    if (focused) focusWatch(focused);
+  }
+
+  function focusWatch(id) {
+    const control = [...list.querySelectorAll('button')].find(button => button.dataset.wanted === id);
+    (control ?? (add.hidden ? byId('wishlist-title') : add)).focus();
+  }
+
+  function load() {
+    try {
+      const watches = store.load();
+      add.hidden = false;
+      empty.hidden = watches.length > 0;
+      panelError.hidden = true;
+      render(watches);
+    } catch (error) {
+      add.hidden = empty.hidden = true;
+      panelError.textContent = error.message;
+      panelError.hidden = false;
+      render([]);
+    }
+  }
+
+  function setConfirm(active) {
+    form.hidden = active;
+    confirm.hidden = !active;
+    title.textContent = active ? 'Remove this watch?' : original ? 'Edit wishlist watch' : 'Add to Wishlist';
+    byId('wanted-error').hidden = true;
+  }
+
+  function open(watch) {
+    original = watch;
+    for (const field of ['brand', 'model', 'reference']) form.elements[field].value = watch?.[field] ?? '';
+    form.elements.target.value = moneyInput(watch?.target);
+    remove.hidden = !watch;
+    setConfirm(false);
+    status('');
+    showDialog(dialog, form, () => busy);
+  }
+
+  async function submit(action, notice, focusId) {
+    if (busy) return;
+    const controls = dialog.querySelectorAll('button, input, textarea');
+    busy = true;
+    controls.forEach(control => { control.disabled = true; });
+    try {
+      await action();
+      closeDialog();
+      load();
+      focusWatch(focusId);
+      status(notice);
+    } catch (error) {
+      const alert = byId('wanted-error');
+      alert.textContent = error.message;
+      alert.hidden = false;
+    } finally {
+      controls.forEach(control => { control.disabled = false; });
+      busy = false;
+    }
+  }
+
+  add.addEventListener('click', () => open());
+  byId('cancel-wanted').addEventListener('click', requestClose);
+  remove.addEventListener('click', () => {
+    byId('wanted-remove-name').textContent = nameOf(original);
+    setConfirm(true);
+    byId('keep-wanted').focus();
+  });
+  byId('keep-wanted').addEventListener('click', () => {
+    setConfirm(false);
+    remove.focus();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const { brand, model, reference, target } = form.elements;
+    submit(() => store.save({ brand: brand.value, model: model.value, reference: reference.value,
+      target: dollarsToCents(target.value) }, original), original ? 'Wishlist updated.' : 'Watch added to Wishlist.', original?.id);
+  });
+  confirm.addEventListener('submit', event => {
+    event.preventDefault();
+    submit(() => store.remove(original), 'Watch removed from Wishlist.');
+  });
+  window.addEventListener('storage', event => { if (event.key === WISHLIST_KEY || event.key === null) load(); });
+  load();
+  return { reload: load, editing: () => dialog.open };
+}
