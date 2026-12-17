@@ -1,0 +1,3173 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Ulysse Nardin",
+  "records": [
+    {
+      "id": "ulysse-nardin-1063-400-2a-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Moonstruck",
+      "reference": "1063-400-2A/1A",
+      "product_code": "1063-400-2A/1A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1063-400-2a-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1063-400-2a-3b",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Moonstruck",
+      "reference": "1063-400-2A/3B",
+      "product_code": "1063-400-2A/3B",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1063-400-2a-3b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1063-400-2a-3c",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Moonstruck",
+      "reference": "1063-400-2A/3C",
+      "product_code": "1063-400-2A/3C",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1063-400-2a-3c",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1065-400le-2a-black-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Moonstruck",
+      "reference": "1065-400LE-2A-BLACK/1A",
+      "product_code": "1065-400LE-2A-BLACK/1A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1065-400le-2a-black-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1182-310-3-40",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1182-310-3/40",
+      "product_code": "1182-310-3/40",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1182-310-3-40",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1182-310-3-42",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1182-310-3/42",
+      "product_code": "1182-310-3/42",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1182-310-3-42",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1182-310-40",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1182-310/40",
+      "product_code": "1182-310/40",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1182-310-40",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1182-310-42",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1182-310/42",
+      "product_code": "1182-310/42",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1182-310-42",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-2b-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver NET Azure",
+      "reference": "1183-170-2B/3A",
+      "product_code": "1183-170-2B/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-2b-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-3-92",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 44mm",
+      "reference": "1183-170-3/92",
+      "product_code": "1183-170-3/92",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-3-92",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-3a-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 44mm",
+      "reference": "1183-170-3A/0A",
+      "product_code": "1183-170-3A/0A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-3a-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-7m-92",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 44mm",
+      "reference": "1183-170-7M/92",
+      "product_code": "1183-170-7M/92",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-7m-92",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-7m-93",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 44mm",
+      "reference": "1183-170-7M/93",
+      "product_code": "1183-170-7M/93",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-7m-93",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-8a-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver NET OPS",
+      "reference": "1183-170-8A/0A",
+      "product_code": "1183-170-8A/0A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-8a-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170-8a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver NET OPS",
+      "reference": "1183-170-8A/3A",
+      "product_code": "1183-170-8A/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170-8a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170le-2a-vg-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver NET Vendée Globe",
+      "reference": "1183-170LE-2A-VG/0A",
+      "product_code": "1183-170LE-2A-VG/0A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170le-2a-vg-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170le-2a-vg-0b",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver NET Vendée Globe",
+      "reference": "1183-170LE-2A-VG/0B",
+      "product_code": "1183-170LE-2A-VG/0B",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170le-2a-vg-0b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170le-3a-hammer-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Hammerhead Shark",
+      "reference": "1183-170LE-3A-HAMMER/0A",
+      "product_code": "1183-170LE-3A-HAMMER/0A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170le-3a-hammer-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-170le-3a-hammer-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Hammerhead Shark",
+      "reference": "1183-170LE-3A-HAMMER/3A",
+      "product_code": "1183-170LE-3A-HAMMER/3A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1183-170le-3a-hammer-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310-3-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310-3/43",
+      "product_code": "1183-310-3/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310-3-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310-3a-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310-3A/0A",
+      "product_code": "1183-310-3A/0A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310-3a-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310/43",
+      "product_code": "1183-310/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310-7mil-40",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310-7MIL/40",
+      "product_code": "1183-310-7MIL/40",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310-7mil-40",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310-7mil-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310-7MIL/43",
+      "product_code": "1183-310-7MIL/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310-7mil-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310le-0a-175-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Panda",
+      "reference": "1183-310LE-0A-175/1A",
+      "product_code": "1183-310LE-0A-175/1A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310le-0a-175-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310le-3ae-175-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310LE-3AE-175/1A",
+      "product_code": "1183-310LE-3AE-175/1A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310le-3ae-175-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1183-310le-3ae-175-1b",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur",
+      "reference": "1183-310LE-3AE-175/1B",
+      "product_code": "1183-310LE-3AE-175/1B",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1183-310le-3ae-175-1b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1185-170-3-blue",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 44mm",
+      "reference": "1185-170-3/BLUE",
+      "product_code": "1185-170-3/BLUE",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1185-170-3-blue",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1193-310le-0a-175-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Moonphase",
+      "reference": "1193-310LE-0A-175/1A",
+      "product_code": "1193-310LE-0A-175/1A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1193-310le-0a-175-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1193-310le-0a-175-1b",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Moonphase",
+      "reference": "1193-310LE-0A-175/1B",
+      "product_code": "1193-310LE-0A-175/1B",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1193-310le-0a-175-1b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1193-310le-3a-175-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Moonphase",
+      "reference": "1193-310LE-3A-175/1A",
+      "product_code": "1193-310LE-3A-175/1A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1193-310le-3a-175-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1193-310le-3a-ave-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Moonphase Aventurine",
+      "reference": "1193-310LE-3A-AVE/1A",
+      "product_code": "1193-310LE-3A-AVE/1A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1193-310le-3a-ave-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1283-310-0ae-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Tourbillon",
+      "reference": "1283-310-0AE/1A",
+      "product_code": "1283-310-0AE/1A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1283-310-0ae-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1503-170-3-92",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Chronograph",
+      "reference": "1503-170-3/92",
+      "product_code": "1503-170-3/92",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1503-170-3-92",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1503-170-3a-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Chronograph",
+      "reference": "1503-170-3A/0A",
+      "product_code": "1503-170-3A/0A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1503-170-3a-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1503-170-7m-92",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Chronograph",
+      "reference": "1503-170-7M/92",
+      "product_code": "1503-170-7M/92",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1503-170-7m-92",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1503-170-7m-93",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Chronograph",
+      "reference": "1503-170-7M/93",
+      "product_code": "1503-170-7M/93",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1503-170-7m-93",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1503-170le-1a-gw-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Chronograph Great White",
+      "reference": "1503-170LE-1A-GW/3A",
+      "product_code": "1503-170LE-1A-GW/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1503-170le-1a-gw-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1503-170le-2a-tor-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Chronograph The Ocean Race",
+      "reference": "1503-170LE-2A-TOR/3A",
+      "product_code": "1503-170LE-2A-TOR/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/1503-170le-2a-tor-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1533-320le-0a-175-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Annual Chronograph",
+      "reference": "1533-320LE-0A-175/1A",
+      "product_code": "1533-320LE-0A-175/1A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1533-320le-0a-175-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1533-320le-0a-175-1b",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Annual Chronograph",
+      "reference": "1533-320LE-0A-175/1B",
+      "product_code": "1533-320LE-0A-175/1B",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1533-320le-0a-175-1b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1533-320le-3a-175-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Annual Chronograph",
+      "reference": "1533-320LE-3A-175/1A",
+      "product_code": "1533-320LE-3A-175/1A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1533-320le-3a-175-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1533-320le-3a-175-1b",
+      "maker": "Ulysse Nardin",
+      "collection": "Marine",
+      "model": "Marine Torpilleur Annual Chronograph",
+      "reference": "1533-320LE-3A-175/1B",
+      "product_code": "1533-320LE-3A-175/1B",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/marine/1533-320le-3a-175-1b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1720-400b1le-9a-rain-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Sparkling Rainbow",
+      "reference": "1720-400B1LE-9A-RAIN/3A",
+      "product_code": "1720-400B1LE-9A-RAIN/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1720-400b1le-9a-rain-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1723-400/03",
+      "product_code": "1723-400/03",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400-3a-00",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1723-400-3A/00",
+      "product_code": "1723-400-3A/00",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400-3a-00",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400-3a-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1723-400-3A/03",
+      "product_code": "1723-400-3A/03",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400-3a-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400-3b-00",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1723-400-3B/00",
+      "product_code": "1723-400-3B/00",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400-3b-00",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400-3b-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1723-400-3B/BLACK",
+      "product_code": "1723-400-3B/BLACK",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400-3b-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1723-400/BLACK",
+      "product_code": "1723-400/BLACK",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1723-400b1le-2b-rain-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon Rainbow",
+      "reference": "1723-400B1LE-2B-RAIN/1A",
+      "product_code": "1723-400B1LE-2B-RAIN/1A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1723-400b1le-2b-rain-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1725-400-02",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1725-400/02",
+      "product_code": "1725-400/02",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1725-400-02",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1725-400-2a-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon Dragon",
+      "reference": "1725-400-2A/1A",
+      "product_code": "1725-400-2A/1A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1725-400-2a-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1725-400-2a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon Dragon",
+      "reference": "1725-400-2A/3A",
+      "product_code": "1725-400-2A/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1725-400-2a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1725-400-3a-02",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1725-400-3A/02",
+      "product_code": "1725-400-3A/02",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1725-400-3a-02",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1725-400-3a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Tourbillon",
+      "reference": "1725-400-3A/3A",
+      "product_code": "1725-400-3A/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1725-400-3a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1760-401-3a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Free Wheel Marquetry",
+      "reference": "1760-401-3A/3A",
+      "product_code": "1760-401-3A/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1760-401-3a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-1760-401le-4a-mail-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Free Wheel Maillechort",
+      "reference": "1760-401LE-4A-MAIL/3A",
+      "product_code": "1760-401LE-4A-MAIL/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/1760-401le-4a-mail-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-1-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Ti Blue",
+      "reference": "2303-270.1/03",
+      "product_code": "2303-270.1/03",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-1-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-1-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Ti Black",
+      "reference": "2303-270.1/BLACK",
+      "product_code": "2303-270.1/BLACK",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-1-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-1-carb",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Carb",
+      "reference": "2303-270.1/CARB",
+      "product_code": "2303-270.1/CARB",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-1-carb",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-2-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Ti Blue",
+      "reference": "2303-270.2/03",
+      "product_code": "2303-270.2/03",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-2-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-2-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Ti Black",
+      "reference": "2303-270.2/BLACK",
+      "product_code": "2303-270.2/BLACK",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-2-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-2-carb",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Carb",
+      "reference": "2303-270.2/CARB",
+      "product_code": "2303-270.2/CARB",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-2-carb",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-2a-kaki-0b",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X OPS",
+      "reference": "2303-270-2A-KAKI/0B",
+      "product_code": "2303-270-2A-KAKI/0B",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-2a-kaki-0b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-4a-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Crystalium",
+      "reference": "2303-270-4A/1A",
+      "product_code": "2303-270-4A/1A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-4a-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-4a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Crystalium",
+      "reference": "2303-270-4A/3A",
+      "product_code": "2303-270-4A/3A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-4a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-carb",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Carb",
+      "reference": "2303-270/CARB",
+      "product_code": "2303-270/CARB",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-carb",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270-magma-bq",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Magma",
+      "reference": "2303-270/MAGMA-BQ",
+      "product_code": "2303-270/MAGMA-BQ",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270-magma-bq",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270le-2a-gum-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Gumball 3000",
+      "reference": "2303-270LE-2A-GUM/3A",
+      "product_code": "2303-270LE-2A-GUM/3A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270le-2a-gum-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270le-2b-gum-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Gumball 3000 - Edition 2",
+      "reference": "2303-270LE-2B-GUM/3A",
+      "product_code": "2303-270LE-2B-GUM/3A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270le-2b-gum-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270le-3ae-sed-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Enamel Seddiqi",
+      "reference": "2303-270LE-3AE-SED/3A",
+      "product_code": "2303-270LE-3AE-SED/3A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270le-3ae-sed-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270le-3ae-thg-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Enamel Blue",
+      "reference": "2303-270LE-3AE-THG/3A",
+      "product_code": "2303-270LE-3AE-THG/3A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270le-3ae-thg-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2303-270le-8ae-buch-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Enamel Bucherer Exclusive",
+      "reference": "2303-270LE-8AE-BUCH/3A",
+      "product_code": "2303-270LE-8AE-BUCH/3A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2303-270le-8ae-buch-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2305-270le-3ae-blue-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Gold Enamel",
+      "reference": "2305-270LE-3AE-BLUE/1A",
+      "product_code": "2305-270LE-3AE-BLUE/1A",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2305-270le-3ae-blue-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2322-500-2a-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Gold",
+      "reference": "2322-500-2A/1A",
+      "product_code": "2322-500-2A/1A",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2322-500-2a-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2323-500-1a-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Grey",
+      "reference": "2323-500-1A/0A",
+      "product_code": "2323-500-1A/0A",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2323-500-1a-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2323-500-3a-7a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak X Blue",
+      "reference": "2323-500-3A/7A",
+      "product_code": "2323-500-3A/7A",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2323-500-3a-7a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2403-500-3a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak ONE Navy Blue",
+      "reference": "2403-500-3A/3A",
+      "product_code": "2403-500-3A/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2403-500-3a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2403-500-3a-3b",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak ONE Navy Blue",
+      "reference": "2403-500-3A/3B",
+      "product_code": "2403-500-3A/3B",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2403-500-3a-3b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2403-500le-3ae-blue-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak ONE Blue Enamel",
+      "reference": "2403-500LE-3AE-BLUE/3A",
+      "product_code": "2403-500LE-3AE-BLUE/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2403-500le-3ae-blue-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2403-500le-4a-gui-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak ONE Guilloché",
+      "reference": "2403-500LE-4A-GUI/3A",
+      "product_code": "2403-500LE-4A-GUI/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2403-500le-4a-gui-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2405-500-2a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak ONE",
+      "reference": "2405-500-2A/3A",
+      "product_code": "2405-500-2A/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2405-500-2a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2405-500-2a-3d",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak ONE",
+      "reference": "2405-500-2A/3D",
+      "product_code": "2405-500-2A/3D",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2405-500-2a-3d",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2413-500le-2a-ur-3b",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "UR-FREAK",
+      "reference": "2413-500LE-2A-UR/3B",
+      "product_code": "2413-500LE-2A-UR/3B",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2413-500le-2a-ur-3b",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-242-20-3-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Dual Time",
+      "reference": "242-20-3/43",
+      "product_code": "242-20-3/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/242-20-3-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-242-20-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Dual Time",
+      "reference": "242-20/43",
+      "product_code": "242-20/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/242-20-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-243-20-3-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Dual Time",
+      "reference": "243-20-3/43",
+      "product_code": "243-20-3/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/243-20-3-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-243-20-42",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Dual Time",
+      "reference": "243-20/42",
+      "product_code": "243-20/42",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/243-20-42",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-243-20-43",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Dual Time",
+      "reference": "243-20/43",
+      "product_code": "243-20/43",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/243-20-43",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2513-500le-2a-black-5n-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak S",
+      "reference": "2513-500LE-2A-BLACK-5N/1A",
+      "product_code": "2513-500LE-2A-BLACK-5N/1A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2513-500le-2a-black-5n-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2513-500le-3ae-tur-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak S ENAMEL",
+      "reference": "2513-500LE-3AE-TUR/3A",
+      "product_code": "2513-500LE-3AE-TUR/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2513-500le-3ae-tur-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2513-500le-6ae-red-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak S ENAMEL",
+      "reference": "2513-500LE-6AE-RED/3A",
+      "product_code": "2513-500LE-6AE-RED/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2513-500le-6ae-red-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2513-500le-7a-wos-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak S WOS Centenary Exclusive",
+      "reference": "2513-500LE-7A-WOS/3A",
+      "product_code": "2513-500LE-7A-WOS/3A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2513-500le-7a-wos-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-2513-500le-7ae-purp-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Freak",
+      "model": "Freak S Purple Enamel",
+      "reference": "2513-500LE-7AE-PURP/0A",
+      "product_code": "2513-500LE-7AE-PURP/0A",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/freak/2513-500le-7ae-purp-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-2-manara-01",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3202-136LE-2/MANARA.01",
+      "product_code": "3202-136LE-2/MANARA.01",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-2-manara-01",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-2-manara-04",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3202-136LE-2/MANARA.04",
+      "product_code": "3202-136LE-2/MANARA.04",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-2-manara-04",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-2-manara-05",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3202-136LE-2/MANARA.05",
+      "product_code": "3202-136LE-2/MANARA.05",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-2-manara-05",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-2-manara-06",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3202-136LE-2/MANARA.06",
+      "product_code": "3202-136LE-2/MANARA.06",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-2-manara-06",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-2-manara-08",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3202-136LE-2/MANARA.08",
+      "product_code": "3202-136LE-2/MANARA.08",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-2-manara-08",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-2-manara-10",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3202-136LE-2/MANARA.10",
+      "product_code": "3202-136LE-2/MANARA.10",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-2-manara-10",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3202-136le-9a-liu-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Rendao Liu Zhi Yin",
+      "reference": "3202-136LE-9A-LIU/1A",
+      "product_code": "3202-136LE-9A-LIU/1A",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3202-136le-9a-liu-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-01",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.01",
+      "product_code": "3203-136LE-2/MANARA.01",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-01",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-02",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.02",
+      "product_code": "3203-136LE-2/MANARA.02",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-02",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.03",
+      "product_code": "3203-136LE-2/MANARA.03",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-04",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.04",
+      "product_code": "3203-136LE-2/MANARA.04",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-04",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-06",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.06",
+      "product_code": "3203-136LE-2/MANARA.06",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-06",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-07",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.07",
+      "product_code": "3203-136LE-2/MANARA.07",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-07",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-08",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.08",
+      "product_code": "3203-136LE-2/MANARA.08",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-08",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-2-manara-09",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-2/MANARA.09",
+      "product_code": "3203-136LE-2/MANARA.09",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-2-manara-09",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3203-136le-9a-manarad-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Manara Manufacture",
+      "reference": "3203-136LE-9A-MANARAD/1A",
+      "product_code": "3203-136LE-9A-MANARAD/1A",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/3203-136le-9a-manarad-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3713-260-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3713-260/03",
+      "product_code": "3713-260/03",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3713-260-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3713-260-3-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3713-260-3/03",
+      "product_code": "3713-260-3/03",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3713-260-3-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3713-260-3-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3713-260-3/BLACK",
+      "product_code": "3713-260-3/BLACK",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3713-260-3-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3713-260-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3713-260/BLACK",
+      "product_code": "3713-260/BLACK",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3713-260-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3713-260b-00",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3713-260B/00",
+      "product_code": "3713-260B/00",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3713-260b-00",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3713-260le-9a-sever-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Amoureuxpeintre",
+      "reference": "3713-260LE-9A-SEVER/0A",
+      "product_code": "3713-260LE-9A-SEVER/0A",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3713-260le-9a-sever-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3715-260-carb",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3715-260/CARB",
+      "product_code": "3715-260/CARB",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3715-260-carb",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3716-260-03",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Skeleton X",
+      "reference": "3716-260/03",
+      "product_code": "3716-260/03",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/3716-260-03",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3723-170-2b-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver X Skeleton Azure",
+      "reference": "3723-170-2B/3A",
+      "product_code": "3723-170-2B/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/3723-170-2b-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3723-170-2c-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver X Skeleton OPS",
+      "reference": "3723-170-2C/3A",
+      "product_code": "3723-170-2C/3A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/3723-170-2c-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-3743-170-2a-0a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver AIR",
+      "reference": "3743-170-2A/0A",
+      "product_code": "3743-170-2A/0A",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/3743-170-2a-0a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-6215-400-02",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Hourstriker",
+      "reference": "6215-400/02",
+      "product_code": "6215-400/02",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/6215-400-02",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-6215-400-3a-02",
+      "maker": "Ulysse Nardin",
+      "collection": "Blast",
+      "model": "Blast Hourstriker",
+      "reference": "6215-400-3A/02",
+      "product_code": "6215-400-3A/02",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/blast/6215-400-3a-02",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-793-300",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Grand Bleu",
+      "reference": "793-300",
+      "product_code": "793-300",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/793-300",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8153-230-60-06",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Classico Jade",
+      "reference": "8153-230/60-06",
+      "product_code": "8153-230/60-06",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/8153-230-60-06",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8162-182b-10",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 39mm",
+      "reference": "8162-182B/10",
+      "product_code": "8162-182B/10",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8162-182b-10",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8162-182b1-0a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 39mm",
+      "reference": "8162-182B1-0A/3A",
+      "product_code": "8162-182B1-0A/3A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8162-182b1-0a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-175-7m-92",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 42mm",
+      "reference": "8163-175-7M/92",
+      "product_code": "8163-175-7M/92",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-175-7m-92",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-175-7mil-92",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 42mm",
+      "reference": "8163-175-7MIL/92",
+      "product_code": "8163-175-7MIL/92",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-175-7mil-92",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-175-7mil-93",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 42mm",
+      "reference": "8163-175-7MIL/93",
+      "product_code": "8163-175-7MIL/93",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-175-7mil-93",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-175le-92-lemonshark",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Lemon Shark 42mm",
+      "reference": "8163-175LE/92-LEMONSHARK",
+      "product_code": "8163-175LE/92-LEMONSHARK",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-175le-92-lemonshark",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b-1-13",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 39mm",
+      "reference": "8163-182B.1/13",
+      "product_code": "8163-182B.1/13",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b-1-13",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b-10",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 39mm",
+      "reference": "8163-182B/10",
+      "product_code": "8163-182B/10",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b-10",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b-13",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 39mm",
+      "reference": "8163-182B/13",
+      "product_code": "8163-182B/13",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b-13",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b1-3a-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Starry Night 39mm",
+      "reference": "8163-182B1-3A/1A",
+      "product_code": "8163-182B1-3A/1A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b1-3a-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b1-3a-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Starry Night 39mm",
+      "reference": "8163-182B1-3A/3A",
+      "product_code": "8163-182B1-3A/3A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b1-3a-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b1le-1a-rain-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Rainbow 39mm",
+      "reference": "8163-182B1LE-1A-RAIN/1A",
+      "product_code": "8163-182B1LE-1A-RAIN/1A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b1le-1a-rain-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b1le-1a-rain-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Rainbow 39mm",
+      "reference": "8163-182B1LE-1A-RAIN/3A",
+      "product_code": "8163-182B1LE-1A-RAIN/3A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b1le-1a-rain-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b1le-2a-rain-3a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Rainbow 39mm",
+      "reference": "8163-182B1LE-2A-RAIN/3A",
+      "product_code": "8163-182B1LE-2A-RAIN/3A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b1le-2a-rain-3a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182b1le-9a-atoll-1a",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Atoll 39mm",
+      "reference": "8163-182B1LE-9A-ATOLL/1A",
+      "product_code": "8163-182B1LE-9A-ATOLL/1A",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182b1le-9a-atoll-1a",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8163-182le-3-11-gw",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver Great White 39mm",
+      "reference": "8163-182LE-3/11-GW",
+      "product_code": "8163-182LE-3/11-GW",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8163-182le-3-11-gw",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-8165-182b-3-black",
+      "maker": "Ulysse Nardin",
+      "collection": "Diver",
+      "model": "Diver 39mm",
+      "reference": "8165-182B-3/BLACK",
+      "product_code": "8165-182B-3/BLACK",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/diver/8165-182b-3-black",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-839-70",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Planetarium Copernicus",
+      "reference": "839-70",
+      "product_code": "839-70",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/839-70",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "ulysse-nardin-889-70",
+      "maker": "Ulysse Nardin",
+      "collection": "Classico",
+      "model": "Tellurium Johannes Kepler",
+      "reference": "889-70",
+      "product_code": "889-70",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "ulysse-nardin_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.ulysse-nardin.com/watches/classico/889-70",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
