@@ -3369,6 +3369,7 @@
       "reference": "01 561 7573 4061-07 5 14 98FC",
       "product_code": "01 561 7573 4061-07 5 14 98FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "29 x 29",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3391,6 +3392,7 @@
       "reference": "01 561 7573 4061-07 8 14 72",
       "product_code": "01 561 7573 4061-07 8 14 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "29 x 29",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3413,6 +3415,7 @@
       "reference": "01 561 7573 4064-07 5 14 97FC",
       "product_code": "01 561 7573 4064-07 5 14 97FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "29 x 29",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3435,6 +3438,7 @@
       "reference": "01 561 7573 4064-07 8 14 72",
       "product_code": "01 561 7573 4064-07 8 14 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "29 x 29",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5665,6 +5669,7 @@
       "reference": "01 561 7783 4061-07 5 19 15",
       "product_code": "01 561 7783 4061-07 5 19 15",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "25.5 x 38",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5687,6 +5692,7 @@
       "reference": "01 561 7783 4063-07 5 19 16",
       "product_code": "01 561 7783 4063-07 5 19 16",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "25.5 x 38",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5709,6 +5715,7 @@
       "reference": "01 561 7783 4065-07 5 19 17",
       "product_code": "01 561 7783 4065-07 5 19 17",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "25.5 x 38",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5731,6 +5738,7 @@
       "reference": "01 561 7783 4068-07 5 19 18",
       "product_code": "01 561 7783 4068-07 5 19 18",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "25.5 x 38",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5937,6 +5945,7 @@
       "reference": "01 581 7572 4061-07 5 19 98FC",
       "product_code": "01 581 7572 4061-07 5 19 98FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5959,6 +5968,7 @@
       "reference": "01 581 7572 4061-07 8 19 72",
       "product_code": "01 581 7572 4061-07 8 19 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9155,6 +9165,7 @@
       "reference": "01 643 7571 4061-07 5 19 98FC",
       "product_code": "01 643 7571 4061-07 5 19 98FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9177,6 +9188,7 @@
       "reference": "01 643 7571 4061-07 8 19 72",
       "product_code": "01 643 7571 4061-07 8 19 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9498,6 +9510,7 @@
       "reference": "01 645 7596 4051-07 5 24 70FC",
       "product_code": "01 645 7596 4051-07 5 24 70FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9520,6 +9533,7 @@
       "reference": "01 645 7596 4051-07 8 24 73",
       "product_code": "01 645 7596 4051-07 8 24 73",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9910,6 +9924,7 @@
       "reference": "01 673 7563 4184-07 4 27 01",
       "product_code": "01 673 7563 4184-07 4 27 01",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9932,6 +9947,7 @@
       "reference": "01 673 7563 4184-07 8 27 01",
       "product_code": "01 673 7563 4184-07 8 27 01",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9954,6 +9970,7 @@
       "reference": "01 673 7563 4754-07 4 27 01B",
       "product_code": "01 673 7563 4754-07 4 27 01B",
       "metal": "Multi-piece stainless steel case, black PVD plated, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10574,6 +10591,7 @@
       "reference": "01 674 7633 4764-07 5 24 58BFC",
       "product_code": "01 674 7633 4764-07 5 24 58BFC",
       "metal": "Multi-piece stainless steel case, black DLC plated",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10596,6 +10614,7 @@
       "reference": "01 674 7633 4794-07 5 24 58BFC",
       "product_code": "01 674 7633 4794-07 5 24 58BFC",
       "metal": "Multi-piece stainless steel case, black DLC plated",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10756,6 +10775,7 @@
       "reference": "01 674 7659 4163-07 4 25 06",
       "product_code": "01 674 7659 4163-07 4 25 06",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10778,6 +10798,7 @@
       "reference": "01 674 7659 4163-07 8 25 10",
       "product_code": "01 674 7659 4163-07 8 25 10",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10800,6 +10821,7 @@
       "reference": "01 674 7659 4174-07 4 25 06",
       "product_code": "01 674 7659 4174-07 4 25 06",
       "metal": "Multi-piece stainless steel case, ceramic tachymeter scale top ring",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10822,6 +10844,7 @@
       "reference": "01 674 7659 4174-07 8 25 10",
       "product_code": "01 674 7659 4174-07 8 25 10",
       "metal": "Multi-piece stainless steel case, ceramic tachymeter scale top ring",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -10844,6 +10867,7 @@
       "reference": "01 674 7659 4764-07 4 25 06B",
       "product_code": "01 674 7659 4764-07 4 25 06B",
       "metal": "Multi-piece stainless steel case, black PVD plated, ceramic tachymeter scale top ring",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11280,6 +11304,7 @@
       "reference": "01 676 7574 4061-07 5 20 98FC",
       "product_code": "01 676 7574 4061-07 5 20 98FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "41 x 42",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11302,6 +11327,7 @@
       "reference": "01 676 7574 4061-07 8 20 72",
       "product_code": "01 676 7574 4061-07 8 20 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "41 x 42",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11324,6 +11350,7 @@
       "reference": "01 676 7574 4064-07 5 20 97FC",
       "product_code": "01 676 7574 4064-07 5 20 97FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "41 x 42",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11346,6 +11373,7 @@
       "reference": "01 676 7574 4064-07 8 20 72",
       "product_code": "01 676 7574 4064-07 8 20 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "41 x 42",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11667,6 +11695,7 @@
       "reference": "01 679 7614 4164-07 4 24 44",
       "product_code": "01 679 7614 4164-07 4 24 44",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11689,6 +11718,7 @@
       "reference": "01 679 7614 4164-07 8 24 75",
       "product_code": "01 679 7614 4164-07 8 24 75",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11711,6 +11741,7 @@
       "reference": "01 679 7614 4174-07 4 24 44",
       "product_code": "01 679 7614 4174-07 4 24 44",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11733,6 +11764,7 @@
       "reference": "01 679 7614 4174-07 8 24 75",
       "product_code": "01 679 7614 4174-07 8 24 75",
       "metal": "Multi-piece stainless steel case, tachymeter scale top ring, flexible lugs",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11801,6 +11833,7 @@
       "reference": "01 690 7540 4061-07 5 20 42FC",
       "product_code": "01 690 7540 4061-07 5 20 42FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "38.5 x 48.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11823,6 +11856,7 @@
       "reference": "01 690 7540 4061-07 8 20 68",
       "product_code": "01 690 7540 4061-07 8 20 68",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "38.5 x 48.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11845,6 +11879,7 @@
       "reference": "01 690 7540 4064-07 5 20 44FC",
       "product_code": "01 690 7540 4064-07 5 20 44FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "38.5 x 48.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -11867,6 +11902,7 @@
       "reference": "01 690 7540 4064-07 8 20 68",
       "product_code": "01 690 7540 4064-07 8 20 68",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": "38.5 x 48.3",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12671,6 +12707,7 @@
       "reference": "01 733 7570 4061-07 5 19 98FC",
       "product_code": "01 733 7570 4061-07 5 19 98FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12693,6 +12730,7 @@
       "reference": "01 733 7570 4061-07 8 19 72",
       "product_code": "01 733 7570 4061-07 8 19 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12715,6 +12753,7 @@
       "reference": "01 733 7570 4064-07 5 19 97FC",
       "product_code": "01 733 7570 4064-07 5 19 97FC",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -12737,6 +12776,7 @@
       "reference": "01 733 7570 4064-07 8 19 72",
       "product_code": "01 733 7570 4064-07 8 19 72",
       "metal": "Multi-piece stainless steel case, flexible lugs",
+      "case_size_mm": "39 x 40",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -26375,6 +26415,7 @@
       "reference": "01 735 7728 4084-Set LS",
       "product_code": "01 735 7728 4084-Set LS",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -26397,6 +26438,7 @@
       "reference": "01 735 7728 4084-Set LS Kroko",
       "product_code": "01 735 7728 4084-Set LS Kroko",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -26419,6 +26461,7 @@
       "reference": "01 735 7728 4084-Set MB",
       "product_code": "01 735 7728 4084-Set MB",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28166,6 +28209,7 @@
       "reference": "01 748 7710 4063-07 5 22 05FC",
       "product_code": "01 748 7710 4063-07 5 22 05FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28188,6 +28232,7 @@
       "reference": "01 748 7710 4063-07 5 22 06FC",
       "product_code": "01 748 7710 4063-07 5 22 06FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28210,6 +28255,7 @@
       "reference": "01 748 7710 4063-07 5 22 14FC",
       "product_code": "01 748 7710 4063-07 5 22 14FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28232,6 +28278,7 @@
       "reference": "01 748 7710 4063-07 5 22 15FC",
       "product_code": "01 748 7710 4063-07 5 22 15FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28254,6 +28301,7 @@
       "reference": "01 748 7710 4063-07 5 22 17FC",
       "product_code": "01 748 7710 4063-07 5 22 17FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28276,6 +28324,7 @@
       "reference": "01 748 7710 4063-07 8 22 19",
       "product_code": "01 748 7710 4063-07 8 22 19",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28298,6 +28347,7 @@
       "reference": "01 748 7710 4164-07 5 22 14FC",
       "product_code": "01 748 7710 4164-07 5 22 14FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -28320,6 +28370,7 @@
       "reference": "01 748 7710 4164-07 8 22 19",
       "product_code": "01 748 7710 4164-07 8 22 19",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29331,6 +29382,7 @@
       "reference": "01 752 7698 4063-07 5 22 05FC",
       "product_code": "01 752 7698 4063-07 5 22 05FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29353,6 +29405,7 @@
       "reference": "01 752 7698 4063-07 5 22 06FC",
       "product_code": "01 752 7698 4063-07 5 22 06FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29375,6 +29428,7 @@
       "reference": "01 752 7698 4063-07 5 22 19FC",
       "product_code": "01 752 7698 4063-07 5 22 19FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29397,6 +29451,7 @@
       "reference": "01 752 7698 4063-07 8 22 19",
       "product_code": "01 752 7698 4063-07 8 22 19",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29419,6 +29474,7 @@
       "reference": "01 752 7698 4065-07 1 22 72FC",
       "product_code": "01 752 7698 4065-07 1 22 72FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29441,6 +29497,7 @@
       "reference": "01 752 7698 4065-07 8 22 19",
       "product_code": "01 752 7698 4065-07 8 22 19",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29463,6 +29520,7 @@
       "reference": "01 752 7698 4164-07 5 22 14FC",
       "product_code": "01 752 7698 4164-07 5 22 14FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29485,6 +29543,7 @@
       "reference": "01 752 7698 4164-07 5 22 15FC",
       "product_code": "01 752 7698 4164-07 5 22 15FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29507,6 +29566,7 @@
       "reference": "01 752 7698 4164-07 5 22 17FC",
       "product_code": "01 752 7698 4164-07 5 22 17FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29529,6 +29589,7 @@
       "reference": "01 752 7698 4164-07 5 22 19FC",
       "product_code": "01 752 7698 4164-07 5 22 19FC",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29551,6 +29612,7 @@
       "reference": "01 752 7698 4164-07 8 22 19",
       "product_code": "01 752 7698 4164-07 8 22 19",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29573,6 +29635,7 @@
       "reference": "01 752 7698 4194-Set MB",
       "product_code": "01 752 7698 4194-Set MB",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29595,6 +29658,7 @@
       "reference": "01 752 7698 4194-Set TS",
       "product_code": "01 752 7698 4194-Set TS",
       "metal": "Multi-piece stainless steel case",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29617,6 +29681,7 @@
       "reference": "01 752 7698 4224-07 3 22 01GFC",
       "product_code": "01 752 7698 4224-07 3 22 01GFC",
       "metal": "Multi-piece stainless steel case, grey PVD plated",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29639,6 +29704,7 @@
       "reference": "01 752 7698 4264-07 5 22 15GFC",
       "product_code": "01 752 7698 4264-07 5 22 15GFC",
       "metal": "Multi-piece stainless steel case, grey PVD plated",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29661,6 +29727,7 @@
       "reference": "01 752 7698 4264-07 5 22 19GFC",
       "product_code": "01 752 7698 4264-07 5 22 19GFC",
       "metal": "Multi-piece stainless steel case, grey PVD plated",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -29683,6 +29750,7 @@
       "reference": "01 752 7698 4274-Set TS",
       "product_code": "01 752 7698 4274-Set TS",
       "metal": "Multi-piece stainless steel case, grey PVD plated",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
