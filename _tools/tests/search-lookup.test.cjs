@@ -166,3 +166,23 @@ test('cached site chrome keeps the active links and analytics specific to each p
     assert.match(html, /<footer class="site-footer">/);
   }
 });
+
+test('an "x" between two numbers is read as a size separator, so "32 x 50" finds the same watches as "32 50"', async () => {
+  const twoSize = records.filter(record => typeof record.case_size_mm === 'string' && /^\d+(?:\.\d+)? x \d+(?:\.\d+)?$/.test(record.case_size_mm));
+  assert.ok(twoSize.length, 'catalogue has two-dimension sizes');
+  const spaced = await run('Hamilton 32 50');
+  assert.ok(spaced.watches.length && spaced.watches.every(record => record.case_size_mm === '32 x 50'), 'Hamilton 32 50 returns the 32 x 50 watches');
+  for (const query of ['Hamilton 32 x 50', 'Hamilton 32x50', 'Hamilton 32 X 50', 'Hamilton 32 × 50', 'Hamilton 32x 50']) {
+    assert.deepEqual(ids(await run(query)).sort(), ids(spaced).sort(), query);
+  }
+  // Every two-dimension size in the catalogue is found by typing it with "x", the same as with a space.
+  for (const size of new Set(twoSize.map(record => record.case_size_mm))) {
+    const [a, b] = size.split(' x ');
+    assert.deepEqual(ids(await run(`${a} x ${b}`)).sort(), ids(await run(`${a} ${b}`)).sort(), size);
+    assert.deepEqual(ids(await run(`${a}x${b}`)).sort(), ids(await run(`${a} ${b}`)).sort(), size);
+  }
+  // An "x" that is not between two numbers stays a word: brand collaborations such as "Timex" or "x" in a name are untouched.
+  const { words } = await modulePromise;
+  assert.deepEqual((await run('Rolex')).terms, words('Rolex'));
+  assert.deepEqual((await run('32 x')).terms, words('32 x'));
+});
