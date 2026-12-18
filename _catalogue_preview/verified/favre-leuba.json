@@ -1,0 +1,927 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Favre Leuba",
+  "records": [
+    {
+      "id": "favre-leuba-00-20101-113-01-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.01.200",
+      "product_code": "00.20101.113.01.200",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-01-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-01-301",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.01.301",
+      "product_code": "00.20101.113.01.301",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-01-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-02-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.02.200",
+      "product_code": "00.20101.113.02.200",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-02-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-02-302",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.02.302",
+      "product_code": "00.20101.113.02.302",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-02-302",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-03-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.03.200",
+      "product_code": "00.20101.113.03.200",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-03-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-03-303",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.03.303",
+      "product_code": "00.20101.113.03.303",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-03-303",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-04-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.04.200",
+      "product_code": "00.20101.113.04.200",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-04-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-04-304",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.04.304",
+      "product_code": "00.20101.113.04.304",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-04-304",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-08-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.08.200",
+      "product_code": "00.20101.113.08.200",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-08-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20101-113-08-308",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Chronograph",
+      "reference": "00.20101.113.08.308",
+      "product_code": "00.20101.113.08.308",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-chronograph-00-20101-113-08-308",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-01-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.01.200",
+      "product_code": "00.20102.102.01.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-01-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-01-301",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.01.301",
+      "product_code": "00.20102.102.01.301",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-01-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-02-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.02.200",
+      "product_code": "00.20102.102.02.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-02-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-02-302",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.02.302",
+      "product_code": "00.20102.102.02.302",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-02-302",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-03-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.03.200",
+      "product_code": "00.20102.102.03.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-03-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-03-303",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.03.303",
+      "product_code": "00.20102.102.03.303",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-03-303",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-07-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.07.200",
+      "product_code": "00.20102.102.07.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-07-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20102-102-07-307",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Date",
+      "reference": "00.20102.102.07.307",
+      "product_code": "00.20102.102.07.307",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-date-00-20102-102-07-307",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20103-150-06-200",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Tourbillon",
+      "reference": "00.20103.150.06.200",
+      "product_code": "00.20103.150.06.200",
+      "metal": "Steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-tourbillon-00-20103-150-06-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20105-103-01-301",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Skeleton",
+      "reference": "00.20105.103.01.301",
+      "product_code": "00.20105.103.01.301",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-skeleton-00-20105-103-01-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20105-103-03-303",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Skeleton",
+      "reference": "00.20105.103.03.303",
+      "product_code": "00.20105.103.03.303",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-skeleton-00-20105-103-03-303",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20106-105-02-302",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Skeleton",
+      "reference": "00.20106.105.02.302",
+      "product_code": "00.20106.105.02.302",
+      "metal": "Steel & Black DLC",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-skeleton-00-20106-105-02-302",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20106-105-03-303",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Skeleton",
+      "reference": "00.20106.105.03.303",
+      "product_code": "00.20106.105.03.303",
+      "metal": "Steel & Black DLC",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-skeleton-00-20106-105-03-303",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20106-105-04-301",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Skeleton",
+      "reference": "00.20106.105.04.301",
+      "product_code": "00.20106.105.04.301",
+      "metal": "Steel & Black DLC",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-skeleton-00-20106-105-04-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20106-105-06-301",
+      "maker": "Favre Leuba",
+      "collection": "Chief",
+      "model": "Chief Skeleton",
+      "reference": "00.20106.105.06.301",
+      "product_code": "00.20106.105.06.301",
+      "metal": "Steel & Black DLC",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/chief-skeleton-00-20106-105-06-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20212-112-01-101",
+      "maker": "Favre Leuba",
+      "collection": "Sea Sky",
+      "model": "Sea Sky Revival",
+      "reference": "00.20212.112.01.101",
+      "product_code": "00.20212.112.01.101",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/sea-sky-revival-00-20212-112-01-101",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20212-112-02-102",
+      "maker": "Favre Leuba",
+      "collection": "Sea Sky",
+      "model": "Sea Sky Revival",
+      "reference": "00.20212.112.02.102",
+      "product_code": "00.20212.112.02.102",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/sea-sky-revival-00-00-20212-112-02-102",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20212-112-03-101",
+      "maker": "Favre Leuba",
+      "collection": "Sea Sky",
+      "model": "Sea Sky Revival",
+      "reference": "00.20212.112.03.101",
+      "product_code": "00.20212.112.03.101",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/sea-sky-revival-00-20212-112-03-101",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20212-112-05-105",
+      "maker": "Favre Leuba",
+      "collection": "Sea Sky",
+      "model": "Sea Sky Revival",
+      "reference": "00.20212.112.05.105",
+      "product_code": "00.20212.112.05.105",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/sea-sky-revival-00-20212-112-05-105",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20307-100-06-200",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Revival",
+      "reference": "00.20307.100.06.200",
+      "product_code": "00.20307.100.06.200",
+      "metal": "Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-revival-00-20307-100-06-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-02-200",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.02.200",
+      "product_code": "00.20308.101.02.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-02-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-02-302",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.02.302",
+      "product_code": "00.20308.101.02.302",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-02-302",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-03-200",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.03.200",
+      "product_code": "00.20308.101.03.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-03-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-03-303",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.03.303",
+      "product_code": "00.20308.101.03.303",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-03-303",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-06-200",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.06.200",
+      "product_code": "00.20308.101.06.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-06-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-06-301",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.06.301",
+      "product_code": "00.20308.101.06.301",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-06-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-51-200",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.51.200",
+      "product_code": "00.20308.101.51.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-51-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-51-303",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.51.303",
+      "product_code": "00.20308.101.51.303",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-51-303",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-52-200",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.52.200",
+      "product_code": "00.20308.101.52.200",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-52-200",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "favre-leuba-00-20308-101-52-301",
+      "maker": "Favre Leuba",
+      "collection": "Deep Raider",
+      "model": "Deep Raider Renaissance",
+      "reference": "00.20308.101.52.301",
+      "product_code": "00.20308.101.52.301",
+      "metal": "Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "favre-leuba_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.favreleuba.com/deep-raider-renaissance-00-20308-101-52-301",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
