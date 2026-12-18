@@ -77,6 +77,8 @@ const takedownSource = '_data/photo_takedown.json';
 const publicPhotos = 'watch-search/data/photos.json';
 const photoUiPaths = new Set([
   '_data/photo_manifest.json', takedownSource, '_data/market/editorial.json',
+  // Exact watch photo matching: photo code, photo data, strap-finder image map, app cache version and its guard.
+  'watch-search/photos.js', publicPhotos, '_data/watch_images.json', 'app/sw.js', '_tools/tests/exact-photo-matching.test.cjs',
   '_data/market/retail.json', '_includes/market-watch-photo.html', '_includes/market-watch-silhouette.html',
   '_includes/collector-metrics.html', '_includes/vault-newsletter.html', 'assets/js/collector-events.js',
   '_tools/build-model-photos.py', '_tools/tests/photos.test.cjs', '_tools/tests/photos-browser.py',
