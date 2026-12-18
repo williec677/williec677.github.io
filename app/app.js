@@ -1,7 +1,7 @@
 import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { button, itemOf, make } from '../watch-search/collection-actions.js';
-import { clearPhotoAfterIdentityEdit, loadPhotos, matchWatch, photoFor, watchPhoto } from '../watch-search/photos.js';
+import { clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } from '../watch-search/photos.js';
 import { display, referenceKey } from '../watch-search/lookup.js';
 import { openPhotoStore, preparePhoto } from '../assets/js/vault-photos.js';
 import { openExtras } from '../assets/js/vault-wear-log.js';
@@ -218,7 +218,6 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
       const creditLine = make('p', undefined, 'photo-credit');
       const link = make('a', 'Image: ' + photo.credit + (photo.kind === 'open_license' ? ', ' + photo.license : ''));
       link.href = '/photo-credits/#' + photo.matched;
-      if (photo.level === 'family') creditLine.append('Photo shows the ' + photo.brand + ' ' + photo.family + ' family. ');
       creditLine.append(link);
       const img = figure.querySelector('img');
       img.addEventListener('load', () => {
@@ -560,8 +559,7 @@ valueForm.addEventListener('submit', event => {
       estimateDate: valuation === watch.estimate ? watch.vault?.estimateDate : valuation == null ? '' : today()
     }, watch);
     clearPhotoAfterIdentityEdit(updated, watch);
-    // The store merges patches. Explicitly clear catalogue fields removed by the identity edit.
-    return db.update({ photo_id: undefined, matched_by: undefined, collection: undefined, specs: undefined, ...updated }, revision);
+    return db.update(updated, revision);
   });
 });
 deleteForm.addEventListener('submit', event => {
@@ -729,6 +727,7 @@ function renderSpecs(root, record, watch = {}) {
   const specs = watch.specs ?? {};
   const fields = {
     Collection: record?.collection ?? watch.collection,
+    'Maker code': record?.product_code,
     'Case size': record?.case_size_mm ? record.case_size_mm + ' mm' : specs.size,
     Dial: display(record?.dial) || specs.dial,
     Bezel: display(record?.bezel) || specs.bezel,
@@ -1211,11 +1210,7 @@ function renderDetail(root, { watch, cents, label }) {
   if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
   values.append(make('h2', 'Value'), list, shoppingLink(watch));
   const info = make('section', undefined, 'surface detail-section');
-  const match = matchWatch(watch, catalogue);
-  const reference = referenceKey(watch.reference);
-  const exact = match && (match.id === watch.catalogue_id ||
-    reference && [match.reference, match.product_code].some(value => referenceKey(value) === reference));
-  renderSpecs(info, exact ? match : undefined, watch);
+  renderSpecs(info, exactRecord(watch, catalogue), watch);
   const ownership = make('dl', undefined, 'facts');
   const { binders, assign } = binderData();
   addFacts(ownership, {

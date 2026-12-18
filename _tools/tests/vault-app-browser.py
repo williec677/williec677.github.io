@@ -554,8 +554,9 @@ def update_flow(browser, origin, source):
     page.get_by_role('button', name='Add', exact=True).click()
     page.get_by_role('button', name='Add a watch manually').click()
     page.locator('#add-form').get_by_label('Model', exact=True).fill('Unfinished entry')
-    version = re.search(r"const VERSION = '([^']+)';", source)[1]
-    StaticBuild.updated_worker = source.replace(f"const VERSION = '{version}';", "const VERSION = 'test';").encode()
+    version = int(re.search(r"const VERSION = (\d+);", source)[1])
+    next_version = version + 1
+    StaticBuild.updated_worker = source.replace(f"const VERSION = {version};", f"const VERSION = {next_version};").encode()
     page.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
     reload = page.get_by_role('button', name='Reload', exact=True)
     expect(reload).to_be_visible()
@@ -571,7 +572,7 @@ def update_flow(browser, origin, source):
     with page.expect_navigation():
         reload.click()
     expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
-    assert page.evaluate("caches.keys().then(keys => keys.includes('mrtictoctalk-vault-app-shell-test')"
+    assert page.evaluate(f"caches.keys().then(keys => keys.includes('mrtictoctalk-vault-app-shell-{next_version}')"
                          f" && !keys.includes('mrtictoctalk-vault-app-shell-{version}'))")
     context.close()
 
