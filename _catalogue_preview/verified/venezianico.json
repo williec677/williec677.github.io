@@ -1,0 +1,3467 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Venezianico",
+  "records": [
+    {
+      "id": "venezianico-1121501",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121501",
+      "product_code": "1121501",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121501",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121501c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121501C",
+      "product_code": "1121501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121502",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121502",
+      "product_code": "1121502",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121502",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121502c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121502C",
+      "product_code": "1121502C",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121503",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121503",
+      "product_code": "1121503",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121503",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121503c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121503C",
+      "product_code": "1121503C",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121504",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121504",
+      "product_code": "1121504",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121504",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121504c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121504C",
+      "product_code": "1121504C",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121506c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121506C",
+      "product_code": "1121506C",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121506c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121507c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36",
+      "reference": "1121507C",
+      "product_code": "1121507C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121507c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121510",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Ultrablack 36",
+      "reference": "1121510",
+      "product_code": "1121510",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-ultrablack-1121510",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121511",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36 Laguna",
+      "reference": "1121511",
+      "product_code": "1121511",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-laguna-1121511",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121512",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36 Porpora",
+      "reference": "1121512",
+      "product_code": "1121512",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-porpora-1121512",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121513",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36 Salicornia",
+      "reference": "1121513",
+      "product_code": "1121513",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-salicornia-1121513",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121520c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36 Diamond",
+      "reference": "1121520C",
+      "product_code": "1121520C",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-1121520c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121521c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 36 Diamond",
+      "reference": "1121521C",
+      "product_code": "1121521C",
+      "metal": "Stainless Steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-36-diamond-1121521c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1121550",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Avventurina 36",
+      "reference": "1121550",
+      "product_code": "1121550",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-avventurina-1121550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221501",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221501",
+      "product_code": "1221501",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221501",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221501c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221501C",
+      "product_code": "1221501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221502",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221502",
+      "product_code": "1221502",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221502",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221502c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221502C",
+      "product_code": "1221502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221503",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221503",
+      "product_code": "1221503",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221503",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221503c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221503C",
+      "product_code": "1221503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221504",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221504",
+      "product_code": "1221504",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221504",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221504c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221504C",
+      "product_code": "1221504C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221505",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221505",
+      "product_code": "1221505",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221505",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221505c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221505C",
+      "product_code": "1221505C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221505c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221507",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221507",
+      "product_code": "1221507",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221507",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221507c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore 40",
+      "reference": "1221507C",
+      "product_code": "1221507C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-40-1221507c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221510",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Ultrablack 40",
+      "reference": "1221510",
+      "product_code": "1221510",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-ultrablack-1221510c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221520",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Historia Temporis",
+      "reference": "1221520",
+      "product_code": "1221520",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-historia-temporis-1221520",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221550",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Avventurina 40",
+      "reference": "1221550",
+      "product_code": "1221550",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-avventurina-1221550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221555",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Bronzo",
+      "reference": "1221555",
+      "product_code": "1221555",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-bronzo-1221555",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221570",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Enigma",
+      "reference": "1221570",
+      "product_code": "1221570",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-enigma-1221570",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221571",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Enigma",
+      "reference": "1221571",
+      "product_code": "1221571",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-enigma-1221571",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221572",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Enigma",
+      "reference": "1221572",
+      "product_code": "1221572",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-enigma-1221572",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221573",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Enigma",
+      "reference": "1221573",
+      "product_code": "1221573",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-enigma-1221573",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1221575",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Bellanotte",
+      "reference": "1221575",
+      "product_code": "1221575",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-bellanotte-1221575",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321501",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321501",
+      "product_code": "1321501",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321501",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321501c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321501C",
+      "product_code": "1321501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321502",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321502",
+      "product_code": "1321502",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321502",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321502c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321502C",
+      "product_code": "1321502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321503",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321503",
+      "product_code": "1321503",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321503",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321503c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321503C",
+      "product_code": "1321503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321504",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321504",
+      "product_code": "1321504",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321504",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321504c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321504C",
+      "product_code": "1321504C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321505",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321505",
+      "product_code": "1321505",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321505",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1321505c",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Riserva di Carica",
+      "reference": "1321505C",
+      "product_code": "1321505C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-riserva-di-carica-1321505c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-1521500",
+      "maker": "Venezianico",
+      "collection": "Redentore",
+      "model": "Redentore Levius",
+      "reference": "1521500",
+      "product_code": "1521500",
+      "metal": "Titanium Grade 5",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/redentore-levius-1521500",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121501c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 39",
+      "reference": "3121501C",
+      "product_code": "3121501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-39-3121501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121502c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 39",
+      "reference": "3121502C",
+      "product_code": "3121502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-39-3121502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121503c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 39",
+      "reference": "3121503C",
+      "product_code": "3121503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-39-3121503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121504c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 39",
+      "reference": "3121504C",
+      "product_code": "3121504C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-39-3121504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121505c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 39",
+      "reference": "3121505C",
+      "product_code": "3121505C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-39-3121505c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121540c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tungsteno 39",
+      "reference": "3121540C",
+      "product_code": "3121540C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tungsteno-3121540c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121541c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tungsteno 39",
+      "reference": "3121541C",
+      "product_code": "3121541C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tungsteno-3121541c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121550c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Avventurina Nera",
+      "reference": "3121550C",
+      "product_code": "3121550C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-avventurina-nera-3121550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121551",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Avventurina 39",
+      "reference": "3121551",
+      "product_code": "3121551",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-avventurina-39-3121551",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121555",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Bronzo 39",
+      "reference": "3121555",
+      "product_code": "3121555",
+      "metal": "QAl9-4 Bronze",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-bronzo-39-3121555",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121556",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Bronzo 39",
+      "reference": "3121556",
+      "product_code": "3121556",
+      "metal": "QAl9-4 Bronze",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-bronzo-39-3121556",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3121590s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Aureo 39",
+      "reference": "3121590S",
+      "product_code": "3121590S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-aureo-39-3121590s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321501",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321501",
+      "product_code": "3321501",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321501",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321501c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321501C",
+      "product_code": "3321501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321502",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321502",
+      "product_code": "3321502",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321502",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321502c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321502C",
+      "product_code": "3321502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321503",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321503",
+      "product_code": "3321503",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321503",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321503c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321503C",
+      "product_code": "3321503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321504c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321504C",
+      "product_code": "3321504C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321505",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321505",
+      "product_code": "3321505",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321505",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321506",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321506",
+      "product_code": "3321506",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321506",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321508c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321508C",
+      "product_code": "3321508C",
+      "metal": "316L Stainless Steel, IP Gold 3N",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321508c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321511c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321511C",
+      "product_code": "3321511C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321511c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321512c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321512C",
+      "product_code": "3321512C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321512c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321513c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321513C",
+      "product_code": "3321513C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321513c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321514c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321514C",
+      "product_code": "3321514C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321514c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3321515c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide 42",
+      "reference": "3321515C",
+      "product_code": "3321515C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-42-3321515c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521501c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT",
+      "reference": "3521501C",
+      "product_code": "3521501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521502c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT",
+      "reference": "3521502C",
+      "product_code": "3521502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521503c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT",
+      "reference": "3521503C",
+      "product_code": "3521503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521504c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT",
+      "reference": "3521504C",
+      "product_code": "3521504C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521505c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT \"Cielo\"",
+      "reference": "3521505C",
+      "product_code": "3521505C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521505c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521506c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT \"Rosa\"",
+      "reference": "3521506C",
+      "product_code": "3521506C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521506c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521510c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT Grand Tour",
+      "reference": "3521510C",
+      "product_code": "3521510C",
+      "metal": "316L Stainless Steel, with 5N Rose Gold IP treatment",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-3521510",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521511s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT 39",
+      "reference": "3521511S",
+      "product_code": "3521511S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-39-3521511s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3521512s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT 39",
+      "reference": "3521512S",
+      "product_code": "3521512S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-39-3521512s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921501",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921501",
+      "product_code": "3921501",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921501",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921502",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921502",
+      "product_code": "3921502",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921502",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921503",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921503",
+      "product_code": "3921503",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921503",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921503c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921503C",
+      "product_code": "3921503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921504c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921504C",
+      "product_code": "3921504C",
+      "metal": "316L Stainless Steel, PVD Gunmetal",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921504c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921506",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921506",
+      "product_code": "3921506",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921506",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921507",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921507",
+      "product_code": "3921507",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921507",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921508",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921508",
+      "product_code": "3921508",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921508",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921508c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921508C",
+      "product_code": "3921508C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921508c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921509",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921509",
+      "product_code": "3921509",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921509",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921509c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultraleggero 42",
+      "reference": "3921509C",
+      "product_code": "3921509C",
+      "metal": "316L Stainless Steel, Gunmetal treatment",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultraleggero-42-3921509c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921510",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ultrablack",
+      "reference": "3921510",
+      "product_code": "3921510",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ultrablack-3921510",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921520",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Acquaforte",
+      "reference": "3921520",
+      "product_code": "3921520",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-acquaforte-3921520",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921540c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tungsteno 42",
+      "reference": "3921540C",
+      "product_code": "3921540C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tungsteno-42-3921540c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-3921541c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tungsteno 42",
+      "reference": "3921541C",
+      "product_code": "3921541C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tungsteno-42-3921541c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4221501c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica",
+      "reference": "4221501C",
+      "product_code": "4221501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4221501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4221502c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica",
+      "reference": "4221502C",
+      "product_code": "4221502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4221502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4221503c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica \"Vintage\"",
+      "reference": "4221503C",
+      "product_code": "4221503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4221503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521500s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT Ceratung™",
+      "reference": "4521500S",
+      "product_code": "4521500S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-ceratung-4521500s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521501c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tungsteno 42",
+      "reference": "4521501C",
+      "product_code": "4521501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tungsteno-4521501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521502c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tungsteno 42",
+      "reference": "4521502C",
+      "product_code": "4521502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tungsteno-4521502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521530",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica",
+      "reference": "4521530",
+      "product_code": "4521530",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4521530",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521530c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica",
+      "reference": "4521530C",
+      "product_code": "4521530C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4521530c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521531",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica",
+      "reference": "4521531",
+      "product_code": "4521531",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4521531",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521531c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ceramica",
+      "reference": "4521531C",
+      "product_code": "4521531C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ceramica-4521531c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521540",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Madreperla",
+      "reference": "4521540",
+      "product_code": "4521540",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-madreperla-4521540",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521543s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Tigris",
+      "reference": "4521543S",
+      "product_code": "4521543S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-tigris-4521543s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521544s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Malachite",
+      "reference": "4521544S",
+      "product_code": "4521544S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-malachite-4521544s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521545",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Ametista",
+      "reference": "4521545",
+      "product_code": "4521545",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-ametista-4521545",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521546",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Corallo",
+      "reference": "4521546",
+      "product_code": "4521546",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-corallo-4521546",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521547",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Turchese",
+      "reference": "4521547",
+      "product_code": "4521547",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-turchese-4521547",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521548",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Lapislazzuli",
+      "reference": "4521548",
+      "product_code": "4521548",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-lapislazzuli-4521548",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521549",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Verdigris",
+      "reference": "4521549",
+      "product_code": "4521549",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-verdigris-4521549",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521550",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Avventurina 42",
+      "reference": "4521550",
+      "product_code": "4521550",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-avventurina-4521550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521555",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Bronzo",
+      "reference": "4521555",
+      "product_code": "4521555",
+      "metal": "Bronze",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-bronzo-4521555",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521558",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Titanio",
+      "reference": "4521558",
+      "product_code": "4521558",
+      "metal": "Titanium",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-titanio-4521558",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521560",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Carbonio",
+      "reference": "4521560",
+      "product_code": "4521560",
+      "metal": "316L Stainless Steel, PVD Gunmetal",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-carbonio-4521560",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521565",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Damasco",
+      "reference": "4521565",
+      "product_code": "4521565",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-damasco-4521565",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4521590s",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide Aureo 42",
+      "reference": "4521590S",
+      "product_code": "4521590S",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-aureo-4521590s",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-4821501c",
+      "maker": "Venezianico",
+      "collection": "Nereide",
+      "model": "Nereide GMT Ceratung™",
+      "reference": "4821501C",
+      "product_code": "4821501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/nereide-gmt-ceratung",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121501c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale 37",
+      "reference": "6121501C",
+      "product_code": "6121501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-37-6121501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121502c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale 37",
+      "reference": "6121502C",
+      "product_code": "6121502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-37-6121502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121503c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale 37",
+      "reference": "6121503C",
+      "product_code": "6121503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-37-6121503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121511c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Moissanite",
+      "reference": "6121511C",
+      "product_code": "6121511C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-moissanite-6121511c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121512c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Moissanite",
+      "reference": "6121512C",
+      "product_code": "6121512C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-moissanite-6121512c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121513c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Moissanite",
+      "reference": "6121513C",
+      "product_code": "6121513C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-moissanite-6121513c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6121514c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Moissanite",
+      "reference": "6121514C",
+      "product_code": "6121514C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-moissanite-6121514c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221501c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale 40",
+      "reference": "6221501C",
+      "product_code": "6221501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-40-6221501c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221502c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale 40",
+      "reference": "6221502C",
+      "product_code": "6221502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-40-6221502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221503c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale 40",
+      "reference": "6221503C",
+      "product_code": "6221503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-40-6221503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221510",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Ultrablack",
+      "reference": "6221510",
+      "product_code": "6221510",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-ultrablack-40-6221510",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221520c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Bizantino",
+      "reference": "6221520C",
+      "product_code": "6221520C",
+      "metal": "316L Stainless Steel, engraved",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-bizantino-6221520",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221550",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Avventurina",
+      "reference": "6221550",
+      "product_code": "6221550",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-avventurina-6221550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221555",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Bronzo",
+      "reference": "6221555",
+      "product_code": "6221555",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-bronzo-6221555",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221556",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Bronzo",
+      "reference": "6221556",
+      "product_code": "6221556",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-bronzo-6221556",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221560c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Meteorite",
+      "reference": "6221560C",
+      "product_code": "6221560C",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-meteorite-6221560c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221580c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Calendario",
+      "reference": "6221580C",
+      "product_code": "6221580C",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-calendario-6221580c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221581c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Calendario",
+      "reference": "6221581C",
+      "product_code": "6221581C",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-calendario-6221581c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-6221590c",
+      "maker": "Venezianico",
+      "collection": "Arsenale",
+      "model": "Arsenale Platino",
+      "reference": "6221590C",
+      "product_code": "6221590C",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/arsenale-platino-6221590c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221501c",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 40",
+      "reference": "8221501C",
+      "product_code": "8221501C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-40-8221501c-blue",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221502c",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 40",
+      "reference": "8221502C",
+      "product_code": "8221502C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-40-8221502c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221503c",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 40",
+      "reference": "8221503C",
+      "product_code": "8221503C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-40-8221503c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221510",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 42",
+      "reference": "8221510",
+      "product_code": "8221510",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-42-8221510",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221510c",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 42",
+      "reference": "8221510C",
+      "product_code": "8221510C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-42-8221510c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221511",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 42",
+      "reference": "8221511",
+      "product_code": "8221511",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-42-8221511",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "venezianico-8221511c",
+      "maker": "Venezianico",
+      "collection": "Bucintoro",
+      "model": "Bucintoro 42",
+      "reference": "8221511C",
+      "product_code": "8221511C",
+      "metal": "316L Stainless Steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "venezianico_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.venezianico.com/products/bucintoro-42-8221511c",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
