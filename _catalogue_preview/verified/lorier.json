@@ -1,0 +1,99 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Lorier",
+  "records": [
+    {
+      "id": "lorier-278081",
+      "maker": "Lorier",
+      "collection": "Astra",
+      "model": "Astra",
+      "reference": "278081",
+      "product_code": "278081",
+      "metal": "316L marine-grade stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "lorier_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.lorierwatches.com/products/watch-astra-white-nodate-bracelet-278081",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "lorier-325080",
+      "maker": "Lorier",
+      "collection": "Falcon",
+      "model": "Falcon",
+      "reference": "325080",
+      "product_code": "325080",
+      "metal": "316L marine-grade stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "lorier_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.lorierwatches.com/products/watch-falcon-black-nodate-bracelet-325080",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "lorier-737080",
+      "maker": "Lorier",
+      "collection": "Neptune",
+      "model": "Neptune",
+      "reference": "737080",
+      "product_code": "737080",
+      "metal": "316L marine-grade stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "lorier_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.lorierwatches.com/products/watch-neptune-black-nodate-bracelet-737080",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "lorier-897080",
+      "maker": "Lorier",
+      "collection": "Hyperion",
+      "model": "Hyperion",
+      "reference": "897080",
+      "product_code": "897080",
+      "metal": "316L marine-grade stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "lorier_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.lorierwatches.com/products/watch-hyperion-black-date-bracelet-897080",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
