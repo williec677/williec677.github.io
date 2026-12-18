@@ -235,10 +235,13 @@ test('a partial dotted reference such as Omega "310.20" still matches by referen
   assert.ok(dotted.length, 'catalogue has dotted references');
   const prefixesSeen = new Set(dotted.map(record => record.reference.slice(0, 6)));
   for (const prefix of prefixesSeen) {
-    const own = records.filter(record => (record.reference ?? '').startsWith(prefix + '.')).map(record => record.id);
-    for (const query of [prefix, `Omega ${prefix}`]) {
+    const matching = records.filter(record => (record.reference ?? '').startsWith(prefix + '.'));
+    const own = matching.map(record => record.id);
+    // Other makers (Doxa) also use dotted references, so the maker-scoped query only promises that maker's records.
+    const ownOmega = matching.filter(record => record.maker === 'Omega').map(record => record.id);
+    for (const [query, wanted] of [[prefix, own], [`Omega ${prefix}`, ownOmega]]) {
       const got = ids(await run(query));
-      assert.ok(own.every(id => got.includes(id)), `${query} finds every reference starting ${prefix}`);
+      assert.ok(wanted.every(id => got.includes(id)), `${query} finds every reference starting ${prefix}`);
     }
   }
   for (const record of records.filter(record => /\d\.\d/.test(record.reference ?? ''))) {
