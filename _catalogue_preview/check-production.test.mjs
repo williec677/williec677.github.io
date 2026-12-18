@@ -111,6 +111,50 @@ test('a catalogue change may regenerate /watch-search/ from the verified source'
   }, { catalogue: true });
 });
 
+test('production validates each Strap Finder photo against the built manifest and one verified configuration', async () => {
+  const record = outputsFor(RECORDS)[1].object.find(row => row.reference === '124060');
+  const { maker, collection, model, reference, product_code, metal, dial, bezel, bracelet } = record;
+  const watch = { maker, collection, model, reference, product_code, metal, dial, bezel, bracelet };
+  const photo = {
+    watch, file: '/assets/img/models/rolex/submariner.webp', thumb: '/assets/img/models/rolex/submariner-thumb.webp',
+    width: 640, height: 640, status: 'ok', kind: 'brand_cleared', checked_on: '2026-12-14',
+    alt: 'Steel Rolex Submariner', credit: 'Rolex', author: 'Rolex', license: 'Approved use',
+    license_url: 'https://www.rolex.com/legal-notice', source_url: record.source_url
+  };
+  const manifest = { format: 'mrtictoctalk.watch-photos', version: 2, photos: { submariner: photo }, takedown: [] };
+  const id = 'rolex-submariner-124060';
+  const listing = { id, brand: maker, model: model + ' 41', case: '41mm', stock: 'Oyster bracelet', refs: [reference] };
+  const image = { watch, image: photo.file, image_alt: photo.alt, image_credit: photo.credit };
+  const fixture = ({ listings = [listing], images = { [id]: image }, includeFile = true, includeManifest = true } = {}) => ({
+    head: async (repo, write) => {
+      await write(repo, '_tools/build-browse-pages.mjs', '// directory generation\n');
+      await write(repo, '_data/photo_takedown.json', []);
+      await write(repo, '_data/photo_manifest.json', [{ id: 'submariner', maker, watch }]);
+      await write(repo, '_data/straps.json', listings);
+      await write(repo, '_data/watch_images.json', images);
+      if (includeManifest) await write(repo, 'watch-search/data/photos.json', manifest);
+    },
+    site: async (site, write) => {
+      if (includeManifest) await write(site, 'watch-search/data/photos.json', manifest);
+      if (includeFile) await write(site, photo.file.slice(1), 'WebP fixture');
+      await write(site, photo.thumb.slice(1), 'Thumbnail fixture');
+    }
+  });
+  await passes(fixture(), { catalogue: false });
+  await fails(fixture({ includeManifest: false }), /require the verified photo manifest/);
+  await fails(fixture({ includeFile: false }), /ENOENT.*submariner\.webp/);
+  await fails(fixture({ listings: [{ ...listing, refs: [reference, '126610'] }] }), /exactly one reference/);
+  await fails(fixture({ listings: [{ ...listing, model: 'Sea-Dweller 41' }] }), /mismatched model/);
+  await fails(fixture({ listings: [{ ...listing, stock: 'Jubilee bracelet' }] }), /mismatched stock bracelet/);
+  for (const field of ['model', 'product_code', 'metal', 'dial', 'bezel', 'bracelet']) {
+    await fails(fixture({ images: { [id]: { ...image, watch: { ...watch, [field]: 'Different' } } } }),
+      /mismatched catalogue identity/);
+  }
+  await fails(fixture({ images: { [id]: { ...image, image: '/assets/img/models/rolex/family.webp' } } }), /verified image file/);
+  await fails(fixture({ listings: [listing, { ...listing, id: 'second-listing' }], images: { [id]: image, 'second-listing': image } }),
+    /reuses a Strap Finder photo/);
+});
+
 test('unrelated pull requests are not limited: a news post, a page edit, the nav, a new page and a sitemap entry all pass', async () => {
   await passes({
     head: async (repo, write) => { await write(repo, '_posts/2026-12-04-news.md', 'News\n'); await write(repo, 'about.md', 'Changed\n'); await write(repo, '_includes/primary-nav.html', 'x\n'); },

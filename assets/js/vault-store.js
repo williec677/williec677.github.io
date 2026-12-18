@@ -8,10 +8,14 @@
   const storageFailure = 'Browser storage is unavailable or full. Your changes were not saved.';
   const conflict = 'The collection changed in another tab. Refresh the collection before trying again.';
   const specificationKeys = ['dial', 'bezel', 'bracelet', 'size', 'metal'];
-  const photoKeys = ['photo_id', 'matched_by', 'collection', 'specs'];
+  const identityFields = Object.freeze({
+    maker: 120, product_code: 120, metal: 300, case_material: 300, material: 300,
+    dial: 300, dial_color: 300, bezel: 300, bracelet: 300, strap: 300
+  });
+  const photoKeys = ['photo_id', 'matched_by', 'collection', 'specs', ...Object.keys(identityFields)];
   const watchKeys = ['id', 'brand', 'model', 'reference', 'purchaseDate', 'purchase', 'valuation',
     'estimateDate', 'condition', 'boxPapers', 'warrantyDate', 'lastService', 'nextService',
-    'notes', 'services', 'legacyName', 'legacyExpenses', ...photoKeys];
+    'notes', 'services', 'legacyName', 'legacyExpenses', 'catalogue_id', ...photoKeys];
 
   function object(value, keys) {
     if (value === null || typeof value !== 'object' || Array.isArray(value) ||
@@ -63,6 +67,9 @@
 
   function photoFields(value) {
     const result = {};
+    for (const [field, limit] of Object.entries(identityFields)) {
+      if (value[field] != null) result[field] = text(value[field], field, limit);
+    }
     if (value.photo_id != null) {
       if (typeof value.photo_id !== 'string' || !/^[a-z0-9-]{1,128}$/.test(value.photo_id)) throw Error(invalidBackup);
       result.photo_id = value.photo_id;
@@ -98,7 +105,8 @@
       warrantyDate: date(value.warrantyDate, 'warranty expiration'), lastService: date(value.lastService, 'last service date'),
       nextService: date(value.nextService, 'next service date'), notes: text(value.notes, 'notes', 5000, true),
       services: (value.services || []).map(service), legacyName,
-      legacyExpenses: cents(value.legacyExpenses, 'earlier expenses') ?? 0, ...photoFields(value)
+      legacyExpenses: cents(value.legacyExpenses, 'earlier expenses') ?? 0, ...photoFields(value),
+      ...(value.catalogue_id == null ? {} : { catalogue_id: text(value.catalogue_id, 'catalogue ID', 200) })
     };
   }
 
@@ -298,7 +306,7 @@
     };
   }
 
-  const api = Object.freeze({open, parseBackup, toJSON, toCSV, maxImportBytes, locked, record, photoFields});
+  const api = Object.freeze({open, parseBackup, toJSON, toCSV, maxImportBytes, locked, record, photoFields, photoKeys});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalThis.VaultStore = api;
 })();
