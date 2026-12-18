@@ -17,7 +17,7 @@ test('the generated watch directory is current and stays within both byte budget
     for (const [path, html] of actual) assert.equal(committed.get(path), html, path + ' is stale');
     measure(committed);
     assert.throws(() => measure(new Map([['too-large.html', 'A'.repeat(16000)]])), /page budget/);
-    const tooManyPages = new Map(Array.from({ length: 5000 }, (_, n) => [n + "/index.html", "a".repeat(6000)]));
+    const tooManyPages = new Map(Array.from({ length: 7000 }, (_, n) => [n + "/index.html", "a".repeat(6000)]));
     assert.throws(() => measure(tooManyPages), /total budget/);
   } finally {
     await fs.rm(destination, { recursive: true, force: true });
@@ -34,6 +34,10 @@ test('every brand, family and reference has its own slug, title, description and
   const expectedModelRows = new Map();
   for (const { name, files } of brands) {
     routes.add(brandPath(name));
+    // Brand pages with many model families are paginated at /watches/<brand>/page/N/.
+    for (let n = 2; pages.has(brandPath(name).slice('/watches/'.length) + 'page/' + n + '/index.html'); n++) {
+      routes.add(brandPath(name) + 'page/' + n + '/');
+    }
     const records = (await Promise.all(files.map(file => json(file)))).flat();
     for (const record of records) {
       const family = familyPath(name, record.collection);
