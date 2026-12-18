@@ -1,6 +1,6 @@
 import { has, longDate, openCollection, ownsKey } from './collection-store.js';
 import { display, titleOf } from './lookup.js';
-import { loadPhotos, photoFor, watchPhoto } from './photos.js';
+import { catalogueSpecs, loadPhotos, photoFor, watchPhoto } from './photos.js';
 
 export const make = (tag, text, className) => {
   const element = document.createElement(tag);
@@ -36,14 +36,10 @@ export function setCount(state) {
 
 export function itemOf(record, photos) {
   const photo = photoFor(record, photos);
-  const specs = Object.fromEntries(Object.entries({
-    dial: record.dial, bezel: record.bezel, bracelet: record.bracelet,
-    size: record.case_size_mm ? record.case_size_mm + ' mm' : '', metal: record.metal
-  }).filter(([, value]) => value).map(([key, value]) => [key, display(value)]));
   return {
     ...(record.id ? { catalogue_id: record.id, source: 'catalogue' } : { source: 'manual' }),
     brand: record.maker, model: record.model || record.collection, reference: record.reference,
-    era: record.id ? 'modern' : 'unknown', collection: record.collection, specs, matched_by: 'catalogue',
+    era: record.id ? 'modern' : 'unknown', collection: record.collection, specs: catalogueSpecs(record), matched_by: 'catalogue',
     ...(photo.matched ? { photo_id: photo.matched } : {})
   };
 }
