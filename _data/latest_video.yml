@@ -1,8 +1,8 @@
-# Latest long YouTube video (Shorts excluded). Shown in the "Latest long video" spot on /links/.
-# Updated automatically by .github/workflows/latest-video.yml from the channel's public RSS feed.
-# Do not edit by hand unless the automation is paused.
+# Latest long YouTube video (Shorts excluded). Shown in the "Latest long video" spots on the homepage and /links/.
+# Updated by _tools/run_latest_video_update.sh from the channel's public RSS feed.
+# The url and thumbnail are rebuilt from the id.
 id: mpI9U1YDYE0
-title: "The Titanium Rolex That Costs Less Than a Steel Daytona (12 Rolex Ranked)"
-url: "https://www.youtube.com/watch?v=mpI9U1YDYE0"
-thumbnail: "https://i.ytimg.com/vi/mpI9U1YDYE0/hqdefault.jpg"
-published: "2026-12-17T22:00:12+00:00"
+title: The Titanium Rolex That Costs Less Than a Steel Daytona (12 Rolex Ranked)
+url: https://www.youtube.com/watch?v=mpI9U1YDYE0
+thumbnail: https://i.ytimg.com/vi/mpI9U1YDYE0/hqdefault.jpg
+published: '2026-12-17T22:00:12+00:00'

@@ -92,7 +92,7 @@ body_class: links
     <a class="links-btn" href="{{ '/' | relative_url }}">MrTicTocTalk Journal</a>
     {%- assign lv = site.data.latest_video -%}
     <a class="links-btn links-btn-feature links-btn-video" href="{{ lv.url }}" rel="noopener" target="_blank">
-      <img class="links-video-thumb" src="{{ lv.thumbnail }}" alt="{{ lv.title | escape }}" width="480" height="360" loading="lazy" decoding="async">
+      <img class="links-video-thumb" src="{{ lv.thumbnail }}" alt="" width="480" height="360" loading="lazy" decoding="async">
       <span class="links-video-text">
         <span class="links-kicker">Latest long video</span>
         <span class="links-title">{{ lv.title | escape }}</span>
