@@ -1,0 +1,3131 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "MeisterSinger",
+  "records": [
+    {
+      "id": "meistersinger-am1001g",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - White",
+      "reference": "AM1001G",
+      "product_code": "AM1001G",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am1002p",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - Black with petrol",
+      "reference": "AM1002P",
+      "product_code": "AM1002P",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-black-petrol/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am1002r",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - Black with bordeaux",
+      "reference": "AM1002R",
+      "product_code": "AM1002R",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-black-bordeaux/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am1003",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - Ivory",
+      "reference": "AM1003",
+      "product_code": "AM1003",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am1008",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - Sunburst Blue",
+      "reference": "AM1008",
+      "product_code": "AM1008",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am3301g",
+      "maker": "MeisterSinger",
+      "collection": "№01",
+      "model": "N°01 - White",
+      "reference": "AM3301G",
+      "product_code": "AM3301G",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n01-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am3303",
+      "maker": "MeisterSinger",
+      "collection": "№01",
+      "model": "№01 - Ivory",
+      "reference": "AM3303",
+      "product_code": "AM3303",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n01-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am3308",
+      "maker": "MeisterSinger",
+      "collection": "№01",
+      "model": "№01 - Sunburst Blue",
+      "reference": "AM3308",
+      "product_code": "AM3308",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n01-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am901g",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 - White",
+      "reference": "AM901G",
+      "product_code": "AM901G",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am903",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 - Ivory",
+      "reference": "AM903",
+      "product_code": "AM903",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-am908",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 - Sunburst Blue",
+      "reference": "AM908",
+      "product_code": "AM908",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ar902",
+      "maker": "MeisterSinger",
+      "collection": "Archao",
+      "model": "Archao, Black",
+      "reference": "AR902",
+      "product_code": "AR902",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/archao-schwarz/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ar902bl",
+      "maker": "MeisterSinger",
+      "collection": "Archao",
+      "model": "Archao DLC, Black",
+      "reference": "AR902BL",
+      "product_code": "AR902BL",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/archao-dlc-black/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ar908",
+      "maker": "MeisterSinger",
+      "collection": "Archao",
+      "model": "Archao, Blue",
+      "reference": "AR908",
+      "product_code": "AR908",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/archao-blau/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ar908bl",
+      "maker": "MeisterSinger",
+      "collection": "Archao",
+      "model": "Archao DLC, Blue",
+      "reference": "AR908BL",
+      "product_code": "AR908BL",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/archao-dlc-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ar911",
+      "maker": "MeisterSinger",
+      "collection": "Archao",
+      "model": "Archao DLC, Red",
+      "reference": "AR911",
+      "product_code": "AR911",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/archao-rot/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ar911bl",
+      "maker": "MeisterSinger",
+      "collection": "Archao",
+      "model": "Archao DLC, Red",
+      "reference": "AR911BL",
+      "product_code": "AR911BL",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/archao-dlc-red/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-as902b",
+      "maker": "MeisterSinger",
+      "collection": "Astroscope",
+      "model": "Astroscope - Black/Blue",
+      "reference": "AS902B",
+      "product_code": "AS902B",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/astroscope-black-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-as902or",
+      "maker": "MeisterSinger",
+      "collection": "Astroscope",
+      "model": "Astroscope - Black/Old Radium",
+      "reference": "AS902OR",
+      "product_code": "AS902OR",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/astroscope-black-oldradium/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bho902g",
+      "maker": "MeisterSinger",
+      "collection": "Bell Hora",
+      "model": "Bell Hora - Black with gold",
+      "reference": "BHO902G",
+      "product_code": "BHO902G",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/bell-hora-black-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bho908",
+      "maker": "MeisterSinger",
+      "collection": "Bell Hora",
+      "model": "Bell Hora - Sunburst Blue",
+      "reference": "BHO908",
+      "product_code": "BHO908",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/bell-hora-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bho913",
+      "maker": "MeisterSinger",
+      "collection": "Bell Hora",
+      "model": "Bell Hora - Natural Ivory",
+      "reference": "BHO913",
+      "product_code": "BHO913",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/bell-hora-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bho918g",
+      "maker": "MeisterSinger",
+      "collection": "Bell Hora",
+      "model": "Bell Hora Medium blue/Gold",
+      "reference": "BHO918G",
+      "product_code": "BHO918G",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/bell-hora-medium-blue-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bm1101g",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - 38mm - White",
+      "reference": "BM1101G",
+      "product_code": "BM1101G",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-38mm-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bm1103",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - 38mm - Ivory",
+      "reference": "BM1103",
+      "product_code": "BM1103",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-38mm-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bm1108",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - 38mm - Sunburst Blue",
+      "reference": "BM1108",
+      "product_code": "BM1108",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-38mm-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bm9901g",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 38mm - White",
+      "reference": "BM9901G",
+      "product_code": "BM9901G",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-38mm-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bm9903",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 38mm - Ivory",
+      "reference": "BM9903",
+      "product_code": "BM9903",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-38mm-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-bm9908",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 38mm - Sunburst Blue",
+      "reference": "BM9908",
+      "product_code": "BM9908",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-38mm-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-dm902c",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 - 40mm - Black",
+      "reference": "DM902C",
+      "product_code": "DM902C",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-40mm-black/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-dm903c",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 - 40mm - Ivory",
+      "reference": "DM903C",
+      "product_code": "DM903C",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-40mm-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-bf4h",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Benjamin Franklin Edition",
+      "reference": "ED-BF4H",
+      "product_code": "ED-BF4H",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/benjamin-franklin-edition/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-bho-bruckner",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Anton Bruckner",
+      "reference": "ED-BHO-BRUCKNER",
+      "product_code": "ED-BHO-BRUCKNER",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-anton-bruckner-en/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-c26",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "City Edition",
+      "reference": "ED-C26",
+      "product_code": "ED-C26",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/city-edition/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-earth",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Planet Earth",
+      "reference": "ED-EARTH",
+      "product_code": "ED-EARTH",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-planet-earth/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-goldensixties",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Golden Sixties",
+      "reference": "ED-GOLDENSIXTIES",
+      "product_code": "ED-GOLDENSIXTIES",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-golden-sixties/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ks905bl",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Kaenos",
+      "reference": "ED-KS905BL",
+      "product_code": "ED-KS905BL",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-kaenos/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ksgd-as2025",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "MeisterSinger X Alain Silberstein Edition Kaenos Grand Date",
+      "reference": "ED-KSGD-AS2025",
+      "product_code": "ED-KSGD-AS2025",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-silberstein-kaenos-grand-date/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ksod-as2025",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "MeisterSinger X Alain Silberstein Edition Kaenos Open Date",
+      "reference": "ED-KSOD-AS2025",
+      "product_code": "ED-KSOD-AS2025",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-silberstein-kaenos-open-date/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ksod905bl",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Kaenos Open Date",
+      "reference": "ED-KSOD905BL",
+      "product_code": "ED-KSOD905BL",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-kaenos-open-date/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ml26",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Ozephius",
+      "reference": "ED-ML26",
+      "product_code": "ED-ML26",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-ozephius/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-napoleon",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Napoléon",
+      "reference": "ED-NAPOLEON",
+      "product_code": "ED-NAPOLEON",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-napoleon/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-nes-j-e",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Neo J.E",
+      "reference": "ED-NES-J.E",
+      "product_code": "ED-NES-J.E",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-neo-j-e/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-nes-strauss",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Johann Strauss Neo",
+      "reference": "ED-NES-STRAUSS",
+      "product_code": "ED-NES-STRAUSS",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-johann-strauss-neo/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-nes-t1",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Neo T1",
+      "reference": "ED-NES-T1",
+      "product_code": "ED-NES-T1",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-neo-t1/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-nl25",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "NL Edition Aventurine",
+      "reference": "ED-NL25",
+      "product_code": "ED-NL25",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/nl-edition-aventurine/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-nl26",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "NL Edition",
+      "reference": "ED-NL26",
+      "product_code": "ED-NL26",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/nl-edition-26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-p25da",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Ponte 25 de Abril",
+      "reference": "ED-P25DA",
+      "product_code": "ED-P25DA",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-ponte-25-de-abril/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-passage",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Passage",
+      "reference": "ED-PASSAGE",
+      "product_code": "ED-PASSAGE",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-passage/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-pds911g",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Pangaea",
+      "reference": "ED-PDS911G",
+      "product_code": "ED-PDS911G",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-pangaea/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-pds911glg",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Pangaea with gold bezel",
+      "reference": "ED-PDS911GLG",
+      "product_code": "ED-PDS911GLG",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-pangaea-gold-bezel/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-pm99-24h",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition 24H",
+      "reference": "ED-PM99-24H",
+      "product_code": "ED-PM99-24H",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-24h/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-pm9903-24h",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition 24H",
+      "reference": "ED-PM9903-24H",
+      "product_code": "ED-PM9903-24H",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-24h-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-pmn-strauss",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Johann Strauss Pangaea",
+      "reference": "ED-PMN-STRAUSS",
+      "product_code": "ED-PMN-STRAUSS",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-johann-strauss-pangaea/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ptjhg901",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Panthero Jumping Hour Guillochage - Silver",
+      "reference": "ED-PTJHG901",
+      "product_code": "ED-PTJHG901",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-panthero-jumping-hour-silver/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-ptjhg914",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Panthero Jumping Hour Guillochage - Blue",
+      "reference": "ED-PTJHG914",
+      "product_code": "ED-PTJHG914",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-panthero-jumping-hour-guillochage-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-route66",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Route 66",
+      "reference": "ED-ROUTE66",
+      "product_code": "ED-ROUTE66",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-route-66/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-stbf902",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Best Friends",
+      "reference": "ED-STBF902",
+      "product_code": "ED-STBF902",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-best-friends/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-un902blubl",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Unomat",
+      "reference": "ED-UN902BLUBL",
+      "product_code": "ED-UN902BLUBL",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-unomat-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-unitas-01e",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Unitas 1Z",
+      "reference": "ED-Unitas-01E",
+      "product_code": "ED-Unitas-01E",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-unitas-1z/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ed-unitas-08e",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Edition Unitas 1Z Light Blue",
+      "reference": "ED-Unitas-08E",
+      "product_code": "ED-Unitas-08E",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/edition-unitas-1z-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ks902",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos - Black",
+      "reference": "KS902",
+      "product_code": "KS902",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-black/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ks914",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos - Sunburst Ice Blue",
+      "reference": "KS914",
+      "product_code": "KS914",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-sunburst-ice-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ks927",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos - Sunburst Grey",
+      "reference": "KS927",
+      "product_code": "KS927",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-sunburst-grey/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ks939",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos - Sunburst Petrol",
+      "reference": "KS939",
+      "product_code": "KS939",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-sunburst-petrol/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ksod902",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos Open Date - Black",
+      "reference": "KSOD902",
+      "product_code": "KSOD902",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-open-date-black/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ksod914",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos Open Date - Sunburst Ice Blue",
+      "reference": "KSOD914",
+      "product_code": "KSOD914",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-open-date-sunburst-ice-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ksod927",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos Open Date - Sunburst Grey",
+      "reference": "KSOD927",
+      "product_code": "KSOD927",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-open-date-sunburst-grey/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ksod939",
+      "maker": "MeisterSinger",
+      "collection": "Kaenos",
+      "model": "Kaenos Open Date - Sunburst Petrol",
+      "reference": "KSOD939",
+      "product_code": "KSOD939",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/kaenos-open-date-sunburst-petrol/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ls908",
+      "maker": "MeisterSinger",
+      "collection": "Lunascope",
+      "model": "Lunascope - Sunburst Blue",
+      "reference": "LS908",
+      "product_code": "LS908",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/lunascope-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ls908g",
+      "maker": "MeisterSinger",
+      "collection": "Lunascope",
+      "model": "Lunascope - Sunburst Blue/Gold",
+      "reference": "LS908G",
+      "product_code": "LS908G",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/lunascope-sunburst-blue-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-me908",
+      "maker": "MeisterSinger",
+      "collection": "Metris",
+      "model": "Metris - Blue",
+      "reference": "ME908",
+      "product_code": "ME908",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/metris-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne402t",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Plus - Black/Azureblue",
+      "reference": "NE402T",
+      "product_code": "NE402T",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-plus-black-azureblue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne408",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Plus - Sunburst Blue",
+      "reference": "NE408",
+      "product_code": "NE408",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-plus-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne419d",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Plus - Sunburst Green Dégradé",
+      "reference": "NE419D",
+      "product_code": "NE419D",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-plus-sunburst-green/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne903n",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - Ivory",
+      "reference": "NE903N",
+      "product_code": "NE903N",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne908n",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - Sunburst Blue",
+      "reference": "NE908N",
+      "product_code": "NE908N",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne914",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - Azure blue",
+      "reference": "NE914",
+      "product_code": "NE914",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-azure-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ne919d",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - Sunburst Green Dégradé",
+      "reference": "NE919D",
+      "product_code": "NE919D",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-sunburst-green/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-nes901g",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - White with sapphire glas",
+      "reference": "NES901G",
+      "product_code": "NES901G",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-sapphire-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-nes903",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - Ivory with sapphire glas",
+      "reference": "NES903",
+      "product_code": "NES903",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-sapphire-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-nes908",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo - Sunburst blue with sapphire glas",
+      "reference": "NES908",
+      "product_code": "NES908",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-sapphire-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd365901",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date 365 - White",
+      "reference": "PDD365901",
+      "product_code": "PDD365901",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-365-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd365927",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date 365 - Grey",
+      "reference": "PDD365927",
+      "product_code": "PDD365927",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-365-grey/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd902p",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date - Black with petrol",
+      "reference": "PDD902P",
+      "product_code": "PDD902P",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-black-petrol/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd902r",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date - Black with Bordeaux",
+      "reference": "PDD902R",
+      "product_code": "PDD902R",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-black-bordeaux/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd903",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date - Ivory",
+      "reference": "PDD903",
+      "product_code": "PDD903",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd908",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date - Sunburst Blue",
+      "reference": "PDD908",
+      "product_code": "PDD908",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pdd917g",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date - Steel blue with gold",
+      "reference": "PDD917G",
+      "product_code": "PDD917G",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-steelblue-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pds901b",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Silver",
+      "reference": "PDS901B",
+      "product_code": "PDS901B",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-silver/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pds917g",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Steel blue",
+      "reference": "PDS917G",
+      "product_code": "PDS917G",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-steel-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pds917glg",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Steel blue",
+      "reference": "PDS917GLG",
+      "product_code": "PDS917GLG",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-steel-blue-gold-bezel/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pm9901g",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - White",
+      "reference": "PM9901G",
+      "product_code": "PM9901G",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pm9903",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Ivory",
+      "reference": "PM9903",
+      "product_code": "PM9903",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pm9908",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Sunburst Blue",
+      "reference": "PM9908",
+      "product_code": "PM9908",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pmn9908av",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Aventurine",
+      "reference": "PMN9908AV",
+      "product_code": "PMN9908AV",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-aventurine/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pmn9908av-1",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea - Aventurine with gold bezel",
+      "reference": "PMN9908AV-1",
+      "product_code": "PMN9908AV-1",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-aventurine-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pr365911g",
+      "maker": "MeisterSinger",
+      "collection": "Primatic",
+      "model": "Primatic 365 - Sunburst bordeaux with gold",
+      "reference": "PR365911G",
+      "product_code": "PR365911G",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/primatic-365-bordeaux-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pr365917g",
+      "maker": "MeisterSinger",
+      "collection": "Primatic",
+      "model": "Primatic 365 - Sunburst steel blue with gold",
+      "reference": "PR365917G",
+      "product_code": "PR365917G",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/primatic-365-steel-blue-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pr902",
+      "maker": "MeisterSinger",
+      "collection": "Primatic",
+      "model": "Primatic - Black",
+      "reference": "PR902",
+      "product_code": "PR902",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/primatic-black/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pr903",
+      "maker": "MeisterSinger",
+      "collection": "Primatic",
+      "model": "Primatic - Ivory",
+      "reference": "PR903",
+      "product_code": "PR903",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/primatic-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pr918",
+      "maker": "MeisterSinger",
+      "collection": "Primatic",
+      "model": "Primatic - Medium blue",
+      "reference": "PR918",
+      "product_code": "PR918",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/primatic-medium-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-pr919",
+      "maker": "MeisterSinger",
+      "collection": "Primatic",
+      "model": "Primatic - Petrol",
+      "reference": "PR919",
+      "product_code": "PR919",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/primatic-petrol/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ptjh901",
+      "maker": "MeisterSinger",
+      "collection": "Panthero",
+      "model": "Panthero Jumping Hour - White",
+      "reference": "PTJH901",
+      "product_code": "PTJH901",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/panthero-jumping-hour-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ptjh902",
+      "maker": "MeisterSinger",
+      "collection": "Panthero",
+      "model": "Panthero Jumping Hour - Black",
+      "reference": "PTJH902",
+      "product_code": "PTJH902",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/panthero-jumping-hour-black/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ptjh917",
+      "maker": "MeisterSinger",
+      "collection": "Panthero",
+      "model": "Panthero Jumping Hour - Sunburst Blue",
+      "reference": "PTJH917",
+      "product_code": "PTJH917",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/panthero-jumping-hour-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ptjh935",
+      "maker": "MeisterSinger",
+      "collection": "Panthero",
+      "model": "Panthero Jumping Hour - Sunburst Golden Yellow",
+      "reference": "PTJH935",
+      "product_code": "PTJH935",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/panthero-jumping-hour-sunburst-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-am1018",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - Medium blue/yellow",
+      "reference": "S-AM1018",
+      "product_code": "S-AM1018",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-medium-blue-yellow/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-am902b",
+      "maker": "MeisterSinger",
+      "collection": "Special Editions",
+      "model": "Special №03 43mm",
+      "reference": "S-AM902B",
+      "product_code": "S-AM902B",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/special-n03-43mm/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-as902y",
+      "maker": "MeisterSinger",
+      "collection": "Astroscope",
+      "model": "Astroscope - Black/Yellow",
+      "reference": "S-AS902Y",
+      "product_code": "S-AS902Y",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/astroscope-black-yellow/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-bm1118",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - 38mm - Medium blue/yellow",
+      "reference": "S-BM1118",
+      "product_code": "S-BM1118",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-38mm-medium-blue-yellow/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-bm1128",
+      "maker": "MeisterSinger",
+      "collection": "Perigraph",
+      "model": "Perigraph - 38mm - Turquoise Blue",
+      "reference": "S-BM1128",
+      "product_code": "S-BM1128",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/perigraph-38mm-turquoise-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-bm9902b",
+      "maker": "MeisterSinger",
+      "collection": "Special Editions",
+      "model": "Special №03 38mm",
+      "reference": "S-BM9902B",
+      "product_code": "S-BM9902B",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/special-n03-38mm/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-bm9928",
+      "maker": "MeisterSinger",
+      "collection": "№03",
+      "model": "№03 38mm - Turquoise Blue",
+      "reference": "S-BM9928",
+      "product_code": "S-BM9928",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/n03-38mm-tuerkisblau/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-nes921s",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Special - Light Red",
+      "reference": "S-NES921S",
+      "product_code": "S-NES921S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-special-light-red/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-nes924s",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Special - Light Blue",
+      "reference": "S-NES924S",
+      "product_code": "S-NES924S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-special-light-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-nes929s",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Special - Light Green",
+      "reference": "S-NES929S",
+      "product_code": "S-NES929S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-special-light-green/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-nes935s",
+      "maker": "MeisterSinger",
+      "collection": "Neo",
+      "model": "Neo Special - Light Yellow",
+      "reference": "S-NES935S",
+      "product_code": "S-NES935S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/neo-special-light-yellow/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-s-pdd9z25",
+      "maker": "MeisterSinger",
+      "collection": "Pangaea",
+      "model": "Pangaea Day Date - Black/Yellow",
+      "reference": "S-PDD9Z25",
+      "product_code": "S-PDD9Z25",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/pangaea-day-date-black-yellow/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-sin908",
+      "maker": "MeisterSinger",
+      "collection": "Singularis",
+      "model": "Singularis - Sunburst Blue",
+      "reference": "SIN908",
+      "product_code": "SIN908",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/singularis-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-sous-ptjhg927b",
+      "maker": "MeisterSinger",
+      "collection": "Editions",
+      "model": "Souscription Panthero Jumping Hour Guilloché",
+      "reference": "SOUS-PTJHG927B",
+      "product_code": "SOUS-PTJHG927B",
+      "case_size_mm": 40.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/souscription-panthero-jumping-hour-guilloche/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-st982",
+      "maker": "MeisterSinger",
+      "collection": "Stratoscope",
+      "model": "Stratoscope",
+      "reference": "ST982",
+      "product_code": "ST982",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/stratoscope/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-st982g",
+      "maker": "MeisterSinger",
+      "collection": "Stratoscope",
+      "model": "Stratoscope – Gold",
+      "reference": "ST982G",
+      "product_code": "ST982G",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/stratoscope-sunburst-blue-with-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-un902",
+      "maker": "MeisterSinger",
+      "collection": "Unomat",
+      "model": "Unomat - Black/Old Radium",
+      "reference": "UN902",
+      "product_code": "UN902",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/unomat-black-oldradium/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-un902blu",
+      "maker": "MeisterSinger",
+      "collection": "Unomat",
+      "model": "Unomat - Black with Arctic Blue",
+      "reference": "UN902BLU",
+      "product_code": "UN902BLU",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/unomat-black-arcticblue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-un902olu",
+      "maker": "MeisterSinger",
+      "collection": "Unomat",
+      "model": "Unomat - Black with Orange",
+      "reference": "UN902OLU",
+      "product_code": "UN902OLU",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/unomat-black-orange/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-un917",
+      "maker": "MeisterSinger",
+      "collection": "Unomat",
+      "model": "Unomat - Sunburst steel blue",
+      "reference": "UN917",
+      "product_code": "UN917",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/unomat-sunburst-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-un918",
+      "maker": "MeisterSinger",
+      "collection": "Unomat",
+      "model": "Unomat - Sunburst medium blue",
+      "reference": "UN918",
+      "product_code": "UN918",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/unomat-sunburst-medium-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-un919",
+      "maker": "MeisterSinger",
+      "collection": "Unomat",
+      "model": "Unomat - Sunburst medium green",
+      "reference": "UN919",
+      "product_code": "UN919",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/unomat-sunburst-medium-green/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-vt901",
+      "maker": "MeisterSinger",
+      "collection": "Vintago",
+      "model": "Vintago - Opaline Silver",
+      "reference": "VT901",
+      "product_code": "VT901",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/vintago-white/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-vt903",
+      "maker": "MeisterSinger",
+      "collection": "Vintago",
+      "model": "Vintago - Ivory",
+      "reference": "VT903",
+      "product_code": "VT903",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/vintago-ivory/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-vt908",
+      "maker": "MeisterSinger",
+      "collection": "Vintago",
+      "model": "Vintago - Blue",
+      "reference": "VT908",
+      "product_code": "VT908",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/vintago-blue/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ya901g",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - White with Gold",
+      "reference": "YA901G",
+      "product_code": "YA901G",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaara-white-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ya907g",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Anthracite with Gold",
+      "reference": "YA907G",
+      "product_code": "YA907G",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaara-anthracite-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ya914g",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Iceblue with Gold",
+      "reference": "YA914G",
+      "product_code": "YA914G",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaara-ice-blue-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ya914s",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Iceblue with Silver",
+      "reference": "YA914S",
+      "product_code": "YA914S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaara-ice-blue-silver/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ya916s",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Salmon with Silver",
+      "reference": "YA916S",
+      "product_code": "YA916S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaara-salmon-silver/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-ya929s",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Mint with Silver",
+      "reference": "YA929S",
+      "product_code": "YA929S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaara-mint-silver/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-yaq901ad",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Silver-white with diamonds",
+      "reference": "YAQ901AD",
+      "product_code": "YAQ901AD",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaaraq-silver-white-diamonds/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-yaq901gd",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Silver-white with gold and diamonds",
+      "reference": "YAQ901GD",
+      "product_code": "YAQ901GD",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaaraq-silver-white-gold-diamonds/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-yaq917g",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Sunburst Blue with Gold",
+      "reference": "YAQ917G",
+      "product_code": "YAQ917G",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaaraq-sunburst-blue-gold/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "meistersinger-yaq917s",
+      "maker": "MeisterSinger",
+      "collection": "Yaara",
+      "model": "Yaara - Sunburst Blue",
+      "reference": "YAQ917S",
+      "product_code": "YAQ917S",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "meistersinger_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://meistersinger.com/en/product/yaaraq-sonnenschliff-blau/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
