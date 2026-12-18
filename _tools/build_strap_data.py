@@ -144,7 +144,7 @@ add(S,"Prospex SPB143 (62MAS reissue)",["SPB143","SPB149"],"40.5mm",20,"Steel br
 add(S,"5 Sports (SRPD)",["SRPD55","SRPD51","SRPD63"],"42.5mm",22,"Steel bracelet or silicone strap",["NATO","Rubber","Jubilee style bracelet","Canvas"],
  "Seiko lists 22mm between the lugs on the SRPD 5 Sports. This is the modding king, and it takes the same 22mm straps as the SKX.",
  ["https://www.seikowatches.com/us-en/products/5sports/srpd55"],slug="seiko-5-sports-srpd")
-add(S,"Presage Cocktail Time SRPB43",["SRPB43"],"40.5mm",20,"Steel bracelet",["Leather","Suede","Mesh"],
+add(S,"Presage Cocktail Time SRPB43",["SRPB43"],"40.5mm",20,"Black leather strap",["Leather","Suede","Mesh"],
  "Seiko lists 20mm between the lugs. A blue or brown leather strap turns this into a killer dress watch.",
  ["https://www.seikowatches.com/us-en/products/presage/srpb43j1","https://www.seikowatch.us/presage/presage-cocktail-time-srpb43/"],slug="seiko-presage-srpb43")
 add(S,"Prospex Alpinist SPB121",["SPB121"],"39.5mm",20,"Leather strap or steel bracelet",["Leather","NATO","Canvas"],
