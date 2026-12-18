@@ -14,7 +14,11 @@ layout: default
   {%- if wimg and wimg.image -%}
   <figure class="post-hero strap-watch-hero">
     <img src="{{ wimg.image | relative_url }}" alt="{{ wimg.image_alt | escape }}" width="800" height="800">
-    <figcaption>Image: {{ wimg.image_credit }}</figcaption>
+    <figcaption>{{ wimg.product_code }} · Image: {{ wimg.image_credit }}</figcaption>
+  </figure>
+  {%- else -%}
+  <figure class="post-hero strap-watch-hero">
+    <img src="{{ '/assets/img/models/silhouette-sport.svg' | relative_url }}" alt="" width="800" height="800">
   </figure>
   {%- endif -%}
   <p class="strap-answer">{% if m.fit == "standard" %}<strong>{{ m.lug }}mm</strong> lug width.{% elsif m.fit == "integrated" %}<strong>Integrated bracelet.</strong>{% else %}<strong>Proprietary fit.</strong>{% endif %} {{ m.line }}</p>

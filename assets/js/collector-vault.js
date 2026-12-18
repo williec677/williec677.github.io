@@ -207,10 +207,11 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
         const added = itemOf(suggestion.record, suggestion.photos);
         const entered = Object.entries(original.specs || {}).filter(([, value]) => value);
         commit(() => db.update({
-          ...original, catalogue_id: added.catalogue_id, photo_id: added.photo_id, matched_by: 'you',
+          ...original, brand: added.brand, model: added.model, catalogue_id: added.catalogue_id,
+          photo_id: added.photo_id, matched_by: 'you',
           reference: original.reference || added.reference, collection: original.collection || added.collection,
           specs: { ...added.specs, ...Object.fromEntries(entered) }
-        }, snapshot.revision), 'Watch photo confirmed.');
+        }, snapshot.revision), 'Watch match confirmed.');
         break;
       }
       case 'match-no': {

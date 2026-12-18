@@ -77,8 +77,10 @@ permalink: /strap-finder/
         {%- if wimg and wimg.image -%}
         <figure class="sf-thumb">
           <img src="{{ wimg.image | relative_url }}" alt="{{ wimg.image_alt | escape }}" width="120" height="120" loading="lazy">
-          <figcaption>Image: {{ wimg.image_credit }}</figcaption>
+          <figcaption>{{ wimg.product_code }} · Image: {{ wimg.image_credit }}</figcaption>
         </figure>
+        {%- else -%}
+        <img class="sf-thumb" src="{{ '/assets/img/models/silhouette-sport.svg' | relative_url }}" alt="" width="120" height="120" loading="lazy">
         {%- endif -%}
         <div class="sf-item-copy">
           <h3><a href="{{ '/strap-finder/' | append: m.id | append: '/' | relative_url }}">{{ m.brand }} {{ m.model }}</a> <span class="sf-badge">{% if m.fit == "standard" %}{{ m.lug }}mm{% elsif m.fit == "integrated" %}Integrated{% else %}Proprietary{% endif %}</span></h3>

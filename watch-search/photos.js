@@ -2,32 +2,36 @@ import { normalize, referenceKey, stylesOf } from './lookup.js';
 
 const imagePath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
 const photoId = /^[a-z0-9-]+$/;
-const scopes = ['reference', 'model', 'family'];
+export const photoIdentityFields = ['maker', 'collection', 'model', 'reference', 'product_code', 'metal', 'dial', 'bezel', 'bracelet'];
 const kinds = ['own', 'open_license', 'brand_cleared', 'brand_uncleared', 'illustration'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
-const label = value => normalize(value).trim();
+const label = value => normalize(value).trim().replace(/\s+/g, ' ');
+const present = value => value != null && (typeof value !== 'string' || value.trim() !== '');
 const models = '/assets/img/models/';
 let photoRequest;
 
 export function validPhotos(data) {
-  if (data?.format !== 'mrtictoctalk.watch-photos' || data.version !== 1 || !object(data.photos) ||
-      !Array.isArray(data.matches) || !object(data.brands) || !Array.isArray(data.takedown)) return false;
-  const hasPhoto = id => typeof id === 'string' && Object.hasOwn(data.photos, id);
+  if (data?.format !== 'mrtictoctalk.watch-photos' || data.version !== 2 || !object(data.photos) ||
+      'matches' in data || 'brands' in data || !Array.isArray(data.takedown) || !data.takedown.every(nonempty)) return false;
+  const codes = new Set(), files = new Set();
   for (const [id, photo] of Object.entries(data.photos)) {
-    if (!photoId.test(id) || !object(photo) ||
-        ![photo.file, photo.thumb].every(path => typeof path === 'string' && imagePath.test(path)) ||
+    if (!photoId.test(id) || !object(photo) || !object(photo.watch) ||
+        Object.keys(photo.watch).length !== photoIdentityFields.length ||
+        !photoIdentityFields.every(field => nonempty(photo.watch[field])) ||
+        ![photo.file, photo.thumb].every(path => typeof path === 'string' && imagePath.test(path) && !files.has(path)) ||
         ![photo.width, photo.height].every(n => Number.isInteger(n) && n > 0 && n <= 3000) ||
         !['alt', 'credit', 'author', 'license', 'license_url', 'source_url'].every(key => nonempty(photo[key])) ||
         !kinds.includes(photo.kind) || !['ok', 'hold'].includes(photo.status) ||
         photo.kind === 'brand_uncleared' && photo.status !== 'hold' ||
         !/^\d{4}-\d{2}-\d{2}$/.test(photo.checked_on)) return false;
+    const code = label(photo.watch.product_code);
+    if (codes.has(code) || photo.file === photo.thumb) return false;
+    codes.add(code);
+    files.add(photo.file);
+    files.add(photo.thumb);
   }
-  return Object.values(data.brands).every(hasPhoto) &&
-    data.takedown.every(nonempty) &&
-    data.matches.every(match => object(match) && hasPhoto(match.photo) && nonempty(match.maker) && nonempty(match.family) &&
-      scopes.includes(match.level) && (match.level !== 'model' || nonempty(match.model)) &&
-      (match.level !== 'reference' || Array.isArray(match.references) && match.references.length > 0 && match.references.every(nonempty)));
+  return true;
 }
 
 export function loadPhotos() {
@@ -54,28 +58,57 @@ function fallback(watch, styles = {}) {
     brand: watch.maker ?? watch.brand ?? '' };
 }
 
-export function eligiblePhoto(data, id, maker = '') {
+export function eligiblePhoto(data, id) {
   const entry = data && Object.hasOwn(data.photos, id) && data.photos[id];
-  return entry?.status === 'ok' && !data.takedown.some(value => label(value) === id || label(value) === label(maker));
+  return entry?.status === 'ok' && !data.takedown.some(value =>
+    label(value) === id || label(value) === label(entry.watch.maker));
 }
+
+const specificationAliases = {
+  metal: ['metal', 'case_material', 'material'], dial: ['dial', 'dial_color'],
+  bracelet: ['bracelet', 'strap'], bezel: ['bezel']
+};
 
 export function clearPhotoAfterIdentityEdit(watch, original) {
   if (!original || !['brand', 'model', 'reference'].some(key => watch[key] !== original[key])) return;
-  delete watch.photo_id;
-  if (watch.matched_by !== 'none') delete watch.matched_by;
-  delete watch.collection;
-  delete watch.specs;
+  for (const key of ['maker', 'product_code', 'photo_id', 'collection', 'specs', ...Object.values(specificationAliases).flat()]) {
+    watch[key] = undefined;
+  }
+  if (watch.matched_by !== 'none') watch.matched_by = undefined;
   watch.catalogue_id = null;
   watch.source = 'manual';
 }
 
+function identityAgrees(watch, record) {
+  const agrees = (values, expected) => values.filter(present).every(value =>
+    typeof value === 'string' && expected.some(candidate => nonempty(candidate) && label(value) === label(candidate)));
+  return agrees([watch.maker, watch.brand], [record.maker]) &&
+    agrees([watch.reference], [record.reference, record.product_code]) &&
+    agrees([watch.product_code], [record.product_code]) &&
+    agrees([watch.collection], [record.collection]) &&
+    agrees([watch.model], [record.model || record.collection]) &&
+    Object.entries(specificationAliases).every(([key, fields]) =>
+      agrees([...fields.map(field => watch[field]), watch.specs?.[key]], [record[key]]));
+}
+
+export function exactRecord(watch, context) {
+  if (!context?.records || watch.matched_by === 'none') return null;
+  if (present(watch.catalogue_id)) {
+    const record = context.records.find(entry => entry.id === watch.catalogue_id);
+    return record && identityAgrees(watch, record) ? record : null;
+  }
+  // A saved reference can also contain a full maker code. A variant reference on its own is ambiguous.
+  const code = watch.product_code || watch.reference;
+  if (!nonempty(code)) return null;
+  const candidates = context.records.filter(record =>
+    label(record.product_code) === label(code) && identityAgrees(watch, record));
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
 export function matchWatch(watch, context) {
   if (!context?.lookup || watch.matched_by === 'none') return null;
+  if (present(watch.catalogue_id) || present(watch.product_code)) return exactRecord(watch, context);
   const maker = label(watch.maker ?? watch.brand);
-  const records = context.records;
-  const saved = watch.catalogue_id && records.find(record => record.id === watch.catalogue_id);
-  if (saved && (!maker || maker === label(saved.maker))) return saved;
-  if (watch.maker && watch.collection) return watch;
   const text = [watch.brand, watch.model, watch.reference].filter(Boolean).join(' ');
   const reference = referenceKey(watch.reference);
   const search = context.lookup.query(text);
@@ -91,24 +124,16 @@ export function matchWatch(watch, context) {
 }
 
 export function photoFor(watch, data, context) {
-  const identity = watch.maker && watch.collection ? watch : matchWatch(watch, context);
-  const maker = watch.maker ?? watch.brand ?? identity?.maker;
-  const family = watch.collection ?? identity?.collection;
-  const defaultPhoto = fallback({ ...watch, maker, collection: family }, context?.styles);
-  if (!data || !maker || watch.matched_by === 'none') return defaultPhoto;
-  const reference = referenceKey(watch.reference || (watch.catalogue_id ? identity?.reference : ''));
-  const model = identity?.model ?? watch.model;
-  const matches = data.matches.filter(match => label(match.maker) === label(maker) &&
-    label(match.family) === label(family) && eligiblePhoto(data, match.photo, maker) &&
-    (!match.model || label(match.model) === label(model)) &&
-    (!match.references?.length || match.references.some(ref => referenceKey(ref) === reference)));
-  const active = matches.find(match => match.photo === watch.photo_id) ??
-    scopes.map(level => matches.find(match => match.level === level)).find(Boolean);
-  const brand = Object.keys(data.brands).find(name => label(name) === label(maker));
-  const id = active?.photo ?? data.brands[brand];
-  if (!id || !eligiblePhoto(data, id, maker)) return defaultPhoto;
-  const photo = data.photos[id];
-  return { ...photo, src: photo.file, matched: id, level: active?.level ?? 'brand', family, brand: maker };
+  const defaultPhoto = fallback(watch, context?.styles);
+  if (data?.version !== 2 || watch.matched_by === 'none') return defaultPhoto;
+  const record = context?.records ? exactRecord(watch, context) : !present(watch.catalogue_id) && watch;
+  if (!nonempty(record?.product_code)) return defaultPhoto;
+  const match = Object.entries(data.photos).find(([id, photo]) =>
+    label(photo.watch.product_code) === label(record.product_code) &&
+    identityAgrees(record, photo.watch) && eligiblePhoto(data, id));
+  if (!match) return defaultPhoto;
+  const [id, photo] = match;
+  return { ...photo, src: photo.file, matched: id, level: 'exact', brand: photo.watch.maker };
 }
 
 const blobs = new Map();
@@ -124,9 +149,7 @@ function thumbnailBlob(path) {
 // All approved register thumbnails are requested together. A visitor's saved watches never select a request.
 export function preparePhotos(data) {
   for (const [id, photo] of Object.entries(data.photos)) {
-    const makers = data.matches.filter(match => match.photo === id).map(match => match.maker)
-      .concat(Object.keys(data.brands).filter(maker => data.brands[maker] === id));
-    if (makers.some(maker => eligiblePhoto(data, id, maker))) thumbnailBlob(photo.thumb);
+    if (eligiblePhoto(data, id)) thumbnailBlob(photo.thumb);
   }
 }
 
@@ -167,7 +190,6 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
     paintPhoto(img, photo, { large, privateView });
     if (!caption && !(badge && photo.level === 'silhouette')) return;
     const text = document.createElement('figcaption');
-    if (photo.level === 'family') text.append('Photo shows the ' + photo.brand + ' ' + photo.family + ' family. ');
     if (photo.matched) {
       const credit = document.createElement('a');
       credit.href = '/photo-credits/#' + photo.matched;
