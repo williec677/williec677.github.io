@@ -34,6 +34,10 @@ test('every brand, family and reference has its own slug, title, description and
   const expectedModelRows = new Map();
   for (const { name, files } of brands) {
     routes.add(brandPath(name));
+    // Brand pages with many model families are paginated at /watches/<brand>/page/N/.
+    for (let n = 2; pages.has(brandPath(name).slice('/watches/'.length) + 'page/' + n + '/index.html'); n++) {
+      routes.add(brandPath(name) + 'page/' + n + '/');
+    }
     const records = (await Promise.all(files.map(file => json(file)))).flat();
     for (const record of records) {
       const family = familyPath(name, record.collection);
