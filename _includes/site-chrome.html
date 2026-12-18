@@ -33,6 +33,7 @@
         <nav class="nav nav-mobile" aria-label="Main mobile">
           {{ primary_navigation }}
           <a href="{{ '/collector-vault/' | relative_url }}"{% if include.vault %} aria-current="page"{% endif %}>Collector Vault</a>
+          <a href="{{ '/app/' | relative_url }}">Collector's Vault app</a>
           <a href="{{ '/strap-finder/' | relative_url }}"{% if nav_strap %} aria-current="page"{% endif %}>Strap Finder</a>
           <a href="{{ '/about/' | relative_url }}"{% if nav_about %} aria-current="page"{% endif %}>About</a>
         </nav>
@@ -50,6 +51,7 @@
       <p class="footer-tag">{{ site.tagline }}</p>
       <p class="footer-links">
         <a href="{{ '/collector-vault/' | relative_url }}">Collector Vault</a>
+        <a href="{{ '/app/' | relative_url }}">Vault app</a>
         <a href="{{ '/market-intelligence/' | relative_url }}">Market Intelligence</a>
         <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
         <a href="{{ '/guides/' | relative_url }}">Guides</a>
