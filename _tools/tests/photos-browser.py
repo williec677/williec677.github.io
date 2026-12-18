@@ -48,7 +48,7 @@ def no_button_clears_float(page, card):
             const rect = button.getBoundingClientRect();
             window.scrollBy(0, rect.top + rect.height / 2 - innerHeight + offset);
         }''', bottom_offset)
-        expect(float_button).to_be_hidden()
+        expect(float_button).to_be_visible()
         assert no.evaluate('''button => {
             const rect = button.getBoundingClientRect();
             const y = rect.top + rect.height / 2;
@@ -75,7 +75,7 @@ def add_flow(browser, root, screenshots):
     expect(first).to_contain_text('126600')
     assert first.count() and options.count() <= 6
     assert first.bounding_box()['height'] >= 44
-    expect(image(first, r'^/assets/img/models/rolex/sea-dweller-126600-thumb\.webp$')).to_have_attribute('alt', 'Rolex Sea-Dweller')
+    expect(image(first, r'^/assets/img/models/rolex/sea-dweller-126600-thumb\.webp$')).to_have_attribute('alt', 'Rolex Sea-Dweller 126600 in Oystersteel with a black dial, black bezel and Oyster bracelet')
     capture(page, screenshots, 'add-watch')
     first.click()
     panel = page.locator('#vault-easy-panel')
@@ -116,22 +116,24 @@ def add_flow(browser, root, screenshots):
     expect(page.locator('.watch-record').first).to_contain_text('Unlisted Testpiece')
 
     legacy = {'id': 'will', 'brand': 'Rolex', 'model': 'Seadweller'}
-    seed(page, [legacy, {'id': 'datejust', 'brand': 'Rolex', 'model': 'Datejust'}, {'id': 'omega', 'brand': 'Omega', 'model': 'Seamaster Aqua Terra'},
+    conflicting = dict(legacy, reference='126600', collection='Deepsea', photo_id='rolex-sea-dweller',
+                       dial_color='Blue', strap='Rubber', specs={'metal': 'Yellow Rolesor', 'dial': 'D-blue'})
+    seed(page, [conflicting, {'id': 'datejust', 'brand': 'Rolex', 'model': 'Datejust'}, {'id': 'omega', 'brand': 'Omega', 'model': 'Seamaster Aqua Terra'},
                 {'id': 'unknown', 'brand': 'Unknown Brand', 'model': 'Thing'}])
-    card = page.locator('[data-id=will]')
+    card = page.locator('.watch-record[data-id=will]')
     page.locator("#register").evaluate("section => section.scrollIntoView()")
     expect(card).to_contain_text('Is this your watch? Rolex Sea-Dweller 126600')
-    image(card, r'^blob:')
-    datejust = page.locator('[data-id=datejust]')
+    image(card, 'silhouette')
+    datejust = page.locator('.watch-record[data-id=datejust]')
     expect(datejust).to_contain_text(re.compile(r'Is this your watch\? Rolex Datejust \d'))
-    expect(image(datejust, r'^blob:')).to_have_attribute('alt', 'Rolex Datejust')
+    expect(image(datejust, 'silhouette')).to_have_attribute('alt', '')
     assert page.locator('.watch-record:not(:has(img))').count() == 0
     assert page.locator('.watch-record img[src$="logo-mark.png"]').count() == 0
-    unknown = page.locator('[data-id=unknown]')
+    unknown = page.locator('.watch-record[data-id=unknown]')
     expect(image(unknown, 'silhouette')).to_have_attribute('alt', '')
     expect(unknown).not_to_contain_text('Is this your watch?')
     datejust.evaluate('card => window.scrollBy(0, card.getBoundingClientRect().top - 85)')
-    expect(page.locator('.vault-float')).to_be_hidden()
+    expect(page.locator('.vault-float')).to_be_visible()
     capture(page, screenshots, 'my-watches')
     no_button_clears_float(page, datejust)
     page.locator('#manage').evaluate('section => section.scrollIntoView()')
@@ -139,7 +141,12 @@ def add_flow(browser, root, screenshots):
     card.get_by_role('button', name="Yes, that's mine").click()
     expect(card).not_to_contain_text('Is this your watch?')
     saved = page.evaluate('key => JSON.parse(localStorage.getItem(key)).watches.find(w => w.id === "will")', KEY)
-    assert (saved['model'], saved['reference'], saved['matched_by']) == ('Seadweller', '126600', 'you')
+    assert (saved['model'], saved['reference'], saved['matched_by']) == ('Sea-Dweller', '126600', 'you')
+    assert saved['collection'] == 'Sea-Dweller' and saved['product_code'] == 'M126600-0002'
+    assert saved['specs']['metal'] == 'Oystersteel' and saved['specs']['dial'] == 'Intense black'
+    assert not any(field in saved for field in ('photo_id', 'dial_color', 'strap'))
+    assert saved['vault']['specs'] == saved['specs'] and 'photo_id' not in saved['vault']
+    image(card, r'^blob:')
     seed(page, [legacy])
     page.locator("#register").evaluate("section => section.scrollIntoView()")
     card.get_by_role('button', name='No', exact=True).click()
@@ -172,10 +179,10 @@ def photo_layout(browser, root):
     context.route('**/*-thumb.webp', lambda route: pending.append(route))
     page = context.new_page()
     page.goto(support.VAULT)
-    seed(page, [{'id': 'layout', 'brand': 'Rolex', 'model': 'Seadweller'}])
+    seed(page, [{'id': 'layout', 'brand': 'Rolex', 'model': 'Sea-Dweller', 'reference': 'M126600-0002'}])
     page.locator('#register').evaluate('node => node.scrollIntoView()')
-    card = page.locator('[data-id=layout]')
-    expect(card).to_contain_text('Is this your watch?')
+    card = page.locator('.watch-record[data-id=layout]')
+    expect(card).to_contain_text('M126600-0002')
     picture = card.locator('.watch-record-heading img')
     expect(picture).to_have_attribute('src', re.compile('silhouette'))
     before = picture.bounding_box()
@@ -191,6 +198,29 @@ def photo_layout(browser, root):
     after = picture.bounding_box()
     assert before == after, (before, after)
     assert page.evaluate('window.photoShifts') <= 0.05
+    context.close()
+
+
+def app_views(browser, root):
+    build = support.LocalBuild(root)
+    context = browser.new_context(viewport=SIZE, service_workers='block')
+    build.attach(context)
+    page = context.new_page()
+    page.goto(ORIGIN + '/app/')
+    saved = {'brand': 'Rolex', 'model': 'Sea-Dweller', 'reference': '126600'}
+    seed(page, [
+        dict(saved, id='exact', catalogue_id='rolex-m126600-0002', photo_id='rolex-sea-dweller'),
+        dict(saved, id='contradiction', catalogue_id='rolex-m126603-0001'),
+        dict(saved, id='bad-dial', product_code='M126600-0002', dial_color='Royal blue'),
+    ])
+    page.get_by_role('navigation', name='Vault app').get_by_role('button', name='Collection').click()
+    exact = page.locator('#collection [data-watch=exact]')
+    expect(image(exact, r'^blob:')).to_have_attribute('alt', re.compile('126600 in Oystersteel'))
+    for id in ('contradiction', 'bad-dial'):
+        image(page.locator('#collection [data-watch=' + id + ']'), 'silhouette')
+    page.locator('#collection [data-watch=contradiction]').click()
+    image(page.locator('#view-content .detail-photo'), 'silhouette')
+    expect(page.locator('#view-content')).not_to_contain_text('Yellow Rolesor')
     context.close()
 
 
@@ -214,13 +244,13 @@ def public_views(browser, root, screenshots):
     assert result.locator('img').count() == result.count()
     page.goto(ORIGIN + '/photo-credits/')
     rolex = page.locator('#rolex-datejust')
-    expect(rolex).to_have_text('Rolex Datejust. Image: Rolex. Source')
-    expect(rolex.get_by_role('link', name='Source')).to_have_attribute('href', 'https://www.rolex.com/watches/datejust')
+    expect(rolex).to_contain_text(re.compile(r'Rolex Datejust 41 126334 .*Oyster bracelet\. Image: Rolex\.'))
+    expect(rolex.get_by_role('link', name='Source')).to_have_attribute('href', 'https://www.rolex.com/en-us/watches/datejust/m126334-0033')
     page.goto(support.MARKET)
     explorer = page.locator('#editorial-rolex-explorer-1016')
     explorer.locator('summary').click()
-    image(explorer, 'rolex-explorer')
-    expect(explorer).to_contain_text('Image: Rolex')
+    image(explorer, 'silhouette')
+    expect(explorer).not_to_contain_text('Image: Rolex')
     capture(page, screenshots, 'market-record')
     for maker in ['Hamilton', 'Tissot', 'Seiko']:
         record = page.locator('.data-record').filter(has_text=maker).first
@@ -236,9 +266,10 @@ def public_views(browser, root, screenshots):
     families = page.locator('.watch-grid a[href^="/watches/rolex/"]')
     assert families.count() > 15 and families.locator('img').count() == families.count()
     page.goto(ORIGIN + '/watches/rolex/sea-dweller/')
-    expect(page.locator('.directory-photo')).to_contain_text('Photo shows the Rolex Sea-Dweller family')
-    image(page.locator('.directory-photo'), 'rolex-sea-dweller')
-    expect(page.locator('.directory-reference-list li img').first).to_be_visible()
+    image(page.locator('.directory-photo'), 'silhouette')
+    assert page.locator('.directory-photo figcaption').count() == 0
+    image(page.locator('#rolex-m126600-0002'), 'sea-dweller-126600-thumb')
+    image(page.locator('#rolex-m126603-0001'), 'sea-dweller-thumb')
     capture(page, screenshots, 'browse-family')
     context.close()
 
@@ -251,6 +282,7 @@ if __name__ == '__main__':
                                              args=['--no-sandbox'])
         add_flow(browser, root, screenshots)
         photo_layout(browser, root)
+        app_views(browser, root)
         public_views(browser, root, screenshots)
         browser.close()
     print('PASS easy add, matching, thumbnails, privacy, mobile and static directory in Chromium')

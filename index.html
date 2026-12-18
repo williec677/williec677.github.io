@@ -43,6 +43,24 @@ description: "Vintage watch buying guides, reference histories, and sold price r
   </div>
 </section>
 
+{%- assign lv = site.data.latest_video -%}
+{% if lv and lv.url %}
+<section class="section latest-video" aria-labelledby="latest-video-title">
+  <div class="section-head">
+    <h2 id="latest-video-title">Latest video</h2>
+    <a href="{{ site.youtube_url }}" rel="noopener" target="_blank">YouTube channel</a>
+  </div>
+  <a class="latest-video-card" href="{{ lv.url }}" rel="noopener" target="_blank">
+    <img src="{{ lv.thumbnail }}" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="latest-video-copy">
+      <span class="kicker">Latest long video on YouTube</span>
+      <span class="latest-video-title">{{ lv.title | escape }}</span>
+      <span class="latest-video-cta">Watch on YouTube</span>
+    </span>
+  </a>
+</section>
+{% endif %}
+
 <nav class="desk" aria-labelledby="collector-desk-title">
   <div class="section-head">
     <h2 id="collector-desk-title">Collector’s desk</h2>
