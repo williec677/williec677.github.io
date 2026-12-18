@@ -191,11 +191,36 @@ async function pagesWithPhotos(photos) {
     assert(slug(maker), 'Empty brand slug');
     const brand = brandPath(maker);
     const modelFamilies = families(records);
-    page(brand, maker + ' Watches', 'Explore ' + watchCount(records.length) + ' across ' + modelFamilies.length +
-      ' model families from ' + maker + '.', breadcrumbs([['Brands', '/watches/']]) +
-      '<h1>' + e(maker) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>' +
-      tileSection('Model families', modelFamilies.map(({ family, count }) => tile(familyPath(maker, family), family, count, photo({ maker, collection: family })))) +
-      stylesSection(records, styles, maker));
+    // Brands with many model families (Bulova, Citizen) would push the brand page past the 16 KB page
+    // budget. Only then, split the family tiles over /watches/<brand>/page/N/ pages; every other brand
+    // page is unchanged.
+    const familyTiles = modelFamilies.map(({ family, count }) => tile(familyPath(maker, family), family, count, photo({ maker, collection: family })));
+    const brandHead = maker => '<h1>' + e(maker) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>';
+    const brandDescription = 'Explore ' + watchCount(records.length) + ' across ' + modelFamilies.length + ' model families from ' + maker + '.';
+    const singleBrandPage = breadcrumbs([['Brands', '/watches/']]) + brandHead(maker) +
+      tileSection('Model families', familyTiles) + stylesSection(records, styles, maker);
+    const brandOverhead = Buffer.byteLength(singleBrandPage) + 1500;
+    if (brandOverhead <= PAGE_BUDGET) {
+      page(brand, maker + ' Watches', brandDescription, singleBrandPage);
+    } else {
+      const chunks = [[]];
+      let bytes = 0;
+      for (const t of familyTiles) {
+        const length = Buffer.byteLength(t) + 1;
+        if (bytes && bytes + length > 11000) { chunks.push([]); bytes = 0; }
+        chunks.at(-1).push(t);
+        bytes += length;
+      }
+      chunks.forEach((tiles, index) => {
+        const route = modelRoute(brand, index);
+        const suffix = index ? ' Page ' + (index + 1) : '';
+        page(route, maker + ' Watches' + suffix, index ? brandDescription.replace(/\.$/, ' Page ' + (index + 1) + '.') : brandDescription,
+          breadcrumbs(index ? [['Brands', '/watches/'], [maker, brand]] : [['Brands', '/watches/']]) +
+          '<h1>' + e(maker + suffix) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>' +
+          tileSection('Model families', tiles) + pagination(brand, index, chunks.length) +
+          (index ? '' : stylesSection(records, styles, maker)), index ? { robots: 'noindex,follow' } : {});
+      });
+    }
 
     for (const [family, watches] of rowsBy(records, 'collection')) {
       assert(slug(family), 'Empty family slug for ' + maker);
