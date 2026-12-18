@@ -39,7 +39,7 @@
   <meta name="referrer" content="strict-origin">
   {% if browse_search %}
     {%- comment -%} Generated directory titles and descriptions are plain text. Reuse the site SEO fields without Markdown conversion. {%- endcomment -%}
-    {%- assign canonical = page.url | absolute_url -%}
+    {%- assign canonical = page.watch_redirect | default: page.url | absolute_url -%}
     {%- assign meta_title = page.title | escape -%}
     {%- assign meta_description = page.description | escape -%}
     {%- assign meta_url = canonical | escape -%}
@@ -56,6 +56,7 @@
   {%- if page.url == "/" or title_base contains "MrTicTocTalk" or title_full.size >= 60 -%}{%- assign title_full = title_base -%}{%- endif %}
   <title>{{ title_full | escape }}</title>
   {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% elsif page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.watch_redirect %}<meta http-equiv="refresh" content="0; url={{ page.watch_redirect | relative_url | escape }}">{% endif %}
   {% feed_meta %}
   {{ site_chrome[0] }}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">

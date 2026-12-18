@@ -9,9 +9,7 @@ const thumbs = new Map();
 function requestAllThumbs(data) {
   if (thumbs.size) return;
   for (const [id, photo] of Object.entries(data.photos)) {
-    const makers = data.matches.filter(match => match.photo === id).map(match => match.maker)
-      .concat(Object.keys(data.brands).filter(maker => data.brands[maker] === id));
-    if (!makers.some(maker => eligiblePhoto(data, id, maker)) || thumbs.has(photo.thumb)) continue;
+    if (!eligiblePhoto(data, id) || thumbs.has(photo.thumb)) continue;
     thumbs.set(photo.thumb, fetch(photo.thumb, { mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(response => response.ok ? response.blob() : null)
       .then(blob => blob ? URL.createObjectURL(blob) : null).catch(() => null));
