@@ -34,5 +34,5 @@ test('a printed two-dimension size is kept as the maker printed it', () => {
 test('Rolex and Omega stay on their own ingest tool, and only allowlisted makers are accepted', () => {
   assert.throws(() => ingestOfficial({ maker: 'Rolex', rows: [], reviews: [] }));
   assert.throws(() => ingestOfficial({ maker: 'Unknown Maker', rows: [], reviews: [] }));
-  for (const hosts of Object.values(MAKER_HOSTS)) for (const host of hosts) assert.match(host, /^(?:(?:www|gshock)\.)?[a-z0-9-]+\.(?:com|ch)$/);
+  for (const hosts of Object.values(MAKER_HOSTS)) for (const host of hosts) assert.match(host, /^(?:(?:www|gshock)\.)?[a-z0-9-]+\.(?:com|ch|de)$/);
 });

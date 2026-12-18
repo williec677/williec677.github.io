@@ -1,0 +1,3273 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Mühle-Glashütte",
+  "records": [
+    {
+      "id": "muhle-glashutte-m1-25-21-200-cb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in white with sand-coloured canvas strap",
+      "reference": "M1-25-21-200-CB",
+      "product_code": "M1-25-21-200-CB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-white-canvas-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-21-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in white with leather strap",
+      "reference": "M1-25-21-200-LB",
+      "product_code": "M1-25-21-200-LB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-21-200-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in white with vintage leather strap",
+      "reference": "M1-25-21-200-LB-II",
+      "product_code": "M1-25-21-200-LB-II",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-white-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-21-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er white with bracelet",
+      "reference": "M1-25-21-200-MB",
+      "product_code": "M1-25-21-200-MB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-white-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-23-200-cb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in black with sand-coloured canvas strap",
+      "reference": "M1-25-23-200-CB",
+      "product_code": "M1-25-23-200-CB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-black-canvas-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-23-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in black with leather strap",
+      "reference": "M1-25-23-200-LB",
+      "product_code": "M1-25-23-200-LB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-black-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-23-200-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in black with vintage leather strap",
+      "reference": "M1-25-23-200-LB-II",
+      "product_code": "M1-25-23-200-LB-II",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-black-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-23-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in black with bracelet",
+      "reference": "M1-25-23-200-MB",
+      "product_code": "M1-25-23-200-MB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-black-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-26-200-cb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in apricot with sand-coloured canvas strap",
+      "reference": "M1-25-26-200-CB",
+      "product_code": "M1-25-26-200-CB",
+      "dial": "Apricot",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-apricot-canvas-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-26-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in apricot with black leather strap",
+      "reference": "M1-25-26-200-LB",
+      "product_code": "M1-25-26-200-LB",
+      "dial": "Apricot",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-apricot-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-26-200-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in apricot with vintage leather strap",
+      "reference": "M1-25-26-200-LB-II",
+      "product_code": "M1-25-26-200-LB-II",
+      "dial": "Apricot",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-apricot-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-26-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in apricot with bracelet",
+      "reference": "M1-25-26-200-MB",
+      "product_code": "M1-25-26-200-MB",
+      "dial": "Apricot",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-apricot-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-29-200-cb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in mint with sand-coloured canvas strap",
+      "reference": "M1-25-29-200-CB",
+      "product_code": "M1-25-29-200-CB",
+      "dial": "Mint",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-mint-canvas-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-29-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in mint with black leather strap",
+      "reference": "M1-25-29-200-LB",
+      "product_code": "M1-25-29-200-LB",
+      "dial": "Mint",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-mint-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-29-200-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in mint with vintage leather strap",
+      "reference": "M1-25-29-200-LB-II",
+      "product_code": "M1-25-29-200-LB-II",
+      "dial": "Mint",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-mint-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-29-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er",
+      "model": "29er in mint with bracelet",
+      "reference": "M1-25-29-200-MB",
+      "product_code": "M1-25-29-200-MB",
+      "dial": "Mint",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-mint-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-31-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in white with nautic blue canvas strap",
+      "reference": "M1-25-31-200-CB-I",
+      "product_code": "M1-25-31-200-CB-I",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-white-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-31-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in white with coffee-brown canvas strap",
+      "reference": "M1-25-31-200-CB-III",
+      "product_code": "M1-25-31-200-CB-III",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-white-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-31-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in white with grey canvas strap",
+      "reference": "M1-25-31-200-CB-V",
+      "product_code": "M1-25-31-200-CB-V",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-31-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in white with leather strap",
+      "reference": "M1-25-31-200-LB",
+      "product_code": "M1-25-31-200-LB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-white-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-31-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in white with bracelet",
+      "reference": "M1-25-31-200-MB",
+      "product_code": "M1-25-31-200-MB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-white-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-32-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Pointer Date",
+      "model": "29er Pointer Date with nautic blue canvas strap",
+      "reference": "M1-25-32-200-CB-I",
+      "product_code": "M1-25-32-200-CB-I",
+      "dial": "White with blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-32-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Pointer Date",
+      "model": "29er Pointer Date with coffee-brown canvas strap",
+      "reference": "M1-25-32-200-CB-III",
+      "product_code": "M1-25-32-200-CB-III",
+      "dial": "White with blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-32-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Pointer Date",
+      "model": "29er Pointer Date with grey canvas strap",
+      "reference": "M1-25-32-200-CB-V",
+      "product_code": "M1-25-32-200-CB-V",
+      "dial": "White with blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-32-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Pointer Date",
+      "model": "29er Pointer Date with black leather strap",
+      "reference": "M1-25-32-200-LB",
+      "product_code": "M1-25-32-200-LB",
+      "dial": "White with blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-32-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Pointer Date",
+      "model": "29er Pointer Date with metal strap",
+      "reference": "M1-25-32-200-MB",
+      "product_code": "M1-25-32-200-MB",
+      "dial": "White with blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-pointer-date-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-33-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in black with nautic blue canvas strap",
+      "reference": "M1-25-33-200-CB-I",
+      "product_code": "M1-25-33-200-CB-I",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-black-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-33-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in black with coffee-brown canvas strap",
+      "reference": "M1-25-33-200-CB-III",
+      "product_code": "M1-25-33-200-CB-III",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-black-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-33-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in black with grey canvas strap",
+      "reference": "M1-25-33-200-CB-V",
+      "product_code": "M1-25-33-200-CB-V",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-black-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-33-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in black with leather strap",
+      "reference": "M1-25-33-200-LB",
+      "product_code": "M1-25-33-200-LB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-black-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-33-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in black with bracelet",
+      "reference": "M1-25-33-200-MB",
+      "product_code": "M1-25-33-200-MB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-black-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-34-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Day/Date",
+      "model": "29er Day/Date with nautic blue canvas strap",
+      "reference": "M1-25-34-200-CB-I",
+      "product_code": "M1-25-34-200-CB-I",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-day-date-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-34-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Day/Date",
+      "model": "29er Day/Date with coffee-brown canvas strap",
+      "reference": "M1-25-34-200-CB-III",
+      "product_code": "M1-25-34-200-CB-III",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-day-date-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-34-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Day/Date",
+      "model": "29er Day/Date with grey canvas strap",
+      "reference": "M1-25-34-200-CB-V",
+      "product_code": "M1-25-34-200-CB-V",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-day-date-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-34-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Day/Date",
+      "model": "29er Day/Date with black leather strap",
+      "reference": "M1-25-34-200-LB",
+      "product_code": "M1-25-34-200-LB",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-day-date-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-34-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Day/Date",
+      "model": "29er Day/Date with bracelet",
+      "reference": "M1-25-34-200-MB",
+      "product_code": "M1-25-34-200-MB",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-tag-datum-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-36-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big sand-colored with nautic blue canvas strap",
+      "reference": "M1-25-36-200-CB-I",
+      "product_code": "M1-25-36-200-CB-I",
+      "dial": "Sand with nautic blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-sand-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-36-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big sand-colored with coffee-brown canvas strap",
+      "reference": "M1-25-36-200-CB-III",
+      "product_code": "M1-25-36-200-CB-III",
+      "dial": "Sand with nautic blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-sand-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-36-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big sand-colored with grey canvas strap",
+      "reference": "M1-25-36-200-CB-V",
+      "product_code": "M1-25-36-200-CB-V",
+      "dial": "Sand with nautic blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-sand-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-36-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big sand-colored with black leather strap",
+      "reference": "M1-25-36-200-LB",
+      "product_code": "M1-25-36-200-LB",
+      "dial": "Sand with nautic blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-sand-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-36-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big sand-colored with bracelet",
+      "reference": "M1-25-36-200-MB",
+      "product_code": "M1-25-36-200-MB",
+      "dial": "Sand with nautic blue rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-sand-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-37-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in silver-grey with nautic blue canvas strap",
+      "reference": "M1-25-37-200-CB-I",
+      "product_code": "M1-25-37-200-CB-I",
+      "dial": "Silver grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 42.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-silver-grey-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-37-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in silver-grey with coffee-brown canvas strap",
+      "reference": "M1-25-37-200-CB-III",
+      "product_code": "M1-25-37-200-CB-III",
+      "dial": "Silver grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 42.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-silver-grey-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-37-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in silver-grey with grey canvas strap",
+      "reference": "M1-25-37-200-CB-V",
+      "product_code": "M1-25-37-200-CB-V",
+      "dial": "Silver grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 42.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-silver-grey-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-37-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in silver-grey with black leather strap",
+      "reference": "M1-25-37-200-LB",
+      "product_code": "M1-25-37-200-LB",
+      "dial": "Silver grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 42.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-silver-grey-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-37-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in silver-grey with bracelet",
+      "reference": "M1-25-37-200-MB",
+      "product_code": "M1-25-37-200-MB",
+      "dial": "Silver grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 42.4,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-silver-grey-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-39-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in south sea-blue with coffee-brown canvas strap",
+      "reference": "M1-25-39-200-CB-III",
+      "product_code": "M1-25-39-200-CB-III",
+      "dial": "South sea-blue with petrol rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-southsea-blue-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-39-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in south sea-blue with grey canvas strap",
+      "reference": "M1-25-39-200-CB-V",
+      "product_code": "M1-25-39-200-CB-V",
+      "dial": "South sea-blue with petrol rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-southsea-blue-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-39-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in south sea-blue with black leather strap",
+      "reference": "M1-25-39-200-LB",
+      "product_code": "M1-25-39-200-LB",
+      "dial": "South sea-blue with petrol rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-southsea-blue-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-39-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big",
+      "model": "29er Big in south sea-blue with bracelet",
+      "reference": "M1-25-39-200-MB",
+      "product_code": "M1-25-39-200-MB",
+      "dial": "South sea-blue with petrol rehaut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-southsea-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-41-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in white with nautic blue canvas strap",
+      "reference": "M1-25-41-200-CB-I",
+      "product_code": "M1-25-41-200-CB-I",
+      "dial": "Wwhite",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-white-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-41-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in white with coffee-brown canvas strap",
+      "reference": "M1-25-41-200-CB-III",
+      "product_code": "M1-25-41-200-CB-III",
+      "dial": "Wwhite",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-white-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-41-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in white with grey canvas strap",
+      "reference": "M1-25-41-200-CB-V",
+      "product_code": "M1-25-41-200-CB-V",
+      "dial": "Wwhite",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-white-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-41-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in white with leather strap",
+      "reference": "M1-25-41-200-LB",
+      "product_code": "M1-25-41-200-LB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-white-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-41-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in white with bracelet",
+      "reference": "M1-25-41-200-MB",
+      "product_code": "M1-25-41-200-MB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-white-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-43-200-cb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in black with nautic blue canvas strap",
+      "reference": "M1-25-43-200-CB-I",
+      "product_code": "M1-25-43-200-CB-I",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-black-canvas-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-43-200-cb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in black with coffee-brown canvas strap",
+      "reference": "M1-25-43-200-CB-III",
+      "product_code": "M1-25-43-200-CB-III",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-black-canvas-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-43-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in black with grey canvas strap",
+      "reference": "M1-25-43-200-CB-V",
+      "product_code": "M1-25-43-200-CB-V",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-black-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-43-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in black with leather strap",
+      "reference": "M1-25-43-200-LB",
+      "product_code": "M1-25-43-200-LB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-black-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-43-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Chronograph",
+      "model": "29er Chronograph in black with bracelet",
+      "reference": "M1-25-43-200-MB",
+      "product_code": "M1-25-43-200-MB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-chronograph-black-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-72-2-300-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Casual",
+      "model": "29er Casual in coastal blue with metal bracelet",
+      "reference": "M1-25-72-2-300-MB",
+      "product_code": "M1-25-72-2-300-MB",
+      "dial": "Coastal blue",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-casual-coastal-blue-metal-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-78-300-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Casual",
+      "model": "29er Casual with metal bracelet",
+      "reference": "M1-25-78-300-MB",
+      "product_code": "M1-25-78-300-MB",
+      "dial": "Velvet brown",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-casual-velvety-brown-metal-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-78-300-vlb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Casual",
+      "model": "29er Casual in velvety brown with an additional interchangeable strap",
+      "reference": "M1-25-78-300-VLB",
+      "product_code": "M1-25-78-300-VLB",
+      "dial": "Velvety brown",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-casual-velvety-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-82-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big SMALL SECOND",
+      "model": "29er Big SMALL SECOND in deep blue with bracelet",
+      "reference": "M1-25-82-200-MB",
+      "product_code": "M1-25-82-200-MB",
+      "dial": "Deep blue",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-small-second-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-87-200-cb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big SMALL SECOND",
+      "model": "29er Big SMALL SECOND in stone white with dark grey Canvasstrap",
+      "reference": "M1-25-87-200-CB-V",
+      "product_code": "M1-25-87-200-CB-V",
+      "dial": "Stone-white with petrol-colored flange",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-small-second-stone-white-canvas-strap-grey/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-25-87-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "29er Big SMALL SECOND",
+      "model": "29er Big SMALL SECOND in stone white with bracelet",
+      "reference": "M1-25-87-200-MB",
+      "product_code": "M1-25-87-200-MB",
+      "dial": "Stone-white with petrol-colored flange",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/29er-big-small-second-stone-white-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-28-62-200-kb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Seebataillon GMT",
+      "model": "Seebataillon GMT with black rubber strap",
+      "reference": "M1-28-62-200-KB",
+      "product_code": "M1-28-62-200-KB",
+      "dial": "Blue",
+      "metal": "Titanium",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/seebataillon-gmt-rubber-strap-black/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-28-62-200-kb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Seebataillon GMT",
+      "model": "Seebataillon GMT with blue rubber strap",
+      "reference": "M1-28-62-200-KB-II",
+      "product_code": "M1-28-62-200-KB-II",
+      "dial": "Blue",
+      "metal": "Titanium",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/seebataillon-gmt-rubber-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-63-200-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport I",
+      "model": "Teutonia Sport I with leather strap",
+      "reference": "M1-29-63-200-LB-II",
+      "product_code": "M1-29-63-200-LB-II",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-leather-strap-ii/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-63-200-lk",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport I",
+      "model": "Teutonia Sport I with leather/rubber strap",
+      "reference": "M1-29-63-200-LK",
+      "product_code": "M1-29-63-200-LK",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-i-leather-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-65-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport I Clous de Paris",
+      "model": "Teutonia Sport I Clous de Paris with leather strap",
+      "reference": "M1-29-65-200-LB",
+      "product_code": "M1-29-65-200-LB",
+      "dial": "Silver, Clous de Paris embossing",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-i-clous-de-paris-leather-strap-cognac/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-73-200-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport II",
+      "model": "Teutonia Sport II with leather strap",
+      "reference": "M1-29-73-200-LB-II",
+      "product_code": "M1-29-73-200-LB-II",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-73-200-lk",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport II",
+      "model": "Teutonia Sport II with leather/rubber strap",
+      "reference": "M1-29-73-200-LK",
+      "product_code": "M1-29-73-200-LK",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-leather-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-74-200-lb-b",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport II \"Racing Green\"",
+      "model": "Teutonia Sport II “Racing Green” with leather strap",
+      "reference": "M1-29-74-200-LB-B",
+      "product_code": "M1-29-74-200-LB-B",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-racing-green-leather-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-29-74-200-lb-s",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia Sport II \"Racing Green\"",
+      "model": "Teutonia Sport II “Racing Green” with leather strap",
+      "reference": "M1-29-74-200-LB-S",
+      "product_code": "M1-29-74-200-LB-S",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-sport-ii-racing-green-leather-strap-black/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-22-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Medium",
+      "model": "Teutonia II Medium in midnight blue with leather strap",
+      "reference": "M1-30-22-200-LB",
+      "product_code": "M1-30-22-200-LB",
+      "dial": "Midnight blue, ray cut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-medium-midnight-blue-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-22-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Medium",
+      "model": "Teutonia II Medium in midnight blue with bracelet",
+      "reference": "M1-30-22-200-MB",
+      "product_code": "M1-30-22-200-MB",
+      "dial": "Midnight blue, ray cut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-medium-midnight-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-25-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Medium",
+      "model": "Teutonia II Medium in silver with leather strap",
+      "reference": "M1-30-25-200-LB",
+      "product_code": "M1-30-25-200-LB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-medium-silber-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-25-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Medium",
+      "model": "Teutonia II Medium in silver with bracelet",
+      "reference": "M1-30-25-200-MB",
+      "product_code": "M1-30-25-200-MB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-medium-silver-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-45-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Chronometer",
+      "model": "Teutonia II Chronometer with leather strap",
+      "reference": "M1-30-45-200-LB",
+      "product_code": "M1-30-45-200-LB",
+      "dial": "White, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-chronometer-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-45-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Chronometer",
+      "model": "Teutonia II Chronometer with metal strap",
+      "reference": "M1-30-45-200-MB",
+      "product_code": "M1-30-45-200-MB",
+      "dial": "White, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-chronometer-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-30-95-201-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Chronograph",
+      "model": "Teutonia II Chronograph with leather strap",
+      "reference": "M1-30-95-201-LB",
+      "product_code": "M1-30-95-201-LB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-chronograph-silver-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-42-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Small Second",
+      "model": "Teutonia II Small Second in midnight blue with leather strap",
+      "reference": "M1-33-42-200-LB",
+      "product_code": "M1-33-42-200-LB",
+      "dial": "Midnight blue, ray cut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-small-second-blue-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-42-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Small Second",
+      "model": "Teutonia II Small Second in midnight blue with bracelet",
+      "reference": "M1-33-42-200-MB",
+      "product_code": "M1-33-42-200-MB",
+      "dial": "Midnight blue, ray cut",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-small-second-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-45-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Small Second",
+      "model": "Teutonia II Small Second in silver with leather strap",
+      "reference": "M1-33-45-200-LB",
+      "product_code": "M1-33-45-200-LB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-small-second-silver-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-45-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Small Second",
+      "model": "Teutonia II Small Second in silver with bracelet",
+      "reference": "M1-33-45-200-MB",
+      "product_code": "M1-33-45-200-MB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-small-second-silver-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-52-200-ab-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Ring date",
+      "model": "Teutonia II Ring date with slate gray alcantara strap",
+      "reference": "M1-33-52-200-AB-I",
+      "product_code": "M1-33-52-200-AB-I",
+      "dial": "Gray blue with ray cut",
+      "metal": "Stainless Steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-ring-date-gray-blue-alcantara/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-52-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Ring date",
+      "model": "Teutonia II Ring date with black leather strap",
+      "reference": "M1-33-52-200-LB",
+      "product_code": "M1-33-52-200-LB",
+      "dial": "Gray blue with ray cut",
+      "metal": "Stainless Steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-ring-date-gray-blue-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-52-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Ring date",
+      "model": "Teutonia II Ring date with bracelet",
+      "reference": "M1-33-52-200-MB",
+      "product_code": "M1-33-52-200-MB",
+      "dial": "Gray blue with ray cut",
+      "metal": "Stainless Steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-ring-date-gray-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-65-201-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Day/Date",
+      "model": "Teutonia II Day/Date with leather strap",
+      "reference": "M1-33-65-201-LB",
+      "product_code": "M1-33-65-201-LB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-day-date-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-33-65-201-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia II Day/Date",
+      "model": "Teutonia II Day/Date with bracelet",
+      "reference": "M1-33-65-201-MB",
+      "product_code": "M1-33-65-201-MB",
+      "dial": "Silver, guilloché",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-ii-day-date-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-37-44-100-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Terrasport II",
+      "model": "Terrasport II with leather strap",
+      "reference": "M1-37-44-100-LB",
+      "product_code": "M1-37-44-100-LB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/terrasport-ii-black-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-37-44-100-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Terrasport II",
+      "model": "Terrasport II with bracelet",
+      "reference": "M1-37-44-100-MB",
+      "product_code": "M1-37-44-100-MB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/terrasport-ii-black-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-37-44-100-mb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Terrasport II",
+      "model": "Terrasport II with MILANESE BRACELET",
+      "reference": "M1-37-44-100-MB-II",
+      "product_code": "M1-37-44-100-MB-II",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/terrasport-ii-milanese-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-37-47-100-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Terrasport II",
+      "model": "Terrasport II with leather strap",
+      "reference": "M1-37-47-100-LB",
+      "product_code": "M1-37-47-100-LB",
+      "dial": "Cream",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/terrasport-ii-cream-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-37-47-100-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Terrasport II",
+      "model": "Terrasport II with bracelet",
+      "reference": "M1-37-47-100-MB",
+      "product_code": "M1-37-47-100-MB",
+      "dial": "Cream",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/terrasport-ii-cream-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-37-74-100-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Terrasport I Chronograph",
+      "model": "Terrasport I Chronograph with leather strap",
+      "reference": "M1-37-74-100-LB",
+      "product_code": "M1-37-74-100-LB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/terrasport-i-chronograph-black-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-02-200-kb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer Nautical Blue",
+      "model": "S.A.R. Rescue-Timer Nautical Blue with nautical blue rubber strap",
+      "reference": "M1-41-02-200-KB-II",
+      "product_code": "M1-41-02-200-KB-II",
+      "dial": "Nautical blue",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-nautical-blue-rubber-strap-blue/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-02-200-mb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer Nautical Blue",
+      "model": "S.A.R. Rescue-Timer Nautical Blue with metal bracelet",
+      "reference": "M1-41-02-200-MB-II",
+      "product_code": "M1-41-02-200-MB-II",
+      "dial": "Nautical blue",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-nautical-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-02-200-mb-iii",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer Nautical Blue",
+      "model": "S.A.R. Rescue-Timer Nautical Blue with metal/rubber bracelet",
+      "reference": "M1-41-02-200-MB-III",
+      "product_code": "M1-41-02-200-MB-III",
+      "dial": "Nautical blue",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-nautical-blue-metal-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-03-200-kb",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer",
+      "model": "S.A.R. Rescue-Timer with rubber strap",
+      "reference": "M1-41-03-200-KB",
+      "product_code": "M1-41-03-200-KB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-rubber-strap-black/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-03-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer",
+      "model": "S.A.R. Rescue-Timer with metal-/rubber strap",
+      "reference": "M1-41-03-200-MB",
+      "product_code": "M1-41-03-200-MB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-metal-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-08-200-kb",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer LUMEN",
+      "model": "S.A.R. Rescue-Timer LUMEN with rubber strap",
+      "reference": "M1-41-08-200-KB",
+      "product_code": "M1-41-08-200-KB",
+      "dial": "Cream covered with Super-LumiNova",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-lumen-rubber-strap-black/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-08-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Rescue-Timer LUMEN",
+      "model": "S.A.R. Rescue-Timer LUMEN with metal-/rubber strap",
+      "reference": "M1-41-08-200-MB",
+      "product_code": "M1-41-08-200-MB",
+      "dial": "Cream covered with Super-LumiNova",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-rescue-timer-lumen-metal-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-33-200-kb",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Flieger-Chronograph",
+      "model": "S.A.R. Flieger-Chronograph with rubber strap",
+      "reference": "M1-41-33-200-KB",
+      "product_code": "M1-41-33-200-KB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-flieger-chronograph-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-33-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "S.A.R. Flieger-Chronograph",
+      "model": "S.A.R. Flieger-Chronograph with metal bracelet",
+      "reference": "M1-41-33-200-MB",
+      "product_code": "M1-41-33-200-MB",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/s-a-r-flieger-chronograph-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-83-200-cb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sea-Timer BlackMotion",
+      "model": "Sea-Timer BlackMotion",
+      "reference": "M1-41-83-200-CB",
+      "product_code": "M1-41-83-200-CB",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sea-timer-blackmotion-high-performance-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-41-83-200-kb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sea-Timer BlackMotion",
+      "model": "Sea-Timer BlackMotion",
+      "reference": "M1-41-83-200-KB",
+      "product_code": "M1-41-83-200-KB",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sea-timer-blackmotion-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-06-501-lb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Chronograph",
+      "model": "Lunova Chronograph with crocodile leather strap",
+      "reference": "M1-43-06-501-LB-I",
+      "product_code": "M1-43-06-501-LB-I",
+      "dial": "Black-gray",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-chronograph-leather-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-06-501-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Chronograph",
+      "model": "Lunova Chronograph with vintage leather strap",
+      "reference": "M1-43-06-501-LB-II",
+      "product_code": "M1-43-06-501-LB-II",
+      "dial": "Black-gray",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-chronograph-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-06-501-lb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Chronograph",
+      "model": "Lunova Chronograph with suede strap",
+      "reference": "M1-43-06-501-LB-V",
+      "product_code": "M1-43-06-501-LB-V",
+      "dial": "Black-gray",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-chronograph-suede-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-16-500-lb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Date",
+      "model": "Lunova Date with crocodile leather strap",
+      "reference": "M1-43-16-500-LB-I",
+      "product_code": "M1-43-16-500-LB-I",
+      "dial": "Black-grey",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-date-leather-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-16-500-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Date",
+      "model": "Lunova Date with vintage leather strap",
+      "reference": "M1-43-16-500-LB-II",
+      "product_code": "M1-43-16-500-LB-II",
+      "dial": "Black-grey",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-date-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-26-500-lb-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Day/Date",
+      "model": "Lunova Day/Date with crocodile leather strap",
+      "reference": "M1-43-26-500-LB-I",
+      "product_code": "M1-43-26-500-LB-I",
+      "dial": "Black-gray",
+      "metal": "Titanium",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-day-date-leather-strap-brown/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-26-500-lb-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Day/Date",
+      "model": "Lunova Day/Date with vintage leather strap",
+      "reference": "M1-43-26-500-LB-II",
+      "product_code": "M1-43-26-500-LB-II",
+      "dial": "Black-gray",
+      "metal": "Titanium",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-day-date-vintage-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-43-26-500-lb-v",
+      "maker": "Mühle-Glashütte",
+      "collection": "Lunova Day/Date",
+      "model": "Lunova Day/Date with suede strap",
+      "reference": "M1-43-26-500-LB-V",
+      "product_code": "M1-43-26-500-LB-V",
+      "dial": "Black-gray",
+      "metal": "Titanium",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/lunova-day-date-suede-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-03-200-ab-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Moonphase",
+      "model": "Teutonia IV Moonphase in anthracite with slate gray Alcantara strap",
+      "reference": "M1-44-03-200-AB-I",
+      "product_code": "M1-44-03-200-AB-I",
+      "dial": "Anthracite",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-moonphase-anthracite-alcantara/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-03-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Moonphase",
+      "model": "Teutonia IV Moonphase in anthracite with black leather strap",
+      "reference": "M1-44-03-200-LB",
+      "product_code": "M1-44-03-200-LB",
+      "dial": "Anthracite",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-moonphase-anthracite-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-03-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Moonphase",
+      "model": "Teutonia IV Moonphase in anthracite with bracelet",
+      "reference": "M1-44-03-200-MB",
+      "product_code": "M1-44-03-200-MB",
+      "dial": "Anthracite",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-moonphase-anthracite-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-05-200-ab-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Moonphase",
+      "model": "Teutonia IV Moonphase with a dark blue Alcantara strap",
+      "reference": "M1-44-05-200-AB-II",
+      "product_code": "M1-44-05-200-AB-II",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-moonphase-alcantara-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-05-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Moonphase",
+      "model": "Teutonia IV Moonphase with leather strap",
+      "reference": "M1-44-05-200-LB",
+      "product_code": "M1-44-05-200-LB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-moonphase-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-05-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Moonphase",
+      "model": "Teutonia IV Moonphase with bracelet",
+      "reference": "M1-44-05-200-MB",
+      "product_code": "M1-44-05-200-MB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-moonphase-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-35-200-ab-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Chronograph",
+      "model": "Teutonia IV Chronograph with a dark blue Alcantara strap",
+      "reference": "M1-44-35-200-AB-II",
+      "product_code": "M1-44-35-200-AB-II",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-chronograph-alcantara-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-35-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Chronograph",
+      "model": "Teutonia IV Chronograph with leather strap",
+      "reference": "M1-44-35-200-LB",
+      "product_code": "M1-44-35-200-LB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-chronograph-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-35-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Chronograph",
+      "model": "Teutonia IV Chronograph with bracelet",
+      "reference": "M1-44-35-200-MB",
+      "product_code": "M1-44-35-200-MB",
+      "dial": "White",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-chronograph-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-43-200-ab-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Small Second",
+      "model": "Teutonia IV Small Second with alcantara strap",
+      "reference": "M1-44-43-200-AB-I",
+      "product_code": "M1-44-43-200-AB-I",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-small-second-black-alcantara/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-43-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Small Second",
+      "model": "Teutonia IV Small Second with leather strap",
+      "reference": "M1-44-43-200-LB",
+      "product_code": "M1-44-43-200-LB",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-small-second-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-43-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Small Second",
+      "model": "Teutonia IV Small Second with bracelet",
+      "reference": "M1-44-43-200-MB",
+      "product_code": "M1-44-43-200-MB",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-small-second-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-45-200-ab-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Small Second",
+      "model": "Teutonia IV Small Second in white with a dark blue Alcantara strap",
+      "reference": "M1-44-45-200-AB-II",
+      "product_code": "M1-44-45-200-AB-II",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-small-second-white-alcantara-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-45-200-lb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Small Second",
+      "model": "Teutonia IV Small Second in white with a black premium leather strap",
+      "reference": "M1-44-45-200-LB",
+      "product_code": "M1-44-45-200-LB",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-small-second-white-leather-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-45-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Small Second",
+      "model": "Teutonia IV Small Second in white with a stainless steel strap",
+      "reference": "M1-44-45-200-MB",
+      "product_code": "M1-44-45-200-MB",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-small-second-white-metal-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-53-1-200-ab-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Lady",
+      "model": "Teutonia IV Lady in anthracite with an Alcantara strap",
+      "reference": "M1-44-53-1-200-AB-I",
+      "product_code": "M1-44-53-1-200-AB-I",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-lady-anthracite-steel-alcantara/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-53-2-200-ab-i",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Lady",
+      "model": "Teutonia IV Lady in anthracite with a bezel in 18-karat gold",
+      "reference": "M1-44-53-2-200-AB-I",
+      "product_code": "M1-44-53-2-200-AB-I",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-lady-anthracite-gold-alcantara/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-44-59-2-200-ab-ii",
+      "maker": "Mühle-Glashütte",
+      "collection": "Teutonia IV Lady",
+      "model": "Teutonia IV Lady in raspberry with an 18-karat yellow gold bezel",
+      "reference": "M1-44-59-2-200-AB-II",
+      "product_code": "M1-44-59-2-200-AB-II",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/teutonia-iv-lady-himbeere-gold-alcantara-beige/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-02-200-ck",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Active Chronograph",
+      "model": "Sportivo Active Chronograph with canvas-rubber strap",
+      "reference": "M1-52-02-200-CK",
+      "product_code": "M1-52-02-200-CK",
+      "dial": "Blue with an embossed texture",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-active-chronograph-canvas-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-02-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Active Chronograph",
+      "model": "Sportivo Active Chronograph with bracelet",
+      "reference": "M1-52-02-200-MB",
+      "product_code": "M1-52-02-200-MB",
+      "dial": "Blue with an embossed texture",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-active-chronograph-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-13-200-ck",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Travel GMT",
+      "model": "Sportivo Travel GMT with canvas-rubber strap",
+      "reference": "M1-52-13-200-CK",
+      "product_code": "M1-52-13-200-CK",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-travel-gmt-canvas-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-13-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Travel GMT",
+      "model": "Sportivo Travel GMT with bracelet",
+      "reference": "M1-52-13-200-MB",
+      "product_code": "M1-52-13-200-MB",
+      "dial": "Black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-travel-gmt-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-22-200-ck",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Compass Date",
+      "model": "Sportivo Compass Date with canvas-rubber strap",
+      "reference": "M1-52-22-200-CK",
+      "product_code": "M1-52-22-200-CK",
+      "dial": "Blue with an embossed texture",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-compass-datum-canvas-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-22-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Compass Date",
+      "model": "Sportivo Compass Date with bracelet",
+      "reference": "M1-52-22-200-MB",
+      "product_code": "M1-52-22-200-MB",
+      "dial": "Blue with an embossed texture",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-compass-date-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-42-200-lk",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Big Date",
+      "model": "Sportivo Big Date in Deep blue with Leather/Rubberstrap",
+      "reference": "M1-52-42-200-LK",
+      "product_code": "M1-52-42-200-LK",
+      "dial": "Deep blue",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-big-date-deep-blue-leather-rubber-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-42-200-mb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Big Date",
+      "model": "Sportivo Big Date in Deep blue with bracelet",
+      "reference": "M1-52-42-200-MB",
+      "product_code": "M1-52-42-200-MB",
+      "dial": "Deep blue",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-big-date-deep-blue-bracelet/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "muhle-glashutte-m1-52-42-200-nb",
+      "maker": "Mühle-Glashütte",
+      "collection": "Sportivo Big Date",
+      "model": "Sportivo Big Date in Deep blue with textile strap",
+      "reference": "M1-52-42-200-NB",
+      "product_code": "M1-52-42-200-NB",
+      "dial": "Deep blue",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "muhle-glashutte_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.muehle-glashuette.de/en/watch/sportivo-big-date-deep-blue-textile-strap/",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}

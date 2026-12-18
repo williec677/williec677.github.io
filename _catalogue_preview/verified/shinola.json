@@ -1,0 +1,3040 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Shinola",
+  "records": [
+    {
+      "id": "shinola-s0110000010-1-wht-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - White",
+      "reference": "S0110000010-1-Wht-47-USA",
+      "product_code": "S0110000010-1-Wht-47-USA",
+      "dial": "White",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-white-47mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0110000012-1-blk-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Black",
+      "reference": "S0110000012-1-Blk-47-USA",
+      "product_code": "S0110000012-1-Blk-47-USA",
+      "dial": "Black",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0110000020-1-blk-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Black",
+      "reference": "S0110000020-1-Blk-41-USA",
+      "product_code": "S0110000020-1-Blk-41-USA",
+      "dial": "Black",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-black-41mm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0110000026-1-grn-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Green",
+      "reference": "S0110000026-1-Grn-41-USA",
+      "product_code": "S0110000026-1-Grn-41-USA",
+      "dial": "Green",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-green",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0110000047-1-blu-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Blue",
+      "reference": "S0110000047-1-Blu-47-USA",
+      "product_code": "S0110000047-1-Blu-47-USA",
+      "dial": "Blue",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0110000109-1-wht-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - White",
+      "reference": "S0110000109-1-Wht-41-USA",
+      "product_code": "S0110000109-1-Wht-41-USA",
+      "dial": "White",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0110000118-1-blk-48-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Black Blizzard Watch - Black",
+      "reference": "S0110000118-1-Blk-48-USA",
+      "product_code": "S0110000118-1-Blk-48-USA",
+      "dial": "Black",
+      "case_size_mm": 48,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-black-blizzard-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120000281-1-collegiate-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Collegiate",
+      "reference": "S0120000281-1-Collegiate-41-USA",
+      "product_code": "S0120000281-1-Collegiate-41-USA",
+      "dial": "Blue",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-collegiate",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120008179-1-wht-34-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Moon Phase Watch - White",
+      "reference": "S0120008179-1-Wht-34-USA",
+      "product_code": "S0120008179-1-Wht-34-USA",
+      "dial": "White",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-moon-phase-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120018331-1-mdntblu-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Watch - Midnight Blue",
+      "reference": "S0120018331-1-MdntBlu-43-USA",
+      "product_code": "S0120018331-1-MdntBlu-43-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-watch-midnight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120044134-1-wht-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Chronograph Watch - White",
+      "reference": "S0120044134-1-Wht-43-USA",
+      "product_code": "S0120044134-1-Wht-43-USA",
+      "dial": "White",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-chronograph-watch-white-tan",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120077932-1-wht-34-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Watch - White",
+      "reference": "S0120077932-1-Wht-34-USA",
+      "product_code": "S0120077932-1-Wht-34-USA",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120089887-1-mdntblu-40-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Midnight Blue",
+      "reference": "S0120089887-1-MdntBlu-40-USA",
+      "product_code": "S0120089887-1-MdntBlu-40-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-midnight-blue-1",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120089889-1-mtblk-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Matte Black",
+      "reference": "S0120089889-1-MtBlk-45-USA",
+      "product_code": "S0120089889-1-MtBlk-45-USA",
+      "dial": "Black",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-matte-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120089890-1-mdntblu-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Midnight Blue",
+      "reference": "S0120089890-1-MdntBlu-45-USA",
+      "product_code": "S0120089890-1-MdntBlu-45-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-midnight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120097178-1-glblk-43-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Lake Superior Monster Automatic Watch - Glossy Black",
+      "reference": "S0120097178-1-GlBlk-43-CHE",
+      "product_code": "S0120097178-1-GlBlk-43-CHE",
+      "dial": "Black",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/lake-superior-monster-automatic-watch-glossy-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120109242-1-glblk-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Glossy Black",
+      "reference": "S0120109242-1-GlBlk-47-USA",
+      "product_code": "S0120109242-1-GlBlk-47-USA",
+      "dial": "Black",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-glossy-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120109248-1-mtblk-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Matte Black",
+      "reference": "S0120109248-1-MtBlk-45-USA",
+      "product_code": "S0120109248-1-MtBlk-45-USA",
+      "dial": "Black",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-matte-black-leather",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120121829-1-alb-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Watch - Alabaster",
+      "reference": "S0120121829-1-Alb-43-USA",
+      "product_code": "S0120121829-1-Alb-43-USA",
+      "dial": "Alabaster",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-watch-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120141278-1-blk-38-usa",
+      "maker": "Shinola",
+      "collection": "Vinton",
+      "model": "Vinton Watch - Black",
+      "reference": "S0120141278-1-Blk-38-USA",
+      "product_code": "S0120141278-1-Blk-38-USA",
+      "dial": "Black",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/vinton-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120141501-1-wht-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - White",
+      "reference": "S0120141501-1-Wht-45-USA",
+      "product_code": "S0120141501-1-Wht-45-USA",
+      "dial": "White",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120141502-1-ivr-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Ivory",
+      "reference": "S0120141502-1-Ivr-41-USA",
+      "product_code": "S0120141502-1-Ivr-41-USA",
+      "dial": "Ivory",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-ivory",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120161938-1-coolgry-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Cool Gray",
+      "reference": "S0120161938-1-CoolGry-47-USA",
+      "product_code": "S0120161938-1-CoolGry-47-USA",
+      "dial": "Cool Gray",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-cool-gray",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120161945-1-mdntblu-38-usa",
+      "maker": "Shinola",
+      "collection": "Vinton",
+      "model": "Vinton Watch - Midnight Blue",
+      "reference": "S0120161945-1-MdntBlu-38-USA",
+      "product_code": "S0120161945-1-MdntBlu-38-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/vinton-watch-midnight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120161956-1-blk-43-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Bronze Monster Automatic Watch - Black",
+      "reference": "S0120161956-1-Blk-43-CHE",
+      "product_code": "S0120161956-1-Blk-43-CHE",
+      "dial": "Black w/ Glossy Lacquer",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bronze-monster-automatic-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120169380-1-grn-43-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Lake Ontario Monster Automatic Watch - Green",
+      "reference": "S0120169380-1-Grn-43-CHE",
+      "product_code": "S0120169380-1-Grn-43-CHE",
+      "dial": "Green",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/lake-ontario-monster-automatic-watch-green",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120172978-1-blu-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Date Watch - Blue",
+      "reference": "S0120172978-1-Blu-41-USA",
+      "product_code": "S0120172978-1-Blu-41-USA",
+      "dial": "Blue",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120183139-1-alb-38-usa",
+      "maker": "Shinola",
+      "collection": "Vinton",
+      "model": "Vinton Watch - Alabaster",
+      "reference": "S0120183139-1-Alb-38-USA",
+      "product_code": "S0120183139-1-Alb-38-USA",
+      "dial": "Alabaster",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/vinton-watch-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120183149-1-ivr-48-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Sport Chronograph Watch - Ivory",
+      "reference": "S0120183149-1-Ivr-48-USA",
+      "product_code": "S0120183149-1-Ivr-48-USA",
+      "dial": "Ivory",
+      "case_size_mm": 48,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-sport-chronograph-watch-ivory",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120183152-1-softwht-40-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Soft White",
+      "reference": "S0120183152-1-SoftWht-40-USA",
+      "product_code": "S0120183152-1-SoftWht-40-USA",
+      "dial": "Soft White",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-soft-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120194490-1-mdntblu-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Midnight Blue",
+      "reference": "S0120194490-1-MdntBlu-41-USA",
+      "product_code": "S0120194490-1-MdntBlu-41-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-midnight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120210678-1-wht-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Date Watch - White",
+      "reference": "S0120210678-1-Wht-41-USA",
+      "product_code": "S0120210678-1-Wht-41-USA",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-mother-of-pearl-tan",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120224031-1-blk-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Black",
+      "reference": "S0120224031-1-Blk-45-USA",
+      "product_code": "S0120224031-1-Blk-45-USA",
+      "dial": "Black",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120226482-1-sil-20-usa",
+      "maker": "Shinola",
+      "collection": "Bike Lock",
+      "model": "Bike Lock Watch - Silver",
+      "reference": "S0120226482-1-Sil-20-USA",
+      "product_code": "S0120226482-1-Sil-20-USA",
+      "dial": "Silver Sunray",
+      "case_size_mm": 20,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bike-lock-watch-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120231780-1-mdntblu-48-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Sport Chronograph Watch - Midnight Blue",
+      "reference": "S0120231780-1-MdntBlu-48-USA",
+      "product_code": "S0120231780-1-MdntBlu-48-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 48,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-sport-chronograph-watch-midnight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120235330-1-blk-39-che",
+      "maker": "Shinola",
+      "collection": "Mechanic",
+      "model": "Mechanic Watch - Black",
+      "reference": "S0120235330-1-Blk-39-CHE",
+      "product_code": "S0120235330-1-Blk-39-CHE",
+      "dial": "Black",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/mechanic-watch-black-dial",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120242280-1-nvy-20-usa",
+      "maker": "Shinola",
+      "collection": "Bike Lock",
+      "model": "Bike Lock Watch - Navy",
+      "reference": "S0120242280-1-Nvy-20-USA",
+      "product_code": "S0120242280-1-Nvy-20-USA",
+      "dial": "Navy Sunray",
+      "case_size_mm": 20,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bike-lock-watch-navy",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120242284-1-wht-38-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Day & Night Watch - White",
+      "reference": "S0120242284-1-Wht-38-USA",
+      "product_code": "S0120242284-1-Wht-38-USA",
+      "dial": "White",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-day-night-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120242288-1-ltsil-30-5-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Derby Watch - Light Silver",
+      "reference": "S0120242288-1-LtSil-30.5-USA",
+      "product_code": "S0120242288-1-LtSil-30.5-USA",
+      "dial": "Silver Opaline",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-watch-light-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120245779-1-petoskey-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Petoskey",
+      "reference": "S0120245779-1-Petoskey-41-USA",
+      "product_code": "S0120245779-1-Petoskey-41-USA",
+      "dial": "Petoskey",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-petoskey-tan",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120247286-1-nvy-40-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Monster GMT Automatic Watch - Navy",
+      "reference": "S0120247286-1-Nvy-40-CHE",
+      "product_code": "S0120247286-1-Nvy-40-CHE",
+      "dial": "Navy",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/monster-gmt-automatic-watch-navy",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120250992-1-ltsil-29x34-usa",
+      "maker": "Shinola",
+      "collection": "Bixby",
+      "model": "Bixby Watch - Light Silver",
+      "reference": "S0120250992-1-LtSil-29x34-USA",
+      "product_code": "S0120250992-1-LtSil-29x34-USA",
+      "case_size_mm": "29 x 34",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bixby-watch-light-silver-4",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120266178-1-ltsil-34-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Watch - Light Silver",
+      "reference": "S0120266178-1-LtSil-34-USA",
+      "product_code": "S0120266178-1-LtSil-34-USA",
+      "dial": "Light Silver Opaline",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-watch-light-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120266180-1-blk-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Watch - Black",
+      "reference": "S0120266180-1-Blk-43-USA",
+      "product_code": "S0120266180-1-Blk-43-USA",
+      "dial": "Black",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-c56-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120266187-1-blk-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Black",
+      "reference": "S0120266187-1-Blk-41-USA",
+      "product_code": "S0120266187-1-Blk-41-USA",
+      "dial": "Black",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120266278-1-blk-45-che",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Automatic Watch - Black",
+      "reference": "S0120266278-1-Blk-45-CHE",
+      "product_code": "S0120266278-1-Blk-45-CHE",
+      "dial": "Black",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-automatic-watch-black-leather",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120267028-1-blk-40-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Monster GMT Automatic Watch - Black",
+      "reference": "S0120267028-1-Blk-40-CHE",
+      "product_code": "S0120267028-1-Blk-40-CHE",
+      "dial": "Black",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/monster-gmt-automatic-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120273128-1-whtmop-38-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Day & Night Watch - White Mother of Pearl",
+      "reference": "S0120273128-1-WhtMOP-38-USA",
+      "product_code": "S0120273128-1-WhtMOP-38-USA",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-day-night-watch-white-mother-of-pearl",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120273181-1-whtmop-30-5-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Diamond Derby Watch - White Mother of Pearl",
+      "reference": "S0120273181-1-WhtMOP-30.5-USA",
+      "product_code": "S0120273181-1-WhtMOP-30.5-USA",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-watch-white-mother-of-pearl-two-tone",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120273241-1-cntntlblu-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Watch - Continental Blue",
+      "reference": "S0120273241-1-CntntlBlu-43-USA",
+      "product_code": "S0120273241-1-CntntlBlu-43-USA",
+      "dial": "Continental Blue",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-c56-watch-continental-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120273328-1-dkbrndg-40-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Bronze Monster GMT Automatic Watch - Dark Brown Degrade",
+      "reference": "S0120273328-1-DkBrnDg-40-CHE",
+      "product_code": "S0120273328-1-DkBrnDg-40-CHE",
+      "dial": "Brown Degrade",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bronze-monster-gmt-automatic-watch-dark-brown-degrade",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120274078-1-blk-43-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Ceramic Monster Automatic Watch - Black",
+      "reference": "S0120274078-1-Blk-43-CHE",
+      "product_code": "S0120274078-1-Blk-43-CHE",
+      "dial": "Black w/ Paper Texture",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/ceramic-monster-automatic-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120275531-1-ltsil-38-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Derby Day & Night Watch - Light Silver",
+      "reference": "S0120275531-1-LtSil-38-USA",
+      "product_code": "S0120275531-1-LtSil-38-USA",
+      "dial": "Light Silver Opaline",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-day-night-watch-light-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120282830-1-ltsil-25-usa",
+      "maker": "Shinola",
+      "collection": "Runabout",
+      "model": "Runabout Watch - Cream",
+      "reference": "S0120282830-1-LtSil-25-USA",
+      "product_code": "S0120282830-1-LtSil-25-USA",
+      "dial": "Light Silver Opaline",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runabout-watch-light-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120282835-1-whtmop-38-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Derby Watch - White Mother of Pearl",
+      "reference": "S0120282835-1-WhtMOP-38-USA",
+      "product_code": "S0120282835-1-WhtMOP-38-USA",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-watch-white-mother-of-pearl",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120282839-1-dkolv-48-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Sport Chronograph Watch - Dark Olive",
+      "reference": "S0120282839-1-DkOlv-48-USA",
+      "product_code": "S0120282839-1-DkOlv-48-USA",
+      "dial": "Deep Olive",
+      "case_size_mm": 48,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-sport-chronograph-watch-dark-olive",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120283783-1-wht-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - White",
+      "reference": "S0120283783-1-Wht-45-USA",
+      "product_code": "S0120283783-1-Wht-45-USA",
+      "dial": "White",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-white-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120283784-1-ivr-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Ivory",
+      "reference": "S0120283784-1-Ivr-41-USA",
+      "product_code": "S0120283784-1-Ivr-41-USA",
+      "dial": "Ivory",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-ivory-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120288785-1-wht-25-usa",
+      "maker": "Shinola",
+      "collection": "Runabout",
+      "model": "Runabout Watch - White",
+      "reference": "S0120288785-1-Wht-25-USA",
+      "product_code": "S0120288785-1-Wht-25-USA",
+      "dial": "White",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runabout-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120291090-1-cntntlblu-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Chronograph Watch - Continental Blue",
+      "reference": "S0120291090-1-CntntlBlu-43-USA",
+      "product_code": "S0120291090-1-CntntlBlu-43-USA",
+      "dial": "Continental Blue",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-c56-chronograph-watch-continental-blue-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120292978-1-cntntlblu-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Chronograph Watch - Continental Blue",
+      "reference": "S0120292978-1-CntntlBlu-43-USA",
+      "product_code": "S0120292978-1-CntntlBlu-43-USA",
+      "dial": "Continental Blue",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-c56-chronograph-watch-continental-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120292980-1-blkmop-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Black Mother of Pearl",
+      "reference": "S0120292980-1-BlkMOP-41-USA",
+      "product_code": "S0120292980-1-BlkMOP-41-USA",
+      "dial": "Black Mother of Pearl",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-black-mother-of-pearl",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120296788-1-whtmop-36-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Circadian Monster Automatic Watch - White Mother of Pearl",
+      "reference": "S0120296788-1-WhtMOP-36-CHE",
+      "product_code": "S0120296788-1-WhtMOP-36-CHE",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/circadian-monster-automatic-watch-white-mother-of-pearl",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120296789-1-grymop-36-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Circadian Monster Automatic Watch - Gray Mother of Pearl",
+      "reference": "S0120296789-1-GryMOP-36-CHE",
+      "product_code": "S0120296789-1-GryMOP-36-CHE",
+      "dial": "Gray Mother of Pearl",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/circadian-monster-automatic-watch-gray-mother-of-pearl",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299729-1-whtmop-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Mother Of Pearl",
+      "reference": "S0120299729-1-WhtMOP-41-USA",
+      "product_code": "S0120299729-1-WhtMOP-41-USA",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-mother-of-pearl",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299730-1-wht-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Moon Phase Watch - White",
+      "reference": "S0120299730-1-Wht-41-USA",
+      "product_code": "S0120299730-1-Wht-41-USA",
+      "dial": "White",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-moon-phase-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299731-1-petoskey-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Petoskey",
+      "reference": "S0120299731-1-Petoskey-41-USA",
+      "product_code": "S0120299731-1-Petoskey-41-USA",
+      "dial": "Petoskey",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-petoskey",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299732-1-wht-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - White",
+      "reference": "S0120299732-1-Wht-47-USA",
+      "product_code": "S0120299732-1-Wht-47-USA",
+      "dial": "White",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-white",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299734-1-petoskey-30-5-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Derby Watch - Petoskey",
+      "reference": "S0120299734-1-Petoskey-30.5-USA",
+      "product_code": "S0120299734-1-Petoskey-30.5-USA",
+      "dial": "Petoskey",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-watch-petoskey",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299735-1-crm-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Watch - Cream",
+      "reference": "S0120299735-1-Crm-43-USA",
+      "product_code": "S0120299735-1-Crm-43-USA",
+      "dial": "Cream",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-c56-watch-cream",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299736-1-crm-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Chronograph Watch - Cream",
+      "reference": "S0120299736-1-Crm-43-USA",
+      "product_code": "S0120299736-1-Crm-43-USA",
+      "dial": "Cream",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-c56-chronograph-watch-cream",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120299740-1-alb-36-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Circadian Monster Automatic Watch - Alabaster",
+      "reference": "S0120299740-1-Alb-36-CHE",
+      "product_code": "S0120299740-1-Alb-36-CHE",
+      "dial": "Alabaster",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/circadian-monster-automatic-watch-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120300078-1-gu-48-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Sport Chronograph Watch - Gunmetal",
+      "reference": "S0120300078-1-Gu-48-USA",
+      "product_code": "S0120300078-1-Gu-48-USA",
+      "dial": "Gunmetal",
+      "case_size_mm": 48,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-sport-chronograph-watch-gunmetal",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120301730-1-blk-40-usa",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Watch - Black",
+      "reference": "S0120301730-1-Blk-40-USA",
+      "product_code": "S0120301730-1-Blk-40-USA",
+      "dial": "Black",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-sport-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120301731-1-blu-40-usa",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Watch - Blue",
+      "reference": "S0120301731-1-Blu-40-USA",
+      "product_code": "S0120301731-1-Blu-40-USA",
+      "dial": "Blue",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-sport-watch-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120301733-1-canary-40-usa",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Watch - Canary",
+      "reference": "S0120301733-1-Canary-40-USA",
+      "product_code": "S0120301733-1-Canary-40-USA",
+      "dial": "Canary",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-sport-watch-canary",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120303678-1-blu-38-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Celestial Derby Watch - Blue Mother of Pearl Diamonds",
+      "reference": "S0120303678-1-Blu-38-USA",
+      "product_code": "S0120303678-1-Blu-38-USA",
+      "dial": "Blue Mother of Pearl",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/celestial-derby-watch-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120306831-1-petoskey-25-usa",
+      "maker": "Shinola",
+      "collection": "Runabout",
+      "model": "Runabout Watch - Petoskey",
+      "reference": "S0120306831-1-Petoskey-25-USA",
+      "product_code": "S0120306831-1-Petoskey-25-USA",
+      "dial": "Petoskey",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runabout-watch-petoskey",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120306832-1-petoskey-34-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Watch - Petoskey",
+      "reference": "S0120306832-1-Petoskey-34-USA",
+      "product_code": "S0120306832-1-Petoskey-34-USA",
+      "dial": "Petoskey",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-watch-petoskey",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307528-1-malachite-30-5-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Derby Watch - Malachite",
+      "reference": "S0120307528-1-Malachite-30.5-USA",
+      "product_code": "S0120307528-1-Malachite-30.5-USA",
+      "dial": "Green Malachite",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-watch-malachite",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307531-1-dkolv-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Chronograph Watch - Dark Olive",
+      "reference": "S0120307531-1-DkOlv-43-USA",
+      "product_code": "S0120307531-1-DkOlv-43-USA",
+      "dial": "Dark Olive",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-chronograph-watch-dark-olive",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307637-1-nude-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Nude",
+      "reference": "S0120307637-1-Nude-41-USA",
+      "product_code": "S0120307637-1-Nude-41-USA",
+      "dial": "Nude",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-nude",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307640-1-blk-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Black",
+      "reference": "S0120307640-1-Blk-41-USA",
+      "product_code": "S0120307640-1-Blk-41-USA",
+      "dial": "Black",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-black-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307643-1-denimblu-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Denim Blue",
+      "reference": "S0120307643-1-DenimBlu-41-USA",
+      "product_code": "S0120307643-1-DenimBlu-41-USA",
+      "dial": "Denim Blue",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-denim-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307656-1-blk-36-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Circadian Monster Automatic Watch - Gold",
+      "reference": "S0120307656-1-Blk-36-CHE",
+      "product_code": "S0120307656-1-Blk-36-CHE",
+      "dial": "Black",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/circadian-monster-automatic-watch-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307663-1-blk-45-usa",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Forged Carbon Monster Automatic Watch",
+      "reference": "S0120307663-1-Blk-45-USA",
+      "product_code": "S0120307663-1-Blk-45-USA",
+      "dial": "Black",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/forged-carbon-monster-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307783-1-sil-40-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Sport Chronograph Watch - Silver",
+      "reference": "S0120307783-1-Sil-40-USA",
+      "product_code": "S0120307783-1-Sil-40-USA",
+      "dial": "Silver",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-chronograph-watch-silver-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120307786-1-dkolv-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Watch - Dark Olive",
+      "reference": "S0120307786-1-DkOlv-43-USA",
+      "product_code": "S0120307786-1-DkOlv-43-USA",
+      "dial": "Dark Olive",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-watch-dark-olive",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120308428-1-blk-44-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Speedway Open Road Automatic Chronograph Watch - Black",
+      "reference": "S0120308428-1-Blk-44-USA",
+      "product_code": "S0120308428-1-Blk-44-USA",
+      "dial": "Black",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-speedway-open-road-automatic-chronograph-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120308430-1-mdntblu-44-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Speedway Open Road Automatic Chronograph Watch - Blue",
+      "reference": "S0120308430-1-MdntBlu-44-USA",
+      "product_code": "S0120308430-1-MdntBlu-44-USA",
+      "dial": "Midnight Blue",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-speedway-open-road-automatic-chronograph-watch-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120308479-1-cadetblu-36-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Cadet Blue",
+      "reference": "S0120308479-1-CadetBlu-36-USA",
+      "product_code": "S0120308479-1-CadetBlu-36-USA",
+      "dial": "Cadet Blue Mother of Pearl",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-cadet-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120310478-1-alb-39-usa",
+      "maker": "Shinola",
+      "collection": "Mechanic",
+      "model": "Mechanic Watch - Alabaster",
+      "reference": "S0120310478-1-Alb-39-USA",
+      "product_code": "S0120310478-1-Alb-39-USA",
+      "dial": "Alabaster",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/mechanic-watch-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120310479-1-blk-39-usa",
+      "maker": "Shinola",
+      "collection": "Mechanic",
+      "model": "Mechanic Watch - Black/Gold",
+      "reference": "S0120310479-1-Blk-39-USA",
+      "product_code": "S0120310479-1-Blk-39-USA",
+      "dial": "Black",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/mechanic-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120315240-1-blk-40-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Monster Worldtimer GMT Automatic Watch",
+      "reference": "S0120315240-1-Blk-40-CHE",
+      "product_code": "S0120315240-1-Blk-40-CHE",
+      "dial": "Black",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/monster-gmt-automatic-worldtimer-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120315245-1-blk-38-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Watch - Black",
+      "reference": "S0120315245-1-Blk-38-USA",
+      "product_code": "S0120315245-1-Blk-38-USA",
+      "dial": "Black",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-watch-38mm-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120315250-1-dayltblu-36-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Circadian Monster Automatic Watch - Daylight Blue",
+      "reference": "S0120315250-1-DayLtBlu-36-CHE",
+      "product_code": "S0120315250-1-DayLtBlu-36-CHE",
+      "dial": "Daylight Blue",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/circadian-monster-daylight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120315259-1-maize-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Collegiate - Wolverine",
+      "reference": "S0120315259-1-Maize-41-USA",
+      "product_code": "S0120315259-1-Maize-41-USA",
+      "dial": "Maize",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-wolverine",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120315260-1-dpgrn-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Collegiate - Spartan",
+      "reference": "S0120315260-1-DpGrn-41-USA",
+      "product_code": "S0120315260-1-DpGrn-41-USA",
+      "dial": "Deep Green Matte",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-spartan",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120315263-1-whtmop-25-usa",
+      "maker": "Shinola",
+      "collection": "Runabout",
+      "model": "Runabout Watch - MOP Diamond",
+      "reference": "S0120315263-1-WhtMOP-25-USA",
+      "product_code": "S0120315263-1-WhtMOP-25-USA",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runabout-watch-mop-diamond",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120484234-1-lakeblumop-39-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Lake Michigan Monster Automatic Dive Watch - Lake Michigan",
+      "reference": "S0120484234-1-LakeBluMOP-39-CHE",
+      "product_code": "S0120484234-1-LakeBluMOP-39-CHE",
+      "dial": "Lake Blue Mother of Pearl",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/monster-automatic-dive-watch-lake-michigan",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120484242-1-sunlake-39-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Lake Huron Monster Automatic Dive Watch - Lake Huron",
+      "reference": "S0120484242-1-SunLake-39-CHE",
+      "product_code": "S0120484242-1-SunLake-39-CHE",
+      "dial": "Sun Lake",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/monster-automatic-dive-watch-lake-huron",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120484266-1-lakegrnmop-39-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Lake Ontario Monster Automatic Dive Watch - Lake Ontario",
+      "reference": "S0120484266-1-LakeGrnMOP-39-CHE",
+      "product_code": "S0120484266-1-LakeGrnMOP-39-CHE",
+      "dial": "Lake Green Mother of Pearl",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/monster-automatic-dive-watch-lake-ontario",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120484270-1-whtmop-36-che",
+      "maker": "Shinola",
+      "collection": "Monster",
+      "model": "Circadian Monster Automatic Watch - Mother of Pearl Diamond",
+      "reference": "S0120484270-1-WhtMOP-36-CHE",
+      "product_code": "S0120484270-1-WhtMOP-36-CHE",
+      "dial": "White Mother of Pearl",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/circadian-monster-mother-of-pearl-diamond",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120490346-1-blk-37-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Exclusive Black",
+      "reference": "S0120490346-1-Blk-37-USA",
+      "product_code": "S0120490346-1-Blk-37-USA",
+      "dial": "Black",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-exclusive-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120491371-1-red-41-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Shinola x Detroit Red Wings Centennial Runwell Watch",
+      "reference": "S0120491371-1-Red-41-USA",
+      "product_code": "S0120491371-1-Red-41-USA",
+      "dial": "Red",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/shinola-detroit-red-wings-centennial-runwell-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120492673-1-alb-40-usa",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Watch - Midnight Blue",
+      "reference": "S0120492673-1-Alb-40-USA",
+      "product_code": "S0120492673-1-Alb-40-USA",
+      "dial": "Alabaster Sunray",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-watch-midnight-blue",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120492685-1-redjasper-39-che",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Gilda Radner Runwell Automatic Watch - Red Jasper",
+      "reference": "S0120492685-1-RedJasper-39-CHE",
+      "product_code": "S0120492685-1-RedJasper-39-CHE",
+      "dial": "Red Jasper",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/gilda-radner-runwell-automatic-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120492811-1-blkong-40-che",
+      "maker": "Shinola",
+      "collection": "Mackinac",
+      "model": "Mackinac Night Race Automatic Chronograph Watch",
+      "reference": "S0120492811-1-BlkOng-40-CHE",
+      "product_code": "S0120492811-1-BlkOng-40-CHE",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/mackinac-night-race-automatic-chronograph-watch",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494085-1-blk-43-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Bronze Runwell Watch - Black",
+      "reference": "S0120494085-1-Blk-43-USA",
+      "product_code": "S0120494085-1-Blk-43-USA",
+      "dial": "Black",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bronze-runwell-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494089-1-dkolv-43-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Bronze Runwell Watch - Dark Olive",
+      "reference": "S0120494089-1-DkOlv-43-USA",
+      "product_code": "S0120494089-1-DkOlv-43-USA",
+      "dial": "Dark Olive",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/bronze-runwell-watch-dark-olive",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494093-1-blk-38-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Watch - Black/Gold",
+      "reference": "S0120494093-1-Blk-38-USA",
+      "product_code": "S0120494093-1-Blk-38-USA",
+      "dial": "Espresso Black",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-watch-black-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494097-1-coolgry-43-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield C56 Chronograph Watch - Cool Gray",
+      "reference": "S0120494097-1-CoolGry-43-USA",
+      "product_code": "S0120494097-1-CoolGry-43-USA",
+      "dial": "Cool Gray",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-model-c56-chronograph-watch-cool-gray",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494101-1-sphmop-30-5-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Derby Watch - Sapphire",
+      "reference": "S0120494101-1-SphMOP-30.5-USA",
+      "product_code": "S0120494101-1-SphMOP-30.5-USA",
+      "dial": "Sapphire Mother of Pearl",
+      "case_size_mm": 30.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/derby-watch-sapphire",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494105-1-clrthryb-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Color Theory Cool",
+      "reference": "S0120494105-1-ClrThryB-41-USA",
+      "product_code": "S0120494105-1-ClrThryB-41-USA",
+      "dial": "Multi-color Triangle Print",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-color-theory-cool",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494109-1-clrthrya-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Color Theory Warm",
+      "reference": "S0120494109-1-ClrThryA-41-USA",
+      "product_code": "S0120494109-1-ClrThryA-41-USA",
+      "dial": "Multi-color Triangle Print",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-color-theory-warm",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494113-1-vaporgld-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Vapor Gold",
+      "reference": "S0120494113-1-VaporGld-41-USA",
+      "product_code": "S0120494113-1-VaporGld-41-USA",
+      "dial": "Vapor Gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-vapor-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494125-1-cypressgrn-41-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Cypress Green",
+      "reference": "S0120494125-1-CypressGrn-41-USA",
+      "product_code": "S0120494125-1-CypressGrn-41-USA",
+      "dial": "Cypress Green",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-cypress-green",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494137-1-coolgry-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Watch - Cool Gray",
+      "reference": "S0120494137-1-CoolGry-47-USA",
+      "product_code": "S0120494137-1-CoolGry-47-USA",
+      "dial": "Cool Gray",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-watch-47mm-cool-gray",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494145-1-rubymop-25-usa",
+      "maker": "Shinola",
+      "collection": "Runabout",
+      "model": "Runabout Watch - Ruby",
+      "reference": "S0120494145-1-RubyMOP-25-USA",
+      "product_code": "S0120494145-1-RubyMOP-25-USA",
+      "dial": "Ruby Mother of Pearl",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runabout-watch-ruby",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494149-1-vaporgld-38-usa",
+      "maker": "Shinola",
+      "collection": "Vinton",
+      "model": "Vinton Watch - Vapor Gold",
+      "reference": "S0120494149-1-VaporGld-38-USA",
+      "product_code": "S0120494149-1-VaporGld-38-USA",
+      "dial": "Vapor Gold",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/vinton-watch-vapor-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494492-1-blk-31-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Watch - Black/Gold",
+      "reference": "S0120494492-1-Blk-31-USA",
+      "product_code": "S0120494492-1-Blk-31-USA",
+      "dial": "Black",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-watch-black-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120494504-1-alb-31-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Watch - Alabaster",
+      "reference": "S0120494504-1-Alb-31-USA",
+      "product_code": "S0120494504-1-Alb-31-USA",
+      "dial": "Alabaster",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-watch-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120497718-1-blk-38-jpn",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Automatic Watch - Black/Gold",
+      "reference": "S0120497718-1-Blk-38-JPN",
+      "product_code": "S0120497718-1-Blk-38-JPN",
+      "dial": "Black Plume",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-automatic-watch-black-gold",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120497727-1-alb-38-jpn",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Automatic Watch - Alabaster",
+      "reference": "S0120497727-1-Alb-38-JPN",
+      "product_code": "S0120497727-1-Alb-38-JPN",
+      "dial": "Alabaster",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-automatic-watch-alabaster",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120497731-1-blk-38-jpn",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Automatic Watch - Black",
+      "reference": "S0120497731-1-Blk-38-JPN",
+      "product_code": "S0120497731-1-Blk-38-JPN",
+      "dial": "Black",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-automatic-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120498441-1-pnkirdscnt-31-usa",
+      "maker": "Shinola",
+      "collection": "Birdy",
+      "model": "Birdy Watch - Pink Iridescent",
+      "reference": "S0120498441-1-PnkIrdscnt-31-USA",
+      "product_code": "S0120498441-1-PnkIrdscnt-31-USA",
+      "dial": "Pink Iridescent",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/birdy-watch-pink-iridescent",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0120498597-1-blk-38-jpn",
+      "maker": "Shinola",
+      "collection": "Duck",
+      "model": "Duck Automatic 9085 Watch - Black",
+      "reference": "S0120498597-1-Blk-38-JPN",
+      "product_code": "S0120498597-1-Blk-38-JPN",
+      "dial": "Black",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/duck-automatic-9085-watch-black",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0130100235-1-petoskey-30-5-usa",
+      "maker": "Shinola",
+      "collection": "Derby",
+      "model": "Diamond Derby Watch - Petoskey",
+      "reference": "S0130100235-1-Petoskey-30.5-USA",
+      "product_code": "S0130100235-1-Petoskey-30.5-USA",
+      "dial": "Petoskey",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/diamond-derby-watch-petoskey",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0130103311-1-sil-45-usa",
+      "maker": "Shinola",
+      "collection": "Canfield",
+      "model": "Canfield Chronograph Sport Watch - Silver/Black Leather",
+      "reference": "S0130103311-1-Sil-45-USA",
+      "product_code": "S0130103311-1-Sil-45-USA",
+      "dial": "Silver",
+      "case_size_mm": 45,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/canfield-sport-watch-silver-black-leather",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0130103315-1-blk-47-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Chronograph Watch - Black/Black Leather",
+      "reference": "S0130103315-1-Blk-47-USA",
+      "product_code": "S0130103315-1-Blk-47-USA",
+      "dial": "Black",
+      "case_size_mm": 47,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-chronograph-watch-black-black-leather",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0130103411-1-blk-43-usa",
+      "maker": "Shinola",
+      "collection": "Detrola",
+      "model": "Detrola Watch - Black/Translucent",
+      "reference": "S0130103411-1-Blk-43-USA",
+      "product_code": "S0130103411-1-Blk-43-USA",
+      "dial": "Black",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/detrola-watch-black-translucent",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "shinola-s0130103419-1-warmsil-38-usa",
+      "maker": "Shinola",
+      "collection": "Runwell",
+      "model": "Runwell Coin Edge Watch - Warm Silver",
+      "reference": "S0130103419-1-WarmSil-38-USA",
+      "product_code": "S0130103419-1-WarmSil-38-USA",
+      "dial": "Silver",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "shinola_scripted_two_read_review_2026-12-17.csv",
+        "reviewed_on": "2026-12-17"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.shinola.com/products/runwell-coin-edge-watch-warm-silver",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
