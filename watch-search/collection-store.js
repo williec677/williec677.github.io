@@ -10,8 +10,6 @@ export const VERSION = 1;
 export const MAX_FILE = 16 * 1024 * 1024;
 const UNIFIED_FORMAT = 'mrtictoctalk.collection';
 const VAULT_FORMAT = 'mrtictoctalk.collector-vault';
-const VAULT_FIELDS = ['id', 'brand', 'model', 'reference', 'purchaseDate', 'purchase', 'valuation', 'estimateDate', 'condition',
-  'boxPapers', 'warrantyDate', 'lastService', 'nextService', 'notes', 'services', 'legacyName', 'legacyExpenses', 'photo_id', 'matched_by', 'collection', 'specs'];
 export const ERAS = ['modern', 'vintage', 'unknown'];
 export const UNIDENTIFIED = 'Unidentified watch';
 // Text limits match the site's Collector Vault so every Vault record fits.
@@ -19,7 +17,7 @@ const TEXT = { brand: 120, model: 160, reference: 120, condition: 120, box_paper
 const DATES = ['purchase_date', 'last_service', 'next_service'];
 const MONEY = ['purchase', 'estimate'];
 const FIELDS = ['id', 'catalogue_id', 'brand', 'model', 'reference', 'era', 'source', 'added_on',
-  ...DATES, ...MONEY, 'condition', 'box_papers', 'notes', 'vault', 'photo_id', 'matched_by', 'collection', 'specs'];
+  ...DATES, ...MONEY, 'condition', 'box_papers', 'notes', 'vault', ...Vault.photoKeys];
 const NOT_BACKUP = 'That file is not a My Collection backup, or none of its watches could be read. Nothing was changed.';
 
 const fail = message => { throw new Error(message); };
@@ -59,7 +57,7 @@ export const today = (now = new Date()) => [now.getFullYear(), now.getMonth() + 
   .map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
 
 function vaultCopy(value) {
-  if (!plain(value) || Object.keys(value).some(key => !VAULT_FIELDS.includes(key))) fail('The saved Collector Vault copy is not in the expected shape.');
+  if (!plain(value)) fail('The saved Collector Vault copy is not in the expected shape.');
   Vault.record(value, true, true);
   return value;
 }
@@ -93,7 +91,7 @@ export const titleOf = item => [item.brand, item.model, item.reference].filter(B
 export function fromVault(record) {
   Vault.record(record, true);
   return watch({
-    id: record.id, brand: record.brand ?? '', model: record.model || record.legacyName || '', reference: record.reference ?? '',
+    id: record.id, catalogue_id: record.catalogue_id, brand: record.brand ?? '', model: record.model || record.legacyName || '', reference: record.reference ?? '',
     source: 'manual', purchase_date: record.purchaseDate, purchase: record.purchase, estimate: record.valuation,
     condition: record.condition, box_papers: record.boxPapers, last_service: record.lastService, next_service: record.nextService,
     notes: record.notes, ...Vault.photoFields(record), vault: record
@@ -101,8 +99,10 @@ export function fromVault(record) {
 }
 
 export function toVault(item) {
+  const original = { ...item.vault };
+  for (const key of ['catalogue_id', ...Vault.photoKeys]) delete original[key];
   return {
-    ...item.vault, ...Vault.photoFields(item), id: item.id, brand: item.brand, model: item.model || UNIDENTIFIED, reference: item.reference,
+    ...original, ...Vault.photoFields(item), ...(item.catalogue_id ? { catalogue_id: item.catalogue_id } : {}), id: item.id, brand: item.brand, model: item.model || UNIDENTIFIED, reference: item.reference,
     purchaseDate: item.purchase_date, purchase: item.purchase, valuation: item.estimate, condition: item.condition,
     boxPapers: item.box_papers, lastService: item.last_service, nextService: item.next_service, notes: item.notes,
     services: item.vault?.services ?? [], warrantyDate: item.vault?.warrantyDate ?? '',
