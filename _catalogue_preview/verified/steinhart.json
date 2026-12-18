@@ -1,0 +1,1414 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Steinhart",
+  "records": [
+    {
+      "id": "steinhart-101-1356",
+      "maker": "Steinhart",
+      "collection": "Barrique",
+      "model": "BARRIQUE",
+      "reference": "101-1356",
+      "product_code": "101-1356",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/barrique.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0294",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One Vintage",
+      "reference": "103-0294",
+      "product_code": "103-0294",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-vintage.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0495",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One vintage Dual Time premium",
+      "reference": "103-0495",
+      "product_code": "103-0495",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-1-vintage-dual-time-premium.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0532",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 2 WHITE",
+      "reference": "103-0532",
+      "product_code": "103-0532",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-two-white.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0575",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One Bronze GREEN",
+      "reference": "103-0575",
+      "product_code": "103-0575",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-1-bronze-1.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0662",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT Titan premium Ceramic",
+      "reference": "103-0662",
+      "product_code": "103-0662",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-titan-500-premium.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0713",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One vintage GMT",
+      "reference": "103-0713",
+      "product_code": "103-0713",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-vintage-gmt.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0746",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 PINK-GOLD Ceramic",
+      "reference": "103-0746",
+      "product_code": "103-0746",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-pink-gold-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0766",
+      "maker": "Steinhart",
+      "collection": "Triton",
+      "model": "Triton 30 ATM BLUE",
+      "reference": "103-0766",
+      "product_code": "103-0766",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/triton-30-atm-blau.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0835",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT BLUE-RED",
+      "reference": "103-0835",
+      "product_code": "103-0835",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-blue-red.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0836",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT BLACK-RED",
+      "reference": "103-0836",
+      "product_code": "103-0836",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-black-red.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0851",
+      "maker": "Steinhart",
+      "collection": "Triton",
+      "model": "Triton 30 ATM BLACK",
+      "reference": "103-0851",
+      "product_code": "103-0851",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/triton-30-atm-black.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-0925-1",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 vintage Military",
+      "reference": "103-0925-1",
+      "product_code": "103-0925-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-vintage-military.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1021",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 BEIGE Ceramic",
+      "reference": "103-1021",
+      "product_code": "103-1021",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-39-beige.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1039",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One Vintage two-tone",
+      "reference": "103-1039",
+      "product_code": "103-1039",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-vintage-bicolor.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1099",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT BLUE-RED Ceramic",
+      "reference": "103-1099",
+      "product_code": "103-1099",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-blue-red-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1194-1",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 2 premium Carbon",
+      "reference": "103-1194-1",
+      "product_code": "103-1194-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-2-premium-carbon.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1209",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT BLACK-RED Ceramic",
+      "reference": "103-1209",
+      "product_code": "103-1209",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-black-red-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1256-1",
+      "maker": "Steinhart",
+      "collection": "Traveller",
+      "model": "TRAVELLER GMT",
+      "reference": "103-1256-1",
+      "product_code": "103-1256-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/traveller-gmt.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1260",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 black MILITARY Camouflage",
+      "reference": "103-1260",
+      "product_code": "103-1260",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-camouflage.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1315-1",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 vintage GMT green",
+      "reference": "103-1315-1",
+      "product_code": "103-1315-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-vintage-gmt-green.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1322",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT BLUE-RED Ceramic blue dial",
+      "reference": "103-1322",
+      "product_code": "103-1322",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-blue-red-ceramic-blue-dial.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1341-1",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 Metropole",
+      "reference": "103-1341-1",
+      "product_code": "103-1341-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-metropole.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1368-1",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One Vintage Chronograph II",
+      "reference": "103-1368-1",
+      "product_code": "103-1368-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-vintage-chronograph-ii.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1384",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 GMT Titan premium Ceramic",
+      "reference": "103-1384",
+      "product_code": "103-1384",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-gmt-titan-premium-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1385",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 Adventure vintage",
+      "reference": "103-1385",
+      "product_code": "103-1385",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-adventure-vintage.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1425",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 Adventure pink gold",
+      "reference": "103-1425",
+      "product_code": "103-1425",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-adventure-pink-gold.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1480",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT black-green Ceramic",
+      "reference": "103-1480",
+      "product_code": "103-1480",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-black-green-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1489",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One GMT Tungsten",
+      "reference": "103-1489",
+      "product_code": "103-1489",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-gmt-tungsten.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1530",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 Metropole pistachio",
+      "reference": "103-1530",
+      "product_code": "103-1530",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-metropole-pistachio.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1533",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean GMT 39 white dial ceramic",
+      "reference": "103-1533",
+      "product_code": "103-1533",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-gmt-39-white-dial-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1534",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean GMT 42 white dial ceramic",
+      "reference": "103-1534",
+      "product_code": "103-1534",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-gmt-42-white-dial-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1560",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 vintage GMT premium white ceramic",
+      "reference": "103-1560",
+      "product_code": "103-1560",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-vintage-gmt-premium-white-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1562",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One Vintage Black Edition",
+      "reference": "103-1562",
+      "product_code": "103-1562",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-vintage-black-edition-2.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-103-1563",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean One Vintage Copper Edition",
+      "reference": "103-1563",
+      "product_code": "103-1563",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-one-vintage-copper-edition.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-104-1487-1",
+      "maker": "Steinhart",
+      "collection": "Aviation",
+      "model": "Aviation",
+      "reference": "104-1487-1",
+      "product_code": "104-1487-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/aviation.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1220",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "MARINE Mondphase silver",
+      "reference": "105-1220",
+      "product_code": "105-1220",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-mondphase-silver.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1221",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "MARINE Mondphase blue",
+      "reference": "105-1221",
+      "product_code": "105-1221",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-mondphase-blue.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1222",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "MARINE 42 automatic white",
+      "reference": "105-1222",
+      "product_code": "105-1222",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-42-automatic-white.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1310",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "MARINE CHRONOMETER 42 white roman",
+      "reference": "105-1310",
+      "product_code": "105-1310",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-chronometer-42-white-roman.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1381-p",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "Marine Limited Edition silver",
+      "reference": "105-1381-p",
+      "product_code": "105-1381-p",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-limited-edition-silver-p.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1454",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "Marine 42 Moon Phase Zodiac",
+      "reference": "105-1454",
+      "product_code": "105-1454",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-42-moon-phase-zodiac.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1456",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "MARINE 42 automatic silver",
+      "reference": "105-1456",
+      "product_code": "105-1456",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-42-automatic-silver.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-105-1505",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "MARINE 42 automatic black",
+      "reference": "105-1505",
+      "product_code": "105-1505",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-42-automatic-black.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-0373",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "Nav B-Uhr 47 premium automatik",
+      "reference": "106-0373",
+      "product_code": "106-0373",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-uhr-47-premium-automatik.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-0451",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "Marine-Chronograph Bronze Premium",
+      "reference": "106-0451",
+      "product_code": "106-0451",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-chronograph-bronze-premium.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-1141",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 2 BLACK",
+      "reference": "106-1141",
+      "product_code": "106-1141",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-2-black.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-1364",
+      "maker": "Steinhart",
+      "collection": "Ocean",
+      "model": "Ocean 39 vintage GMT premium red ceramic",
+      "reference": "106-1364",
+      "product_code": "106-1364",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/ocean-39-vintage-gmt-premium-blue-red-red-ceramic.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-1386-1",
+      "maker": "Steinhart",
+      "collection": "Architect",
+      "model": "Architect",
+      "reference": "106-1386-1",
+      "product_code": "106-1386-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/architect.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-1449-1",
+      "maker": "Steinhart",
+      "collection": "Barrique",
+      "model": "BARRIQUE Classique",
+      "reference": "106-1449-1",
+      "product_code": "106-1449-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/barrique-classique.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-1498",
+      "maker": "Steinhart",
+      "collection": "Architect",
+      "model": "Architect gold black",
+      "reference": "106-1498",
+      "product_code": "106-1498",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/architect-gold-black.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-106-1556-1",
+      "maker": "Steinhart",
+      "collection": "Architect",
+      "model": "Architect DUAL TIME",
+      "reference": "106-1556-1",
+      "product_code": "106-1556-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/architect-dual-time.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-107-0371",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "Nav B-Uhr 47 Handaufzug Black",
+      "reference": "107-0371",
+      "product_code": "107-0371",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-uhr-47-handaufzug-black.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-107-1029-1",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "Nav B-Uhr 44 date",
+      "reference": "107-1029-1",
+      "product_code": "107-1029-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-uhr-44-date.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-107-1093-1",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "Nav B-Uhr 42 A-Muster",
+      "reference": "107-1093-1",
+      "product_code": "107-1093-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-uhr-42-a-muster.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-107-1094-1",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "Nav B-Uhr 42 B-Muster",
+      "reference": "107-1094-1",
+      "product_code": "107-1094-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-uhr-42-b-muster.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-0324",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "Marine-Officer Beige",
+      "reference": "108-0324",
+      "product_code": "108-0324",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-officer-beige.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-0923",
+      "maker": "Steinhart",
+      "collection": "Marine",
+      "model": "Marine-Chronograph Bronze Premium Römisch",
+      "reference": "108-0923",
+      "product_code": "108-0923",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/marine-chronograph-bronze-premium-roemisch.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-1067-1",
+      "maker": "Steinhart",
+      "collection": "Pilot",
+      "model": "Pilot Chronograph 42 SUMMER EDITION",
+      "reference": "108-1067-1",
+      "product_code": "108-1067-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/pilot-chronograph-42-summer-edition.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-1121-1",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "NAV.B-CHRONO 42 CLASSIC A-TYPE",
+      "reference": "108-1121-1",
+      "product_code": "108-1121-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-chrono-42-classic-a-type.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-1150",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "NAV.B-CHRONO 42 SILVER A-TYPE",
+      "reference": "108-1150",
+      "product_code": "108-1150",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-chrono-42-silver-a-type.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-1157-1",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "NAV.B - Monopusher 42",
+      "reference": "108-1157-1",
+      "product_code": "108-1157-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-monopusher-42.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-1330-1",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "NAV.B-CHRONO 42 SKELETON",
+      "reference": "108-1330-1",
+      "product_code": "108-1330-1",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-chrono-42-skeleton.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-108-1517",
+      "maker": "Steinhart",
+      "collection": "Nav B",
+      "model": "NAV.B-CHRONO 42 SILVER B-TYPE",
+      "reference": "108-1517",
+      "product_code": "108-1517",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/nav-b-chrono-42-silver-b-type.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-109-0948-p",
+      "maker": "Steinhart",
+      "collection": "Military",
+      "model": "MILITARY 47 ST1 silber Ltd. Edition",
+      "reference": "109-0948-p",
+      "product_code": "109-0948-p",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/military-47-st1-silber-ltd-edition.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-109-0949-p",
+      "maker": "Steinhart",
+      "collection": "Military",
+      "model": "MILITARY 47 ST1 pink gold Ltd. Edition",
+      "reference": "109-0949-p",
+      "product_code": "109-0949-p",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/military-47-st1-pink-gold-ltd-edition.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "steinhart-109-1526-p",
+      "maker": "Steinhart",
+      "collection": "Barrique",
+      "model": "BARRIQUE Skull Copper Edition",
+      "reference": "109-1526-p",
+      "product_code": "109-1526-p",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "steinhart_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.steinhartwatches.de/de/barrique-skull-copper-edition.html",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
