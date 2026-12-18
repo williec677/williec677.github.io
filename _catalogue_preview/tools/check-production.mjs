@@ -70,6 +70,7 @@ const browseUiPaths = new Set([
   'assets/js/watch-directory.js', 'assets/css/watch-directory.css', 'watch-search/find.js',
   'watch-search/index.html', 'watch-search/search-box.js', 'watch-search/search-box.css'
 ]);
+const directoryToolPaths = new Set(['_tools/build-browse-pages.mjs', '_tools/tests/browse-pages.test.cjs', '_tools/tests/search-lookup.test.cjs']);
 const isDirectoryPage = path => /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
 const isBrowseUi = path => browseUiPaths.has(path) || isDirectoryPage(path);
 const takedownSource = '_data/photo_takedown.json';
@@ -220,7 +221,9 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     for (const [status, ...names] of changes) {
       // The generated watch directory (watches/) is rebuilt from the catalogue, so a catalogue change carries it; its pages are
       // still checked for staleness by the browse-pages test and for size by measure() above.
-      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW || isDirectoryPage(path), 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
+      // The directory builder and its tests (#76 size budget, #78 brand-page pagination) may ride along with a catalogue
+      // change, because the catalogue is what the builder publishes; every other site file is still refused.
+      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW || isDirectoryPage(path) || directoryToolPaths.has(path), 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
     }
     const outside = list => list.filter(path => !inPublic(path) && !path.startsWith('watches/'));
     assert.deepEqual(outside(built), outside(baseline), 'Production output inventory changed outside /watch-search/');
