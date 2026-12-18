@@ -230,7 +230,7 @@
       ['Estimated gain or loss',change], ['Service reminder',service.text]
     ]));
     if (suggestion) {
-      item.suggestedWatch = { record: suggestion, photos: photoData };
+      item.suggestedWatch = suggestion;
       const prompt = el('div', null, 'vault-photo-prompt');
       const identity = [suggestion.maker, suggestion.model || suggestion.collection, suggestion.reference].join(' ');
       const code = suggestion.product_code !== suggestion.reference ? ' (' + suggestion.product_code + ')' : '';

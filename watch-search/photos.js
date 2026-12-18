@@ -1,4 +1,4 @@
-import { normalize, referenceKey, stylesOf } from './lookup.js';
+import { display, normalize, referenceKey, stylesOf } from './lookup.js';
 
 const imagePath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
 const photoId = /^[a-z0-9-]+$/;
@@ -69,26 +69,59 @@ const specificationAliases = {
   bracelet: ['bracelet', 'strap'], bezel: ['bezel']
 };
 
-export function clearPhotoAfterIdentityEdit(watch, original) {
-  if (!original || !['brand', 'model', 'reference'].some(key => watch[key] !== original[key])) return;
+function clearCatalogueFields(watch) {
   for (const key of ['maker', 'product_code', 'photo_id', 'collection', 'specs', ...Object.values(specificationAliases).flat()]) {
     watch[key] = undefined;
   }
+}
+
+export function clearPhotoAfterIdentityEdit(watch, original) {
+  if (!original || !['brand', 'model', 'reference'].some(key => watch[key] !== original[key])) return;
+  clearCatalogueFields(watch);
   if (watch.matched_by !== 'none') watch.matched_by = undefined;
   watch.catalogue_id = null;
   watch.source = 'manual';
 }
 
-function identityAgrees(watch, record) {
-  const agrees = (values, expected) => values.filter(present).every(value =>
-    typeof value === 'string' && expected.some(candidate => nonempty(candidate) && label(value) === label(candidate)));
-  return agrees([watch.maker, watch.brand], [record.maker]) &&
-    agrees([watch.reference], [record.reference, record.product_code]) &&
-    agrees([watch.product_code], [record.product_code]) &&
-    agrees([watch.collection], [record.collection]) &&
-    agrees([watch.model], [record.model || record.collection]) &&
+export function catalogueSpecs(record) {
+  const specs = {
+    dial: record.dial, bezel: record.bezel, bracelet: record.bracelet,
+    size: record.case_size_mm ? record.case_size_mm + ' mm' : '', metal: record.metal
+  };
+  return Object.fromEntries(Object.entries(specs).filter(([, value]) => value).map(([key, value]) => [key, display(value)]));
+}
+
+export function confirmedWatch(watch, record) {
+  if (!nonempty(record.model)) throw new Error('The catalogue match is missing a model name.');
+  const identity = {
+    brand: record.maker, model: record.model, reference: record.reference,
+    catalogue_id: record.id, product_code: record.product_code, collection: record.collection,
+    specs: catalogueSpecs(record), matched_by: 'you'
+  };
+  const updated = { ...watch };
+  clearCatalogueFields(updated);
+  if (watch.vault) {
+    updated.vault = { ...watch.vault };
+    clearCatalogueFields(updated.vault);
+    Object.assign(updated.vault, identity);
+  }
+  return { ...updated, ...identity };
+}
+
+function identityAgrees(watch, record, requireAll = false) {
+  const agrees = (values, ...expected) => {
+    const supplied = values.filter(present);
+    return (!requireAll || supplied.length > 0) && supplied.every(value =>
+      typeof value === 'string' && expected.some(candidate => nonempty(candidate) && label(value) === label(candidate)));
+  };
+  return nonempty(record.model) &&
+    agrees([watch.maker, watch.brand], record.maker) &&
+    agrees([watch.reference], record.reference, requireAll ? undefined : record.product_code) &&
+    agrees([watch.product_code], record.product_code) &&
+    agrees([watch.collection], record.collection) &&
+    agrees([watch.model], record.model) &&
     Object.entries(specificationAliases).every(([key, fields]) =>
-      agrees([...fields.map(field => watch[field]), watch.specs?.[key]], [record[key]]));
+      agrees([...fields.map(field => watch[field]), watch.specs?.[key]], record[key]));
 }
 
 export function exactRecord(watch, context) {
@@ -98,7 +131,7 @@ export function exactRecord(watch, context) {
     return record && identityAgrees(watch, record) ? record : null;
   }
   // A saved reference can also contain a full maker code. A variant reference on its own is ambiguous.
-  const code = watch.product_code || watch.reference;
+  const code = present(watch.product_code) ? watch.product_code : watch.reference;
   if (!nonempty(code)) return null;
   const candidates = context.records.filter(record =>
     label(record.product_code) === label(code) && identityAgrees(watch, record));
@@ -120,7 +153,8 @@ export function matchWatch(watch, context) {
   if (exactFamily.length) options = exactFamily;
   if (!options.length) return null;
   if (new Set(options.map(record => record.maker + '\n' + record.collection)).size !== 1) return null;
-  return options.sort((a, b) => a.reference.localeCompare(b.reference))[0];
+  const [candidate] = options.sort((a, b) => a.reference.localeCompare(b.reference));
+  return nonempty(candidate.model) ? candidate : null;
 }
 
 export function photoFor(watch, data, context) {
@@ -130,7 +164,7 @@ export function photoFor(watch, data, context) {
   if (!nonempty(record?.product_code)) return defaultPhoto;
   const match = Object.entries(data.photos).find(([id, photo]) =>
     label(photo.watch.product_code) === label(record.product_code) &&
-    identityAgrees(record, photo.watch) && eligiblePhoto(data, id));
+    identityAgrees(record, photo.watch, true) && eligiblePhoto(data, id));
   if (!match) return defaultPhoto;
   const [id, photo] = match;
   return { ...photo, src: photo.file, matched: id, level: 'exact', brand: photo.watch.maker };

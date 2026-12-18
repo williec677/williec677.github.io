@@ -3,56 +3,16 @@
     "image": "/assets/img/models/rolex/sea-dweller-126600.webp",
     "image_alt": "Rolex Sea-Dweller 126600 in Oystersteel with a black dial, black bezel and Oyster bracelet",
     "image_credit": "Rolex",
-    "reference": "126600",
-    "product_code": "M126600-0002"
-  },
-  "tissot-prx-powermatic-80": {
-    "image": "/assets/img/watches/tissot-prx-40.webp",
-    "image_alt": "A Tissot PRX Powermatic 80 with a blue dial on an integrated steel bracelet",
-    "image_credit": "Tissot",
-    "reference": "T137.407",
-    "product_code": "T137.407.11.041.00"
-  },
-  "tissot-prx-quartz": {
-    "image": "/assets/img/watches/tissot-prx-quartz.webp",
-    "image_alt": "A Tissot PRX Quartz with a blue sunburst dial on an integrated steel bracelet",
-    "image_credit": "Tissot",
-    "reference": "T137.410",
-    "product_code": "T137.410.11.041.00"
-  },
-  "tissot-gentleman": {
-    "image": "/assets/img/watches/tissot-gentleman.webp",
-    "image_alt": "A Tissot Gentleman with a blue dial on a stainless steel bracelet",
-    "image_credit": "Tissot",
-    "reference": "T127.407",
-    "product_code": "T127.407.11.041.00"
-  },
-  "seiko-5-sports-srpd": {
-    "image": "/assets/img/watches/seiko-srpd.webp",
-    "image_alt": "A Seiko 5 Sports SRPD with a black dial and a day date window on a steel bracelet",
-    "image_credit": "Seiko",
-    "reference": "SRPD55",
-    "product_code": "SRPD55"
-  },
-  "seiko-presage-srpb43": {
-    "image": "/assets/img/watches/seiko-presage-srpb43.webp",
-    "image_alt": "A Seiko Presage Cocktail Time with a light blue dial and a black leather strap",
-    "image_credit": "Seiko",
-    "reference": "SRPB43",
-    "product_code": "SRPB43"
-  },
-  "seiko-spb143": {
-    "image": "/assets/img/watches/seiko-spb143.webp",
-    "image_alt": "A Seiko Prospex SPB143 62MAS reissue with a charcoal grey dial on a steel bracelet",
-    "image_credit": "Seiko",
-    "reference": "SPB143",
-    "product_code": "SPB143"
-  },
-  "seiko-turtle": {
-    "image": "/assets/img/watches/seiko-turtle.webp",
-    "image_alt": "A Seiko Prospex Turtle diver with a black dial and a black rubber strap",
-    "image_credit": "Seiko",
-    "reference": "SRPE93",
-    "product_code": "SRPE93"
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Sea-Dweller",
+      "model": "Sea-Dweller",
+      "reference": "126600",
+      "product_code": "M126600-0002",
+      "metal": "Oystersteel",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   }
 }

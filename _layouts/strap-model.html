@@ -14,7 +14,7 @@ layout: default
   {%- if wimg and wimg.image -%}
   <figure class="post-hero strap-watch-hero">
     <img src="{{ wimg.image | relative_url }}" alt="{{ wimg.image_alt | escape }}" width="800" height="800">
-    <figcaption>{{ wimg.product_code }} · Image: {{ wimg.image_credit }}</figcaption>
+    <figcaption>{{ wimg.watch.product_code }} · Image: {{ wimg.image_credit }}</figcaption>
   </figure>
   {%- else -%}
   <figure class="post-hero strap-watch-hero">

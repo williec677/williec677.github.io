@@ -144,6 +144,77 @@ test('saved catalogue IDs and product codes must agree with every supplied ident
   assert.equal(photoFor({ ...steel, metal: gold.metal }, photos).level, 'silhouette');
 });
 
+test('direct matches require the whole configuration for Rolex and other brands', async () => {
+  const { exactRecord, photoFor, photoIdentityFields } = await matcher;
+  const steel = catalogueRecord('M126600-0002');
+  const actualOther = records.find(record => record.maker === 'Omega' && record.model);
+  // Exercise a complete non-Rolex configuration without approving any additional production photos.
+  const other = { ...actualOther, metal: 'Stainless steel', dial: 'Black', bezel: 'Tachymeter', bracelet: 'Stainless steel' };
+  const nonRolexPhoto = {
+    ...photos.photos['rolex-sea-dweller-126600'],
+    watch: Object.fromEntries(photoIdentityFields.map(field => [field, other[field]]))
+  };
+  const fixture = { ...reviewedPhotos, photos: { 'reviewed-other': nonRolexPhoto } };
+
+  for (const [record, data] of [[steel, reviewedPhotos], [other, fixture]]) {
+    assert.equal(photoFor(record, data).level, 'exact');
+    assert.equal(photoFor({ maker: record.maker, model: record.model, product_code: record.product_code }, data, {}).level,
+      'silhouette');
+    for (const field of photoIdentityFields) {
+      assert.equal(photoFor({ ...record, [field]: '' }, data).level, 'silhouette', record.maker + ' ' + field);
+    }
+    const incompleteRecord = { ...record, model: '' };
+    assert.equal(exactRecord({ catalogue_id: record.id }, { records: [incompleteRecord] }), null);
+    assert.equal(photoFor({ catalogue_id: record.id }, data, { records: [{ ...record, bezel: '' }] }).level, 'silhouette');
+    assert.equal(photoFor({ catalogue_id: record.id, specs: { bracelet: 'Conflicting bracelet' } }, data,
+      { records: [record] }).level, 'silhouette');
+  }
+  assert.equal(photoFor(actualOther, reviewedPhotos).level, 'silhouette');
+  assert.equal(photoFor(actualOther, fixture).level, 'silhouette');
+  assert.equal(photoFor({ catalogue_id: steel.id }, reviewedPhotos, { records: [steel] }).level, 'exact');
+  const lookup = await context;
+  for (const reference of ['126600', 'M126600', 'M126600-000', 'M1266000002']) {
+    assert.equal(exactRecord({ brand: 'Rolex', reference }, lookup), null, reference);
+  }
+  assert.equal(exactRecord({ brand: 'Rolex', reference: steel.product_code }, lookup), steel);
+});
+
+test('confirming the steel Sea-Dweller replaces conflicting identity and removes stale photo data', async () => {
+  const { confirmedWatch, exactRecord, photoFor } = await matcher;
+  const { watch, fromVault, toVault } = await import('../../watch-search/collection-store.js');
+  const steel = catalogueRecord('M126600-0002');
+  const gold = catalogueRecord('M126603-0001');
+  const original = fromVault({
+    id: 'saved', catalogue_id: gold.id, brand: 'Omega', maker: 'Omega', model: 'Seamaster', collection: 'Seamaster',
+    reference: gold.reference, product_code: gold.product_code, photo_id: 'rolex-sea-dweller', purchase: 100,
+    warrantyDate: '2027-01-01', notes: 'Keep this note', dial: 'Blue', dial_color: 'Blue', bezel: gold.bezel, strap: 'Rubber', bracelet: 'Rubber',
+    metal: gold.metal, material: gold.metal, case_material: gold.metal,
+    specs: { dial: 'Blue', bezel: gold.bezel, bracelet: 'Rubber', size: '44 mm', metal: gold.metal }
+  });
+  assert.throws(() => confirmedWatch(original, { ...steel, model: '' }), /missing a model name/);
+  const persisted = watch({ ...original, ...confirmedWatch(original, steel) });
+  assert.equal(persisted.catalogue_id, steel.id);
+  assert.equal(persisted.brand, steel.maker);
+  for (const field of ['model', 'collection', 'reference', 'product_code']) assert.equal(persisted[field], steel[field]);
+  assert.deepEqual(persisted.specs, {
+    metal: steel.metal, dial: steel.dial, bezel: steel.bezel, bracelet: steel.bracelet, size: '43 mm'
+  });
+  const exported = toVault(persisted);
+  for (const field of ['maker', 'case_material', 'metal', 'material', 'dial', 'dial_color', 'bracelet', 'strap', 'bezel', 'photo_id']) {
+    assert.equal(persisted[field], undefined, field);
+    assert.equal(exported[field], undefined, field);
+    assert.equal(persisted.vault[field], undefined, field);
+  }
+  assert.equal(persisted.vault.reference, steel.reference);
+  assert.deepEqual(persisted.vault.specs, persisted.specs);
+  assert.equal(persisted.vault.warrantyDate, original.vault.warrantyDate);
+  assert.equal(persisted.matched_by, 'you');
+  assert.equal(persisted.purchase, original.purchase);
+  assert.equal(persisted.notes, original.notes);
+  assert.equal(exactRecord(persisted, await context), steel);
+  assert.equal(photoFor(persisted, reviewedPhotos, await context).matched, 'rolex-sea-dweller-126600');
+});
+
 test('conflicting identity fields survive legacy imports and shared backups until identity is edited', async () => {
   const { photoFor, clearPhotoAfterIdentityEdit } = await matcher;
   const { parseBackup, backupText, toVault, vaultEdit, watch } = await import('../../watch-search/collection-store.js');
@@ -170,24 +241,14 @@ test('conflicting identity fields survive legacy imports and shared backups unti
 
 test('the strap finder maps only approved photos to listed references', async () => {
   const images = json('_data/watch_images.json');
-  const straps = new Map(json('_data/straps.json').map(record => [record.id, record]));
-  const { file, watch: steel } = photos.photos['rolex-sea-dweller-126600'];
-  const expected = {
-    'rolex-sea-dweller-126600': [steel.product_code, file],
-    'tissot-prx-powermatic-80': ['T137.407.11.041.00', '/assets/img/watches/tissot-prx-40.webp'],
-    'tissot-prx-quartz': ['T137.410.11.041.00', '/assets/img/watches/tissot-prx-quartz.webp'],
-    'tissot-gentleman': ['T127.407.11.041.00', '/assets/img/watches/tissot-gentleman.webp'],
-    'seiko-5-sports-srpd': ['SRPD55', '/assets/img/watches/seiko-srpd.webp'],
-    'seiko-presage-srpb43': ['SRPB43', '/assets/img/watches/seiko-presage-srpb43.webp'],
-    'seiko-spb143': ['SPB143', '/assets/img/watches/seiko-spb143.webp'],
-    'seiko-turtle': ['SRPE93', '/assets/img/watches/seiko-turtle.webp']
-  };
-  assert.deepEqual(Object.keys(images).sort(), Object.keys(expected).sort());
-  for (const [id, image] of Object.entries(images)) {
-    assert.deepEqual([image.product_code, image.image], expected[id], id);
-    assert(straps.get(id).refs.includes(image.reference), id);
-    assert(statSync(join(root, image.image)).isFile(), id);
-  }
+  const { checkStrapPhotos } = await import('../../_catalogue_preview/tools/check-production.mjs');
+  const straps = json('_data/straps.json');
+  const id = 'rolex-sea-dweller-126600';
+  const { file, watch: steel } = photos.photos[id];
+  assert.deepEqual(Object.keys(images), [id]);
+  assert.equal(images[id].watch.product_code, steel.product_code);
+  assert.equal(images[id].image, file);
+  await checkStrapPhotos({ images, straps, records, manifest: photos, site: root });
   const workflowSite = resolve(root, '../pr_site');
   const site = process.env.SITE_DIR ?? (existsSync(join(workflowSite, 'strap-finder/index.html')) ? workflowSite : undefined);
   if (!site) return;

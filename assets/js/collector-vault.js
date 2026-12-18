@@ -3,8 +3,7 @@ import { easyAdd } from './vault-easy-add.js';
 import { vaultExtras } from './vault-extras.js';
 import { splitBackup } from './vault-wear-log.js';
 import { LARGE_BACKUP_BYTES, megabytes, openPhotoStore, preparePhoto, splitPhotos, thumbFromBlob, withPhotos } from './vault-photos.js';
-import { clearPhotoAfterIdentityEdit } from '../../watch-search/photos.js';
-import { itemOf } from '../../watch-search/collection-actions.js';
+import { clearPhotoAfterIdentityEdit, confirmedWatch } from '../../watch-search/photos.js';
 import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollection, ownsKey, parseBackup, today, toVault, vaultCSV, vaultEdit } from '../../watch-search/collection-store.js';
 
 (() => {
@@ -204,14 +203,7 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
         const suggestion = action.closest('[data-id]').suggestedWatch;
         const original = snapshot.shared.find(item => item.id === watch.id);
         if (!suggestion || !original) break;
-        const added = itemOf(suggestion.record, suggestion.photos);
-        const entered = Object.entries(original.specs || {}).filter(([, value]) => value);
-        commit(() => db.update({
-          ...original, brand: added.brand, model: added.model, catalogue_id: added.catalogue_id,
-          photo_id: added.photo_id, matched_by: 'you',
-          reference: original.reference || added.reference, collection: original.collection || added.collection,
-          specs: { ...added.specs, ...Object.fromEntries(entered) }
-        }, snapshot.revision), 'Watch match confirmed.');
+        commit(() => db.update(confirmedWatch(original, suggestion), snapshot.revision), 'Watch match confirmed.');
         break;
       }
       case 'match-no': {

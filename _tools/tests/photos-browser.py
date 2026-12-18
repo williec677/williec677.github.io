@@ -116,7 +116,9 @@ def add_flow(browser, root, screenshots):
     expect(page.locator('.watch-record').first).to_contain_text('Unlisted Testpiece')
 
     legacy = {'id': 'will', 'brand': 'Rolex', 'model': 'Seadweller'}
-    seed(page, [legacy, {'id': 'datejust', 'brand': 'Rolex', 'model': 'Datejust'}, {'id': 'omega', 'brand': 'Omega', 'model': 'Seamaster Aqua Terra'},
+    conflicting = dict(legacy, reference='126600', collection='Deepsea', photo_id='rolex-sea-dweller',
+                       dial_color='Blue', strap='Rubber', specs={'metal': 'Yellow Rolesor', 'dial': 'D-blue'})
+    seed(page, [conflicting, {'id': 'datejust', 'brand': 'Rolex', 'model': 'Datejust'}, {'id': 'omega', 'brand': 'Omega', 'model': 'Seamaster Aqua Terra'},
                 {'id': 'unknown', 'brand': 'Unknown Brand', 'model': 'Thing'}])
     card = page.locator('.watch-record[data-id=will]')
     page.locator("#register").evaluate("section => section.scrollIntoView()")
@@ -140,6 +142,10 @@ def add_flow(browser, root, screenshots):
     expect(card).not_to_contain_text('Is this your watch?')
     saved = page.evaluate('key => JSON.parse(localStorage.getItem(key)).watches.find(w => w.id === "will")', KEY)
     assert (saved['model'], saved['reference'], saved['matched_by']) == ('Sea-Dweller', '126600', 'you')
+    assert saved['collection'] == 'Sea-Dweller' and saved['product_code'] == 'M126600-0002'
+    assert saved['specs']['metal'] == 'Oystersteel' and saved['specs']['dial'] == 'Intense black'
+    assert not any(field in saved for field in ('photo_id', 'dial_color', 'strap'))
+    assert saved['vault']['specs'] == saved['specs'] and 'photo_id' not in saved['vault']
     image(card, r'^blob:')
     seed(page, [legacy])
     page.locator("#register").evaluate("section => section.scrollIntoView()")
