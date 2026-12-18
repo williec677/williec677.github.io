@@ -1,0 +1,80 @@
+# Keeps the "Latest long video" spot on /links/ pointed at the newest long YouTube upload (Shorts skipped).
+# Reads only public, keyless YouTube endpoints (channel RSS feed and the /shorts/<id> check). No secrets.
+#
+# main only accepts changes through a pull request with a passing pr-checks run, so this workflow does not push
+# to main directly. When the newest long video changed it:
+#   1. commits the updated _data/latest_video.yml to the branch automation/latest-video as MrTicTocTalk,
+#   2. opens a pull request for that branch if none is open,
+#   3. turns on auto-merge for that pull request, so it merges once pr-checks passes.
+# Note: GitHub does not start workflows for pull requests opened with the built-in GITHUB_TOKEN. If pr-checks
+# does not start on the automation pull request, it waits for a maintainer to merge it (see PR notes).
+name: Update latest long video
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: latest-video
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Find the newest long video
+        id: check
+        run: |
+          set -o pipefail
+          python3 _tools/update_latest_video.py | tee /tmp/latest-video.log
+          echo "changed=$(grep -E '^changed=' /tmp/latest-video.log | tail -n1 | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit to the automation branch and open a pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/latest-video
+        run: |
+          set -euo pipefail
+          git config user.name "MrTicTocTalk"
+          git config user.email "mrtictoctalk@gmail.com"
+          title=$(python3 -c "import yaml;print(yaml.safe_load(open('_data/latest_video.yml'))['title'])")
+          vid=$(python3 -c "import yaml;print(yaml.safe_load(open('_data/latest_video.yml'))['id'])")
+          cp _data/latest_video.yml /tmp/latest_video.yml
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+            git switch -C "$BRANCH" "origin/$BRANCH"
+            git merge --no-edit origin/main || { git merge --abort; git switch -C "$BRANCH" origin/main; }
+          else
+            git switch -c "$BRANCH" origin/main
+          fi
+          cp /tmp/latest_video.yml _data/latest_video.yml
+          if git diff --quiet -- _data/latest_video.yml && git diff --cached --quiet -- _data/latest_video.yml; then
+            echo "Automation branch already has this video."
+          else
+            git add _data/latest_video.yml
+            git commit -m "Latest long video: ${title} (${vid})"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --base main --head "$BRANCH" \
+              --title "Latest long video: ${title}" \
+              --body "Automatic update of the Latest long video spot on /links/ to the newest long YouTube upload (Shorts skipped): https://www.youtube.com/watch?v=${vid}" \
+              | sed -E 's#.*/([0-9]+)$#\1#')
+          fi
+          echo "Pull request: #$pr"
+          gh pr merge "$pr" --auto --merge || echo "Auto-merge could not be enabled; the pull request stays open for review."
