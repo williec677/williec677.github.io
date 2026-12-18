@@ -351,179 +351,101 @@
   "matches": [
     {
       "maker": "Rolex",
-      "family": "GMT-Master II",
-      "photo": "rolex-gmt-master-ii",
-      "level": "reference",
-      "references": [
-        "126710BLNR"
+      "family": "Air-King",
+      "photo": "rolex-air-king",
+      "level": "product",
+      "product_codes": [
+        "M126900-0001"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Sea-Dweller",
+      "photo": "rolex-sea-dweller",
+      "level": "product",
+      "product_codes": [
+        "M126603-0001"
       ]
     },
     {
       "maker": "Rolex",
       "family": "Submariner",
       "photo": "rolex-submariner",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Datejust",
-      "photo": "rolex-datejust",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Explorer",
-      "photo": "rolex-explorer",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Cosmograph Daytona",
-      "photo": "rolex-daytona",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Air-King",
-      "photo": "rolex-air-king",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Sea-Dweller",
-      "photo": "rolex-sea-dweller",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Yacht-Master",
-      "photo": "rolex-yacht-master",
-      "level": "family"
-    },
-    {
-      "maker": "Rolex",
-      "family": "Oyster Perpetual",
-      "photo": "rolex-oyster-perpetual",
-      "level": "family"
+      "level": "product",
+      "product_codes": [
+        "M126613LB-0002"
+      ]
     },
     {
       "maker": "Rolex",
       "family": "Deepsea",
       "photo": "rolex-deepsea",
-      "level": "family"
+      "level": "product",
+      "product_codes": [
+        "M136660-0005"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Yacht-Master",
+      "photo": "rolex-yacht-master",
+      "level": "product",
+      "product_codes": [
+        "M226658-0001"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "Datejust",
+      "photo": "rolex-datejust",
+      "level": "product",
+      "product_codes": [
+        "M126334-0033"
+      ]
+    },
+    {
+      "maker": "Rolex",
+      "family": "GMT-Master II",
+      "photo": "rolex-gmt-master-ii",
+      "level": "product",
+      "product_codes": [
+        "M126710BLNR-0003"
+      ]
     },
     {
       "maker": "Rolex",
       "family": "GMT-Master II",
       "photo": "rolex-gmt-master-ii-126710grnr",
-      "level": "reference",
-      "references": [
-        "126710GRNR"
+      "level": "product",
+      "product_codes": [
+        "M126710GRNR-0004"
       ]
     },
     {
       "maker": "Rolex",
       "family": "Explorer",
       "photo": "rolex-explorer-36-124270",
-      "level": "reference",
-      "references": [
-        "124270"
-      ]
-    },
-    {
-      "maker": "Tudor",
-      "family": "Black Bay 58",
-      "photo": "tudor-bb58",
-      "level": "model",
-      "model": "Black Bay 58"
-    },
-    {
-      "maker": "Hamilton",
-      "family": "Khaki Field",
-      "photo": "hamilton-khaki-field-mechanical",
-      "level": "reference",
-      "references": [
-        "H69439931"
-      ]
-    },
-    {
-      "maker": "Tissot",
-      "family": "PRX",
-      "photo": "tissot-prx-40",
-      "level": "model",
-      "model": "PRX 40mm Powermatic 80"
-    },
-    {
-      "maker": "Seiko",
-      "family": "5 Sports",
-      "photo": "seiko-srpd",
-      "level": "model",
-      "model": "5 Sports SRPD series"
-    },
-    {
-      "maker": "Omega",
-      "family": "Speedmaster",
-      "photo": "omega-speedmaster",
-      "level": "reference",
-      "references": [
-        "310.30.42.50.01.001"
-      ]
-    },
-    {
-      "maker": "Omega",
-      "family": "Speedmaster",
-      "photo": "omega-speedmaster",
-      "level": "model",
-      "model": "Speedmaster Moonwatch Professional"
-    },
-    {
-      "maker": "Omega",
-      "family": "Seamaster",
-      "photo": "omega-seamaster-ceramic",
-      "level": "model",
-      "model": "Seamaster Diver 300M"
-    },
-    {
-      "maker": "Omega",
-      "family": "Seamaster",
-      "photo": "omega-aqua-terra-teak-new-bracelet",
-      "level": "model",
-      "model": "Seamaster Aqua Terra 150M"
-    },
-    {
-      "maker": "Rolex",
-      "family": "GMT-Master II",
-      "photo": "rolex-gmt-master-ii-126710blro",
-      "level": "reference",
-      "references": [
-        "126710BLRO"
+      "level": "product",
+      "product_codes": [
+        "M124270-0001"
       ]
     },
     {
       "maker": "Rolex",
       "family": "Sea-Dweller",
       "photo": "rolex-sea-dweller-126600",
-      "level": "reference",
-      "references": [
-        "126600"
+      "level": "product",
+      "product_codes": [
+        "M126600-0002"
       ]
     },
     {
       "maker": "Rolex",
       "family": "Submariner",
       "photo": "rolex-submariner-124060",
-      "level": "reference",
-      "references": [
-        "124060"
-      ]
-    },
-    {
-      "maker": "Rolex",
-      "family": "Datejust",
-      "photo": "rolex-datejust-126300",
-      "level": "reference",
-      "references": [
-        "126300"
+      "level": "product",
+      "product_codes": [
+        "M124060-0001"
       ]
     }
   ],

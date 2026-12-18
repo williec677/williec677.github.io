@@ -15,9 +15,9 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "reference",
-        "references": [
-          "126710BLNR"
+        "level": "product",
+        "product_codes": [
+          "M126710BLNR-0003"
         ]
       }
     ]
@@ -38,7 +38,10 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "family"
+        "level": "product",
+        "product_codes": [
+          "M126613LB-0002"
+        ]
       }
     ]
   },
@@ -58,7 +61,10 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "family"
+        "level": "product",
+        "product_codes": [
+          "M126334-0033"
+        ]
       }
     ]
   },
@@ -76,11 +82,7 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "rolex-daytona",
@@ -96,11 +98,7 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "rolex-air-king",
@@ -118,7 +116,10 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "family"
+        "level": "product",
+        "product_codes": [
+          "M126900-0001"
+        ]
       }
     ]
   },
@@ -138,7 +139,10 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "family"
+        "level": "product",
+        "product_codes": [
+          "M126603-0001"
+        ]
       }
     ]
   },
@@ -158,7 +162,10 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "family"
+        "level": "product",
+        "product_codes": [
+          "M226658-0001"
+        ]
       }
     ]
   },
@@ -176,11 +183,7 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "rolex-deepsea",
@@ -198,7 +201,10 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "family"
+        "level": "product",
+        "product_codes": [
+          "M136660-0005"
+        ]
       }
     ]
   },
@@ -218,9 +224,9 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "reference",
-        "references": [
-          "126710GRNR"
+        "level": "product",
+        "product_codes": [
+          "M126710GRNR-0004"
         ]
       }
     ]
@@ -241,9 +247,9 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "reference",
-        "references": [
-          "124270"
+        "level": "product",
+        "product_codes": [
+          "M124270-0001"
         ]
       }
     ]
@@ -262,12 +268,7 @@
     "kind": "brand_uncleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "Black Bay 58"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "hamilton-khaki-field-mechanical",
@@ -283,14 +284,7 @@
     "kind": "brand_uncleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "H69439931"
-        ]
-      }
-    ]
+    "matches": []
   },
   {
     "id": "tissot-prx-40",
@@ -306,12 +300,7 @@
     "kind": "brand_uncleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "PRX 40mm Powermatic 80"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "seiko-srpd",
@@ -327,12 +316,7 @@
     "kind": "brand_uncleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "5 Sports SRPD series"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "omega-speedmaster",
@@ -348,18 +332,7 @@
     "kind": "brand_cleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "310.30.42.50.01.001"
-        ]
-      },
-      {
-        "level": "model",
-        "model": "Speedmaster Moonwatch Professional"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "omega-seamaster-ceramic",
@@ -375,12 +348,7 @@
     "kind": "brand_uncleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "Seamaster Diver 300M"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "omega-aqua-terra-teak-new-bracelet",
@@ -396,12 +364,7 @@
     "kind": "brand_uncleared",
     "status": "hold",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "Seamaster Aqua Terra 150M"
-      }
-    ]
+    "matches": []
   },
   {
     "id": "rolex-gmt-master-ii-126710blro",
@@ -417,14 +380,7 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126710BLRO"
-        ]
-      }
-    ],
+    "matches": [],
     "crop": [
       740,
       95,
@@ -454,9 +410,9 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "reference",
-        "references": [
-          "126600"
+        "level": "product",
+        "product_codes": [
+          "M126600-0002"
         ]
       }
     ]
@@ -483,9 +439,9 @@
     "checked_on": "2026-12-14",
     "matches": [
       {
-        "level": "reference",
-        "references": [
-          "124060"
+        "level": "product",
+        "product_codes": [
+          "M124060-0001"
         ]
       }
     ]
@@ -510,13 +466,6 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126300"
-        ]
-      }
-    ]
+    "matches": []
   }
 ]

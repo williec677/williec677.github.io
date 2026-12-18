@@ -37,20 +37,23 @@ test('typo tolerant identification stays inside model families and respects phot
   function find(model, reference, brand = 'Rolex') {
     return photoFor({ brand, model, reference }, photos, lookup);
   }
+  // Family and model names alone never borrow a single-variant photo.
   for (const model of ['Seadweller', 'sea dweller', 'Sea Dweller 43', 'sea dwellr']) {
-    assert.equal(find(model).matched, 'rolex-sea-dweller', model);
-    assert.equal(find(model).level, 'family');
+    assert.equal(find(model).matched, null, model);
+    assert.equal(find(model).level, 'silhouette', model);
   }
   assert.equal(find('', '126600').matched, 'rolex-sea-dweller-126600');
-  assert.equal(find('Deepsea').matched, 'rolex-deepsea');
+  assert.equal(find('Deepsea').level, 'silhouette');
   assert.equal(find('GMT-Master II', '16710').level, 'silhouette');
   assert.equal(find('GMT-Master II', '126720VTNR').level, 'silhouette');
-  assert.equal(find('GMT-Master II', '126710GRNR').level, 'reference');
-  assert(find('GMT-Master II', '126710GRNR').src.endsWith('rolex-gmt-master-ii-126710grnr.webp'));
+  // 126710GRNR has a Jubilee and an Oyster version, so the reference alone is ambiguous.
+  assert.equal(find('GMT-Master II', '126710GRNR').level, 'silhouette');
+  assert.equal(photoFor({ brand: 'Rolex', model: 'GMT-Master II', reference: '126710GRNR',
+    specs: { bracelet: 'Oyster, three-piece solid links' } }, photos, lookup).matched, 'rolex-gmt-master-ii-126710grnr');
   const datejust = { brand: 'Rolex', model: 'Datejust' };
   assert(lookup.lookup.query('Rolex Datejust').watches.some(record => record.collection === 'Lady-Datejust'));
   assert.equal(matchWatch(datejust, lookup).collection, 'Datejust');
-  assert.equal(find('Datejust').matched, 'rolex-datejust');
+  assert.equal(find('Datejust').level, 'silhouette');
   assert.equal(matchWatch({ brand: 'Rolex', model: 'Lady-Datejust' }, lookup).collection, 'Lady-Datejust');
   assert.equal(find('Lady-Datejust').level, 'silhouette');
   assert.equal(find('Constellation', '', 'Omega').level, 'silhouette');
@@ -58,7 +61,8 @@ test('typo tolerant identification stays inside model families and respects phot
   const rejected = { brand: 'Rolex', model: 'Seadweller', matched_by: 'none' };
   assert.equal(matchWatch(rejected, lookup), null);
   assert.equal(photoFor(rejected, photos, lookup).level, 'silhouette');
-  assert.equal(photoFor({ maker: 'Rolex', collection: 'Sea-Dweller' },
+  assert.equal(photoFor({ maker: 'Rolex', collection: 'Sea-Dweller' }, photos, lookup).level, 'silhouette');
+  assert.equal(photoFor({ ...records.find(record => record.product_code === 'M126600-0002') },
     { ...photos, takedown: ['Rolex'] }, lookup).level, 'silhouette');
 });
 

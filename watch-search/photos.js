@@ -2,7 +2,8 @@ import { normalize, referenceKey, stylesOf } from './lookup.js';
 
 const imagePath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
 const photoId = /^[a-z0-9-]+$/;
-const scopes = ['reference', 'model', 'family'];
+// Photos are matched only to one exact catalogue product code (reference + dial + bezel + bracelet).
+const scopes = ['product'];
 const kinds = ['own', 'open_license', 'brand_cleared', 'brand_uncleared', 'illustration'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
@@ -26,8 +27,8 @@ export function validPhotos(data) {
   return Object.values(data.brands).every(hasPhoto) &&
     data.takedown.every(nonempty) &&
     data.matches.every(match => object(match) && hasPhoto(match.photo) && nonempty(match.maker) && nonempty(match.family) &&
-      scopes.includes(match.level) && (match.level !== 'model' || nonempty(match.model)) &&
-      (match.level !== 'reference' || Array.isArray(match.references) && match.references.length > 0 && match.references.every(nonempty)));
+      scopes.includes(match.level) && Array.isArray(match.product_codes) && match.product_codes.length === 1 &&
+      match.product_codes.every(nonempty) && match.model === undefined && match.references === undefined);
 }
 
 export function loadPhotos() {
@@ -90,25 +91,61 @@ export function matchWatch(watch, context) {
   return options.sort((a, b) => a.reference.localeCompare(b.reference))[0];
 }
 
+const productKey = value => typeof value === 'string' ? value.trim().toUpperCase() : '';
+
+// Resolve the one exact catalogue record (product code) a watch stands for, or null.
+// Family, brand and model-only lookups never resolve to a record, so they never borrow a photo.
+export function exactRecord(watch, context) {
+  if (watch.matched_by === 'none') return null;
+  // Catalogue records carry their own product code and need no catalogue lookup.
+  if (watch.product_code && watch.maker && watch.collection) return watch;
+  const records = context?.records;
+  if (!Array.isArray(records)) return null;
+  const maker = label(watch.maker ?? watch.brand);
+  const sameMaker = record => !maker || label(record.maker) === maker;
+  if (watch.product_code) {
+    const hits = records.filter(record => productKey(record.product_code) === productKey(watch.product_code) && sameMaker(record));
+    return hits.length === 1 ? hits[0] : null;
+  }
+  if (watch.id && records.includes(watch)) return watch;
+  if (watch.catalogue_id) {
+    const saved = records.find(record => record.id === watch.catalogue_id);
+    return saved && sameMaker(saved) ? saved : null;
+  }
+  if (watch.id) {
+    const own = records.find(record => record.id === watch.id);
+    if (own && sameMaker(own)) return own;
+  }
+  // A saved or manual watch without a catalogue link: only an unambiguous reference (plus dial,
+  // bracelet, bezel and metal when saved) may pick a product code.
+  const reference = referenceKey(watch.reference);
+  if (!reference || !maker) return null;
+  let hits = records.filter(record => label(record.maker) === maker &&
+    [record.reference, record.product_code, String(record.product_code ?? '').replace(/^M/i, '')]
+      .some(value => referenceKey(value) === reference));
+  const specs = watch.specs ?? {};
+  for (const [field, value] of [['dial', watch.dial ?? specs.dial], ['bracelet', watch.bracelet ?? specs.bracelet],
+    ['bezel', watch.bezel ?? specs.bezel], ['metal', watch.metal ?? specs.metal]]) {
+    if (nonempty(value)) hits = hits.filter(record => label(record[field]) === label(value));
+  }
+  return hits.length === 1 ? hits[0] : null;
+}
+
 export function photoFor(watch, data, context) {
   const identity = watch.maker && watch.collection ? watch : matchWatch(watch, context);
   const maker = watch.maker ?? watch.brand ?? identity?.maker;
   const family = watch.collection ?? identity?.collection;
   const defaultPhoto = fallback({ ...watch, maker, collection: family }, context?.styles);
   if (!data || !maker || watch.matched_by === 'none') return defaultPhoto;
-  const reference = referenceKey(watch.reference || (watch.catalogue_id ? identity?.reference : ''));
-  const model = identity?.model ?? watch.model;
-  const matches = data.matches.filter(match => label(match.maker) === label(maker) &&
-    label(match.family) === label(family) && eligiblePhoto(data, match.photo, maker) &&
-    (!match.model || label(match.model) === label(model)) &&
-    (!match.references?.length || match.references.some(ref => referenceKey(ref) === reference)));
-  const active = matches.find(match => match.photo === watch.photo_id) ??
-    scopes.map(level => matches.find(match => match.level === level)).find(Boolean);
-  const brand = Object.keys(data.brands).find(name => label(name) === label(maker));
-  const id = active?.photo ?? data.brands[brand];
-  if (!id || !eligiblePhoto(data, id, maker)) return defaultPhoto;
-  const photo = data.photos[id];
-  return { ...photo, src: photo.file, matched: id, level: active?.level ?? 'brand', family, brand: maker };
+  // A stored photo_id is never trusted: the photo is always recomputed from the exact product code.
+  const record = exactRecord(watch, context);
+  const code = productKey(record?.product_code);
+  if (!code) return defaultPhoto;
+  const active = data.matches.find(match => match.level === 'product' && label(match.maker) === label(record.maker) &&
+    match.product_codes.some(value => productKey(value) === code) && eligiblePhoto(data, match.photo, record.maker));
+  if (!active) return defaultPhoto;
+  const photo = data.photos[active.photo];
+  return { ...photo, src: photo.file, matched: active.photo, level: 'product', family: record.collection, brand: record.maker };
 }
 
 const blobs = new Map();
@@ -167,7 +204,6 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
     paintPhoto(img, photo, { large, privateView });
     if (!caption && !(badge && photo.level === 'silhouette')) return;
     const text = document.createElement('figcaption');
-    if (photo.level === 'family') text.append('Photo shows the ' + photo.brand + ' ' + photo.family + ' family. ');
     if (photo.matched) {
       const credit = document.createElement('a');
       credit.href = '/photo-credits/#' + photo.matched;
