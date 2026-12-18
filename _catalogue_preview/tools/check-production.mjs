@@ -18,14 +18,15 @@
 // A pull request with no catalogue path (a news post, a page, the nav, a style) is not limited by the second list.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText } from '../verified.mjs';
 import { INTERNAL, plan, PUBLIC_UI } from '../public-build.mjs';
 import { checkVaultAppIntegration } from '../../_tools/check-vault-app-integration.mjs';
 
-import { validPhotos } from '../../watch-search/photos.js';
+import { photoIdentityFields, validPhotos } from '../../watch-search/photos.js';
 
 const WORKFLOW = '.github/workflows/pr-checks.yml';
 const PUBLIC_DIR = 'watch-search';
@@ -75,6 +76,7 @@ const isDirectoryPage = path => /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p
 const isBrowseUi = path => browseUiPaths.has(path) || isDirectoryPage(path);
 const takedownSource = '_data/photo_takedown.json';
 const publicPhotos = 'watch-search/data/photos.json';
+const strapImagesSource = '_data/watch_images.json';
 const photoUiPaths = new Set([
   '_data/photo_manifest.json', takedownSource, '_data/market/editorial.json',
   '_data/market/retail.json', '_includes/market-watch-photo.html', '_includes/market-watch-silhouette.html',
@@ -84,6 +86,13 @@ const photoUiPaths = new Set([
   'assets/js/vault-easy-add.js', 'assets/js/vault-register.js', 'assets/js/vault-store.js',
   'assets/css/vault-collection.css', 'photo-credits/index.html',
   'watch-search/collection-store.js'
+]);
+// Photo verification also updates the Vault shell and the Strap Finder's image presentation.
+const exactPhotoPaths = new Set([
+  '_data/straps.json', strapImagesSource, '_layouts/strap-model.html',
+  '_tools/build_strap_data.py', '_tools/tests/vault-app-browser.py', '_tools/tests/vault-app.test.cjs',
+  'app/app.js', 'app/sw.js',
+  'assets/js/vault-extras.js', 'strap-finder/index.html'
 ]);
 const isPhotoUi = path => photoUiPaths.has(path) ||
   /^_tools\/tests\/photos-screens\/(?:add-watch|confirm-watch|my-watches|browse-family|market-record)\.jpg$/.test(path) ||
@@ -101,8 +110,10 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   const paths = changes.flatMap(([, ...names]) => names);
   const collectionOnly = paths.some(path => path === 'watch-search/collection-store.js') &&
     paths.every(path => collectionPaths.has(path));
+  const exactPhotoUpdate = paths.includes(publicPhotos) && paths.includes('_data/photo_manifest.json');
   const browseIntegration = paths.includes('_tools/build-browse-pages.mjs') &&
-    paths.every(path => isBrowseUi(path) || searchUiPaths.has(path) || isPhotoUi(path));
+    paths.every(path => isBrowseUi(path) || searchUiPaths.has(path) || isPhotoUi(path) ||
+      (exactPhotoUpdate && exactPhotoPaths.has(path)));
   const searchIntegration = paths.some(path => path === 'watch-search/search-box.js' || path === 'watch-search/lookup.js') &&
     paths.every(path => searchUiPaths.has(path));
   const takedownOnly = paths.includes(takedownSource) &&
@@ -244,6 +255,38 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   return { catalogue, sitemapUrls: locations(sitemap).length, published: published.length };
 }
 
+export async function checkStrapPhotos({ images, straps, records, manifest, site }) {
+  const listings = new Map(straps.map(strap => [strap.id, strap]));
+  const files = new Set();
+  for (const [id, image] of Object.entries(images)) {
+    const strap = listings.get(id);
+    const watch = image.watch;
+    assert(watch && photoIdentityFields.every(field => typeof watch[field] === 'string' && watch[field].trim()),
+      id + ' needs an exact photo identity');
+    assert(strap && strap.brand === watch.maker, id + ' has a mismatched maker or no listing');
+    assert.deepEqual(strap.refs, [watch.reference], id + ' must list exactly one reference');
+
+    const options = records.filter(record => record.maker === strap.brand && record.reference === watch.reference);
+    assert.equal(options.length, 1, id + ' must identify one catalogue configuration');
+    const [record] = options;
+    assert(record.case_size_mm && strap.case === record.case_size_mm + 'mm', id + ' has a mismatched case size');
+    assert([record.model, record.model + ' ' + record.case_size_mm].includes(strap.model), id + ' has a mismatched model');
+    assert([record.bracelet, record.bracelet?.split(',')[0] + ' bracelet'].includes(strap.stock), id + ' has a mismatched stock bracelet');
+    const identity = Object.fromEntries(photoIdentityFields.map(field => [field, record[field]]));
+    assert.deepEqual(watch, identity, id + ' has a mismatched catalogue identity');
+
+    const photo = Object.values(manifest.photos).find(entry => entry.watch.product_code === record.product_code);
+    assert(photo?.status === 'ok', id + ' needs a verified photo');
+    assert.deepEqual(photo.watch, identity, id + ' has a mismatched photo identity');
+    assert.equal(image.image, photo.file, id + ' must use the verified image file');
+    assert.equal(image.image_alt, photo.alt, id + ' has mismatched image alt text');
+    assert.equal(image.image_credit, photo.credit, id + ' has mismatched image credit');
+    assert(!files.has(image.image), id + ' reuses a Strap Finder photo');
+    files.add(image.image);
+    assert((await stat(join(site, image.image))).isFile(), id + ' must publish the verified image file');
+  }
+}
+
 // The published watch-search/ folder must hold only verified maker records, exactly as the verified source projects them.
 async function checkPublicData({ previewSite, head, git, published }) {
   const names = git('ls-tree', '--name-only', head, '_catalogue_preview/verified/').split('\n').filter(name => name.endsWith('.json'));
@@ -254,6 +297,11 @@ async function checkPublicData({ previewSite, head, git, published }) {
   const tracked = new Set(git('ls-tree', '-r', '--name-only', head, PUBLIC_DIR).trim().split('\n'));
   const support = PUBLIC_UI.filter(name => tracked.has(PUBLIC_DIR + '/' + name));
   const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys()].sort();
+  const strapImages = git('ls-tree', '--name-only', head, strapImagesSource).trim()
+    ? JSON.parse(git('show', head + ':' + strapImagesSource)) : {};
+  assert(strapImages && typeof strapImages === 'object' && !Array.isArray(strapImages), 'Invalid Strap Finder image map');
+  const verifyStrapPhotos = Object.keys(strapImages).length > 0;
+  assert(!verifyStrapPhotos || published.includes(publicPhotos), 'Strap Finder photos require the verified photo manifest');
   assert.deepEqual([...published].sort(), expected, '/watch-search/ holds files that are not planned');
   for (const path of published) {
     const text = await readFile(join(previewSite, path), 'utf8');
@@ -267,10 +315,32 @@ async function checkPublicData({ previewSite, head, git, published }) {
       assert(validPhotos(object), 'Invalid photo manifest');
       const takedown = JSON.parse(git('show', head + ':' + takedownSource));
       assert.deepEqual(object.takedown, takedown, 'Run node _tools/build-browse-pages.mjs after editing the photo takedown list');
-      for (const photo of Object.values(object.photos)) {
+      const source = JSON.parse(git('show', head + ':_data/photo_manifest.json'));
+      const approved = new Map(source.map(entry => [entry.id, entry]));
+      assert.equal(approved.size, source.length, 'Duplicate source photo ID');
+      assert.equal(approved.size, Object.keys(object.photos).length, 'Photo manifests differ');
+      const records = outputs.flatMap(({ object }) => Array.isArray(object) ? object : []);
+      const hashes = new Map();
+      for (const [id, photo] of Object.entries(object.photos)) {
+        const entry = approved.get(id);
+        assert(entry && !['matches', 'family', 'generic_brand'].some(key => key in entry), id + ' must have one exact source identity');
+        assert.equal(entry.maker, photo.watch.maker, id + ' has a different source maker');
+        assert.deepEqual(entry.watch, photo.watch, id + ' has a different source identity');
+        const matches = records.filter(record => record.product_code === photo.watch.product_code &&
+          record.maker === photo.watch.maker);
+        assert.equal(matches.length, 1, id + ' must describe one catalogue product');
+        for (const field of photoIdentityFields) assert.equal(photo.watch[field], matches[0][field], id + ' has a mismatched ' + field);
         for (const [field, limit] of [['file', 90_000], ['thumb', 20_000]]) {
-          assert((await readFile(join(previewSite, photo[field]))).length <= limit, photo[field] + ' exceeds its byte budget');
+          const bytes = await readFile(join(previewSite, photo[field]));
+          assert(bytes.length <= limit, photo[field] + ' exceeds its byte budget');
+          const hash = createHash('sha256').update(bytes).digest('hex');
+          assert(!hashes.has(hash) || hashes.get(hash) === id, photo[field] + ' is shared across product codes');
+          hashes.set(hash, id);
         }
+      }
+      if (verifyStrapPhotos) {
+        const straps = JSON.parse(git('show', head + ':_data/straps.json'));
+        await checkStrapPhotos({ images: strapImages, straps, records, manifest: object, site: previewSite });
       }
     } else assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
   }

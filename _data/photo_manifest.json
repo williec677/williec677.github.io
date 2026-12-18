@@ -1,236 +1,84 @@
 [
   {
-    "id": "rolex-gmt-master-ii",
+    "id": "rolex-air-king",
     "maker": "Rolex",
-    "family": "GMT-Master II",
-    "local": "assets/img/watches/rolex-gmt-master-ii.webp",
-    "alt": "Rolex GMT-Master II",
+    "local": "assets/img/watches/rolex-air-king.webp",
+    "alt": "Rolex Air-King 126900 in Oystersteel with a black dial and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
     "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/gmt-master-ii",
+    "source_url": "https://www.rolex.com/en-us/watches/air-king/m126900-0001",
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126710BLNR"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rolex-submariner",
-    "maker": "Rolex",
-    "family": "Submariner",
-    "local": "assets/img/watches/rolex-submariner.webp",
-    "alt": "Rolex Submariner",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/submariner",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Air-King",
+      "model": "Air-King",
+      "reference": "126900",
+      "product_code": "M126900-0001",
+      "metal": "Oystersteel",
+      "dial": "Black",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
     "id": "rolex-datejust",
     "maker": "Rolex",
-    "family": "Datejust",
     "local": "assets/img/watches/rolex-datejust.webp",
-    "alt": "Rolex Datejust",
+    "alt": "Rolex Datejust 41 126334 in white Rolesor with a green ombré dial, fluted bezel and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
     "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/datejust",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126334-0033",
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-explorer",
-    "maker": "Rolex",
-    "family": "Explorer",
-    "local": "assets/img/watches/rolex-explorer.webp",
-    "alt": "Rolex Explorer",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/explorer",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-daytona",
-    "maker": "Rolex",
-    "family": "Cosmograph Daytona",
-    "local": "assets/img/watches/rolex-daytona.webp",
-    "alt": "Rolex Cosmograph Daytona",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/cosmograph-daytona",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-air-king",
-    "maker": "Rolex",
-    "family": "Air-King",
-    "local": "assets/img/watches/rolex-air-king.webp",
-    "alt": "Rolex Air-King",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/air-king",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-sea-dweller",
-    "maker": "Rolex",
-    "family": "Sea-Dweller",
-    "local": "assets/img/watches/rolex-sea-dweller.webp",
-    "alt": "Rolex Sea-Dweller",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/sea-dweller",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-yacht-master",
-    "maker": "Rolex",
-    "family": "Yacht-Master",
-    "local": "assets/img/watches/rolex-yacht-master.webp",
-    "alt": "Rolex Yacht-Master",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/yacht-master",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-oyster-perpetual",
-    "maker": "Rolex",
-    "family": "Oyster Perpetual",
-    "local": "assets/img/watches/rolex-oyster-perpetual.webp",
-    "alt": "Rolex Oyster Perpetual",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/oyster-perpetual",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126334",
+      "product_code": "M126334-0033",
+      "metal": "White Rolesor - combination of Oystersteel and white gold",
+      "dial": "Green ombré",
+      "bezel": "Fluted",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
     "id": "rolex-deepsea",
     "maker": "Rolex",
-    "family": "Deepsea",
     "local": "assets/img/watches/rolex-deepsea.webp",
-    "alt": "Rolex Deepsea",
+    "alt": "Rolex Deepsea 136660 in Oystersteel with a D-blue dial, black bezel and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
     "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/watches/deepsea",
+    "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136660-0005",
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "family"
-      }
-    ]
-  },
-  {
-    "id": "rolex-gmt-master-ii-126710grnr",
-    "maker": "Rolex",
-    "family": "GMT-Master II",
-    "local": "assets/img/watches/rolex-gmt-master-ii-126710grnr.webp",
-    "alt": "Rolex GMT-Master II",
-    "author": "Rolex",
-    "credit": "Rolex",
-    "license": "Rolex photos approved by Will",
-    "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
-    "kind": "brand_cleared",
-    "status": "ok",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126710GRNR"
-        ]
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Deepsea",
+      "model": "Rolex Deepsea",
+      "reference": "136660",
+      "product_code": "M136660-0005",
+      "metal": "Oystersteel",
+      "dial": "D-blue",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
     "id": "rolex-explorer-36-124270",
     "maker": "Rolex",
-    "family": "Explorer",
     "local": "assets/img/watches/rolex-explorer-36-124270.webp",
-    "alt": "Rolex Explorer",
+    "alt": "Rolex Explorer 36 124270 in Oystersteel with a black dial and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
@@ -239,203 +87,71 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "124270"
-        ]
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Explorer",
+      "model": "Explorer 36",
+      "reference": "124270",
+      "product_code": "M124270-0001",
+      "metal": "Oystersteel",
+      "dial": "Black",
+      "bezel": "Smooth",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
-    "id": "tudor-bb58",
-    "maker": "Tudor",
-    "family": "Black Bay 58",
-    "local": "assets/img/watches/tudor-bb58.webp",
-    "alt": "Tudor Black Bay 58",
-    "author": "Tudor",
-    "credit": "Tudor",
-    "license": "Brand copyright, permission pending",
-    "license_url": "https://www.tudorwatch.com/en/pressroom/new-watches/black-bay-58",
-    "source_url": "https://www.tudorwatch.com/en/pressroom/new-watches/black-bay-58",
-    "kind": "brand_uncleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "Black Bay 58"
-      }
-    ]
-  },
-  {
-    "id": "hamilton-khaki-field-mechanical",
-    "maker": "Hamilton",
-    "family": "Khaki Field",
-    "local": "assets/img/watches/hamilton-khaki-field-mechanical.webp",
-    "alt": "Hamilton Khaki Field",
-    "author": "Hamilton",
-    "credit": "Hamilton",
-    "license": "Brand copyright, permission pending",
-    "license_url": "https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html",
-    "source_url": "https://www.hamiltonwatch.com/en-us/h69439931-khaki-field-mechanical.html",
-    "kind": "brand_uncleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "H69439931"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tissot-prx-40",
-    "maker": "Tissot",
-    "family": "PRX",
-    "local": "assets/img/watches/tissot-prx-40.webp",
-    "alt": "Tissot PRX",
-    "author": "Tissot",
-    "credit": "Tissot",
-    "license": "Brand copyright, permission pending",
-    "license_url": "https://www.tissotwatches.com/",
-    "source_url": "https://www.tissotwatches.com/",
-    "kind": "brand_uncleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "PRX 40mm Powermatic 80"
-      }
-    ]
-  },
-  {
-    "id": "seiko-srpd",
-    "maker": "Seiko",
-    "family": "5 Sports",
-    "local": "assets/img/watches/seiko-srpd.webp",
-    "alt": "Seiko 5 Sports",
-    "author": "Seiko",
-    "credit": "Seiko",
-    "license": "Brand copyright, permission pending",
-    "license_url": "https://www.seikowatches.com/",
-    "source_url": "https://www.seikowatches.com/",
-    "kind": "brand_uncleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "5 Sports SRPD series"
-      }
-    ]
-  },
-  {
-    "id": "omega-speedmaster",
-    "maker": "Omega",
-    "family": "Speedmaster",
-    "local": "assets/img/watches/omega-speedmaster.webp",
-    "alt": "Omega Speedmaster",
-    "author": "Omega",
-    "credit": "Omega",
-    "license": "Rights evidence pending",
-    "license_url": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001",
-    "source_url": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001",
-    "kind": "brand_cleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "310.30.42.50.01.001"
-        ]
-      },
-      {
-        "level": "model",
-        "model": "Speedmaster Moonwatch Professional"
-      }
-    ]
-  },
-  {
-    "id": "omega-seamaster-ceramic",
-    "maker": "Omega",
-    "family": "Seamaster",
-    "local": "assets/img/watches/omega-seamaster-ceramic.webp",
-    "alt": "Omega Seamaster",
-    "author": "Omega",
-    "credit": "Omega",
-    "license": "Rights evidence pending",
-    "license_url": "https://www.fratellowatches.com/",
-    "source_url": "https://www.fratellowatches.com/",
-    "kind": "brand_uncleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "Seamaster Diver 300M"
-      }
-    ]
-  },
-  {
-    "id": "omega-aqua-terra-teak-new-bracelet",
-    "maker": "Omega",
-    "family": "Seamaster",
-    "local": "assets/img/watches/omega-aqua-terra-teak-new-bracelet.webp",
-    "alt": "Omega Seamaster",
-    "author": "Omega",
-    "credit": "Omega",
-    "license": "Rights evidence pending",
-    "license_url": "https://mrtictoctalk.com/",
-    "source_url": "https://mrtictoctalk.com/",
-    "kind": "brand_uncleared",
-    "status": "hold",
-    "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "model",
-        "model": "Seamaster Aqua Terra 150M"
-      }
-    ]
-  },
-  {
-    "id": "rolex-gmt-master-ii-126710blro",
+    "id": "rolex-gmt-master-ii",
     "maker": "Rolex",
-    "family": "GMT-Master II",
-    "local": "assets/img/watches/coke-vs-pepsi-gmt.webp",
-    "alt": "Rolex GMT-Master II 126710BLRO",
+    "local": "assets/img/watches/rolex-gmt-master-ii.webp",
+    "alt": "Rolex GMT-Master II 126710BLNR in Oystersteel with a blue and black bezel and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
     "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blro-0001",
+    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003",
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126710BLRO"
-        ]
-      }
-    ],
-    "crop": [
-      740,
-      95,
-      1146,
-      580
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710BLNR",
+      "product_code": "M126710BLNR-0003",
+      "metal": "Oystersteel",
+      "dial": "Black",
+      "bezel": "Two-colour blue and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links"
+    }
+  },
+  {
+    "id": "rolex-gmt-master-ii-126710grnr",
+    "maker": "Rolex",
+    "local": "assets/img/watches/rolex-gmt-master-ii-126710grnr.webp",
+    "alt": "Rolex GMT-Master II 126710GRNR in Oystersteel with a grey and black bezel and Oyster bracelet",
+    "author": "Rolex",
+    "credit": "Rolex",
+    "license": "Rolex photos approved by Will",
+    "license_url": "https://www.rolex.com/legal-notice",
+    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+    "kind": "brand_cleared",
+    "status": "ok",
+    "checked_on": "2026-12-14",
+    "watch": {
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710GRNR",
+      "product_code": "M126710GRNR-0004",
+      "metal": "Oystersteel",
+      "dial": "Black",
+      "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
     "id": "rolex-sea-dweller-126600",
     "maker": "Rolex",
-    "family": "Sea-Dweller",
     "local": "assets/img/watches/rolex-sea-dweller-vs-submariner.webp",
     "crop": [
       0,
@@ -443,7 +159,7 @@
       530,
       1000
     ],
-    "alt": "Rolex Sea-Dweller",
+    "alt": "Rolex Sea-Dweller 126600 in Oystersteel with a black dial, black bezel and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
@@ -452,19 +168,46 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126600"
-        ]
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Sea-Dweller",
+      "model": "Sea-Dweller",
+      "reference": "126600",
+      "product_code": "M126600-0002",
+      "metal": "Oystersteel",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links"
+    }
+  },
+  {
+    "id": "rolex-sea-dweller",
+    "maker": "Rolex",
+    "local": "assets/img/watches/rolex-sea-dweller.webp",
+    "alt": "Rolex Sea-Dweller 126603 in yellow Rolesor with a black dial, black bezel and Oyster bracelet",
+    "author": "Rolex",
+    "credit": "Rolex",
+    "license": "Rolex photos approved by Will",
+    "license_url": "https://www.rolex.com/legal-notice",
+    "source_url": "https://www.rolex.com/en-us/watches/sea-dweller/m126603-0001",
+    "kind": "brand_cleared",
+    "status": "ok",
+    "checked_on": "2026-12-14",
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Sea-Dweller",
+      "model": "Sea-Dweller",
+      "reference": "126603",
+      "product_code": "M126603-0001",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "dial": "Intense black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
     "id": "rolex-submariner-124060",
     "maker": "Rolex",
-    "family": "Submariner",
     "local": "assets/img/watches/rolex-sea-dweller-vs-submariner.webp",
     "crop": [
       552,
@@ -472,7 +215,7 @@
       1080,
       1000
     ],
-    "alt": "Rolex Submariner",
+    "alt": "Rolex Submariner 124060 in Oystersteel with a black dial, black bezel and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
@@ -481,42 +224,66 @@
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "124060"
-        ]
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner",
+      "reference": "124060",
+      "product_code": "M124060-0001",
+      "metal": "Oystersteel",
+      "dial": "Black",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+      "bracelet": "Oyster, three-piece solid links"
+    }
   },
   {
-    "id": "rolex-datejust-126300",
+    "id": "rolex-submariner",
     "maker": "Rolex",
-    "family": "Datejust",
-    "local": "assets/img/watches/rolex-datejust-41-jubilee-vs-oyster.webp",
-    "crop": [
-      24,
-      90,
-      505,
-      1000
-    ],
-    "alt": "Rolex Datejust",
+    "local": "assets/img/watches/rolex-submariner.webp",
+    "alt": "Rolex Submariner Date 126613LB in yellow Rolesor with a blue dial, blue bezel and Oyster bracelet",
     "author": "Rolex",
     "credit": "Rolex",
     "license": "Rolex photos approved by Will",
     "license_url": "https://www.rolex.com/legal-notice",
-    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0002",
+    "source_url": "https://www.rolex.com/en-us/watches/submariner/m126613lb-0002",
     "kind": "brand_cleared",
     "status": "ok",
     "checked_on": "2026-12-14",
-    "matches": [
-      {
-        "level": "reference",
-        "references": [
-          "126300"
-        ]
-      }
-    ]
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126613LB",
+      "product_code": "M126613LB-0002",
+      "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+      "dial": "Royal blue",
+      "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in blue ceramic, numerals and graduations coated in gold",
+      "bracelet": "Oyster, three-piece solid links"
+    }
+  },
+  {
+    "id": "rolex-yacht-master",
+    "maker": "Rolex",
+    "local": "assets/img/watches/rolex-yacht-master.webp",
+    "alt": "Rolex Yacht-Master 42 226658 in yellow gold with a black dial, black bezel and Oysterflex bracelet",
+    "author": "Rolex",
+    "credit": "Rolex",
+    "license": "Rolex photos approved by Will",
+    "license_url": "https://www.rolex.com/legal-notice",
+    "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226658-0001",
+    "kind": "brand_cleared",
+    "status": "ok",
+    "checked_on": "2026-12-14",
+    "watch": {
+      "maker": "Rolex",
+      "collection": "Yacht-Master",
+      "model": "Yacht-Master 42",
+      "reference": "226658",
+      "product_code": "M226658-0001",
+      "metal": "18 kt yellow gold",
+      "dial": "Black",
+      "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+      "bracelet": "Oysterflex"
+    }
   }
 ]

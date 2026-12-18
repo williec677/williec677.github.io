@@ -18,6 +18,11 @@ const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 const current = fileURLToPath(import.meta.url);
 const photoManifest = 'watch-search/data/photos.json';
+// Preserve published pagination URLs when a family fits on fewer pages.
+const retiredFamilyPages = new Map([
+  ['/watches/rolex/cosmograph-daytona/', [6]],
+  ['/watches/rolex/datejust/', [7]]
+]);
 
 async function readPhotos() {
   const photos = await json(photoManifest);
@@ -44,11 +49,7 @@ const byName = (a, b) => numberOrder.compare(a, b);
 const picture = (photo, size = 64, decorativeName = false) => '<img src="' + e(size > 100 ? photo.src : photo.thumb) +
   '" width="' + size + '" height="' + size + '" loading="lazy" alt="' + e(photo.alt) + '"' +
   (decorativeName ? ' aria-hidden="true"' : '') + '>';
-const hero = photo => '<figure class="directory-photo">' + picture(photo, 192) +
-  (photo.level === 'family' || photo.matched ? '<figcaption>' +
-    (photo.level === 'family' ? 'Photo shows the ' + e(photo.brand + ' ' + photo.family) + ' family. ' : '') +
-    (photo.matched ? '<a href="/photo-credits/#' + e(photo.matched) + '">Image: ' + e(photo.credit) +
-      (photo.kind === 'open_license' ? ', ' + e(photo.license) : '') + '</a>' : '') + '</figcaption>' : '') + '</figure>';
+const hero = photo => '<figure class="directory-photo">' + picture(photo, 192) + '</figure>';
 
 const tile = (href, title, count, photo) => '<a class="watch-tile" href="' + e(href) + '">' + (photo ? picture(photo, 64, true) : '') + e(title) +
   (count === undefined ? '' : '<span>' + watchCount(count) + '</span>') + '</a>';
@@ -252,6 +253,15 @@ async function pagesWithPhotos(photos) {
             'Browse ' + refCount + ' for ' + modelName + ' with verified maker links and watch specifications.'),
           content + extras, pageMeta);
       });
+
+      for (const number of retiredFamilyPages.get(model) ?? []) {
+        if (number <= lists.length) continue;
+        const target = modelRoute(model, lists.length - 1);
+        page(modelRoute(model, number - 1), modelName + ' Watches Page ' + number,
+          'Continue browsing references for ' + modelName + '.',
+          '<p><a href="' + e(target) + '">Continue to ' + e(modelName) + ' references</a></p>',
+          { robots: 'noindex,follow', sitemap: false, watch_redirect: target });
+      }
 
       for (const [reference, variants] of [...references].sort(([a], [b]) => byName(a, b))) {
         const refSlug = slug(reference);
