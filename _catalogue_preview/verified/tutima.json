@@ -1,0 +1,2933 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Tutima",
+  "records": [
+    {
+      "id": "tutima-6105-01",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-01",
+      "product_code": "6105-01",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-02",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-02",
+      "product_code": "6105-02",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-03",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-03",
+      "product_code": "6105-03",
+      "dial": "Gunmetal Grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-04",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-04",
+      "product_code": "6105-04",
+      "dial": "Gunmetal Grey",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-20",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky Automatic",
+      "reference": "6105-20",
+      "product_code": "6105-20",
+      "dial": "Grey dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-automatic-6105-20/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-22",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky Automatic",
+      "reference": "6105-22",
+      "product_code": "6105-22",
+      "dial": "Blue dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-22/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-24",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky Automatic",
+      "reference": "6105-24",
+      "product_code": "6105-24",
+      "dial": "Green dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-24/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-26",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky Automatic",
+      "reference": "6105-26",
+      "product_code": "6105-26",
+      "dial": "Red dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-29",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-29",
+      "product_code": "6105-29",
+      "dial": "Night Green dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-29/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-30",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-30",
+      "product_code": "6105-30",
+      "dial": "Night Green dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-30/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-31",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-31",
+      "product_code": "6105-31",
+      "dial": "Gray dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-31/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6105-32",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Automatic",
+      "reference": "6105-32",
+      "product_code": "6105-32",
+      "dial": "Gray dégrade",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-automatic-6105-32/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6106-03",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Automatic",
+      "reference": "6106-03",
+      "product_code": "6106-03",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-automatic-6106-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6106-04",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Automatic",
+      "reference": "6106-04",
+      "product_code": "6106-04",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-automatic-6106-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6107-01",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Automatic",
+      "reference": "6107-01",
+      "product_code": "6107-01",
+      "dial": "Blue dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-automatic-6107-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6107-04",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Automatic",
+      "reference": "6107-04",
+      "product_code": "6107-04",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-automatic-6107-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6107-05",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Automatic",
+      "reference": "6107-05",
+      "product_code": "6107-05",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-automatic-6107-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6107-06",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Automatic",
+      "reference": "6107-06",
+      "product_code": "6107-06",
+      "dial": "Black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-automatic-6107-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6109-02",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Flieger T5",
+      "reference": "6109-02",
+      "product_code": "6109-02",
+      "dial": "Glossy Black",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-t5-6109-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6109-03",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Flieger T5",
+      "reference": "6109-03",
+      "product_code": "6109-03",
+      "dial": "Glossy blue",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-t5-6109-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6109-98",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Flieger T5",
+      "reference": "6109-98",
+      "product_code": "6109-98",
+      "dial": "Green-to-black gradient, grained",
+      "metal": "Grade 5 titanium, black DLC-coated",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-t5-6109-98/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6121-01",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "M Automatic Maroon Brown",
+      "reference": "6121-01",
+      "product_code": "6121-01",
+      "dial": "Maroon Brown",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/automatic-maroon-brown-6121-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6121-03",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "M Automatic Steel Blue",
+      "reference": "6121-03",
+      "product_code": "6121-03",
+      "dial": "Steel Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/automatic-steel-blue-6121-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6121-04",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "M Automatic Steel Blue",
+      "reference": "6121-04",
+      "product_code": "6121-04",
+      "dial": "Steel Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m-automatic-6120-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6121-05",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "M Automatic",
+      "reference": "6121-05",
+      "product_code": "6121-05",
+      "dial": "Gray",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m-automatic-6121-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6150-02",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Coastline",
+      "reference": "6150-02",
+      "product_code": "6150-02",
+      "dial": "deep blue",
+      "metal": "Solid brushed titanium",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-coastline-6150-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6150-06",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Coastline",
+      "reference": "6150-06",
+      "product_code": "6150-06",
+      "dial": "Velvet black",
+      "metal": "Solid brushed titanium",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-coastline-6150-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6150-08",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Coastline",
+      "reference": "6150-08",
+      "product_code": "6150-08",
+      "dial": "Green dégradé",
+      "metal": "Solid brushed titanium",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-coastline-6150-08/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-01",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-01",
+      "product_code": "6151-01",
+      "dial": "Velvet black",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-02",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-02",
+      "product_code": "6151-02",
+      "dial": "Velvet black",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-07",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-07",
+      "product_code": "6151-07",
+      "dial": "Signal Orange",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-07/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-08",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-08",
+      "product_code": "6151-08",
+      "dial": "Signal Orange",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-08/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-09",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-09",
+      "product_code": "6151-09",
+      "dial": "Yellow",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-09/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-10",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-10",
+      "product_code": "6151-10",
+      "dial": "Yellow",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-10/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-11",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-11",
+      "product_code": "6151-11",
+      "dial": "Blue",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-11/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6151-12",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas",
+      "reference": "6151-12",
+      "product_code": "6151-12",
+      "dial": "Blue",
+      "metal": "Solid pearl-blasted titanium",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-6151-12/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-02",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-02",
+      "product_code": "6155-02",
+      "dial": "Black",
+      "metal": "Stainless steel with ceramic lunette",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6155-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-03",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-03",
+      "product_code": "6155-03",
+      "dial": "Blue dégradé",
+      "metal": "Stainless steel with ceramic lunette",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-04",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-04",
+      "product_code": "6155-04",
+      "dial": "Blue dégradé",
+      "metal": "Stainless steel with ceramic lunette",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-05",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-05",
+      "product_code": "6155-05",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-06",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-06",
+      "product_code": "6155-06",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-07",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-07",
+      "product_code": "6155-07",
+      "dial": "Red dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-07/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-08",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-08",
+      "product_code": "6155-08",
+      "dial": "Red dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-08/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-09",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-09",
+      "product_code": "6155-09",
+      "dial": "Yellow dégradé",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-09/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6155-10",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6155-10",
+      "product_code": "6155-10",
+      "dial": "Yellow dégradé",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/6155-10/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-01",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-01",
+      "product_code": "6156-01",
+      "dial": "Black",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-02",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-02",
+      "product_code": "6156-02",
+      "dial": "Black",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-04",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-04",
+      "product_code": "6156-04",
+      "dial": "Blue dégradé",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-05",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-05",
+      "product_code": "6156-05",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-06",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-06",
+      "product_code": "6156-06",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-08",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-08",
+      "product_code": "6156-08",
+      "dial": "Red dégradé",
+      "metal": "Stainless steel, brushed",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-08/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-10",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-10",
+      "product_code": "6156-10",
+      "dial": "Glossy white",
+      "metal": "Stainless steel, polished and satin-finished",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-10/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-11",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-11",
+      "product_code": "6156-11",
+      "dial": "Yellow dégradé",
+      "metal": "Stainless steel, black PVD coated",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-11/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-13",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-13",
+      "product_code": "6156-13",
+      "dial": "Deep Black",
+      "metal": "Stainless steel with ceramic lunette",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-13/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-21",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-21",
+      "product_code": "6156-21",
+      "dial": "Matt black with decor",
+      "metal": "Stainless steel, polished and satin finished",
+      "case_size_mm": 40.2,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-21/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-23",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-23",
+      "product_code": "6156-23",
+      "dial": "Matt green with decor",
+      "metal": "Stainless steel, polished and satin finished",
+      "case_size_mm": 40.2,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-23/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6156-25",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Seven Seas S",
+      "reference": "6156-25",
+      "product_code": "6156-25",
+      "dial": "Matt white with decor",
+      "metal": "Stainless steel, polished and satin finished",
+      "case_size_mm": 40.2,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/seven-seas-s-6156-25/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6401-01",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Chronograph",
+      "reference": "6401-01",
+      "product_code": "6401-01",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/grand-flieger-6401-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6401-03",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Chronograph",
+      "reference": "6401-03",
+      "product_code": "6401-03",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/grand-flieger-6401-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6405-01",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Legacy T5",
+      "reference": "6405-01",
+      "product_code": "6405-01",
+      "dial": "Black",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-legacy-t5-6405-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6405-02",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Legacy T5",
+      "reference": "6405-02",
+      "product_code": "6405-02",
+      "dial": "Black",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-legacy-t5-6405-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6405-03",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Legacy T5",
+      "reference": "6405-03",
+      "product_code": "6405-03",
+      "dial": "Blue",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-legacy-t5-6405-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6405-04",
+      "maker": "Tutima",
+      "collection": "Flieger",
+      "model": "Legacy T5",
+      "reference": "6405-04",
+      "product_code": "6405-04",
+      "dial": "Blue",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/flieger-legacy-t5-6405-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6405-30",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky Chronograph T5",
+      "reference": "6405-30",
+      "product_code": "6405-30",
+      "dial": "Sunburst-Airy Blue",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-chronograph-t5-6405-30/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6405-32",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky Chronograph T5",
+      "reference": "6405-32",
+      "product_code": "6405-32",
+      "dial": "Sunburst-Copper",
+      "metal": "Grade 5 Titanium",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-chronograph-t5-6405-32/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6407-01",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Chronograph",
+      "reference": "6407-01",
+      "product_code": "6407-01",
+      "dial": "Blue dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-chronograph-6407-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6407-03",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Chronograph",
+      "reference": "6407-03",
+      "product_code": "6407-03",
+      "dial": "Green dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-chronograph-6407-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6407-05",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Chronograph",
+      "reference": "6407-05",
+      "product_code": "6407-05",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-chronograph-6407-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6407-06",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Airport Chronograph",
+      "reference": "6407-06",
+      "product_code": "6407-06",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/airport-chronograph-6407-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6408-01",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Classic Chronograph",
+      "reference": "6408-01",
+      "product_code": "6408-01",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/classic-chronograph-6408-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6408-02",
+      "maker": "Tutima",
+      "collection": "Grand Flieger",
+      "model": "Classic Chronograph",
+      "reference": "6408-02",
+      "product_code": "6408-02",
+      "dial": "Velvet black",
+      "metal": "Stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/classic-chronograph-6408-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-01",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph",
+      "reference": "6420-01",
+      "product_code": "6420-01",
+      "dial": "Opalin anthracite",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6420-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-02",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph",
+      "reference": "6420-02",
+      "product_code": "6420-02",
+      "dial": "Opalin silver white",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6420-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-03",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph",
+      "reference": "6420-03",
+      "product_code": "6420-03",
+      "dial": "Opalin anthracite",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6420-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-04",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph",
+      "reference": "6420-04",
+      "product_code": "6420-04",
+      "dial": "Opalin silver white",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6420-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-05",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph Royal Blue",
+      "reference": "6420-05",
+      "product_code": "6420-05",
+      "dial": "Royal-Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/chronograph-royal-blue-6420-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-06",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph Royal Blue",
+      "reference": "6420-06",
+      "product_code": "6420-06",
+      "dial": "Royal-Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/chronograph-royal-blue-6420-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-07",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph Racing Red",
+      "reference": "6420-07",
+      "product_code": "6420-07",
+      "dial": "Racing Red",
+      "metal": "Stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/chronograph-racing-red-6420-07/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6420-09",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Chronograph Racing Red",
+      "reference": "6420-09",
+      "product_code": "6420-09",
+      "dial": "Racing Red",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/chronograph-6420-09/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6421-09",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Saxon One ZSM",
+      "reference": "6421-09",
+      "product_code": "6421-09",
+      "dial": "Racing Yellow",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-zsm-6421-09/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6422-01",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "LS",
+      "reference": "6422-01",
+      "product_code": "6422-01",
+      "dial": "Opalin anthracite",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6422-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6422-02",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "LS",
+      "reference": "6422-02",
+      "product_code": "6422-02",
+      "dial": "Opalin anthracite",
+      "metal": "Stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6422-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6450-02",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Chronograph",
+      "reference": "6450-02",
+      "product_code": "6450-02",
+      "dial": "Velvet black",
+      "metal": "Solid pearlblasted titanium",
+      "case_size_mm": 46,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-6450-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6450-03",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Chronograph",
+      "reference": "6450-03",
+      "product_code": "6450-03",
+      "dial": "Velvet black",
+      "metal": "Solid pearlblasted titanium",
+      "case_size_mm": 46,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-6450-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6450-04",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Chronograph",
+      "reference": "6450-04",
+      "product_code": "6450-04",
+      "dial": "Green Dégradé",
+      "metal": "Solid pearlblasted titanium",
+      "case_size_mm": 46,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/chronograph-6450-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6451-02",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Pioneer",
+      "reference": "6451-02",
+      "product_code": "6451-02",
+      "dial": "Velvet black",
+      "metal": "Solid pearlblasted titanium",
+      "case_size_mm": 46.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-6451-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6451-03",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Pioneer",
+      "reference": "6451-03",
+      "product_code": "6451-03",
+      "dial": "Velvet black",
+      "metal": "Solid pearlblasted titanium",
+      "case_size_mm": 46.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/m2-6451-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6451-53",
+      "maker": "Tutima",
+      "collection": "M2",
+      "model": "Mara Safari Chronograph",
+      "reference": "6451-53",
+      "product_code": "6451-53",
+      "dial": "Safari green",
+      "metal": "Solid pearlblasted titanium",
+      "case_size_mm": 46.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/mara-6451-53/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6600-01",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Small Second",
+      "reference": "6600-01",
+      "product_code": "6600-01",
+      "dial": "Finely silver-plated",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6600-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6600-02",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Small Second",
+      "reference": "6600-02",
+      "product_code": "6600-02",
+      "dial": "Finely silver-plated",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6600-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6600-03",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Small Second",
+      "reference": "6600-03",
+      "product_code": "6600-03",
+      "dial": "Blue",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/small-second-6600-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6600-04",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Small Second",
+      "reference": "6600-04",
+      "product_code": "6600-04",
+      "dial": "Grey",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/small-second-6600-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6601-01",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Dual Time",
+      "reference": "6601-01",
+      "product_code": "6601-01",
+      "dial": "Finely silver-plated",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6601-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6601-02",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Dual Time",
+      "reference": "6601-02",
+      "product_code": "6601-02",
+      "dial": "Finely silver-plated",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6601-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-01",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-01",
+      "product_code": "6612-01",
+      "dial": "Anthracite with décor",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-03",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-03",
+      "product_code": "6612-03",
+      "dial": "Graphite gray with décor",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-05",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-05",
+      "product_code": "6612-05",
+      "dial": "Silver-white with décor",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-05/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-09",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-09",
+      "product_code": "6612-09",
+      "dial": "Silver-white with décor",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-09/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-11",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-11",
+      "product_code": "6612-11",
+      "dial": "Light blue with décor",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-11/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-21",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-21",
+      "product_code": "6612-21",
+      "dial": "Black, lacquered",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-21/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6612-98",
+      "maker": "Tutima",
+      "collection": "Patria",
+      "model": "Patria",
+      "reference": "6612-98",
+      "product_code": "6612-98",
+      "dial": "Evergreen with décor",
+      "metal": "Polished titanium Grade 5",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/patria-6612-98/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6650-01",
+      "maker": "Tutima",
+      "collection": "Tempostopp",
+      "model": "Tempostopp",
+      "reference": "6650-01",
+      "product_code": "6650-01",
+      "metal": "18-karat rose gold 4N",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/tempostopp-6650-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6700-01",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady",
+      "reference": "6700-01",
+      "product_code": "6700-01",
+      "dial": "Mother-of-Pearl",
+      "metal": "Stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6700-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6700-02",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady",
+      "reference": "6700-02",
+      "product_code": "6700-02",
+      "dial": "Mother-of-Pearl",
+      "metal": "Stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6700-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6701-02",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady Diamonds",
+      "reference": "6701-02",
+      "product_code": "6701-02",
+      "dial": "Mother-of-Pearl",
+      "metal": "Stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/saxon-one-6701-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6702-01",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady S",
+      "reference": "6702-01",
+      "product_code": "6702-01",
+      "dial": "Mother-of-Pearl",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/lady-6702-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6703-01",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady S Diamonds",
+      "reference": "6703-01",
+      "product_code": "6703-01",
+      "dial": "Mother-of-Pearl",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/lady-s-6703-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6703-03",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady S Diamonds",
+      "reference": "6703-03",
+      "product_code": "6703-03",
+      "dial": "Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/lady-s-6703-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6703-04",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady S Diamonds",
+      "reference": "6703-04",
+      "product_code": "6703-04",
+      "dial": "Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/lady-s-6703-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6703-06",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady S Diamonds",
+      "reference": "6703-06",
+      "product_code": "6703-06",
+      "dial": "Blue dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/lady-s-diamonds-6703-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6703-08",
+      "maker": "Tutima",
+      "collection": "Saxon One",
+      "model": "Lady S Diamonds",
+      "reference": "6703-08",
+      "product_code": "6703-08",
+      "dial": "Rose dégradé",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/lady-s-diamonds-6703-08/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-01",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-01",
+      "product_code": "6705-01",
+      "dial": "Opal White",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-03",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-03",
+      "product_code": "6705-03",
+      "dial": "Peach Fuzz",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-03/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-04",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-04",
+      "product_code": "6705-04",
+      "dial": "Peach Fuzz",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-04/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-06",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-06",
+      "product_code": "6705-06",
+      "dial": "Ice Blue",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-06/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-08",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-08",
+      "product_code": "6705-08",
+      "dial": "Green (sage) with decor",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-08/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-10",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-10",
+      "product_code": "6705-10",
+      "dial": "Black with décor",
+      "metal": "Stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-10/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-21",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-21",
+      "product_code": "6705-21",
+      "dial": "Opal White",
+      "metal": "Stainless steel with 18-carat gold bezel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-21/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-22",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-22",
+      "product_code": "6705-22",
+      "dial": "Opal White",
+      "metal": "Stainless steel with 18-carat gold bezel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-22/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6705-26",
+      "maker": "Tutima",
+      "collection": "Sky",
+      "model": "Sky",
+      "reference": "6705-26",
+      "product_code": "6705-26",
+      "dial": "Black with décor",
+      "metal": "Stainless steel with 18 kt gold bezel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/sky-6705-26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6800-01",
+      "maker": "Tutima",
+      "collection": "Hommage",
+      "model": "Minute Repeater",
+      "reference": "6800-01",
+      "product_code": "6800-01",
+      "dial": "Solid 18-karat gold with ruthenium",
+      "metal": "Platinum",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/hommage-6800-01/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "tutima-6800-02",
+      "maker": "Tutima",
+      "collection": "Hommage",
+      "model": "Minute Repeater",
+      "reference": "6800-02",
+      "product_code": "6800-02",
+      "dial": "Solid 18-karat rose gold with silver",
+      "metal": "18-karat rose gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "tutima_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://tutima.com/watch/hommage-6800-02/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}

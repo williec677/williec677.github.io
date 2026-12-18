@@ -1,0 +1,4785 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Davosa",
+  "records": [
+    {
+      "id": "davosa-161-456-12-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "161.456.12.V",
+      "product_code": "161.456.12.V",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16145612",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-456-15-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "161.456.15.V",
+      "product_code": "161.456.15.V",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16145615",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-456-32-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "161.456.32.V",
+      "product_code": "161.456.32.V",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16145632",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-464-15-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "161.464.15.V",
+      "product_code": "161.464.15.V",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16146415",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-518-55",
+      "maker": "Davosa",
+      "collection": "Trailmaster",
+      "model": "Trailmaster",
+      "reference": "161.518.55",
+      "product_code": "161.518.55",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/trailmaster-16151855",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-518-75",
+      "maker": "Davosa",
+      "collection": "Trailmaster",
+      "model": "Trailmaster",
+      "reference": "161.518.75",
+      "product_code": "161.518.75",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/trailmaster-16151875",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-528-07",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 43",
+      "reference": "161.528.07",
+      "product_code": "161.528.07",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-43-16152807",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-528-70-w",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 43",
+      "reference": "161.528.70.w",
+      "product_code": "161.528.70.w",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-43-waveslide-16152870",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-529-01",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Lumis BS",
+      "reference": "161.529.01",
+      "product_code": "161.529.01",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-lumis-bs-16152901",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-529-02",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Lumis",
+      "reference": "161.529.02",
+      "product_code": "161.529.02",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-lumis-16152902",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-529-04",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Lumis",
+      "reference": "161.529.04",
+      "product_code": "161.529.04",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-lumis-16152904",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-529-10-w",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Lumis BS",
+      "reference": "161.529.10.w",
+      "product_code": "161.529.10.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-lumis-bs-16152910",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-529-20-w",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Lumis",
+      "reference": "161.529.20.w",
+      "product_code": "161.529.20.w",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-lumis-16152920",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-529-40-w",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Lumis",
+      "reference": "161.529.40.w",
+      "product_code": "161.529.40.w",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-lumis-16152940",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-530-40",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Automatic",
+      "reference": "161.530.40",
+      "product_code": "161.530.40",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-automatic-16153040",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-530-45",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Automatic",
+      "reference": "161.530.45",
+      "product_code": "161.530.45",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-automatic-16153045",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-530-50",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Automatic",
+      "reference": "161.530.50",
+      "product_code": "161.530.50",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-automatic-16153050",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-530-55",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Automatic",
+      "reference": "161.530.55",
+      "product_code": "161.530.55",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-automatic-16153055",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-530-70",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Automatic",
+      "reference": "161.530.70",
+      "product_code": "161.530.70",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-automatic-16153070",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-530-75",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Automatic",
+      "reference": "161.530.75",
+      "product_code": "161.530.75",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-automatic-16153075",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-532-10",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39 BS",
+      "reference": "161.532.10",
+      "product_code": "161.532.10",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153210",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-532-20",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39 BS",
+      "reference": "161.532.20",
+      "product_code": "161.532.20",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153220",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-532-40",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39",
+      "reference": "161.532.40",
+      "product_code": "161.532.40",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153240",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-532-50",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39",
+      "reference": "161.532.50",
+      "product_code": "161.532.50",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153250",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-532-70",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39",
+      "reference": "161.532.70",
+      "product_code": "161.532.70",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153270",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-533-40",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39",
+      "reference": "161.533.40",
+      "product_code": "161.533.40",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153340",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-533-50",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 39",
+      "reference": "161.533.50",
+      "product_code": "161.533.50",
+      "case_size_mm": 39.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-39-16153350",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-535-10",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional Nebulous",
+      "reference": "161.535.10",
+      "product_code": "161.535.10",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-nebulous-16153510",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-535-70",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional Nebulous",
+      "reference": "161.535.70",
+      "product_code": "161.535.70",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-nebulous-16153570",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-536-10",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Rally Chronograph LE",
+      "reference": "161.536.10",
+      "product_code": "161.536.10",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-rally-chronograph-limited-edition-16153610",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-536-15",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Rally Chronograph LE",
+      "reference": "161.536.15",
+      "product_code": "161.536.15",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-rally-chronograph-16153615",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-536-40",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Rally Chronograph LE",
+      "reference": "161.536.40",
+      "product_code": "161.536.40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-rally-chronograph-16153640",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-536-45",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Rally Chronograph LE",
+      "reference": "161.536.45",
+      "product_code": "161.536.45",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-rally-chronograph-16153645",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-536-50",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Rally Chronograph LE",
+      "reference": "161.536.50",
+      "product_code": "161.536.50",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-rally-chronograph-16153650",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-536-55",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Rally Chronograph LE",
+      "reference": "161.536.55",
+      "product_code": "161.536.55",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-rally-chronograph-16153655",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-04",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.04",
+      "product_code": "161.538.04",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153804",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.05",
+      "product_code": "161.538.05",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153805",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-07",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.07",
+      "product_code": "161.538.07",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153807",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-09",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.09",
+      "product_code": "161.538.09",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153809",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-40",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.40",
+      "product_code": "161.538.40",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153840",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.50",
+      "product_code": "161.538.50",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153850",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-70",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.70",
+      "product_code": "161.538.70",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153870",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-538-90",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional 68h",
+      "reference": "161.538.90",
+      "product_code": "161.538.90",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-68h-16153890",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-541-50",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic 41 Shark Diver",
+      "reference": "161.541.50",
+      "product_code": "161.541.50",
+      "case_size_mm": 41.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-41-shark-diver-16154150",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-542-40",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic World Traveller",
+      "reference": "161.542.40",
+      "product_code": "161.542.40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-world-traveller-16154240",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-542-50",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic World Traveller",
+      "reference": "161.542.50",
+      "product_code": "161.542.50",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-world-traveller-16154250",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-543-02",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional Chronograph",
+      "reference": "161.543.02",
+      "product_code": "161.543.02",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-chronograph-16154302",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-543-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional Chronograph",
+      "reference": "161.543.05",
+      "product_code": "161.543.05",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-chronograph-16154305",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-543-20",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional Chronograph",
+      "reference": "161.543.20",
+      "product_code": "161.543.20",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-chronograph-16154320",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-543-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional Chronograph",
+      "reference": "161.543.50",
+      "product_code": "161.543.50",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-chronograph-16154350",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-544-10",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Meteorite",
+      "reference": "161.544.10",
+      "product_code": "161.544.10",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-meteorite-16154410",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-544-40",
+      "maker": "Davosa",
+      "collection": "Argonautic",
+      "model": "Argonautic Celeos",
+      "reference": "161.544.40",
+      "product_code": "161.544.40",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/argonautic-16154440",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-550-04",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.550.04",
+      "product_code": "161.550.04",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155004",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-550-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.550.05",
+      "product_code": "161.550.05",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155005",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-550-07",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.550.07",
+      "product_code": "161.550.07",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155007",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-550-40",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.550.40",
+      "product_code": "161.550.40",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155040",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-550-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.550.50",
+      "product_code": "161.550.50",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155050",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-550-70",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.550.70",
+      "product_code": "161.550.70",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155070",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-551-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.551.05",
+      "product_code": "161.551.05",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155105",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-551-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Diver",
+      "reference": "161.551.50",
+      "product_code": "161.551.50",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-diver-16155150",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-555-66",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Ceramic Kautschuk",
+      "reference": "161.555.66",
+      "product_code": "161.555.66",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-ceramic-16155566-rubber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-563-04",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT",
+      "reference": "161.563.04",
+      "product_code": "161.563.04",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-16156304",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-563-06",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT",
+      "reference": "161.563.06",
+      "product_code": "161.563.06",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-16156306",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-563-40",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT",
+      "reference": "161.563.40",
+      "product_code": "161.563.40",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-16156340",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-563-60",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT",
+      "reference": "161.563.60",
+      "product_code": "161.563.60",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-16156360",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-565-46",
+      "maker": "Davosa",
+      "collection": "Neoteric",
+      "model": "Neoteric Pilot",
+      "reference": "161.565.46",
+      "product_code": "161.565.46",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/neoteric-pilot-16156546",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-565-56",
+      "maker": "Davosa",
+      "collection": "Neoteric",
+      "model": "Neoteric Pilot",
+      "reference": "161.565.56",
+      "product_code": "161.565.56",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/neoteric-pilot-16156556",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-565-96",
+      "maker": "Davosa",
+      "collection": "Neoteric",
+      "model": "Neoteric Pilot",
+      "reference": "161.565.96",
+      "product_code": "161.565.96",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/neoteric-pilot-16156596",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-566-14",
+      "maker": "Davosa",
+      "collection": "Gentleman",
+      "model": "Gentleman",
+      "reference": "161.566.14",
+      "product_code": "161.566.14",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/gentleman-16156614",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-566-44",
+      "maker": "Davosa",
+      "collection": "Gentleman",
+      "model": "Gentleman",
+      "reference": "161.566.44",
+      "product_code": "161.566.44",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/gentleman-16156644",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-566-54",
+      "maker": "Davosa",
+      "collection": "Gentleman",
+      "model": "Gentleman",
+      "reference": "161.566.54",
+      "product_code": "161.566.54",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/gentleman-16156654",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-566-64",
+      "maker": "Davosa",
+      "collection": "Gentleman",
+      "model": "Gentleman",
+      "reference": "161.566.64",
+      "product_code": "161.566.64",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/gentleman-16156664",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-566-94",
+      "maker": "Davosa",
+      "collection": "Gentleman",
+      "model": "Gentleman",
+      "reference": "161.566.94",
+      "product_code": "161.566.94",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/gentleman-16156694",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-568-55",
+      "maker": "Davosa",
+      "collection": "Apnea",
+      "model": "Apnea Diver",
+      "reference": "161.568.55",
+      "product_code": "161.568.55",
+      "case_size_mm": 46,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/apnea-diver-16156855",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-569-55",
+      "maker": "Davosa",
+      "collection": "Apnea",
+      "model": "Apnea Diver",
+      "reference": "161.569.55",
+      "product_code": "161.569.55",
+      "case_size_mm": 46,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/apnea-diver-16156955",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-570-55",
+      "maker": "Davosa",
+      "collection": "Apnea",
+      "model": "Apnea Diver",
+      "reference": "161.570.55",
+      "product_code": "161.570.55",
+      "case_size_mm": 46,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/apnea-diver-16157055",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-04-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.04.w",
+      "product_code": "161.571.04.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157104",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-05-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.05.w",
+      "product_code": "161.571.05.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157105",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-06-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.06.w",
+      "product_code": "161.571.06.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157106",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-09-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.09.w",
+      "product_code": "161.571.09.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157109",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-45-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.45.w",
+      "product_code": "161.571.45.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157145",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-50-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.50.w",
+      "product_code": "161.571.50.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157150",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-60-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.60.w",
+      "product_code": "161.571.60.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157160",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-571-90-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Professional GMT",
+      "reference": "161.571.90.w",
+      "product_code": "161.571.90.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-professional-gmt-16157190",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-572-56",
+      "maker": "Davosa",
+      "collection": "Axis",
+      "model": "Axis",
+      "reference": "161.572.56",
+      "product_code": "161.572.56",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/axis-16157256",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-572-96",
+      "maker": "Davosa",
+      "collection": "Axis",
+      "model": "Axis",
+      "reference": "161.572.96",
+      "product_code": "161.572.96",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/axis-16157296",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-573-56",
+      "maker": "Davosa",
+      "collection": "Axis",
+      "model": "Axis",
+      "reference": "161.573.56",
+      "product_code": "161.573.56",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/axis-16157356",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-574-51",
+      "maker": "Davosa",
+      "collection": "Axis",
+      "model": "Axis",
+      "reference": "161.574.51",
+      "product_code": "161.574.51",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/axis-16157451",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-574-56",
+      "maker": "Davosa",
+      "collection": "Axis",
+      "model": "Axis",
+      "reference": "161.574.56",
+      "product_code": "161.574.56",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/axis-16157456",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-574-96",
+      "maker": "Davosa",
+      "collection": "Axis",
+      "model": "Axis",
+      "reference": "161.574.96",
+      "product_code": "161.574.96",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/axis-16157496",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-575-14",
+      "maker": "Davosa",
+      "collection": "Evo",
+      "model": "Evo 1908",
+      "reference": "161.575.14",
+      "product_code": "161.575.14",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/evo-1908-16157514",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-575-36",
+      "maker": "Davosa",
+      "collection": "Evo",
+      "model": "Evo 1908",
+      "reference": "161.575.36",
+      "product_code": "161.575.36",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/evo-1908-16157536",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-575-46",
+      "maker": "Davosa",
+      "collection": "Evo",
+      "model": "Evo 1908",
+      "reference": "161.575.46",
+      "product_code": "161.575.46",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/evo-1908-16157546",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-575-56",
+      "maker": "Davosa",
+      "collection": "Evo",
+      "model": "Evo 1908",
+      "reference": "161.575.56",
+      "product_code": "161.575.56",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/evo-1908-16157556",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-578-50",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Chronograph LE",
+      "reference": "161.578.50",
+      "product_code": "161.578.50",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-chronograph-16157850",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-578-55",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Pilot Chronograph LE",
+      "reference": "161.578.55",
+      "product_code": "161.578.55",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-pilot-chronograph-16157855",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-590-07-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Ceramic GMT",
+      "reference": "161.590.07.w",
+      "product_code": "161.590.07.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-ceramic-gmt-16159007",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-590-70-w",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Ceramic GMT",
+      "reference": "161.590.70.w",
+      "product_code": "161.590.70.w",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-ceramic-gmt-16159070",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-592-02",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT Lucent",
+      "reference": "161.592.02",
+      "product_code": "161.592.02",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-lucent-16159202",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-592-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT Lucent",
+      "reference": "161.592.05",
+      "product_code": "161.592.05",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-lucent-16159205",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-592-20",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT Lucent",
+      "reference": "161.592.20",
+      "product_code": "161.592.20",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-lucent-16159220",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-592-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT Lucent",
+      "reference": "161.592.50",
+      "product_code": "161.592.50",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-lucent-16159250",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-593-65",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT Lucent",
+      "reference": "161.593.65",
+      "product_code": "161.593.65",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-lucent-16159365",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-594-65",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT Lucent",
+      "reference": "161.594.65",
+      "product_code": "161.594.65",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-lucent-16159465",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-595-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT",
+      "reference": "161.595.05",
+      "product_code": "161.595.05",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-16159505",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-595-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos GMT",
+      "reference": "161.595.50",
+      "product_code": "161.595.50",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-gmt-16159550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-597-10",
+      "maker": "Davosa",
+      "collection": "Cupex",
+      "model": "Cupex Automatic",
+      "reference": "161.597.10",
+      "product_code": "161.597.10",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cupex-automatic-16159710",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-597-40",
+      "maker": "Davosa",
+      "collection": "Cupex",
+      "model": "Cupex Automatic",
+      "reference": "161.597.40",
+      "product_code": "161.597.40",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cupex-automatic-16159740",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-597-50",
+      "maker": "Davosa",
+      "collection": "Cupex",
+      "model": "Cupex Automatic",
+      "reference": "161.597.50",
+      "product_code": "161.597.50",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cupex-automatic-16159750",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-598-10",
+      "maker": "Davosa",
+      "collection": "Cupex",
+      "model": "Cupex Automatic",
+      "reference": "161.598.10",
+      "product_code": "161.598.10",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cupex-automatic-16159810",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-598-50",
+      "maker": "Davosa",
+      "collection": "Cupex",
+      "model": "Cupex Automatic",
+      "reference": "161.598.50",
+      "product_code": "161.598.50",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cupex-automatic-16159850",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-161-599-10",
+      "maker": "Davosa",
+      "collection": "Cupex",
+      "model": "Cupex Skeleton Automatic",
+      "reference": "161.599.10",
+      "product_code": "161.599.10",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cupex-skeleton-automatic-16159910",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-466-15",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "162.466.15",
+      "product_code": "162.466.15",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16246615",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-466-55",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "162.466.55",
+      "product_code": "162.466.55",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16246655",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-467-15",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "162.467.15",
+      "product_code": "162.467.15",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16246715",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-480-15",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "162.480.15",
+      "product_code": "162.480.15",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16248015",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-480-22",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "162.480.22",
+      "product_code": "162.480.22",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16248022",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-480-26",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "162.480.26",
+      "product_code": "162.480.26",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16248026",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-481-15",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "162.481.15",
+      "product_code": "162.481.15",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16248115",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-481-26",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "162.481.26",
+      "product_code": "162.481.26",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16248126",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-485-15",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "162.485.15",
+      "product_code": "162.485.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16248515",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-485-26",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "162.485.26",
+      "product_code": "162.485.26",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16248526",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-486-26",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "162.486.26",
+      "product_code": "162.486.26",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16248626",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-486-35",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "162.486.35",
+      "product_code": "162.486.35",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16248635",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-493-55",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Chronograph",
+      "reference": "162.493.55",
+      "product_code": "162.493.55",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-chronograph-16249355",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-497-14",
+      "maker": "Davosa",
+      "collection": "Cuore²",
+      "model": "Cuore²",
+      "reference": "162.497.14",
+      "product_code": "162.497.14",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cuore-16249714",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-497-44",
+      "maker": "Davosa",
+      "collection": "Cuore²",
+      "model": "Cuore²",
+      "reference": "162.497.44",
+      "product_code": "162.497.44",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cuore-16249744",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-497-54",
+      "maker": "Davosa",
+      "collection": "Cuore²",
+      "model": "Cuore²",
+      "reference": "162.497.54",
+      "product_code": "162.497.54",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/cuore-16249754",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-162-499-55",
+      "maker": "Davosa",
+      "collection": "Aviator",
+      "model": "Aviator Fly Back Chronograph",
+      "reference": "162.499.55",
+      "product_code": "162.499.55",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/aviator-fly-back-chronograph-16249955",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-472-65",
+      "maker": "Davosa",
+      "collection": "Nautic",
+      "model": "Nautic Star",
+      "reference": "163.472.65",
+      "product_code": "163.472.65",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/nautic-star-16347265",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-473-15",
+      "maker": "Davosa",
+      "collection": "Nautic",
+      "model": "Nautic Star Chronograph",
+      "reference": "163.473.15",
+      "product_code": "163.473.15",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/nautic-star-chronograph-16347315",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-473-45",
+      "maker": "Davosa",
+      "collection": "Nautic",
+      "model": "Nautic Star Chronograph",
+      "reference": "163.473.45",
+      "product_code": "163.473.45",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/nautic-star-chronograph-16347345",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-473-65",
+      "maker": "Davosa",
+      "collection": "Nautic",
+      "model": "Nautic Star Chronograph",
+      "reference": "163.473.65",
+      "product_code": "163.473.65",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/nautic-star-chronograph-16347365",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-476-15",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "163.476.15",
+      "product_code": "163.476.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16347615",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-476-26",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "163.476.26",
+      "product_code": "163.476.26",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16347626",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-477-15",
+      "maker": "Davosa",
+      "collection": "Pianos",
+      "model": "Pianos II",
+      "reference": "163.477.15",
+      "product_code": "163.477.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/pianos-ii-16347715",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-163-479-15",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "163.479.15",
+      "product_code": "163.479.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16347915",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-188-11",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "166.188.11",
+      "product_code": "166.188.11",
+      "case_size_mm": 32,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16618811",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-188-16-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "166.188.16.V",
+      "product_code": "166.188.16.V",
+      "case_size_mm": 32,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16618816",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-188-32-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "166.188.32.V",
+      "product_code": "166.188.32.V",
+      "case_size_mm": 32,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16618832",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-188-66-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "166.188.66.V",
+      "product_code": "166.188.66.V",
+      "case_size_mm": 32,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16618866",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-189-11",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "166.189.11",
+      "product_code": "166.189.11",
+      "case_size_mm": 32,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16618911",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-189-16-v",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic Vegan",
+      "reference": "166.189.16.V",
+      "product_code": "166.189.16.V",
+      "case_size_mm": 32,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-vegan-16618916",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-10",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.10",
+      "product_code": "166.190.10",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619010",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-11",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.11",
+      "product_code": "166.190.11",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619011",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-16",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.16",
+      "product_code": "166.190.16",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619016",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-19",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.19",
+      "product_code": "166.190.19",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619019",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-40",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.40",
+      "product_code": "166.190.40",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619040",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-44",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.44",
+      "product_code": "166.190.44",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619044",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-50",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.50",
+      "product_code": "166.190.50",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619050",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-190-55",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.190.55",
+      "product_code": "166.190.55",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619055",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-191-10",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.191.10",
+      "product_code": "166.191.10",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619110",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-191-40",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.191.40",
+      "product_code": "166.191.40",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619140",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-191-50",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.191.50",
+      "product_code": "166.191.50",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619150",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-192-15",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.192.15",
+      "product_code": "166.192.15",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619215",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-192-55",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.192.55",
+      "product_code": "166.192.55",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619255",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-193-15",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.193.15",
+      "product_code": "166.193.15",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619315",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-193-55",
+      "maker": "Davosa",
+      "collection": "Newton",
+      "model": "Newton Lady",
+      "reference": "166.193.55",
+      "product_code": "166.193.55",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/newton-lady-16619355",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-195-04",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.195.04",
+      "product_code": "166.195.04",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619504",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-195-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.195.05",
+      "product_code": "166.195.05",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619505",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-195-40",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.195.40",
+      "product_code": "166.195.40",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619540",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-195-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.195.50",
+      "product_code": "166.195.50",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619550",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-196-02",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.196.02",
+      "product_code": "166.196.02",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619602",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-196-20",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.196.20",
+      "product_code": "166.196.20",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619620",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-198-02",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.198.02",
+      "product_code": "166.198.02",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619802",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-198-05",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.198.05",
+      "product_code": "166.198.05",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619805",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-198-20",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.198.20",
+      "product_code": "166.198.20",
+      "case_size_mm": 36.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619820",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-166-198-50",
+      "maker": "Davosa",
+      "collection": "Ternos",
+      "model": "Ternos Medium",
+      "reference": "166.198.50",
+      "product_code": "166.198.50",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/ternos-medium-16619850",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-557-25",
+      "maker": "Davosa",
+      "collection": "Audrey",
+      "model": "Audrey",
+      "reference": "167.557.25",
+      "product_code": "167.557.25",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/audrey-16755725",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-557-35",
+      "maker": "Davosa",
+      "collection": "Audrey",
+      "model": "Audrey",
+      "reference": "167.557.35",
+      "product_code": "167.557.35",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/audrey-16755735",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-557-65",
+      "maker": "Davosa",
+      "collection": "Audrey",
+      "model": "Audrey",
+      "reference": "167.557.65",
+      "product_code": "167.557.65",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/audrey-16755765",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-557-95",
+      "maker": "Davosa",
+      "collection": "Audrey",
+      "model": "Audrey",
+      "reference": "167.557.95",
+      "product_code": "167.557.95",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/audrey-16755795",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-558-55",
+      "maker": "Davosa",
+      "collection": "Arielle",
+      "model": "Arielle",
+      "reference": "167.558.55",
+      "product_code": "167.558.55",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/arielle-16755855",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-559-25",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline II",
+      "reference": "167.559.25",
+      "product_code": "167.559.25",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-ii-16755925",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-559-75",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline II",
+      "reference": "167.559.75",
+      "product_code": "167.559.75",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-ii-16755975",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-560-25",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline II",
+      "reference": "167.560.25",
+      "product_code": "167.560.25",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-ii-16756025",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-560-85",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline II",
+      "reference": "167.560.85",
+      "product_code": "167.560.85",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-ii-16756085",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-561-15",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "167.561.15",
+      "product_code": "167.561.15",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16756115",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-561-22",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "167.561.22",
+      "product_code": "167.561.22",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16756122",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-561-26",
+      "maker": "Davosa",
+      "collection": "Amaranto",
+      "model": "Amaranto",
+      "reference": "167.561.26",
+      "product_code": "167.561.26",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/amaranto-16756126",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-567-45",
+      "maker": "Davosa",
+      "collection": "Irisea",
+      "model": "Irisea",
+      "reference": "167.567.45",
+      "product_code": "167.567.45",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/irisea-16756745",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-567-65",
+      "maker": "Davosa",
+      "collection": "Irisea",
+      "model": "Irisea",
+      "reference": "167.567.65",
+      "product_code": "167.567.65",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/irisea-16756765",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-568-15",
+      "maker": "Davosa",
+      "collection": "Irisea",
+      "model": "Irisea",
+      "reference": "167.568.15",
+      "product_code": "167.568.15",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/irisea-16756815",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-568-85",
+      "maker": "Davosa",
+      "collection": "Irisea",
+      "model": "Irisea",
+      "reference": "167.568.85",
+      "product_code": "167.568.85",
+      "case_size_mm": 29,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/irisea-16756885",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-569-15",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "167.569.15",
+      "product_code": "167.569.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16756915",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-569-55",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "167.569.55",
+      "product_code": "167.569.55",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16756955",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-570-15",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "167.570.15",
+      "product_code": "167.570.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16757015",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-583-15",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium",
+      "reference": "167.583.15",
+      "product_code": "167.583.15",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-16758315",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-583-45",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium",
+      "reference": "167.583.45",
+      "product_code": "167.583.45",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-16758345",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-583-55",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium",
+      "reference": "167.583.55",
+      "product_code": "167.583.55",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-16758355",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-585-45",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium Chronograph",
+      "reference": "167.585.45",
+      "product_code": "167.585.45",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-chronograph-16758545",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-585-55",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium Chronograph",
+      "reference": "167.585.55",
+      "product_code": "167.585.55",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-chronograph-16758555",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-587-15",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "167.587.15",
+      "product_code": "167.587.15",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16758715",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-167-587-55",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "167.587.55",
+      "product_code": "167.587.55",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16758755",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-551-16",
+      "maker": "Davosa",
+      "collection": "Neoclassic",
+      "model": "Neoclassic",
+      "reference": "168.551.16",
+      "product_code": "168.551.16",
+      "case_size_mm": 23,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/neoclassic-16855116",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-560-84",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline Tonneau",
+      "reference": "168.560.84",
+      "product_code": "168.560.84",
+      "case_size_mm": 25,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-16856084",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-570-10",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.570.10",
+      "product_code": "168.570.10",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857010",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-570-15",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.570.15",
+      "product_code": "168.570.15",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857015",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-570-45",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.570.45",
+      "product_code": "168.570.45",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857045",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-570-55",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.570.55",
+      "product_code": "168.570.55",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857055",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-570-65",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.570.65",
+      "product_code": "168.570.65",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857065",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-571-10",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.571.10",
+      "product_code": "168.571.10",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857110",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-571-15",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.571.15",
+      "product_code": "168.571.15",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857115",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-571-75",
+      "maker": "Davosa",
+      "collection": "Vintage 60s",
+      "model": "Vintage 60s",
+      "reference": "168.571.75",
+      "product_code": "168.571.75",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vintage-60s-16857175",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-573-15",
+      "maker": "Davosa",
+      "collection": "Lunastar",
+      "model": "Lunastar",
+      "reference": "168.573.15",
+      "product_code": "168.573.15",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/lunastar-16857315",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-573-65",
+      "maker": "Davosa",
+      "collection": "Lunastar",
+      "model": "Lunastar",
+      "reference": "168.573.65",
+      "product_code": "168.573.65",
+      "case_size_mm": 31,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/lunastar-16857365",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-576-15",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline II",
+      "reference": "168.576.15",
+      "product_code": "168.576.15",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-ii-16857615",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-577-15",
+      "maker": "Davosa",
+      "collection": "Dreamline",
+      "model": "Dreamline II",
+      "reference": "168.577.15",
+      "product_code": "168.577.15",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/dreamline-ii-16857715",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-578-15",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "168.578.15",
+      "product_code": "168.578.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16857815",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-578-45",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "168.578.45",
+      "product_code": "168.578.45",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16857845",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-578-55",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "168.578.55",
+      "product_code": "168.578.55",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16857855",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-579-15",
+      "maker": "Davosa",
+      "collection": "Oval Edition",
+      "model": "Oval Edition",
+      "reference": "168.579.15",
+      "product_code": "168.579.15",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/oval-edition-16857915",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-583-15",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium",
+      "reference": "168.583.15",
+      "product_code": "168.583.15",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-16858315",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-583-45",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium",
+      "reference": "168.583.45",
+      "product_code": "168.583.45",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-16858345",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-583-55",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium",
+      "reference": "168.583.55",
+      "product_code": "168.583.55",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-16858355",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-585-45",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium Chronograph",
+      "reference": "168.585.45",
+      "product_code": "168.585.45",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-chronograph-16858545",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-585-55",
+      "maker": "Davosa",
+      "collection": "Vireo",
+      "model": "Vireo Medium Chronograph",
+      "reference": "168.585.55",
+      "product_code": "168.585.55",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/vireo-medium-chronograph-16858555",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-587-15",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "168.587.15",
+      "product_code": "168.587.15",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16858715",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "davosa-168-587-55",
+      "maker": "Davosa",
+      "collection": "Classic",
+      "model": "Classic",
+      "reference": "168.587.55",
+      "product_code": "168.587.55",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "davosa_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.davosa.com/de-int/products/classic-16858755",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
