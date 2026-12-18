@@ -1,0 +1,4679 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Jacques Lemans",
+  "records": [
+    {
+      "id": "jacques-lemans-1-1854a",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1854A",
+      "reference": "1-1854A",
+      "product_code": "1-1854A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1854A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1854e",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1854E",
+      "reference": "1-1854E",
+      "product_code": "1-1854E",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1854E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1855c",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1855C",
+      "reference": "1-1855C",
+      "product_code": "1-1855C",
+      "metal": "solid stainless steel ip-rosé",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1855C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1855d",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1855D",
+      "reference": "1-1855D",
+      "product_code": "1-1855D",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1855D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1859c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1859C",
+      "reference": "1-1859C",
+      "product_code": "1-1859C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1859C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1859d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1859D",
+      "reference": "1-1859D",
+      "product_code": "1-1859D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1859D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1859e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1859E",
+      "reference": "1-1859E",
+      "product_code": "1-1859E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1859E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1859g",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1859G",
+      "reference": "1-1859G",
+      "product_code": "1-1859G",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1859G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1859h",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1859H",
+      "reference": "1-1859H",
+      "product_code": "1-1859H",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1859H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877a",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877A",
+      "reference": "1-1877A",
+      "product_code": "1-1877A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877b",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877B",
+      "reference": "1-1877B",
+      "product_code": "1-1877B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877c",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877C",
+      "reference": "1-1877C",
+      "product_code": "1-1877C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877d",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877D",
+      "reference": "1-1877D",
+      "product_code": "1-1877D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877e",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877E",
+      "reference": "1-1877E",
+      "product_code": "1-1877E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877f",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877F",
+      "reference": "1-1877F",
+      "product_code": "1-1877F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1877h",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-1877H",
+      "reference": "1-1877H",
+      "product_code": "1-1877H",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-1877H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1878e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1878E",
+      "reference": "1-1878E",
+      "product_code": "1-1878E",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1878E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1878f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1878F",
+      "reference": "1-1878F",
+      "product_code": "1-1878F",
+      "metal": "stainless steel ip-rosé two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1878F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1939a",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1939A",
+      "reference": "1-1939A",
+      "product_code": "1-1939A",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1939A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1939c",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1939C",
+      "reference": "1-1939C",
+      "product_code": "1-1939C",
+      "metal": "solid stainless steel ip-black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1939C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1939e",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1939E",
+      "reference": "1-1939E",
+      "product_code": "1-1939E",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1939E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1939g",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1939G",
+      "reference": "1-1939G",
+      "product_code": "1-1939G",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1939G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1939h",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1939H",
+      "reference": "1-1939H",
+      "product_code": "1-1939H",
+      "metal": "solid stainless steel ip-blue",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1939H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1939i",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1939I",
+      "reference": "1-1939I",
+      "product_code": "1-1939I",
+      "metal": "solid stainless steel ip-black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1939I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940a",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940A",
+      "reference": "1-1940A",
+      "product_code": "1-1940A",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940b",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940B",
+      "reference": "1-1940B",
+      "product_code": "1-1940B",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940c",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940C",
+      "reference": "1-1940C",
+      "product_code": "1-1940C",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940e",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940E",
+      "reference": "1-1940E",
+      "product_code": "1-1940E",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940f",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940F",
+      "reference": "1-1940F",
+      "product_code": "1-1940F",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940h",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940H",
+      "reference": "1-1940H",
+      "product_code": "1-1940H",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940i",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940I",
+      "reference": "1-1940I",
+      "product_code": "1-1940I",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940j",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940J",
+      "reference": "1-1940J",
+      "product_code": "1-1940J",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940k",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940K",
+      "reference": "1-1940K",
+      "product_code": "1-1940K",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940l",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940L",
+      "reference": "1-1940L",
+      "product_code": "1-1940L",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940n",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940N",
+      "reference": "1-1940N",
+      "product_code": "1-1940N",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940N",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940o",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940O",
+      "reference": "1-1940O",
+      "product_code": "1-1940O",
+      "metal": "solid stainless steel ip-rosé",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940O",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940p",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940P",
+      "reference": "1-1940P",
+      "product_code": "1-1940P",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940P",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1940q",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1940Q",
+      "reference": "1-1940Q",
+      "product_code": "1-1940Q",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1940Q",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941a",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941A",
+      "reference": "1-1941A",
+      "product_code": "1-1941A",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941b",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941B",
+      "reference": "1-1941B",
+      "product_code": "1-1941B",
+      "metal": "solid stainless steel ip-rosé",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941c",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941C",
+      "reference": "1-1941C",
+      "product_code": "1-1941C",
+      "metal": "solid stainless steel ip-black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941d",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941D",
+      "reference": "1-1941D",
+      "product_code": "1-1941D",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941f",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941F",
+      "reference": "1-1941F",
+      "product_code": "1-1941F",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941g",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941G",
+      "reference": "1-1941G",
+      "product_code": "1-1941G",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941h",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941H",
+      "reference": "1-1941H",
+      "product_code": "1-1941H",
+      "metal": "solid stainless steel ip-blue",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1941i",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-1941I",
+      "reference": "1-1941I",
+      "product_code": "1-1941I",
+      "metal": "solid stainless steel ip-black",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-1941I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1945-1a",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1945.1A",
+      "reference": "1-1945.1A",
+      "product_code": "1-1945.1A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1945.1A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1945-1b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1945.1B",
+      "reference": "1-1945.1B",
+      "product_code": "1-1945.1B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1945.1B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1945-1c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1945.1C",
+      "reference": "1-1945.1C",
+      "product_code": "1-1945.1C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1945.1C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1945-1d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1945.1D",
+      "reference": "1-1945.1D",
+      "product_code": "1-1945.1D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1945.1D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1945-1e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1945.1E",
+      "reference": "1-1945.1E",
+      "product_code": "1-1945.1E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1945.1E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-1945-1f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-1945.1F",
+      "reference": "1-1945.1F",
+      "product_code": "1-1945.1F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-1945.1F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2084-1d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2084.1D",
+      "reference": "1-2084.1D",
+      "product_code": "1-2084.1D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2084.1D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2084-1f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2084.1F",
+      "reference": "1-2084.1F",
+      "product_code": "1-2084.1F",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2084.1F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2084-1h",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2084.1H",
+      "reference": "1-2084.1H",
+      "product_code": "1-2084.1H",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2084.1H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2084-1j",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2084.1J",
+      "reference": "1-2084.1J",
+      "product_code": "1-2084.1J",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2084.1J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2084-1k",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2084.1K",
+      "reference": "1-2084.1K",
+      "product_code": "1-2084.1K",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2084.1K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2084-1l",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2084.1L",
+      "reference": "1-2084.1L",
+      "product_code": "1-2084.1L",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2084.1L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1D",
+      "reference": "1-2085.1D",
+      "product_code": "1-2085.1D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1E",
+      "reference": "1-2085.1E",
+      "product_code": "1-2085.1E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1F",
+      "reference": "1-2085.1F",
+      "product_code": "1-2085.1F",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1g",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1G",
+      "reference": "1-2085.1G",
+      "product_code": "1-2085.1G",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1h",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1H",
+      "reference": "1-2085.1H",
+      "product_code": "1-2085.1H",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1i",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1I",
+      "reference": "1-2085.1I",
+      "product_code": "1-2085.1I",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1j",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1J",
+      "reference": "1-2085.1J",
+      "product_code": "1-2085.1J",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1k",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1K",
+      "reference": "1-2085.1K",
+      "product_code": "1-2085.1K",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2085-1l",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2085.1L",
+      "reference": "1-2085.1L",
+      "product_code": "1-2085.1L",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 30,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2085.1L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2099a",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2099A",
+      "reference": "1-2099A",
+      "product_code": "1-2099A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2099A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2099b-1",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2099B.1",
+      "reference": "1-2099B.1",
+      "product_code": "1-2099B.1",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2099B.1",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2099c",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2099C",
+      "reference": "1-2099C",
+      "product_code": "1-2099C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2099C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2099d",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2099D",
+      "reference": "1-2099D",
+      "product_code": "1-2099D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2099D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2099e",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2099E",
+      "reference": "1-2099E",
+      "product_code": "1-2099E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2099E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2099f",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2099F",
+      "reference": "1-2099F",
+      "product_code": "1-2099F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2099F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109a",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109A",
+      "reference": "1-2109A",
+      "product_code": "1-2109A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109b",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109B",
+      "reference": "1-2109B",
+      "product_code": "1-2109B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109c",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109C",
+      "reference": "1-2109C",
+      "product_code": "1-2109C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109d",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109D",
+      "reference": "1-2109D",
+      "product_code": "1-2109D",
+      "metal": "solid stainless steel ip-black -sandblast",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109e",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109E",
+      "reference": "1-2109E",
+      "product_code": "1-2109E",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109f",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109F",
+      "reference": "1-2109F",
+      "product_code": "1-2109F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109g",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109G",
+      "reference": "1-2109G",
+      "product_code": "1-2109G",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109h",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109H",
+      "reference": "1-2109H",
+      "product_code": "1-2109H",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109i",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109I",
+      "reference": "1-2109I",
+      "product_code": "1-2109I",
+      "metal": "solid stainless steel ip-black -sandblast",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2109j",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2109J",
+      "reference": "1-2109J",
+      "product_code": "1-2109J",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2109J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117i",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117I",
+      "reference": "1-2117I",
+      "product_code": "1-2117I",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117m",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117M",
+      "reference": "1-2117M",
+      "product_code": "1-2117M",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117M",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117q",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117Q",
+      "reference": "1-2117Q",
+      "product_code": "1-2117Q",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117Q",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117r",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117R",
+      "reference": "1-2117R",
+      "product_code": "1-2117R",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117R",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117s",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117S",
+      "reference": "1-2117S",
+      "product_code": "1-2117S",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117S",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117t",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117T",
+      "reference": "1-2117T",
+      "product_code": "1-2117T",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117T",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117w",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117W",
+      "reference": "1-2117W",
+      "product_code": "1-2117W",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117W",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2117za",
+      "maker": "Jacques Lemans",
+      "collection": "Liverpool",
+      "model": "Liverpool 1-2117ZA",
+      "reference": "1-2117ZA",
+      "product_code": "1-2117ZA",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Liverpool-1-2117ZA",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2131b",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2131B",
+      "reference": "1-2131B",
+      "product_code": "1-2131B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2131B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2131c",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2131C",
+      "reference": "1-2131C",
+      "product_code": "1-2131C",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2131C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2131e",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2131E",
+      "reference": "1-2131E",
+      "product_code": "1-2131E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2131E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2132a",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2132A",
+      "reference": "1-2132A",
+      "product_code": "1-2132A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2132A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2132b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2132B",
+      "reference": "1-2132B",
+      "product_code": "1-2132B",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2132B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2132c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2132C",
+      "reference": "1-2132C",
+      "product_code": "1-2132C",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2132C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2132d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2132D",
+      "reference": "1-2132D",
+      "product_code": "1-2132D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2132D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2132e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2132E",
+      "reference": "1-2132E",
+      "product_code": "1-2132E",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2132E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2132f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2132F",
+      "reference": "1-2132F",
+      "product_code": "1-2132F",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2132F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2133a",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2133A",
+      "reference": "1-2133A",
+      "product_code": "1-2133A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2133A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2133b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2133B",
+      "reference": "1-2133B",
+      "product_code": "1-2133B",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2133B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2133c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2133C",
+      "reference": "1-2133C",
+      "product_code": "1-2133C",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2133C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2133d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2133D",
+      "reference": "1-2133D",
+      "product_code": "1-2133D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2133D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2133e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2133E",
+      "reference": "1-2133E",
+      "product_code": "1-2133E",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2133E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2133f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2133F",
+      "reference": "1-2133F",
+      "product_code": "1-2133F",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2133F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2152b",
+      "maker": "Jacques Lemans",
+      "collection": "Florence",
+      "model": "Florence 1-2152B",
+      "reference": "1-2152B",
+      "product_code": "1-2152B",
+      "metal": "Solid stainless steel 316L",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Florence-1-2152B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170b",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170B",
+      "reference": "1-2170B",
+      "product_code": "1-2170B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170c",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170C",
+      "reference": "1-2170C",
+      "product_code": "1-2170C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170e",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170E",
+      "reference": "1-2170E",
+      "product_code": "1-2170E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170f",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170F",
+      "reference": "1-2170F",
+      "product_code": "1-2170F",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170h",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170H",
+      "reference": "1-2170H",
+      "product_code": "1-2170H",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170i",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170I",
+      "reference": "1-2170I",
+      "product_code": "1-2170I",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170k",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170K",
+      "reference": "1-2170K",
+      "product_code": "1-2170K",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170l",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170L",
+      "reference": "1-2170L",
+      "product_code": "1-2170L",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2170m",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2170M",
+      "reference": "1-2170M",
+      "product_code": "1-2170M",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2170M",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197a",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197A",
+      "reference": "1-2197A",
+      "product_code": "1-2197A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197B",
+      "reference": "1-2197B",
+      "product_code": "1-2197B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197C",
+      "reference": "1-2197C",
+      "product_code": "1-2197C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197D",
+      "reference": "1-2197D",
+      "product_code": "1-2197D",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197E",
+      "reference": "1-2197E",
+      "product_code": "1-2197E",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197F",
+      "reference": "1-2197F",
+      "product_code": "1-2197F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197g",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197G",
+      "reference": "1-2197G",
+      "product_code": "1-2197G",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197h",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197H",
+      "reference": "1-2197H",
+      "product_code": "1-2197H",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197i",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197I",
+      "reference": "1-2197I",
+      "product_code": "1-2197I",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197j",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197J",
+      "reference": "1-2197J",
+      "product_code": "1-2197J",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197k",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197K",
+      "reference": "1-2197K",
+      "product_code": "1-2197K",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197l",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197L",
+      "reference": "1-2197L",
+      "product_code": "1-2197L",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197m",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197M",
+      "reference": "1-2197M",
+      "product_code": "1-2197M",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197M",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2197n",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2197N",
+      "reference": "1-2197N",
+      "product_code": "1-2197N",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2197N",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213a",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213A",
+      "reference": "1-2213A",
+      "product_code": "1-2213A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213B",
+      "reference": "1-2213B",
+      "product_code": "1-2213B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213C",
+      "reference": "1-2213C",
+      "product_code": "1-2213C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213D",
+      "reference": "1-2213D",
+      "product_code": "1-2213D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213E",
+      "reference": "1-2213E",
+      "product_code": "1-2213E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213F",
+      "reference": "1-2213F",
+      "product_code": "1-2213F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213g",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213G",
+      "reference": "1-2213G",
+      "product_code": "1-2213G",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213h",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213H",
+      "reference": "1-2213H",
+      "product_code": "1-2213H",
+      "metal": "solid stainless steel ip-black",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213i",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213I",
+      "reference": "1-2213I",
+      "product_code": "1-2213I",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213j",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213J",
+      "reference": "1-2213J",
+      "product_code": "1-2213J",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213k",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213K",
+      "reference": "1-2213K",
+      "product_code": "1-2213K",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213l",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213L",
+      "reference": "1-2213L",
+      "product_code": "1-2213L",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213m",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213M",
+      "reference": "1-2213M",
+      "product_code": "1-2213M",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213M",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213n",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213N",
+      "reference": "1-2213N",
+      "product_code": "1-2213N",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213N",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2213o",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 1-2213O",
+      "reference": "1-2213O",
+      "product_code": "1-2213O",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-1-2213O",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214a",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214A",
+      "reference": "1-2214A",
+      "product_code": "1-2214A",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214b",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214B",
+      "reference": "1-2214B",
+      "product_code": "1-2214B",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214c",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214C",
+      "reference": "1-2214C",
+      "product_code": "1-2214C",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214d",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214D",
+      "reference": "1-2214D",
+      "product_code": "1-2214D",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214e",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214E",
+      "reference": "1-2214E",
+      "product_code": "1-2214E",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214f",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214F",
+      "reference": "1-2214F",
+      "product_code": "1-2214F",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2214g",
+      "maker": "Jacques Lemans",
+      "collection": "Dublin",
+      "model": "Dublin 1-2214G",
+      "reference": "1-2214G",
+      "product_code": "1-2214G",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Dublin-1-2214G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2218a",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2218A",
+      "reference": "1-2218A",
+      "product_code": "1-2218A",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2218A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2218b",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2218B",
+      "reference": "1-2218B",
+      "product_code": "1-2218B",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2218B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2218c",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2218C",
+      "reference": "1-2218C",
+      "product_code": "1-2218C",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2218C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2218d",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2218D",
+      "reference": "1-2218D",
+      "product_code": "1-2218D",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2218D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2219a",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2219A",
+      "reference": "1-2219A",
+      "product_code": "1-2219A",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2219A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2219b",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2219B",
+      "reference": "1-2219B",
+      "product_code": "1-2219B",
+      "metal": "Solid stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2219B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2219d",
+      "maker": "Jacques Lemans",
+      "collection": "Antwerpen",
+      "model": "Antwerpen 1-2219D",
+      "reference": "1-2219D",
+      "product_code": "1-2219D",
+      "metal": "solid stainless steel ip-gold",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Antwerpen-1-2219D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2222c",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2222C",
+      "reference": "1-2222C",
+      "product_code": "1-2222C",
+      "metal": "solid stainless steel 316L ip-grey",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2222C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2222d",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2222D",
+      "reference": "1-2222D",
+      "product_code": "1-2222D",
+      "metal": "solid stainless steel 316L ip-gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2222D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2222e",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2222E",
+      "reference": "1-2222E",
+      "product_code": "1-2222E",
+      "metal": "solid stainless steel 316L ip-gold",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2222E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2222f",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2222F",
+      "reference": "1-2222F",
+      "product_code": "1-2222F",
+      "metal": "solid stainless steel 316L ip-black",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2222F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226a",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226A",
+      "reference": "1-2226A",
+      "product_code": "1-2226A",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226A",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226b",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226B",
+      "reference": "1-2226B",
+      "product_code": "1-2226B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226c",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226C",
+      "reference": "1-2226C",
+      "product_code": "1-2226C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226d",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226D",
+      "reference": "1-2226D",
+      "product_code": "1-2226D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226e",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226E",
+      "reference": "1-2226E",
+      "product_code": "1-2226E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226f",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226F",
+      "reference": "1-2226F",
+      "product_code": "1-2226F",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226g",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226G",
+      "reference": "1-2226G",
+      "product_code": "1-2226G",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226h",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226H",
+      "reference": "1-2226H",
+      "product_code": "1-2226H",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226H",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226i",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226I",
+      "reference": "1-2226I",
+      "product_code": "1-2226I",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226j",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226J",
+      "reference": "1-2226J",
+      "product_code": "1-2226J",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226k",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226K",
+      "reference": "1-2226K",
+      "product_code": "1-2226K",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226l",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226L",
+      "reference": "1-2226L",
+      "product_code": "1-2226L",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226m",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226M",
+      "reference": "1-2226M",
+      "product_code": "1-2226M",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226M",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-1-2226n",
+      "maker": "Jacques Lemans",
+      "collection": "Hybromatic",
+      "model": "Hybromatic 1-2226N",
+      "reference": "1-2226N",
+      "product_code": "1-2226N",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Hybromatic-1-2226N",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3B",
+      "reference": "50-3B",
+      "product_code": "50-3B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3D",
+      "reference": "50-3D",
+      "product_code": "50-3D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3e",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3E",
+      "reference": "50-3E",
+      "product_code": "50-3E",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3E",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3F",
+      "reference": "50-3F",
+      "product_code": "50-3F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3i",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3I",
+      "reference": "50-3I",
+      "product_code": "50-3I",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3I",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3j",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3J",
+      "reference": "50-3J",
+      "product_code": "50-3J",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3k",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3K",
+      "reference": "50-3K",
+      "product_code": "50-3K",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3m",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3M",
+      "reference": "50-3M",
+      "product_code": "50-3M",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3M",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3n",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3N",
+      "reference": "50-3N",
+      "product_code": "50-3N",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3N",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3s",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3S",
+      "reference": "50-3S",
+      "product_code": "50-3S",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3S",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3t",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3T",
+      "reference": "50-3T",
+      "product_code": "50-3T",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3T",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-3u",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-3U",
+      "reference": "50-3U",
+      "product_code": "50-3U",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-3U",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4b",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4B",
+      "reference": "50-4B",
+      "product_code": "50-4B",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4B",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4c",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4C",
+      "reference": "50-4C",
+      "product_code": "50-4C",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4C",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4d",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4D",
+      "reference": "50-4D",
+      "product_code": "50-4D",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4D",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4f",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4F",
+      "reference": "50-4F",
+      "product_code": "50-4F",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4F",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4g",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4G",
+      "reference": "50-4G",
+      "product_code": "50-4G",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4G",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4j",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4J",
+      "reference": "50-4J",
+      "product_code": "50-4J",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4J",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4k",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4K",
+      "reference": "50-4K",
+      "product_code": "50-4K",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4K",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4l",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4L",
+      "reference": "50-4L",
+      "product_code": "50-4L",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4L",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4n",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4N",
+      "reference": "50-4N",
+      "product_code": "50-4N",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4N",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4o",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4O",
+      "reference": "50-4O",
+      "product_code": "50-4O",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4O",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4q",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4Q",
+      "reference": "50-4Q",
+      "product_code": "50-4Q",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4Q",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4r",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4R",
+      "reference": "50-4R",
+      "product_code": "50-4R",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4R",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4s",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4S",
+      "reference": "50-4S",
+      "product_code": "50-4S",
+      "metal": "Solid stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4S",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4v",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4V",
+      "reference": "50-4V",
+      "product_code": "50-4V",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4V",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4w",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4W",
+      "reference": "50-4W",
+      "product_code": "50-4W",
+      "metal": "solid stainless steel ip-gold two-tone",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4W",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "jacques-lemans-50-4y",
+      "maker": "Jacques Lemans",
+      "collection": "Derby",
+      "model": "Derby 50-4Y",
+      "reference": "50-4Y",
+      "product_code": "50-4Y",
+      "metal": "solid stainless steel ip-gold",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "jacques-lemans_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.jacques-lemans.com/en/Derby-50-4Y",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
