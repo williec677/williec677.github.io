@@ -165,3 +165,85 @@ test('strap finder images never show a mismatched Rolex variant', () => {
     if (id.startsWith('rolex-')) assert(!familyFiles.includes(entry.image), id + ' uses a Rolex family photo');
   }
 });
+
+test('a stale catalogue_id or product_code never beats a contradicting saved identity', async () => {
+  const { photoFor, exactRecord } = await photosModule;
+  const lookup = await context;
+  const steel = records.find(record => record.product_code === 'M126600-0002');
+  const saved = { id: 'saved-1', catalogue_id: steel.id, brand: 'Rolex', model: 'Sea-Dweller', reference: '126600',
+    collection: 'Sea-Dweller', matched_by: 'catalogue', photo_id: 'rolex-sea-dweller',
+    specs: { dial: steel.dial, bezel: steel.bezel, bracelet: steel.bracelet, metal: steel.metal } };
+  // Unchanged saved watch keeps its exact steel photo.
+  assert.equal(photoFor(saved, photos, lookup).matched, 'rolex-sea-dweller-126600');
+  // (a) stale catalogue_id with a conflicting reference.
+  for (const watch of [{ ...saved, reference: '126603' }, { ...saved, reference: '126610LN' }]) {
+    assert.equal(exactRecord(watch, lookup), null, watch.reference);
+    assert(silhouette(photoFor(watch, photos, lookup)), watch.reference);
+  }
+  // (b) conflicting metal, dial, bracelet/strap, bezel, model or brand on a saved watch with a catalogue_id.
+  const conflicts = [
+    { specs: { ...saved.specs, metal: 'Yellow Rolesor - combination of Oystersteel and yellow gold' } },
+    { metal: 'Yellow Rolesor' }, { case_material: '18 kt yellow gold' },
+    { specs: { ...saved.specs, dial: 'D-blue' } }, { dial_color: 'Blue' },
+    { specs: { ...saved.specs, bracelet: 'Jubilee, five-piece links' } }, { strap: 'Oysterflex' },
+    { specs: { ...saved.specs, bezel: 'Smooth' } },
+    { model: 'Submariner' }, { collection: 'Submariner' }, { brand: 'Omega' }
+  ];
+  for (const change of conflicts) {
+    const watch = { ...saved, ...change };
+    assert.equal(exactRecord(watch, lookup), null, JSON.stringify(change));
+    assert(silhouette(photoFor(watch, photos, lookup)), JSON.stringify(change));
+  }
+  // (b) the same conflicts on a saved watch that carries a product_code.
+  const withCode = { ...saved, catalogue_id: null, product_code: 'M126600-0002' };
+  assert.equal(photoFor(withCode, photos, lookup).matched, 'rolex-sea-dweller-126600');
+  for (const change of [{ reference: '126603' }, ...conflicts]) {
+    const watch = { ...withCode, ...change };
+    assert(silhouette(photoFor(watch, photos, lookup)), 'product_code ' + JSON.stringify(change));
+  }
+  // Shortened saved metal that matches the catalogue metal is not a conflict.
+  const twoTone = records.find(record => record.product_code === 'M126603-0001');
+  assert.equal(photoFor({ id: 'saved-2', catalogue_id: twoTone.id, brand: 'Rolex', model: 'Sea-Dweller', reference: '126603',
+    specs: { metal: 'Yellow Rolesor' } }, photos, lookup).matched, 'rolex-sea-dweller');
+  // Every catalogue record still resolves to itself.
+  for (const record of records) assert.equal(exactRecord(record, lookup), record, record.id);
+});
+
+test('the directory builder preserves the Datejust page 7 and Daytona page 6 redirect pages', async () => {
+  const { build } = await import('../build-browse-pages.mjs');
+  const { mkdtemp, rm, readFile } = require('node:fs/promises');
+  const { tmpdir } = require('node:os');
+  const destination = await mkdtemp(join(tmpdir(), 'exact-photo-redirects-'));
+  try {
+    await build(destination);
+    for (const [page, target] of [['rolex/datejust/page/7/index.html', '/watches/rolex/datejust/page/6/'],
+      ['rolex/cosmograph-daytona/page/6/index.html', '/watches/rolex/cosmograph-daytona/page/5/']]) {
+      const committed = readFileSync(join(root, 'watches', page), 'utf8');
+      assert.equal(await readFile(join(destination, page), 'utf8'), committed, page + ' was not preserved');
+      // The layout prints the single canonical link from canonical_path.
+      assert(committed.includes('canonical_path: "' + target + '"') && !committed.includes('rel="canonical"'), page);
+      assert(committed.includes('content="0; url=' + target + '"'), page);
+      assert(/^robots: "noindex,follow"$/m.test(committed) && /^sitemap: false$/m.test(committed), page);
+    }
+  } finally {
+    await rm(destination, { recursive: true, force: true });
+  }
+});
+
+test('the two-tone Sea-Dweller photo appears only on the M126603-0001 row', async () => {
+  const { photoFor } = await photosModule;
+  const lookup = await context;
+  const users = records.filter(record => /sea-dweller-thumb\.webp|rolex-sea-dweller\.webp$/.test(photoFor(record, photos, lookup).src) ||
+    photoFor(record, photos, lookup).matched === 'rolex-sea-dweller');
+  assert.deepEqual(users.map(record => record.product_code), ['M126603-0001']);
+  const pages = require('node:fs').readdirSync(join(root, 'watches'), { recursive: true }).filter(p => p.endsWith('.html'));
+  for (const page of pages) {
+    const html = readFileSync(join(root, 'watches', page), 'utf8');
+    assert(!html.includes('rolex-sea-dweller.webp'), page + ' uses the full two-tone family photo');
+    for (const row of html.matchAll(/<li class="directory-row" id="([^"]+)"[^]*?<\/li>/g)) {
+      if (row[0].includes('sea-dweller-thumb.webp')) assert.equal(row[1], 'rolex-m126603-0001', page);
+    }
+    const outsideRows = html.replace(/<li class="directory-row"[^]*?<\/li>/g, '');
+    assert(!outsideRows.includes('sea-dweller-thumb.webp'), page + ' shows the two-tone outside a record row');
+  }
+});

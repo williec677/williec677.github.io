@@ -40,6 +40,8 @@
   {% if browse_search %}
     {%- comment -%} Generated directory titles and descriptions are plain text. Reuse the site SEO fields without Markdown conversion. {%- endcomment -%}
     {%- assign canonical = page.url | absolute_url -%}
+    {%- comment -%} A kept redirect page names the page it moved to as its canonical URL. {%- endcomment -%}
+    {%- if page.canonical_path -%}{%- assign canonical = page.canonical_path | absolute_url -%}{%- endif -%}
     {%- assign meta_title = page.title | escape -%}
     {%- assign meta_description = page.description | escape -%}
     {%- assign meta_url = canonical | escape -%}

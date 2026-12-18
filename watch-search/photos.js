@@ -95,26 +95,76 @@ const productKey = value => typeof value === 'string' ? value.trim().toUpperCase
 
 // Resolve the one exact catalogue record (product code) a watch stands for, or null.
 // Family, brand and model-only lookups never resolve to a record, so they never borrow a photo.
+// True when a saved identity field is present and disagrees with the resolved catalogue record.
+// Metal may be stored shortened ("Yellow Rolesor" for "Yellow Rolesor - combination of ...").
+const agrees = (saved, actual) => label(saved) === label(actual);
+const metalAgrees = (saved, actual) => agrees(saved, actual) ||
+  (nonempty(actual) && label(actual).startsWith(label(saved) + ' - '));
+export function identityConflicts(watch, record) {
+  if (!record) return true;
+  const specs = watch.specs && typeof watch.specs === 'object' ? watch.specs : {};
+  const maker = watch.maker ?? watch.brand;
+  if (nonempty(maker) && !agrees(maker, record.maker)) return true;
+  if (nonempty(watch.reference)) {
+    const ref = referenceKey(watch.reference);
+    if (![record.reference, record.product_code, String(record.product_code ?? '').replace(/^M/i, '')]
+      .some(value => referenceKey(value) === ref)) return true;
+  }
+  if (nonempty(watch.product_code) && productKey(watch.product_code) !== productKey(record.product_code)) return true;
+  if (nonempty(watch.collection) && !agrees(watch.collection, record.collection)) return true;
+  if (nonempty(watch.model)) {
+    // A saved model is the catalogue model, or the collection when the record has no model name.
+    const names = [record.model, record.collection, record.model && record.maker + ' ' + record.model,
+      record.collection && record.maker + ' ' + record.collection].filter(nonempty);
+    if (!names.some(name => agrees(watch.model, name))) return true;
+  }
+  for (const [field, value, same] of [
+    ['metal', watch.metal ?? watch.case_material ?? watch.material ?? specs.metal, metalAgrees],
+    ['dial', watch.dial ?? watch.dial_color ?? specs.dial, agrees],
+    ['bracelet', watch.bracelet ?? watch.strap ?? specs.bracelet, agrees],
+    ['bezel', watch.bezel ?? specs.bezel, agrees]
+  ]) {
+    if (nonempty(value) && !same(value, record[field])) return true;
+  }
+  return false;
+}
+
 export function exactRecord(watch, context) {
   if (watch.matched_by === 'none') return null;
+  const records = Array.isArray(context?.records) ? context.records : null;
+  const verified = record => record && !identityConflicts(watch, record) ? record : null;
   // Catalogue records carry their own product code and need no catalogue lookup.
-  if (watch.product_code && watch.maker && watch.collection) return watch;
-  const records = context?.records;
-  if (!Array.isArray(records)) return null;
+  // Catalogue records have no saved catalogue_id; saved watches always carry that field.
+  if (watch.product_code && watch.maker && watch.collection && !watch.catalogue_id) {
+    if (records && !records.includes(watch)) {
+      const hits = records.filter(record => productKey(record.product_code) === productKey(watch.product_code) &&
+        label(record.maker) === label(watch.maker));
+      return hits.length === 1 ? verified(hits[0]) : null;
+    }
+    // Without the catalogue (directory builder) the object must still be self-consistent.
+    if (nonempty(watch.reference) && !referenceKey(watch.product_code).includes(referenceKey(watch.reference))) return null;
+    return verified(watch);
+  }
+  if (watch.product_code) {
+    if (!records) return null;
+    const maker = label(watch.maker ?? watch.brand);
+    const hits = records.filter(record => productKey(record.product_code) === productKey(watch.product_code) &&
+      (!maker || label(record.maker) === maker));
+    return hits.length === 1 ? verified(hits[0]) : null;
+  }
+  if (!records) return null;
   const maker = label(watch.maker ?? watch.brand);
   const sameMaker = record => !maker || label(record.maker) === maker;
-  if (watch.product_code) {
-    const hits = records.filter(record => productKey(record.product_code) === productKey(watch.product_code) && sameMaker(record));
-    return hits.length === 1 ? hits[0] : null;
-  }
-  if (watch.id && records.includes(watch)) return watch;
+  if (watch.id && records.includes(watch)) return verified(watch);
   if (watch.catalogue_id) {
+    // A stale catalogue link never wins over a saved reference, metal, dial, bezel, bracelet or model
+    // that contradicts the linked record.
     const saved = records.find(record => record.id === watch.catalogue_id);
-    return saved && sameMaker(saved) ? saved : null;
+    return saved && sameMaker(saved) ? verified(saved) : null;
   }
   if (watch.id) {
     const own = records.find(record => record.id === watch.id);
-    if (own && sameMaker(own)) return own;
+    if (own && sameMaker(own)) return verified(own);
   }
   // A saved or manual watch without a catalogue link: only an unambiguous reference (plus dial,
   // bracelet, bezel and metal when saved) may pick a product code.
@@ -128,6 +178,7 @@ export function exactRecord(watch, context) {
     ['bezel', watch.bezel ?? specs.bezel], ['metal', watch.metal ?? specs.metal]]) {
     if (nonempty(value)) hits = hits.filter(record => label(record[field]) === label(value));
   }
+  hits = hits.filter(record => !identityConflicts(watch, record));
   return hits.length === 1 ? hits[0] : null;
 }
 
