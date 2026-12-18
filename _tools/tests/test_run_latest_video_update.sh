@@ -38,7 +38,10 @@ elif a[:2] == ["pr", "view"]:
         out = git("diff", "--name-only", mb, "refs/heads/" + p["head"])
 elif a[0] == "api":
     sha = a[1].split("/commits/")[1].split("/")[0]
-    out = st.get("ci", {}).get(sha, "success")
+    c = st.get("ci_all", st.get("ci", {}).get(sha, "success"))
+    if isinstance(c, str):
+        c = {"conclusion": c}
+    out = json.dumps({"check_runs": [dict({"name": "pr-checks", "app": {"id": 15368}, "head_sha": sha, "status": "completed", "started_at": "2026-12-18T00:00:00Z"}, **c)]})
 elif a[:2] == ["pr", "comment"]:
     p = [p for p in st["prs"] if p["number"] == int(a[2])][0]; p.setdefault("comments", []).append(a[-1])
 elif a[:2] == ["pr", "merge"]:
@@ -106,6 +109,30 @@ sha="$(git -C "$T/remote.git" rev-parse automation/latest-video-mpI9U1YDYE0-2)"
 state "{\"prs\":[{\"number\":20,\"head\":\"automation/latest-video-mpI9U1YDYE0-2\",\"base\":\"testbase\",\"state\":\"open\"}],\"next\":21,\"ci\":{\"$sha\":\"failure\"}}"
 out="$(run)"; rc=$?
 check "CI failure leaves PR open and base unchanged" 'grep -q "STATUS: REFUSED" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
+
+# (1) existing branch with matching YAML plus an extra file must not be reused
+reset_base
+cd "$WORK" && git checkout -q -B automation/latest-video-mpI9U1YDYE0 "$OLD" && python3 _tools/update_latest_video.py --feed "$T/feed.xml" >/dev/null && echo extra > extra-file.txt && git add -A && git -c user.name=t -c user.email=t@t commit -qm "matching yaml plus extra file" && git push -q origin +automation/latest-video-mpI9U1YDYE0 && cd "$T"
+state '{"prs":[],"next":30}'
+out="$(run)"
+check "branch with matching YAML plus extra file is not reused (moves to -2)" 'grep -q "on automation/latest-video-mpI9U1YDYE0-2" <<<"$out" && [ "$(git -C "$T/remote.git" diff --name-only "$OLD" automation/latest-video-mpI9U1YDYE0 | wc -l)" = 2 ] && [ "$(base_id)" = mpI9U1YDYE0 ]'
+
+# (2) wait_ci app id and conclusion checks
+ci_case() {
+  reset_base
+  state '{"prs":[],"next":40}'
+  python3 - "$2" "$T/state.json" <<'PY'
+import json, sys
+st = json.load(open(sys.argv[2])); st["ci_all"] = json.loads(sys.argv[1]); json.dump(st, open(sys.argv[2], "w"))
+PY
+  out="$(LATEST_VIDEO_CI_TIMEOUT=15 LATEST_VIDEO_CI_POLL=2 run)"
+  check "$1" "$3"
+}
+ci_case "wait_ci rejects pr-checks from another app id" '{"app":{"id":9999}}' 'grep -q "STATUS: REFUSED" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
+ci_case "wait_ci rejects neutral conclusion" '{"conclusion":"neutral"}' 'grep -q "STATUS: REFUSED" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
+ci_case "wait_ci rejects skipped conclusion" '{"conclusion":"skipped"}' 'grep -q "STATUS: REFUSED" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
+ci_case "wait_ci rejects incomplete run" '{"status":"in_progress","conclusion":null}' 'grep -q "timeout" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
+ci_case "wait_ci passes app 15368 success" '{"app":{"id":15368},"conclusion":"success"}' 'grep -q "STATUS: MERGED" <<<"$out" && [ "$(base_id)" = mpI9U1YDYE0 ]'
 
 echo "passed $pass, failed $failn"
 [ "$failn" -eq 0 ]

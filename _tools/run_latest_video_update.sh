@@ -73,9 +73,15 @@ fi
 
 open_pr_for() { gh pr list --repo "$REPO" --head "$1" --base "$BASE" --state open --json number --jq '.[0].number // empty'; }
 branch_exists() { git ls-remote --exit-code --heads origin "$1" >/dev/null 2>&1; }
-branch_data_matches() {
-  git fetch -q origin "+refs/heads/$1:refs/remotes/origin/$1"
-  git show "origin/$1:$DATA" >"$TMP/branch.yml" 2>/dev/null && cmp -s "$TMP/branch.yml" "$TMP/expected.yml"
+# Reuse an existing branch only if its full diff against the base touches strictly _data/latest_video.yml
+# AND that file's bytes equal the expected YAML.
+branch_reusable() {
+  git fetch -q origin "+refs/heads/$1:refs/remotes/origin/$1" || return 1
+  local files
+  files="$(git diff --name-only "origin/$BASE...origin/$1")" || return 1
+  [ "$files" = "$DATA" ] || return 1
+  git show "origin/$1:$DATA" >"$TMP/branch.yml" 2>/dev/null || return 1
+  cmp -s "$TMP/branch.yml" "$TMP/expected.yml"
 }
 
 # Choose branch and PR.
@@ -85,7 +91,7 @@ for n in $(seq 1 20); do
   p="$(open_pr_for "$cand")"
   if [ -n "$p" ]; then BRANCH="$cand"; pr="$p"; break; fi
   if ! branch_exists "$cand"; then BRANCH="$cand"; break; fi
-  if branch_data_matches "$cand"; then
+  if branch_reusable "$cand"; then
     # Branch exists with the expected content and no open PR: open one from it.
     BRANCH="$cand"
     gh pr create --repo "$REPO" --base "$BASE" --head "$BRANCH" --title "Latest long video: ${title}" \
@@ -95,7 +101,7 @@ for n in $(seq 1 20); do
   fi
   # Branch exists with other content (for example an older title, already merged or closed). Keep it; try the next suffix.
 done
-[ -n "$BRANCH" ] || fail "no free automation branch name for $vid"
+[ -n "$BRANCH" ] || fail "no reusable or free automation branch name for $vid after 20 suffixes"
 
 if [ -z "$pr" ]; then
   git switch -q -c "$BRANCH"
@@ -106,7 +112,7 @@ if [ -z "$pr" ]; then
   gh pr create --repo "$REPO" --base "$BASE" --head "$BRANCH" --title "Latest long video: ${title}" \
     --body "Update of the latest long video spots (homepage and /links/) to the newest long YouTube upload, Shorts skipped: https://www.youtube.com/watch?v=${vid}. Only ${DATA} changes." >/dev/null
   pr="$(open_pr_for "$BRANCH")"
-elif ! branch_data_matches "$BRANCH"; then
+elif ! branch_reusable "$BRANCH"; then
   # Reused PR is stale (title changed or content differs): add a normal commit on top.
   git switch -q -c "$BRANCH" "origin/$BRANCH"
   cp "$TMP/expected.yml" "$DATA"
@@ -118,18 +124,25 @@ fi
 [ -n "$pr" ] || fail "could not find the pull request for $BRANCH"
 echo "Pull request #$pr on $BRANCH"
 
-wait_ci() {  # $1 = head sha
-  local start=$SECONDS concl
+wait_ci() {  # $1 = head sha. Passes only on a completed, successful GitHub Actions (app id 15368) run named exactly pr-checks on that SHA.
+  local start=$SECONDS res concl
   while :; do
-    concl="$(gh api "repos/$REPO/commits/$1/check-runs?per_page=100" \
-      --jq '[.check_runs[] | select(.name=="pr-checks")] | sort_by(.started_at) | last | if . == null then "missing" elif .status != "completed" then "pending" else .conclusion end' 2>/dev/null || echo apierror)"
+    res="$(gh api "repos/$REPO/commits/$1/check-runs?per_page=100" 2>/dev/null || echo '{}')"
+    concl="$(jq -r --arg sha "$1" '
+      [ (.check_runs // [])[]
+        | select(.name == "pr-checks" and .app.id == 15368 and .head_sha == $sha) ]
+      | sort_by(.started_at) | last
+      | if . == null then "missing"
+        elif .status != "completed" then "pending"
+        elif .conclusion == "success" then "success"
+        else ("notpassed:" + (.conclusion // "null")) end' <<<"$res" 2>/dev/null || echo apierror)"
     case "$concl" in
       success) return 0 ;;
       pending|missing|apierror) ;;
       *) echo "pr-checks on $1: $concl"; return 1 ;;
     esac
     [ $((SECONDS - start)) -lt "$CI_TIMEOUT" ] || { echo "pr-checks on $1: timeout ($concl)"; return 1; }
-    sleep 20
+    sleep "${LATEST_VIDEO_CI_POLL:-20}"
   done
 }
 
@@ -179,7 +192,7 @@ if [ -n "$others" ]; then
     o_branch="$(gh pr view "$o" --repo "$REPO" --json headRefName --jq .headRefName)"
     git fetch -q origin "+refs/heads/$o_branch:refs/remotes/origin/pr-$o"
     o_pub="$(git show "origin/pr-$o:$DATA" | python3 -c "import yaml,sys;print(yaml.safe_load(sys.stdin.read()).get('published',''))")"
-    if [[ "$o_pub" > "$my_pub" ]]; then
+    if python3 -c 'import sys; sys.path.insert(0, "_tools"); from update_latest_video import parse_published; o, m = parse_published(sys.argv[1]), parse_published(sys.argv[2]); sys.exit(0 if (o is None or m is None or o > m) else 1)' "$o_pub" "$my_pub"; then
       gh pr comment "$pr" --repo "$REPO" --body "Not merged: newer automation PR #$o is open." >/dev/null || true
       refuse "#$pr is older than automation PR #$o; both left open"
     fi
