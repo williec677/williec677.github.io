@@ -62,7 +62,8 @@ fi
 vid="$(grep -E '^video_id=' <<<"$out" | tail -n1 | cut -d= -f2)"
 [[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || fail "bad video id '$vid'"
 cmp -s "$DATA" "$TMP/expected.yml" || fail "updater output differs from expected content"
-[ "$(git status --porcelain | awk '{print $2}')" = "$DATA" ] || fail "unexpected local changes"
+git checkout -q -- "$DATA"   # keep the tree clean; the expected content is kept in $TMP/expected.yml
+[ -z "$(git status --porcelain)" ] || fail "unexpected local changes"
 title="$(python3 -c "import yaml,sys;print(yaml.safe_load(open(sys.argv[1]))['title'])" "$DATA")"
 
 if [ "${LATEST_VIDEO_DRY_RUN:-0}" = "1" ]; then
@@ -98,6 +99,7 @@ done
 
 if [ -z "$pr" ]; then
   git switch -q -c "$BRANCH"
+  cp "$TMP/expected.yml" "$DATA"
   git add "$DATA"
   git commit -q -m "Latest long video: ${title} (${vid})"
   git push -q origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
@@ -155,7 +157,7 @@ wait_mergeable || refuse "#$pr not mergeable; PR left open"
 # Content guard.
 files="$(gh pr view "$pr" --repo "$REPO" --json files --jq '.files[].path')"
 [ "$files" = "$DATA" ] || refuse "#$pr changes more than $DATA; PR left open"
-git fetch -q origin "+refs/pull/$pr/head:refs/remotes/origin/pr-$pr"
+git fetch -q origin "+refs/heads/$BRANCH:refs/remotes/origin/pr-$pr"
 [ "$(git rev-parse "origin/pr-$pr")" = "$head_sha" ] || refuse "#$pr head does not match fetched PR head; PR left open"
 git show "$head_sha:$DATA" >"$TMP/pr.yml"
 rm -rf "$TMP/fresh"
@@ -174,7 +176,8 @@ others="$(gh pr list --repo "$REPO" --base "$BASE" --state open --json number,he
 if [ -n "$others" ]; then
   my_pub="$(python3 -c "import yaml,sys;print(yaml.safe_load(open(sys.argv[1]))['published'])" "$TMP/pr.yml")"
   for o in $others; do
-    git fetch -q origin "+refs/pull/$o/head:refs/remotes/origin/pr-$o"
+    o_branch="$(gh pr view "$o" --repo "$REPO" --json headRefName --jq .headRefName)"
+    git fetch -q origin "+refs/heads/$o_branch:refs/remotes/origin/pr-$o"
     o_pub="$(git show "origin/pr-$o:$DATA" | python3 -c "import yaml,sys;print(yaml.safe_load(sys.stdin.read()).get('published',''))")"
     if [[ "$o_pub" > "$my_pub" ]]; then
       gh pr comment "$pr" --repo "$REPO" --body "Not merged: newer automation PR #$o is open." >/dev/null || true
