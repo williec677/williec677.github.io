@@ -48,26 +48,32 @@ test('Vault app manifest has scoped standalone entry and valid PNG icon sizes', 
 });
 
 function worker() {
-  const handlers = new Map(), cached = [], removed = [];
+  const handlers = new Map(), cached = [], removed = [], opened = [], lifecycle = [];
   const origin = 'https://example.test';
   const cache = {
     addAll: async requests => cached.push(...requests.map(request => new URL(request.url).pathname)),
     put: async key => cached.push(key),
     match: async key => cached.includes(key) && new Response('cached')
   };
-  const self = { location: { origin }, clients: { claim: async () => {} },
+  const self = { location: { origin }, clients: { claim: async () => lifecycle.push('claim') },
+    skipWaiting: async () => lifecycle.push('skipWaiting'),
     addEventListener: (name, fn) => handlers.set(name, fn) };
   const index = read('watch-search/data/index.json');
-  vm.runInNewContext(read('app/sw.js'), {
-    caches: { open: async () => cache, keys: async () => ['mrtictoctalk-vault-app-shell-old', 'unrelated'],
-      delete: async key => removed.push(key) },
+  const source = read('app/sw.js');
+  const version = Number(/const VERSION = (\d+);/.exec(source)[1]);
+  const prefix = 'mrtictoctalk-vault-app-';
+  const old = [prefix + 'shell-9', prefix + 'photos-9', prefix + 'shell-10', prefix + 'photos-10'];
+  vm.runInNewContext(source, {
+    caches: { open: async key => { opened.push(key); return cache; },
+      keys: async () => [...old, prefix + 'shell-' + version, prefix + 'photos-' + version, prefix + 'shell-' + (version + 1), 'unrelated'],
+      delete: async key => { removed.push(key); lifecycle.push('delete'); } },
     fetch: async () => new Response(index), self, URL, Request
   });
-  return { handlers, cached, removed, origin, index };
+  return { handlers, cached, removed, opened, lifecycle, origin, index, old, version, prefix };
 }
 
 test('Vault worker preloads the shell and all indexed shards, then deletes only old app caches', async () => {
-  const { handlers, cached, removed, index } = worker();
+  const { handlers, cached, removed, opened, lifecycle, index, old, version, prefix } = worker();
   const run = name => new Promise((resolve, reject) => handlers.get(name)({ waitUntil: task => task.then(resolve, reject) }));
   await run('install');
   const shards = JSON.parse(index).brands.flatMap(brand => brand.files.map(file => '/watch-search/data/' + file));
@@ -78,8 +84,15 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
     '/watch-search/collection-store.js', '/assets/js/vault-photos.js', ...shards]) assert.ok(cached.includes(url), url);
   for (const url of cached.filter(url => url !== '/app/')) assert.ok(fs.existsSync(path.join(root, url.slice(1))), url);
   assert.equal(cached.length, new Set(cached).size);
+  assert.deepEqual(opened, [prefix + 'shell-' + version]);
+  assert.deepEqual(lifecycle, []);
+  handlers.get('message')({ data: 'unrelated', waitUntil: () => assert.fail('Unexpected activation') });
+  await new Promise(resolve => handlers.get('message')({
+    data: 'activate-vault-update', waitUntil: task => resolve(task)
+  }));
   await run('activate');
-  assert.deepEqual(removed, ['mrtictoctalk-vault-app-shell-old']);
+  assert.deepEqual(removed, old);
+  assert.deepEqual(lifecycle, ['skipWaiting', ...old.map(() => 'delete'), 'claim']);
 });
 
 test('Vault worker caches real binary WebP thumbnails for offline use', async () => {

@@ -508,3 +508,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .partner-name{margin:0;font:700 1rem/1.3 var(--sans)}
 .partner-blurb,.partner-code{margin:.15rem 0 .5rem;font-size:.95rem}
 .partner-btn{display:inline-flex;align-items:center;min-height:48px}
+
+/* Homepage latest long video (fed by _data/latest_video.yml) */
+.latest-video-card{
+  display:grid;
+  grid-template-columns:minmax(0,22rem) minmax(0,1fr);
+  gap:1.25rem;
+  align-items:center;
+  padding:1rem;
+  border:1px solid rgba(20,33,61,.15);
+  border-radius:14px;
+  text-decoration:none;
+  color:inherit;
+  background:#fff;
+}
+.latest-video-card:hover,.latest-video-card:focus-visible{border-color:var(--gold)}
+.latest-video-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:10px;
+}
+.latest-video-copy{display:flex;flex-direction:column;gap:.4rem}
+.latest-video-title{font-size:1.35rem;font-weight:700;line-height:1.25}
+.latest-video-cta{font-weight:700;text-decoration:underline}
+@media (max-width:42rem){
+  .latest-video-card{grid-template-columns:1fr}
+}
