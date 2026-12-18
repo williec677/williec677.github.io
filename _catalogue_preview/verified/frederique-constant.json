@@ -4,6 +4,75 @@
   "maker": "Frederique Constant",
   "records": [
     {
+      "id": "frederique-constant-fc-120brg3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Solarmetre",
+      "reference": "FC-120BRG3S6",
+      "product_code": "FC-120BRG3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-solarmetre/fc-120brg3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-120lb3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Solarmetre",
+      "reference": "FC-120LB3S6",
+      "product_code": "FC-120LB3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-solarmetre/fc-120lb3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-120w3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Solarmetre",
+      "reference": "FC-120W3S6",
+      "product_code": "FC-120W3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-solarmetre/fc-120w3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
       "id": "frederique-constant-fc-200gr1mc6b",
       "maker": "Frederique Constant",
       "collection": "Classics",
@@ -15,8 +84,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -38,14 +107,37 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/classics/classics_carree-ladies/fc-200lb1c6/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-200lb2c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree",
+      "reference": "FC-200LB2C6",
+      "product_code": "FC-200LB2C6",
+      "metal": "Stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree/fc-200lb2c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -61,8 +153,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -84,8 +176,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -107,8 +199,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -130,8 +222,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -153,8 +245,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -176,8 +268,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -199,8 +291,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -222,8 +314,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -245,8 +337,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -268,8 +360,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -291,8 +383,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -314,8 +406,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -337,8 +429,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -360,8 +452,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -383,8 +475,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -406,8 +498,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -429,8 +521,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -452,8 +544,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -475,8 +567,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -498,8 +590,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -521,8 +613,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -544,14 +636,60 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/classics/classics_manchette/fc-200wr1mc6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206b3s5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Moonphase",
+      "reference": "FC-206B3S5",
+      "product_code": "FC-206B3S5",
+      "metal": "Stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-moonphase/fc-206b3s5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206b3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Moonphase",
+      "reference": "FC-206B3S6",
+      "product_code": "FC-206B3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-moonphase/fc-206b3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -567,8 +705,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -590,8 +728,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -613,8 +751,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -636,8 +774,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -659,8 +797,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -682,14 +820,83 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/classics/classics_slimline-ladies-moonphase/fc-206mpwd1s6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206n3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Moonphase",
+      "reference": "FC-206N3S6",
+      "product_code": "FC-206N3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-moonphase/fc-206n3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206n3s6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Moonphase",
+      "reference": "FC-206N3S6B",
+      "product_code": "FC-206N3S6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-moonphase/fc-206n3s6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206rn3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Moonphase",
+      "reference": "FC-206RN3S6",
+      "product_code": "FC-206RN3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_quartz-moonphase/fc-206rn3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -705,8 +912,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -728,14 +935,359 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/classics/classics_slimline-ladies-moonphase/fc-206rs1s6/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206rs3s5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Moonphase",
+      "reference": "FC-206RS3S5",
+      "product_code": "FC-206RS3S5",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_quartz-moonphase/fc-206rs3s5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206rs3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Moonphase",
+      "reference": "FC-206RS3S6",
+      "product_code": "FC-206RS3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_quartz-moonphase/fc-206rs3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206s3s5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Moonphase",
+      "reference": "FC-206S3S5",
+      "product_code": "FC-206S3S5",
+      "metal": "Stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-moonphase/fc-206s3s5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-206s3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Moonphase",
+      "reference": "FC-206S3S6",
+      "product_code": "FC-206S3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-moonphase/fc-206s3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-220cr5b5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Date",
+      "reference": "FC-220CR5B5",
+      "product_code": "FC-220CR5B5",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-date/fc-220cr5b5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-220cr5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Date",
+      "reference": "FC-220CR5B6",
+      "product_code": "FC-220CR5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-date/fc-220cr5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-220n5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Date",
+      "reference": "FC-220N5B6",
+      "product_code": "FC-220N5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-date/fc-220n5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235br2c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235BR2C6",
+      "product_code": "FC-235BR2C6",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235br2c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235brg2c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235BRG2C6",
+      "product_code": "FC-235BRG2C6",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235brg2c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235gr2c6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235GR2C6B",
+      "product_code": "FC-235GR2C6B",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235gr2c6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235s2c5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235S2C5",
+      "product_code": "FC-235S2C5",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235s2c5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235s2c5b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235S2C5B",
+      "product_code": "FC-235S2C5B",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235s2c5b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235s2c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235S2C6",
+      "product_code": "FC-235S2C6",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235s2c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235s2c6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235S2C6B",
+      "product_code": "FC-235S2C6B",
+      "metal": "Stainless steel",
+      "case_size_mm": "36 x 25.2",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235s2c6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-235s2cd6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Small Seconds",
+      "reference": "FC-235S2CD6B",
+      "product_code": "FC-235S2CD6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235s2cd6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -751,8 +1303,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -774,8 +1326,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -797,8 +1349,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -820,8 +1372,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -843,8 +1395,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -866,14 +1418,290 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_ladies-quartz/fc-240vd2nh3b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-270n4p6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Business Timer",
+      "reference": "FC-270N4P6B",
+      "product_code": "FC-270N4P6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-business-timer/fc-270n4p6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-270sw4p26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Business Timer",
+      "reference": "FC-270SW4P26",
+      "product_code": "FC-270SW4P26",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-business-timer/fc-270sw4p26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-292mc4p5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Chronograph",
+      "reference": "FC-292MC4P5",
+      "product_code": "FC-292MC4P5",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-chronograph/fc-292mc4p5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-292mc4p6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Chronograph",
+      "reference": "FC-292MC4P6",
+      "product_code": "FC-292MC4P6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-chronograph/fc-292mc4p6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-296sw5b4",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Chronograph Triple Calendar",
+      "reference": "FC-296SW5B4",
+      "product_code": "FC-296SW5B4",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-chronograph-triple-calendar/fc-296sw5b4/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-296sw5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Quartz Chronograph Triple Calendar",
+      "reference": "FC-296SW5B6",
+      "product_code": "FC-296SW5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_quartz-chronograph-triple-calendar/fc-296sw5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-301bl3b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Premiere",
+      "reference": "FC-301BL3B6B",
+      "product_code": "FC-301BL3B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_premiere/fc-301bl3b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-301hgrs5b26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Vintage Rally Healey Automatic",
+      "reference": "FC-301HGRS5B26",
+      "product_code": "FC-301HGRS5B26",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_vintage-rally-healey-automatic/fc-301hgrs5b26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-301n3b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Premiere",
+      "reference": "FC-301N3B6",
+      "product_code": "FC-301N3B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_premiere/fc-301n3b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-301s3b5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Premiere",
+      "reference": "FC-301S3B5",
+      "product_code": "FC-301S3B5",
+      "metal": "Stainless steel",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_premiere/fc-301s3b5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-301s3b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Premiere",
+      "reference": "FC-301S3B6",
+      "product_code": "FC-301S3B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_premiere/fc-301s3b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-301sal3b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Premiere",
+      "reference": "FC-301SAL3B6B",
+      "product_code": "FC-301SAL3B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_premiere/fc-301sal3b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -889,8 +1717,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -912,8 +1740,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -935,8 +1763,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -958,8 +1786,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -981,14 +1809,37 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_automatic-cosc/fc-303g3nh6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303gr5b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Automatic",
+      "reference": "FC-303GR5B6B",
+      "product_code": "FC-303GR5B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-automatic/fc-303gr5b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1004,8 +1855,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1027,8 +1878,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1050,8 +1901,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1073,8 +1924,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1096,8 +1947,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1119,14 +1970,60 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_ladies-automatic/fc-303lp2nh6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303mc5b4",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Automatic",
+      "reference": "FC-303MC5B4",
+      "product_code": "FC-303MC5B4",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_automatic/fc-303mc5b4/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303mc5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Automatic",
+      "reference": "FC-303MC5B6",
+      "product_code": "FC-303MC5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_automatic/fc-303mc5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1142,8 +2039,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1165,14 +2062,37 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_automatic-cosc/fc-303n3nh4/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303n4c26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Automatic",
+      "reference": "FC-303N4C26",
+      "product_code": "FC-303N4C26",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-automatic/fc-303n4c26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1188,14 +2108,152 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_automatic-cosc/fc-303n4nh6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303nb5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Automatic",
+      "reference": "FC-303NB5B6",
+      "product_code": "FC-303NB5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-automatic/fc-303nb5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303nn5b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Automatic",
+      "reference": "FC-303NN5B6B",
+      "product_code": "FC-303NN5B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-automatic/fc-303nn5b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303ns5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Automatic",
+      "reference": "FC-303NS5B6",
+      "product_code": "FC-303NS5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-automatic/fc-303ns5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303rlb4c6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Automatic",
+      "reference": "FC-303RLB4C6B",
+      "product_code": "FC-303RLB4C6B",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-automatic/fc-303rlb4c6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303rmln5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Runabout Automatic",
+      "reference": "FC-303RMLN5B6",
+      "product_code": "FC-303RMLN5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_runabout-automatic/fc-303rmln5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303rn4c6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Automatic",
+      "reference": "FC-303RN4C6B",
+      "product_code": "FC-303RN4C6B",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-automatic/fc-303rn4c6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1211,14 +2269,60 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_automatic-cosc/fc-303s3nh26b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303s4c26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Automatic",
+      "reference": "FC-303S4C26",
+      "product_code": "FC-303S4C26",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-automatic/fc-303s4c26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303sal4c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Automatic",
+      "reference": "FC-303SAL4C6",
+      "product_code": "FC-303SAL4C6",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-automatic/fc-303sal4c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1234,8 +2338,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1257,14 +2361,37 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_automatic/fc-303ta3nh6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-303v4c24",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Automatic",
+      "reference": "FC-303V4C24",
+      "product_code": "FC-303V4C24",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-automatic/fc-303v4c24/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1280,8 +2407,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1303,8 +2430,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1326,14 +2453,37 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_heart-beat-automatic/fc-310b4nh6b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-310mc5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Automatic",
+      "reference": "FC-310MC5B6",
+      "product_code": "FC-310MC5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-automatic/fc-310mc5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1349,8 +2499,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1372,8 +2522,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1395,14 +2545,60 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_ladies-automatic-heart-beat/fc-310vd2nh2b/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-311n4c26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Heart Beat Automatic",
+      "reference": "FC-311N4C26",
+      "product_code": "FC-311N4C26",
+      "metal": "Stainless steel",
+      "case_size_mm": 42.3,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-heart-beat-automatic/fc-311n4c26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-311s4c26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Heart Beat Automatic",
+      "reference": "FC-311S4C26",
+      "product_code": "FC-311S4C26",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-heart-beat-automatic/fc-311s4c26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1418,8 +2614,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1441,8 +2637,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1464,8 +2660,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1487,8 +2683,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1510,8 +2706,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1533,8 +2729,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1556,14 +2752,244 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/classics/classics_elegance-luna/fc-331mpwtd3bd6/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-333n4c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Moonphase Automatic",
+      "reference": "FC-333N4C6",
+      "product_code": "FC-333N4C6",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-moonphase-automatic/fc-333n4c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-333s4c6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Carree Moonphase Automatic",
+      "reference": "FC-333S4C6",
+      "product_code": "FC-333S4C6",
+      "metal": "Stainless steel",
+      "case_size_mm": "42.3 x 30",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_carree-moonphase-automatic/fc-333s4c6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-335mc4p6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Moonphase Date",
+      "reference": "FC-335MC4P6",
+      "product_code": "FC-335MC4P6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-moonphase-date/fc-335mc4p6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-335mc4p6b2",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Moonphase Date",
+      "reference": "FC-335MC4P6B2",
+      "product_code": "FC-335MC4P6B2",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-moonphase-date/fc-335mc4p6b2/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-335mcgrw4p26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Moonphase Date",
+      "reference": "FC-335MCGRW4P26",
+      "product_code": "FC-335MCGRW4P26",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-moonphase-date/fc-335mcgrw4p26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-335mcn4p5",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Moonphase Date",
+      "reference": "FC-335MCN4P5",
+      "product_code": "FC-335MCN4P5",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-moonphase-date/fc-335mcn4p5/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-335mcnw4p26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Moonphase Date",
+      "reference": "FC-335MCNW4P26",
+      "product_code": "FC-335MCNW4P26",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-moonphase-date/fc-335mcnw4p26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-335mcsalb4p26",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Heart Beat Moonphase Date",
+      "reference": "FC-335MCSALB4P26",
+      "product_code": "FC-335MCSALB4P26",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_heart-beat-moonphase-date/fc-335mcsalb4p26/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-350rbr5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Runabout Automatic GMT",
+      "reference": "FC-350RBR5B6",
+      "product_code": "FC-350RBR5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_runabout-automatic-gmt/fc-350rbr5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-350rn5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Runabout Automatic GMT",
+      "reference": "FC-350RN5B6",
+      "product_code": "FC-350RN5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_runabout-automatic-gmt/fc-350rn5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1579,8 +3005,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1602,8 +3028,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1625,8 +3051,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1648,14 +3074,152 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/highlife/highlife_chronograph-automatic/fc-391sgr4nh6/",
         "extracted_on": "2026-12-16",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-397hlbn5b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Vintage Rally Healey Chronograph Automatic",
+      "reference": "FC-397HLBN5B6",
+      "product_code": "FC-397HLBN5B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_vintage-rally-healey-chronograph-automatic/fc-397hlbn5b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-435bbl3s6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Moneta Handwinding",
+      "reference": "FC-435BBL3S6",
+      "product_code": "FC-435BBL3S6",
+      "metal": "Stainless steel",
+      "case_size_mm": 38.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_moneta-handwinding/fc-435bbl3s6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-530cr3b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Small Seconds Automatic",
+      "reference": "FC-530CR3B6B",
+      "product_code": "FC-530CR3B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-small-seconds-automatic/fc-530cr3b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-530g3b6",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Small Seconds Automatic",
+      "reference": "FC-530G3B6",
+      "product_code": "FC-530G3B6",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-small-seconds-automatic/fc-530g3b6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-530gr3b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Small Seconds Automatic",
+      "reference": "FC-530GR3B6B",
+      "product_code": "FC-530GR3B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-small-seconds-automatic/fc-530gr3b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-530gs3b6b",
+      "maker": "Frederique Constant",
+      "collection": "Classics",
+      "model": "Index Small Seconds Automatic",
+      "reference": "FC-530GS3B6B",
+      "product_code": "FC-530GS3B6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/men/men_classics/men_classics_index-small-seconds-automatic/fc-530gs3b6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -1671,8 +3235,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1694,8 +3258,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1717,8 +3281,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1740,8 +3304,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1763,8 +3327,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1786,8 +3350,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1809,8 +3373,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1832,8 +3396,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1855,8 +3419,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1878,8 +3442,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1901,8 +3465,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1924,8 +3488,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1947,8 +3511,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1970,8 +3534,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -1993,8 +3557,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2016,14 +3580,83 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
         "source_url": "https://frederiqueconstant.com/watches/collection/manufacture/manufacture_classic-worldtimer/fc-718wm4h6/",
         "extracted_on": "2026-12-17",
         "checked_on": "2026-12-17",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-719blw3h6",
+      "maker": "Frederique Constant",
+      "collection": "Manufacture",
+      "model": "Classic Worldtimer",
+      "reference": "FC-719BLW3H6",
+      "product_code": "FC-719BLW3H6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_manufacture/unisex_manufacture_classic-worldtimer/fc-719blw3h6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-719lbwd3dh6",
+      "maker": "Frederique Constant",
+      "collection": "Manufacture",
+      "model": "Classic Worldtimer",
+      "reference": "FC-719LBWD3DH6",
+      "product_code": "FC-719LBWD3DH6",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_manufacture/unisex_manufacture_classic-worldtimer/fc-719lbwd3dh6/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "frederique-constant-fc-719nn3h6b",
+      "maker": "Frederique Constant",
+      "collection": "Manufacture",
+      "model": "Classic Worldtimer",
+      "reference": "FC-719NN3H6B",
+      "product_code": "FC-719NN3H6B",
+      "metal": "Stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_manufacture/unisex_manufacture_classic-worldtimer/fc-719nn3h6b/",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
         "checker": "scripted two-read comparison of the official page"
       }
     },
@@ -2039,8 +3672,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2062,8 +3695,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2085,8 +3718,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2108,8 +3741,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2131,8 +3764,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2154,8 +3787,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2177,8 +3810,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2200,8 +3833,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2223,8 +3856,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2246,8 +3879,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2269,8 +3902,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2292,8 +3925,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2315,8 +3948,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2338,8 +3971,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2361,8 +3994,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2384,8 +4017,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2407,8 +4040,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
@@ -2430,8 +4063,8 @@
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
-        "source_file": "frederique-constant_scripted_two_read_review_2026-12-17.csv",
-        "reviewed_on": "2026-12-17"
+        "source_file": "frederique-constant_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
       },
       "verification": {
         "status": "verified",
