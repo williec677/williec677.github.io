@@ -176,7 +176,10 @@ async function pagesWithPhotos(photos) {
       '---\n' + frontMatter + '\n---\n' + GENERATED + '\n' + content + '\n');
   }
 
-  const brandTile = ({ name, count }) => tile(brandPath(name), name, count, photo({ maker: name }));
+  // The brand index lists every brand twice (Popular brands and A to Z). With 38 brands the repeated
+  // decorative tile images pushed index.html past the 16 KB page budget, so brand tiles on the index
+  // are text only. Brand, family and model pages keep their images.
+  const brandTile = ({ name, count }) => tile(brandPath(name), name, count);
   const byCount = [...makers].sort((a, b) => b.count - a.count || byName(a.name, b.name));
   const alphabetical = [...makers].sort((a, b) => byName(a.name, b.name));
   page('/watches/', 'Watch Brands', 'Browse ' + watchCount(manifest.count) + ' from ' +
