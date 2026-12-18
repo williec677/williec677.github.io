@@ -7,6 +7,17 @@ on:
   pull_request:
     branches: [main, web/redesign]
     types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  # Manual or automation runs (for example the latest-video updater, whose pull requests are opened with
+  # GITHUB_TOKEN and so do not start pull_request runs). Run it on the automation branch:
+  #   gh workflow run pr-checks.yml --ref automation/latest-video
+  # The run checks out that branch head and compares it with its merge base on the base branch, and reports the
+  # same "pr-checks" status on that head commit, which is the pull request's head commit.
+  workflow_dispatch:
+    inputs:
+      base_branch:
+        description: "Base branch to compare against"
+        required: false
+        default: "main"
 
 permissions:
   contents: read
@@ -21,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Check out the PR (merge result)
+      - name: Check out the PR (merge result; on workflow_dispatch, the branch head)
         uses: actions/checkout@v7
         with:
           path: pr
@@ -29,9 +40,35 @@ jobs:
           persist-credentials: false
       - name: Resolve the baseline of the checked-out merge result
         id: baseline
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_BRANCH: ${{ inputs.base_branch || 'main' }}
         run: |
-          sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            git -C pr fetch --no-tags origin "+refs/heads/${BASE_BRANCH}:refs/remotes/origin/${BASE_BRANCH}"
+            sha=$(git -C pr merge-base HEAD "refs/remotes/origin/${BASE_BRANCH}")
+          else
+            sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')
+          fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Resolve the head commit and labels
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "sha=$(git -C pr rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            labels=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$REF_NAME" --state open --json labels \
+              --jq '[.[0].labels[]?.name] | join(",")' 2>/dev/null || true)
+            echo "labels=${labels}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=${PR_HEAD_SHA}" >> "$GITHUB_OUTPUT"
+            echo "labels=${PR_LABELS}" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check out the base branch
         uses: actions/checkout@v7
         with:
@@ -57,12 +94,12 @@ jobs:
           node _catalogue_preview/compile.mjs "$output"
           test ! -e ../pr_site/_catalogue_preview
           test ! -e ../pr_site/_preview
-          node _catalogue_preview/tools/check-production.mjs ../base_site ../pr_site "${{ steps.baseline.outputs.sha }}" "${{ github.event.pull_request.head.sha }}"
+          node _catalogue_preview/tools/check-production.mjs ../base_site ../pr_site "${{ steps.baseline.outputs.sha }}" "${{ steps.head.outputs.sha }}"
       - name: Compare and check
         env:
           BASE_SHA: ${{ steps.baseline.outputs.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          HEAD_SHA: ${{ steps.head.outputs.sha }}
+          LABELS: ${{ steps.head.outputs.labels }}
         run: |
           sudo chown -R "$(id -u)" base_site pr_site
           python3 - <<'PY'

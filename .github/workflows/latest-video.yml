@@ -5,9 +5,9 @@
 # to main directly. When the newest long video changed it:
 #   1. commits the updated _data/latest_video.yml to the branch automation/latest-video as MrTicTocTalk,
 #   2. opens a pull request for that branch if none is open,
-#   3. turns on auto-merge for that pull request, so it merges once pr-checks passes.
-# Note: GitHub does not start workflows for pull requests opened with the built-in GITHUB_TOKEN. If pr-checks
-# does not start on the automation pull request, it waits for a maintainer to merge it (see PR notes).
+#   3. starts pr-checks on that branch with workflow_dispatch (pull requests opened with GITHUB_TOKEN do not
+#      start pull_request runs), which reports the required "pr-checks" status on the PR head commit,
+#   4. turns on auto-merge for that pull request, so it merges once pr-checks passes.
 name: Update latest long video
 
 on:
@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: latest-video
@@ -77,4 +78,8 @@ jobs:
               | sed -E 's#.*/([0-9]+)$#\1#')
           fi
           echo "Pull request: #$pr"
+          # Pull requests opened or updated with GITHUB_TOKEN do not start pull_request workflows, so start the
+          # required checks explicitly on the automation branch head.
+          gh workflow run pr-checks.yml --ref "$BRANCH"
+          echo "Dispatched pr-checks on $BRANCH."
           gh pr merge "$pr" --auto --merge || echo "Auto-merge could not be enabled; the pull request stays open for review."
