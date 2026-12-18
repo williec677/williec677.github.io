@@ -218,7 +218,7 @@ async function pagesWithPhotos(photos) {
           breadcrumbs(index ? [['Brands', '/watches/'], [maker, brand]] : [['Brands', '/watches/']]) +
           '<h1>' + e(maker + suffix) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>' +
           tileSection('Model families', tiles) + pagination(brand, index, chunks.length) +
-          (index ? '' : stylesSection(records, styles, maker)), index ? { robots: 'noindex,follow' } : {});
+          (index ? '' : stylesSection(records, styles, maker)), index ? { robots: 'noindex,follow', sitemap: false } : {});
       });
     }
 
