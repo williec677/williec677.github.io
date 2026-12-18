@@ -1,0 +1,1987 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Sternglas",
+  "records": [
+    {
+      "id": "sternglas-s01-be04-he03",
+      "maker": "Sternglas",
+      "collection": "Berlin",
+      "model": "Berlin pianoschwarz",
+      "reference": "S01-BE04-HE03",
+      "product_code": "S01-BE04-HE03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/berlin-pianoschwarz",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-be08-he05",
+      "maker": "Sternglas",
+      "collection": "Berlin",
+      "model": "Berlin olivgrün",
+      "reference": "S01-BE08-HE05",
+      "product_code": "S01-BE08-HE05",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/berlin-olivgruen",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-be10-he05",
+      "maker": "Sternglas",
+      "collection": "Berlin",
+      "model": "Berlin metrosilber",
+      "reference": "S01-BE10-HE05",
+      "product_code": "S01-BE10-HE05",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/berlin-metrosilber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-be14-he01",
+      "maker": "Sternglas",
+      "collection": "Berlin",
+      "model": "Berlin sepia gold",
+      "reference": "S01-BE14-HE01",
+      "product_code": "S01-BE14-HE01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/berlin",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hc06-eb05",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono Edition Küste",
+      "reference": "S01-HC06-EB05",
+      "product_code": "S01-HC06-EB05",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-edition-kueste",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hc10-vi11",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono silber",
+      "reference": "S01-HC10-VI11",
+      "product_code": "S01-HC10-VI11",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-silber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hc35-vi17",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono dunkelgrün",
+      "reference": "S01-HC35-VI17",
+      "product_code": "S01-HC35-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-dunkelgruen",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hcf66-vi32",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono Edition Franzbrötchen",
+      "reference": "S01-HCF66-VI32",
+      "product_code": "S01-HCF66-VI32",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-edition-franzbroetchen",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hcn03-vi29",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono Edition Neuwerk",
+      "reference": "S01-HCN03-VI29",
+      "product_code": "S01-HCN03-VI29",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-edition-neuwerk",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hcn64-vi31",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono Edition Neuwerk 2.0",
+      "reference": "S01-HCN64-VI31",
+      "product_code": "S01-HCN64-VI31",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-edition-neuwerk-2",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hcv22-br01",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Chrono Edition Vintage",
+      "reference": "S01-HCV22-BR01",
+      "product_code": "S01-HCV22-BR01",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-chrono-edition-vintage",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hh07-he01",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg dunkelblau gold",
+      "reference": "S01-HH07-HE01",
+      "product_code": "S01-HH07-HE01",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-dunkelblau-gold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hh39-vi11",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg neugraphit",
+      "reference": "S01-HH39-VI11",
+      "product_code": "S01-HH39-VI11",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-neugraphit",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hh46-vi17",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg dunkelblau bronze",
+      "reference": "S01-HH46-VI17",
+      "product_code": "S01-HH46-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-dunkelblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hh47-vi11",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg silber",
+      "reference": "S01-HH47-VI11",
+      "product_code": "S01-HH47-VI11",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-silber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hhn65-vi29",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Edition Neuwerk 2.0",
+      "reference": "S01-HHN65-VI29",
+      "product_code": "S01-HHN65-VI29",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-edition-neuwerk-2",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hht06-vi22",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Edition 1911",
+      "reference": "S01-HHT06-VI22",
+      "product_code": "S01-HHT06-VI22",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-edition-1911",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hs01-br03",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Solar weiß",
+      "reference": "S01-HS01-BR03",
+      "product_code": "S01-HS01-BR03",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-solar-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hs14-br01",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Solar sepia",
+      "reference": "S01-HS14-BR01",
+      "product_code": "S01-HS14-BR01",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-solar-sepia",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-hsb35-vi17",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Solar Edition Bronze",
+      "reference": "S01-HSB35-VI17",
+      "product_code": "S01-HSB35-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-solar-edition-bronze",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-na44-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos weiß",
+      "reference": "S01-NA44-PR04",
+      "product_code": "S01-NA44-PR04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-na53-pr07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos pianoschwarz",
+      "reference": "S01-NA53-PR07",
+      "product_code": "S01-NA53-PR07",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-pianoschwarz",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-na54-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos sandbraun",
+      "reference": "S01-NA54-PR04",
+      "product_code": "S01-NA54-PR04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-sandbraun",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-na58-mi04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos tiefblau",
+      "reference": "S01-NA58-MI04",
+      "product_code": "S01-NA58-MI04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-tiefblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nae02-br01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition Heritage weiß",
+      "reference": "S01-NAE02-BR01",
+      "product_code": "S01-NAE02-BR01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-heritage-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nae21-br04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition Heritage espresso",
+      "reference": "S01-NAE21-BR04",
+      "product_code": "S01-NAE21-BR04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-heritage-espresso",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nag26-br02",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Großdatum alabaster",
+      "reference": "S01-NAG26-BR02",
+      "product_code": "S01-NAG26-BR02",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-grossdatum-alabaster",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nah01-eb08",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition Bremen",
+      "reference": "S01-NAH01-EB08",
+      "product_code": "S01-NAH01-EB08",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-bremen",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nan40-br02",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition Aventurin dunkelblau",
+      "reference": "S01-NAN40-BR02",
+      "product_code": "S01-NAN40-BR02",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-aventurin-dunkelblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nan41-br01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition Aventurin dunkelgrün",
+      "reference": "S01-NAN41-BR01",
+      "product_code": "S01-NAN41-BR01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-aventurin-dunkelgrun",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nat35-vi17",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition 1905",
+      "reference": "S01-NAT35-VI17",
+      "product_code": "S01-NAT35-VI17",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-1905",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nax48-vi17",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Edition Argo Bronze",
+      "reference": "S01-NAX48-VI17",
+      "product_code": "S01-NAX48-VI17",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-edition-argo-bronze",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd44-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS silber",
+      "reference": "S01-ND44-MI01",
+      "product_code": "S01-ND44-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-silber-1",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd50-mi07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS gold",
+      "reference": "S01-ND50-MI07",
+      "product_code": "S01-ND50-MI07",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-gold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd51-mi09",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS roségold",
+      "reference": "S01-ND51-MI09",
+      "product_code": "S01-ND51-MI09",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-rosegold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd53-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS pianoschwarz",
+      "reference": "S01-ND53-MI01",
+      "product_code": "S01-ND53-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-pianoschwarz",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd54-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS sandbraun",
+      "reference": "S01-ND54-MI01",
+      "product_code": "S01-ND54-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-sandbraun",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd58-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS tiefblau",
+      "reference": "S01-ND58-MI01",
+      "product_code": "S01-ND58-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-tiefblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd62-kl09",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Flora salbei",
+      "reference": "S01-ND62-KL09",
+      "product_code": "S01-ND62-KL09",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-flora-salbei",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nd63-kl10",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Flora eisblau",
+      "reference": "S01-ND63-KL10",
+      "product_code": "S01-ND63-KL10",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-flora-eisblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nde10-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Elyra silber",
+      "reference": "S01-NDE10-MI01",
+      "product_code": "S01-NDE10-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-elyra-silber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nde12-mi07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Elyra gold",
+      "reference": "S01-NDE12-MI07",
+      "product_code": "S01-NDE12-MI07",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-elyra-gold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nde55-mi09",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Elyra roségold",
+      "reference": "S01-NDE55-MI09",
+      "product_code": "S01-NDE55-MI09",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-elyra-rosegold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-ndp44-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Perlmutt weiß",
+      "reference": "S01-NDP44-MI01",
+      "product_code": "S01-NDP44-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-perlmutt-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-ndp61-mi07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Edition Perlmutt dunkelblau",
+      "reference": "S01-NDP61-MI07",
+      "product_code": "S01-NDP61-MI07",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-edition-perlmutt-dunkelblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nm06-br02",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Mondphase mitternachtsblau",
+      "reference": "S01-NM06-BR02",
+      "product_code": "S01-NM06-BR02",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-mondphase-mitternachtsblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nm52-br03",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Mondphase mondsilber",
+      "reference": "S01-NM52-BR03",
+      "product_code": "S01-NM52-BR03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-mondphase-mondsilber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nmn03-vi29",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Mondphase Edition Neuwerk",
+      "reference": "S01-NMN03-VI29",
+      "product_code": "S01-NMN03-VI29",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-mondphase-edition-neuwerk",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-ns01-br03",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Solar weiß",
+      "reference": "S01-NS01-BR03",
+      "product_code": "S01-NS01-BR03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-solar-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-ns22-br01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Solar dunkelgrün",
+      "reference": "S01-NS22-BR01",
+      "product_code": "S01-NS22-BR01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-solar-gruen",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nst06-hy06",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Solar Edition Titan dunkelblau",
+      "reference": "S01-NST06-HY06",
+      "product_code": "S01-NST06-HY06",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-solar-edition-titan-dunkelblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nst26-hy06",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Solar Edition Titan sandbraun",
+      "reference": "S01-NST26-HY06",
+      "product_code": "S01-NST26-HY06",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-solar-edition-titan-sandbraun",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nx44-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XL weiß",
+      "reference": "S01-NX44-PR04",
+      "product_code": "S01-NX44-PR04",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xl-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nx53-pr07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XL pianoschwarz",
+      "reference": "S01-NX53-PR07",
+      "product_code": "S01-NX53-PR07",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xl-pianoschwarz",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nx54-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XL sandbraun",
+      "reference": "S01-NX54-PR04",
+      "product_code": "S01-NX54-PR04",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xl-sandbraun",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-nxt35-vi17",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XL Edition 1905",
+      "reference": "S01-NXT35-VI17",
+      "product_code": "S01-NXT35-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xl-edition-1905",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-tm03-me14",
+      "maker": "Sternglas",
+      "collection": "Tachymeter",
+      "model": "Tachymeter 2.0 schwarz",
+      "reference": "S01-TM03-ME14",
+      "product_code": "S01-TM03-ME14",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/tachymeter-2-schwarz",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-tm06-me14",
+      "maker": "Sternglas",
+      "collection": "Tachymeter",
+      "model": "Tachymeter 2.0 dunkelblau",
+      "reference": "S01-TM06-ME14",
+      "product_code": "S01-TM06-ME14",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/tachymeter-2-dunkelblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s01-xx01-br03",
+      "maker": "Sternglas",
+      "collection": "Zirkel X",
+      "model": "Zirkel X silber",
+      "reference": "S01-XX01-BR03",
+      "product_code": "S01-XX01-BR03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/zirkel-x-silber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-be06-he04",
+      "maker": "Sternglas",
+      "collection": "Berlin",
+      "model": "Berlin Automatik mitternachtsblau",
+      "reference": "S02-BE06-HE04",
+      "product_code": "S02-BE06-HE04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/berlin-automatik-mitternachtsblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-be14-he01",
+      "maker": "Sternglas",
+      "collection": "Berlin",
+      "model": "Berlin Automatik sepia gold",
+      "reference": "S02-BE14-HE01",
+      "product_code": "S02-BE14-HE01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/berlin-automatik-sepiagold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hh46-vi17",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Automatik dunkelblau bronze",
+      "reference": "S02-HH46-VI17",
+      "product_code": "S02-HH46-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-automatik-dunkelblau-bronze-update",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hh47-vi11",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Automatik silber",
+      "reference": "S02-HH47-VI11",
+      "product_code": "S02-HH47-VI11",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-automatik-silber-update",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hhm07-he01",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Automatik Edition Marine",
+      "reference": "S02-HHM07-HE01",
+      "product_code": "S02-HHM07-HE01",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-automatik-edition-marine",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hhn65-vi29",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Automatik Edition Neuwerk 2.0",
+      "reference": "S02-HHN65-VI29",
+      "product_code": "S02-HHN65-VI29",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-automatik-edition-neuwerk-2",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hhx06-eb05",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Automatik Edition Küste 2.0",
+      "reference": "S02-HHX06-EB05",
+      "product_code": "S02-HHX06-EB05",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-automatik-edition-kueste-2",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hp26-vi15",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Pro Automatik alabaster",
+      "reference": "S02-HP26-VI15",
+      "product_code": "S02-HP26-VI15",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-pro-automatik-alabaster",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-hp35-vi17",
+      "maker": "Sternglas",
+      "collection": "Hamburg",
+      "model": "Hamburg Pro Automatik dunkelgrün",
+      "reference": "S02-HP35-VI17",
+      "product_code": "S02-HP35-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/hamburg-pro-automatik-gruen",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-lm17-ny05",
+      "maker": "Sternglas",
+      "collection": "Lumatik",
+      "model": "Lumatik hellblau",
+      "reference": "S02-LM17-NY05",
+      "product_code": "S02-LM17-NY05",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/lumatik",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-ma43-me12",
+      "maker": "Sternglas",
+      "collection": "Marus",
+      "model": "Marus 2.0 schwarz",
+      "reference": "S02-MA43-ME12",
+      "product_code": "S02-MA43-ME12",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/marus-2-schwarz",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-na22-br01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik dunkelgrün gold",
+      "reference": "S02-NA22-BR01",
+      "product_code": "S02-NA22-BR01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-dunkelgrun-gold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-na35-vi17",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik dunkelgrün bronze",
+      "reference": "S02-NA35-VI17",
+      "product_code": "S02-NA35-VI17",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-dunkelgrun-bronze",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-na42-vi17",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik alabaster bronze",
+      "reference": "S02-NA42-VI17",
+      "product_code": "S02-NA42-VI17",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-alabaster",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-na44-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik weiß silber",
+      "reference": "S02-NA44-PR04",
+      "product_code": "S02-NA44-PR04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-weiss",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-na45-pr07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik blau orange",
+      "reference": "S02-NA45-PR07",
+      "product_code": "S02-NA45-PR07",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-blau-orange",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-na54-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik sandbraun",
+      "reference": "S02-NA54-PR04",
+      "product_code": "S02-NA54-PR04",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-sandbraun",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nae02-br01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik Edition Heritage",
+      "reference": "S02-NAE02-BR01",
+      "product_code": "S02-NAE02-BR01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-edition-heritage",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nai23-vi22",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik Edition Bauhaus X gelb",
+      "reference": "S02-NAI23-VI22",
+      "product_code": "S02-NAI23-VI22",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-bauhaus-x-gelb",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nai24-vi29",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik Edition Bauhaus X rot",
+      "reference": "S02-NAI24-VI29",
+      "product_code": "S02-NAI24-VI29",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-bauhaus-x-rot",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nai45-vi30",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik Edition Bauhaus X blau",
+      "reference": "S02-NAI45-VI30",
+      "product_code": "S02-NAI45-VI30",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-bauhaus-x-blau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nap16-mo01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Automatik Edition 60",
+      "reference": "S02-NAP16-MO01",
+      "product_code": "S02-NAP16-MO01",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-automatik-edition-60",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nd01-mi01",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Automatik silber",
+      "reference": "S02-ND01-MI01",
+      "product_code": "S02-ND01-MI01",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-automatik-silber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nd02-mi07",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XS Automatik gold",
+      "reference": "S02-ND02-MI07",
+      "product_code": "S02-ND02-MI07",
+      "case_size_mm": 33,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xs-automatik-gold",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-ng06-br02",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Pro GMT Automatik dunkelblau",
+      "reference": "S02-NG06-BR02",
+      "product_code": "S02-NG06-BR02",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-pro-automatik-gmt-dunkelblau",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-ng10-br03",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Pro GMT Automatik silber",
+      "reference": "S02-NG10-BR03",
+      "product_code": "S02-NG10-BR03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-pro-automatik-gmt-silber",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-np11-br03",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Pro Automatik anthrazit",
+      "reference": "S02-NP11-BR03",
+      "product_code": "S02-NP11-BR03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-pro-automatik-anthrazit",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-np26-br03",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Pro Automatik alabaster",
+      "reference": "S02-NP26-BR03",
+      "product_code": "S02-NP26-BR03",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-pro-automatik-alabaster",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-npe45-br02",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos Pro Edition Tuxberg",
+      "reference": "S02-NPE45-BR02",
+      "product_code": "S02-NPE45-BR02",
+      "case_size_mm": 38,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-pro-automatik-edition-tuxberg",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nx42-vi17",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XL Automatik alabaster bronze",
+      "reference": "S02-NX42-VI17",
+      "product_code": "S02-NX42-VI17",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xl-automatik-alabaster",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "sternglas-s02-nx44-pr04",
+      "maker": "Sternglas",
+      "collection": "Naos",
+      "model": "Naos XL Automatik",
+      "reference": "S02-NX44-PR04",
+      "product_code": "S02-NX44-PR04",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "sternglas_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.sternglas.de/products/naos-xl-automatik-update",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
