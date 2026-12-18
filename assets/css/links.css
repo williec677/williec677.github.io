@@ -144,3 +144,25 @@
   text-align:left;
 }
 .links-nav-newsletter{margin:0 0 1.5rem}
+
+/* Latest long video: thumbnail plus title */
+.links-nav .links-btn-video{
+  flex-direction:column;
+  gap:.6rem;
+  padding:.75rem;
+}
+.links-video-thumb{
+  display:block;
+  width:100%;
+  max-width:360px;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:8px;
+}
+.links-video-text{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.2rem;
+}

@@ -217,9 +217,8 @@
     const title = el('div');
     title.append(el('h3',label(w)));
     if (w.reference) title.append(el('p','Reference: ' + w.reference));
-    const displayWatch = suggestion ? { ...suggestion, matched_by: undefined } : w;
     const ownSrc = window.VaultOwnerPhotos?.thumb(w.id);
-    const photo = options => ownSrc ? ownerPhoto(w, ownSrc, options) : photoTools ? photoTools.watchPhoto(displayWatch, {
+    const photo = options => ownSrc ? ownerPhoto(w, ownSrc, options) : photoTools ? photoTools.watchPhoto(w, {
       size: 64, privateView: true, data: photoData, context: photoContext, ...options
     }) : silhouette(options.size || 64, w.brand, options.badge || options.caption);
     head.append(photo({ badge: true }), title);
@@ -231,9 +230,11 @@
       ['Estimated gain or loss',change], ['Service reminder',service.text]
     ]));
     if (suggestion) {
-      item.suggestedWatch = { record: suggestion, photos: photoData };
+      item.suggestedWatch = suggestion;
       const prompt = el('div', null, 'vault-photo-prompt');
-      prompt.append(el('p', 'Is this your watch? ' + [suggestion.maker, suggestion.collection, suggestion.reference].join(' ')));
+      const identity = [suggestion.maker, suggestion.model || suggestion.collection, suggestion.reference].join(' ');
+      const code = suggestion.product_code !== suggestion.reference ? ' (' + suggestion.product_code + ')' : '';
+      prompt.append(el('p', 'Is this your watch? ' + identity + code));
       for (const [name, text] of [['match-yes', "Yes, that's mine"], ['match-no', 'No']]) {
         const button = el('button', text);
         button.type = 'button';
@@ -329,7 +330,7 @@
     let prompts = 0;
     const list = byId('watch-list');
     list.replaceChildren(...found.map(w => {
-      const suggestion = prompts < 3 && !w.photo_id && !w.matched_by && photoTools?.matchWatch(w, photoContext);
+      const suggestion = prompts < 3 && !w.catalogue_id && !w.matched_by && photoTools?.matchWatch(w, photoContext);
       if (suggestion) prompts++;
       return watchCard(w,catalog,base,today,suggestion);
     }));

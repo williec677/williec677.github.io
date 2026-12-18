@@ -7,10 +7,16 @@ const { test } = require('node:test');
 const load = import('../build-browse-pages.mjs');
 const root = resolve(__dirname, '../..');
 
+const redirects = new Map([
+  ['rolex/cosmograph-daytona/page/6/index.html', '/watches/rolex/cosmograph-daytona/page/5/'],
+  ['rolex/datejust/page/7/index.html', '/watches/rolex/datejust/page/6/']
+]);
+
 test('the generated watch directory is current and stays within both byte budgets', async () => {
   const { build, measure, output, readPages } = await load;
   const destination = await fs.mkdtemp(join(tmpdir(), 'browse-pages-'));
   try {
+    await build(destination);
     await build(destination);
     const [actual, committed] = await Promise.all([readPages(destination), readPages(output)]);
     assert.deepEqual([...committed.keys()], [...actual.keys()]);
@@ -74,6 +80,16 @@ test('every brand, family and reference has its own slug, title, description and
     }
     assert.deepEqual(covered.sort(), expected.sort(), family);
   }
+  for (const [path, target] of redirects) {
+    const html = pages.get(path);
+    assert.ok(html, path + ' was removed');
+    assert.ok(html.includes('watch_redirect: "' + target + '"'));
+    assert.ok(html.includes('sitemap: false'));
+    assert.ok(html.includes('robots: "noindex,follow"'));
+    assert.ok(!html.includes('class="directory-row"'));
+    assert.ok(routes.has(target), target + ' is not a populated page');
+    routes.add('/watches/' + path.replace(/index\.html$/, ''));
+  }
   const frontMatterValue = (html, key) => html.match(new RegExp('^' + key + ': "(.+)"$', 'm'))?.[1];
   assert.equal(pages.size, routes.size);
   for (const key of ['permalink', 'title', 'description']) {
@@ -86,6 +102,43 @@ test('every brand, family and reference has its own slug, title, description and
   assert.ok(pages.has('rolex/gmt-master-ii/index.html'));
   assert.doesNotMatch(pages.get('rolex/submariner/index.html'), /What the letters mean/);
   assert.doesNotMatch(pages.get('rolex/submariner/index.html'), /robots:/);
+});
+
+test('directory photos appear only on matching product rows', async () => {
+  const { createPages } = await load;
+  const pages = await createPages();
+  const manifest = JSON.parse(await fs.readFile(join(root, 'watch-search/data/photos.json'), 'utf8'));
+  const { eligiblePhoto } = await import('../../watch-search/photos.js');
+  const thumbs = new Map(Object.entries(manifest.photos).filter(([id]) => eligiblePhoto(manifest, id))
+    .map(([, photo]) => [photo.watch.product_code, photo.thumb]));
+  let rolesorCount = 0;
+  for (const [path, html] of pages) {
+    assert.doesNotMatch(html, /Photo shows the .* family/i, path);
+    for (const figure of html.matchAll(/<figure class="directory-photo">([\s\S]*?)<\/figure>/g)) {
+      assert.match(figure[1], /src="\/assets\/img\/models\/silhouette-[a-z]+\.svg"/, path);
+    }
+    for (const tile of html.matchAll(/<a class="watch-tile"[^>]*><img src="([^"]+)"/g)) {
+      assert.match(tile[1], /\/silhouette-[a-z]+\.svg$/, path);
+    }
+    const rows = /<li class="directory-row" id="([^"]+)"[^>]*><img src="([^"]+)"/g;
+    const twoTone = /(?:rolex-sea-dweller|sea-dweller-thumb)\.webp/g;
+    let pageRolesor = 0;
+    const picturedRows = [...html.matchAll(rows)];
+    assert.equal(picturedRows.length, (html.match(/<li class="directory-row"/g) ?? []).length, path);
+    for (const [, id, src] of picturedRows) {
+      const code = id.startsWith('rolex-') ? id.slice('rolex-'.length).toUpperCase() : '';
+      const thumb = thumbs.get(code);
+      if (thumb) assert.equal(src, thumb, id);
+      else assert.match(src, /\/silhouette-[a-z]+\.svg$/, id);
+      if (src.endsWith('/sea-dweller-thumb.webp')) {
+        assert.equal(code, 'M126603-0001');
+        pageRolesor++;
+      }
+    }
+    assert.equal([...html.matchAll(twoTone)].length, pageRolesor, path);
+    rolesorCount += pageRolesor;
+  }
+  assert.equal(rolesorCount, Number(thumbs.has('M126603-0001')));
 });
 
 test('rendered directory uses the site layout and page-specific eBay tracking', async t => {
@@ -104,6 +157,15 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
   assert.match(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/collector-vault\/<\/loc>/);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/(?:watch-search|search)\/<\/loc>/);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/watches\/[^/]+\/[^/]+\/[^/]+\/<\/loc>/);
+  for (const [path, target] of redirects) {
+    const html = pages.get(path);
+    const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(canonicals, ['https://mrtictoctalk.com' + target]);
+    assert.match(html, /<meta name="robots" content="noindex,follow">/);
+    assert.ok(html.includes('<meta http-equiv="refresh" content="0; url=' + target + '">'));
+    assert.ok(!sitemap.includes('<loc>https://mrtictoctalk.com/watches/' + path.replace(/index\.html$/, '') + '</loc>'));
+    assert.ok(sitemap.includes('<loc>https://mrtictoctalk.com' + target + '</loc>'));
+  }
   const robots = await fs.readFile(join(built, 'robots.txt'), 'utf8');
   assert.doesNotMatch(robots, /Disallow: \/(?:watch-search|search|watches)\//);
   const reference = pages.get('rolex/submariner/126610ln/index.html');
