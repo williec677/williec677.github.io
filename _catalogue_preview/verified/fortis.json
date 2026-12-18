@@ -1,0 +1,280 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Fortis",
+  "records": [
+    {
+      "id": "fortis-f2040008",
+      "maker": "Fortis",
+      "collection": "Novonaut",
+      "model": "Novonaut N-42 Legacy Edition",
+      "reference": "F2040008",
+      "product_code": "F2040008",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/novonaut-n-42",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f2040020",
+      "maker": "Fortis",
+      "collection": "Novonaut",
+      "model": "Novonaut N-42 TR Titanium Legacy TR",
+      "reference": "F2040020",
+      "product_code": "F2040020",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/novonaut-n-42-tr",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f2340006",
+      "maker": "Fortis",
+      "collection": "Stratoliner",
+      "model": "Stratoliner S-41 White Dust",
+      "reference": "F2340006",
+      "product_code": "F2340006",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/stratoliner-s-41",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f4220005",
+      "maker": "Fortis",
+      "collection": "Flieger",
+      "model": "Flieger F-39 Original",
+      "reference": "F4220005",
+      "product_code": "F4220005",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/flieger-f-39",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f4220008",
+      "maker": "Fortis",
+      "collection": "Flieger",
+      "model": "Flieger F-41 Original",
+      "reference": "F4220008",
+      "product_code": "F4220008",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/flieger-f-41",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f4220028",
+      "maker": "Fortis",
+      "collection": "Flieger",
+      "model": "Flieger F-39 Werk 7 Mission Black",
+      "reference": "F4220028",
+      "product_code": "F4220028",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/flieger-f-39-werk-7",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f4220030",
+      "maker": "Fortis",
+      "collection": "Flieger",
+      "model": "Flieger F-41 Werk 7 Mission Black",
+      "reference": "F4220030",
+      "product_code": "F4220030",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/flieger-f-41-werk-7",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f4240004",
+      "maker": "Fortis",
+      "collection": "Flieger",
+      "model": "Flieger F-43 Bicompax Original",
+      "reference": "F4240004",
+      "product_code": "F4240004",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/flieger-f-43-bicompax",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f4260000",
+      "maker": "Fortis",
+      "collection": "Flieger",
+      "model": "Flieger F-43 Triple-GMT Original",
+      "reference": "F4260000",
+      "product_code": "F4260000",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/flieger-f-43-triple-gmt",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f6660000",
+      "maker": "Fortis",
+      "collection": "Vagabond",
+      "model": "Vagabond V-40 Stormy Gray",
+      "reference": "F6660000",
+      "product_code": "F6660000",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/vagabond-v-40",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f8120013",
+      "maker": "Fortis",
+      "collection": "Marinemaster",
+      "model": "Marinemaster M-44 Amber Orange",
+      "reference": "F8120013",
+      "product_code": "F8120013",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/marinemaster-m-44",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f8120024",
+      "maker": "Fortis",
+      "collection": "Marinemaster",
+      "model": "Marinemaster M-40 Amber Orange",
+      "reference": "F8120024",
+      "product_code": "F8120024",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/marinemaster-m-40",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "fortis-f8120031",
+      "maker": "Fortis",
+      "collection": "Marinemaster",
+      "model": "Marinemaster M-44 DLC Black Resin",
+      "reference": "F8120031",
+      "product_code": "F8120031",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "fortis_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.fortis-swiss.com/products/marinemaster-m-44-dlc",
+        "extracted_on": "2026-12-18",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
