@@ -1,0 +1,5102 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Movado",
+  "records": [
+    {
+      "id": "movado-0607754",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta SE Chronograph",
+      "reference": "0607754",
+      "product_code": "0607754",
+      "metal": "stainless steel and ceramic",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-se-chronograph-0607754.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607755",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta SE Chronograph",
+      "reference": "0607755",
+      "product_code": "0607755",
+      "metal": "stainless steel and yellow PVD-finished stainless steel and",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-se-chronograph-0607755.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607787",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta SE",
+      "reference": "0607787",
+      "product_code": "0607787",
+      "metal": "black PVD-finished stainless steel",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-se-0607787.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607856",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Centurion Chronograph",
+      "reference": "0607856",
+      "product_code": "0607856",
+      "metal": "dura stainless steel 904L",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-centurion-chronograph-0607856.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607857",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Centurion Chronograph",
+      "reference": "0607857",
+      "product_code": "0607857",
+      "metal": "dura stainless steel 904L and 18K yellow gold",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-centurion-chronograph-0607857.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607906",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta SE",
+      "reference": "0607906",
+      "product_code": "0607906",
+      "metal": "stainless steel and dura stainless steel 904L",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-se-0607906.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607967",
+      "maker": "Movado",
+      "collection": "Centurion",
+      "model": "Centurion",
+      "reference": "0607967",
+      "product_code": "0607967",
+      "metal": "stainless steel and dura stainless steel 904L",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/centurion-0607967.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607968",
+      "maker": "Movado",
+      "collection": "Centurion",
+      "model": "Centurion",
+      "reference": "0607968",
+      "product_code": "0607968",
+      "metal": "stainless steel and dura stainless steel 904L",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/centurion-0607968.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0607970",
+      "maker": "Movado",
+      "collection": "Centurion",
+      "model": "Centurion",
+      "reference": "0607970",
+      "product_code": "0607970",
+      "metal": "stainless steel and light yellow PVD-finished dura stainless",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/centurion-0607970.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0608074",
+      "maker": "Movado",
+      "collection": "Centurion",
+      "model": "Centurion Chronograph",
+      "reference": "0608074",
+      "product_code": "0608074",
+      "metal": "grey mid PVD-finished stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/centurion-chronograph-0608074.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0608083",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Centurion Chronograph",
+      "reference": "0608083",
+      "product_code": "0608083",
+      "metal": "dura stainless steel 904L",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-centurion-chronograph-0608083.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0608109",
+      "maker": "Movado",
+      "collection": "Centurion",
+      "model": "Centurion Chronograph",
+      "reference": "0608109",
+      "product_code": "0608109",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/centurion-chronograph-0608109.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0608111",
+      "maker": "Movado",
+      "collection": "Centurion",
+      "model": "Centurion Chronograph",
+      "reference": "0608111",
+      "product_code": "0608111",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/centurion-chronograph-0608111.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0650007",
+      "maker": "Movado",
+      "collection": "Derrick Adams x Movado",
+      "model": "Derrick Adams x Movado",
+      "reference": "0650007",
+      "product_code": "0650007",
+      "metal": "blue ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/derrick-adams-x-movado-0650007.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-0650008",
+      "maker": "Movado",
+      "collection": "Derrick Adams x Movado",
+      "model": "Derrick Adams x Movado",
+      "reference": "0650008",
+      "product_code": "0650008",
+      "metal": "rose gold ionic plated tone stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/derrick-adams-x-movado-0650008.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600849",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion",
+      "reference": "3600849",
+      "product_code": "3600849",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 42.3,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-3600849.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600851",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion",
+      "reference": "3600851",
+      "product_code": "3600851",
+      "metal": "bronze ion-plated stainless steel",
+      "case_size_mm": 42.3,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-3600851.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600854",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3600854",
+      "product_code": "3600854",
+      "metal": "rose gold ionic-plated tone on stainless steel",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3600854.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600855",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3600855",
+      "product_code": "3600855",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3600855.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600857",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3600857",
+      "product_code": "3600857",
+      "metal": "black ceramic black ionic plated stainless steel",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3600857.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600859",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3600859",
+      "product_code": "3600859",
+      "metal": "dark blue ion-plated stainless steel",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3600859.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600898",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3600898",
+      "product_code": "3600898",
+      "metal": "bronze PVD-finished stainless steel",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3600898.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600915",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD",
+      "reference": "3600915",
+      "product_code": "3600915",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-3600915.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600938",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle",
+      "reference": "3600938",
+      "product_code": "3600938",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-3600938.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600940",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3600940",
+      "product_code": "3600940",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3600940.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600941",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3600941",
+      "product_code": "3600941",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3600941.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600942",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3600942",
+      "product_code": "3600942",
+      "metal": "two-tone stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3600942.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600943",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3600943",
+      "product_code": "3600943",
+      "metal": "pale gold ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3600943.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600957",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3600957",
+      "product_code": "3600957",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3600957.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3600958",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD",
+      "reference": "3600958",
+      "product_code": "3600958",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-3600958.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601079",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion",
+      "reference": "3601079",
+      "product_code": "3601079",
+      "metal": "stainless steel and black ceramic",
+      "case_size_mm": 42.3,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-3601079.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601083",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601083",
+      "product_code": "3601083",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601083.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601087",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601087",
+      "product_code": "3601087",
+      "metal": "two-tone stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601087.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601095",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601095",
+      "product_code": "3601095",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601095.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601097",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601097",
+      "product_code": "3601097",
+      "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601097.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601105",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601105",
+      "product_code": "3601105",
+      "metal": "two-tone stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601105.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601106",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601106",
+      "product_code": "3601106",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601106.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601112",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601112",
+      "product_code": "3601112",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601112.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601123",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601123",
+      "product_code": "3601123",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601123.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601141",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601141",
+      "product_code": "3601141",
+      "metal": "stainless steel and ionic rose gold plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601141.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601151",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601151",
+      "product_code": "3601151",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601151.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601155",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601155",
+      "product_code": "3601155",
+      "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601155.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601156",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601156",
+      "product_code": "3601156",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601156.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601160",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle",
+      "reference": "3601160",
+      "product_code": "3601160",
+      "metal": "stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-3601160.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601161",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle",
+      "reference": "3601161",
+      "product_code": "3601161",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-3601161.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601163",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601163",
+      "product_code": "3601163",
+      "metal": "rose gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601163.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601164",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601164",
+      "product_code": "3601164",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601164.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601165",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601165",
+      "product_code": "3601165",
+      "metal": "pale gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601165.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601178",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle",
+      "reference": "3601178",
+      "product_code": "3601178",
+      "metal": "stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-3601178.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601183",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601183",
+      "product_code": "3601183",
+      "metal": "light rose gold ionic plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601183.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601185",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest Chronograph",
+      "reference": "3601185",
+      "product_code": "3601185",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-chronograph-3601185.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601191",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601191",
+      "product_code": "3601191",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601191.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601193",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion",
+      "reference": "3601193",
+      "product_code": "3601193",
+      "metal": "stainless steel and blue ceramic",
+      "case_size_mm": 42.3,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-3601193.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601210",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601210",
+      "product_code": "3601210",
+      "metal": "pale gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601210.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601211",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601211",
+      "product_code": "3601211",
+      "metal": "rose gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601211.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601216",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD TR90 Chronograph",
+      "reference": "3601216",
+      "product_code": "3601216",
+      "metal": "black TR90 composite material",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-tr90-chronograph-3601216.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601217",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601217",
+      "product_code": "3601217",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601217.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601218",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601218",
+      "product_code": "3601218",
+      "metal": "pale gold ionic plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601218.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601221",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3601221",
+      "product_code": "3601221",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3601221.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601223",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3601223",
+      "product_code": "3601223",
+      "metal": "ionic light gold plated steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3601223.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601224",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3601224",
+      "product_code": "3601224",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3601224.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601225",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601225",
+      "product_code": "3601225",
+      "metal": "light gold ionic plated stainless steel and crystals",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601225.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601226",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601226",
+      "product_code": "3601226",
+      "metal": "coffee ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601226.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601238",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601238",
+      "product_code": "3601238",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601238.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601240",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601240",
+      "product_code": "3601240",
+      "metal": "stainless steel and blue ceramic",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601240.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601246",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD",
+      "reference": "3601246",
+      "product_code": "3601246",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-3601246.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601247",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion",
+      "reference": "3601247",
+      "product_code": "3601247",
+      "metal": "ionic light gold plated steel",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-3601247.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601261",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601261",
+      "product_code": "3601261",
+      "metal": "light rose gold ionic plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601261.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601262",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601262",
+      "product_code": "3601262",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601262.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601265",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0 Chronograph",
+      "reference": "3601265",
+      "product_code": "3601265",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-chronograph-3601265.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601266",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601266",
+      "product_code": "3601266",
+      "metal": "light rose gold ionic plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601266.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601269",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle",
+      "reference": "3601269",
+      "product_code": "3601269",
+      "metal": "stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-3601269.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601277",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601277",
+      "product_code": "3601277",
+      "metal": "stainless steel with crystals",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601277.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601283",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601283",
+      "product_code": "3601283",
+      "metal": "stainless steel and light rose gold ionic plated stainless s",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601283.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601284",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601284",
+      "product_code": "3601284",
+      "metal": "black ionic plated stainless steel and black ceramic",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601284.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601290",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest Mini",
+      "reference": "3601290",
+      "product_code": "3601290",
+      "metal": "stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-mini-3601290.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601291",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest Mini",
+      "reference": "3601291",
+      "product_code": "3601291",
+      "metal": "two-tone stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-mini-3601291.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601293",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest Mini",
+      "reference": "3601293",
+      "product_code": "3601293",
+      "metal": "light rose gold ionic plated stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-mini-3601293.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601294",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest Mini",
+      "reference": "3601294",
+      "product_code": "3601294",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 28,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-mini-3601294.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601296",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion",
+      "reference": "3601296",
+      "product_code": "3601296",
+      "metal": "light rose gold ionic plated stainless steel and green ceram",
+      "case_size_mm": 42.3,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-3601296.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601299",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0 Chronograph",
+      "reference": "3601299",
+      "product_code": "3601299",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-chronograph-3601299.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601300",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601300",
+      "product_code": "3601300",
+      "metal": "stainless steel with crystals",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601300.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601301",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601301",
+      "product_code": "3601301",
+      "metal": "light gold ionic plated stainless steel and crystals",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601301.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601304",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest Chronograph",
+      "reference": "3601304",
+      "product_code": "3601304",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-chronograph-3601304.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601307",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601307",
+      "product_code": "3601307",
+      "metal": "light yellow gold ionic plated stainless steel and black cer",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601307.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601325",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0 Mini",
+      "reference": "3601325",
+      "product_code": "3601325",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-mini-3601325.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601328",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0 Mini",
+      "reference": "3601328",
+      "product_code": "3601328",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-mini-3601328.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601331",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601331",
+      "product_code": "3601331",
+      "metal": "stainless steel and blue ceramic",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601331.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601332",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601332",
+      "product_code": "3601332",
+      "metal": "light rose gold ionic plated stainless steel and cherry cera",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601332.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601333",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601333",
+      "product_code": "3601333",
+      "metal": "light rose gold ionic plated stainless steel and green ceram",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601333.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601381",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0 Mini",
+      "reference": "3601381",
+      "product_code": "3601381",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-mini-3601381.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601382",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601382",
+      "product_code": "3601382",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601382.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601386",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3601386",
+      "product_code": "3601386",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3601386.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601387",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3601387",
+      "product_code": "3601387",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3601387.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601388",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601388",
+      "product_code": "3601388",
+      "metal": "gunmetal ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601388.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601389",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601389",
+      "product_code": "3601389",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601389.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601390",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601390",
+      "product_code": "3601390",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601390.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601391",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601391",
+      "product_code": "3601391",
+      "metal": "grey ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601391.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601392",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601392",
+      "product_code": "3601392",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601392.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601393",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S Chronograph",
+      "reference": "3601393",
+      "product_code": "3601393",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-chronograph-3601393.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601394",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S Chronograph",
+      "reference": "3601394",
+      "product_code": "3601394",
+      "metal": "stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-chronograph-3601394.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601395",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S Chronograph",
+      "reference": "3601395",
+      "product_code": "3601395",
+      "metal": "stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-chronograph-3601395.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601396",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S Chronograph",
+      "reference": "3601396",
+      "product_code": "3601396",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-chronograph-3601396.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601397",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S Chronograph",
+      "reference": "3601397",
+      "product_code": "3601397",
+      "metal": "military grey ionic plated stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-chronograph-3601397.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601398",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601398",
+      "product_code": "3601398",
+      "metal": "stainless steel and green ceramic",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601398.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601399",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601399",
+      "product_code": "3601399",
+      "metal": "black ionic plated stainless steel and black ceramic",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601399.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601400",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Fusion Chronograph",
+      "reference": "3601400",
+      "product_code": "3601400",
+      "metal": "light yellow gold ionic plated stainless steel and black cer",
+      "case_size_mm": 44.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-fusion-chronograph-3601400.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601401",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle Mini",
+      "reference": "3601401",
+      "product_code": "3601401",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-mini-3601401.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601402",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle Mini",
+      "reference": "3601402",
+      "product_code": "3601402",
+      "metal": "stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-mini-3601402.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601405",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601405",
+      "product_code": "3601405",
+      "metal": "stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601405.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601411",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601411",
+      "product_code": "3601411",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 34,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601411.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601416",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD TR90",
+      "reference": "3601416",
+      "product_code": "3601416",
+      "metal": "black TR90 composite material",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-tr90-3601416.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601417",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD TR90",
+      "reference": "3601417",
+      "product_code": "3601417",
+      "metal": "white TR90 composite material",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-tr90-3601417.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601420",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD TR90 Chronograph",
+      "reference": "3601420",
+      "product_code": "3601420",
+      "metal": "black TR90 composite material",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-tr90-chronograph-3601420.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601421",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD TR90 Chronograph",
+      "reference": "3601421",
+      "product_code": "3601421",
+      "metal": "black TR90 composite material",
+      "case_size_mm": 43.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-tr90-chronograph-3601421.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601422",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0",
+      "reference": "3601422",
+      "product_code": "3601422",
+      "metal": "grey ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-3601422.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601426",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle Mini",
+      "reference": "3601426",
+      "product_code": "3601426",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-mini-3601426.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601427",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Bangle Mini",
+      "reference": "3601427",
+      "product_code": "3601427",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-bangle-mini-3601427.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601428",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Nuvo",
+      "reference": "3601428",
+      "product_code": "3601428",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-nuvo-3601428.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601432",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Evolution 2.0 Mini",
+      "reference": "3601432",
+      "product_code": "3601432",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-evolution-2.0-mini-3601432.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601433",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Nuvo",
+      "reference": "3601433",
+      "product_code": "3601433",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-nuvo-3601433.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601434",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Nuvo",
+      "reference": "3601434",
+      "product_code": "3601434",
+      "metal": "stainless steel and pale gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-nuvo-3601434.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601435",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Quest",
+      "reference": "3601435",
+      "product_code": "3601435",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-quest-3601435.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601439",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso",
+      "reference": "3601439",
+      "product_code": "3601439",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-3601439.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601443",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso",
+      "reference": "3601443",
+      "product_code": "3601443",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-3601443.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601444",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S Chronograph",
+      "reference": "3601444",
+      "product_code": "3601444",
+      "metal": "dark blue ionic plated stainless steel",
+      "case_size_mm": 44,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-chronograph-3601444.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601454",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601454",
+      "product_code": "3601454",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601454.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3601479",
+      "maker": "Movado",
+      "collection": "BOLD",
+      "model": "BOLD Verso S",
+      "reference": "3601479",
+      "product_code": "3601479",
+      "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/bold-verso-s-3601479.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640106",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640106",
+      "product_code": "3640106",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640106.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640107",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640107",
+      "product_code": "3640107",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640107.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640112",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640112",
+      "product_code": "3640112",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640112.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640113",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640113",
+      "product_code": "3640113",
+      "metal": "pale gold ionic-plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640113.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640116",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640116",
+      "product_code": "3640116",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640116.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640121",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640121",
+      "product_code": "3640121",
+      "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640121.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640132",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640132",
+      "product_code": "3640132",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640132.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640140",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640140",
+      "product_code": "3640140",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640140.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640142",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640142",
+      "product_code": "3640142",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640142.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640143",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640143",
+      "product_code": "3640143",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640143.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640145",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640145",
+      "product_code": "3640145",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640145.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640153",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640153",
+      "product_code": "3640153",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640153.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640154",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640154",
+      "product_code": "3640154",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640154.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640155",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640155",
+      "product_code": "3640155",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640155.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640160",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640160",
+      "product_code": "3640160",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640160.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640163",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face Chronograph",
+      "reference": "3640163",
+      "product_code": "3640163",
+      "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-chronograph-3640163.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640165",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640165",
+      "product_code": "3640165",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640165.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640166",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640166",
+      "product_code": "3640166",
+      "metal": "ice blue ion-plated stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640166.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640167",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640167",
+      "product_code": "3640167",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640167.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640168",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640168",
+      "product_code": "3640168",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640168.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640179",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640179",
+      "product_code": "3640179",
+      "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640179.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640182",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640182",
+      "product_code": "3640182",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640182.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640183",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640183",
+      "product_code": "3640183",
+      "metal": "stainless steel",
+      "case_size_mm": 41,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640183.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640189",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face Chronograph",
+      "reference": "3640189",
+      "product_code": "3640189",
+      "metal": "stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-chronograph-3640189.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640190",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face Chronograph",
+      "reference": "3640190",
+      "product_code": "3640190",
+      "metal": "stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-chronograph-3640190.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640191",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face Chronograph",
+      "reference": "3640191",
+      "product_code": "3640191",
+      "metal": "beige gold ion-plated stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-chronograph-3640191.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640193",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face Chronograph",
+      "reference": "3640193",
+      "product_code": "3640193",
+      "metal": "stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-chronograph-3640193.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640194",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face Chronograph",
+      "reference": "3640194",
+      "product_code": "3640194",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-chronograph-3640194.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640195",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640195",
+      "product_code": "3640195",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640195.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640197",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640197",
+      "product_code": "3640197",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640197.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640198",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640198",
+      "product_code": "3640198",
+      "metal": "stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640198.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640200",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640200",
+      "product_code": "3640200",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640200.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640206",
+      "maker": "Movado",
+      "collection": "Baby Face",
+      "model": "Baby Face",
+      "reference": "3640206",
+      "product_code": "3640206",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/baby-face-3640206.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640208",
+      "maker": "Movado",
+      "collection": "Baby Face",
+      "model": "Baby Face",
+      "reference": "3640208",
+      "product_code": "3640208",
+      "metal": "stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/baby-face-3640208.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640209",
+      "maker": "Movado",
+      "collection": "Baby Face",
+      "model": "Baby Face",
+      "reference": "3640209",
+      "product_code": "3640209",
+      "metal": "stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/baby-face-3640209.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640210",
+      "maker": "Movado",
+      "collection": "Baby Face",
+      "model": "Baby Face",
+      "reference": "3640210",
+      "product_code": "3640210",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/baby-face-3640210.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640211",
+      "maker": "Movado",
+      "collection": "Baby Face",
+      "model": "Baby Face",
+      "reference": "3640211",
+      "product_code": "3640211",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/baby-face-3640211.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640212",
+      "maker": "Movado",
+      "collection": "Baby Face",
+      "model": "Baby Face",
+      "reference": "3640212",
+      "product_code": "3640212",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 22.5,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/baby-face-3640212.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3640213",
+      "maker": "Movado",
+      "collection": "Face",
+      "model": "Face",
+      "reference": "3640213",
+      "product_code": "3640213",
+      "metal": "black ionic plated stainless steel",
+      "case_size_mm": 39,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/face-3640213.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650122",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650122",
+      "product_code": "3650122",
+      "metal": "yellow gold ionic-plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650122.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650124",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650124",
+      "product_code": "3650124",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650124.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650126",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650126",
+      "product_code": "3650126",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650126.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650130",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Silhouette",
+      "reference": "3650130",
+      "product_code": "3650130",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-silhouette-3650130.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650131",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Silhouette",
+      "reference": "3650131",
+      "product_code": "3650131",
+      "metal": "yellow gold ionic-plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-silhouette-3650131.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650144",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Datron",
+      "reference": "3650144",
+      "product_code": "3650144",
+      "metal": "yellow gold ionic-plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-datron-3650144.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650145",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Datron",
+      "reference": "3650145",
+      "product_code": "3650145",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-datron-3650145.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650147",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan Chronograph",
+      "reference": "3650147",
+      "product_code": "3650147",
+      "metal": "stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-chronograph-3650147.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650148",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan Chronograph",
+      "reference": "3650148",
+      "product_code": "3650148",
+      "metal": "yellow gold ionic-plated stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-chronograph-3650148.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650154",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Silhouette",
+      "reference": "3650154",
+      "product_code": "3650154",
+      "metal": "yellow gold ionic-plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-silhouette-3650154.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650159",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Super Sub Sea Chronograph",
+      "reference": "3650159",
+      "product_code": "3650159",
+      "metal": "blue ceramic dura stainless steel 904L",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-super-sub-sea-chronograph-3650159.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650160",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Super Sub Sea Chronograph",
+      "reference": "3650160",
+      "product_code": "3650160",
+      "metal": "black ceramic dura stainless steel 904L",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-super-sub-sea-chronograph-3650160.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650161",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan Chronograph",
+      "reference": "3650161",
+      "product_code": "3650161",
+      "metal": "stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-chronograph-3650161.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650165",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Super Sub Sea Chronograph",
+      "reference": "3650165",
+      "product_code": "3650165",
+      "metal": "blue ceramic dura stainless steel 904L",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-super-sub-sea-chronograph-3650165.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650167",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650167",
+      "product_code": "3650167",
+      "metal": "stainless steel and yellow gold ionic plated stainless steel",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650167.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650168",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650168",
+      "product_code": "3650168",
+      "metal": "bronze ionic plated stainless steel and charcoal aluminum",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650168.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650169",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Kingmatic",
+      "reference": "3650169",
+      "product_code": "3650169",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-kingmatic-3650169.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650170",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Kingmatic",
+      "reference": "3650170",
+      "product_code": "3650170",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-kingmatic-3650170.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650173",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Kingmatic",
+      "reference": "3650173",
+      "product_code": "3650173",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-kingmatic-3650173.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650174",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Datron",
+      "reference": "3650174",
+      "product_code": "3650174",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-datron-3650174.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650175",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Datron",
+      "reference": "3650175",
+      "product_code": "3650175",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-datron-3650175.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650187",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Silhouette",
+      "reference": "3650187",
+      "product_code": "3650187",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-silhouette-3650187.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650200",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Super Sub Sea Chronograph",
+      "reference": "3650200",
+      "product_code": "3650200",
+      "metal": "green ceramic dura stainless steel 904L",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-super-sub-sea-chronograph-3650200.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650201",
+      "maker": "Movado",
+      "collection": "Alta",
+      "model": "Alta Super Sub Sea Chronograph",
+      "reference": "3650201",
+      "product_code": "3650201",
+      "metal": "green ceramic dura stainless steel 904L",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/alta-super-sub-sea-chronograph-3650201.html",
+        "extracted_on": "2026-12-16",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650202",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650202",
+      "product_code": "3650202",
+      "metal": "stainless steel and black aluminum",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650202.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650203",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan S Chronograph",
+      "reference": "3650203",
+      "product_code": "3650203",
+      "metal": "stainless steel and black aluminum",
+      "case_size_mm": 42,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-s-chronograph-3650203.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650211",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan Chronograph",
+      "reference": "3650211",
+      "product_code": "3650211",
+      "metal": "two-tone stainless steel",
+      "case_size_mm": 43,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-chronograph-3650211.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650212",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650212",
+      "product_code": "3650212",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650212.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650213",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650213",
+      "product_code": "3650213",
+      "metal": "stainless steel and pale gold ionic plated stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650213.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650214",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650214",
+      "product_code": "3650214",
+      "metal": "stainless steel and light rose gold ionic plated stainless s",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650214.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650216",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Ondoplan",
+      "reference": "3650216",
+      "product_code": "3650216",
+      "metal": "stainless steel and pale gold ionic plated stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-ondoplan-3650216.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650217",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Ondoplan",
+      "reference": "3650217",
+      "product_code": "3650217",
+      "metal": "pale gold ionic plated stainless steel",
+      "case_size_mm": 36,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-ondoplan-3650217.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650219",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650219",
+      "product_code": "3650219",
+      "metal": "stainless steel",
+      "case_size_mm": 37,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650219.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650220",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Silhouette",
+      "reference": "3650220",
+      "product_code": "3650220",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-silhouette-3650220.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650221",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Silhouette",
+      "reference": "3650221",
+      "product_code": "3650221",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-silhouette-3650221.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650229",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650229",
+      "product_code": "3650229",
+      "metal": "stainless steel and light gold ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650229.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650230",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650230",
+      "product_code": "3650230",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650230.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650231",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650231",
+      "product_code": "3650231",
+      "metal": "stainless steel",
+      "case_size_mm": 27,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650231.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650234",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650234",
+      "product_code": "3650234",
+      "metal": "stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650234.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650237",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Kingmatic",
+      "reference": "3650237",
+      "product_code": "3650237",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-kingmatic-3650237.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650238",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650238",
+      "product_code": "3650238",
+      "metal": "stainless steel and pale gold ionic plated stainless steel",
+      "case_size_mm": 27,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650238.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650239",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650239",
+      "product_code": "3650239",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "case_size_mm": 27,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650239.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650241",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Calendoplan",
+      "reference": "3650241",
+      "product_code": "3650241",
+      "metal": "light gold ionic plated stainless steel",
+      "case_size_mm": 40,
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-calendoplan-3650241.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650246",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650246",
+      "product_code": "3650246",
+      "metal": "two-tone stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650246.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650247",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650247",
+      "product_code": "3650247",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650247.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650248",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650248",
+      "product_code": "3650248",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650248.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650249",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650249",
+      "product_code": "3650249",
+      "metal": "two-tone stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650249.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650250",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650250",
+      "product_code": "3650250",
+      "metal": "light yellow gold ionic plated stainless steel with lab grow",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650250.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650251",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650251",
+      "product_code": "3650251",
+      "metal": "stainless steel with lab grown diamonds",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650251.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650253",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650253",
+      "product_code": "3650253",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650253.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650254",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650254",
+      "product_code": "3650254",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650254.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650255",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650255",
+      "product_code": "3650255",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650255.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650257",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage 1917",
+      "reference": "3650257",
+      "product_code": "3650257",
+      "metal": "stainless steel and pale gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-1917-3650257.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650264",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Tempo-Matic",
+      "reference": "3650264",
+      "product_code": "3650264",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-tempomatic-3650264.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650265",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Tempo-Matic",
+      "reference": "3650265",
+      "product_code": "3650265",
+      "metal": "light yellow gold ionic plated stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-tempomatic-3650265.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    },
+    {
+      "id": "movado-3650266",
+      "maker": "Movado",
+      "collection": "Heritage",
+      "model": "Heritage Tempo-Matic",
+      "reference": "3650266",
+      "product_code": "3650266",
+      "metal": "stainless steel",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "movado_scripted_two_read_review_2026-12-18.csv",
+        "reviewed_on": "2026-12-18"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.movado.com/us/en/shop-watches/heritage-tempomatic-3650266.html",
+        "extracted_on": "2026-12-17",
+        "checked_on": "2026-12-18",
+        "checker": "scripted two-read comparison of the official page"
+      }
+    }
+  ]
+}
