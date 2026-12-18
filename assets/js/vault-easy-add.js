@@ -6,7 +6,8 @@ import { dollarsToCents } from '../../watch-search/collection-store.js';
 
 const specsLine = record => {
   const metal = materialOf(record);
-  return [record.reference, record.case_size_mm && record.case_size_mm + ' mm',
+  return [record.reference, record.product_code !== record.reference && record.product_code,
+    record.case_size_mm && record.case_size_mm + ' mm',
     metal === 'Other' ? display(record.metal) : metal].filter(Boolean).join(' · ');
 };
 
@@ -133,7 +134,7 @@ export function easyAdd(root, panel, save, manual) {
       const record = ordered[0];
       return [
         { title: named({ ...record, reference: '' }), detail: specsLine(record), photoWatch: record, action: pick(record) },
-        ...(records.length > 1 ? [{ title: 'See all versions', photoWatch: record, action: () => {
+        ...(records.length > 1 ? [{ title: 'See all versions', photoWatch: { maker: record.maker, collection: record.collection }, action: () => {
           close();
           openFamily(ordered, data, photos);
         } }] : [])
@@ -144,7 +145,7 @@ export function easyAdd(root, panel, save, manual) {
       return [name, groups.get(name)];
     }).filter(([, records]) => records?.length) : [...groups];
     return grouped.map(([title, records]) => ({
-      title, detail: specsLine(records[0]), photoWatch: { maker: records[0].maker, collection: records[0].collection },
+      title, photoWatch: { maker: records[0].maker, collection: records[0].collection },
       action: () => { close(); openFamily(records, data, photos); }
     }));
   }
