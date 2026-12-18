@@ -64,6 +64,11 @@ def fetch(url, domains):
 
 
 def validate(entry):
+    fields = {"maker", "collection", "model", "reference", "product_code", "metal", "dial", "bezel", "bracelet"}
+    watch = entry["watch"]
+    if (set(watch) != fields or any(not isinstance(value, str) or not value.strip() for value in watch.values())
+            or watch["maker"] != entry["maker"] or any(field in entry for field in ("matches", "family", "generic_brand"))):
+        raise ValueError(f"An exact watch configuration is required for {entry['id']}")
     kind, status = entry["kind"], entry["status"]
     if kind not in KINDS or status not in {"ok", "hold"}:
         raise ValueError(f"Unknown kind or status for {entry['id']}")
@@ -123,13 +128,19 @@ def encode(image, path, size, limit, quality):
 
 def build():
     manifest = json.loads(MANIFEST.read_text())
-    result = {"format": "mrtictoctalk.watch-photos", "version": 1, "photos": {}, "matches": [],
-              "brands": {}, "takedown": json.loads(TAKEDOWN.read_text())}
+    result = {"format": "mrtictoctalk.watch-photos", "version": 2, "photos": {},
+              "takedown": json.loads(TAKEDOWN.read_text())}
+    codes = set()
+    files = set()
     for entry in manifest:
         validate(entry)
         photo_id = entry["id"]
         if not re.fullmatch(r"[a-z0-9-]+", photo_id) or photo_id in result["photos"]:
             raise ValueError(f"Invalid or duplicate photo ID: {photo_id}")
+        code = entry["watch"]["product_code"].strip().casefold()
+        if code in codes:
+            raise ValueError(f"Duplicate product code: {code}")
+        codes.add(code)
         original = source(entry)
         image = ImageOps.exif_transpose(Image.open(original))
         if "crop" in entry:
@@ -147,18 +158,16 @@ def build():
         else:
             encode(image, full, 640, 90_000, 78)
             width = height = 640
+        if full == thumb or full in files or thumb in files:
+            raise ValueError(f"Shared image file for {photo_id}")
+        files.update((full, thumb))
         encode(image, thumb, 320, 20_000, 70)
         meta = {key: entry[key] for key in ("alt", "credit", "author", "license", "license_url", "source_url",
                                            "kind", "status", "checked_on")}
         result["photos"][photo_id] = {
             "file": "/" + full.relative_to(ROOT).as_posix(), "thumb": "/" + thumb.relative_to(ROOT).as_posix(),
-            "width": width, "height": height, **meta,
+            "width": width, "height": height, **meta, "watch": entry["watch"],
         }
-        result["matches"].extend(dict(maker=entry["maker"], family=entry["family"], photo=photo_id, **match)
-                                 for match in entry.get("matches", []))
-        if entry.get("generic_brand"):
-            result["brands"][entry["maker"]] = photo_id
-
     OUTPUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     lines = ["# Watch photo credits", "", "Only active photos appear in the watch tools. "
              "Reduced copies retain the original license.", ""]

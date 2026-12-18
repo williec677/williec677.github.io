@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = '9';
+const VERSION = 11;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -41,8 +41,12 @@ async function precache() {
 self.addEventListener('install', event => event.waitUntil(precache()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const keys = await caches.keys();
-  await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== SHELL && key !== PHOTOS)
-    .map(key => caches.delete(key)));
+  const older = keys.filter(key => {
+    if (!key.startsWith(PREFIX)) return false;
+    const version = /^(?:shell|photos)-(\d+)$/.exec(key.slice(PREFIX.length));
+    return version && Number(version[1]) < VERSION;
+  });
+  await Promise.all(older.map(key => caches.delete(key)));
   await self.clients.claim();
 })()));
 self.addEventListener('message', event => {
