@@ -3,7 +3,7 @@ layout: post
 title: "Squale 2001 Burgundy Edition Launches as a 50 Piece US Exclusive 600m Diver at $1,940 USD"
 seo_title: "Squale 2001 Burgundy Edition 2001BUBE.AC Price, Specs, and Review"
 description: "Squale teams up with Exquisite Timepieces for the 2001 Burgundy Edition (ref. 2001BUBE.AC), a 50 piece US exclusive 600m dive watch with a matte cream dial, lumed burgundy sapphire bezel, and Sellita SW200-1 Élaboré movement at $1,940 USD."
-date: 2026-12-18 12:30:00 -0500
+date: 2026-12-18 12:25:00 -0500
 category_label: News
 cluster: news
 tags: [news, squale, squale 2001, squale 2001 burgundy edition, dive watches, limited edition watches, swiss dive watch, exquisite timepieces, 600m diver]
