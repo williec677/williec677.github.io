@@ -6,6 +6,7 @@ import { display, referenceKey } from '../watch-search/lookup.js';
 import { openPhotoStore, preparePhoto } from '../assets/js/vault-photos.js';
 import { openExtras } from '../assets/js/vault-wear-log.js';
 import { collectionValue, formatValue, retailPrices, retailValue } from './values.mjs';
+import { priceSearch, priceSearchUrl } from './price-search.mjs';
 import { setupInstall, setupWorker } from './install.js';
 import { setupWishlist } from './wishlist-view.js';
 import { setupBackup } from './backup.js';
@@ -228,18 +229,30 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
   return figure;
 }
 
+let nicknames = [];
+fetch('../watch-search/lookup/nicknames.json', { credentials: 'omit' })
+  .then(response => response.ok ? response.json() : [])
+  .then(data => { if (Array.isArray(data)) nicknames = data; })
+  .catch(() => { /* Nicknames only refine the price search; the reference still leads it. */ });
+
+// The price search is built from the watch on the card that was opened, using its
+// exact catalogue record (when one agrees with it) for the dial and metal.
 function shoppingLink(watch) {
   const root = make('div', undefined, 'shopping');
   const link = make('a', 'See current prices', 'secondary');
-  const keywords = [watch.brand ?? watch.maker, watch.model || watch.collection, watch.reference].filter(Boolean).join(' ');
-  link.href = 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(keywords);
+  const search = priceSearch(watch, exactRecord(watch, catalogue), nicknames);
+  link.href = priceSearchUrl(search);
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
+  const parts = [watch.brand ?? watch.maker, search.reference].map(value => String(value ?? '').trim()).filter(Boolean);
+  const detail = make('p', (search.exact ? 'Searches ' : 'No reference number saved, so this searches ') +
+    (parts.join(' ') || 'this watch') + (search.dial || search.metal ? ' (' + [search.dial, search.metal].filter(Boolean).join(', ') + ')' : ''),
+  'label shopping-query');
   const offline = make('p', 'Connect to the internet to see current prices.', 'label shopping-offline');
   link.addEventListener('click', event => {
     if (!navigator.onLine) event.preventDefault();
   });
-  root.append(link, offline);
+  root.append(link, detail, offline);
   return root;
 }
 

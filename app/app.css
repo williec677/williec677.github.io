@@ -451,6 +451,8 @@ select {
 .facts dt { color: var(--muted); font-size: .89rem; }
 .facts dd { margin: 0; text-align: right; white-space: pre-wrap; }
 .shopping { margin-top: 10px; }
+.shopping-query { margin: 6px 0 0; font-size: .78rem; overflow-wrap: anywhere; }
+.wanted-card .shopping-query { display: none; }
 .shopping-offline, .is-offline .shopping a { display: none; }
 .is-offline .shopping-offline { display: block; }
 .sheet { margin: auto auto max(10px, env(safe-area-inset-bottom)); }
