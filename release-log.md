@@ -1982,3 +1982,13 @@ Window checked: ~2026-12-18 8:20 AM ET through ~2026-12-18 12:30 PM ET. Publishe
 | 2026-12-18 | Follow ups still open: Casio MTP-S130 US live stock availability, Squale 2001 Burgundy Edition 50 piece sell through, LAARVEE x Poggy HARE 66 piece sell through (Dec 19 10 AM ET), Farer Aqua Compressor Series IV sell through / restocks, Airain Type 20 70 ANS Dec 21 preorder sell through, M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Swiss exports December Jan 28 2027 | log | Open |
 
 Window checked: ~2026-12-18 12:30 PM ET through ~2026-12-18 6:20 PM ET. Published: chrono24-year-in-watches-2026-vacheron-constantin-rolex-dress-watches-news, citizen-eco-drive-one-aq5025-04n-casio-mtp-s130-solar-watches-news (6:20 PM ET).
+
+## Check run 2026-12-19 ~8:20 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-19 | CHECK RUN: Dec 19 8:20 AM ET news run. Window ~Dec 18 6:20 PM ET to ~Dec 19 8:20 AM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, Revolution, Deployant, Time+Tide, Quill & Pad, It's About Time, G-Central RSS (WatchPro, Gear Patrol, WatchTime, r/Watches 403); X search & X News; web search | 0 posts |
+| 2026-12-19 | aBlogtoWatch ATOWAK Cosmofleet Ascent review (already covered Nov 20); aBlogtoWatch Brellum Pilot 39 Power Reserve Black DLC Chronometer hands on (46 pcs, CHF 3,390 on brellum.swiss, launched Nov 23 per MR STATELESS); Fratello Stolen Rolex NZ$90,000 Day-Date feature (Aug 26 2026 1News story) & Swiss watchmaking essay; Revolution Marc Michel-Amadry Girard-Perregaux interview; Time+Tide Chanel J12 Bleu / Monsieur hands on; Monochrome Maserati car feature; It's About Time weekend spy essay | RSS, brellum.swiss, MR STATELESS, 1News | Skipped: already covered / month old hands on / Aug 2026 recap / features & essays |
+| 2026-12-19 | Follow ups still open: LAARVEE x Poggy HARE 66 piece launch & sell through (Dec 19 10:00 AM ET), Casio MTP-S130 US live stock availability, Squale 2001 Burgundy Edition 50 piece sell through, Farer Aqua Compressor Series IV sell through / restocks, Airain Type 20 70 ANS Dec 21 preorder sell through, M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Swiss exports December Jan 28 2027 | log | Open |
+
+Window checked: ~2026-12-18 6:20 PM ET through ~2026-12-19 8:20 AM ET. Nothing published.
