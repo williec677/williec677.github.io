@@ -2004,3 +2004,12 @@ Window checked: ~2026-12-18 6:20 PM ET through ~2026-12-19 8:20 AM ET. Nothing p
 
 Window checked: ~2026-12-19 8:20 AM ET through ~2026-12-19 12:15 PM ET. Nothing published.
 
+## Check run 2026-12-19 ~6:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-19 | CHECK RUN: Dec 19 6:25 PM ET news run. Window ~Dec 19 12:15 PM ET to ~Dec 19 6:25 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, Revolution, Deployant, Time+Tide, Quill & Pad, G-Central, It's About Time, Teddy Baldassarre RSS (WatchPro & r/Watches 403); X search & X News; web search; laarvee.com | 0 posts |
+| 2026-12-19 | aBlogtoWatch Lorige BL-Evolution JOTA #109 (already covered Dec 16; article lists price at 27,125 CHF ex VAT, closing Lorige price follow up) & Weekly Podcast #252; Hodinkee Year in Review #24 (WatchCharts podcast); It's About Time Pulsar P2 Bond & Swiss Army Knife weekend features; Montre24 Wayforth Odyssey GMT Aventurine recap (launched Dec 11); Passion Horlogère Blancpain Ladybird Colors Zodiaque & Arnold & Son Time Pyramid Agate recaps (Nov releases) | RSS, aBlogtoWatch, web search | Skipped: already covered / podcasts / year in review / weekend features / older releases |
+| 2026-12-19 | Follow ups still open: LAARVEE x Poggy HARE 66 piece sell through (Japan online Dec 20), Casio MTP-S130 US live stock availability, Squale 2001 Burgundy Edition 50 piece sell through, Farer Aqua Compressor Series IV sell through / restocks, Airain Type 20 70 ANS Dec 21 preorder sell through, M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Swiss exports December Jan 28 2027 | log | Open |
+
+Window checked: ~2026-12-19 12:15 PM ET through ~2026-12-19 6:25 PM ET. Nothing published.
