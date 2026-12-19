@@ -1992,3 +1992,15 @@ Window checked: ~2026-12-18 12:30 PM ET through ~2026-12-18 6:20 PM ET. Publishe
 | 2026-12-19 | Follow ups still open: LAARVEE x Poggy HARE 66 piece launch & sell through (Dec 19 10:00 AM ET), Casio MTP-S130 US live stock availability, Squale 2001 Burgundy Edition 50 piece sell through, Farer Aqua Compressor Series IV sell through / restocks, Airain Type 20 70 ANS Dec 21 preorder sell through, M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Swiss exports December Jan 28 2027 | log | Open |
 
 Window checked: ~2026-12-18 6:20 PM ET through ~2026-12-19 8:20 AM ET. Nothing published.
+
+## Check run 2026-12-19 ~12:15 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-19 | CHECK RUN: Dec 19 12:15 PM ET news run. Window ~Dec 19 8:20 AM ET to ~Dec 19 12:15 PM ET. | Hodinkee, Monochrome, Fratello, W&W, aBlogtoWatch, SJX, Revolution, Deployant, Time+Tide, Quill & Pad, G-Central RSS (WatchPro, Gear Patrol, Oracle Time, r/Watches 403/404); X search & X News; web search; laarvee.com | 0 posts |
+| 2026-12-19 | Deployant Richard Mille RM 63-01 Dizzy Hands Carbon TPT B.4 (covered Dec 10); Hodinkee Year in Review #25 Audrain Concours; Monochrome ABCs of Time Regulator Watches explainer; W&W Watches, Stories, & Gear weekend roundup | RSS | Skipped: already covered / year in review / evergreen explainer / weekend gear roundup |
+| 2026-12-19 | LAARVEE x Poggy follow up check (Dec 19 10:00 AM ET launch): laarvee.com shows KE ($539) sold out ("Laarvee out") and HARE 66 piece LE (STEAK106-PGYH, $699) still listed as of ~12:15 PM ET (Japan online release Dec 20) | laarvee.com | Noted (already covered Dec 18); follow up stays for HARE sell through |
+| 2026-12-19 | Follow ups still open: LAARVEE x Poggy HARE 66 piece sell through (KE sold out, HARE $699 still up at 12:15 PM ET), Casio MTP-S130 US live stock availability, Squale 2001 Burgundy Edition 50 piece sell through, Farer Aqua Compressor Series IV sell through / restocks, Airain Type 20 70 ANS Dec 21 preorder sell through, M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Lorige price, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Swiss exports December Jan 28 2027 | log | Open |
+
+Window checked: ~2026-12-19 8:20 AM ET through ~2026-12-19 12:15 PM ET. Nothing published.
+
