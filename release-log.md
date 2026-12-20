@@ -2009,3 +2009,13 @@ Window checked: ~2026-12-18 6:20 PM ET through ~2026-12-19 8:20 AM ET. Nothing p
 | 2026-12-20 | Follow ups still open: Rolex data breach (total affected count, attacker/ransom details, any US/AD impact), LAARVEE x Poggy HARE 66 piece sell through, Casio EDIFICE ECB-2300HTR US live stock (Jan 2027), Noah x Timex Round Four preorder close date, Casio MTP-S130 US live stock availability, Squale 2001 Burgundy Edition 50 piece sell through, Farer Aqua Compressor Series IV sell through / restocks, Airain Type 20 70 ANS Dec 21 preorder sell through, M.A.D.3 next raffle date, Citizen AQ4100-65F US price, Longines Goat US price, Paulin sell through, Kiwame Yane Feb 2027 window, Seiko HHM001J any non Japan sale, Romain Gauthier US price, Milan building deal / Rolex statement, Brügg use, Arken sell out, Norest funding, Swiss exports December Jan 28 2027 | log | Open |
 
 Window checked: ~2026-12-20 8:25 AM ET through ~2026-12-20 12:15 PM ET. Published: rolex-data-breach-cyberattack-customer-warning-news (12:15 PM ET).
+
+## Check run 2026-12-20 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-20 | CHECK RUN: ~6:20 PM ET. Window ~2026-12-20 12:15 PM ET through ~6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, WatchPro (403 direct, web search), Worn & Wound, Revolution, aBlogtoWatch, Time+Tide, r/Watches (403 direct, web search), X, YouTube. | RSS, web search, X | 0 posts |
+| 2026-12-20 | Hodinkee Year in Review #22 (Francois Junod automata workshop, 1:00 PM ET); ongoing X discussion of Rolex data breach (no new confirmed affected count, attacker details, or US/AD disclosure beyond 12:15 PM post); Montre24 Dec 20 listing for Noah x Timex Moon Phase (already covered) and minor AliExpress homage Hruodland F038 | RSS, web search, X | Skipped: recap / already covered / no material update / minor homage |
+
+Window checked: ~2026-12-20 12:15 PM ET through ~2026-12-20 6:20 PM ET. Published: none (quiet Sunday afternoon).
+
