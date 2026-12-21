@@ -8,7 +8,7 @@
     const rows = JSON.parse(document.querySelector('#tier-data').textContent);
     const selector = document.querySelector('#tier-watch');
     for (const [id,row] of new Map(rows.map(r=>[r.id,r]))) {
-      selector.add(new Option((row.brand+' · '+row.product_code+' · '+row.dial).replace(/[-–—]/g,' '),id));
+      selector.add(new Option((row.brand+' · '+row.product_code+' · '+row.dial).replace(/[–—]/g,' '),id));
     }
     function render() {
       document.querySelector('#tier-results').innerHTML = pricePanel({groups:rows.filter(r=>r.id===selector.value)});
