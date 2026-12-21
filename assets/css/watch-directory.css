@@ -34,3 +34,19 @@
 .watch-browse-page .directory-row { display: flex; align-items: center; gap: .7rem; }
 .watch-browse-page .directory-row img { flex: 0 0 64px; }
 .watch-browse-page .watch-tile img { margin-block-end: .2rem; }
+
+.directory-spec .market-prices {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: .75rem;
+  background: #f6f1e8;
+  color: #171c20;
+  overflow-wrap: anywhere;
+}
+.market-prices h4 { margin: 0; font-size: 1.1rem; }
+.market-prices dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: .65rem 0; }
+.market-prices dl > div { padding: .5rem 0; border: 0; border-top: 1px solid #c5ad84; }
+.market-prices dt, .market-prices time { font-size: .87rem; font-weight: 500; color: #51493b; }
+.market-prices dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.market-prices summary { cursor: pointer; padding-block: .6rem; }
+.market-prices a { color: #52401d; text-decoration: underline; text-underline-offset: 3px; }

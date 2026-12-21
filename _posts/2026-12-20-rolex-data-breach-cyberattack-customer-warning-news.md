@@ -93,4 +93,4 @@ And if you are buying a watch on the secondary market instead of waiting on a de
 
 Did you get a warning email from Rolex this weekend, or does a breach like this change how you share your info at watch events? Drop your take in the comments.
 
-[YouTube @MrTicTocTalk](https://www.youtube.com/@MrTicTocTalk) · [Instagram @mrtictoctalk](https://www.instagram.com/mrtictoctalk) · [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk) · [X @MrTicTocTalk](https://x.com/MrTicTocTalk) · [Facebook Mr. Tictoctalk](https://www.facebook.com/profile.php?id=61583792139178)
+[YouTube @MrTicTocTalk](https://www.youtube.com/@MrTicTocTalk) · [Instagram @mrtictoctalk](https://www.instagram.com/mrtictoctalk) · [TikTok @mr.tictoctalk](https://www.tiktok.com/@mr.tictoctalk) · [X @MrTicTocTalk](https://x.com/MrTicTocTalk) · [Facebook MrTicTocTalk](https://www.facebook.com/profile.php?id=61583792139178)

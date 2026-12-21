@@ -108,6 +108,29 @@ def discovery(browser, origin, output):
         page.reload()
         expect(page.locator('#collection-progress progress')).to_have_attribute('value', '1')
 
+        # Two variants share a reference. Only the priced variant should affect value.
+        tab(page, 'Add')
+        filters.get_by_label('Brand', exact=True).select_option('Rolex')
+        page.locator('#query').fill('126710BLNR')
+        unpriced = page.locator('#results li').filter(has_text='M126710BLNR · 0002')
+        priced = page.locator('#results li').filter(has_text='M126710BLNR · 0003')
+        expect(priced).to_contain_text('$11,800')
+        expect(unpriced).not_to_contain_text('$11,800')
+        expect(page.locator('#results')).not_to_contain_text(re.compile(r'[-–—]'))
+        unpriced.locator('.quick-add').tap()
+        expect(unpriced.locator('.quick-add')).to_have_text('✓')
+        expect(priced.locator('.quick-add')).to_have_text('Add')
+        expect(page.locator('#total')).to_have_text('No value yet')
+        priced.locator('.quick-add').tap()
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '2')
+        expect(page.locator('#total')).to_have_text('$11,800')
+        phase.check_layout(page, WIDTH, HEIGHT)
+        capture(page, output, 's25-variants')
+        page.locator('#snackbars').get_by_role('button', name='Undo').tap()
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '1')
+        expect(priced.locator('.quick-add')).to_have_text('Add')
+        expect(page.locator('#total')).to_have_text('No value yet')
+
 
 def phone_layout(browser, origin, output):
     with phone(browser, origin) as context:
@@ -358,7 +381,7 @@ def ownership_and_offline_management(browser, origin, _):
         form.get_by_label('Purchase price (USD, optional)').fill('$9,500')
         page.get_by_role('button', name='Add to My Collection').click()
         expect(page.locator('#total')).to_have_text('$9,500')
-        add_owned(page, '124060')
+        add_owned(page, REF)
         expect(page.locator('#missing')).to_have_text('1 watch has no value yet. Add estimates')
         page.reload()
         expect(page.locator('#total')).to_have_text('$9,500')
@@ -432,7 +455,7 @@ def offline_owned_edit_delete(browser, origin, _):
         page.get_by_label('Purchase date', exact=True).fill('2025-02-03')
         page.locator('#value-form button[type=submit]').click()
         expect(page.locator('#value-dialog')).to_be_hidden()
-        expect(page.locator('#total')).to_have_text('$675')
+        expect(page.locator('#total')).to_have_text('No value yet')
         page.evaluate("""async () => {
             const { openCollection } = await import('/watch-search/collection-store.js');
             const { openExtras } = await import('/assets/js/vault-wear-log.js');
@@ -480,10 +503,10 @@ def offline_owned_edit_delete(browser, origin, _):
         editor.get_by_role('button', name='Delete watch', exact=True).click()
         editor.get_by_role('button', name='Delete from collection').click()
         expect(editor).to_be_hidden()
-        expect(page.locator('#total')).to_have_text('No value')
+        expect(page.locator('#total')).to_have_text('No value yet')
         page.reload()
         expect(page.locator('#watches li')).to_have_count(0)
-        expect(page.locator('#total')).to_have_text('No value')
+        expect(page.locator('#total')).to_have_text('No value yet')
         tab(page, 'More')
         after = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
         assert after['watches'] == [] and 'vault_extras' not in after
