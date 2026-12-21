@@ -78,6 +78,11 @@
   <main id="main" class="wrap">
     {% if browse_search %}{{ site_chrome[3] }}{% endif %}
     {{ content }}
+    {% assign tool_root = page.url | split: '/' | slice: 1 | first %}
+    {% assign tool_pages = 'watches strap-finder market-intelligence collector-vault fake-rolex-tells' | split: ' ' %}
+    {% if tool_pages contains tool_root %}
+      {% include tool-links.html %}
+    {% endif %}
   </main>
   {{ site_chrome[2] }}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
@@ -90,6 +95,9 @@
     {% else %}
       <script type="module" src="{{ '/assets/js/market-explorer.js' | relative_url }}"></script>
     {% endif %}
+  {% endif %}
+  {% if page.url == "/watches/" or page.url == "/market-intelligence/" or tool_root == "strap-finder" %}
+    <script src="/assets/js/tool-copy.js" defer></script>
   {% endif %}
 </body>
 </html>

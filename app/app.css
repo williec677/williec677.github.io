@@ -574,3 +574,19 @@ select {
   #facets:not(:has(.chosen)) { grid-template-columns: 1fr 1fr .9fr 1.24fr; }
   #facets select { font-size: .88rem; padding-inline: 6px; }
 }
+
+.tool-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0; }
+.tool-links a { display: flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border: 1px solid currentColor; border-radius: .6rem; overflow-wrap: anywhere; font-size: .9rem; }
+@media (max-width: 480px) {
+  .tool-links a { flex: 1 1 9rem; justify-content: center; text-align: center; }
+}
+@media print { .tool-links { display: none; } }
+
+#comparison { width: min(760px, calc(100% - 16px)); padding: 12px; }
+#comparison .section-heading { position: sticky; top: -12px; background: var(--surface); padding-block: 8px; }
+.compare-row { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 6px; padding: 10px 0; font-size: clamp(.78rem, 3vw, 1rem); }
+.compare-row strong { grid-column: 1 / -1; color: var(--gold); }
+.compare-row span { grid-row: 2; }
+.compare-row + .compare-row, #brand-values section { border-top: 1px solid var(--border); }
+#brand-values section { padding-block: 10px; }
+#brand-values strong { color: var(--gold); }

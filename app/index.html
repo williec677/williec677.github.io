@@ -52,6 +52,10 @@ sitemap: false
       </div>
       <p id="paid-summary" class="paid-summary"></p>
     </div>
+    <details id="breakdown" class="value-method" hidden><summary>Value by brand</summary>
+      <p>Each total includes only watches with that price. Counts show coverage. Estimates are excluded.</p>
+      <div id="brand-values"></div>
+    </details>
     <details id="value-method" class="value-method">
       <summary>How we calculate value</summary>
       <p>Your estimate comes first. For a verified match, we use the latest median sold price, then asking price, retail or official MSRP, in that order. Otherwise we use what you paid. Watches without a value stay out of the total.</p>
@@ -95,9 +99,12 @@ sitemap: false
       <button id="reset-filters" type="button">All</button>
       <button id="unvalued" type="button" aria-pressed="false">No value yet</button>
       <button id="select-watches" type="button" aria-pressed="false">Select</button>
+      <button id="start-compare" type="button">Compare</button>
     </div>
     <div id="selection-actions" class="actions" hidden>
       <span id="selected-count"></span>
+      <button id="compare" type="button" class="secondary" disabled>Compare</button>
+      <small id="compare-help">Select 2 or 3 different catalogue variants.</small>
       <button id="move-selected" type="button" class="secondary">Move</button>
       <button id="delete-selected" type="button" class="danger">Delete</button>
     </div>
@@ -199,6 +206,7 @@ sitemap: false
       <button type="button" id="clear-history" class="secondary">Clear value history</button>
     </div>
     <div class="surface"><h2>About and privacy</h2><p>Your collection stays on this device.</p><a href="/privacy/">Privacy policy</a></div>
+    {% include tool-links.html %}
   </section>
 
   <section id="pushed" aria-labelledby="pushed-title" hidden>
@@ -238,6 +246,10 @@ sitemap: false
   </div>
 </nav>
 
+<dialog id="comparison" aria-labelledby="compare-title">
+  <div class="section-heading"><h2 id="compare-title">Watch Compare</h2><button type="button" class="secondary" id="close-compare">Close</button></div>
+  <div id="variants"></div>
+</dialog>
 <dialog id="value-dialog" aria-labelledby="value-title">
   <h2 id="value-title">Edit watch</h2>
   <p id="value-watch"></p>

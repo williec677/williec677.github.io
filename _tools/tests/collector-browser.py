@@ -235,7 +235,7 @@ def check_market(browser, build):
     expect(page.locator('[data-record-id="retail-grand-seiko-sbga211"] .market-price strong')).to_have_text('MSRP $6,900 USD')
     reset.click()
     history = page.locator('#market-history')
-    for ref, expected_label in [('F-91W-1', 'Listed US price'), ('SBGA211', 'Historical official MSRP')]:
+    for ref, expected_label in [('F 91W 1', 'Listed US price'), ('SBGA211', 'Historical official MSRP')]:
         option = history.locator('option').filter(has_text=ref)
         history.locator('select').select_option(option.get_attribute('value'))
         expect(history.locator('td').filter(has_text=re.compile('^' + expected_label + '$'))).to_be_visible()

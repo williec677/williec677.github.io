@@ -537,3 +537,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (max-width:42rem){
   .latest-video-card{grid-template-columns:1fr}
 }
+
+.tool-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0; }
+.tool-links a { display: flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border: 1px solid currentColor; border-radius: .6rem; overflow-wrap: anywhere; font-size: .9rem; }
+@media (max-width: 480px) {
+  .tool-links a { flex: 1 1 9rem; justify-content: center; text-align: center; }
+}
+@media print { .tool-links { display: none; } }

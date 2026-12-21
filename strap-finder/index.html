@@ -210,7 +210,7 @@ What is a curved end strap?|A curved end strap is shaped to sit flush against th
       var btn=document.createElement('button');
       btn.type='button';
       btn.setAttribute('role','option');
-      btn.textContent=m.label;
+      btn.textContent=m.label.replace(/[-–—]/g,' ');
       btn.addEventListener('click',function(){
         q.value=m.label;
         suggest.hidden=true;
