@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 13;
+const VERSION = 14;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -8,7 +8,7 @@ const MAX_PHOTO_BYTES = 512 * 1024;
 const CATALOGUE = '/watch-search/data/index.json';
 const SILHOUETTE = '/assets/img/models/silhouette-sport.svg';
 const STATIC = [
-  '/app/', '/app/app.css', '/app/app.js', '/app/install.js', '/app/values.mjs', '/app/portfolio.mjs',
+  '/app/', '/app/app.css', '/app/app.js', '/app/discovery.js', '/app/install.js', '/app/values.mjs', '/app/portfolio.mjs',
   '/app/prices.mjs', '/app/price-search.mjs', '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/backup.js',
   '/app/manifest.webmanifest', '/app/maskable-512.png',
   '/assets/img/brand/logo-mark.png', '/assets/img/brand/favicon-32x32.png',
@@ -89,7 +89,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   const path = url.pathname;
-  const home = request.mode === 'navigate' && (path === '/app/' || path === '/app/index.html');
+  const home = request.mode === 'navigate' && (path === '/app' || path === '/app/' || path === '/app/index.html');
   if (request.mode === 'navigate' && !home || url.search && !home) return;
   if (home || STATIC.includes(path) || path === CATALOGUE ||
       path.startsWith('/watch-search/data/') && brandFile.test(path.slice('/watch-search/data/'.length))) {

@@ -110,16 +110,16 @@ export function splitBackup(raw) {
   return { main: JSON.stringify(rest), extras: cleanExtras(part), ...(portfolio && { portfolio }) };
 }
 
-export function openExtras(storage = globalThis.localStorage) {
+export function openExtras(storage) {
   const read = () => {
     try {
-      const raw = storage?.getItem(EXTRAS_KEY);
+      const raw = (storage ?? globalThis.localStorage).getItem(EXTRAS_KEY);
       return raw ? cleanExtras(JSON.parse(raw)) : emptyExtras();
     } catch { return emptyExtras(); }
   };
   const write = extras => {
     const clean = cleanExtras(extras);
-    try { storage.setItem(EXTRAS_KEY, JSON.stringify(clean)); } catch { throw Error(unsaved); }
+    try { (storage ?? globalThis.localStorage).setItem(EXTRAS_KEY, JSON.stringify(clean)); } catch { throw Error(unsaved); }
     return clean;
   };
   return {
@@ -144,7 +144,7 @@ export function openExtras(storage = globalThis.localStorage) {
       return write(extras);
     },
     clear() {
-      try { storage.removeItem(EXTRAS_KEY); } catch { throw Error(unsaved); }
+      try { (storage ?? globalThis.localStorage).removeItem(EXTRAS_KEY); } catch { throw Error(unsaved); }
       return emptyExtras();
     }
   };

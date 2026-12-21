@@ -124,7 +124,7 @@ def main_flow(browser, origin, width, height, output):
     expect(page.locator('#onboarding-title')).to_have_text('Track what your watches are worth')
     capture(page, output, '01-onboarding')
     page.locator('#onboarding-next').click()
-    expect(page.locator('#onboarding-title')).to_contain_text('8,600+')
+    expect(page.locator('#onboarding-title')).to_contain_text('17,500+')
     capture(page, output, '01b-onboarding-catalogue')
     page.locator('#onboarding-next').click()
     expect(page.locator('#onboarding-title')).to_contain_text('Private')
@@ -186,9 +186,9 @@ def main_flow(browser, origin, width, height, output):
     for reference in ['124060', '126710BLNR', REF]:
         row = quick_result(page, reference)
         if reference == '126710BLNR':
-            row = page.locator('#results li').filter(has_text='M126710BLNR-0002')
+            row = page.locator('#results li').filter(has_text='M126710BLNR · 0002')
             expect(row).not_to_contain_text('$11,800')
-            expect(page.locator('#results li').filter(has_text='M126710BLNR-0003')).to_contain_text('$11,800')
+            expect(page.locator('#results li').filter(has_text='M126710BLNR · 0003')).to_contain_text('$11,800')
         row.locator('.quick-add').click()
         expect(row.locator('.quick-add')).to_have_text('✓')
         expect(page.locator('#query')).to_have_value(reference)
@@ -543,6 +543,7 @@ def install_steps(browser, origin, user_agent, step, image_name, output=None):
     page = context.new_page()
     page.add_init_script("window.addEventListener('beforeinstallprompt', event => event.stopImmediatePropagation(), true)")
     goto_app(page, origin)
+    page.locator("#onboarding-skip").click()
     install = page.locator('#install-banner').get_by_role('button', name=INSTALL)
     expect(install).to_be_visible()
     install.click()

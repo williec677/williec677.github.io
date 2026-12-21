@@ -9,22 +9,24 @@ sitemap: false
     <span id="update-status" role="status"></span>
     <button id="reload" type="button" class="secondary">Reload</button>
   </div>
-  <p id="offline" class="notice" role="status" hidden>Offline. Saved watches are on this device.</p>
+  <p id="offline" class="notice" role="status" hidden>Offline · Your vault stays on this device. Unseen photos may be unavailable.</p>
   <p id="status" role="status"></p>
 
   <section id="home" aria-labelledby="home-title">
     <h1 id="home-title" class="sr-only" tabindex="-1">Home</h1>
     <div id="onboarding" class="surface onboarding" hidden>
-      <img src="/assets/img/brand/logo-mark.png" width="52" height="52" alt="">
+      <img src="/assets/img/models/silhouette-sport.svg" width="68" height="68" alt="">
       <p id="onboarding-step" class="label" aria-live="polite"></p>
       <h2 id="onboarding-title"></h2>
+      <p id="tour-copy"></p>
       <div class="actions">
-        <button type="button" id="onboarding-next" class="primary">Next</button>
+        <button type="button" id="onboarding-next" class="secondary">Next</button>
         <button type="button" id="onboarding-add" class="primary" hidden>Add my first watch</button>
         <button type="button" data-install class="secondary" hidden>Install the app</button>
         <button type="button" id="onboarding-skip" class="secondary">Skip</button>
       </div>
     </div>
+    <div id="collection-progress" hidden></div>
     <div class="value-summary">
       <div class="section-heading">
         <p class="label">Collection value</p>
@@ -110,9 +112,16 @@ sitemap: false
   <section id="add" aria-labelledby="add-title" hidden>
     <h1 id="add-title" tabindex="-1">Add a watch</h1>
     <div id="search">
-      <p id="add-destination" class="label"></p>
+      <div class="destination" role="group" aria-label="Save to">
+        <button type="button" data-save="collection" aria-pressed="true">Owned</button>
+        <button type="button" data-save="wishlist" aria-pressed="false">Wishlist</button>
+      </div>
+      <p id="add-destination" class="sr-only"></p>
       <label for="query">Search the watch catalogue</label>
       <input id="query" type="search" maxlength="180" placeholder="Brand, model, nickname or reference" autocomplete="off" enterkeyhint="search">
+      <div id="facets"></div>
+      <button type="button" id="reset-facets" class="text-button" hidden>Clear filters</button>
+      <div id="brand-progress"></div>
       <p id="search-status" role="status"></p>
       <div id="browse" hidden>
         <section id="recent-adds" class="home-group" hidden><h2>Recently added</h2><ul id="recent-watches" class="cards compact"></ul></section>

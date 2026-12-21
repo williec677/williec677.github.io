@@ -63,6 +63,75 @@ def tab(page, name):
     page.locator('nav').get_by_role('button', name=name, exact=True).click()
 
 
+def add_owned(page, reference=REF):
+    tab(page, 'Add')
+    row = phase.quick_result(page, reference)
+    row.locator('.quick-add').click()
+    expect(row.locator('.owned-badge')).to_be_visible()
+    tab(page, 'Collection')
+
+
+def edit_owned(page):
+    page.locator('#view-content').get_by_role('button', name='Edit', exact=True).click()
+
+
+def discovery(browser, origin, output):
+    with phone(browser, origin) as context:
+        page = context.new_page()
+        phase.goto_app(page, origin)
+        context.set_offline(True)
+        page.reload()
+        page.locator('#onboarding-add').tap()
+        filters = page.locator('#facets')
+        for label, value in [('Brand', 'Hamilton'), ('Metal', 'Steel'), ('Dial', 'Black'), ('Case size', '38 mm')]:
+            filters.get_by_label(label, exact=True).select_option(value)
+        row = phase.quick_result(page, REF)
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '0')
+        page.locator('[data-save=wishlist]').tap()
+        expect(page.locator('#query')).to_have_value(REF)
+        row.locator('.quick-add').tap()
+        expect(page.locator('#wanted-watches')).to_contain_text(REF)
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '0')
+        page.locator('[data-save=collection]').tap()
+        row.locator('.quick-add').tap()
+        expect(row.locator('.owned-badge')).to_be_visible()
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '1')
+        phase.check_layout(page, WIDTH, HEIGHT)
+        capture(page, output, 's25-owned')
+        row.locator('.tile-main').tap()
+        expect(page.locator('#preview-dialog progress')).to_have_attribute('value', '1')
+        page.get_by_role('button', name='Close', exact=True).tap()
+        page.locator('#reset-facets').tap()
+        expect(page.locator('#query')).to_have_value(REF)
+        page.locator('#query').fill('')
+        expect(page.locator('[data-brand=Hamilton] progress')).to_have_attribute('value', '1')
+        page.reload()
+        expect(page.locator('#collection-progress progress')).to_have_attribute('value', '1')
+
+        # Two variants share a reference. Only the priced variant should affect value.
+        tab(page, 'Add')
+        filters.get_by_label('Brand', exact=True).select_option('Rolex')
+        page.locator('#query').fill('126710BLNR')
+        unpriced = page.locator('#results li').filter(has_text='M126710BLNR · 0002')
+        priced = page.locator('#results li').filter(has_text='M126710BLNR · 0003')
+        expect(priced).to_contain_text('$11,800')
+        expect(unpriced).not_to_contain_text('$11,800')
+        expect(page.locator('#results')).not_to_contain_text(re.compile(r'[-–—]'))
+        unpriced.locator('.quick-add').tap()
+        expect(unpriced.locator('.quick-add')).to_have_text('✓')
+        expect(priced.locator('.quick-add')).to_have_text('Add')
+        expect(page.locator('#total')).to_have_text('No value yet')
+        priced.locator('.quick-add').tap()
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '2')
+        expect(page.locator('#total')).to_have_text('$11,800')
+        phase.check_layout(page, WIDTH, HEIGHT)
+        capture(page, output, 's25-variants')
+        page.locator('#snackbars').get_by_role('button', name='Undo').tap()
+        expect(page.locator('#brand-progress progress')).to_have_attribute('value', '1')
+        expect(priced.locator('.quick-add')).to_have_text('Add')
+        expect(page.locator('#total')).to_have_text('No value yet')
+
+
 def phone_layout(browser, origin, output):
     with phone(browser, origin) as context:
         page = context.new_page()
@@ -71,7 +140,7 @@ def phone_layout(browser, origin, output):
         assert page.evaluate('devicePixelRatio') == 3.5
         capture(page, output, 's25-collection')
         tab(page, 'Wishlist')
-        opener = page.get_by_role('button', name='Add to Wishlist')
+        opener = page.locator('#manual-wanted')
         assert opener.evaluate("node => getComputedStyle(node).webkitTapHighlightColor") == 'rgba(0, 0, 0, 0)'
         opener.tap()
         editor = page.get_by_role('dialog', name='Add to Wishlist')
@@ -135,7 +204,10 @@ def pwa(browser, origin, output):
             assert (int.from_bytes(data_png[16:20]), int.from_bytes(data_png[20:24])) == (width, height)
         assert {icon['purpose'] for icon in data['icons']} == {'any', 'maskable'}
         tab(page, 'More')
-        expect(page.locator('#install-more')).to_contain_text('Open the browser menu')
+        install = page.locator('#install-more').get_by_role('button', name='Install app')
+        install.click()
+        expect(page.locator('#install-steps')).to_contain_text('menu')
+        page.locator('#close-install').click()
         capture(page, output, 's25-install-help')
         page.evaluate("""() => {
             window.promptCalls = 0;
@@ -143,9 +215,8 @@ def pwa(browser, origin, output):
             event.prompt = async () => { window.promptCalls++; return {outcome: 'dismissed'}; };
             dispatchEvent(event);
         }""")
-        install = page.get_by_role('button', name='Install the Vault app')
         install.click()
-        expect(page.locator('#install-more')).to_contain_text('Open the browser menu')
+        expect(install).to_be_visible()
         assert page.evaluate('promptCalls') == 1
         manifest_id = origin + '/app/'
         cdp.send('PWA.install', {'manifestId': manifest_id, 'installUrlOrBundleUrl': manifest_id})
@@ -171,8 +242,7 @@ def pwa(browser, origin, output):
         assert page.evaluate("fetch('/collector-vault/', {cache:'no-store'}).then(() => false, () => true)")
         page.reload()
         expect(page.locator('#offline')).to_be_visible()
-        phase.choose_watch(page, REF)
-        page.get_by_role('button', name='Add to My Collection').click()
+        add_owned(page, REF)
         expect(page.locator('#watches')).to_contain_text(REF)
         assert page.evaluate("navigator.serviceWorker.controller.scriptURL.endsWith('/app/sw.js')")
         assert not errors, errors
@@ -189,8 +259,8 @@ def updates(browser, origin, _):
         model.fill('Unfinished offline draft')
         tab(two, 'More')
         source = phase.StaticBuild.directory.joinpath('app/sw.js').read_text()
-        version = re.search(r"const VERSION = '([^']+)';", source)[1]
-        phase.StaticBuild.updated_worker = source.replace(f"const VERSION = '{version}';", "const VERSION = 'launch-check';").encode()
+        version = int(re.search(r"const VERSION = ([0-9]+);", source)[1])
+        phase.StaticBuild.updated_worker = source.replace(f"const VERSION = {version};", f"const VERSION = {version + 1};").encode()
         try:
             one.evaluate('navigator.serviceWorker.getRegistration().then(r => r.update())')
             with one.expect_navigation():
@@ -205,7 +275,7 @@ def updates(browser, origin, _):
             with two.expect_navigation():
                 reload.click()
             assert two.evaluate(f"""caches.keys().then(keys =>
-                keys.includes('mrtictoctalk-vault-app-shell-launch-check') &&
+                keys.includes('mrtictoctalk-vault-app-shell-{version + 1}') &&
                 !keys.includes('mrtictoctalk-vault-app-shell-{version}'))""")
         finally:
             phase.StaticBuild.updated_worker = None
@@ -220,8 +290,7 @@ def backups(browser, origin, output):
     with phone(browser, origin) as context:
         page = context.new_page()
         phase.goto_app(page, origin)
-        phase.choose_watch(page, REF)
-        page.get_by_role('button', name='Add to My Collection').click()
+        add_owned(page, REF)
         page.evaluate("""async () => {
           const { openCollection } = await import('/watch-search/collection-store.js');
           const { openExtras } = await import('/assets/js/vault-wear-log.js');
@@ -235,7 +304,7 @@ def backups(browser, origin, output):
           await openPhotoStore().set(id, await preparePhoto(blob));
         }""")
         tab(page, 'Wishlist')
-        page.get_by_role('button', name='Add to Wishlist').click()
+        page.locator('#manual-wanted').click()
         editor = page.get_by_role('dialog')
         editor.get_by_label('Model', exact=True).fill('Speedmaster')
         editor.get_by_label('Target price (USD)').fill('4000.25')
@@ -275,8 +344,9 @@ def backups(browser, origin, output):
         expect(feedback).to_contain_text('For matching IDs, the saved Wishlist entry was kept.')
         capture(page, output, 's25-backups')
         page.reload()
+        tab(page, 'Collection')
         expect(page.locator('#watches li')).to_have_count(1)
-        expect(page.get_by_alt_text('Owner photo')).to_be_visible()
+        expect(page.locator('#watches').get_by_alt_text('Owner photo')).to_be_visible()
         tab(page, 'Wishlist')
         expect(page.locator('#wanted-watches li')).to_have_count(2)
         expect(page.locator('#wanted-watches')).to_contain_text('$4,000.25')
@@ -311,14 +381,14 @@ def ownership_and_offline_management(browser, origin, _):
         form.get_by_label('Purchase price (USD, optional)').fill('$9,500')
         page.get_by_role('button', name='Add to My Collection').click()
         expect(page.locator('#total')).to_have_text('$9,500')
-        phase.choose_watch(page, '124060')
-        page.get_by_role('button', name='Add to My Collection').click()
-        expect(page.locator('#missing')).to_have_text('1 of 2 watches has no value yet')
+        add_owned(page, REF)
+        expect(page.locator('#missing')).to_have_text('1 watch has no value yet. Add estimates')
         page.reload()
         expect(page.locator('#total')).to_have_text('$9,500')
         watch = page.get_by_role('button', name=re.compile('Independent Workshop watch'))
-        expect(watch).to_contain_text('Purchase price')
+        expect(watch).to_contain_text('Paid')
         watch.click()
+        edit_owned(page)
         editor = page.get_by_role('dialog', name='Edit watch')
         expect(editor.get_by_label('Purchase price (USD)', exact=True)).to_have_value('9500')
         editor.get_by_role('button', name='Cancel', exact=True).click()
@@ -349,7 +419,7 @@ def history_navigation(browser, origin, _):
         page.go_forward()
         expect(page.get_by_role('heading', name='More', exact=True)).to_be_visible()
         page.go_back()
-        opener = page.get_by_role('button', name='Add to Wishlist')
+        opener = page.locator('#manual-wanted')
         opener.tap()
         editor = page.get_by_role('dialog')
         expect(editor).to_be_visible()
@@ -361,15 +431,17 @@ def history_navigation(browser, origin, _):
         expect(editor).to_be_hidden()
         page.wait_for_function('!history.state?.vaultDialog')
         page.go_back()
-        expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
-        phase.choose_watch(page, REF)
-        page.get_by_role('button', name='Add to My Collection').click()
+        expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
+        add_owned(page, REF)
         card = page.locator('#watches button').first
         card.tap()
+        edit_owned(page)
         expect(editor).to_be_visible()
         page.go_back()
         expect(editor).to_be_hidden()
-        expect(card).to_be_focused()
+        expect(page.locator('#view-content').get_by_role('button', name='Edit', exact=True)).to_be_focused()
+        page.go_back()
+        expect(page.locator('#collection')).to_be_visible()
         assert page.url == origin + '/app/'
 
 
@@ -377,10 +449,13 @@ def offline_owned_edit_delete(browser, origin, _):
     with phone(browser, origin) as context:
         page = context.new_page()
         phase.goto_app(page, origin)
-        phase.choose_watch(page, REF)
-        page.get_by_label('Purchase date (optional)').fill('2025-02-03')
-        page.get_by_role('button', name='Add to My Collection').click()
-        expect(page.locator('#total')).to_have_text('$675')
+        add_owned(page)
+        page.locator('#watches button').first.click()
+        edit_owned(page)
+        page.get_by_label('Purchase date', exact=True).fill('2025-02-03')
+        page.locator('#value-form button[type=submit]').click()
+        expect(page.locator('#value-dialog')).to_be_hidden()
+        expect(page.locator('#total')).to_have_text('No value yet')
         page.evaluate("""async () => {
             const { openCollection } = await import('/watch-search/collection-store.js');
             const { openExtras } = await import('/assets/js/vault-wear-log.js');
@@ -391,7 +466,9 @@ def offline_owned_edit_delete(browser, origin, _):
         context.set_offline(True)
         page.wait_for_function('!navigator.onLine')
         page.reload()
+        tab(page, 'Collection')
         page.locator('#watches button').first.click()
+        edit_owned(page)
         editor = page.get_by_role('dialog')
         fields = {'Brand': 'Independent', 'Model': 'Offline Model', 'Reference': 'OFFLINE-EDIT',
                   'Purchase price (USD)': '9500.25', 'Personal estimate (USD)': '10000.50',
@@ -403,9 +480,11 @@ def offline_owned_edit_delete(browser, origin, _):
         expect(page.locator('#total')).to_have_text('$10,000.50')
         page.reload()
         row = page.locator('#watches button').filter(has_text='Offline Model')
-        expect(row).to_contain_text('OFFLINE-EDIT')
-        expect(row).to_contain_text('Purchase price $9,500.25')
+        tab(page, 'Collection')
+        expect(row).to_contain_text('OFFLINE · EDIT')
         row.click()
+        expect(page.locator('#view-content')).to_contain_text('$9,500.25')
+        edit_owned(page)
         for label, value in fields.items():
             expect(editor.get_by_label(label, exact=True)).to_have_value(value)
         editor.get_by_role('button', name='Delete watch', exact=True).click()
@@ -420,13 +499,14 @@ def offline_owned_edit_delete(browser, origin, _):
         assert 'collection' not in before['watches'][0]
         tab(page, 'Collection')
         row.click()
+        edit_owned(page)
         editor.get_by_role('button', name='Delete watch', exact=True).click()
         editor.get_by_role('button', name='Delete from collection').click()
         expect(editor).to_be_hidden()
-        expect(page.locator('#total')).to_have_text('—')
+        expect(page.locator('#total')).to_have_text('No value yet')
         page.reload()
         expect(page.locator('#watches li')).to_have_count(0)
-        expect(page.locator('#total')).to_have_text('—')
+        expect(page.locator('#total')).to_have_text('No value yet')
         tab(page, 'More')
         after = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
         assert after['watches'] == [] and 'vault_extras' not in after
@@ -437,7 +517,7 @@ def dirty_dialog_back(browser, origin, _):
         page = context.new_page()
         phase.goto_app(page, origin)
         tab(page, 'Wishlist')
-        page.get_by_role('button', name='Add to Wishlist').click()
+        page.locator('#manual-wanted').click()
         editor = page.get_by_role('dialog')
         model = editor.get_by_label('Model', exact=True)
         model.fill('Unsaved wishlist')
@@ -455,9 +535,9 @@ def dirty_dialog_back(browser, origin, _):
         page.go_back()
         expect(editor).to_be_hidden()
         expect(page.get_by_role('heading', name='Wishlist', exact=True)).to_be_visible()
-        phase.choose_watch(page, REF)
-        page.get_by_role('button', name='Add to My Collection').click()
+        add_owned(page, REF)
         page.locator('#watches button').first.click()
+        edit_owned(page)
         notes = editor.get_by_label('Notes')
         notes.fill('Unsaved notes')
         page.once('dialog', lambda dialog: reply(dialog, False))
@@ -467,7 +547,7 @@ def dirty_dialog_back(browser, origin, _):
         page.keyboard.press('Escape')
         expect(editor).to_be_hidden()
         assert prompts == ['Discard changes?'] * 4
-        page.locator('#watches button').first.click()
+        edit_owned(page)
         expect(editor.get_by_label('Notes')).to_have_value('')
 
 
@@ -492,7 +572,7 @@ def immediate_dialog_reload(browser, origin, _):
                 editor.get_by_role('button', name='Remove watch', exact=True).click()
                 submit = editor.get_by_role('button', name='Remove from Wishlist')
             else:
-                page.get_by_role('button', name='Add to Wishlist').click()
+                page.locator('#manual-wanted').click()
                 editor.get_by_label('Model', exact=True).fill('Reload watch')
                 editor.get_by_label('Target price (USD)').fill('5')
                 submit = editor.get_by_role('button', name='Save watch')
@@ -511,7 +591,7 @@ def immediate_dialog_reload(browser, origin, _):
             # Only a new document fires the load event.
             with page.expect_event('load', timeout=8000):
                 submit.click()
-            expect(page.get_by_role('heading', name='My Collection')).to_be_visible()
+            expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
             assert page.evaluate('window.testBootId') != boot, attempt
             assert page.evaluate("performance.getEntriesByType('navigation')[0].type") == 'reload', attempt
             assert page.evaluate("sessionStorage.getItem('unexpectedBack')") is None
@@ -589,7 +669,7 @@ def accessibility(browser, origin, _, axe=None):
         page.keyboard.press('Enter')
         expect(page.get_by_role('heading', name='Wishlist')).to_be_focused()
         expect(wishlist).to_have_attribute('aria-current', 'page')
-        add = page.get_by_role('button', name='Add to Wishlist')
+        add = page.locator('#manual-wanted')
         add.focus()
         page.keyboard.press('Enter')
         modal = page.get_by_role('dialog', name='Add to Wishlist')
@@ -621,7 +701,7 @@ def speed(browser, origin, _):
         cdp.send('Network.emulateNetworkConditions', {
             'offline': False, 'latency': 150, 'downloadThroughput': 200000, 'uploadThroughput': 90000})
         page.goto(origin + '/app/')
-        expect(page.locator('#empty')).to_be_visible()
+        expect(page.locator('#onboarding')).to_be_visible()
         page.wait_for_function("performance.getEntriesByName('first-contentful-paint').length > 0")
         stats = page.evaluate("""() => ({
           paint: performance.getEntriesByName('first-contentful-paint')[0].startTime,
@@ -633,7 +713,7 @@ def speed(browser, origin, _):
         assert not any(path.startswith('/watch-search/data/') for path in stats['resources']), stats
         page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
         page.reload()
-        expect(page.locator('#empty')).to_be_visible()
+        expect(page.locator('#onboarding')).to_be_visible()
         page.wait_for_function("performance.getEntriesByName('first-contentful-paint').length > 0")
         warm = page.evaluate("performance.getEntriesByName('first-contentful-paint')[0].startTime")
         assert warm < 1500, warm
@@ -658,6 +738,7 @@ def main():
                                                  args=['--bypass-app-banner-engagement-checks'])
             failures = []
             for name, check in [
+                ('Offline filters and ownership progress', discovery),
                 ('Galaxy S25 Ultra layout', phone_layout), ('PWA eligibility, prompt handling and offline use', pwa),
                 ('Update prompt and draft protection across tabs', updates), ('Backup export and offline restore', backups),
                 ('Purchase, manual add, and offline watch management', ownership_and_offline_management),
