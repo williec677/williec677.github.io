@@ -487,3 +487,58 @@ select {
   .cards:not(.compact), .brand-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tab-bar .app-frame { padding-inline: 16px; }
 }
+
+/* Catalogue discovery */
+.no-watches :is(.value-summary, .value-method, .home-group),
+.welcome :is(#empty, #install-banner) { display: none; }
+.onboarding { padding: 22px; }
+#tour-copy { margin: 10px 0 18px; color: var(--muted); }
+#onboarding-add { order: -1; width: 100%; }
+.destination, #facets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.destination { padding: 4px; border-radius: 16px; background: var(--surface); margin-bottom: 14px; }
+.destination button, #facets select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 13px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-weight: 650;
+}
+.destination [aria-pressed=true] { color: var(--base); background: var(--gold); }
+#facets { margin: 10px 0; }
+#facets select { border-radius: 24px; border-color: var(--border); text-overflow: ellipsis; margin: 0; }
+#facets .chosen { border-color: var(--gold); color: var(--gold); background: #332e25; }
+#facets option { background: var(--surface); color: var(--text); }
+#collection-progress, #brand-progress:not(:empty) {
+  padding: 14px;
+  background: var(--surface);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.brand-tile { align-content: end; grid-template-columns: minmax(0, 1fr); }
+.completion { display: grid; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.completion progress {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 7px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.completion progress::-webkit-progress-bar { background: var(--border); }
+.completion progress::-webkit-progress-value { background: var(--gold); }
+.completion progress:not([value="0"])::-webkit-progress-value { min-width: 3px; }
+.completion progress::-moz-progress-bar { background: var(--gold); }
+.tally { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.owned-badge { background: var(--up); color: var(--base); border-radius: 18px; padding: 3px 9px; font-size: .78rem; width: fit-content; }
+@media (min-width: 390px) {
+  #facets:not(:has(.chosen)) { grid-template-columns: 1fr 1fr .9fr 1.24fr; }
+  #facets select { font-size: .88rem; padding-inline: 6px; }
+}

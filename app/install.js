@@ -48,7 +48,7 @@ export function setupInstall({ banner, more, showSteps, status }) {
       if (root.hidden) continue;
       const heading = make('div', undefined, 'install-heading');
       const icon = make('img');
-      icon.src = '/assets/img/brand/android-chrome-192x192.png';
+      icon.src = '/assets/img/brand/favicon-32x32.png';
       icon.alt = '';
       icon.width = icon.height = 46;
       heading.append(icon, make('h2', 'Install Collector’s Vault'));

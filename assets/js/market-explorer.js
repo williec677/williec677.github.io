@@ -91,7 +91,11 @@ import { mountSearch, searchNotes } from '../../watch-search/search-box.js';
   }
   function apply() {
     const query = current?.text ?? '';
-    const hitIds = new Set(query ? findMarket(current.result.corrections.length ? current.result.terms : words(query)).map(record => record.id) : []);
+    // A maker in the market records can be absent from the watch catalogue.
+    // Prefer the typed terms before trying a catalogue spelling correction.
+    const typed = query ? findMarket(words(query)) : [];
+    const hits = !typed.length && current?.result.corrections.length ? findMarket(current.result.terms) : typed;
+    const hitIds = new Set(hits.map(record => record.id));
     const band = bands.find(entry => entry[0] === filters.price.value);
     const brandCounts = new Map();
     const addBrand = name => { if (name) brandCounts.set(name, (brandCounts.get(name) ?? 0) + 1); };

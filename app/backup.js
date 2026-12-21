@@ -1,6 +1,4 @@
 import { backupText, collectionNotice, MAX_FILE, parseBackup, today, vaultCSV } from '../watch-search/collection-store.js';
-import { jpegFromDataUrl, splitPhotos, thumbFromBlob, withPhotos } from '../assets/js/vault-photos.js';
-import { mergeExtras, openExtras, splitBackup, withExtras } from '../assets/js/vault-wear-log.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
 
 import { backupPortfolio, restorePortfolio } from './portfolio.mjs';
@@ -54,6 +52,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     const json = format === 'json';
     let content;
     if (json) {
+      const { withPhotos } = await import('../assets/js/vault-photos.js');
+      const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
       const records = backupText(current, today());
       if (new Blob([records]).size > MAX_FILE) throw Error('The collection is larger than the 16 MB restore limit.');
       const data = JSON.stringify({ ...JSON.parse(records), ...backupPortfolio(current.watches) });
@@ -68,6 +68,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   }
 
   async function importCollection(raw) {
+    const { jpegFromDataUrl, splitPhotos, thumbFromBlob } = await import('../assets/js/vault-photos.js');
+    const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
     const apart = splitPhotos(raw);
     const { main, extras, portfolio } = splitBackup(apart.rest);
     const incoming = parseBackup(main);

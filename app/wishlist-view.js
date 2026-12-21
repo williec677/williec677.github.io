@@ -1,3 +1,4 @@
+import { caption } from './discovery.js';
 import { dollarsToCents, moneyInput } from '../watch-search/collection-store.js';
 import { button, make } from '../watch-search/collection-actions.js';
 import { formatValue } from './values.mjs';
@@ -28,11 +29,11 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose, p
       edit.dataset.wanted = watch.id;
       edit.setAttribute('aria-label', 'Edit ' + nameOf(watch) + (watch.reference ? ' ' + watch.reference : ''));
       const heading = make('span', undefined, 'wanted-heading');
-      heading.append(make('strong', nameOf(watch)), make('span', 'Edit', 'wanted-edit'));
+      heading.append(make('strong', caption(nameOf(watch))), make('span', 'Edit', 'wanted-edit'));
       const copy = make('span', undefined, 'wanted-copy');
       copy.append(heading);
       edit.append(photoOf(watch), copy);
-      if (watch.reference) copy.append(make('span', watch.reference, 'reference'));
+      if (watch.reference) copy.append(make('span', caption(watch.reference), 'reference'));
       if (watch.target === null) copy.append(make('span', 'No target set', 'reference'));
       else copy.append(make('span', 'Target price', 'reference'),
         make('span', formatValue(watch.target), 'watch-value'));
@@ -104,7 +105,7 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose, p
   manual.addEventListener('click', () => open());
   byId('cancel-wanted').addEventListener('click', requestClose);
   remove.addEventListener('click', () => {
-    byId('wanted-remove-name').textContent = nameOf(original);
+    byId('wanted-remove-name').textContent = caption(nameOf(original));
     setConfirm(true);
     byId('keep-wanted').focus();
   });

@@ -1,10 +1,9 @@
+import { caption, completion, meter, setupFilters } from './discovery.js';
 import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { button, itemOf, make } from '../watch-search/collection-actions.js';
 import { clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } from '../watch-search/photos.js';
 import { display, referenceKey } from '../watch-search/lookup.js';
-import { openPhotoStore, preparePhoto } from '../assets/js/vault-photos.js';
-import { openExtras } from '../assets/js/vault-wear-log.js';
 import { collectionValue, formatValue, retailPrices, retailValue } from './values.mjs';
 import { priceSearch, priceSearchUrl } from './price-search.mjs';
 import { setupInstall, setupWorker } from './install.js';
@@ -15,15 +14,18 @@ import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, save
 
 const byId = id => document.getElementById(id);
 const db = openCollection();
+const preparePhoto = async file => (await import('../assets/js/vault-photos.js')).preparePhoto(file);
 const prices = retailPrices(JSON.parse(byId('retail-data').textContent));
 const query = byId('query');
 const addForm = byId('add-form');
 const valueDialog = byId('value-dialog');
 const valueForm = byId('value-form');
 const deleteForm = byId('value-delete');
-const watchName = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unidentified watch';
+const watchName = watch => caption([watch.brand, watch.model].filter(Boolean).join(' ')) || 'Unidentified watch';
 const tabs = ['home', 'collection', 'add', 'wishlist', 'more'];
 const pageSize = 12;
+let filters, progress;
+let nicknames = [];
 let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
 let tab = 'home', view, editing, duplicateRevision, savingWatch = false, photoBusy = false;
 let destination = 'collection', range = 90, points = [], onboardingStep = 0;
@@ -160,6 +162,12 @@ function openView(type, id, parentTab = tab) {
   showTab(parentTab);
 }
 
+// A fragment navigation would replace the Vault history state with null.
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  byId('main').focus();
+});
+
 byId('back-view').addEventListener('click', () => history.back());
 
 window.addEventListener('popstate', event => {
@@ -217,7 +225,7 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
     const photo = photoFor(watch, photoData, catalogue);
     if (photo.matched) {
       const creditLine = make('p', undefined, 'photo-credit');
-      const link = make('a', 'Image: ' + photo.credit + (photo.kind === 'open_license' ? ', ' + photo.license : ''));
+      const link = make('a', caption('Image: ' + photo.credit + (photo.kind === 'open_license' ? ', ' + photo.license : '')));
       link.href = '/photo-credits/#' + photo.matched;
       creditLine.append(link);
       const img = figure.querySelector('img');
@@ -229,7 +237,6 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
   return figure;
 }
 
-let nicknames = [];
 fetch('../watch-search/lookup/nicknames.json', { credentials: 'omit' })
   .then(response => response.ok ? response.json() : [])
   .then(data => { if (Array.isArray(data)) nicknames = data; })
@@ -246,7 +253,7 @@ function shoppingLink(watch) {
   link.rel = 'noopener noreferrer';
   const parts = [watch.brand ?? watch.maker, search.reference].map(value => String(value ?? '').trim()).filter(Boolean);
   const detail = make('p', (search.exact ? 'Searches ' : 'No reference number saved, so this searches ') +
-    (parts.join(' ') || 'this watch') + (search.dial || search.metal ? ' (' + [search.dial, search.metal].filter(Boolean).join(', ') + ')' : ''),
+    caption(parts.join(' ') || 'this watch') + (search.dial || search.metal ? ' (' + caption([search.dial, search.metal].filter(Boolean).join(', ')) + ')' : ''),
   'label shopping-query');
   const offline = make('p', 'Connect to the internet to see current prices.', 'label shopping-offline');
   link.addEventListener('click', event => {
@@ -279,7 +286,7 @@ function ownedCard({ watch, cents, label }, { selectable = false } = {}) {
   control.dataset.watch = watch.id;
   const copy = make('span', undefined, 'tile-copy');
   copy.append(make('strong', watchName(watch)));
-  if (watch.reference) copy.append(make('span', watch.reference, 'reference'));
+  if (watch.reference) copy.append(make('span', caption(watch.reference), 'reference'));
   copy.append(make('span', cents == null ? label : formatValue(cents), 'watch-value'));
   if (cents != null) copy.append(make('span', sourceLabels[label], 'reference'));
   control.append(photoOf(watch), copy);
@@ -317,7 +324,7 @@ function compareValue(a, b) {
 function renderHome(entries, totals) {
   const { total, missing } = totals;
   const { watches, error } = state;
-  byId('total').textContent = total == null ? '—' : formatValue(total);
+  byId('total').textContent = total == null ? 'No value' : formatValue(total);
   byId('count').textContent = error ? '' : countLabel(watches.length);
   const hint = byId('missing');
   hint.hidden = !missing;
@@ -341,8 +348,8 @@ function renderHome(entries, totals) {
     const items = id ? entries.filter(({ watch }) => assign[watch.id] === id) : entries;
     const subtotal = items.reduce((sum, entry) => sum + BigInt(entry.cents ?? 0), 0n);
     const control = button('', () => id ? openView('binder', id, 'collection') : openCollectionView(), 'binder-card');
-    control.append(make('strong', name), make('span', countLabel(items.length), 'label'),
-      make('span', items.some(entry => entry.cents != null) ? formatValue(subtotal) : '—', 'watch-value'));
+    control.append(make('strong', caption(name)), make('span', countLabel(items.length), 'label'),
+      make('span', items.some(entry => entry.cents != null) ? formatValue(subtotal) : 'No value', 'watch-value'));
     return control;
   }));
   if (!error) points = snapshot(total, watches.length);
@@ -353,14 +360,14 @@ function renderHome(entries, totals) {
 function renderCollection(entries = ownedEntries()) {
   const { binders } = binderData();
   const chips = byId('binder-chips');
-  chips.replaceChildren(...binders.map(binder => button(binder.name, () => openView('binder', binder.id))),
+  chips.replaceChildren(...binders.map(binder => button(caption(binder.name), () => openView('binder', binder.id))),
     button('+ New binder', () => openBinderEditor({ action: 'create' })));
   if (!state.error) chips.prepend(button('All watches', () => openCollectionView()));
   const search = byId('owned-query').value.trim().toLocaleLowerCase();
   const brand = byId('brand-filter');
   const currentBrand = brand.value;
   const brands = [...new Set(entries.map(({ watch }) => watch.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  brand.replaceChildren(new Option('All brands', ''), ...brands.map(name => new Option(name, name)));
+  brand.replaceChildren(new Option('All brands', ''), ...brands.map(name => new Option(caption(name), name)));
   if (brands.includes(currentBrand)) brand.value = currentBrand;
   const sort = byId('watch-sort').value;
   const sorters = {
@@ -392,6 +399,17 @@ function renderCollection(entries = ownedEntries()) {
 function render() {
   const { watches } = state;
   const entries = ownedEntries();
+  if (catalogue) {
+    progress = completion(catalogue, watches);
+    const root = byId('collection-progress');
+    root.hidden = !watches.length || !!state.error;
+    if (!root.hidden) root.replaceChildren(meter('Catalogue owned', progress.ids.size, catalogue.index.count));
+    for (const tile of byId('brand-tiles').children) {
+      tile.replaceChildren(brandMeter(tile.dataset.brand));
+    }
+    showBrandProgress();
+    updateBadges();
+  }
   renderHome(entries, collectionValue(watches, prices));
   renderCollection(entries);
   if (view && !photoBusy) renderView();
@@ -416,7 +434,7 @@ function reloadCollection() {
   const note = collectionNotice({ ...state, conflicts: [] });
   if (note) status(note);
   refreshOwnershipNotice(state.conflicts);
-  if (!catalogue || !photoData || state.watches.length && !photos) {
+  if (state.watches.length || byId('wanted-watches').childElementCount || tab === 'add') {
     if (window.requestIdleCallback) window.requestIdleCallback(warmCollection, { timeout: 500 });
     else window.setTimeout(warmCollection, 0);
   }
@@ -452,6 +470,7 @@ byId('dismiss-ownership').addEventListener('click', () => {
 async function latestPhotos() {
   if (!photoRefresh) {
     photoRefresh = (async () => {
+      const { openPhotoStore } = await import('../assets/js/vault-photos.js');
       const next = openPhotoStore();
       await next.init();
       const previous = photos;
@@ -528,6 +547,7 @@ async function cleanDeletedWatch(id) {
   try { saveBinders(binderData()); }
   catch { complete = false; }
   try {
+    const { openExtras } = await import('../assets/js/vault-wear-log.js');
     const extras = openExtras();
     const data = extras.load();
     const days = Object.keys(data.wear).filter(day => data.wear[day].includes(id));
@@ -587,41 +607,77 @@ function appendResults() {
     const name = watchName(item);
     const pick = button('', () => openPreview(record), 'tile-main');
     const copy = make('span', undefined, 'tile-copy');
-    copy.append(make('strong', name), make('span', record.reference, 'reference'));
-    const details = [record.dial, record.bracelet].filter(Boolean).map(display).join(' · ');
-    if (details) copy.append(make('span', details, 'reference'));
+    copy.append(make('strong', name), make('span', caption(record.reference), 'reference'));
+    const details = [record.case_size_mm && record.case_size_mm + ' mm', record.dial, record.metal, record.bracelet].filter(Boolean).map(display).join(' · ');
+    if (details) copy.append(make('span', caption(details), 'reference'));
     const price = retailValue(item, prices);
     if (price != null) copy.append(make('span', formatValue(price) + ' retail', 'watch-value'));
     pick.append(photoOf(record, { owner: false }), copy);
     const quick = button('+', () => quickAdd(item, destination, quick), 'quick-add');
     quick.setAttribute('aria-label', 'Add ' + name + ' ' + record.reference);
     if (recentlyAdded.has(destination + ':' + record.id)) markAdded(quick);
+    row.dataset.record = record.id;
+    copy.append(make('span', 'Owned', 'owned-badge'));
     row.append(pick, quick);
     return row;
   });
   byId('results').append(...rows);
+  updateBadges();
   shown += rows.length;
   byId('more-results').hidden = shown >= results.length;
   return rows[0]?.querySelector('button');
+}
+
+function updateBadges() {
+  for (const row of byId('results').children) {
+    row.querySelector('.owned-badge').hidden = !progress.ids.has(row.dataset.record);
+  }
+}
+
+function familyProgress(record) {
+  const family = catalogue.records.filter(item =>
+    item.maker === record.maker && item.collection === record.collection);
+  const count = family.filter(item => progress.ids.has(item.id)).length;
+  return meter(record.collection, count, family.length);
+}
+
+function brandMeter(name) {
+  const brand = catalogue.index.brands.find(entry => entry.name === name);
+  return meter(name, progress.brands.get(name) || 0, brand.count);
+}
+
+function showBrandProgress() {
+  const root = byId('brand-progress');
+  root.replaceChildren();
+  if (filters.brand) root.append(brandMeter(filters.brand));
 }
 
 function preloadCatalogue() {
   catalogueRequest ??= Promise.all([
     import('../watch-search/search-box.js').then(module => module.searchCatalogue()),
     loadPhotos().catch(() => undefined)
-  ]).then(([data, images]) => { catalogue = data; photoData = images; })
+  ]).then(([data, images]) => {
+    catalogue = data;
+    photoData = images;
+    progress = completion(data, state.watches);
+    filters = setupFilters(byId('facets'), byId('reset-facets'), data.records, () => {
+      showBrandProgress();
+      search({ immediate: true });
+    });
+  })
     .catch(error => { catalogueRequest = undefined; throw error; });
   return catalogueRequest;
 }
 
 function refreshBrowse() {
   const browse = byId('browse');
-  browse.hidden = Boolean(query.value.trim()) || !catalogue;
+  browse.hidden = Boolean(query.value.trim()) || !catalogue || filters.active;
   if (browse.hidden) return;
   if (!byId('brand-tiles').childElementCount) {
-    byId('brand-tiles').replaceChildren(...catalogue.index.brands.map(({ name, count }) => {
-      const tile = button('', () => { query.value = name; search({ immediate: true }); }, 'brand-tile');
-      tile.append(make('strong', name), make('span', countLabel(count), 'label'));
+    byId('brand-tiles').replaceChildren(...catalogue.index.brands.map(({ name }) => {
+      const tile = button('', () => { filters.chooseBrand(name); query.focus(); }, 'brand-tile');
+      tile.dataset.brand = name;
+      tile.append(brandMeter(name));
       return tile;
     }));
   }
@@ -630,9 +686,18 @@ function refreshBrowse() {
   byId('recent-watches').replaceChildren(...recent.map(entry => ownedCard(entry)));
 }
 
+const destinations = document.querySelectorAll('[data-save]');
+for (const control of destinations) {
+  control.addEventListener('click', () => {
+    history.replaceState({ ...history.state, vaultAddDestination: control.dataset.save }, '');
+    setAddDestination(control.dataset.save);
+  });
+}
+
 function setAddDestination(target) {
   if (destination === target) return;
   destination = target;
+  for (const control of destinations) control.setAttribute('aria-pressed', String(control.dataset.save === target));
   closeAdd({ focus: false });
   search({ immediate: true });
   byId('confirmation').textContent = 'Enter watch details';
@@ -757,9 +822,10 @@ function openPreview(record) {
   byId('preview-title').textContent = watchName(item);
   const hero = photoOf(record, { large: true, owner: false, credit: true });
   hero.classList.add('detail-photo');
-  root.replaceChildren(hero, make('p', item.reference, 'reference'));
+  root.replaceChildren(hero, make('p', caption(item.reference), 'reference'));
   const price = retailValue(item, prices);
   if (price != null) root.append(make('p', formatValue(price) + ' retail', 'watch-value'));
+  root.append(familyProgress(record));
   renderSpecs(root, record);
   root.append(shoppingLink(item));
   const actions = make('div', undefined, 'actions');
@@ -782,16 +848,21 @@ function search({ immediate = false } = {}) {
   byId('more-results').hidden = true;
   message(byId('search-status'));
   refreshBrowse();
-  if (text.length < 2) return;
+  if (!text && !filters?.active) return;
   searchTimer = setTimeout(async () => {
     try {
       if (!catalogue) await preloadCatalogue();
       if (request !== searchRequest) return;
-      const match = catalogue.lookup.query(text);
+      const match = text.length >= 2 ? catalogue.lookup.query(text) : {
+        watches: catalogue.records, brandOnly: true
+      };
       // A brand search starts with one result from each family.
       const families = new Set();
       const first = [], rest = [];
       for (const watch of match.watches) {
+        if (text.length === 1 && ![watch.maker, watch.model, watch.reference].some(value =>
+          value?.toLowerCase().startsWith(text.toLowerCase()))) continue;
+        if (!filters.matches(watch)) continue;
         if (!match.brandOnly || !families.has(watch.collection)) first.push(watch);
         else rest.push(watch);
         families.add(watch.collection);
@@ -932,7 +1003,7 @@ byId('ranges').addEventListener('click', event => {
 
 const onboardingCards = [
   'Track what your watches are worth',
-  'Add a watch in seconds from 8,600+ watches',
+  'Add a watch in seconds from 17,500+ watches',
   'Private: saved on your phone, no account'
 ];
 function renderOnboarding() {
@@ -942,12 +1013,19 @@ function renderOnboarding() {
     savePreference('onboarded', true);
   }
   root.hidden = onboarded || Boolean(state.error || state.watches.length);
+  byId('home').classList.toggle('welcome', !root.hidden);
+  byId('home').classList.toggle('no-watches', !state.error && !state.watches.length);
   if (root.hidden) return;
+  byId('tour-copy').textContent = [
+    'Find your first watch and tap + to save it as Owned or add it to your Wishlist.',
+    'Filter by brand, metal, dial or size. Each unique watch you own counts once.',
+    'Export a backup from More before changing phones.'
+  ][onboardingStep];
   const last = onboardingStep === onboardingCards.length - 1;
   byId('onboarding-title').textContent = onboardingCards[onboardingStep];
   byId('onboarding-step').textContent = (onboardingStep + 1) + ' of ' + onboardingCards.length;
   byId('onboarding-next').hidden = last;
-  byId('onboarding-add').hidden = !last;
+  byId('onboarding-add').hidden = false;
   const install = root.querySelector('[data-install]');
   install.dataset.onboardingReady = String(last);
   install.hidden = !last || install.dataset.installAvailable !== 'true';
@@ -1033,7 +1111,7 @@ byId('select-watches').addEventListener('click', () => {
 
 function fillBinders(select, current = '') {
   const { binders } = binderData();
-  select.replaceChildren(new Option('No binder', ''), ...binders.map(binder => new Option(binder.name, binder.id)));
+  select.replaceChildren(new Option('No binder', ''), ...binders.map(binder => new Option(caption(binder.name), binder.id)));
   select.value = current;
 }
 
@@ -1139,7 +1217,7 @@ function addFacts(list, facts) {
   for (const [label, value] of Object.entries(facts)) {
     if (value == null || value === '') continue;
     const item = make('div');
-    item.append(make('dt', label), make('dd', value));
+    item.append(make('dt', label), make('dd', caption(value)));
     list.append(item);
   }
 }
@@ -1169,7 +1247,7 @@ function renderView() {
     if (binder) {
       const watches = ownedEntries().filter(({ watch }) => assign[watch.id] === binder.id);
       const summary = collectionValue(watches.map(entry => entry.watch), prices);
-      byId('pushed-title').textContent = binder.name;
+      byId('pushed-title').textContent = caption(binder.name);
       setViewMenu(button('Rename binder', () => openBinderEditor({ action: 'rename', binder }), 'secondary'),
         button('Delete binder', () => deleteBinder(binder), 'danger'));
       const grid = make('ul', undefined, 'cards' + (layout === 'list' ? ' compact' : ''));
@@ -1206,7 +1284,7 @@ function renderDetail(root, { watch, cents, label }) {
     if (window.confirm('Remove your photo from this watch?')) updatePhoto(watch);
   }, 'secondary'));
   const overview = make('div', undefined, 'detail-overview');
-  overview.append(make('h2', watchName(watch)), make('p', watch.reference, 'reference'),
+  overview.append(make('h2', watchName(watch)), make('p', caption(watch.reference), 'reference'),
     make('p', cents == null ? 'Add value' : formatValue(cents), 'detail-value'));
   if (cents != null) overview.append(make('p', sourceLabels[label], 'label'));
   const values = make('section', undefined, 'surface detail-section');
@@ -1223,7 +1301,9 @@ function renderDetail(root, { watch, cents, label }) {
   if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
   values.append(make('h2', 'Value'), list, shoppingLink(watch));
   const info = make('section', undefined, 'surface detail-section');
-  renderSpecs(info, exactRecord(watch, catalogue), watch);
+  const record = exactRecord(watch, catalogue);
+  if (record) info.append(familyProgress(record));
+  renderSpecs(info, record, watch);
   const ownership = make('dl', undefined, 'facts');
   const { binders, assign } = binderData();
   addFacts(ownership, {
