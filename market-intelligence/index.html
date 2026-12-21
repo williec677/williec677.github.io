@@ -182,4 +182,4 @@ searchable: true
   <a href="{{ '/newsletter/' | relative_url }}">More ways to follow the Journal</a>
 </section>
 
-<script id="market-data" type="application/json">{{ site.data.market | jsonify | replace: '<', '\u003c' }}</script>
+<script id="market-data" type="application/json">{"auctions":{{ market.auctions | jsonify | replace: '<', '\u003c' }},"editorial":{{ market.editorial | jsonify | replace: '<', '\u003c' }},"retail":{{ market.retail | jsonify | replace: '<', '\u003c' }}}</script>

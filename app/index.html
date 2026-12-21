@@ -27,10 +27,11 @@ sitemap: false
     </div>
     <div class="value-summary">
       <div class="section-heading">
-        <p class="label">Total collection value</p>
+        <p class="label">Collection value</p>
         <p id="count" class="count-pill"></p>
       </div>
-      <p id="total" class="total">—</p>
+      <p id="total" class="total">No value yet</p>
+      <p id="coverage" hidden></p>
       <p id="value-change" class="value-change"></p>
       <div class="chart-wrap">
         <svg id="value-chart" viewBox="0 0 360 116" role="img" aria-label="Collection value history. Use the arrow keys to explore dates.">
@@ -49,7 +50,11 @@ sitemap: false
       </div>
       <p id="paid-summary" class="paid-summary"></p>
     </div>
-    <p id="value-method" class="value-method">Values use your estimates, catalogue retail and purchase prices. They are not live market prices.</p>
+    <details id="value-method" class="value-method">
+      <summary>How we calculate value</summary>
+      <p>Your estimate comes first. For a verified match, we use the latest median sold price, then asking price, retail or official MSRP, in that order. Otherwise we use what you paid. Watches without a value stay out of the total.</p>
+      <p>Prices reflect dated observations. Asking prices can differ from what buyers pay.</p>
+    </details>
     <button type="button" id="missing" class="text-button" hidden></button>
     <div id="empty" class="surface empty" hidden>
       <img src="/assets/img/models/silhouette-sport.svg" width="76" height="76" alt="">
@@ -279,7 +284,11 @@ sitemap: false
 </dialog>
 
 <dialog id="preview-dialog" class="sheet" aria-labelledby="preview-title">
-  <h2 id="preview-title"></h2><div id="preview-content"></div>
+  <div class="section-heading">
+    <h2 id="preview-title"></h2>
+    <button type="button" class="text-button" id="close-preview">Close</button>
+  </div>
+  <div id="preview-content"></div>
 </dialog>
 <dialog id="install-dialog" class="sheet" aria-labelledby="install-title">
   <h2 id="install-title">Install Collector’s Vault</h2>
@@ -297,9 +306,4 @@ sitemap: false
   </form>
 </dialog>
 
-<script id="retail-data" type="application/json">
-{
-  "retail": {{ site.data.market.retail | jsonify }},
-  "available": {{ site.data.available_now.models | jsonify }}
-}
-</script>
+<script id="market-data" type="application/json">{{ site.data.market.prices | jsonify | replace: '<', '\u003c' }}</script>

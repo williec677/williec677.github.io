@@ -2,10 +2,11 @@ import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, ne
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { button, itemOf, make } from '../watch-search/collection-actions.js';
 import { clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } from '../watch-search/photos.js';
-import { display, referenceKey } from '../watch-search/lookup.js';
+import { referenceKey } from '../watch-search/lookup.js';
 import { openPhotoStore, preparePhoto } from '../assets/js/vault-photos.js';
 import { openExtras } from '../assets/js/vault-wear-log.js';
-import { collectionValue, formatValue, retailPrices, retailValue } from './values.mjs';
+import { collectionValue, formatValue } from './values.mjs';
+import { priceIndex, pricePanel } from './prices.mjs';
 import { priceSearch, priceSearchUrl } from './price-search.mjs';
 import { setupInstall, setupWorker } from './install.js';
 import { setupWishlist } from './wishlist-view.js';
@@ -15,13 +16,15 @@ import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, save
 
 const byId = id => document.getElementById(id);
 const db = openCollection();
-const prices = retailPrices(JSON.parse(byId('retail-data').textContent));
+const observations = JSON.parse(byId('market-data').textContent);
+let prices;
+const display = value => String(value ?? '').replace(/\s+-\s+|\s*[\u2013\u2014]\s*/g, ' · ');
 const query = byId('query');
 const addForm = byId('add-form');
 const valueDialog = byId('value-dialog');
 const valueForm = byId('value-form');
 const deleteForm = byId('value-delete');
-const watchName = watch => [watch.brand, watch.model].filter(Boolean).join(' ') || 'Unidentified watch';
+const watchName = watch => display([watch.brand, watch.model].filter(Boolean).join(' ')) || 'Unidentified watch';
 const tabs = ['home', 'collection', 'add', 'wishlist', 'more'];
 const pageSize = 12;
 let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
@@ -32,7 +35,7 @@ let layout = prefs.layout === 'list' ? 'list' : 'grid';
 let onboarded = prefs.onboarded === true;
 let unvalued = false, selecting = false, binderOperation;
 const selection = new Set();
-const sourceLabels = { 'Personal estimate': 'Your estimate', 'Retail price': 'Retail', 'Purchase price': 'Paid' };
+const sourceLabel = label => ({ 'Personal estimate': 'Your estimate', 'Purchase price': 'Paid' })[label] ?? label;
 const chartElements = {
   chart: byId('value-chart'), line: byId('chart-line'), area: byId('chart-area'),
   marker: byId('chart-marker'), readout: byId('chart-readout'), change: byId('value-change')
@@ -60,6 +63,7 @@ setupInstall({ banner: byId('install-banner'), more: byId('install-more'), statu
   showDialog(byId('install-dialog'));
 } });
 byId('close-install').addEventListener('click', requestClose);
+byId('close-preview').addEventListener('click', requestClose);
 setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
   editing: () => backup.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
@@ -264,9 +268,8 @@ function saveBinders(data) {
   localStorage.setItem(BINDERS, JSON.stringify(data));
 }
 
-function ownedEntries() {
+function ownedEntries({ values } = collectionValue(state.watches, prices)) {
   const { watches } = state;
-  const { values } = collectionValue(watches, prices);
   return watches.map((watch, index) => ({ watch, ...values[index] })).reverse();
 }
 
@@ -281,7 +284,7 @@ function ownedCard({ watch, cents, label }, { selectable = false } = {}) {
   copy.append(make('strong', watchName(watch)));
   if (watch.reference) copy.append(make('span', watch.reference, 'reference'));
   copy.append(make('span', cents == null ? label : formatValue(cents), 'watch-value'));
-  if (cents != null) copy.append(make('span', sourceLabels[label], 'reference'));
+  if (cents != null) copy.append(make('span', sourceLabel(label), 'reference'));
   control.append(photoOf(watch), copy);
   if (selectable) {
     if (selecting) control.setAttribute('aria-pressed', String(selection.has(watch.id)));
@@ -317,7 +320,15 @@ function compareValue(a, b) {
 function renderHome(entries, totals) {
   const { total, missing } = totals;
   const { watches, error } = state;
-  byId('total').textContent = total == null ? '—' : formatValue(total);
+  byId('total').textContent = total == null ? 'No value yet' : formatValue(total);
+  byId('total').classList.toggle('no-value', total == null);
+  const tracked = entries.filter(entry => entry.tracked);
+  const verifiedTotal = tracked.reduce((sum, entry) => sum + BigInt(entry.cents), 0n);
+  message(byId('coverage'), !error && watches.length ?
+    (watches.length - missing) + ' of ' + watches.length + ' valued' +
+    (tracked.length ? ' · ' + formatValue(verifiedTotal) + ' from verified prices' : '') : '');
+  byId('value-method').hidden = total == null;
+  byId('value-change').hidden = total == null;
   byId('count').textContent = error ? '' : countLabel(watches.length);
   const hint = byId('missing');
   hint.hidden = !missing;
@@ -342,10 +353,12 @@ function renderHome(entries, totals) {
     const subtotal = items.reduce((sum, entry) => sum + BigInt(entry.cents ?? 0), 0n);
     const control = button('', () => id ? openView('binder', id, 'collection') : openCollectionView(), 'binder-card');
     control.append(make('strong', name), make('span', countLabel(items.length), 'label'),
-      make('span', items.some(entry => entry.cents != null) ? formatValue(subtotal) : '—', 'watch-value'));
+      make('span', items.some(entry => entry.cents != null) ? formatValue(subtotal) : 'No value yet', 'watch-value'));
     return control;
   }));
-  if (!error) points = snapshot(total, watches.length);
+  // Do not write a temporary purchase only total while the catalogue is loading.
+  if (!error && (prices || !watches.some(watch => watch.catalogue_id))) points = snapshot(total, watches.length);
+  byId('value-chart').parentElement.hidden = byId('ranges').hidden = points.length < 2;
   refreshChart();
   renderOnboarding();
 }
@@ -391,8 +404,10 @@ function renderCollection(entries = ownedEntries()) {
 
 function render() {
   const { watches } = state;
-  const entries = ownedEntries();
-  renderHome(entries, collectionValue(watches, prices));
+  const totals = collectionValue(watches, prices);
+  const entries = ownedEntries(totals);
+  renderHome(entries, totals);
+  refreshAddButtons();
   renderCollection(entries);
   if (view && !photoBusy) renderView();
   if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
@@ -588,18 +603,22 @@ function appendResults() {
     const pick = button('', () => openPreview(record), 'tile-main');
     const copy = make('span', undefined, 'tile-copy');
     copy.append(make('strong', name), make('span', record.reference, 'reference'));
-    const details = [record.dial, record.bracelet].filter(Boolean).map(display).join(' · ');
+    const details = [record.dial, record.metal, record.bracelet?.split(',')[0]].filter(Boolean).map(display).join(' · ');
     if (details) copy.append(make('span', details, 'reference'));
-    const price = retailValue(item, prices);
-    if (price != null) copy.append(make('span', formatValue(price) + ' retail', 'watch-value'));
+    if (referenceKey(record.product_code) !== referenceKey(record.reference)) {
+      copy.append(make('span', record.product_code, 'reference'));
+    }
+    const price = prices.forRecord(record)?.value;
+    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + price.label, 'watch-value'));
     pick.append(photoOf(record, { owner: false }), copy);
-    const quick = button('+', () => quickAdd(item, destination, quick), 'quick-add');
-    quick.setAttribute('aria-label', 'Add ' + name + ' ' + record.reference);
-    if (recentlyAdded.has(destination + ':' + record.id)) markAdded(quick);
+    const quick = button('Add', () => quickAdd(item, destination, quick), 'quick-add');
+    quick.dataset.variant = record.id;
+    quick.dataset.name = name + ' ' + record.product_code;
     row.append(pick, quick);
     return row;
   });
   byId('results').append(...rows);
+  refreshAddButtons();
   shown += rows.length;
   byId('more-results').hidden = shown >= results.length;
   return rows[0]?.querySelector('button');
@@ -609,7 +628,11 @@ function preloadCatalogue() {
   catalogueRequest ??= Promise.all([
     import('../watch-search/search-box.js').then(module => module.searchCatalogue()),
     loadPhotos().catch(() => undefined)
-  ]).then(([data, images]) => { catalogue = data; photoData = images; })
+  ]).then(([data, images]) => {
+    catalogue = data;
+    photoData = images;
+    prices = priceIndex(data.records, observations);
+  })
     .catch(error => { catalogueRequest = undefined; throw error; });
   return catalogueRequest;
 }
@@ -648,19 +671,18 @@ function startAdd(target) {
   });
 }
 
-const recentlyAdded = new Map();
 const pendingAdds = new Set();
+const recentWishes = new Set();
 
-function markAdded(control) {
-  control.textContent = '✓';
-  if (control.dataset.marked) return;
-  control.dataset.marked = 'true';
-  control.setAttribute('aria-label', control.getAttribute('aria-label') + ' (added)');
-  setTimeout(() => {
-    control.textContent = '+';
-    control.setAttribute('aria-label', control.getAttribute('aria-label').replace(/ \(added\)$/, ''));
-    delete control.dataset.marked;
-  }, 5500);
+function refreshAddButtons() {
+  const owned = new Set(state.watches.map(watch => watch.catalogue_id));
+  for (const control of byId('results').querySelectorAll('.quick-add')) {
+    const id = control.dataset.variant;
+    const added = destination === 'wishlist' ? recentWishes.has(id) : owned.has(id);
+    control.textContent = added ? '✓' : 'Add';
+    control.classList.toggle('added', added);
+    control.setAttribute('aria-label', (added ? 'Add another ' : 'Add ') + control.dataset.name);
+  }
 }
 
 function snackbar(text, undo, details) {
@@ -695,16 +717,19 @@ async function quickAdd(item, target, control, fromPreview = false) {
       const current = db.load();
       if (current.error) throw Error(current.error);
       const reference = referenceKey(item.reference);
-      if (reference && current.watches.some(saved => referenceKey(saved.reference) === reference) &&
+      if (current.watches.some(saved => saved.catalogue_id ? saved.catalogue_id === item.catalogue_id :
+        reference && saved.brand === item.brand && referenceKey(saved.reference) === reference) &&
         !window.confirm('Already in your collection. Add another?')) return;
       state = await db.add(item, current.revision);
       watch = state.watches.at(-1);
       render();
     }
     if (fromPreview && activeDialog?.dialog === byId('preview-dialog')) closeDialog();
-    recentlyAdded.set(key, watch.id);
-    setTimeout(() => { if (recentlyAdded.get(key) === watch.id) recentlyAdded.delete(key); }, 5500);
-    if (!fromPreview) markAdded(control);
+    if (target === 'wishlist') {
+      recentWishes.add(item.catalogue_id);
+      refreshAddButtons();
+      setTimeout(() => { recentWishes.delete(item.catalogue_id); refreshAddButtons(); }, 5500);
+    }
     snackbar(target === 'wishlist' ? 'Added to Wishlist' : 'Added', async () => {
       if (target === 'wishlist') await wishlist.remove(watch);
       else {
@@ -715,8 +740,8 @@ async function quickAdd(item, target, control, fromPreview = false) {
         await cleanDeletedWatch(watch.id);
         render();
       }
-      recentlyAdded.delete(key);
-      if (!fromPreview) control.textContent = '+';
+      if (target === 'wishlist') recentWishes.delete(item.catalogue_id);
+      refreshAddButtons();
     }, () => {
       if (target === 'wishlist') wishlist.open(watch);
       else {
@@ -735,17 +760,23 @@ async function quickAdd(item, target, control, fromPreview = false) {
   }
 }
 
+function marketPanel(summary) {
+  const panel = make('div', undefined, 'surface price-card');
+  panel.innerHTML = pricePanel(summary);
+  return panel;
+}
+
 function renderSpecs(root, record, watch = {}) {
   const list = make('dl', undefined, 'facts');
   const specs = watch.specs ?? {};
   const fields = {
-    Collection: record?.collection ?? watch.collection,
+    Collection: display(record?.collection ?? watch.collection),
     'Maker code': record?.product_code,
     'Case size': record?.case_size_mm ? record.case_size_mm + ' mm' : specs.size,
-    Dial: display(record?.dial) || specs.dial,
-    Bezel: display(record?.bezel) || specs.bezel,
-    'Bracelet / strap': display(record?.bracelet) || specs.bracelet,
-    Metal: display(record?.metal) || specs.metal
+    Dial: display(record?.dial || specs.dial),
+    Bezel: display(record?.bezel || specs.bezel),
+    'Bracelet / strap': display(record?.bracelet || specs.bracelet),
+    Metal: display(record?.metal || specs.metal)
   };
   addFacts(list, fields);
   if (list.childElementCount) root.append(make('h2', 'Specifications'), list);
@@ -758,19 +789,16 @@ function openPreview(record) {
   const hero = photoOf(record, { large: true, owner: false, credit: true });
   hero.classList.add('detail-photo');
   root.replaceChildren(hero, make('p', item.reference, 'reference'));
-  const price = retailValue(item, prices);
-  if (price != null) root.append(make('p', formatValue(price) + ' retail', 'watch-value'));
-  renderSpecs(root, record);
-  root.append(shoppingLink(item));
   const actions = make('div', undefined, 'actions');
   const add = button('Add to Collection', () => quickAdd(item, 'collection', add, true), 'primary');
   const want = button('Add to Wishlist', () => quickAdd(item, 'wishlist', want, true), 'secondary');
-  actions.append(add, want, button('Close', requestClose, 'secondary'));
+  actions.append(add, want);
   const error = make('p');
   error.id = 'preview-error';
   error.setAttribute('role', 'alert');
   error.hidden = true;
-  root.append(actions, error);
+  root.append(actions, error, marketPanel(prices.forRecord(record)), shoppingLink(item));
+  renderSpecs(root, record);
   showDialog(byId('preview-dialog'), undefined, () => add.disabled || want.disabled);
 }
 
@@ -1208,20 +1236,20 @@ function renderDetail(root, { watch, cents, label }) {
   const overview = make('div', undefined, 'detail-overview');
   overview.append(make('h2', watchName(watch)), make('p', watch.reference, 'reference'),
     make('p', cents == null ? 'Add value' : formatValue(cents), 'detail-value'));
-  if (cents != null) overview.append(make('p', sourceLabels[label], 'label'));
+  if (cents != null) overview.append(make('p', sourceLabel(label), 'label'));
   const values = make('section', undefined, 'surface detail-section');
   const list = make('dl', undefined, 'facts');
-  const retail = retailValue(watch, prices);
   const difference = cents != null && watch.purchase != null ? BigInt(cents) - BigInt(watch.purchase) : null;
   addFacts(list, {
     'Personal estimate': watch.estimate == null ? 'Add an estimate' : formatValue(watch.estimate),
     'Purchase price': watch.purchase == null ? 'Not entered' : formatValue(watch.purchase),
     'Purchase date': watch.purchase_date ? longDate(watch.purchase_date) : '',
-    'Catalogue retail': retail == null ? '' : formatValue(retail),
     'Gain/loss': difference == null ? '' : signedValue(difference)
   });
   if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
-  values.append(make('h2', 'Value'), list, shoppingLink(watch));
+  values.append(make('h2', 'Value'), list);
+  const market = marketPanel(prices?.forWatch(watch));
+  market.append(shoppingLink(watch));
   const info = make('section', undefined, 'surface detail-section');
   renderSpecs(info, exactRecord(watch, catalogue), watch);
   const ownership = make('dl', undefined, 'facts');
@@ -1231,7 +1259,7 @@ function renderDetail(root, { watch, cents, label }) {
     Condition: watch.condition, 'Box and papers': watch.box_papers, Notes: watch.notes
   });
   info.append(make('h2', 'Ownership'), ownership);
-  root.replaceChildren(photo, controls, overview, values, info, details);
+  root.replaceChildren(photo, controls, overview, market, values, info, details);
 }
 
 async function updatePhoto(watch, file) {

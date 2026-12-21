@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { validIndex, validRecord } from '../watch-search/catalogue.js';
 import { brandPath, display, families, familyPath, slug, stylesOf, watchCount } from '../watch-search/lookup.js';
 
+import { priceIndex, pricePanel } from '../app/prices.mjs';
+import { validatePrices } from './refresh-prices.mjs';
 import { photoFor, validPhotos } from '../watch-search/photos.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -102,13 +104,19 @@ function modelRow(record, photo) {
     (details ? '<p>' + e(details) + '</p>' : '') + checkedAndMaker(record) + '</div></li>';
 }
 
-function referenceSpec(record) {
+function referenceSpec(record, summary) {
+  // Keep raw specifications for saving this variant, independent of display punctuation.
+  const variant = summary ? ' data-variant="' + e(JSON.stringify({
+    product_code: record.product_code, metal: record.metal, dial: record.dial,
+    bezel: record.bezel, bracelet: record.bracelet
+  })) + '"' : '';
   const fields = [['Model', record.model], ['Dial', record.dial], ['Bezel', record.bezel],
     ['Bracelet', record.bracelet], ['Size', record.case_size_mm && record.case_size_mm + ' mm'], ['Material', record.metal]];
   const facts = fields.filter(([, value]) => value).map(([label, value]) =>
     '<div><dt>' + label + '</dt><dd>' + e(display(value)) + '</dd></div>').join('');
-  return '<article class="directory-spec"' + watchAttributes(record) + '><h3>' + e(record.product_code) +
-    '</h3><dl aria-label="Watch specifications">' + facts + '</dl><div class="watch-browse-links">' +
+  return '<article class="directory-spec"' + watchAttributes(record) + variant + '><h3>' + e(record.product_code) +
+    '</h3><dl aria-label="Watch specifications">' + facts + '</dl>' +
+    (summary ? pricePanel(summary, 'h4') : '') + '<div class="watch-browse-links">' +
     checkedAndMaker(record) + '</div></article>';
 }
 
@@ -164,6 +172,10 @@ async function pagesWithPhotos(photos) {
     makers.push({ ...entry, records });
   }
   assert.equal(new Set(all.map(record => record.id)).size, all.length, 'Duplicate catalogue IDs');
+
+  const rows = await json('_data/market/prices.json');
+  validatePrices(rows, all);
+  const prices = priceIndex(all, rows);
 
   function page(route, title, description, content, metadata = {}) {
     assert(!pages.has(route), 'Duplicate watch slug ' + route);
@@ -275,7 +287,7 @@ async function pagesWithPhotos(photos) {
           '<section class="watch-browse-links"><h2>Other versions of this reference</h2><p>We list one version of this reference.</p><a href="' +
           e(model) + '">See all ' + e(family) + ' references</a></section>';
         const content = breadcrumbs([...parents, [family, model]]) + '<h1>' + e(title) +
-          '</h1><section><h2>Specifications</h2>' + byCode.map(referenceSpec).join('\n') +
+          '</h1><section><h2>Specifications</h2>' + byCode.map(record => referenceSpec(record, prices.forRecord(record))).join('\n') +
           '<div class="watch-browse-links"><a href="/privacy/#changes-and-contact">Report an Error</a></div></section>' + more;
         page(route, title, 'See ' + numberOfVariants + ' of the ' + title + ' with specifications and links to the maker website.',
           content, { ...meta, watch_reference: reference, robots: 'noindex,follow', sitemap: false });
@@ -297,23 +309,20 @@ export function measure(pages, { report = false, source = true } = {}) {
   return { max, total };
 }
 
-// The directory can contain more pages than the process can open at once.
-function* batches(items) {
-  for (let start = 0; start < items.length; start += 128) {
-    yield items.slice(start, start + 128);
+// More than 19,000 pages can exceed the host's open file limit.
+async function inBatches(items, action) {
+  const results = [];
+  for (let start = 0; start < items.length; start += 256) {
+    results.push(...await Promise.all(items.slice(start, start + 256).map(action)));
   }
+  return results;
 }
 
 export async function readPages(directory) {
   const paths = (await readdir(directory, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => join(entry.parentPath, entry.name)).sort();
-  const pages = new Map();
-  for (const batch of batches(paths)) {
-    const contents = await Promise.all(batch.map(path => readFile(path, 'utf8')));
-    batch.forEach((path, i) => pages.set(path.slice(directory.length + 1), contents[i]));
-  }
-  return pages;
+  return new Map(await inBatches(paths, async path => [path.slice(directory.length + 1), await readFile(path, 'utf8')]));
 }
 
 export async function build(destination = output) {
@@ -326,13 +335,12 @@ export async function build(destination = output) {
   for (const [path, html] of previous ?? []) {
     if (!pages.has(path) && html.includes(GENERATED)) await unlink(join(destination, path));
   }
-  async function writePage([path, html]) {
+  await inBatches([...pages], async ([path, html]) => {
     if (previous?.get(path) === html) return;
     const target = join(destination, path);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, html);
-  }
-  for (const batch of batches([...pages])) await Promise.all(batch.map(writePage));
+  });
   if (destination === output) {
     await writeFile(join(root, photoManifest), JSON.stringify(photos, null, 2) + '\n');
   }

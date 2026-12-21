@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { existsSync, readFileSync, readdirSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { test } = require('node:test');
 
@@ -115,9 +115,8 @@ test('punctuated collisions rank first and both brands remain grouped, with exac
 
 test('market data count comes from all three files and the directory keeps every current record', t => {
   const dir = '_data/market/';
-  const rows = Object.fromEntries(readdirSync(resolve(root, dir)).map(file => [
-    file.replace('.json', ''), json(dir + file)
-  ]));
+  // Dated price observations repeat catalogue IDs and are separate from directory records.
+  const rows = Object.fromEntries(['auctions', 'editorial', 'retail'].map(name => [name, json(dir + name + '.json')]));
   const all = Object.values(rows).flat();
   assert.equal(new Set(all.map(row => row.id)).size, all.length);
   if (!process.env.SITE_DIR) {
@@ -129,6 +128,9 @@ test('market data count comes from all three files and the directory keeps every
   assert.deepEqual(cards.map(match => match[1]).sort(), all.filter(row => !row.historical).map(row => row.id).sort());
   const chartData = html.match(/<script id="market-data" type="application\/json">(.*?)<\/script>/s);
   assert.deepEqual(JSON.parse(chartData[1]), rows);
+  const app = readFileSync(resolve(process.env.SITE_DIR, 'app/index.html'), 'utf8');
+  const prices = app.match(/<script id="market-data" type="application\/json">(.*?)<\/script>/s);
+  assert.deepEqual(JSON.parse(prices[1]), json(dir + 'prices.json'));
   if (process.env.BASE_SITE_DIR) {
     const base = readFileSync(resolve(process.env.BASE_SITE_DIR, 'market-intelligence/index.html'), 'utf8');
     const originals = [...base.matchAll(/<details class="data-record"[^>]*data-record-id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
