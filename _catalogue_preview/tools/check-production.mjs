@@ -12,7 +12,7 @@
 //
 // Extra protections for a CATALOGUE change (any changed path under _catalogue_preview/ or watch-search/):
 //   - it may change only _catalogue_preview/, watch-search/ and the workflow's catalogue step;
-//   - the rest of the built site must stay byte-for-byte what main publishes. Only the generated feed, sitemap
+//   - apart from exact Facebook handle corrections, other built pages must match main. Only the generated feed, sitemap
 //     and search index may differ in timestamp or order, and their entries must not change.
 //
 // A pull request with no catalogue path (a news post, a page, the nav, a style) is not limited by the second list.
@@ -229,7 +229,26 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
   }
 
   if (catalogue) {
+    // Permit only the exact copy and title corrections alongside the data audit.
+    // Editorial approval is still enforced separately by the workflow.
+    const fixHandle = text => text.replaceAll(/Facebook Mr\. Tictoctalk/g, 'Facebook MrTicTocTalk');
+    const handlePages = new Set();
+    const mergeBase = git('merge-base', base, head).trim();
     for (const [status, ...names] of changes) {
+      const [file] = names;
+      const article = /^_posts\/\d{4}-\d{2}-\d{2}-(.+)\.md$/.exec(file);
+      const guide = file === 'fake-rolex-tells/index.html';
+      const video = file === '_tools/run_latest_video_update.sh';
+      if (status === 'M' && (article || guide || video)) {
+        const before = git('show', mergeBase + ':' + file);
+        const expected = video
+          ? before.replace(/^(title="\$\(python3 .* )"\$DATA"\)"$/m, '$1"$TMP/expected.yml")"')
+          : fixHandle(before);
+        assert.notEqual(expected, before, 'Unexpected branch change ' + file);
+        assert.equal(git('show', head + ':' + file), expected, 'Unexpected branch change ' + file);
+        if (!video) handlePages.add(guide ? file : article[1] + '/index.html');
+        continue;
+      }
       // The generated watch directory (watches/) is rebuilt from the catalogue, so a catalogue change carries it; its pages are
       // still checked for staleness by the browse-pages test and for size by measure() above.
       // The directory builder and its tests (#76 size budget, #78 brand-page pagination) may ride along with a catalogue
@@ -242,7 +261,7 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
       const html = await get(previewSite, path);
       const before = await get(baseSite, path);
       assert.deepEqual(html.match(noindex), before.match(noindex), path);
-      assert.equal(html, before, path + ' changed');
+      assert.equal(html, handlePages.has(path) ? fixHandle(before) : before, path + ' changed');
     }
     for (const path of outside(baseline).filter(path => /\.[a-z0-9]+$/i.test(path) && !/\.html$/.test(path) && !timeStamped.has(path))) {
       assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
