@@ -323,7 +323,71 @@ function compareValue(a, b) {
   return (b.cents ?? -1) - (a.cents ?? -1);
 }
 
+function renderBreakdown(watches) {
+  byId('breakdown').hidden = !watches.length;
+  const groups = new Map();
+  for (const watch of watches) {
+    const brand = watch.brand?.trim() || 'Unknown brand';
+    const key = brand.toLowerCase();
+    if (!groups.has(key)) groups.set(key, { brand, items: [] });
+    groups.get(key).items.push(watch);
+  }
+  function row(name, items) {
+    const card = make('section');
+    card.append(make('strong', caption(name) + ' · ' + countLabel(items.length)));
+    for (const [label, amounts] of [
+      ['Paid', items.map(item => item.purchase)],
+      ['Verified', items.map(item => prices?.forWatch(item)?.value?.cents)]
+    ]) {
+      const known = amounts.filter(amount => amount > 0);
+      const total = known.reduce((sum, amount) => sum + BigInt(amount), 0n);
+      const amount = known.length ? formatValue(total) + ' (' + known.length + ' of ' + items.length + ')' :
+        label === 'Paid' ? 'Not recorded' : 'No verified prices yet';
+      card.append(make('div', label + ' · ' + amount));
+    }
+    return card;
+  }
+  byId('brand-values').replaceChildren(row('All brands', watches),
+    ...Array.from(groups.values()).sort((a, b) => a.brand.localeCompare(b.brand))
+      .map(group => row(group.brand, group.items)));
+}
+
+function selectedVariants() {
+  if (selection.size < 2 || selection.size > 3) return [];
+  const records = state.watches.filter(watch => selection.has(watch.id))
+    .map(watch => exactRecord(watch, catalogue));
+  return records.every(Boolean) && new Set(records.map(record => record.id)).size === selection.size ? records : [];
+}
+
+byId('close-compare').addEventListener('click', requestClose);
+byId('compare').addEventListener('click', () => {
+  const records = selectedVariants();
+  if (!records.length) return;
+  const root = byId('variants');
+  root.style.setProperty('--columns', records.length);
+  root.replaceChildren();
+  const specs = records.map(record => specificationFields(record));
+  function line(label, values) {
+    const group = make('div', undefined, 'compare-row');
+    group.append(make('strong', label));
+    for (const value of values) group.append(make('span', caption(value) || 'Not listed'));
+    root.append(group);
+  }
+  line('Watch', records.map(record => watchName(itemOf(record, photoData))));
+  line('Reference', records.map(record => record.reference));
+  line('Verified price · USD', records.map(record => {
+    const price = prices.forRecord(record)?.value;
+    return price?.cents > 0 ? formatValue(price.cents) + ' · ' + price.label : 'No verified price for this variant yet';
+  }));
+  for (const key of Object.keys(specs[0])) {
+    const values = specs.map(fields => fields[key]);
+    if (values.some(Boolean)) line(key, values);
+  }
+  showDialog(byId('comparison'));
+});
+
 function renderHome(entries, totals) {
+  renderBreakdown(state.watches);
   const { total, missing } = totals;
   const { watches, error } = state;
   byId('total').textContent = total == null ? 'No value yet' : formatValue(total);
@@ -401,6 +465,9 @@ function renderCollection(entries = ownedEntries()) {
   byId('unvalued').setAttribute('aria-pressed', String(unvalued));
   byId('select-watches').setAttribute('aria-pressed', String(selecting));
   byId('select-watches').textContent = selecting ? 'Done' : 'Select';
+  byId('compare').disabled = !selectedVariants().length;
+  byId('compare-help').hidden = !byId('compare').disabled;
+  byId('start-compare').hidden = selecting;
   byId('selection-actions').hidden = !selecting;
   byId('selected-count').textContent = selection.size + ' selected';
   byId('move-selected').disabled = byId('delete-selected').disabled = !selection.size;
@@ -824,13 +891,13 @@ async function quickAdd(item, target, control, fromPreview = false) {
 function marketPanel(summary, watch) {
   const panel = make('div', undefined, 'surface price-card');
   panel.innerHTML = pricePanel(summary, "h2", watch);
+  if (!summary) panel.append(make('p', 'We only show prices that match this exact variant. Similar watches may have different prices.', 'label'));
   return panel;
 }
 
-function renderSpecs(root, record, watch = {}) {
-  const list = make('dl', undefined, 'facts');
+function specificationFields(record, watch = {}) {
   const specs = watch.specs ?? {};
-  const fields = {
+  return {
     Collection: caption(record?.collection ?? watch.collection),
     'Maker code': record?.product_code,
     'Case size': record?.case_size_mm ? record.case_size_mm + ' mm' : specs.size,
@@ -839,7 +906,11 @@ function renderSpecs(root, record, watch = {}) {
     'Bracelet / strap': caption(record?.bracelet || specs.bracelet),
     Metal: caption(record?.metal || specs.metal)
   };
-  addFacts(list, fields);
+}
+
+function renderSpecs(root, record, watch) {
+  const list = make('dl', undefined, 'facts');
+  addFacts(list, specificationFields(record, watch));
   if (list.childElementCount) root.append(make('h2', 'Specifications'), list);
 }
 
@@ -1127,6 +1198,7 @@ function toggleSelected(id) {
   renderCollection();
 }
 
+byId('start-compare').addEventListener('click', () => byId('select-watches').click());
 byId('select-watches').addEventListener('click', () => {
   selecting = !selecting;
   if (!selecting) selection.clear();

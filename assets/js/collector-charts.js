@@ -74,7 +74,7 @@
     }
     const choices = [...groups].map(([key, group]) => {
       const {brand, model, reference} = group[0].record;
-      return [key, [brand, model, reference].filter(Boolean).join(' ')];
+      return [key, [brand, model, reference].filter(Boolean).join(' ').replace(/[-–—]/g, ' ')];
     }).sort((a, b) => a[1].localeCompare(b[1]));
     // Prefer a series with individual sales, then the reference with the most observations.
     let initial = choices[0][0];
