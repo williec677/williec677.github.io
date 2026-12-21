@@ -7,6 +7,9 @@ const { test } = require('node:test');
 const load = import('../build-browse-pages.mjs');
 const root = resolve(__dirname, '../..');
 
+const items = html => JSON.parse(html.match(/^items: (.+)$/m)?.[1] ?? '[]');
+const ids = html => items(html).map(item => item[0]);
+
 const redirects = new Map([
   ['rolex/cosmograph-daytona/page/6/index.html', '/watches/rolex/cosmograph-daytona/page/5/'],
   ['rolex/datejust/page/7/index.html', '/watches/rolex/datejust/page/6/']
@@ -55,9 +58,11 @@ test('every brand, family and reference has its own slug, title, description and
       const html = pages.get(route.slice('/watches/'.length) + 'index.html');
       assert.match(html, /robots: "noindex,follow"/);
       assert.match(html, /sitemap: false/);
-      assert.ok(html.includes('<article class="directory-spec" id="' + record.id + '"'), record.id);
-      assert.ok(html.includes('<h3>' + record.product_code + '</h3>'), record.product_code);
-      assert.ok(html.includes('<time>' + record.checked_on + '</time>'), record.id);
+      const item = items(html).find(([id]) => id === record.id);
+      assert.ok(item, record.id);
+      assert.deepEqual(item.slice(1, 5), [record.model || record.collection, record.checked_on,
+        record.source_url, record.product_code]);
+      for (const value of item[5]) assert.doesNotMatch(value, / - |[–—]/);
     }
   }
   for (const [family, expected] of expectedModelRows) {
@@ -68,7 +73,8 @@ test('every brand, family and reference has its own slug, title, description and
       const html = pages.get(url.slice('/watches/'.length) + 'index.html');
       assert.ok(html, 'Missing reference list at ' + url);
       assert.doesNotMatch(html, /noindex/);
-      covered.push(...[...html.matchAll(/<li class="directory-row" id="([^"]+)"/g)].map(match => match[1]));
+      assert.ok(html.includes('{% include watch-rows.html %}'));
+      covered.push(...ids(html));
       if (previous) assert.equal(html.match(/rel="prev" href="([^"]+)"/)?.[1], previous);
       const next = html.match(/rel="next" href="([^"]+)"/)?.[1];
       if (next) {
@@ -95,6 +101,7 @@ test('every brand, family and reference has its own slug, title, description and
   for (const key of ['permalink', 'title', 'description']) {
     const values = [...pages.values()].map(html => frontMatterValue(html, key));
     assert.equal(new Set(values).size, pages.size, key);
+    if (key === 'title') for (const title of values) assert.doesNotMatch(title, / - |[–—]/);
     assert.ok(values.every(Boolean), key);
     if (key === 'permalink') assert.deepEqual(new Set(values), routes);
   }
@@ -120,12 +127,9 @@ test('directory photos appear only on matching product rows', async () => {
     for (const tile of html.matchAll(/<a class="watch-tile"[^>]*><img src="([^"]+)"/g)) {
       assert.match(tile[1], /\/silhouette-[a-z]+\.svg$/, path);
     }
-    const rows = /<li class="directory-row" id="([^"]+)"[^>]*><img src="([^"]+)"/g;
-    const twoTone = /(?:rolex-sea-dweller|sea-dweller-thumb)\.webp/g;
+    if (!html.includes('{% include watch-rows.html %}')) continue;
     let pageRolesor = 0;
-    const picturedRows = [...html.matchAll(rows)];
-    assert.equal(picturedRows.length, (html.match(/<li class="directory-row"/g) ?? []).length, path);
-    for (const [, id, src] of picturedRows) {
+    for (const [id, , , , , , src] of items(html)) {
       const code = id.startsWith('rolex-') ? id.slice('rolex-'.length).toUpperCase() : '';
       const thumb = thumbs.get(code);
       if (thumb) assert.equal(src, thumb, id);
@@ -135,7 +139,6 @@ test('directory photos appear only on matching product rows', async () => {
         pageRolesor++;
       }
     }
-    assert.equal([...html.matchAll(twoTone)].length, pageRolesor, path);
     rolesorCount += pageRolesor;
   }
   assert.equal(rolesorCount, Number(thumbs.has('M126603-0001')));
@@ -152,6 +155,21 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
   const { measure, readPages } = await load;
   const pages = await readPages(join(built, 'watches'));
   measure(pages, { report: true, source: false });
+  const source = await readPages(join(root, 'watches'));
+  for (const [path, html] of pages) {
+    const expected = ids(source.get(path));
+    if (!expected.length) continue;
+    const actual = [...html.matchAll(/<(?:article class="directory-spec"|li class="directory-row") id="([^"]+)"/g)];
+    assert.deepEqual(actual.map(match => match[1]), expected, path);
+    for (const [id, , checked, , code, , thumb] of items(source.get(path))) {
+      assert.ok(html.includes('<time>' + checked + '</time>'), id);
+      if (source.get(path).includes('watch_reference:')) {
+        assert.ok(html.includes('<h3>' + code + '</h3>'), id);
+      } else {
+        assert.ok(html.includes('src="' + thumb + '"'), id);
+      }
+    }
+  }
   const sitemap = await fs.readFile(join(built, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/watches\/rolex\/submariner\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/mrtictoctalk\.com\/collector-vault\/<\/loc>/);

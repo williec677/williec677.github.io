@@ -1,0 +1,27 @@
+{%- assign path = page.permalink | split: '/' -%}
+{%- capture brand_url -%}/watches/{{ path[2] }}/{%- endcapture -%}
+{%- capture family_url -%}{{ brand_url }}{{ path[3] }}/{%- endcapture -%}
+{%- assign family = page.watch_family | replace: ' - ', ' ' | escape -%}
+<nav class="directory-crumbs" aria-label="Breadcrumb"><a href="/watches/">Brands</a><a href="{{ brand_url }}">{{ page.watch_maker | escape }}</a><a href="{{ family_url }}">{{ family }}</a></nav>
+<h1>{{ page.title | escape }}</h1>
+<section><h2>Specifications</h2>
+{% for watch in page.items %}
+  <article class="directory-spec" id="{{ watch[0] | escape }}" data-watch-model="{{ watch[1] | escape }}">
+    <h3>{{ watch[4] | escape }}</h3>
+    <dl aria-label="Watch specifications">
+    {% assign labels = 'Model,Dial,Bezel,Bracelet,Size,Material' | split: ',' %}
+    {% for value in watch[5] %}{% unless value == empty %}
+      <div><dt>{{ labels[forloop.index0] }}</dt><dd>{{ value | escape }}</dd></div>
+    {% endunless %}{% endfor %}
+    </dl>
+    <div class="watch-browse-links">{% include watch-source.html %}</div>
+  </article>
+{% endfor %}
+<div class="watch-browse-links"><a href="/privacy/#changes-and-contact">Report an Error</a></div></section>
+<section class="watch-browse-links"><h2>Other versions of this reference</h2>
+{% if page.items.size > 1 %}
+  <ul>{% for watch in page.items %}<li><a href="#{{ watch[0] | escape }}">{{ watch[4] | escape }}</a></li>{% endfor %}</ul>
+{% else %}
+  <p>We list one version of this reference.</p><a href="{{ family_url }}">See all {{ family }} references</a>
+{% endif %}
+</section>
