@@ -337,7 +337,7 @@ function renderBreakdown(watches) {
     card.append(make('strong', caption(name) + ' · ' + countLabel(items.length)));
     for (const [label, amounts] of [
       ['Paid', items.map(item => item.purchase)],
-      ['Verified', items.map(item => prices?.forWatch(item)?.value.cents)]
+      ['Verified', items.map(item => prices?.forWatch(item)?.value?.cents)]
     ]) {
       const known = amounts.filter(amount => amount > 0);
       const total = known.reduce((sum, amount) => sum + BigInt(amount), 0n);
@@ -888,9 +888,9 @@ async function quickAdd(item, target, control, fromPreview = false) {
   }
 }
 
-function marketPanel(summary) {
+function marketPanel(summary, watch) {
   const panel = make('div', undefined, 'surface price-card');
-  panel.innerHTML = pricePanel(summary);
+  panel.innerHTML = pricePanel(summary, "h2", watch);
   if (!summary) panel.append(make('p', 'We only show prices that match this exact variant. Similar watches may have different prices.', 'label'));
   return panel;
 }
@@ -929,7 +929,7 @@ function openPreview(record) {
   error.id = 'preview-error';
   error.setAttribute('role', 'alert');
   error.hidden = true;
-  root.append(actions, error, marketPanel(prices.forRecord(record)), shoppingLink(item));
+  root.append(actions, error, marketPanel(prices.forRecord(record), record), shoppingLink(item));
   root.append(familyProgress(record));
   renderSpecs(root, record);
   showDialog(byId('preview-dialog'), undefined, () => add.disabled || want.disabled);
@@ -1394,7 +1394,7 @@ function renderDetail(root, { watch, cents, label }) {
   });
   if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
   values.append(make('h2', 'Value'), list);
-  const market = marketPanel(prices?.forWatch(watch));
+  const market = marketPanel(prices?.forWatch(watch), watch);
   market.append(shoppingLink(watch));
   const info = make('section', undefined, 'surface detail-section');
   const record = exactRecord(watch, catalogue);

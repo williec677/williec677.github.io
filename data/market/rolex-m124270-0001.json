@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m124270-0001",
+    "product_code": "M124270-0001",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Smooth",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/explorer/m124270-0001",
+    "price_usd": 7900,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-11-13",
+    "brand": "Rolex",
+    "reference": "124270",
+    "case_size_mm": 36,
+    "bracelet": "Oyster, three-piece solid links"
+  }
+]

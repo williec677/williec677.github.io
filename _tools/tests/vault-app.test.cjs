@@ -11,11 +11,10 @@ test('Vault app values precede retail, match the full identity and add exact cen
   const { collectionValue, formatValue } = await import('../../app/values.mjs');
   const { priceIndex } = await import('../../app/prices.mjs');
   const record = { id: 'test-silver', maker: 'Test', model: 'One', reference: '01',
-    product_code: '01A', dial: 'Silver', metal: 'Steel' };
+    bracelet:'Steel', case_size_mm:40, product_code: '01A', dial: 'Silver', metal: 'Steel' };
   const watch = { brand: record.maker, model: record.model, reference: record.reference,
-    catalogue_id: record.id, specs: { dial: record.dial, metal: record.metal } };
-  const prices = priceIndex([record], [{ ...record, price_type: 'retail', price_usd: 6900, observed_date: '2025-11-03' },
-    { ...record, price_type: 'retail', price_usd: 6600, observed_date: '2024-11-01' }]);
+    catalogue_id: record.id, specs: { size:'40 mm', bracelet:'Steel', dial: record.dial, metal: record.metal } };
+  const prices = priceIndex([record], [{ ...record, brand:record.maker, count:1, price_type: 'retail', price_usd: 6900, observed_date: '2025-11-03' }]);
   const unknown = [{ ...watch, brand: 'Other' }, { ...watch, reference: '1' },
     { ...watch, reference: '0' }, { ...watch, reference: undefined }];
   assert.deepEqual(collectionValue([watch, { ...watch, estimate: 0 }, ...unknown], prices), {
@@ -233,9 +232,9 @@ test('Vault app counts purchase prices when an estimate and exact retail match a
   const { collectionValue } = await import('../../app/values.mjs');
   const { priceIndex } = await import('../../app/prices.mjs');
   const record = { id: 'test-1', maker: 'Test', model: 'One', reference: 'H1',
-    product_code: 'H1', metal: 'Steel', dial: 'Black' };
-  const prices = priceIndex([record], [{ ...record, price_type: 'retail', price_usd: 675, observed_date: '2025-06-01' }]);
-  const priced = { brand: 'Test', reference: 'H1', catalogue_id: record.id, metal: 'Steel', dial: 'Black', purchase: 950000 };
+    bracelet:'Steel', case_size_mm:40, product_code: 'H1', metal: 'Steel', dial: 'Black' };
+  const prices = priceIndex([record], [{ ...record, brand:record.maker, count:1, price_type: 'retail', price_usd: 675, observed_date: '2025-06-01' }]);
+  const priced = { brand: 'Test', reference: 'H1', catalogue_id: record.id, bracelet:'Steel', case_size_mm:40, metal: 'Steel', dial: 'Black', purchase: 950000 };
   assert.deepEqual(collectionValue([priced, { ...priced, estimate: 0 }, { purchase: 950025 }, { purchase: 0 }, {}], prices), {
     total: 1017525n, missing: 1,
     values: [{ cents: 67500, label: 'Retail', tracked: true }, { cents: 0, label: 'Personal estimate' },

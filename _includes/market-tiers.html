@@ -1,0 +1,19 @@
+<section class="tier-picker">
+  <label for="tier-watch">Compare prices by exact variant</label>
+  <select id="tier-watch"></select>
+  <div id="tier-results" aria-live="polite"></div>
+  <script type="application/json" id="tier-data">{{ site.data.market.prices | jsonify | replace: '<', '\u003c' }}</script>
+  <script type="module">
+    import {pricePanel} from '/app/prices.mjs';
+    const rows = JSON.parse(document.querySelector('#tier-data').textContent);
+    const selector = document.querySelector('#tier-watch');
+    for (const [id,row] of new Map(rows.map(r=>[r.id,r]))) {
+      selector.add(new Option((row.brand+' · '+row.product_code+' · '+row.dial).replace(/[–—]/g,' '),id));
+    }
+    function render() {
+      document.querySelector('#tier-results').innerHTML = pricePanel({groups:rows.filter(r=>r.id===selector.value)});
+    }
+    selector.addEventListener('change',render);
+    render();
+  </script>
+</section>
