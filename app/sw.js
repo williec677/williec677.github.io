@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 14;
+const VERSION = 15;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -8,6 +8,7 @@ const MAX_PHOTO_BYTES = 512 * 1024;
 const CATALOGUE = '/watch-search/data/index.json';
 const SILHOUETTE = '/assets/img/models/silhouette-sport.svg';
 const STATIC = [
+  "/assets/css/market-tiers.css",
   '/app/', '/app/app.css', '/app/app.js', '/app/discovery.js', '/app/install.js', '/app/values.mjs', '/app/portfolio.mjs',
   '/app/prices.mjs', '/app/price-search.mjs', '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/backup.js',
   '/app/manifest.webmanifest', '/app/maskable-512.png',

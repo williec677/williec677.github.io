@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m126610ln-0001",
+    "product_code": "M126610LN-0001",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/submariner/m126610ln-0001",
+    "price_usd": 11350,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-11-13",
+    "brand": "Rolex",
+    "reference": "126610LN",
+    "case_size_mm": 41,
+    "bracelet": "Oyster, three-piece solid links"
+  }
+]
