@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { validIndex, validRecord } from '../watch-search/catalogue.js';
 import { brandPath, display, families, familyPath, slug, stylesOf, watchCount } from '../watch-search/lookup.js';
 
+import { priceIndex, pricePanel } from '../app/prices.mjs';
+import { validatePrices } from './refresh-prices.mjs';
 import { photoFor, validPhotos } from '../watch-search/photos.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -111,10 +113,16 @@ function identity(record) {
   return [record.id, record.model || record.collection, record.checked_on, record.source_url];
 }
 
-function referenceSpec(record) {
+function referenceSpec(record, summary) {
   const size = record.case_size_mm && record.case_size_mm + ' mm';
   const facts = [record.model, record.dial, record.bezel, record.bracelet, size, record.metal];
-  return [...identity(record), record.product_code, facts.map(value => value ? wording(value) : '')];
+  const item = [...identity(record), record.product_code, facts.map(value => value ? wording(value) : '')];
+  // Only priced variants need the original identity fields for saving from the directory.
+  if (summary) {
+    const { product_code, metal, dial, bezel, bracelet } = record;
+    item.push({ variant: { product_code, metal, dial, bezel, bracelet }, panel: pricePanel(summary, 'h4') });
+  }
+  return item;
 }
 
 function rowData(record, photo) {
@@ -175,6 +183,10 @@ async function pagesWithPhotos(photos) {
     makers.push({ ...entry, records });
   }
   assert.equal(new Set(all.map(record => record.id)).size, all.length, 'Duplicate catalogue IDs');
+
+  const observations = await json('_data/market/prices.json');
+  validatePrices(observations, all);
+  const prices = priceIndex(all, observations);
 
   function page(route, title, description, content, metadata = {}) {
     assert(!pages.has(route), 'Duplicate watch slug ' + route);
@@ -282,7 +294,8 @@ async function pagesWithPhotos(photos) {
         const byCode = [...variants].sort((a, b) => byName(a.product_code, b.product_code));
         const numberOfVariants = byCode.length + (byCode.length === 1 ? ' version' : ' versions');
         page(route, title, 'See ' + numberOfVariants + ' of the ' + title + ' with specifications and links to the maker website.',
-          '', { ...meta, items: byCode.map(referenceSpec), watch_reference: reference,
+          '', { ...meta, items: byCode.map(record => referenceSpec(record, prices.forRecord(record))),
+            watch_reference: reference,
             robots: 'noindex,follow', sitemap: false });
       }
     }

@@ -6,7 +6,8 @@
 <h1>{{ page.title | escape }}</h1>
 <section><h2>Specifications</h2>
 {%- for watch in page.items -%}
-  <article class="directory-spec" id="{{ watch[0] | escape }}" data-watch-model="{{ watch[1] | escape }}">
+  {%- assign price = watch[6] -%}
+  <article class="directory-spec" id="{{ watch[0] | escape }}" data-watch-model="{{ watch[1] | escape }}"{% if price %} data-variant="{{ price.variant | jsonify | escape }}"{% endif %}>
     <h3>{{ watch[4] | escape }}</h3>
     <dl aria-label="Watch specifications">
     {%- assign labels = 'Model,Dial,Bezel,Bracelet,Size,Material' | split: ',' -%}
@@ -14,6 +15,7 @@
       <div><dt>{{ labels[forloop.index0] }}</dt><dd>{{ value | escape }}</dd></div>
     {%- endunless -%}{%- endfor -%}
     </dl>
+    {{- price.panel -}}
     <div class="watch-browse-links">{%- include watch-source.html -%}</div>
   </article>
 {%- endfor -%}

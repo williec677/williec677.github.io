@@ -217,7 +217,7 @@
       "model": "SUB 200 Aquamarine",
       "reference": "796.10.241.10",
       "product_code": "796.10.241.10",
-      "metal": "Dimensions",
+      "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -630,7 +630,7 @@
       "model": "SUB 200T Caribbean",
       "reference": "804.10.201.10",
       "product_code": "804.10.201.10",
-      "metal": "Dimensions",
+      "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -652,7 +652,7 @@
       "model": "SUB 200T Aquamarine",
       "reference": "804.10.241.10",
       "product_code": "804.10.241.10",
-      "metal": "Dimensions",
+      "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

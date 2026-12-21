@@ -36,7 +36,9 @@ async function put(root, path, text) {
   await writeFile(join(root, path), pretty(text));
 }
 const html = body => '<nav>\n' + NAV + '<a href="/tools/">Tools</a>\n</nav>\n<p>' + body + '</p>\n';
+const oldHandle = ['Facebook Mr.', 'Tictoctalk'].join(' ');
 const baseSite = {
+  'fake-rolex-tells/index.html': html(oldHandle),
   'index.html': html('Home'),
   'about/index.html': html('About'),
   'news/a-post/index.html': html('A post'),
@@ -68,6 +70,7 @@ async function scenario({ head = async () => {}, site = async () => {}, source =
   git('init', '-q', '-b', 'main');
   await put(repo, WORKFLOW, workflow);
   await put(repo, '_layouts/default.html', 'Original layout\n');
+  await put(repo, 'fake-rolex-tells/index.html', oldHandle);
   await put(repo, 'about.md', 'About\n');
   await put(repo, '_catalogue_preview/verified/rolex.json', sourceFile(RECORDS));
   await put(repo, '_catalogue_preview/notes.md', 'Notes\n');
@@ -97,6 +100,22 @@ const fails = async (options, pattern) => {
 };
 const catalogueEdit = async (repo, write) => write(repo, '_catalogue_preview/notes.md', 'Changed notes\n');
 const regenerated = [...RECORDS, verified('rolex-m228238-0001')];
+
+test('a catalogue update permits only the exact Facebook handle correction', async () => {
+  const path = 'fake-rolex-tells/index.html';
+  const corrected = 'Facebook MrTicTocTalk';
+  const head = async (repo, write) => {
+    await catalogueEdit(repo, write);
+    await write(repo, path, corrected);
+  };
+  const site = (root, write) => write(root, path, html(corrected));
+  await passes({ head, site }, { catalogue: true });
+  await fails({ head: async (repo, write) => {
+    await head(repo, write);
+    await write(repo, path, corrected + ' extra');
+  }, site }, /Unexpected branch change/);
+  await fails({ head, site: (root, write) => write(root, path, html('extra')) }, /changed/);
+});
 
 test('a catalogue change with an unchanged site passes', async () => {
   await passes({ head: catalogueEdit }, { catalogue: true });

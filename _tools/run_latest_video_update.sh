@@ -64,7 +64,7 @@ vid="$(grep -E '^video_id=' <<<"$out" | tail -n1 | cut -d= -f2)"
 cmp -s "$DATA" "$TMP/expected.yml" || fail "updater output differs from expected content"
 git checkout -q -- "$DATA"   # keep the tree clean; the expected content is kept in $TMP/expected.yml
 [ -z "$(git status --porcelain)" ] || fail "unexpected local changes"
-title="$(python3 -c "import yaml,sys;print(yaml.safe_load(open(sys.argv[1]))['title'])" "$DATA")"
+title="$(python3 -c "import yaml,sys;print(yaml.safe_load(open(sys.argv[1]))['title'])" "$TMP/expected.yml")"
 
 if [ "${LATEST_VIDEO_DRY_RUN:-0}" = "1" ]; then
   status "DRY_RUN would update to $vid ($title)"

@@ -287,7 +287,12 @@ h2 { font-size: 1.28rem; }
 .chart-line { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .chart-readout { position: absolute; top: 0; right: 4px; margin: 0; pointer-events: none; font-size: .75rem; color: var(--gold); background: #242421; border-radius: 5px; padding-inline: 5px; }
 .paid-summary { margin-top: 9px; padding-top: 10px; border-top: 1px solid #ffffff18; }
-.value-method { margin: 8px 2px 17px; color: var(--muted); font-size: .78rem; }
+.total.no-value { font-size: 1.7rem; }
+#coverage { color: #e4dccc; font-size: .88rem; }
+.value-method { margin: 0 2px 12px; color: var(--muted); font-size: .84rem; }
+.value-method summary, .market-prices summary { padding-block: 12px; cursor: pointer; color: var(--gold); }
+.value-method p { margin: 0 0 8px; }
+#empty { margin-top: 14px; }
 .home-group { margin: 15px 0 18px; }
 .home-group h2 { margin-bottom: 8px; }
 .home-group .section-heading h2 { margin: 0; }
@@ -403,23 +408,25 @@ select {
 #add-destination { margin-bottom: 8px; }
 #browse h2 { margin: 12px 0 7px; }
 .brand-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-.search-card .tile-copy { padding-top: 12px; }
+#results { grid-template-columns: 1fr; gap: 9px; }
+.search-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 8px; }
+.search-card button.tile-main { display: grid; grid-template-columns: clamp(56px, 18vw, 90px) minmax(0, 1fr); align-items: center; gap: 10px; }
+.search-card .watch-photo img { aspect-ratio: 1; border-radius: 9px; }
+.search-card .tile-copy { padding: 2px 0; }
+.search-card .reference { font-size: .78rem; line-height: 1.35; }
+.search-card .watch-value { font-size: .84rem; }
 .search-card .quick-add {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-  display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid #332719;
-  border-radius: 50%;
+  width: 52px;
+  border-radius: 14px;
   background: var(--gold);
   color: #271c0c;
-  font-size: 1.5rem;
+  font-size: .9rem;
   font-weight: 700;
-  text-align: center;
-  line-height: 1;
+}
+.quick-add.added { background: #203d34; color: var(--up); font-size: 1.35rem; }
+@media (min-width: 760px) {
+  #results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #search button.secondary { margin: 0 0 8px; }
 .wanted-card > button { height: auto; }
@@ -450,6 +457,31 @@ select {
 .facts > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px; border-bottom: 1px solid var(--edge); padding-bottom: 5px; }
 .facts dt { color: var(--muted); font-size: .89rem; }
 .facts dd { margin: 0; text-align: right; white-space: pre-wrap; }
+#preview-dialog .section-heading { margin-bottom: 8px; }
+#preview-content .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#preview-content .actions button { width: 100%; padding-inline: 5px; }
+#preview-content .price-card { margin: 14px 0; background: var(--base); padding: 12px; }
+#preview-content .shopping { margin-bottom: 16px; }
+.price-card .shopping a { width: 100%; }
+.price-empty { color: var(--muted); }
+.market-prices { font-size: .88rem; }
+.market-prices dl { margin: 10px 0; }
+.market-prices dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 8px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--edge);
+}
+.market-prices dt, .market-prices time { color: var(--muted); }
+.market-prices dd { margin: 0 0 0 auto; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.market-prices dd:has(time) { color: var(--gold); font-size: 1rem; line-height: 1.25; }
+.market-prices time { font-size: .78rem; font-weight: 400; }
+.market-prices ul { list-style: none; padding: 0; margin: 0; }
+.market-prices li { margin-bottom: 10px; }
+.market-prices a { text-underline-offset: 3px; }
 .shopping { margin-top: 10px; }
 .shopping-query { margin: 6px 0 0; font-size: .78rem; overflow-wrap: anywhere; }
 .wanted-card .shopping-query { display: none; }
