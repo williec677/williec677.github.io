@@ -8,20 +8,19 @@ const root = path.resolve(__dirname, '../..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
 test('Vault app values precede retail, match the full identity and add exact cents', async () => {
-  const { collectionValue, formatValue, retailPrices } = await import('../../app/values.mjs');
-  const prices = retailPrices({
-    retail: [{ brand: 'Grand Seiko', reference: 'SBGA211', price: 6900 },
-      { brand: 'Grand Seiko', reference: 'SBGA211', price: 6600 }],
-    available: [{ brand: 'Seiko', ref: 'SRPD55', list_price: 350, sale_price: 200 },
-      { brand: 'Tissot', ref: 'T137.407', list_price: 850 }]
-  });
-  const grand = { brand: 'Grand Seiko', reference: 'sbga211' };
-  const seiko = { brand: 'Seiko', reference: 'SRPD55' };
-  const unknown = [{ brand: 'Seiko', reference: 'SBGA211' }, { brand: 'Tissot', reference: 'T137407' },
-    { brand: 'Seiko', reference: 'SRPD' }, { brand: 'Seiko' }];
-  assert.deepEqual(collectionValue([grand, seiko, { ...grand, estimate: 0 }, ...unknown], prices), {
-    total: 725000n, missing: 4,
-    values: [{ cents: 690000, label: 'Retail price' }, { cents: 35000, label: 'Retail price' },
+  const { collectionValue, formatValue } = await import('../../app/values.mjs');
+  const { priceIndex } = await import('../../app/prices.mjs');
+  const record = { id: 'test-silver', maker: 'Test', model: 'One', reference: '01',
+    product_code: '01A', dial: 'Silver', metal: 'Steel' };
+  const watch = { brand: record.maker, model: record.model, reference: record.reference,
+    catalogue_id: record.id, specs: { dial: record.dial, metal: record.metal } };
+  const prices = priceIndex([record], [{ ...record, price_type: 'retail', price_usd: 6900, observed_date: '2025-11-03' },
+    { ...record, price_type: 'retail', price_usd: 6600, observed_date: '2024-11-01' }]);
+  const unknown = [{ ...watch, brand: 'Other' }, { ...watch, reference: '1' },
+    { ...watch, reference: '0' }, { ...watch, reference: undefined }];
+  assert.deepEqual(collectionValue([watch, { ...watch, estimate: 0 }, ...unknown], prices), {
+    total: 690000n, missing: 4,
+    values: [{ cents: 690000, label: 'Retail', tracked: true },
       { cents: 0, label: 'Personal estimate' }, ...unknown.map(() => ({ cents: null, label: 'Add value' }))]
   });
   assert.deepEqual(collectionValue([], prices), { total: null, missing: 0, values: [] });
@@ -77,7 +76,7 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
   const run = name => new Promise((resolve, reject) => handlers.get(name)({ waitUntil: task => task.then(resolve, reject) }));
   await run('install');
   const shards = JSON.parse(index).brands.flatMap(brand => brand.files.map(file => '/watch-search/data/' + file));
-  for (const url of ['/app/', '/app/app.js', '/app/install.js', '/app/app.css', '/app/values.mjs',
+  for (const url of ['/app/', '/app/app.js', '/app/install.js', '/app/app.css', '/app/values.mjs', '/app/prices.mjs',
     '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/manifest.webmanifest', '/app/maskable-512.png',
     '/watch-search/data/index.json',
     '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json',
@@ -231,12 +230,15 @@ test('Wishlist stores exact prices separately and preserves records on stale or 
 });
 
 test('Vault app counts purchase prices when an estimate and exact retail match are absent', async () => {
-  const { collectionValue, retailPrices } = await import('../../app/values.mjs');
-  const prices = retailPrices({ retail: [{ brand: 'Hamilton', reference: 'H1', price: 675 }], available: [] });
-  const priced = { brand: 'Hamilton', reference: 'H1', purchase: 950000 };
+  const { collectionValue } = await import('../../app/values.mjs');
+  const { priceIndex } = await import('../../app/prices.mjs');
+  const record = { id: 'test-1', maker: 'Test', model: 'One', reference: 'H1',
+    product_code: 'H1', metal: 'Steel', dial: 'Black' };
+  const prices = priceIndex([record], [{ ...record, price_type: 'retail', price_usd: 675, observed_date: '2025-06-01' }]);
+  const priced = { brand: 'Test', reference: 'H1', catalogue_id: record.id, metal: 'Steel', dial: 'Black', purchase: 950000 };
   assert.deepEqual(collectionValue([priced, { ...priced, estimate: 0 }, { purchase: 950025 }, { purchase: 0 }, {}], prices), {
     total: 1017525n, missing: 1,
-    values: [{ cents: 67500, label: 'Retail price' }, { cents: 0, label: 'Personal estimate' },
+    values: [{ cents: 67500, label: 'Retail', tracked: true }, { cents: 0, label: 'Personal estimate' },
       { cents: 950025, label: 'Purchase price' }, { cents: 0, label: 'Purchase price' },
       { cents: null, label: 'Add value' }]
   });

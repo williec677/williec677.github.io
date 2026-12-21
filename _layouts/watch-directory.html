@@ -3,6 +3,16 @@ layout: default
 ---
 <link rel="stylesheet" href="{{ '/assets/css/watch-directory.css' | relative_url }}">
 <div class="watch-browse-page"{% if page.watch_maker %} data-maker="{{ page.watch_maker | escape }}" data-family="{{ page.watch_family | escape }}"{% endif %}{% if page.watch_reference %} data-reference="{{ page.watch_reference | escape }}"{% endif %}>
-  {{ content }}
+  {% comment -%} Change display punctuation only. Keep exact maker text in data attributes for saved watches. {%- endcomment -%}
+  {%- if content contains ' - ' or content contains '–' or content contains '—' -%}
+    {%- assign fragments = content | split: '<' -%}
+    {%- for fragment in fragments -%}
+      {%- if forloop.first -%}{{ fragment }}
+      {%- else -%}
+        {%- assign parts = fragment | split: '>' -%}
+        <{{ parts[0] }}>{{ parts[1] | replace: ' - ', ' · ' | replace: '–', ' · ' | replace: '—', ' · ' }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}{{ content }}{%- endif %}
 </div>
 {% if page.watch_maker %}<script type="module" src="{{ '/assets/js/watch-directory.js' | relative_url }}"></script>{% endif %}

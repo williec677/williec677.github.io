@@ -5,6 +5,7 @@ const { maker, family } = directory.dataset;
 
 for (const row of directory.querySelectorAll('[data-watch-model]')) {
   const record = {
+    ...JSON.parse(row.dataset.variant ?? '{}'),
     id: row.id,
     maker,
     collection: family,

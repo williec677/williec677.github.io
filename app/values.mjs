@@ -1,26 +1,3 @@
-function retailKey(brand, reference) {
-  const maker = brand?.trim().toLowerCase();
-  const ref = reference?.trim().toLowerCase();
-  return maker && ref ? JSON.stringify([maker, ref]) : null;
-}
-
-export function retailPrices({ retail, available }) {
-  const prices = new Map();
-  function add(brand, reference, amount) {
-    const key = retailKey(brand, reference);
-    const cents = Math.round(amount * 100);
-    if (key && typeof amount === 'number' && Number.isSafeInteger(cents) && cents >= 0 && !prices.has(key)) {
-      prices.set(key, cents);
-    }
-  }
-  // The dedicated retail data lists current prices before historical prices.
-  for (const row of retail) add(row.brand, row.reference, row.price);
-  for (const row of available) add(row.brand, row.ref, row.list_price);
-  return prices;
-}
-
-export const retailValue = (watch, prices) => prices.get(retailKey(watch.brand, watch.reference));
-
 export function collectionValue(watches, prices) {
   let missing = 0;
   let total = 0n;
@@ -29,10 +6,10 @@ export function collectionValue(watches, prices) {
       total += BigInt(watch.estimate);
       return { cents: watch.estimate, label: 'Personal estimate' };
     }
-    const retail = retailValue(watch, prices);
-    if (retail != null) {
-      total += BigInt(retail);
-      return { cents: retail, label: 'Retail price' };
+    const tracked = prices?.forWatch(watch)?.value;
+    if (tracked) {
+      total += BigInt(tracked.cents);
+      return tracked;
     }
     if (watch.purchase != null) {
       total += BigInt(watch.purchase);
