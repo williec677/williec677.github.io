@@ -8,7 +8,7 @@ const load = import('../build-browse-pages.mjs');
 const root = resolve(__dirname, '../..');
 
 const items = html => JSON.parse(html.match(/^items: (.+)$/m)?.[1] ?? '[]');
-const ids = html => items(html).map(item => item[0]);
+const watchIds = html => items(html).map(item => item[0]);
 
 const redirects = new Map([
   ['rolex/cosmograph-daytona/page/6/index.html', '/watches/rolex/cosmograph-daytona/page/5/'],
@@ -74,7 +74,7 @@ test('every brand, family and reference has its own slug, title, description and
       assert.ok(html, 'Missing reference list at ' + url);
       assert.doesNotMatch(html, /noindex/);
       assert.ok(html.includes('{% include watch-rows.html %}'));
-      covered.push(...ids(html));
+      covered.push(...watchIds(html));
       if (previous) assert.equal(html.match(/rel="prev" href="([^"]+)"/)?.[1], previous);
       const next = html.match(/rel="next" href="([^"]+)"/)?.[1];
       if (next) {
@@ -164,7 +164,7 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
     const blocks = [...html.matchAll(isReference
       ? /<article class="directory-spec" id="([^"]+)"[\s\S]*?<\/article>/g
       : /<li class="directory-row" id="([^"]+)"[\s\S]*?<\/li>/g)];
-    assert.deepEqual(blocks.map(match => match[1]), ids(input), path);
+    assert.deepEqual(blocks.map(match => match[1]), watchIds(input), path);
     const twoTone = /(?:rolex-sea-dweller|sea-dweller-thumb)\.webp/g;
     const expected = isReference ? 0 : records.filter(row => row[6].endsWith('/sea-dweller-thumb.webp')).length;
     assert.equal([...html.matchAll(twoTone)].length, expected, path);
