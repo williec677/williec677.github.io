@@ -51,9 +51,10 @@ const byName = (a, b) => numberOrder.compare(a, b);
 const picture = (photo, size = 64, decorativeName = false) => '<img src="' + e(size > 100 ? photo.src : photo.thumb) +
   '" width="' + size + '" height="' + size + '" loading="lazy" alt="' + e(photo.alt) + '"' +
   (decorativeName ? ' aria-hidden="true"' : '') + '>';
+const wording = value => display(value).replace(/ (?:-|–|—) /g, ' ').replace(/[–—]/g, ' ');
 const hero = photo => '<figure class="directory-photo">' + picture(photo, 192) + '</figure>';
 
-const tile = (href, title, count, photo) => '<a class="watch-tile" href="' + e(href) + '">' + (photo ? picture(photo, 64, true) : '') + e(title) +
+const tile = (href, title, count, photo) => '<a class="watch-tile" href="' + e(href) + '">' + (photo ? picture(photo, 64, true) : '') + e(wording(title)) +
   (count === undefined ? '' : '<span>' + watchCount(count) + '</span>') + '</a>';
 
 function tileSection(title, tiles, className = '') {
@@ -63,7 +64,7 @@ function tileSection(title, tiles, className = '') {
 
 function breadcrumbs(parents) {
   return '<nav class="directory-crumbs" aria-label="Breadcrumb">' +
-    parents.map(([name, href]) => '<a href="' + e(href) + '">' + e(name) + '</a>').join('') + '</nav>';
+    parents.map(([name, href]) => '<a href="' + e(href) + '">' + e(wording(name)) + '</a>').join('') + '</nav>';
 }
 
 function rowsBy(records, key) {
@@ -95,7 +96,9 @@ function checkedAndMaker(record) {
     '">See it on the ' + e(record.maker) + ' website</a>';
 }
 
-function modelRow(record, photo) {
+// Published pagination depends on the original row byte counts, including escaping.
+// Keep this calculation independent of Liquid formatting and display punctuation.
+function paginationRow(record, photo) {
   const route = familyPath(record.maker, record.collection) + slug(record.reference) + '/';
   const details = [record.dial, record.case_size_mm && record.case_size_mm + ' mm', record.metal]
     .filter(Boolean).map(display).join(' · ');
@@ -104,20 +107,28 @@ function modelRow(record, photo) {
     (details ? '<p>' + e(details) + '</p>' : '') + checkedAndMaker(record) + '</div></li>';
 }
 
+// Compact front matter consumed by watch-reference, watch-rows and watch-source.
+// Both tuples begin with the DOM id, raw model, verification date and maker URL.
+function identity(record) {
+  return [record.id, record.model || record.collection, record.checked_on, record.source_url];
+}
+
 function referenceSpec(record, summary) {
-  // Keep raw specifications for saving this variant, independent of display punctuation.
-  const variant = summary ? ' data-variant="' + e(JSON.stringify({
-    product_code: record.product_code, metal: record.metal, dial: record.dial,
-    bezel: record.bezel, bracelet: record.bracelet
-  })) + '"' : '';
-  const fields = [['Model', record.model], ['Dial', record.dial], ['Bezel', record.bezel],
-    ['Bracelet', record.bracelet], ['Size', record.case_size_mm && record.case_size_mm + ' mm'], ['Material', record.metal]];
-  const facts = fields.filter(([, value]) => value).map(([label, value]) =>
-    '<div><dt>' + label + '</dt><dd>' + e(display(value)) + '</dd></div>').join('');
-  return '<article class="directory-spec"' + watchAttributes(record) + variant + '><h3>' + e(record.product_code) +
-    '</h3><dl aria-label="Watch specifications">' + facts + '</dl>' +
-    (summary ? pricePanel(summary, 'h4') : '') + '<div class="watch-browse-links">' +
-    checkedAndMaker(record) + '</div></article>';
+  const size = record.case_size_mm && record.case_size_mm + ' mm';
+  const facts = [record.model, record.dial, record.bezel, record.bracelet, size, record.metal];
+  const item = [...identity(record), record.product_code, facts.map(value => value ? wording(value) : '')];
+  // Only priced variants need the original identity fields for saving from the directory.
+  if (summary) {
+    const { product_code, metal, dial, bezel, bracelet } = record;
+    item.push({ variant: { product_code, metal, dial, bezel, bracelet }, panel: pricePanel(summary, 'h4') });
+  }
+  return item;
+}
+
+function rowData(record, photo) {
+  const details = [record.dial, record.case_size_mm && record.case_size_mm + ' mm', record.metal]
+    .filter(Boolean).map(wording).join(' · ');
+  return [...identity(record), record.reference, slug(record.reference), photo.thumb, photo.alt, details];
 }
 
 function modelLists(watches, photo, photoBeforeTakedown) {
@@ -125,14 +136,14 @@ function modelLists(watches, photo, photoBeforeTakedown) {
   let bytes = 0;
   const ordered = [...watches].sort((a, b) => byName(a.reference, b.reference) || byName(a.product_code, b.product_code));
   for (const watch of ordered) {
-    const row = modelRow(watch, photo(watch));
+    const image = photo(watch);
     // Keep pagination and its URLs stable when a photo is taken down.
-    const length = Buffer.byteLength(photo === photoBeforeTakedown ? row : modelRow(watch, photoBeforeTakedown(watch))) + 1;
+    const length = Buffer.byteLength(paginationRow(watch, photo === photoBeforeTakedown ? image : photoBeforeTakedown(watch))) + 1;
     if (bytes && bytes + length > 5500) {
       chunks.push([]);
       bytes = 0;
     }
-    chunks.at(-1).push(row);
+    chunks.at(-1).push(rowData(watch, image));
     bytes += length;
   }
   return chunks;
@@ -173,9 +184,9 @@ async function pagesWithPhotos(photos) {
   }
   assert.equal(new Set(all.map(record => record.id)).size, all.length, 'Duplicate catalogue IDs');
 
-  const rows = await json('_data/market/prices.json');
-  validatePrices(rows, all);
-  const prices = priceIndex(all, rows);
+  const observations = await json('_data/market/prices.json');
+  validatePrices(observations, all);
+  const prices = priceIndex(all, observations);
 
   function page(route, title, description, content, metadata = {}) {
     assert(!pages.has(route), 'Duplicate watch slug ' + route);
@@ -186,7 +197,7 @@ async function pagesWithPhotos(photos) {
     const yaml = { layout: 'watch-directory', title, description, permalink: route, ...metadata };
     const frontMatter = Object.entries(yaml).map(([key, value]) => key + ': ' + JSON.stringify(value)).join('\n');
     pages.set(route === '/watches/' ? 'index.html' : route.slice('/watches/'.length) + 'index.html',
-      '---\n' + frontMatter + '\n---\n' + GENERATED + '\n' + content + '\n');
+      '---\n' + frontMatter + '\n---\n' + GENERATED + '\n' + (content ? content + '\n' : ''));
   }
 
   // The brand index lists every brand twice (Popular brands and A to Z). With 38 brands the repeated
@@ -238,7 +249,7 @@ async function pagesWithPhotos(photos) {
     for (const [family, watches] of rowsBy(records, 'collection')) {
       assert(slug(family), 'Empty family slug for ' + maker);
       const model = familyPath(maker, family);
-      const modelName = maker + ' ' + family;
+      const modelName = maker + ' ' + wording(family);
       const references = rowsBy(watches, 'reference');
       const parents = [['Brands', '/watches/'], [maker, brand]];
       const meta = { watch_maker: maker, watch_family: family };
@@ -251,7 +262,7 @@ async function pagesWithPhotos(photos) {
           '<h1>' + e(modelName + suffix) + '</h1><p>' + e(refCount) + ' across ' + watchCount(watches.length) +
           ' checked against the maker website.</p>' + (index ? '' : hero(photo({ maker, collection: family }))) +
           '<section aria-labelledby="directory-references">' +
-          '<h2 id="directory-references">References</h2><ul class="directory-reference-list">' + rows.join('\n') +
+          '<h2 id="directory-references">References</h2><ul class="directory-reference-list">' + '{% include watch-rows.html %}' +
           '</ul>' + pagination(model, index, lists.length) + '</section>';
         const extras = index ? '' : '{% include watch-family-journal.html %}' +
           (knownShop ? '{% include watch-family-shop.html %}' : '');
@@ -263,7 +274,7 @@ async function pagesWithPhotos(photos) {
         page(modelRoute(model, index), modelName + ' Watches' + suffix,
           (index ? 'Page ' + (index + 1) + ' of ' + lists.length + ' for ' + modelName + '.' :
             'Browse ' + refCount + ' for ' + modelName + ' with verified maker links and watch specifications.'),
-          content + extras, pageMeta);
+          content + extras, { ...pageMeta, items: rows });
       });
 
       for (const number of retiredFamilyPages.get(model) ?? []) {
@@ -282,15 +293,10 @@ async function pagesWithPhotos(photos) {
         const title = modelName + ' ' + reference;
         const byCode = [...variants].sort((a, b) => byName(a.product_code, b.product_code));
         const numberOfVariants = byCode.length + (byCode.length === 1 ? ' version' : ' versions');
-        const more = byCode.length > 1 ? '<section class="watch-browse-links"><h2>Other versions of this reference</h2><ul>' +
-          byCode.map(record => '<li><a href="#' + e(record.id) + '">' + e(record.product_code) + '</a></li>').join('') + '</ul></section>' :
-          '<section class="watch-browse-links"><h2>Other versions of this reference</h2><p>We list one version of this reference.</p><a href="' +
-          e(model) + '">See all ' + e(family) + ' references</a></section>';
-        const content = breadcrumbs([...parents, [family, model]]) + '<h1>' + e(title) +
-          '</h1><section><h2>Specifications</h2>' + byCode.map(record => referenceSpec(record, prices.forRecord(record))).join('\n') +
-          '<div class="watch-browse-links"><a href="/privacy/#changes-and-contact">Report an Error</a></div></section>' + more;
         page(route, title, 'See ' + numberOfVariants + ' of the ' + title + ' with specifications and links to the maker website.',
-          content, { ...meta, watch_reference: reference, robots: 'noindex,follow', sitemap: false });
+          '', { ...meta, items: byCode.map(record => referenceSpec(record, prices.forRecord(record))),
+            watch_reference: reference,
+            robots: 'noindex,follow', sitemap: false });
       }
     }
   }
@@ -309,11 +315,11 @@ export function measure(pages, { report = false, source = true } = {}) {
   return { max, total };
 }
 
-// More than 19,000 pages can exceed the host's open file limit.
-async function inBatches(items, action) {
+// Bound open files independently of catalogue size.
+async function batches(items, run) {
   const results = [];
-  for (let start = 0; start < items.length; start += 256) {
-    results.push(...await Promise.all(items.slice(start, start + 256).map(action)));
+  for (let i = 0; i < items.length; i += 128) {
+    results.push(...await Promise.all(items.slice(i, i + 128).map(run)));
   }
   return results;
 }
@@ -322,7 +328,7 @@ export async function readPages(directory) {
   const paths = (await readdir(directory, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => join(entry.parentPath, entry.name)).sort();
-  return new Map(await inBatches(paths, async path => [path.slice(directory.length + 1), await readFile(path, 'utf8')]));
+  return new Map(await batches(paths, async path => [path.slice(directory.length + 1), await readFile(path, 'utf8')]));
 }
 
 export async function build(destination = output) {
@@ -335,7 +341,7 @@ export async function build(destination = output) {
   for (const [path, html] of previous ?? []) {
     if (!pages.has(path) && html.includes(GENERATED)) await unlink(join(destination, path));
   }
-  await inBatches([...pages], async ([path, html]) => {
+  await batches([...pages], async ([path, html]) => {
     if (previous?.get(path) === html) return;
     const target = join(destination, path);
     await mkdir(dirname(target), { recursive: true });

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 const rows = require('../../_data/market/prices.json');
@@ -19,9 +19,22 @@ test('each published quote matches an exact public variant and only its own refe
   for (const row of rows) {
     const watch = catalogue.find(record => record.id === row.id);
     const path = familyPath(watch.maker, watch.collection) + slug(watch.reference);
-    const html = readFileSync(join(__dirname, '../..', path, 'index.html'), 'utf8');
+    const source = readFileSync(join(__dirname, '../..', path, 'index.html'), 'utf8');
+    const items = JSON.parse(source.match(/^items: (.+)$/m)[1]);
+    for (const item of items) assert.equal(Boolean(item[6]), priced.has(item[0]), item[0]);
+    const { variant, panel } = items.find(item => item[0] === row.id)[6];
+    const { product_code, metal, dial, bezel, bracelet } = watch;
+    assert.deepEqual(variant, JSON.parse(JSON.stringify({ product_code, metal, dial, bezel, bracelet })));
+    assert.ok(panel.includes(row.source_url.replaceAll('&', '&amp;')));
+    assert.ok(panel.includes('datetime="' + row.observed_date + '"'));
+
+    const site = process.env.SITE_DIR || join(__dirname, '../../../pr_site');
+    if (!process.env.SITE_DIR && !existsSync(site)) continue;
+    const html = readFileSync(join(site, path, 'index.html'), 'utf8');
     const articles = [...html.matchAll(/<article class="directory-spec" id="([^"]+)"[\s\S]*?<\/article>/g)];
     const article = articles.find(([, key]) => key === row.id)[0];
+    assert.ok(article.includes(panel));
+    assert.ok(article.includes('data-variant="'));
     assert.ok(article.includes(row.source_url.replaceAll('&', '&amp;')));
     assert.ok(article.includes('datetime="' + row.observed_date + '"'));
     for (const [markup, key] of articles) assert.equal(markup.includes('class="market-prices"'), priced.has(key));
