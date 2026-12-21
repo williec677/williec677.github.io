@@ -38,7 +38,7 @@ function checkSource(row, record) {
     !url.search && !url.hash && url.pathname.length > 1 && url.href === row.source_url &&
     !/[{}]|watchcharts|chrono24|ebay/i.test(decodeURIComponent(url.href) + row.source_name + (row.title || '')), 'Expected a direct public HTTPS URL');
   if (row.source_url === record.source_url) {
-    assert(/^\/(en-us|us-en|us)\//.test(url.pathname) && row.source_name === record.maker + ' US' &&
+    assert((/^\/(en-us|us-en|us)\//.test(url.pathname) || (url.hostname === 'www.tudorwatch.com' && /^\/en\//.test(url.pathname))) && row.source_name === record.maker + ' US' &&
       ['msrp', 'retail'].includes(row.price_type), 'Expected the US maker page and price type');
   } else {
     const [name, ...types] = dealers.get(url.hostname.replace(/^www[.]/,'')) ?? [];
