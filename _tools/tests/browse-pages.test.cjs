@@ -156,18 +156,23 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
   const pages = await readPages(join(built, 'watches'));
   measure(pages, { report: true, source: false });
   const source = await readPages(join(root, 'watches'));
+  assert.deepEqual([...pages.keys()], [...source.keys()]);
   for (const [path, html] of pages) {
-    const expected = ids(source.get(path));
-    if (!expected.length) continue;
-    const actual = [...html.matchAll(/<(?:article class="directory-spec"|li class="directory-row") id="([^"]+)"/g)];
-    assert.deepEqual(actual.map(match => match[1]), expected, path);
-    for (const [id, , checked, , code, , thumb] of items(source.get(path))) {
-      assert.ok(html.includes('<time>' + checked + '</time>'), id);
-      if (source.get(path).includes('watch_reference:')) {
-        assert.ok(html.includes('<h3>' + code + '</h3>'), id);
-      } else {
-        assert.ok(html.includes('src="' + thumb + '"'), id);
-      }
+    const input = source.get(path);
+    const records = items(input);
+    const isReference = input.includes('watch_reference:');
+    const blocks = [...html.matchAll(isReference
+      ? /<article class="directory-spec" id="([^"]+)"[\s\S]*?<\/article>/g
+      : /<li class="directory-row" id="([^"]+)"[\s\S]*?<\/li>/g)];
+    assert.deepEqual(blocks.map(match => match[1]), ids(input), path);
+    const twoTone = /(?:rolex-sea-dweller|sea-dweller-thumb)\.webp/g;
+    const expected = isReference ? 0 : records.filter(row => row[6].endsWith('/sea-dweller-thumb.webp')).length;
+    assert.equal([...html.matchAll(twoTone)].length, expected, path);
+    for (const [index, [block, id]] of blocks.entries()) {
+      const [, , checked, , code, , thumb] = records[index];
+      assert.ok(block.includes('<time>' + checked + '</time>'), id);
+      if (isReference) assert.ok(block.includes('<h3>' + code + '</h3>'), id);
+      else assert.ok(block.includes('src="' + thumb + '"'), id);
     }
   }
   const sitemap = await fs.readFile(join(built, 'sitemap.xml'), 'utf8');
