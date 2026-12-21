@@ -297,11 +297,23 @@ export function measure(pages, { report = false, source = true } = {}) {
   return { max, total };
 }
 
+// The directory can contain more pages than the process can open at once.
+function* batches(items) {
+  for (let start = 0; start < items.length; start += 128) {
+    yield items.slice(start, start + 128);
+  }
+}
+
 export async function readPages(directory) {
   const paths = (await readdir(directory, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => join(entry.parentPath, entry.name)).sort();
-  return new Map(await Promise.all(paths.map(async path => [path.slice(directory.length + 1), await readFile(path, 'utf8')])));
+  const pages = new Map();
+  for (const batch of batches(paths)) {
+    const contents = await Promise.all(batch.map(path => readFile(path, 'utf8')));
+    batch.forEach((path, i) => pages.set(path.slice(directory.length + 1), contents[i]));
+  }
+  return pages;
 }
 
 export async function build(destination = output) {
@@ -314,12 +326,13 @@ export async function build(destination = output) {
   for (const [path, html] of previous ?? []) {
     if (!pages.has(path) && html.includes(GENERATED)) await unlink(join(destination, path));
   }
-  await Promise.all([...pages].map(async ([path, html]) => {
+  async function writePage([path, html]) {
     if (previous?.get(path) === html) return;
     const target = join(destination, path);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, html);
-  }));
+  }
+  for (const batch of batches([...pages])) await Promise.all(batch.map(writePage));
   if (destination === output) {
     await writeFile(join(root, photoManifest), JSON.stringify(photos, null, 2) + '\n');
   }
