@@ -6,7 +6,7 @@ import { validIndex, validRecord } from '../watch-search/catalogue.js';
 import { brandPath, display, families, familyPath, slug, stylesOf, watchCount } from '../watch-search/lookup.js';
 
 import { priceIndex, pricePanel } from '../app/prices.mjs';
-import { validatePrices } from './refresh-prices.mjs';
+import { checkIndex } from './refresh-prices.mjs';
 import { photoFor, validPhotos } from '../watch-search/photos.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -185,7 +185,7 @@ async function pagesWithPhotos(photos) {
   assert.equal(new Set(all.map(record => record.id)).size, all.length, 'Duplicate catalogue IDs');
 
   const observations = await json('_data/market/prices.json');
-  validatePrices(observations, all);
+  await checkIndex(observations, all);
   const prices = priceIndex(all, observations);
 
   function page(route, title, description, content, metadata = {}) {
@@ -208,7 +208,7 @@ async function pagesWithPhotos(photos) {
   const alphabetical = [...makers].sort((a, b) => byName(a.name, b.name));
   page('/watches/', 'Watch Brands', 'Browse ' + watchCount(manifest.count) + ' from ' +
     new Intl.ListFormat('en').format(alphabetical.map(entry => entry.name)) + ', checked against maker websites.',
-  '<h1>Watch Brands</h1>\n' + tileSection('Popular brands', byCount.map(brandTile)) +
+  '<h1>Watch Brands</h1>\n{% include market-tiers.html %}\n' + tileSection('Popular brands', byCount.map(brandTile)) +
   tileSection('A to Z', alphabetical.map(brandTile)) + stylesSection(all, styles));
 
   for (const { name: maker, records } of alphabetical) {

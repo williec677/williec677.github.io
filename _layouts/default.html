@@ -71,6 +71,7 @@
     <script defer src="{{ '/assets/js/collector-events.js' | relative_url }}"></script>
   {% endif %}
   {% if page.product_review %}{% include product-review-jsonld.html %}{% endif %}
+  {% if page.url contains "/watches/" or page.url == "/market-intelligence/" %}<link rel="stylesheet" href="/assets/css/market-tiers.css">{% endif %}
 </head>
 <body class="page-{{ body_class }}" data-watch-directory{% if page.private_tool %} data-private-tool{% endif %}>
   <a class="skip" href="#main">Skip to content</a>

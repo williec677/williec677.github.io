@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m124060-0001",
+    "product_code": "M124060-0001",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/submariner/m124060-0001",
+    "price_usd": 10050,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-11-13",
+    "brand": "Rolex",
+    "reference": "124060",
+    "case_size_mm": 41,
+    "bracelet": "Oyster, three-piece solid links"
+  }
+]

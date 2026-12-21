@@ -52,32 +52,35 @@ HTTP server. The screenshots use synthetic collection records.
 
 ## Refresh public prices offline
 
-The app embeds `_data/market/prices.json` in its cached HTML. The directory generator
-uses the same rows for the matching article on each reference page. Keep price
-data out of `watch-search/data/`. The published row format is in
-[`prices.schema.json`](prices.schema.json). A catalogue ID may have many dated rows.
+The weekly queue in `_data/market/priority_seed.json` samples popular model
+families across brands. It is an editorial proxy, not measured traffic. Queue
+membership never qualifies a price. Hold records missing any variant field.
 
-1. Review the public US maker page, authorized dealer product page or public
-   listing. Check the site's terms and robots rules first. Skip restricted
-   sources, ambiguous options, converted prices, estimates, search results and
-   lots without a confirmed selling price. Never substitute a similar reference.
-2. Prepare a JSON array outside the published site. For each observation, use
-   the published fields plus `reference`, `bracelet` when present in the catalogue,
-   `currency` set to `USD`, and `public_page`, `terms_permit` and `robots_permit`
-   set to true only after confirming each. The script makes no network requests.
-   Its checks depend on the reviewer confirming the facts on the source page.
-3. Verify the full product code, case material, dial, bezel and bracelet on
-   the listing. Use the exact catalogue strings and include `bezel` whenever
-   the record has one. A missing catalogue dial or material blocks publication.
-   Use the date the price was observed, even for an older source. Manufacturer
-   URLs must equal the catalogue US product URL. Name the source with the maker
-   plus ` US`. Use `msrp` only for an explicit MSRP. Use `retail` for other new
-   retail quotes, `listing` for asking prices, and `sold` for confirmed sales.
-   See the dealer allowlist in `refresh-prices.mjs` for accepted hosts and labels.
-4. Run the commands below from the repository root. The first command previews
-   the import. Writing validates the whole batch before replacing the file,
-   ignores repeated observations and refuses conflicting changes to a dated row.
-   Bump `VERSION` in `app/sw.js` before releasing any change to the embedded data.
+The app embeds a summary from `_data/market/prices.json`. The generator uses
+the same summary for the reference pages. Reviewed evidence lives in
+`data/market/<id>.json` and follows [the observation schema](prices.schema.json).
+Never store a price in `watch-search/data/`.
+
+Prepare a local JSON array of observations. Add `currency` equal to `USD` and
+`public_page`, `terms_permit`, `robots_permit` equal to true only after review.
+Use the catalogue maker as `brand`. Require the exact full reference, product
+code, case size in mm, metal, dial, bracelet and any bezel. Verify these
+against the page. No currency conversions, inferred sales or estimates.
+
+* Use `retail` or `msrp` for an official US quote with condition `unworn`.
+  Use the catalogue US URL and maker name followed by ` US`.
+* Use `listing` for an approved dealer and `sold` for a public auction result.
+  Include the original `title`, direct URL and exact source name from the
+  allowlist. Use `unworn`, `full_set`, `watch_only` or `unknown`. Confirm
+  `completed: true` for each lot, set `buyer_premium` to `included` or
+  `excluded` and use the sale date. Do not refresh old lots by redating them.
+* To report failed sources pass an object such as
+  `{"observations": [], "failed": ["Rolex US"]}`. Failures persist until
+  reviewed evidence arrives for that source. An empty array renews the
+  snapshot date without inventing any quotes.
+
+Preview the import, write it and validate the regenerated summaries. Bump
+`VERSION` in `app/sw.js` before releasing changes to the embedded data.
 
 ```sh
 node _tools/refresh-prices.mjs ../reviewed.json
@@ -87,11 +90,10 @@ node _tools/build-browse-pages.mjs
 node --test _tools/tests/*.test.cjs _catalogue_preview/*.test.mjs
 ```
 
-The latest day for each price type sets its range. The history lists earlier
-quotes and their sources. Each owned watch contributes its owner's estimate
-when available, then the latest daily median of sold, asking, retail or MSRP
-observations in that order, then its purchase price. Unknown values are excluded.
-Search links remain available independently of tracked prices.
+Amounts in summaries use integer cents except the original `price_usd`.
+Weekly comparisons use the same condition and fee basis seven days earlier.
+Vault values use the personal estimate, then exact official retail, then the
+purchase price. Asking and sold prices are shown separately.
 
 ### Evidence for the first observations
 

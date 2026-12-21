@@ -1,0 +1,9 @@
+.tier-picker { max-width: 72rem; margin: 2rem auto; padding: 1rem; }
+.tier-picker select { max-width: 100%; padding: .65rem; font: inherit; }
+.tier-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .8rem; margin: 1rem 0; }
+.tier-card { border: 1px solid #ab905f; border-radius: .75rem; padding: 1rem; overflow-wrap: anywhere; line-height: 1.55; }
+.tier-card > strong { font-size: 1.15rem; }
+.tier-card mark { background: #f7eac8; color: #49350f; border-radius: 1rem; padding: .1rem .5rem; }
+.tier-card a { text-decoration: underline; }
+.tier-picker select, .market-prices a { min-height: 44px; }
+.market-prices a { display: inline-flex; align-items: center; min-width: 44px; }

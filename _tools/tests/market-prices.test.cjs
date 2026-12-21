@@ -11,10 +11,10 @@ const id = 'rolex-m126710blnr-0003';
 const quote = rows.find(row => row.id === id);
 
 test('each published quote matches an exact public variant and only its own reference article', async () => {
-  const { validatePrices } = await refresh;
+  const { checkIndex } = await refresh;
   const { familyPath, slug } = await import('../../watch-search/lookup.js');
   const catalogue = await records;
-  validatePrices(rows, catalogue);
+  await checkIndex(rows, catalogue);
   const priced = new Set(rows.map(row => row.id));
   for (const row of rows) {
     const watch = catalogue.find(record => record.id === row.id);
@@ -48,7 +48,7 @@ test('a sibling bracelet, contradictory specs, missing identifiers and loose ref
   const sibling = all.find(entry => entry.reference === record.reference && entry.id !== id);
   const prices = priceIndex(all, [quote]);
   const saved = { catalogue_id: id, brand: record.maker, model: record.model, reference: record.reference,
-    specs: { dial: record.dial, metal: record.metal, bezel: record.bezel, bracelet: record.bracelet } };
+    specs: { size: record.case_size_mm + ' mm', dial: record.dial, metal: record.metal, bezel: record.bezel, bracelet: record.bracelet } };
   assert.equal(prices.forWatch(saved), prices.forRecord(record));
   assert.equal(prices.forWatch(saved).value.cents, 1180000);
   assert.equal(prices.forRecord(sibling), null);
@@ -63,48 +63,86 @@ test('a sibling bracelet, contradictory specs, missing identifiers and loose ref
   assert.match(pricePanel(null), /No verified prices yet/);
 });
 
-test('daily ranges and median values distinguish sold prices, listings, retail and historical observations', async () => {
-  const { priceIndex, pricePanel } = await market;
-  const record = (await records).find(entry => entry.id === id);
-  const sample = (price_type, price_usd, observed_date = '2025-03-01') =>
-    ({ ...quote, price_type, price_usd, observed_date });
-  const points = [sample('listing', 7000), sample('listing', 7350.25), sample('retail', 8500),
-    sample('retail', 9500), sample('msrp', 10000), sample('listing', 4500, '2024-01-01')];
-  const summary = priceIndex([record], points).forRecord(record);
-  assert.equal(summary.groups.get('listing').range, '$7,000 to $7,350.25');
-  assert.equal(summary.groups.get('retail').range, '$8,500 to $9,500');
-  assert.deepEqual(summary.value, { cents: 717513, label: 'Asking', tracked: true });
-  const sold = priceIndex([record], [...points, sample('sold', 5980)]).forRecord(record);
-  assert.deepEqual(sold.value, { cents: 598000, label: 'Sold', tracked: true });
-  const panel = pricePanel(sold);
-  assert.match(panel, /Secondary Market · Sold/);
-  assert.match(panel, /Secondary Market · Asking/);
-  assert.match(panel, /Jan 1, 2024/);
-  assert.equal(panel.match(/<a href=/g).length, points.length + 1);
-  assert.doesNotMatch(panel.replace(/<[^>]*>/g, ''), /[–—]| - /);
+const original = require('../../data/market/'+id+'.json')[0];
+const today = new Date().toISOString().slice(0,10);
+function listing(n, price_usd = 8000) {
+  return {...original, price_usd, observed_date:today, price_type:'listing', title:'Original watch',
+    source_name:'Jomashop', source_url:'https://www.jomashop.com/watch/'+n};
+}
+const reviewed = row => ({...row,currency:'USD',public_page:true,terms_permit:true,robots_permit:true});
+
+test('exact public USD evidence, approved sources and completed auction terms', async () => {
+  const {mergeObservations} = await refresh;
+  const record = (await records).find(r=>r.id===id);
+  const merge = edit=>mergeObservations([original],[reviewed({...listing(1),...edit})],[record]);
+  assert.equal(merge({}).length,2);
+  for (const edit of [{brand:'Other'},{case_size_mm:41},{bracelet:undefined},{reference:'126710'},
+    {dial:'Blue'},{product_code:'Other'},{bezel:undefined},{metal:''},{condition:'preowned'},
+    {price_usd:5309},{price_usd:8000.001},{observed_date:'2025-02-30'},{observed_date:'2020-01-01'},
+    {observed_date:'2999-01-01'},{source_url:'javascript:alert(1)'},{price_type:'retail'},
+    ...['replica','aftermarket','custom','parts','box only','two-tone','rolesor','eBay Browse API','Chrono24','WatchCharts'].map(title=>({title})),
+    ...['www.ebay.com','www.chrono24.com','watchcharts.com','www.jomashop.com.evil.test'].map(h=>({source_url:'https://'+h+'/item'}))])
+    assert.throws(()=>merge(edit),undefined,JSON.stringify(edit));
+  for (const edit of [{public_page:false},{robots_permit:false},{terms_permit:false},{currency:'EUR'}])
+    assert.throws(()=>mergeObservations([original],[{...reviewed(listing(1)),...edit}],[record]));
+  const lot = {price_type:'sold',source_url:'https://www.phillips.com/detail/lot',source_name:'Phillips'};
+  assert.throws(()=>merge(lot));
+  assert.throws(()=>merge({...lot,completed:true}));
+  assert.equal(merge({...lot,completed:true,buyer_premium:'included'}).length,2);
 });
 
-test('offline refresh requires public USD evidence and rejects conflicts without mutating the original', async () => {
-  const { mergeObservations } = await refresh;
-  const record = (await records).find(row => row.id === id);
-  const batch = { ...quote, observed_date: '2025-12-02', reference: record.reference, bracelet: record.bracelet,
-    currency: 'USD', public_page: true, terms_permit: true, robots_permit: true };
-  const merge = (edit, previous = [quote]) => mergeObservations(previous, [{ ...batch, ...edit }], [record]);
-  const updated = merge({});
-  assert.equal(updated.length, 2);
-  assert.deepEqual(updated, merge({}, updated));
-  assert.ok(!('currency' in updated[1]));
-  assert.throws(() => merge({ price_usd: 1 }, updated), /overwrite/);
-  for (const edit of [{ price_usd: 0 }, { price_usd: 10.001 }, { observed_date: '2025-02-30' },
-    { observed_date: '2999-01-01' }, { source_url: 'javascript:alert(1)' }, { source_url: 'https://www.rolex.com.evil.test/item' },
-    { source_url: 'https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0002' },
-    { currency: 'EUR' }, { condition: 'preowned' }, { price_type: 'unknown' }, { public_page: false },
-    { robots_permit: false }, { terms_permit: null }, { reference: '126710' }, { bracelet: undefined },
-    { product_code: 'M126710BLNR-0002' }, { metal: '' }, { dial: 'Blue' }, { bezel: undefined }]) {
-    assert.throws(() => merge(edit), undefined, JSON.stringify(edit));
+test('independent buckets, robust range, duplicate removal, confidence, swings and failed sources', async ()=>{
+  const {summarize} = await import('../market-summary.mjs');
+  const {pricePanel} = await market;
+  const prior = [1,2,3].map(n=>({...listing(n,6800),observed_date:new Date(Date.now()-8*86400000).toISOString().slice(0,10)}));
+  const history = [original,...prior,listing(1),listing(1),listing(2,8100),listing(3,8200),listing(4,50000),
+    {...listing(5),condition:'watch_only'}];
+  const groups = summarize(history);
+  const asking = groups.find(r=>r.median);
+  assert.equal(asking.median,810000);
+  assert.equal(asking.count,3);
+  assert.equal(asking.alert,'Weekly swing');
+  assert.equal(groups.find(r=>r.condition==='watch_only').median,undefined);
+  assert.ok(summarize(history,['Jomashop']).every(r=>!r.median));
+  const html = pricePanel({groups});
+  assert.match(html,/Low confidence/);
+  assert.match(html,/No verified comps yet/);
+  assert.doesNotMatch(html.replace(/<[^>]*>/g,''),/[-–—]/);
+});
+
+test('confidence thresholds, premium separation and stale observations use eligible comps only', async () => {
+  const {summarize} = await import('../market-summary.mjs');
+  const {pricePanel} = await market;
+  const asOf = Date.parse(today);
+  const atAge = days => new Date(asOf - days*86400000).toISOString().slice(0,10);
+  const maker = {...original,observed_date:atAge(10)};
+  const listings = Array.from({length:10},(_,i)=>listing(i,8000+i));
+  for (const [size,badge] of [[2,null],[3,'Low'],[4,'Low'],[5,'Medium'],[9,'Medium'],[10,'High']]) {
+    const groups = summarize([maker,...listings.slice(0,size)],[],asOf);
+    const html = pricePanel({groups});
+    if (badge) assert.ok(html.includes(badge+' confidence'));
+    else assert.doesNotMatch(html,/Median|confidence/);
   }
-  const sale = { price_type: 'sold', source_url: 'https://www.ebay.com/itm/12345', source_name: 'eBay', condition: 'preowned' };
-  assert.equal(merge(sale).at(-1).price_type, 'sold');
-  assert.throws(() => merge({ ...sale, source_url: 'https://www.ebay.com/sch/i.html' }));
-  assert.equal(updated.length, 2);
+  const sold = listings.map((r,i)=>({...r,price_type:'sold',completed:true,
+    buyer_premium:i<2?'included':'excluded',source_name:'Phillips',source_url:'https://www.phillips.com/detail/'+i}));
+  const groups = summarize([maker,...sold,...listings.map(r=>({...r,observed_date:atAge(91)}))],[],asOf);
+  assert.equal(groups.find(r=>r.buyer_premium==='included').median,undefined);
+  assert.equal(groups.find(r=>r.buyer_premium==='excluded').count,8);
+  assert.equal(groups.find(r=>r.price_type==='listing').count,0);
+  assert.match(pricePanel({groups}),/Buyer premium included/);
+  const prior = listings.map(r=>({...r,observed_date:atAge(8),price_usd:6000}));
+  assert.ok(summarize([maker,...prior,...listings],[],asOf).some(r=>r.alert==='Review required'));
+});
+
+test('reviewed import preserves evidence, ignores repeats and refuses changes to a dated price', async () => {
+  const {mergeObservations} = await refresh;
+  const record = (await records).find(r=>r.id===id);
+  const batch = [reviewed(listing(1))];
+  const previous = [{...original, observed_date:today}];
+  const merged = mergeObservations(previous,batch,[record]);
+  assert.equal(previous.length,1);
+  assert.equal(merged.length,2);
+  assert.deepEqual(mergeObservations(merged,batch,[record]),merged);
+  assert.throws(()=>mergeObservations(merged,[reviewed(listing(1,9000))],[record]),/overwrite/);
+  assert.throws(()=>mergeObservations(previous,[reviewed({...listing(1),observed_date:'2020-01-01'})],[record]),/Stale/);
 });

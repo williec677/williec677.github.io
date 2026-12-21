@@ -821,9 +821,9 @@ async function quickAdd(item, target, control, fromPreview = false) {
   }
 }
 
-function marketPanel(summary) {
+function marketPanel(summary, watch) {
   const panel = make('div', undefined, 'surface price-card');
-  panel.innerHTML = pricePanel(summary);
+  panel.innerHTML = pricePanel(summary, "h2", watch);
   return panel;
 }
 
@@ -858,7 +858,7 @@ function openPreview(record) {
   error.id = 'preview-error';
   error.setAttribute('role', 'alert');
   error.hidden = true;
-  root.append(actions, error, marketPanel(prices.forRecord(record)), shoppingLink(item));
+  root.append(actions, error, marketPanel(prices.forRecord(record), record), shoppingLink(item));
   root.append(familyProgress(record));
   renderSpecs(root, record);
   showDialog(byId('preview-dialog'), undefined, () => add.disabled || want.disabled);
@@ -1322,7 +1322,7 @@ function renderDetail(root, { watch, cents, label }) {
   });
   if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
   values.append(make('h2', 'Value'), list);
-  const market = marketPanel(prices?.forWatch(watch));
+  const market = marketPanel(prices?.forWatch(watch), watch);
   market.append(shoppingLink(watch));
   const info = make('section', undefined, 'surface detail-section');
   const record = exactRecord(watch, catalogue);
