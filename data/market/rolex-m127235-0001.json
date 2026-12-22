@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m127235-0001",
+    "product_code": "M127235-0001",
+    "metal": "18 kt Everose gold",
+    "dial": "Intense white, honeycomb motif",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127235-0001",
+    "price_usd": 49400,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "127235",
+    "bracelet": "Flat Jubilee, five-piece solid links",
+    "case_size_mm": 36
+  }
+]

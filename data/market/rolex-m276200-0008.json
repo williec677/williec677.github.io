@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m276200-0008",
+    "product_code": "M276200-0008",
+    "metal": "Oystersteel",
+    "dial": "Lavender",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0008",
+    "price_usd": 6200,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "276200",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 28
+  }
+]

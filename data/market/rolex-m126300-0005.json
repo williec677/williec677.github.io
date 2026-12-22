@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m126300-0005",
+    "product_code": "M126300-0005",
+    "metal": "Oystersteel",
+    "dial": "White",
+    "bezel": "Smooth",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0005",
+    "price_usd": 8950,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "126300",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 41
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m126003-0001",
+    "product_code": "M126003-0001",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Slate",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126003-0001",
+    "price_usd": 8450,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "126003",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 36
+  }
+]
