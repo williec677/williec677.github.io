@@ -1035,6 +1035,104 @@ def milestones_and_compare(chromium, origin, width, height):
         assert '/app/discovery.js' in loaded and '/app/wishlist-view.js' in loaded
         assert not errors, errors
 
+def insights_and_offline(chromium, origin, width, height):
+    if width >= 1280:
+        profile = TemporaryDirectory(dir=StaticBuild.workspace, ignore_cleanup_errors=True)
+        context = chromium.launch_persistent_context(profile.name, executable_path=shutil.which('chromium'),
+                                                     viewport={'width': width, 'height': height}, accept_downloads=True)
+        context.on('close', lambda _: profile.cleanup())
+    else:
+        context = mobile(chromium, width, height, origin)
+    with context:
+        page = context.new_page()
+        page.set_default_timeout(10000)
+        errors, loaded = [], []
+        page.on('console', lambda item: errors.append(item.text) if item.type == 'error' else None)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('request', lambda request: loaded.append(urlsplit(request.url).path))
+        goto_app(page, origin)
+        expect(page.locator('#onboarding')).to_be_visible()
+        page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
+        page.wait_for_timeout(800)
+        assert '/app/insights.js' not in loaded, loaded
+        assert page.locator('#insights').count() == 0
+        page.locator('#onboarding-skip').click()
+
+        def owned(reference):
+            tab(page, 'Add')
+            quick_result(page, reference).locator('.quick-add').click()
+            expect(quick_result(page, reference).locator('.quick-add')).to_have_text('✓')
+
+        def snapshot(selector):
+            root = page.locator(selector)
+            expect(root).to_be_visible()
+            expect(root.get_by_role('heading', name='Collection Snapshot')).to_be_visible()
+            return root.locator('.insights-grid > div')
+
+        # Rolex 124060 ($10,050 official US MSRP, 41 mm) plus Hamilton H69439931 (no verified MSRP, 38 mm).
+        owned('124060')
+        owned(REF)
+        tab(page, 'Home')
+        cells = snapshot('#insights')
+        assert '/app/insights.js' in loaded
+        expect(cells.nth(0).locator('dt')).to_have_text('Official US MSRP')
+        expect(cells.nth(0).locator('dd')).to_contain_text('$10,050')
+        expect(cells.nth(0).locator('.insights-note')).to_have_text('1 of 2 watches priced')
+        expect(cells.nth(1).locator('dd')).to_contain_text('2')
+        expect(cells.nth(2).locator('dd')).to_contain_text('39.5 mm')
+        tab(page, 'Collection')
+        cells = snapshot('#collection-insights')
+        expect(cells.nth(0).locator('dd')).to_contain_text('$10,050')
+        box = page.locator('#collection-insights').bounding_box()
+        assert box['x'] >= 0 and box['x'] + box['width'] <= width, box
+        assert page.locator('#collection-insights').evaluate('el => el.scrollWidth <= el.clientWidth')
+        if width < 1280:
+            check_layout(page, width, height)
+
+        # Adding the Omega Speedmaster prices a second watch.
+        owned('310.30.42.50.01.002')
+        tab(page, 'Home')
+        cells = snapshot('#insights')
+        expect(cells.nth(0).locator('dd')).to_contain_text('$19,050')
+        expect(cells.nth(0).locator('.insights-note')).to_have_text('2 of 3 watches priced')
+        expect(cells.nth(1).locator('dd')).to_contain_text('3')
+        box = page.locator('#insights').bounding_box()
+        assert box['x'] >= 0 and box['x'] + box['width'] <= width, box
+        assert page.locator('#insights').evaluate('el => el.scrollWidth <= el.clientWidth')
+        share = page.locator('#share-card')
+        if share.count():
+            assert 'Official US MSRP' not in share.text_content() and 'Collection Snapshot' not in share.text_content()
+        text = page.locator('#insights').text_content()
+        assert '\u2014' not in text and '\u2013' not in text and ' - ' not in text, text
+        if width < 1280:
+            check_layout(page, width, height)
+
+        # Offline precache: every lazy module is in the v22 shell cache.
+        keys = page.evaluate('caches.keys()')
+        assert 'mrtictoctalk-vault-app-shell-22' in keys, keys
+        assert not any(key.startswith('mrtictoctalk-vault-app-') and not key.endswith('-22') for key in keys), keys
+        cached = page.evaluate("""caches.open('mrtictoctalk-vault-app-shell-22').then(cache =>
+            cache.keys().then(requests => requests.map(request => new URL(request.url).pathname)))""")
+        for asset in ['/app/insights.js', '/app/discovery.js', '/app/wishlist-view.js', '/app/milestones.js', '/app/compare.js',
+                      '/app/wrist.js', '/app/backup.js', '/app/prices.mjs', '/app/price-search.mjs', '/watch-search/collection-actions.js',
+                      '/watch-search/photos.js', '/watch-search/lookup.js', '/assets/vendor/minisearch-7.2.0.mjs',
+                      '/assets/js/vault-photos.js', '/assets/js/vault-wear-log.js', '/app/observations.json']:
+            assert asset in cached, (asset, cached)
+
+        # Offline after the first visit: reload, snapshot and lazy modules still work.
+        context.set_offline(True)
+        page.reload()
+        expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
+        cells = snapshot('#insights')
+        expect(cells.nth(0).locator('.insights-note')).to_have_text('2 of 3 watches priced')
+        tab(page, 'Collection')
+        expect(page.locator('#watches li')).to_have_count(3)
+        snapshot('#collection-insights')
+        tab(page, 'Add')
+        page.locator('#query').fill('126610LN')
+        expect(page.locator('#results li').first).to_be_visible()
+        context.set_offline(False)
+        assert not errors, errors
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1065,6 +1163,9 @@ def main():
             wrist_restore(browser, origin, exported[0])
             milestones_and_compare(browser, origin, 390, 844)
             milestones_and_compare(browser, origin, 1280, 800)
+            insights_and_offline(browser, origin, 390, 844)
+            insights_and_offline(browser, origin, 1280, 800)
+            print('Collection Snapshot, lazy insights and offline v22 precache on 390px and 1280px passed', flush=True)
             print('Collector Badges, card Compare shortcuts and lazy modules on 390px and 1280px passed', flush=True)
             print('Wrist Check, wear sorting, brand progress and wear backup on 390px and 1280px passed', flush=True)
             add_destination_history(browser, origin)
