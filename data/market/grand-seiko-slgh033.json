@@ -1,0 +1,18 @@
+[
+  {
+    "id": "grand-seiko-slgh033",
+    "product_code": "SLGH033",
+    "metal": "Ever brilliant steel",
+    "dial": "Green",
+    "source_name": "Grand Seiko US",
+    "source_url": "https://www.grand-seiko.com/us-en/collections/slgh033g",
+    "price_usd": 10200,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Grand Seiko",
+    "reference": "SLGH033",
+    "bracelet": "Ever brilliant steel",
+    "case_size_mm": 40
+  }
+]

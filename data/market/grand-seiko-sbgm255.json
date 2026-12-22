@@ -1,0 +1,18 @@
+[
+  {
+    "id": "grand-seiko-sbgm255",
+    "product_code": "SBGM255",
+    "metal": "Stainless steel",
+    "dial": "White",
+    "source_name": "Grand Seiko US",
+    "source_url": "https://www.grand-seiko.com/us-en/collections/sbgm255g",
+    "price_usd": 5400,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Grand Seiko",
+    "reference": "SBGM255",
+    "bracelet": "Crocodile leather",
+    "case_size_mm": 39.5
+  }
+]

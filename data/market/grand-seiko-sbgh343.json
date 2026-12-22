@@ -1,0 +1,18 @@
+[
+  {
+    "id": "grand-seiko-sbgh343",
+    "product_code": "SBGH343",
+    "metal": "High-Intensity Titanium",
+    "dial": "Light green",
+    "source_name": "Grand Seiko US",
+    "source_url": "https://www.grand-seiko.com/us-en/collections/sbgh343g",
+    "price_usd": 7900,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Grand Seiko",
+    "reference": "SBGH343",
+    "bracelet": "High-Intensity Titanium",
+    "case_size_mm": 38
+  }
+]
