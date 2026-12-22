@@ -6,7 +6,6 @@ import { clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPh
 import { referenceKey } from '../watch-search/lookup.js';
 import { collectionValue, formatValue } from './values.mjs';
 import { priceIndex, pricePanel } from './prices.mjs';
-import { priceSearch, priceSearchUrl } from './price-search.mjs';
 import { setupInstall, setupWorker } from './install.js';
 import { setupWishlist } from './wishlist-view.js';
 import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
@@ -15,7 +14,6 @@ import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, save
 const byId = id => document.getElementById(id);
 const db = openCollection();
 const preparePhoto = async file => (await import('../assets/js/vault-photos.js')).preparePhoto(file);
-const observations = JSON.parse(byId('market-data').textContent);
 let prices;
 const query = byId('query');
 const addForm = byId('add-form');
@@ -26,7 +24,7 @@ const watchName = watch => caption([watch.brand, watch.model].filter(Boolean).jo
 const tabs = ['home', 'collection', 'add', 'wishlist', 'more'];
 const pageSize = 12;
 let filters, progress;
-let nicknames = [];
+let shoppingRequest;
 let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
 let tab = 'home', view, editing, duplicateRevision, savingWatch = false, photoBusy = false;
 let destination = 'collection', range = 90, points = [], onboardingStep = 0;
@@ -257,15 +255,24 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
   return figure;
 }
 
-fetch('../watch-search/lookup/nicknames.json', { credentials: 'omit' })
-  .then(response => response.ok ? response.json() : [])
-  .then(data => { if (Array.isArray(data)) nicknames = data; })
-  .catch(() => { /* Nicknames only refine the price search; the reference still leads it. */ });
-
-// The price search is built from the watch on the card that was opened, using its
-// exact catalogue record (when one agrees with it) for the dial and metal.
 function shoppingLink(watch) {
   const root = make('div', undefined, 'shopping');
+  shoppingRequest ??= Promise.all([
+    import('./price-search.mjs'),
+    fetch('../watch-search/lookup/nicknames.json', { credentials: 'omit' })
+      .then(response => response.ok ? response.json() : [])
+      .catch(() => [])
+  ]);
+  shoppingRequest.then(([module, names]) => {
+    renderShoppingLink(root, watch, module, Array.isArray(names) ? names : []);
+  }).catch(() => {
+    shoppingRequest = undefined;
+    root.textContent = 'Price search unavailable.';
+  });
+  return root;
+}
+
+function renderShoppingLink(root, watch, { priceSearch, priceSearchUrl }, nicknames) {
   const link = make('a', 'See current prices', 'secondary');
   const search = priceSearch(watch, exactRecord(watch, catalogue), nicknames);
   link.href = priceSearchUrl(search);
@@ -280,7 +287,6 @@ function shoppingLink(watch) {
     if (!navigator.onLine) event.preventDefault();
   });
   root.append(link, detail, offline);
-  return root;
 }
 
 function binderData() {
@@ -403,6 +409,8 @@ byId('compare').addEventListener('click', () => {
   showDialog(byId('comparison'));
 });
 
+const includePaid = byId('include-paid');
+
 function renderSummary(watches) {
   const card = byId('share-card');
   card.hidden = !watches.length || Boolean(state.error);
@@ -419,14 +427,18 @@ function renderSummary(watches) {
   const total = amounts => amounts.length
     ? formatValue(amounts.reduce((sum, amount) => sum + BigInt(amount), 0n)) + ' (' + countLabel(amounts.length) + ')'
     : 'Unavailable';
+  includePaid.disabled = !purchases.length;
   byId('share-text').textContent = [
     "Collector's Vault · " + countLabel(watches.length),
     ...[...brands].sort((a, b) => b[1] - a[1]).map(([brand, count]) => brand + ' · ' + count),
     catalogue ? progress.ids.size + ' of ' + catalogue.index.count + ' unique variants' : 'Catalogue unavailable',
     'Verified value · ' + total(verified),
-    'Purchase total · ' + total(purchases)
+    // Purchase totals stay private unless the owner opts in.
+    ...(includePaid.checked && purchases.length ? ['Purchase total · ' + total(purchases)] : [])
   ].join('\n');
 }
+
+includePaid.addEventListener('change', () => renderSummary(state.watches));
 
 byId('share-summary').addEventListener('click', async () => {
   const text = byId('share-text').textContent;
@@ -800,8 +812,12 @@ function showBrandProgress() {
 function preloadCatalogue() {
   catalogueRequest ??= Promise.all([
     import('../watch-search/search-box.js').then(module => module.searchCatalogue()),
-    loadPhotos().catch(() => undefined)
-  ]).then(([data, images]) => {
+    loadPhotos().catch(() => undefined),
+    fetch('./observations.json', { credentials: 'omit' }).then(response => {
+      if (!response.ok) throw Error('Prices unavailable');
+      return response.json();
+    })
+  ]).then(([data, images, observations]) => {
     catalogue = data;
     photoData = images;
     prices = priceIndex(data.records, observations);

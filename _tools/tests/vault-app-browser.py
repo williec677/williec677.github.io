@@ -344,6 +344,20 @@ def main_flow(browser, origin, width, height, output):
     page.locator('#view-content input[type=file]').set_input_files(
         {'name': 'sample.png', 'mimeType': 'image/png', 'buffer': sample})
     expect(page.locator('#view-content img[alt="Owner photo"]')).to_be_visible()
+    tab(page, 'Home')
+    page.locator('#share-card summary').click()
+    page.evaluate("() => { navigator.share = async ({text}) => { window.shared = text; }; }")
+    include_paid = page.locator('#include-paid')
+    expect(include_paid).not_to_be_checked()
+    for show in [False, True, False]:
+        include_paid.set_checked(show)
+        page.locator('#share-summary').click()
+        shared = page.evaluate('window.shared')
+        assert shared == page.locator('#share-text').inner_text()
+        assert ('Purchase total' in shared) == show
+        assert ('$500' in shared) == show
+    page.evaluate("delete navigator.share")
+    page.locator('#share-card summary').click()
     tab(page, 'More')
     backup = save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
     csv = save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
@@ -639,8 +653,15 @@ def summary_and_targets(browser, origin):
         tab(page, 'Home')
         page.locator('#share-card summary').click()
         summary = page.locator('#share-text')
-        for expected in ['Rolex · 2', '1 of ', 'unique variants', '$23,600', '$2,500.99']:
+        for expected in ['Rolex · 2', '1 of ', 'unique variants', '$23,600']:
             expect(summary).to_contain_text(expected)
+        expect(page.locator('#include-paid')).not_to_be_checked()
+        expect(summary).not_to_contain_text('Purchase total')
+        expect(summary).not_to_contain_text('$2,500.99')
+        page.locator('#include-paid').check()
+        expect(summary).to_contain_text('$2,500.99')
+        page.locator('#include-paid').uncheck()
+        expect(summary).not_to_contain_text('$2,500.99')
         page.locator('#share-summary').click()
         assert page.evaluate('window.shared') == summary.text_content()
         assert 'private note' not in summary.text_content()

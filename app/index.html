@@ -30,6 +30,7 @@ description: Track your watch collection, compare verified prices with Wishlist 
     <details class="surface" id="share-card" hidden>
       <summary>Share Summary</summary>
       <p id="share-text"></p>
+      <label class="share-option"><input type="checkbox" id="include-paid" autocomplete="off"> Include purchase price total</label>
       <p class="label">Includes values in USD. Review before sharing.</p>
       <button type="button" class="secondary" id="share-summary">Share summary</button>
       <p role="status" id="share-status"></p>
@@ -91,7 +92,7 @@ description: Track your watch collection, compare verified prices with Wishlist 
       <h3>Where are my watches saved?</h3>
       <p>This browser stores your collection on this device. Before clearing browser data or changing devices, export both JSON backups from More. Import each file in your new browser.</p>
       <h3>How do Wishlist targets work?</h3>
-      <p>Edit a watch to set a USD target. For an exact match, the Vault flags each qualifying price tier separately using its latest dated median. An asking price does not guarantee a sale.</p>
+      <p>Edit a watch to set a USD target. For an exact match, the Vault flags each qualifying price tier separately. Official Retail (MSRP) uses the brand's official price. Dealer Asking and Completed Sold each use the latest dated median based on at least 3 comparable prices in that category. An asking price does not guarantee a sale.</p>
     </details>
   </section>
 
@@ -349,5 +350,3 @@ description: Track your watch collection, compare verified prices with Wishlist 
       <button type="button" id="cancel-binder" class="secondary">Cancel</button></div>
   </form>
 </dialog>
-
-<script id="market-data" type="application/json">{{ site.data.market.prices | jsonify | replace: '<', '\u003c' }}</script>

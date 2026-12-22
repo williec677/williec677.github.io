@@ -75,7 +75,7 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
   const run = name => new Promise((resolve, reject) => handlers.get(name)({ waitUntil: task => task.then(resolve, reject) }));
   await run('install');
   const shards = JSON.parse(index).brands.flatMap(brand => brand.files.map(file => '/watch-search/data/' + file));
-  for (const url of ['/app/', '/app/app.js', '/app/install.js', '/app/app.css', '/app/values.mjs', '/app/prices.mjs',
+  for (const url of ['/app/', '/app/app.js', '/app/install.js', '/app/app.css', '/app/values.mjs', '/app/prices.mjs', '/app/observations.json',
     '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/manifest.webmanifest', '/app/maskable-512.png',
     '/watch-search/data/index.json',
     '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json',
