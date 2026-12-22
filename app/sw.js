@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 19;
+const VERSION = 20;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -11,7 +11,7 @@ const STATIC = [
   "/assets/css/market-tiers.css",
   '/app/', '/app/app.css', '/app/app.js', '/app/discovery.js', '/app/install.js', '/app/values.mjs', '/app/portfolio.mjs',
   '/app/prices.mjs', '/app/observations.json', '/app/price-search.mjs', '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/backup.js',
-  '/app/manifest.webmanifest', '/app/maskable-512.png',
+  '/app/wrist.js', '/app/manifest.webmanifest', '/app/maskable-512.png',
   '/assets/img/brand/logo-mark.png', '/assets/img/brand/favicon-32x32.png',
   '/assets/img/brand/android-chrome-192x192.png', '/assets/img/brand/android-chrome-512x512.png',
   '/assets/img/brand/apple-touch-icon.png',
