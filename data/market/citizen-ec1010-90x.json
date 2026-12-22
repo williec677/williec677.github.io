@@ -1,0 +1,18 @@
+[
+  {
+    "id": "citizen-ec1010-90x",
+    "product_code": "EC1010-90X",
+    "metal": "Silver-Tone Stainless Steel",
+    "dial": "Brown",
+    "source_name": "Citizen US",
+    "source_url": "https://www.citizenwatch.com/us/en/product/EC1010-90X",
+    "price_usd": 795,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Citizen",
+    "reference": "EC1010-90X",
+    "bracelet": "Stainless Steel Bracelet",
+    "case_size_mm": 30
+  }
+]
