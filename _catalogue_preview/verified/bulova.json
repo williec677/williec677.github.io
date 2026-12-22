@@ -10,6 +10,8 @@
       "model": "Caravelle Sport",
       "reference": "43A145",
       "product_code": "43A145",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -33,6 +35,8 @@
       "model": "Caravelle Dress",
       "reference": "43A158",
       "product_code": "43A158",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -56,6 +60,8 @@
       "model": "Caravelle Dress",
       "reference": "43A159",
       "product_code": "43A159",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -79,6 +85,8 @@
       "model": "Caravelle Dress",
       "reference": "43B151",
       "product_code": "43B151",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -102,6 +110,8 @@
       "model": "Caravelle Dress",
       "reference": "43B158",
       "product_code": "43B158",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -125,6 +135,8 @@
       "model": "Caravelle Traditional",
       "reference": "43B161",
       "product_code": "43B161",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40.2,
       "human_review": {
@@ -148,6 +160,8 @@
       "model": "Caravelle Dress",
       "reference": "43B163",
       "product_code": "43B163",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -171,6 +185,7 @@
       "model": "Caravelle Dress",
       "reference": "43B174",
       "product_code": "43B174",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -194,6 +209,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "43B175",
       "product_code": "43B175",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -217,7 +234,10 @@
       "model": "Caravelle Vintage Dress",
       "reference": "43B176",
       "product_code": "43B176",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -239,6 +259,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "43B177",
       "product_code": "43B177",
+      "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -262,6 +284,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "43B178",
       "product_code": "43B178",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -285,6 +309,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "43B179",
       "product_code": "43B179",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -308,6 +334,8 @@
       "model": "Caravelle Classic",
       "reference": "43B181",
       "product_code": "43B181",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -331,6 +359,8 @@
       "model": "Caravelle Sport",
       "reference": "43B182",
       "product_code": "43B182",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -354,6 +384,8 @@
       "model": "Caravelle Traditional",
       "reference": "43C124",
       "product_code": "43C124",
+      "dial": "Parchment",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -377,6 +409,8 @@
       "model": "Caravelle Light Up",
       "reference": "43C125",
       "product_code": "43C125",
+      "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -400,6 +434,8 @@
       "model": "Caravelle Light Up",
       "reference": "43C126",
       "product_code": "43C126",
+      "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -423,6 +459,8 @@
       "model": "Caravelle Modern",
       "reference": "43D107",
       "product_code": "43D107",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -446,7 +484,10 @@
       "model": "Caravelle Modern",
       "reference": "43D108",
       "product_code": "43D108",
+      "dial": "Navy",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -468,6 +509,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "43K102",
       "product_code": "43K102",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Combination Bracelet/Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -491,6 +534,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "43K103",
       "product_code": "43K103",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Combination Bracelet/Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -514,7 +559,10 @@
       "model": "Caravelle Dress",
       "reference": "43L202",
       "product_code": "43L202",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -536,7 +584,10 @@
       "model": "Caravelle Dress",
       "reference": "43L203",
       "product_code": "43L203",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -558,7 +609,10 @@
       "model": "Caravelle Dress",
       "reference": "43L204",
       "product_code": "43L204",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -580,7 +634,10 @@
       "model": "Caravelle Modern",
       "reference": "43L223",
       "product_code": "43L223",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 22,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -602,7 +659,10 @@
       "model": "Caravelle Dress",
       "reference": "43L224",
       "product_code": "43L224",
+      "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -624,7 +684,10 @@
       "model": "Caravelle Vintage Classic",
       "reference": "43L225",
       "product_code": "43L225",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 19,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -646,6 +709,8 @@
       "model": "Caravelle Vintage Dress",
       "reference": "43L226",
       "product_code": "43L226",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -669,7 +734,10 @@
       "model": "Caravelle Vintage Classic",
       "reference": "43L227",
       "product_code": "43L227",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 18.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -691,7 +759,10 @@
       "model": "Caravelle Vintage Dress",
       "reference": "43L228",
       "product_code": "43L228",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 20,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -713,6 +784,8 @@
       "model": "Caravelle Classic",
       "reference": "43L229",
       "product_code": "43L229",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 25,
       "human_review": {
@@ -736,7 +809,10 @@
       "model": "Caravelle Classic",
       "reference": "43L230",
       "product_code": "43L230",
+      "dial": "White",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 18.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -758,6 +834,8 @@
       "model": "Caravelle Traditional",
       "reference": "43M118",
       "product_code": "43M118",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -781,6 +859,8 @@
       "model": "Caravelle Sport",
       "reference": "43M120",
       "product_code": "43M120",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -804,6 +884,8 @@
       "model": "Caravelle Dress",
       "reference": "43M123",
       "product_code": "43M123",
+      "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -827,6 +909,7 @@
       "model": "Caravelle Dress",
       "reference": "43M124",
       "product_code": "43M124",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -850,6 +933,8 @@
       "model": "Caravelle Sport",
       "reference": "43M125",
       "product_code": "43M125",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -873,6 +958,8 @@
       "model": "Caravelle Classic",
       "reference": "44A121",
       "product_code": "44A121",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39.5,
       "human_review": {
@@ -896,6 +983,8 @@
       "model": "Caravelle Dress",
       "reference": "44A123",
       "product_code": "44A123",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -919,6 +1008,8 @@
       "model": "Caravelle Traditional",
       "reference": "44B117",
       "product_code": "44B117",
+      "dial": "White",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -942,6 +1033,8 @@
       "model": "Caravelle Dress",
       "reference": "44B118",
       "product_code": "44B118",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -965,6 +1058,8 @@
       "model": "Caravelle Dress",
       "reference": "44B121",
       "product_code": "44B121",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -988,6 +1083,8 @@
       "model": "Caravelle Traditional",
       "reference": "44B126",
       "product_code": "44B126",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40.2,
       "human_review": {
@@ -1011,6 +1108,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "44B128",
       "product_code": "44B128",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1034,6 +1133,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "44B129",
       "product_code": "44B129",
+      "dial": "Blue",
+      "bracelet": "Rubber",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1057,6 +1158,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "44B130",
       "product_code": "44B130",
+      "dial": "Black",
+      "bracelet": "Rubber",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1080,7 +1183,10 @@
       "model": "Caravelle Vintage Dress",
       "reference": "44B131",
       "product_code": "44B131",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1102,6 +1208,8 @@
       "model": "Caravelle Classic",
       "reference": "44B132",
       "product_code": "44B132",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1125,6 +1233,8 @@
       "model": "Caravelle Sea Hunter",
       "reference": "44B133",
       "product_code": "44B133",
+      "dial": "Beige",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1148,6 +1258,8 @@
       "model": "Caravelle Sport",
       "reference": "44B136",
       "product_code": "44B136",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1171,6 +1283,8 @@
       "model": "Caravelle Traditional",
       "reference": "44C112",
       "product_code": "44C112",
+      "dial": "Parchment",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1194,6 +1308,8 @@
       "model": "Caravelle Light Up",
       "reference": "44C113",
       "product_code": "44C113",
+      "dial": "Taupe",
+      "bracelet": "Nylon Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1217,7 +1333,10 @@
       "model": "Caravelle Modern",
       "reference": "44L226",
       "product_code": "44L226",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 22,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1239,7 +1358,10 @@
       "model": "Caravelle Dress",
       "reference": "44L234",
       "product_code": "44L234",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1261,7 +1383,10 @@
       "model": "Caravelle Traditional",
       "reference": "44L261",
       "product_code": "44L261",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1283,7 +1408,10 @@
       "model": "Caravelle Vintage Classic",
       "reference": "44L267",
       "product_code": "44L267",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 19,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1305,6 +1433,8 @@
       "model": "Caravelle Vintage Dress",
       "reference": "44L268",
       "product_code": "44L268",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -1328,7 +1458,10 @@
       "model": "Caravelle Vintage Classic",
       "reference": "44L269",
       "product_code": "44L269",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1350,7 +1483,9 @@
       "model": "Caravelle Vintage Classic",
       "reference": "44L270",
       "product_code": "44L270",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1372,7 +1507,10 @@
       "model": "Caravelle Vintage Dress",
       "reference": "44L271",
       "product_code": "44L271",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 20,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1394,7 +1532,10 @@
       "model": "Caravelle Classic",
       "reference": "44L274",
       "product_code": "44L274",
+      "dial": "White",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1416,7 +1557,10 @@
       "model": "Caravelle Classic",
       "reference": "44L275",
       "product_code": "44L275",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1438,7 +1582,10 @@
       "model": "Caravelle Modern",
       "reference": "44L276",
       "product_code": "44L276",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 17.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1460,6 +1607,8 @@
       "model": "Caravelle Traditional",
       "reference": "44M113",
       "product_code": "44M113",
+      "dial": "White",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -1483,6 +1632,8 @@
       "model": "Caravelle Classic",
       "reference": "44M117",
       "product_code": "44M117",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1506,6 +1657,8 @@
       "model": "Caravelle Dress",
       "reference": "45A141",
       "product_code": "45A141",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1529,6 +1682,8 @@
       "model": "Caravelle Classic",
       "reference": "45A152",
       "product_code": "45A152",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39.5,
       "human_review": {
@@ -1552,6 +1707,8 @@
       "model": "Caravelle Dress",
       "reference": "45A153",
       "product_code": "45A153",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Black Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1575,6 +1732,8 @@
       "model": "Caravelle Traditional",
       "reference": "45B147",
       "product_code": "45B147",
+      "dial": "White",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1598,6 +1757,8 @@
       "model": "Caravelle Dress",
       "reference": "45B148",
       "product_code": "45B148",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1621,6 +1782,8 @@
       "model": "Caravelle Dress",
       "reference": "45B149",
       "product_code": "45B149",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1644,6 +1807,8 @@
       "model": "Caravelle Sport",
       "reference": "45B150",
       "product_code": "45B150",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -1667,6 +1832,8 @@
       "model": "Caravelle Sport",
       "reference": "45B152",
       "product_code": "45B152",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -1690,6 +1857,8 @@
       "model": "Caravelle Aqualuxx",
       "reference": "45B161",
       "product_code": "45B161",
+      "dial": "Blue",
+      "bracelet": "Silicone Strap",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -1713,6 +1882,8 @@
       "model": "Caravelle Dress",
       "reference": "45B162",
       "product_code": "45B162",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1736,6 +1907,8 @@
       "model": "Caravelle Classic",
       "reference": "45B163",
       "product_code": "45B163",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1759,6 +1932,8 @@
       "model": "Caravelle Min Max",
       "reference": "45C116",
       "product_code": "45C116",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1782,6 +1957,8 @@
       "model": "Caravelle Classic",
       "reference": "45C118",
       "product_code": "45C118",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Black Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1805,6 +1982,8 @@
       "model": "Caravelle Classic",
       "reference": "45C119",
       "product_code": "45C119",
+      "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1828,6 +2007,8 @@
       "model": "Caravelle Light Up",
       "reference": "45C121",
       "product_code": "45C121",
+      "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1851,6 +2032,8 @@
       "model": "Caravelle Modern",
       "reference": "45D107",
       "product_code": "45D107",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1874,6 +2057,8 @@
       "model": "Caravelle Modern",
       "reference": "45D108",
       "product_code": "45D108",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1897,7 +2082,10 @@
       "model": "Caravelle Modern",
       "reference": "45D111",
       "product_code": "45D111",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
+      "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1919,7 +2107,10 @@
       "model": "Caravelle Dress",
       "reference": "45L167",
       "product_code": "45L167",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1941,7 +2132,10 @@
       "model": "Caravelle Dress",
       "reference": "45L168",
       "product_code": "45L168",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1963,6 +2157,8 @@
       "model": "Caravelle Modern",
       "reference": "45L171",
       "product_code": "45L171",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -1986,6 +2182,8 @@
       "model": "Caravelle Traditional",
       "reference": "45L177",
       "product_code": "45L177",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -2009,6 +2207,8 @@
       "model": "Caravelle Traditional",
       "reference": "45L185",
       "product_code": "45L185",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -2032,7 +2232,10 @@
       "model": "Crystal",
       "reference": "45L191",
       "product_code": "45L191",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2054,7 +2257,10 @@
       "model": "Caravelle Modern",
       "reference": "45L193",
       "product_code": "45L193",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 17.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2076,6 +2282,8 @@
       "model": "Caravelle Traditional",
       "reference": "45M111",
       "product_code": "45M111",
+      "dial": "White",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -2099,6 +2307,8 @@
       "model": "Caravelle Dress",
       "reference": "45M112",
       "product_code": "45M112",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -2122,6 +2332,8 @@
       "model": "Caravelle Sport",
       "reference": "45M113",
       "product_code": "45M113",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -2145,6 +2357,8 @@
       "model": "Caravelle Classic",
       "reference": "45M121",
       "product_code": "45M121",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -2168,7 +2382,10 @@
       "model": "Classic",
       "reference": "96A169",
       "product_code": "96A169",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2190,6 +2407,8 @@
       "model": "Sutton",
       "reference": "96A187",
       "product_code": "96A187",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2213,6 +2432,8 @@
       "model": "Futuro",
       "reference": "96A204",
       "product_code": "96A204",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2236,6 +2457,8 @@
       "model": "Sutton",
       "reference": "96A208",
       "product_code": "96A208",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2259,6 +2482,8 @@
       "model": "A-15 Pilot",
       "reference": "96A245",
       "product_code": "96A245",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2282,6 +2507,7 @@
       "model": "Hack Watch",
       "reference": "96A246",
       "product_code": "96A246",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -2305,6 +2531,8 @@
       "model": "Hack Watch",
       "reference": "96A259",
       "product_code": "96A259",
+      "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -2328,6 +2556,8 @@
       "model": "Surveyor",
       "reference": "96A270",
       "product_code": "96A270",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2351,6 +2581,8 @@
       "model": "Surveyor",
       "reference": "96A275",
       "product_code": "96A275",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2374,6 +2606,8 @@
       "model": "A-11 Hack",
       "reference": "96A282",
       "product_code": "96A282",
+      "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 37,
       "human_review": {
@@ -2397,7 +2631,10 @@
       "model": "Octava",
       "reference": "96A285",
       "product_code": "96A285",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2419,6 +2656,8 @@
       "model": "Surveyor",
       "reference": "96A292",
       "product_code": "96A292",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -2442,6 +2681,8 @@
       "model": "CURV",
       "reference": "96A297",
       "product_code": "96A297",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2465,6 +2706,8 @@
       "model": "Sutton Pocket Watch",
       "reference": "96A304",
       "product_code": "96A304",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Chain",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 50,
       "human_review": {
@@ -2488,6 +2731,8 @@
       "model": "Surveyor",
       "reference": "96A310",
       "product_code": "96A310",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -2511,7 +2756,10 @@
       "model": "Frank Lloyd Wright Ennis House",
       "reference": "96A314",
       "product_code": "96A314",
+      "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2533,6 +2781,8 @@
       "model": "Pocket Watch",
       "reference": "96A325",
       "product_code": "96A325",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Chain",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 45.5,
       "human_review": {
@@ -2556,6 +2806,8 @@
       "model": "Sutton",
       "reference": "96A329",
       "product_code": "96A329",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2579,6 +2831,8 @@
       "model": "Sutton",
       "reference": "96A330",
       "product_code": "96A330",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2602,6 +2856,8 @@
       "model": "Stetson Bison",
       "reference": "96A333",
       "product_code": "96A333",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2625,6 +2881,8 @@
       "model": "Stetson Longhorn",
       "reference": "96A334",
       "product_code": "96A334",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2648,7 +2906,10 @@
       "model": "Latin GRAMMY® Millennia",
       "reference": "96A335",
       "product_code": "96A335",
+      "dial": "Silver-Tone",
+      "bracelet": "Silicone Rubber",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2670,7 +2931,10 @@
       "model": "Latin GRAMMY® Millennia",
       "reference": "96A336",
       "product_code": "96A336",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2692,7 +2956,10 @@
       "model": "Frank Sinatra I've Got You Under My Skin",
       "reference": "96A337",
       "product_code": "96A337",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2714,6 +2981,8 @@
       "model": "CURV",
       "reference": "96A338",
       "product_code": "96A338",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2737,6 +3006,8 @@
       "model": "CURV",
       "reference": "96A339",
       "product_code": "96A339",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2760,7 +3031,10 @@
       "model": "Super Seville - Magnesite",
       "reference": "96A344",
       "product_code": "96A344",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2782,6 +3056,8 @@
       "model": "Surveyor",
       "reference": "96A345",
       "product_code": "96A345",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2805,6 +3081,8 @@
       "model": "Marc Anthony Surveyor",
       "reference": "96A346",
       "product_code": "96A346",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2828,6 +3106,8 @@
       "model": "A-11 Jimmy",
       "reference": "96A354",
       "product_code": "96A354",
+      "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 37,
       "human_review": {
@@ -2851,6 +3131,8 @@
       "model": "Classic",
       "reference": "96B015",
       "product_code": "96B015",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -2874,6 +3156,8 @@
       "model": "Classic",
       "reference": "96B149",
       "product_code": "96B149",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -2897,6 +3181,8 @@
       "model": "Marine Star",
       "reference": "96B174",
       "product_code": "96B174",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2920,6 +3206,8 @@
       "model": "Icon",
       "reference": "96B175",
       "product_code": "96B175",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2943,6 +3231,8 @@
       "model": "Marine Star",
       "reference": "96B256",
       "product_code": "96B256",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2966,6 +3256,8 @@
       "model": "Classic",
       "reference": "96B261",
       "product_code": "96B261",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2989,6 +3281,8 @@
       "model": "Marine Star",
       "reference": "96B272",
       "product_code": "96B272",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -3012,7 +3306,10 @@
       "model": "Phantom",
       "reference": "96B296",
       "product_code": "96B296",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3034,6 +3331,8 @@
       "model": "Sutton",
       "reference": "96B338",
       "product_code": "96B338",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3057,7 +3356,10 @@
       "model": "Series X",
       "reference": "96B349",
       "product_code": "96B349",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3079,6 +3381,8 @@
       "model": "Devil Diver",
       "reference": "96B350",
       "product_code": "96B350",
+      "dial": "Orange",
+      "bracelet": "Polyurethane Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3102,6 +3406,8 @@
       "model": "Marine Star",
       "reference": "96B380",
       "product_code": "96B380",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -3125,6 +3431,8 @@
       "model": "Marine Star",
       "reference": "96B382",
       "product_code": "96B382",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3148,6 +3456,8 @@
       "model": "Jet Star",
       "reference": "96B401",
       "product_code": "96B401",
+      "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3171,6 +3481,8 @@
       "model": "Sutton",
       "reference": "96B402",
       "product_code": "96B402",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3194,6 +3506,8 @@
       "model": "Sutton",
       "reference": "96B403",
       "product_code": "96B403",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3217,6 +3531,8 @@
       "model": "Sutton",
       "reference": "96B404",
       "product_code": "96B404",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3240,6 +3556,8 @@
       "model": "Frank Sinatra Rat Pack",
       "reference": "96B406",
       "product_code": "96B406",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3263,6 +3581,8 @@
       "model": "Surveyor",
       "reference": "96B427",
       "product_code": "96B427",
+      "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3286,6 +3606,8 @@
       "model": "Surveyor",
       "reference": "96B427A",
       "product_code": "96B427A",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3309,6 +3631,8 @@
       "model": "Surveyor",
       "reference": "96B429",
       "product_code": "96B429",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3332,6 +3656,8 @@
       "model": "Marine Star",
       "reference": "96B431",
       "product_code": "96B431",
+      "dial": "Yellow",
+      "bracelet": "Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3355,6 +3681,8 @@
       "model": "Surveyor",
       "reference": "96B436",
       "product_code": "96B436",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3378,7 +3706,10 @@
       "model": "Super Seville",
       "reference": "96B439",
       "product_code": "96B439",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3400,7 +3731,10 @@
       "model": "Super Seville",
       "reference": "96B440",
       "product_code": "96B440",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3422,6 +3756,8 @@
       "model": "Bulova Hudson",
       "reference": "96B441",
       "product_code": "96B441",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3445,7 +3781,10 @@
       "model": "Classic",
       "reference": "96B442",
       "product_code": "96B442",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3467,7 +3806,10 @@
       "model": "Classic",
       "reference": "96B443",
       "product_code": "96B443",
+      "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3489,6 +3831,8 @@
       "model": "Bulova Hudson",
       "reference": "96B447",
       "product_code": "96B447",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3512,7 +3856,10 @@
       "model": "Prestige",
       "reference": "96B459",
       "product_code": "96B459",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3534,6 +3881,8 @@
       "model": "E1 Team Miami Marine Star",
       "reference": "96B460",
       "product_code": "96B460",
+      "dial": "Blue",
+      "bracelet": "Leather and Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3557,6 +3906,8 @@
       "model": "E1 Team Miami GP Marine Star",
       "reference": "96B460GP",
       "product_code": "96B460GP",
+      "dial": "Blue",
+      "bracelet": "Leather and Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3580,7 +3931,10 @@
       "model": "Frank Sinatra The Very Thought Of You",
       "reference": "96B461",
       "product_code": "96B461",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3602,6 +3956,8 @@
       "model": "Surveyor",
       "reference": "96B469",
       "product_code": "96B469",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3625,6 +3981,8 @@
       "model": "Surveyor",
       "reference": "96B470",
       "product_code": "96B470",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3648,7 +4006,10 @@
       "model": "Tony Bennett We Are All Here",
       "reference": "96B471",
       "product_code": "96B471",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3670,6 +4031,8 @@
       "model": "Jet Star",
       "reference": "96B472",
       "product_code": "96B472",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3693,7 +4056,10 @@
       "model": "Military",
       "reference": "96B482",
       "product_code": "96B482",
+      "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 42.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3715,7 +4081,10 @@
       "model": "Frank Sinatra Nothing But The Best",
       "reference": "96B483",
       "product_code": "96B483",
+      "dial": "Beige",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3737,6 +4106,8 @@
       "model": "Tony Bennett NYC",
       "reference": "96B484",
       "product_code": "96B484",
+      "dial": "Purple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3760,6 +4131,8 @@
       "model": "Bulova Disco",
       "reference": "96B485",
       "product_code": "96B485",
+      "dial": "Purple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -3783,6 +4156,8 @@
       "model": "Frank Lloyd Wright David & Gladys Wright House",
       "reference": "96B486",
       "product_code": "96B486",
+      "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -3806,6 +4181,8 @@
       "model": "Surveyor",
       "reference": "96C125",
       "product_code": "96C125",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3829,6 +4206,8 @@
       "model": "Octava",
       "reference": "96C134",
       "product_code": "96C134",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -3852,6 +4231,8 @@
       "model": "Jet Star",
       "reference": "96K112",
       "product_code": "96K112",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3875,6 +4256,8 @@
       "model": "Lunar Pilot",
       "reference": "96K115",
       "product_code": "96K115",
+      "dial": "Red",
+      "bracelet": "Stainless Steel Combination Bracelet/Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -3898,6 +4281,8 @@
       "model": "CURV - 10th Anniversary Edition",
       "reference": "96K117",
       "product_code": "96K117",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -3921,6 +4306,8 @@
       "model": "SHELBY® Racer Chronograph",
       "reference": "96K118",
       "product_code": "96K118",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -3944,6 +4331,8 @@
       "model": "Phantom",
       "reference": "96L243",
       "product_code": "96L243",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -3967,6 +4356,8 @@
       "model": "Phantom",
       "reference": "96L276",
       "product_code": "96L276",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 32.5,
       "human_review": {
@@ -3990,7 +4381,10 @@
       "model": "Frank Lloyd Wright Pattern #106",
       "reference": "96L286",
       "product_code": "96L286",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 24.6,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4012,6 +4406,8 @@
       "model": "Phantom",
       "reference": "96L291",
       "product_code": "96L291",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -4035,6 +4431,8 @@
       "model": "Crystal",
       "reference": "96L311",
       "product_code": "96L311",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 28.5,
       "human_review": {
@@ -4058,7 +4456,10 @@
       "model": "Marine Star",
       "reference": "96L324",
       "product_code": "96L324",
+      "dial": "White",
+      "bracelet": "Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4080,7 +4481,10 @@
       "model": "Sutton",
       "reference": "96L330",
       "product_code": "96L330",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4102,7 +4506,10 @@
       "model": "Rubaiyat",
       "reference": "96L331",
       "product_code": "96L331",
+      "dial": "Salmon",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 28.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4124,7 +4531,10 @@
       "model": "Bulova American Girl",
       "reference": "96L333",
       "product_code": "96L333",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 16.7,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4146,6 +4556,8 @@
       "model": "Rubaiyat",
       "reference": "96L338",
       "product_code": "96L338",
+      "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -4169,6 +4581,8 @@
       "model": "Sutton",
       "reference": "96L339",
       "product_code": "96L339",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -4192,7 +4606,10 @@
       "model": "Frank Sinatra The Very Thought Of You",
       "reference": "96L341",
       "product_code": "96L341",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4214,7 +4631,10 @@
       "model": "Goddess of Time - Sodalite",
       "reference": "96L343",
       "product_code": "96L343",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 17,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4236,6 +4656,8 @@
       "model": "Surveyor",
       "reference": "96L345",
       "product_code": "96L345",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 22.7,
       "human_review": {
@@ -4259,7 +4681,10 @@
       "model": "Super Seville Mini",
       "reference": "96L353",
       "product_code": "96L353",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 25,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4281,7 +4706,10 @@
       "model": "Super Seville Mini",
       "reference": "96L354",
       "product_code": "96L354",
+      "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 25,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4303,7 +4731,10 @@
       "model": "Sutton",
       "reference": "96L357",
       "product_code": "96L357",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 23,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4325,7 +4756,10 @@
       "model": "Marc Anthony Harmony",
       "reference": "96L360",
       "product_code": "96L360",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 14,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4347,7 +4781,10 @@
       "model": "Goddess of Time - Jackie",
       "reference": "96L361",
       "product_code": "96L361",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4369,6 +4806,8 @@
       "model": "Bulova Disco",
       "reference": "96L363",
       "product_code": "96L363",
+      "dial": "Purple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 26.5,
       "human_review": {
@@ -4392,6 +4831,8 @@
       "model": "Joseph Bulova Commodore",
       "reference": "96M153",
       "product_code": "96M153",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 34.4,
       "human_review": {
@@ -4415,7 +4856,10 @@
       "model": "Prestige",
       "reference": "96M168",
       "product_code": "96M168",
+      "dial": "Purple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4437,6 +4881,8 @@
       "model": "Sutton",
       "reference": "96P181",
       "product_code": "96P181",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -4460,7 +4906,10 @@
       "model": "Classic",
       "reference": "96P209",
       "product_code": "96P209",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4482,6 +4931,8 @@
       "model": "Regatta",
       "reference": "96P221",
       "product_code": "96P221",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -4505,6 +4956,8 @@
       "model": "Surveyor",
       "reference": "96P229",
       "product_code": "96P229",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 31,
       "human_review": {
@@ -4528,6 +4981,8 @@
       "model": "Marc Anthony Modern",
       "reference": "96P241",
       "product_code": "96P241",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 26,
       "human_review": {
@@ -4551,6 +5006,8 @@
       "model": "Marine Star",
       "reference": "96P248",
       "product_code": "96P248",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4574,6 +5031,8 @@
       "model": "Sutton",
       "reference": "96P249",
       "product_code": "96P249",
+      "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -4597,6 +5056,8 @@
       "model": "Sutton",
       "reference": "96P250",
       "product_code": "96P250",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -4620,7 +5081,10 @@
       "model": "Sutton",
       "reference": "96P252",
       "product_code": "96P252",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4642,7 +5106,10 @@
       "model": "Goddess of Time - Sophia",
       "reference": "96P263",
       "product_code": "96P263",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 16,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4664,6 +5131,8 @@
       "model": "Rubaiyat",
       "reference": "96R223",
       "product_code": "96R223",
+      "dial": "Gray",
+      "bracelet": "Genuine Python Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -4687,6 +5156,8 @@
       "model": "Sutton",
       "reference": "96R253",
       "product_code": "96R253",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -4710,6 +5181,8 @@
       "model": "Rubaiyat - Winter",
       "reference": "96R254",
       "product_code": "96R254",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -4733,7 +5206,10 @@
       "model": "Sutton",
       "reference": "96R256",
       "product_code": "96R256",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 23,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4755,6 +5231,8 @@
       "model": "Surveyor",
       "reference": "96R257",
       "product_code": "96R257",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 31,
       "human_review": {
@@ -4778,6 +5256,8 @@
       "model": "Sutton",
       "reference": "97A138",
       "product_code": "97A138",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -4801,7 +5281,10 @@
       "model": "Frank Sinatra My Way",
       "reference": "97A158",
       "product_code": "97A158",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 29.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4823,6 +5306,8 @@
       "model": "Sutton",
       "reference": "97A161",
       "product_code": "97A161",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -4846,6 +5331,8 @@
       "model": "Sutton",
       "reference": "97A162",
       "product_code": "97A162",
+      "dial": "Gold-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -4869,7 +5356,10 @@
       "model": "Latin GRAMMY® Gemini",
       "reference": "97A163",
       "product_code": "97A163",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4891,6 +5381,8 @@
       "model": "Surveyor",
       "reference": "97A175",
       "product_code": "97A175",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -4914,6 +5406,8 @@
       "model": "Sutton Pocket Watch",
       "reference": "97A178",
       "product_code": "97A178",
+      "dial": "Gold-Tone",
+      "bracelet": "Stainless Steel Chain",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 50,
       "human_review": {
@@ -4937,6 +5431,8 @@
       "model": "Phantom",
       "reference": "97A180",
       "product_code": "97A180",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4960,6 +5456,8 @@
       "model": "Surveyor",
       "reference": "97A182",
       "product_code": "97A182",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4983,6 +5481,8 @@
       "model": "Marc Anthony CURV",
       "reference": "97A185",
       "product_code": "97A185",
+      "dial": "Blue",
+      "bracelet": "EPDM Rubber",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5006,6 +5506,8 @@
       "model": "Frank Lloyd Wright Perforated Panels",
       "reference": "97A192",
       "product_code": "97A192",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5029,7 +5531,10 @@
       "model": "Marc Anthony Series X",
       "reference": "97A194",
       "product_code": "97A194",
+      "dial": "White",
+      "bracelet": "HNBR Rubber",
       "metal": "Rose Gold-Tone Stainless Steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5051,7 +5556,10 @@
       "model": "Marc Anthony Series X",
       "reference": "97A195",
       "product_code": "97A195",
+      "dial": "Gold-Tone",
+      "bracelet": "HNBR Rubber",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5073,6 +5581,8 @@
       "model": "Marc Anthony Marine Star",
       "reference": "97A200",
       "product_code": "97A200",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5096,6 +5606,8 @@
       "model": "Hudson - Year of the Goat",
       "reference": "97A202",
       "product_code": "97A202",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5119,6 +5631,8 @@
       "model": "Surveyor",
       "reference": "97A203",
       "product_code": "97A203",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5142,6 +5656,8 @@
       "model": "Marc Anthony Surveyor",
       "reference": "97A204",
       "product_code": "97A204",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5165,6 +5681,8 @@
       "model": "Marc Anthony Surveyor",
       "reference": "97A205",
       "product_code": "97A205",
+      "dial": "Blue",
+      "bracelet": "HNBR Rubber",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5188,6 +5706,8 @@
       "model": "Prestige",
       "reference": "97A206",
       "product_code": "97A206",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5211,7 +5731,10 @@
       "model": "Maquina",
       "reference": "97A207",
       "product_code": "97A207",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5233,7 +5756,10 @@
       "model": "Super Seville - Hawk's Eye",
       "reference": "97A208",
       "product_code": "97A208",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5255,6 +5781,8 @@
       "model": "Marine Star",
       "reference": "97B168",
       "product_code": "97B168",
+      "dial": "Blue",
+      "bracelet": "Silicone Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5278,6 +5806,8 @@
       "model": "Wilton",
       "reference": "97B169",
       "product_code": "97B169",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 46.5,
       "human_review": {
@@ -5301,6 +5831,8 @@
       "model": "Wilton",
       "reference": "97B170",
       "product_code": "97B170",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 46.5,
       "human_review": {
@@ -5324,7 +5856,10 @@
       "model": "Frank Sinatra Young at Heart",
       "reference": "97B198",
       "product_code": "97B198",
+      "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 33.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5346,6 +5881,8 @@
       "model": "Icon",
       "reference": "97B216",
       "product_code": "97B216",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5369,7 +5906,10 @@
       "model": "Super Seville",
       "reference": "97B223",
       "product_code": "97B223",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5391,7 +5931,10 @@
       "model": "Frank Sinatra Chairman of the Board",
       "reference": "97B224",
       "product_code": "97B224",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 25.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5413,6 +5956,8 @@
       "model": "Bulova Hudson",
       "reference": "97B225",
       "product_code": "97B225",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5436,7 +5981,10 @@
       "model": "Complecto Super Seville",
       "reference": "97B230",
       "product_code": "97B230",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5458,7 +6006,10 @@
       "model": "Prestige",
       "reference": "97B232",
       "product_code": "97B232",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5480,6 +6031,8 @@
       "model": "Surveyor",
       "reference": "97B234",
       "product_code": "97B234",
+      "dial": "Purple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5503,7 +6056,10 @@
       "model": "Tony Bennett We Are All Here",
       "reference": "97B235",
       "product_code": "97B235",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5525,7 +6081,10 @@
       "model": "Tony Bennett We Are All Here",
       "reference": "97B236",
       "product_code": "97B236",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5547,7 +6106,10 @@
       "model": "Super Seville",
       "reference": "97B237",
       "product_code": "97B237",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5569,7 +6131,10 @@
       "model": "Super Seville - Year of the Horse",
       "reference": "97B242",
       "product_code": "97B242",
+      "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5591,7 +6156,10 @@
       "model": "Frank Sinatra Nothing But The Best",
       "reference": "97B243",
       "product_code": "97B243",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 37,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5613,6 +6181,8 @@
       "model": "Tony Bennett NYC",
       "reference": "97B244",
       "product_code": "97B244",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5636,7 +6206,10 @@
       "model": "Super Seville",
       "reference": "97B246",
       "product_code": "97B246",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5658,6 +6231,8 @@
       "model": "Bulova Disco",
       "reference": "97B247",
       "product_code": "97B247",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 38,
       "human_review": {
@@ -5681,6 +6256,8 @@
       "model": "Classic",
       "reference": "97D108",
       "product_code": "97D108",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5704,6 +6281,8 @@
       "model": "Futuro",
       "reference": "97D116",
       "product_code": "97D116",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5727,7 +6306,10 @@
       "model": "Quadra",
       "reference": "97D120",
       "product_code": "97D120",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 30.75,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5749,6 +6331,8 @@
       "model": "Sutton",
       "reference": "97D123",
       "product_code": "97D123",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5772,7 +6356,10 @@
       "model": "Series X",
       "reference": "97D129",
       "product_code": "97D129",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Rose Gold-Tone Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5794,7 +6381,10 @@
       "model": "Marc Anthony Quadra",
       "reference": "97D132",
       "product_code": "97D132",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5816,7 +6406,10 @@
       "model": "Classic",
       "reference": "97L155",
       "product_code": "97L155",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5838,7 +6431,10 @@
       "model": "Latin GRAMMY® Gemini",
       "reference": "97L163",
       "product_code": "97L163",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5860,6 +6456,8 @@
       "model": "Sutton",
       "reference": "97L172",
       "product_code": "97L172",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -5883,6 +6481,8 @@
       "model": "Phantom",
       "reference": "97L176",
       "product_code": "97L176",
+      "dial": "Gold-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 32.5,
       "human_review": {
@@ -5906,7 +6506,10 @@
       "model": "Sutton",
       "reference": "97L177",
       "product_code": "97L177",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5928,6 +6531,8 @@
       "model": "Sutton",
       "reference": "97L179",
       "product_code": "97L179",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -5951,6 +6556,8 @@
       "model": "Sutton",
       "reference": "97L180",
       "product_code": "97L180",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -5974,6 +6581,8 @@
       "model": "Rubaiyat",
       "reference": "97L181",
       "product_code": "97L181",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -5997,7 +6606,10 @@
       "model": "Goddess of Time - Malachite",
       "reference": "97L184",
       "product_code": "97L184",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 17,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6019,7 +6631,10 @@
       "model": "Goddess of Time - Tiger's Eye",
       "reference": "97L185",
       "product_code": "97L185",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Rose Gold-Tone Stainless Steel",
+      "case_size_mm": 17,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6041,7 +6656,10 @@
       "model": "Sutton",
       "reference": "97L186",
       "product_code": "97L186",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 25,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6063,6 +6681,8 @@
       "model": "Surveyor",
       "reference": "97L187",
       "product_code": "97L187",
+      "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 22.7,
       "human_review": {
@@ -6086,7 +6706,10 @@
       "model": "Ring Watch",
       "reference": "97L188",
       "product_code": "97L188",
+      "dial": "Ivory",
+      "bracelet": "Stainless Steel Expansion",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 17,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6108,7 +6731,10 @@
       "model": "Super Seville Mini",
       "reference": "97L189",
       "product_code": "97L189",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 25,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6130,6 +6756,8 @@
       "model": "Surveyor",
       "reference": "97L190",
       "product_code": "97L190",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 22.7,
       "human_review": {
@@ -6153,7 +6781,10 @@
       "model": "Sutton",
       "reference": "97L191",
       "product_code": "97L191",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 23,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6175,6 +6806,8 @@
       "model": "Marc Anthony Marine Star",
       "reference": "97L192",
       "product_code": "97L192",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 25.5,
       "human_review": {
@@ -6198,7 +6831,10 @@
       "model": "Marc Anthony Harmony",
       "reference": "97L200",
       "product_code": "97L200",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 14,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6220,7 +6856,10 @@
       "model": "Goddess of Time - Jackie",
       "reference": "97L201",
       "product_code": "97L201",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6242,7 +6881,10 @@
       "model": "Goddess of Time - Jackie",
       "reference": "97L202",
       "product_code": "97L202",
+      "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6264,6 +6906,7 @@
       "model": "Sutton",
       "reference": "97L203",
       "product_code": "97L203",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -6287,6 +6930,7 @@
       "model": "Sutton",
       "reference": "97L204",
       "product_code": "97L204",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -6310,6 +6954,8 @@
       "model": "Bulova Disco",
       "reference": "97L205",
       "product_code": "97L205",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 26.5,
       "human_review": {
@@ -6333,6 +6979,8 @@
       "model": "Rubaiyat",
       "reference": "97P125",
       "product_code": "97P125",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -6356,7 +7004,10 @@
       "model": "Quadra",
       "reference": "97P140",
       "product_code": "97P140",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 20.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6378,7 +7029,10 @@
       "model": "Classic",
       "reference": "97P141",
       "product_code": "97P141",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6400,6 +7054,8 @@
       "model": "Sutton",
       "reference": "97P150",
       "product_code": "97P150",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -6423,6 +7079,8 @@
       "model": "Marc Anthony Modern",
       "reference": "97P163",
       "product_code": "97P163",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 26,
       "human_review": {
@@ -6446,6 +7104,8 @@
       "model": "Marc Anthony Modern",
       "reference": "97P164",
       "product_code": "97P164",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 26,
       "human_review": {
@@ -6469,7 +7129,10 @@
       "model": "Sutton",
       "reference": "97P166",
       "product_code": "97P166",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6491,7 +7154,10 @@
       "model": "Marc Anthony Quadra",
       "reference": "97P167",
       "product_code": "97P167",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6513,7 +7179,10 @@
       "model": "Marine Star",
       "reference": "97P171",
       "product_code": "97P171",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6535,6 +7204,8 @@
       "model": "Surveyor",
       "reference": "97P172",
       "product_code": "97P172",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 31,
       "human_review": {
@@ -6558,6 +7229,8 @@
       "model": "Regatta",
       "reference": "97P173",
       "product_code": "97P173",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -6581,7 +7254,10 @@
       "model": "Apollo Theater Rubaiyat 'Ella'",
       "reference": "97P180",
       "product_code": "97P180",
+      "dial": "White",
+      "bracelet": "Stainless Steel Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 28.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6603,7 +7279,10 @@
       "model": "Goddess of Time - Sophia",
       "reference": "97P184",
       "product_code": "97P184",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 16,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6625,6 +7304,8 @@
       "model": "Rubaiyat - Spring",
       "reference": "97R103",
       "product_code": "97R103",
+      "dial": "Pink",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -6648,6 +7329,7 @@
       "model": "Rubaiyat - Summer",
       "reference": "97R104",
       "product_code": "97R104",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -6671,6 +7353,8 @@
       "model": "Rubaiyat - Autumn",
       "reference": "97R105",
       "product_code": "97R105",
+      "dial": "Red",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 30.5,
       "human_review": {
@@ -6694,6 +7378,8 @@
       "model": "Classic",
       "reference": "98A139",
       "product_code": "98A139",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Black Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -6717,6 +7403,8 @@
       "model": "CURV",
       "reference": "98A162",
       "product_code": "98A162",
+      "dial": "Gray",
+      "bracelet": "EPDM Rubber Strap",
       "metal": "Gray Stainless Steel & Titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -6740,6 +7428,8 @@
       "model": "Maquina",
       "reference": "98A177",
       "product_code": "98A177",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -6763,6 +7453,8 @@
       "model": "Maquina",
       "reference": "98A178",
       "product_code": "98A178",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -6786,6 +7478,8 @@
       "model": "Maquina",
       "reference": "98A179",
       "product_code": "98A179",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -6809,6 +7503,8 @@
       "model": "CURV",
       "reference": "98A185",
       "product_code": "98A185",
+      "dial": "Black",
+      "bracelet": "EPDM Rubber Strap",
       "metal": "Rose Gold Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6832,6 +7528,8 @@
       "model": "Aerojet",
       "reference": "98A187",
       "product_code": "98A187",
+      "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6855,6 +7553,8 @@
       "model": "Futuro",
       "reference": "98A203",
       "product_code": "98A203",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6878,6 +7578,8 @@
       "model": "Maquina",
       "reference": "98A224",
       "product_code": "98A224",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -6901,6 +7603,8 @@
       "model": "Marine Star",
       "reference": "98A225",
       "product_code": "98A225",
+      "dial": "Silver-Tone",
+      "bracelet": "Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6924,6 +7628,8 @@
       "model": "Marine Star",
       "reference": "98A226",
       "product_code": "98A226",
+      "dial": "Silver-Tone",
+      "bracelet": "Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6947,6 +7653,8 @@
       "model": "Marine Star",
       "reference": "98A227",
       "product_code": "98A227",
+      "dial": "Blue",
+      "bracelet": "Silicone Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6970,6 +7678,8 @@
       "model": "Latin GRAMMY® Millennia",
       "reference": "98A236",
       "product_code": "98A236",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6993,7 +7703,10 @@
       "model": "Frank Sinatra My Way",
       "reference": "98A261",
       "product_code": "98A261",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 29.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7015,6 +7728,8 @@
       "model": "Marine Star",
       "reference": "98A272",
       "product_code": "98A272",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7038,6 +7753,8 @@
       "model": "Marine Star",
       "reference": "98A273",
       "product_code": "98A273",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7061,6 +7778,8 @@
       "model": "Surveyor",
       "reference": "98A284",
       "product_code": "98A284",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7084,6 +7803,8 @@
       "model": "Octava",
       "reference": "98A292",
       "product_code": "98A292",
+      "dial": "Gold-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -7107,6 +7828,8 @@
       "model": "Octava",
       "reference": "98A293",
       "product_code": "98A293",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -7130,7 +7853,10 @@
       "model": "Octava",
       "reference": "98A295",
       "product_code": "98A295",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7152,6 +7878,8 @@
       "model": "Marine Star",
       "reference": "98A302",
       "product_code": "98A302",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7175,6 +7903,8 @@
       "model": "Latin GRAMMY®",
       "reference": "98A309",
       "product_code": "98A309",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7198,6 +7928,8 @@
       "model": "Millennia",
       "reference": "98A313",
       "product_code": "98A313",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7221,7 +7953,10 @@
       "model": "Maquina",
       "reference": "98A318",
       "product_code": "98A318",
+      "dial": "Blue",
+      "bracelet": "HNBR Rubber",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7243,7 +7978,10 @@
       "model": "Maquina",
       "reference": "98A319",
       "product_code": "98A319",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7265,7 +8003,10 @@
       "model": "Maquina",
       "reference": "98A320",
       "product_code": "98A320",
+      "dial": "Multiple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7287,7 +8028,10 @@
       "model": "Maquina",
       "reference": "98A321",
       "product_code": "98A321",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gray Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7309,6 +8053,8 @@
       "model": "MIL SHIPS",
       "reference": "98A324",
       "product_code": "98A324",
+      "dial": "Green",
+      "bracelet": "CORDURA® + HNBR Strap",
       "metal": "Bronze Bronze #CuSn8",
       "case_size_mm": 41,
       "human_review": {
@@ -7332,6 +8078,8 @@
       "model": "MIL SHIPS",
       "reference": "98A325",
       "product_code": "98A325",
+      "dial": "Blue",
+      "bracelet": "CORDURA® + HNBR Strap",
       "metal": "Bronze Bronze #CuSn8",
       "case_size_mm": 41,
       "human_review": {
@@ -7355,6 +8103,8 @@
       "model": "Apollo Theater Automatic",
       "reference": "98A327",
       "product_code": "98A327",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -7378,6 +8128,8 @@
       "model": "CURV Forged Carbon",
       "reference": "98A328",
       "product_code": "98A328",
+      "dial": "Black",
+      "bracelet": "HNBR Rubber",
       "metal": "Black Stainless Steel 316L + Forged Carbon with Gold Flake",
       "case_size_mm": 44,
       "human_review": {
@@ -7401,6 +8153,8 @@
       "model": "Frank Lloyd Wright Kalil House",
       "reference": "98A330",
       "product_code": "98A330",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7424,6 +8178,8 @@
       "model": "Lunar Pilot Black Hole",
       "reference": "98A335",
       "product_code": "98A335",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 41.2,
       "human_review": {
@@ -7447,7 +8203,10 @@
       "model": "Super Seville - Jade",
       "reference": "98A336",
       "product_code": "98A336",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7469,7 +8228,10 @@
       "model": "Super Seville - Sodalite",
       "reference": "98A337",
       "product_code": "98A337",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 35,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7491,6 +8253,8 @@
       "model": "Surveyor",
       "reference": "98A338",
       "product_code": "98A338",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7514,6 +8278,8 @@
       "model": "Prestige",
       "reference": "98A339",
       "product_code": "98A339",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7537,6 +8303,8 @@
       "model": "Maquina",
       "reference": "98A340",
       "product_code": "98A340",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7560,7 +8328,10 @@
       "model": "Maquina",
       "reference": "98A341",
       "product_code": "98A341",
+      "dial": "Black",
+      "bracelet": "HNBR Rubber",
       "metal": "Black Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7582,7 +8353,10 @@
       "model": "Series X",
       "reference": "98A342",
       "product_code": "98A342",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7604,7 +8378,10 @@
       "model": "Series X",
       "reference": "98A343",
       "product_code": "98A343",
+      "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7626,7 +8403,10 @@
       "model": "Maquina",
       "reference": "98A345",
       "product_code": "98A345",
+      "dial": "Silver-Tone",
+      "bracelet": "HNBR Rubber",
       "metal": "Black Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7648,7 +8428,10 @@
       "model": "Maquina",
       "reference": "98A346",
       "product_code": "98A346",
+      "dial": "Gray",
+      "bracelet": "HNBR Rubber",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7670,6 +8453,8 @@
       "model": "Marine Star",
       "reference": "98B104",
       "product_code": "98B104",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7693,6 +8478,8 @@
       "model": "Icon",
       "reference": "98B229",
       "product_code": "98B229",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gray Stainless Steel",
       "case_size_mm": 46.5,
       "human_review": {
@@ -7716,6 +8503,8 @@
       "model": "Marine Star",
       "reference": "98B277",
       "product_code": "98B277",
+      "dial": "Gray",
+      "bracelet": "Silicone Strap",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7739,6 +8528,8 @@
       "model": "Marine Star",
       "reference": "98B278",
       "product_code": "98B278",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Black Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7762,6 +8553,8 @@
       "model": "Marine Star",
       "reference": "98B301",
       "product_code": "98B301",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -7785,7 +8578,10 @@
       "model": "Phantom",
       "reference": "98B323",
       "product_code": "98B323",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7807,7 +8603,10 @@
       "model": "Series X",
       "reference": "98B355",
       "product_code": "98B355",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Black Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7829,7 +8628,10 @@
       "model": "Series X",
       "reference": "98B356",
       "product_code": "98B356",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7851,7 +8653,10 @@
       "model": "Series X",
       "reference": "98B357",
       "product_code": "98B357",
+      "dial": "Blue",
+      "bracelet": "EPDM Rubber Strap",
       "metal": "Gray Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7873,7 +8678,10 @@
       "model": "Series X",
       "reference": "98B358",
       "product_code": "98B358",
+      "dial": "Black",
+      "bracelet": "EPDM Rubber Strap",
       "metal": "Gray Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7895,6 +8703,8 @@
       "model": "Marine Star",
       "reference": "98B384",
       "product_code": "98B384",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -7918,6 +8728,8 @@
       "model": "Sutton",
       "reference": "98B385",
       "product_code": "98B385",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -7941,7 +8753,10 @@
       "model": "Marc Anthony Series X",
       "reference": "98B402",
       "product_code": "98B402",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Black Stainless Steel and 18 Karat Rose Gold",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7963,6 +8778,8 @@
       "model": "Icon",
       "reference": "98B408",
       "product_code": "98B408",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -7986,6 +8803,8 @@
       "model": "Surveyor",
       "reference": "98B422",
       "product_code": "98B422",
+      "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -8009,6 +8828,8 @@
       "model": "Racer Chronograph",
       "reference": "98B427",
       "product_code": "98B427",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8032,6 +8853,8 @@
       "model": "Racer Chronograph",
       "reference": "98B428",
       "product_code": "98B428",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Black Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8055,7 +8878,10 @@
       "model": "Series X",
       "reference": "98B429",
       "product_code": "98B429",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 44.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8077,7 +8903,10 @@
       "model": "Sutton",
       "reference": "98B430",
       "product_code": "98B430",
+      "dial": "Silver-Tone",
+      "bracelet": "Leather Strap",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 29,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8099,6 +8928,8 @@
       "model": "Racer Chronograph",
       "reference": "98B432",
       "product_code": "98B432",
+      "dial": "Light Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8122,6 +8953,8 @@
       "model": "Snorkel - Blue Tang Fish",
       "reference": "98B445",
       "product_code": "98B445",
+      "dial": "Blue",
+      "bracelet": "HNBR Rubber",
       "metal": "Blue Hybrid-Ceramic",
       "case_size_mm": 41,
       "human_review": {
@@ -8145,6 +8978,8 @@
       "model": "Snorkel - Sea Turtle",
       "reference": "98B446",
       "product_code": "98B446",
+      "dial": "Brown",
+      "bracelet": "HNBR Rubber",
       "metal": "Green Hybrid-Ceramic",
       "case_size_mm": 41,
       "human_review": {
@@ -8168,6 +9003,8 @@
       "model": "Snorkel - Clownfish",
       "reference": "98B448",
       "product_code": "98B448",
+      "dial": "White",
+      "bracelet": "HNBR Rubber",
       "metal": "White Hybrid-Ceramic",
       "case_size_mm": 41,
       "human_review": {
@@ -8191,6 +9028,8 @@
       "model": "Snorkel - Great White Shark",
       "reference": "98B449",
       "product_code": "98B449",
+      "dial": "White",
+      "bracelet": "HNBR Rubber",
       "metal": "Gray Hybrid-Ceramic",
       "case_size_mm": 41,
       "human_review": {
@@ -8214,7 +9053,10 @@
       "model": "Prestige",
       "reference": "98B450",
       "product_code": "98B450",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8236,6 +9078,8 @@
       "model": "Marine Star Heritage",
       "reference": "98B451",
       "product_code": "98B451",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42.85,
       "human_review": {
@@ -8259,7 +9103,10 @@
       "model": "Series X",
       "reference": "98B456",
       "product_code": "98B456",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8281,7 +9128,10 @@
       "model": "Series X",
       "reference": "98B457",
       "product_code": "98B457",
+      "dial": "White",
+      "bracelet": "HNBR Rubber",
       "metal": "Gray Stainless Steel",
+      "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8303,7 +9153,10 @@
       "model": "Super Seville",
       "reference": "98B458",
       "product_code": "98B458",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8325,7 +9178,10 @@
       "model": "Super Seville",
       "reference": "98B462",
       "product_code": "98B462",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 37.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8347,6 +9203,8 @@
       "model": "Marine Star",
       "reference": "98B465",
       "product_code": "98B465",
+      "dial": "Black",
+      "bracelet": "Polyurethane Rubber",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8370,6 +9228,8 @@
       "model": "Marine Star",
       "reference": "98B466",
       "product_code": "98B466",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8393,6 +9253,8 @@
       "model": "Marine Star",
       "reference": "98B467",
       "product_code": "98B467",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8416,6 +9278,8 @@
       "model": "Racer Chronograph",
       "reference": "98B468",
       "product_code": "98B468",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8439,6 +9303,8 @@
       "model": "Marine Star",
       "reference": "98B469",
       "product_code": "98B469",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -8462,6 +9328,8 @@
       "model": "Marine Star",
       "reference": "98B471",
       "product_code": "98B471",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8485,6 +9353,8 @@
       "model": "Marine Star",
       "reference": "98B472",
       "product_code": "98B472",
+      "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8508,6 +9378,8 @@
       "model": "Snorkel - Sail 4th",
       "reference": "98B474",
       "product_code": "98B474",
+      "dial": "Red",
+      "bracelet": "HNBR Rubber",
       "metal": "White Hybrid-Ceramic",
       "case_size_mm": 41,
       "human_review": {
@@ -8531,6 +9403,8 @@
       "model": "E1 Team Miami Marine Star",
       "reference": "98B476",
       "product_code": "98B476",
+      "dial": "Purple",
+      "bracelet": "Leather and Silicone Rubber",
       "metal": "Black Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8554,6 +9428,8 @@
       "model": "Classic",
       "reference": "98C121",
       "product_code": "98C121",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -8577,6 +9453,8 @@
       "model": "Octava",
       "reference": "98C126",
       "product_code": "98C126",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8600,6 +9478,8 @@
       "model": "Millennia",
       "reference": "98C146",
       "product_code": "98C146",
+      "dial": "Black",
+      "bracelet": "Silicone Strap",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8623,6 +9503,8 @@
       "model": "Classic",
       "reference": "98D103",
       "product_code": "98D103",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -8646,6 +9528,8 @@
       "model": "Classic",
       "reference": "98D130",
       "product_code": "98D130",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8669,6 +9553,8 @@
       "model": "Futuro",
       "reference": "98D144",
       "product_code": "98D144",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8692,6 +9578,8 @@
       "model": "Icon",
       "reference": "98D149",
       "product_code": "98D149",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 46.5,
       "human_review": {
@@ -8715,6 +9603,8 @@
       "model": "Icon",
       "reference": "98D156",
       "product_code": "98D156",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 46.5,
       "human_review": {
@@ -8738,6 +9628,8 @@
       "model": "Marine Star",
       "reference": "98D176",
       "product_code": "98D176",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -8761,7 +9653,10 @@
       "model": "Marc Anthony Series X",
       "reference": "98D183",
       "product_code": "98D183",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Black Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8783,6 +9678,8 @@
       "model": "Marc Anthony Marine Star",
       "reference": "98D184",
       "product_code": "98D184",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -8806,6 +9703,8 @@
       "model": "Classic",
       "reference": "98E113",
       "product_code": "98E113",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8829,7 +9728,10 @@
       "model": "Series X",
       "reference": "98J119",
       "product_code": "98J119",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 45,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8851,6 +9753,8 @@
       "model": "Icon",
       "reference": "98J120",
       "product_code": "98J120",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8874,6 +9778,8 @@
       "model": "Lunar Pilot",
       "reference": "98K112",
       "product_code": "98K112",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -8897,6 +9803,8 @@
       "model": "Sutton",
       "reference": "98L277",
       "product_code": "98L277",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -8920,6 +9828,8 @@
       "model": "Crystal",
       "reference": "98L306",
       "product_code": "98L306",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 28.5,
       "human_review": {
@@ -8943,7 +9853,10 @@
       "model": "Sutton",
       "reference": "98L308",
       "product_code": "98L308",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 21,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -8965,6 +9878,8 @@
       "model": "Latin GRAMMY®",
       "reference": "98L309",
       "product_code": "98L309",
+      "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Silver-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -8988,7 +9903,10 @@
       "model": "Rubaiyat",
       "reference": "98L320",
       "product_code": "98L320",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 28.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9010,6 +9928,8 @@
       "model": "Crystal",
       "reference": "98L321",
       "product_code": "98L321",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -9033,7 +9953,10 @@
       "model": "Sutton",
       "reference": "98L328",
       "product_code": "98L328",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 25,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9055,6 +9978,8 @@
       "model": "Surveyor",
       "reference": "98L329",
       "product_code": "98L329",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 22.7,
       "human_review": {
@@ -9078,7 +10003,10 @@
       "model": "Sutton",
       "reference": "98L330",
       "product_code": "98L330",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 23,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9100,6 +10028,8 @@
       "model": "Surveyor",
       "reference": "98L331",
       "product_code": "98L331",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 22.7,
       "human_review": {
@@ -9123,7 +10053,10 @@
       "model": "Super Seville Mini",
       "reference": "98L335",
       "product_code": "98L335",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 25,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9145,6 +10078,8 @@
       "model": "Classic",
       "reference": "98M105",
       "product_code": "98M105",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 26,
       "human_review": {
@@ -9168,6 +10103,8 @@
       "model": "Classic",
       "reference": "98P115",
       "product_code": "98P115",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 27,
       "human_review": {
@@ -9191,6 +10128,8 @@
       "model": "Classic",
       "reference": "98P119",
       "product_code": "98P119",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -9214,6 +10153,8 @@
       "model": "Sutton",
       "reference": "98P170",
       "product_code": "98P170",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 34.5,
       "human_review": {
@@ -9237,7 +10178,10 @@
       "model": "Classic",
       "reference": "98P188",
       "product_code": "98P188",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Silver-Tone Stainless Steel",
+      "case_size_mm": 18,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9259,6 +10203,8 @@
       "model": "Regatta",
       "reference": "98P202",
       "product_code": "98P202",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 24,
       "human_review": {
@@ -9282,7 +10228,10 @@
       "model": "Gemini",
       "reference": "98P216",
       "product_code": "98P216",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 22.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9304,7 +10253,10 @@
       "model": "Gemini",
       "reference": "98P218",
       "product_code": "98P218",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bangle",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 22.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9326,6 +10278,8 @@
       "model": "Marine Star",
       "reference": "98P227",
       "product_code": "98P227",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -9349,7 +10303,10 @@
       "model": "Prestige",
       "reference": "98P234",
       "product_code": "98P234",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9371,7 +10328,10 @@
       "model": "Prestige",
       "reference": "98P235",
       "product_code": "98P235",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9393,7 +10353,10 @@
       "model": "Goddess of Time - Sophia",
       "reference": "98P237",
       "product_code": "98P237",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 16,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9415,6 +10378,8 @@
       "model": "Marine Star",
       "reference": "98R234",
       "product_code": "98R234",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -9438,6 +10403,8 @@
       "model": "Rubaiyat",
       "reference": "98R246",
       "product_code": "98R246",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -9461,6 +10428,8 @@
       "model": "Rubaiyat",
       "reference": "98R249",
       "product_code": "98R249",
+      "dial": "Silver-Tone",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -9484,6 +10453,8 @@
       "model": "Rubaiyat",
       "reference": "98R255",
       "product_code": "98R255",
+      "dial": "Gray",
+      "bracelet": "Genuine Python Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -9507,6 +10478,8 @@
       "model": "Rubaiyat",
       "reference": "98R256",
       "product_code": "98R256",
+      "dial": "Gray",
+      "bracelet": "Genuine Python Strap",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 35,
       "human_review": {
@@ -9530,6 +10503,8 @@
       "model": "Rubaiyat",
       "reference": "98R266",
       "product_code": "98R266",
+      "dial": "Black",
+      "bracelet": "Ceramic Bracelet",
       "metal": "Black Stainless Steel & Ceramic",
       "case_size_mm": 35,
       "human_review": {
@@ -9553,6 +10528,8 @@
       "model": "Marine Star",
       "reference": "98R294",
       "product_code": "98R294",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -9576,6 +10553,8 @@
       "model": "Marine Star",
       "reference": "98R295",
       "product_code": "98R295",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Rose Gold-Tone Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -9599,6 +10578,8 @@
       "model": "Sutton",
       "reference": "98R297",
       "product_code": "98R297",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 28,
       "human_review": {
@@ -9622,7 +10603,10 @@
       "model": "Prestige",
       "reference": "98R299",
       "product_code": "98R299",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 32,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9644,7 +10628,10 @@
       "model": "Marc Anthony Harmony",
       "reference": "98R301",
       "product_code": "98R301",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
+      "case_size_mm": 14,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -9666,6 +10653,8 @@
       "model": "Surveyor",
       "reference": "98R302",
       "product_code": "98R302",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Gold-Tone Stainless Steel",
       "case_size_mm": 31,
       "human_review": {
@@ -9689,7 +10678,10 @@
       "model": "Sutton",
       "reference": "98R330",
       "product_code": "98R330",
+      "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Two-Tone Stainless Steel",
+      "case_size_mm": 23,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

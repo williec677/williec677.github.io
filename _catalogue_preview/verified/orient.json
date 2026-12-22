@@ -10,6 +10,8 @@
       "model": "Kamasu",
       "reference": "RA-AA0001B39B",
       "product_code": "RA-AA0001B39B",
+      "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -34,6 +36,7 @@
       "reference": "RA-AA0002L39B",
       "product_code": "RA-AA0002L39B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -58,7 +61,9 @@
       "reference": "RA-AA0003R39B",
       "product_code": "RA-AA0003R39B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.88,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -81,6 +86,7 @@
       "reference": "RA-AA0004E39B",
       "product_code": "RA-AA0004E39B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -105,7 +111,9 @@
       "reference": "RA-AA0005B39B",
       "product_code": "RA-AA0005B39B",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -128,6 +136,7 @@
       "reference": "RA-AA0008B39B",
       "product_code": "RA-AA0008B39B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -152,7 +161,9 @@
       "reference": "RA-AA0810N39B",
       "product_code": "RA-AA0810N39B",
       "dial": "Grey",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -175,7 +186,9 @@
       "reference": "RA-AA0811E39B",
       "product_code": "RA-AA0811E39B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -198,7 +211,9 @@
       "reference": "RA-AA0812L39B",
       "product_code": "RA-AA0812L39B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -221,7 +236,9 @@
       "reference": "RA-AA0814R39B",
       "product_code": "RA-AA0814R39B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -244,7 +261,9 @@
       "reference": "RA-AA0818L39B",
       "product_code": "RA-AA0818L39B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -267,7 +286,9 @@
       "reference": "RA-AA0819N39B",
       "product_code": "RA-AA0819N39B",
       "dial": "Grey",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -290,7 +311,9 @@
       "reference": "RA-AA0820R39B",
       "product_code": "RA-AA0820R39B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -313,7 +336,9 @@
       "reference": "RA-AA0821S39B",
       "product_code": "RA-AA0821S39B",
       "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
+      "case_size_mm": 41.8,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -336,6 +361,7 @@
       "reference": "RA-AA0824L39B",
       "product_code": "RA-AA0824L39B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -360,6 +386,7 @@
       "reference": "RA-AA0825S39B",
       "product_code": "RA-AA0825S39B",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -384,6 +411,7 @@
       "reference": "RA-AA0826Y39B",
       "product_code": "RA-AA0826Y39B",
       "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -408,6 +436,7 @@
       "reference": "RA-AA0827V39B",
       "product_code": "RA-AA0827V39B",
       "dial": "Purple",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.8,
       "human_review": {
@@ -432,6 +461,7 @@
       "reference": "RA-AA0912B39B",
       "product_code": "RA-AA0912B39B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -456,6 +486,7 @@
       "reference": "RA-AA0913L39B",
       "product_code": "RA-AA0913L39B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -501,6 +532,7 @@
       "reference": "RA-AA0B01G39B",
       "product_code": "RA-AA0B01G39B",
       "dial": "Gold",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -525,6 +557,7 @@
       "reference": "RA-AA0B02R39B",
       "product_code": "RA-AA0B02R39B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -549,6 +582,7 @@
       "reference": "RA-AA0B03L39B",
       "product_code": "RA-AA0B03L39B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -573,6 +607,7 @@
       "reference": "RA-AA0C05L39B",
       "product_code": "RA-AA0C05L39B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.9,
       "human_review": {
@@ -597,6 +632,7 @@
       "reference": "RA-AC0018E30B",
       "product_code": "RA-AC0018E30B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -621,6 +657,7 @@
       "reference": "RA-AC0019L30B",
       "product_code": "RA-AC0019L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -645,6 +682,7 @@
       "reference": "RA-AC0020G30B",
       "product_code": "RA-AC0020G30B",
       "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -669,6 +707,7 @@
       "reference": "RA-AC0021L30B",
       "product_code": "RA-AC0021L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -693,7 +732,9 @@
       "reference": "RA-AC0022S30B",
       "product_code": "RA-AC0022S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
+      "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -715,6 +756,8 @@
       "model": "Bambino Version 2",
       "reference": "RA-AC0023E30B",
       "product_code": "RA-AC0023E30B",
+      "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -738,6 +781,8 @@
       "model": "Bambino Version 2",
       "reference": "RA-AC0024L30B",
       "product_code": "RA-AC0024L30B",
+      "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -762,6 +807,7 @@
       "reference": "RA-AC0025N30B",
       "product_code": "RA-AC0025N30B",
       "dial": "Grey",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -785,6 +831,8 @@
       "model": "Bambino Version 2",
       "reference": "RA-AC0026R30B",
       "product_code": "RA-AC0026R30B",
+      "dial": "Red",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -809,6 +857,7 @@
       "reference": "RA-AC0027S30B",
       "product_code": "RA-AC0027S30B",
       "dial": "White",
+      "bracelet": "Suede Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -833,6 +882,8 @@
       "reference": "RA-AC0028S30B",
       "product_code": "RA-AC0028S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -856,6 +907,8 @@
       "reference": "RA-AC0029E30B",
       "product_code": "RA-AC0029E30B",
       "dial": "Green",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -879,6 +932,8 @@
       "reference": "RA-AC0030L30B",
       "product_code": "RA-AC0030L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -901,6 +956,9 @@
       "model": "Bambino Version 7 (40.5mm)",
       "reference": "RA-AC0031S30B",
       "product_code": "RA-AC0031S30B",
+      "dial": "White",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -924,6 +982,8 @@
       "reference": "RA-AC0032V30B",
       "product_code": "RA-AC0032V30B",
       "dial": "Purple",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -946,6 +1006,9 @@
       "model": "Bambino Version 7 (40.5mm)",
       "reference": "RA-AC0033Y30B",
       "product_code": "RA-AC0033Y30B",
+      "dial": "Champagne",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -969,6 +1032,7 @@
       "reference": "RA-AC0E01B30B",
       "product_code": "RA-AC0E01B30B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -993,6 +1057,7 @@
       "reference": "RA-AC0E02S30B",
       "product_code": "RA-AC0E02S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1017,6 +1082,7 @@
       "reference": "RA-AC0E03S30B",
       "product_code": "RA-AC0E03S30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1041,6 +1107,7 @@
       "reference": "RA-AC0E04L30B",
       "product_code": "RA-AC0E04L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1065,6 +1132,7 @@
       "reference": "RA-AC0F01B30B",
       "product_code": "RA-AC0F01B30B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1089,6 +1157,7 @@
       "reference": "RA-AC0F02S30B",
       "product_code": "RA-AC0F02S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1113,6 +1182,7 @@
       "reference": "RA-AC0F04S30B",
       "product_code": "RA-AC0F04S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1137,6 +1207,7 @@
       "reference": "RA-AC0F05B30B",
       "product_code": "RA-AC0F05B30B",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1161,6 +1232,7 @@
       "reference": "RA-AC0F06L30B",
       "product_code": "RA-AC0F06L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1185,6 +1257,7 @@
       "reference": "RA-AC0F07S30B",
       "product_code": "RA-AC0F07S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1209,6 +1282,7 @@
       "reference": "RA-AC0F08G30B",
       "product_code": "RA-AC0F08G30B",
       "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1233,6 +1307,7 @@
       "reference": "RA-AC0F09L30B",
       "product_code": "RA-AC0F09L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1257,6 +1332,7 @@
       "reference": "RA-AC0F10S30B",
       "product_code": "RA-AC0F10S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1281,6 +1357,7 @@
       "reference": "RA-AC0F11L30B",
       "product_code": "RA-AC0F11L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1305,6 +1382,7 @@
       "reference": "RA-AC0F12S30B",
       "product_code": "RA-AC0F12S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.6,
       "human_review": {
@@ -1329,6 +1407,7 @@
       "reference": "RA-AC0J07S30B",
       "product_code": "RA-AC0J07S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.4,
       "human_review": {
@@ -1353,6 +1432,7 @@
       "reference": "RA-AC0J08B30B",
       "product_code": "RA-AC0J08B30B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.4,
       "human_review": {
@@ -1377,6 +1457,7 @@
       "reference": "RA-AC0J10S30B",
       "product_code": "RA-AC0J10S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.4,
       "human_review": {
@@ -1401,6 +1482,7 @@
       "reference": "RA-AC0L01B00B",
       "product_code": "RA-AC0L01B00B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -1425,6 +1507,7 @@
       "reference": "RA-AC0L02R00B",
       "product_code": "RA-AC0L02R00B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -1448,6 +1531,8 @@
       "model": "M-Force AC0L",
       "reference": "RA-AC0L03B00B",
       "product_code": "RA-AC0L03B00B",
+      "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -1472,6 +1557,7 @@
       "reference": "RA-AC0L04L00B",
       "product_code": "RA-AC0L04L00B",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -1496,6 +1582,7 @@
       "reference": "RA-AC0L07L00B",
       "product_code": "RA-AC0L07L00B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -1520,6 +1607,7 @@
       "reference": "RA-AC0M01S30B",
       "product_code": "RA-AC0M01S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1543,6 +1631,8 @@
       "model": "Bambino Version 7 (38.4mm)",
       "reference": "RA-AC0M02B30B",
       "product_code": "RA-AC0M02B30B",
+      "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1567,6 +1657,7 @@
       "reference": "RA-AC0M03S30B",
       "product_code": "RA-AC0M03S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1591,6 +1682,7 @@
       "reference": "RA-AC0M04Y30B",
       "product_code": "RA-AC0M04Y30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1615,6 +1707,7 @@
       "reference": "RA-AC0M09E30B",
       "product_code": "RA-AC0M09E30B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1639,6 +1732,7 @@
       "reference": "RA-AC0M10L30B",
       "product_code": "RA-AC0M10L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1663,6 +1757,7 @@
       "reference": "RA-AC0M11Y30B",
       "product_code": "RA-AC0M11Y30B",
       "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1687,6 +1782,7 @@
       "reference": "RA-AC0M16S30B",
       "product_code": "RA-AC0M16S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -1732,6 +1828,7 @@
       "reference": "RA-AC0P01E30B",
       "product_code": "RA-AC0P01E30B",
       "dial": "Green",
+      "bracelet": "Suede Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1755,6 +1852,8 @@
       "model": "Bambino Version 4",
       "reference": "RA-AC0P02L30B",
       "product_code": "RA-AC0P02L30B",
+      "dial": "Blue",
+      "bracelet": "Suede Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1779,6 +1878,7 @@
       "reference": "RA-AC0P03L30B",
       "product_code": "RA-AC0P03L30B",
       "dial": "Blue",
+      "bracelet": "Suede Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1803,6 +1903,8 @@
       "reference": "RA-AC0P04Y30B",
       "product_code": "RA-AC0P04Y30B",
       "dial": "Brown",
+      "bracelet": "Suede Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1826,6 +1928,7 @@
       "reference": "RA-AC0Q01B30B",
       "product_code": "RA-AC0Q01B30B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1850,6 +1953,7 @@
       "reference": "RA-AC0Q02L30B",
       "product_code": "RA-AC0Q02L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1874,6 +1978,7 @@
       "reference": "RA-AC0Q03S30B",
       "product_code": "RA-AC0Q03S30B",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1898,6 +2003,7 @@
       "reference": "RA-AC0Q05P30B",
       "product_code": "RA-AC0Q05P30B",
       "dial": "Orange",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1922,6 +2028,7 @@
       "reference": "RA-AC0Q07V30B",
       "product_code": "RA-AC0Q07V30B",
       "dial": "Purple",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1946,6 +2053,7 @@
       "reference": "RA-AC0Q08S30B",
       "product_code": "RA-AC0Q08S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1970,6 +2078,7 @@
       "reference": "RA-AC0Q09R30B",
       "product_code": "RA-AC0Q09R30B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -1994,6 +2103,7 @@
       "reference": "RA-AC0Q10N30B",
       "product_code": "RA-AC0Q10N30B",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2018,6 +2128,7 @@
       "reference": "RA-AC0Q11E30B",
       "product_code": "RA-AC0Q11E30B",
       "dial": "Green",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2042,6 +2153,7 @@
       "reference": "RA-AC0Q12L30B",
       "product_code": "RA-AC0Q12L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2065,6 +2177,8 @@
       "model": "AC0Q Diver II",
       "reference": "RA-AC0Q13E30B",
       "product_code": "RA-AC0Q13E30B",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2088,6 +2202,8 @@
       "model": "AC0Q Diver II",
       "reference": "RA-AC0Q14L30B",
       "product_code": "RA-AC0Q14L30B",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2111,6 +2227,8 @@
       "model": "AC0Q Diver II",
       "reference": "RA-AC0Q15Y30B",
       "product_code": "RA-AC0Q15Y30B",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2134,6 +2252,8 @@
       "model": "AC0Q Diver II LE",
       "reference": "RA-AC0Q16N30B",
       "product_code": "RA-AC0Q16N30B",
+      "dial": "Grey",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2157,6 +2277,8 @@
       "model": "AC0Q Diver II LE",
       "reference": "RA-AC0Q17Y30B",
       "product_code": "RA-AC0Q17Y30B",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -2181,6 +2303,7 @@
       "reference": "RA-AC0R01S30B",
       "product_code": "RA-AC0R01S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2205,6 +2328,7 @@
       "reference": "RA-AC0R02L30B",
       "product_code": "RA-AC0R02L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2229,6 +2353,7 @@
       "reference": "RA-AC0R03Y30B",
       "product_code": "RA-AC0R03Y30B",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2253,6 +2378,7 @@
       "reference": "RA-AC0R05E30B",
       "product_code": "RA-AC0R05E30B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2277,6 +2403,7 @@
       "reference": "RA-AC0R06L30B",
       "product_code": "RA-AC0R06L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2301,6 +2428,7 @@
       "reference": "RA-AC0R07P30B",
       "product_code": "RA-AC0R07P30B",
       "dial": "Pink",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2325,6 +2453,7 @@
       "reference": "RA-AC0R08Y30B",
       "product_code": "RA-AC0R08Y30B",
       "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2349,6 +2478,7 @@
       "reference": "RA-AC0R09L30B",
       "product_code": "RA-AC0R09L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -2373,6 +2503,7 @@
       "reference": "RA-AG0002S30B",
       "product_code": "RA-AG0002S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2397,6 +2528,7 @@
       "reference": "RA-AG0003S30B",
       "product_code": "RA-AG0003S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2421,6 +2553,7 @@
       "reference": "RA-AG0005L30B",
       "product_code": "RA-AG0005L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2444,6 +2577,8 @@
       "model": "Helios",
       "reference": "RA-AG0026E30B",
       "product_code": "RA-AG0026E30B",
+      "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2467,6 +2602,8 @@
       "model": "Helios",
       "reference": "RA-AG0027Y30B",
       "product_code": "RA-AG0027Y30B",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2491,6 +2628,7 @@
       "reference": "RA-AK0007S30B",
       "product_code": "RA-AK0007S30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -2515,6 +2653,7 @@
       "reference": "RA-AK0008S30B",
       "product_code": "RA-AK0008S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -2539,6 +2678,7 @@
       "reference": "RA-AK0009T30B",
       "product_code": "RA-AK0009T30B",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -2563,6 +2703,7 @@
       "reference": "RA-AK0010B30B",
       "product_code": "RA-AK0010B30B",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -2587,6 +2728,7 @@
       "reference": "RA-AK0011D30B",
       "product_code": "RA-AK0011D30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -2611,6 +2753,7 @@
       "reference": "RA-AK0312S30B",
       "product_code": "RA-AK0312S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2635,6 +2778,7 @@
       "reference": "RA-AK0313Y30B",
       "product_code": "RA-AK0313Y30B",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2659,6 +2803,7 @@
       "reference": "RA-AK0314E30B",
       "product_code": "RA-AK0314E30B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2683,6 +2828,7 @@
       "reference": "RA-AK0315L30B",
       "product_code": "RA-AK0315L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2707,6 +2853,7 @@
       "reference": "RA-AK0316L30B",
       "product_code": "RA-AK0316L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2731,6 +2878,7 @@
       "reference": "RA-AK0701S30B",
       "product_code": "RA-AK0701S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2755,6 +2903,7 @@
       "reference": "RA-AK0702Y30B",
       "product_code": "RA-AK0702Y30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2779,6 +2928,7 @@
       "reference": "RA-AK0704N30B",
       "product_code": "RA-AK0704N30B",
       "dial": "Grey",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2803,6 +2953,7 @@
       "reference": "RA-AK0705R30B",
       "product_code": "RA-AK0705R30B",
       "dial": "Red",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -2827,6 +2978,7 @@
       "reference": "RA-AK0801S30B",
       "product_code": "RA-AK0801S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2851,6 +3003,7 @@
       "reference": "RA-AK0802S30B",
       "product_code": "RA-AK0802S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2875,6 +3028,7 @@
       "reference": "RA-AK0803Y30B",
       "product_code": "RA-AK0803Y30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2899,6 +3053,7 @@
       "reference": "RA-AK0804Y30B",
       "product_code": "RA-AK0804Y30B",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2923,6 +3078,7 @@
       "reference": "RA-AK0805E30B",
       "product_code": "RA-AK0805E30B",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2947,6 +3103,7 @@
       "reference": "RA-AK0806L30B",
       "product_code": "RA-AK0806L30B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2971,6 +3128,7 @@
       "reference": "RA-AK0807R30B",
       "product_code": "RA-AK0807R30B",
       "dial": "Red",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -2995,6 +3153,7 @@
       "reference": "RA-AP0002S30B",
       "product_code": "RA-AP0002S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -3019,6 +3178,7 @@
       "reference": "RA-AP0003S30B",
       "product_code": "RA-AP0003S30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -3043,6 +3203,7 @@
       "reference": "RA-AP0004S30B",
       "product_code": "RA-AP0004S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -3067,6 +3228,7 @@
       "reference": "RA-AP0005B30B",
       "product_code": "RA-AP0005B30B",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -3091,6 +3253,7 @@
       "reference": "RA-AP0101B30B",
       "product_code": "RA-AP0101B30B",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3115,6 +3278,7 @@
       "reference": "RA-AP0104S30B",
       "product_code": "RA-AP0104S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3139,6 +3303,7 @@
       "reference": "RA-AP0105Y30B",
       "product_code": "RA-AP0105Y30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3163,6 +3328,8 @@
       "reference": "RA-AP0106S30B",
       "product_code": "RA-AP0106S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
         "status": "reviewed",
@@ -3186,6 +3353,7 @@
       "reference": "RA-AR0004S30B",
       "product_code": "RA-AR0004S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.8,
       "human_review": {
@@ -3210,6 +3378,7 @@
       "reference": "RA-AR0007S30B",
       "product_code": "RA-AR0007S30B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.8,
       "human_review": {
@@ -3234,6 +3403,7 @@
       "reference": "RA-AR0008E30B",
       "product_code": "RA-AR0008E30B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.8,
       "human_review": {
@@ -3258,6 +3428,7 @@
       "reference": "RA-AR0009L30B",
       "product_code": "RA-AR0009L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.8,
       "human_review": {
@@ -3282,6 +3453,7 @@
       "reference": "RA-AR0010R30B",
       "product_code": "RA-AR0010R30B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.8,
       "human_review": {
@@ -3327,6 +3499,7 @@
       "reference": "RA-AS0009S30B",
       "product_code": "RA-AS0009S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3351,6 +3524,7 @@
       "reference": "RA-AS0010S30B",
       "product_code": "RA-AS0010S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3375,6 +3549,7 @@
       "reference": "RA-AS0011S30B",
       "product_code": "RA-AS0011S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3398,6 +3573,8 @@
       "model": "Multi-Year Calendar",
       "reference": "RA-BA0001G30B",
       "product_code": "RA-BA0001G30B",
+      "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -3443,6 +3620,7 @@
       "reference": "RA-BB0001E30B",
       "product_code": "RA-BB0001E30B",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3467,6 +3645,7 @@
       "reference": "RA-BB0002S30B",
       "product_code": "RA-BB0002S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3491,6 +3670,7 @@
       "reference": "RA-BB0003Y30B",
       "product_code": "RA-BB0003Y30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3515,6 +3695,7 @@
       "reference": "RA-BB0004Y30B",
       "product_code": "RA-BB0004Y30B",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3539,6 +3720,7 @@
       "reference": "RA-BB0006N30B",
       "product_code": "RA-BB0006N30B",
       "dial": "Grey",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -3563,6 +3745,7 @@
       "reference": "RA-BB0101S30B",
       "product_code": "RA-BB0101S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36.4,
       "human_review": {
@@ -3587,6 +3770,7 @@
       "reference": "RA-BB0102E30B",
       "product_code": "RA-BB0102E30B",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36.4,
       "human_review": {
@@ -3611,6 +3795,7 @@
       "reference": "RA-BB0103S30B",
       "product_code": "RA-BB0103S30B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36.4,
       "human_review": {
@@ -3635,6 +3820,7 @@
       "reference": "RA-BB0104Y30B",
       "product_code": "RA-BB0104Y30B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36.4,
       "human_review": {
@@ -3659,6 +3845,7 @@
       "reference": "RA-BC0001B30B",
       "product_code": "RA-BC0001B30B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3683,6 +3870,7 @@
       "reference": "RA-BC0002E30B",
       "product_code": "RA-BC0002E30B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3707,6 +3895,7 @@
       "reference": "RA-BC0003L30B",
       "product_code": "RA-BC0003L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3731,6 +3920,7 @@
       "reference": "RA-BC0004Y30B",
       "product_code": "RA-BC0004Y30B",
       "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3755,6 +3945,7 @@
       "reference": "RA-BC0005L30B",
       "product_code": "RA-BC0005L30B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3779,6 +3970,7 @@
       "reference": "RA-TX0201L10B",
       "product_code": "RA-TX0201L10B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3803,6 +3995,7 @@
       "reference": "RA-TX0202B10B",
       "product_code": "RA-TX0202B10B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3827,6 +4020,7 @@
       "reference": "RA-TX0203S10B",
       "product_code": "RA-TX0203S10B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3851,6 +4045,7 @@
       "reference": "RA-TX0206L10B",
       "product_code": "RA-TX0206L10B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3875,6 +4070,7 @@
       "reference": "RA-TX0207R10B",
       "product_code": "RA-TX0207R10B",
       "dial": "Red",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42.8,
       "human_review": {
@@ -3899,6 +4095,8 @@
       "reference": "RA-TX0301G10B",
       "product_code": "RA-TX0301G10B",
       "dial": "Champagne",
+      "bracelet": "Stainless Steel Bracelet",
+      "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3922,6 +4120,8 @@
       "reference": "RA-TX0302S10B",
       "product_code": "RA-TX0302S10B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
+      "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3945,6 +4145,7 @@
       "reference": "RA-TX0303L10B",
       "product_code": "RA-TX0303L10B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3969,6 +4170,7 @@
       "reference": "RA-TX0304L10B",
       "product_code": "RA-TX0304L10B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3993,6 +4195,7 @@
       "reference": "RA-TX0305S10B",
       "product_code": "RA-TX0305S10B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4017,6 +4220,7 @@
       "reference": "RA-TX0306S10B",
       "product_code": "RA-TX0306S10B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4041,6 +4245,8 @@
       "reference": "RA-WG0601S10B",
       "product_code": "RA-WG0601S10B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
+      "metal": "Stainless Steel",
       "case_size_mm": 32.1,
       "human_review": {
         "status": "reviewed",
@@ -4064,6 +4270,7 @@
       "reference": "RA-WG0602L10B",
       "product_code": "RA-WG0602L10B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 32.1,
       "human_review": {
@@ -4088,6 +4295,7 @@
       "reference": "RA-WG0603R10B",
       "product_code": "RA-WG0603R10B",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 32.1,
       "human_review": {
@@ -4112,6 +4320,7 @@
       "reference": "RA-WG0604S10B",
       "product_code": "RA-WG0604S10B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 32.1,
       "human_review": {
@@ -4136,6 +4345,7 @@
       "reference": "RA-WG0605L10B",
       "product_code": "RA-WG0605L10B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 32.1,
       "human_review": {
@@ -4160,6 +4370,7 @@
       "reference": "RA-WJ0001E10B",
       "product_code": "RA-WJ0001E10B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -4184,6 +4395,7 @@
       "reference": "RA-WJ0002L10B",
       "product_code": "RA-WJ0002L10B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -4208,6 +4420,7 @@
       "reference": "RA-WJ0003S10B",
       "product_code": "RA-WJ0003S10B",
       "dial": "Ivory",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -4232,6 +4445,7 @@
       "reference": "RA-WJ0004Y10B",
       "product_code": "RA-WJ0004Y10B",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.9,
       "human_review": {
@@ -4256,6 +4470,8 @@
       "reference": "RA-WK0001S10B",
       "product_code": "RA-WK0001S10B",
       "dial": "White",
+      "bracelet": "Leather Strap",
+      "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
         "status": "reviewed",
@@ -4279,6 +4495,7 @@
       "reference": "RA-WK0002E10B",
       "product_code": "RA-WK0002E10B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -4303,6 +4520,7 @@
       "reference": "RA-WK0003G10B",
       "product_code": "RA-WK0003G10B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -4327,6 +4545,7 @@
       "reference": "RA-WK0004L10B",
       "product_code": "RA-WK0004L10B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -4351,6 +4570,7 @@
       "reference": "RA-WK0005P10B",
       "product_code": "RA-WK0005P10B",
       "dial": "Pink",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.4,
       "human_review": {
@@ -4375,6 +4595,7 @@
       "reference": "RE-AT0001L00B",
       "product_code": "RE-AT0001L00B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.3,
       "human_review": {
@@ -4399,6 +4620,7 @@
       "reference": "RE-AT0002E00B",
       "product_code": "RE-AT0002E00B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39.3,
       "human_review": {
@@ -4423,6 +4645,7 @@
       "reference": "RE-AT0201G00B",
       "product_code": "RE-AT0201G00B",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.4,
       "human_review": {
@@ -4447,6 +4670,7 @@
       "reference": "RE-AT0202E00B",
       "product_code": "RE-AT0202E00B",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.4,
       "human_review": {
@@ -4471,6 +4695,7 @@
       "reference": "RE-AT0203L00B",
       "product_code": "RE-AT0203L00B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40.4,
       "human_review": {
@@ -4495,6 +4720,7 @@
       "reference": "RE-AU0001S00B",
       "product_code": "RE-AU0001S00B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 38.7,
       "human_review": {
@@ -4519,6 +4745,7 @@
       "reference": "RE-AU0004B00B",
       "product_code": "RE-AU0004B00B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4543,6 +4770,7 @@
       "reference": "RE-AU0005L00B",
       "product_code": "RE-AU0005L00B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4567,6 +4795,7 @@
       "reference": "RE-AU0006S00B",
       "product_code": "RE-AU0006S00B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4591,6 +4820,7 @@
       "reference": "RE-AU0107E00B",
       "product_code": "RE-AU0107E00B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4615,6 +4845,7 @@
       "reference": "RE-AU0108G00B",
       "product_code": "RE-AU0108G00B",
       "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4639,6 +4870,7 @@
       "reference": "RE-AU0109L00B",
       "product_code": "RE-AU0109L00B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4663,6 +4895,7 @@
       "reference": "RE-AU0110N00B",
       "product_code": "RE-AU0110N00B",
       "dial": "Grey",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 38.5,
       "human_review": {
@@ -4687,6 +4920,7 @@
       "reference": "RE-AU0401S00B",
       "product_code": "RE-AU0401S00B",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4711,6 +4945,7 @@
       "reference": "RE-AU0402B00B",
       "product_code": "RE-AU0402B00B",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4735,6 +4970,7 @@
       "reference": "RE-AU0405E00B",
       "product_code": "RE-AU0405E00B",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4759,7 +4995,9 @@
       "reference": "RE-AV0001S00B",
       "product_code": "RE-AV0001S00B",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4781,7 +5019,10 @@
       "model": "Classic Semi Skeleton",
       "reference": "RE-AV0002S00B",
       "product_code": "RE-AV0002S00B",
+      "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
+      "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4804,6 +5045,7 @@
       "reference": "RE-AV0003L00B",
       "product_code": "RE-AV0003L00B",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -4828,6 +5070,7 @@
       "reference": "RE-AV0004N00B",
       "product_code": "RE-AV0004N00B",
       "dial": "Grey",
+      "bracelet": "Stainless Steel Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -4852,6 +5095,7 @@
       "reference": "RE-AV0005L00B",
       "product_code": "RE-AV0005L00B",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -4876,6 +5120,7 @@
       "reference": "TAA02001B9",
       "product_code": "TAA02001B9",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -4900,6 +5145,7 @@
       "reference": "TAA02002D9",
       "product_code": "TAA02002D9",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -4924,6 +5170,7 @@
       "reference": "TAA02003B9",
       "product_code": "TAA02003B9",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -4948,6 +5195,7 @@
       "reference": "TAA02004B9",
       "product_code": "TAA02004B9",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -4972,6 +5220,7 @@
       "reference": "TAA02005D9",
       "product_code": "TAA02005D9",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -4996,6 +5245,7 @@
       "reference": "TAA02006M9",
       "product_code": "TAA02006M9",
       "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -5020,6 +5270,7 @@
       "reference": "TAA02009D9",
       "product_code": "TAA02009D9",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -5044,6 +5295,7 @@
       "reference": "TAC00001B0",
       "product_code": "TAC00001B0",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5067,6 +5319,8 @@
       "model": "Bambino Version 1",
       "reference": "TAC00002W0",
       "product_code": "TAC00002W0",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5091,6 +5345,7 @@
       "reference": "TAC00003W0",
       "product_code": "TAC00003W0",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5114,6 +5369,8 @@
       "model": "Bambino Version 1",
       "reference": "TAC00005W0",
       "product_code": "TAC00005W0",
+      "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5138,6 +5395,7 @@
       "reference": "TAC00007W0",
       "product_code": "TAC00007W0",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5162,6 +5420,7 @@
       "reference": "TAC00008W0",
       "product_code": "TAC00008W0",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5186,6 +5445,7 @@
       "reference": "TAC00009N0",
       "product_code": "TAC00009N0",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5210,6 +5470,7 @@
       "reference": "TAC00009W0",
       "product_code": "TAC00009W0",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5234,6 +5495,7 @@
       "reference": "TAC0000CA0",
       "product_code": "TAC0000CA0",
       "dial": "Grey",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5258,6 +5520,7 @@
       "reference": "TAC0000DB0",
       "product_code": "TAC0000DB0",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5282,6 +5545,7 @@
       "reference": "TAC0000DD0",
       "product_code": "TAC0000DD0",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5306,6 +5570,7 @@
       "reference": "TAC0000EW0",
       "product_code": "TAC0000EW0",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -5330,6 +5595,7 @@
       "reference": "TAC08001T0",
       "product_code": "TAC08001T0",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5354,6 +5620,7 @@
       "reference": "TAC08002F0",
       "product_code": "TAC08002F0",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5378,6 +5645,7 @@
       "reference": "TAC08003A0",
       "product_code": "TAC08003A0",
       "dial": "Grey",
+      "bracelet": "Suede Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
