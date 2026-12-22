@@ -10,6 +10,8 @@
       "model": "1975 QUARTZ 33MM",
       "reference": "751006-PVY12-131-1",
       "product_code": "751006-PVY12-131-1",
+      "dial": "Silver, sun-brushed",
+      "bracelet": "Two-tone stainless steel and yellow gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and yellow gold PVD-plated",
       "case_size_mm": 33,
       "human_review": {
@@ -33,6 +35,7 @@
       "model": "1975 QUARTZ 33MM",
       "reference": "751006-SS001-160-7",
       "product_code": "751006-SS001-160-7",
+      "dial": "White mother-of-pearl",
       "metal": "Stainless steel",
       "case_size_mm": 33,
       "human_review": {
@@ -56,6 +59,7 @@
       "model": "1975 QUARTZ 33MM",
       "reference": "751006-SS001-560-6",
       "product_code": "751006-SS001-560-6",
+      "dial": "Pink mother-of-pearl",
       "metal": "Stainless steel",
       "case_size_mm": 33,
       "human_review": {
@@ -79,6 +83,8 @@
       "model": "1975 QUARTZ 33MM",
       "reference": "751006-SS002-160-1",
       "product_code": "751006-SS002-160-1",
+      "dial": "White mother-of-pearl",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 33,
       "human_review": {
@@ -102,6 +108,8 @@
       "model": "1975 QUARTZ 33MM",
       "reference": "751006-SS002-170-1",
       "product_code": "751006-SS002-170-1",
+      "dial": "White mother-of-pearl",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 33,
       "human_review": {
@@ -125,6 +133,8 @@
       "model": "1975 QUARTZ 33MM",
       "reference": "751006-SS002-560-1",
       "product_code": "751006-SS002-560-1",
+      "dial": "Pink mother-of-pearl",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 33,
       "human_review": {
@@ -148,6 +158,8 @@
       "model": "1975 QUARTZ DUOTONE 39MM",
       "reference": "751007-PVP12-130-1",
       "product_code": "751007-PVP12-130-1",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Two-tone stainless steel and rose gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and rose gold PVD-plated",
       "case_size_mm": 39,
       "human_review": {
@@ -171,6 +183,8 @@
       "model": "1975 QUARTZ DUOTONE 39MM",
       "reference": "751007-PVY12-130-1",
       "product_code": "751007-PVY12-130-1",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Two-tone stainless steel and yellow gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and yellow gold PVD-plated",
       "case_size_mm": 39,
       "human_review": {
@@ -194,6 +208,8 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS001-130-2",
       "product_code": "751007-SS001-130-2",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -217,6 +233,8 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS001-130-3",
       "product_code": "751007-SS001-130-3",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Beige, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -240,6 +258,8 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS001-330-2",
       "product_code": "751007-SS001-330-2",
+      "dial": "Black, sun-brushed, silver powder printing",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -263,6 +283,8 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS002-130-1",
       "product_code": "751007-SS002-130-1",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -286,6 +308,8 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS002-330-1",
       "product_code": "751007-SS002-330-1",
+      "dial": "Black, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -309,6 +333,8 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS002-430-1",
       "product_code": "751007-SS002-430-1",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -332,6 +358,7 @@
       "model": "1975 QUARTZ 39MM",
       "reference": "751007-SS002-630-1",
       "product_code": "751007-SS002-630-1",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -355,6 +382,7 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS001-130-2",
       "product_code": "751038-SS001-130-2",
+      "dial": "Silver, sun-brushed, black printings",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -378,6 +406,7 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS001-131-4",
       "product_code": "751038-SS001-131-4",
+      "dial": "Silver, sun-brushed, silver printing",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -401,6 +430,7 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS001-330-2",
       "product_code": "751038-SS001-330-2",
+      "dial": "Black, sun-brushed, black counters",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -424,6 +454,7 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS001-430-4",
       "product_code": "751038-SS001-430-4",
+      "dial": "Blue, sun-brushed, silver printing",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -447,6 +478,8 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS002-130-1",
       "product_code": "751038-SS002-130-1",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -470,6 +503,8 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS002-131-1",
       "product_code": "751038-SS002-131-1",
+      "dial": "Silver, sun-brushed, silver printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -493,6 +528,8 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS002-330-1",
       "product_code": "751038-SS002-330-1",
+      "dial": "Black, sun-brushed, black counters",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -516,6 +553,8 @@
       "model": "1975 QUARTZ CHRONOGRAPH 40MM",
       "reference": "751038-SS002-430-1",
       "product_code": "751038-SS002-430-1",
+      "dial": "Blue, sun-brushed, silver printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -539,6 +578,8 @@
       "model": "1975 AUTOMATIC 36MM",
       "reference": "756007-SS001-130-3",
       "product_code": "756007-SS001-130-3",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Beige, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -562,6 +603,8 @@
       "model": "1975 AUTOMATIC 36MM",
       "reference": "756007-SS001-430-4",
       "product_code": "756007-SS001-430-4",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Blue, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -585,6 +628,8 @@
       "model": "1975 AUTOMATIC 36MM",
       "reference": "756007-SS002-130-1",
       "product_code": "756007-SS002-130-1",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -608,6 +653,8 @@
       "model": "1975 AUTOMATIC 36MM",
       "reference": "756007-SS002-330-1",
       "product_code": "756007-SS002-330-1",
+      "dial": "Black, sun-brushed, black printings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -631,6 +678,8 @@
       "model": "1975 AUTOMATIC 36MM",
       "reference": "756007-SS002-430-1",
       "product_code": "756007-SS002-430-1",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -654,6 +703,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS001-130-2",
       "product_code": "756008-SS001-130-2",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -677,6 +728,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS001-130-3",
       "product_code": "756008-SS001-130-3",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Beige, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -700,6 +753,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS001-330-2",
       "product_code": "756008-SS001-330-2",
+      "dial": "Black, sun-brushed, silver powder printing",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -723,6 +778,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS001-430-4",
       "product_code": "756008-SS001-430-4",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Blue, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -746,6 +803,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS002-130-1",
       "product_code": "756008-SS002-130-1",
+      "dial": "Silver, sun-brushed, black printings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -769,6 +828,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS002-330-1",
       "product_code": "756008-SS002-330-1",
+      "dial": "Black, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -792,6 +853,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756008-SS002-430-1",
       "product_code": "756008-SS002-430-1",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -815,6 +878,7 @@
       "model": "1975 AUTOMATIC DAY DATE LEGACY BLUE",
       "reference": "756058-S1S11-430-1",
       "product_code": "756058-S1S11-430-1",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -838,6 +902,8 @@
       "model": "1975 AUTOMATIC VAGUES DU JURA GREEN",
       "reference": "756058-SS002-630-1",
       "product_code": "756058-SS002-630-1",
+      "dial": "Green, jura waves motif, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -861,6 +927,8 @@
       "model": "1975 AUTOMATIC 40MM",
       "reference": "756108-S1S12-730-7",
       "product_code": "756108-S1S12-730-7",
+      "dial": "Beige",
+      "bracelet": "Brown, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -884,6 +952,8 @@
       "model": "1975 AUTOMATIC VAGUES DU JURA",
       "reference": "756108-SS001-430-4",
       "product_code": "756108-SS001-430-4",
+      "dial": "Blue, jura waves motif",
+      "bracelet": "Blue, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -907,6 +977,8 @@
       "model": "1975 LEGACY",
       "reference": "756207-SS001-130-2",
       "product_code": "756207-SS001-130-2",
+      "dial": "Silver dial with Jura Waves motif",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -930,6 +1002,8 @@
       "model": "1975 LEGACY",
       "reference": "756207-SS001-330-2",
       "product_code": "756207-SS001-330-2",
+      "dial": "Slate grey (gunmetal) dial with Jura Waves motif",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -953,6 +1027,8 @@
       "model": "1975 MASTER GRAND DATE RETROGRADE",
       "reference": "758008-SS001-090-2",
       "product_code": "758008-SS001-090-2",
+      "dial": "Sapphire crystal",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -976,6 +1052,7 @@
       "model": "1975 MASTER SKELETON",
       "reference": "758108-S1S12-001-3",
       "product_code": "758108-S1S12-001-3",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -999,6 +1076,7 @@
       "model": "1975 MASTER SKELETON",
       "reference": "758108-S1S12-002-3",
       "product_code": "758108-S1S12-002-3",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1022,6 +1100,7 @@
       "model": "1975 MASTER SKELETON",
       "reference": "758108-SS001-090-2",
       "product_code": "758108-SS001-090-2",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1045,6 +1124,8 @@
       "model": "AIKON-IC FROZEN CARBON",
       "reference": "AC6008-BRL20-730-2",
       "product_code": "AC6008-BRL20-730-2",
+      "dial": "Black, frozen carbon",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Bronze",
       "case_size_mm": 43,
       "human_review": {
@@ -1068,6 +1149,8 @@
       "model": "AIKON-IC FROZEN CARBON",
       "reference": "AC6008-K1C34-130-3",
       "product_code": "AC6008-K1C34-130-3",
+      "dial": "Black, frozen carbon",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Austenitic Damascus stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1091,6 +1174,8 @@
       "model": "AIKON-IC AUTOMATIC 43MM",
       "reference": "AC6008-SSL20-330-2",
       "product_code": "AC6008-SSL20-330-2",
+      "dial": "Black, carbon, silver printing",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1114,6 +1199,8 @@
       "model": "AIKON-IC FROZEN CARBON",
       "reference": "AC6008-SSL20-430-2",
       "product_code": "AC6008-SSL20-430-2",
+      "dial": "Sky blue frozen carbon, frozen carbon",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1137,6 +1224,8 @@
       "model": "AIKON-IC FROZEN CARBON",
       "reference": "AC6008-SSL20-431-2",
       "product_code": "AC6008-SSL20-431-2",
+      "dial": "Purple frozen carbon, frozen carbon",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1160,6 +1249,8 @@
       "model": "AIKON-IC FROZEN CARBON",
       "reference": "AC6008-SSL20-530-2",
       "product_code": "AC6008-SSL20-530-2",
+      "dial": "Red frozen carbon, frozen carbon",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1183,6 +1274,8 @@
       "model": "AIKON-IC AUTOMATIC 43MM",
       "reference": "AC6008-SSL40-330-4",
       "product_code": "AC6008-SSL40-330-4",
+      "dial": "Black, carbon, silver printing",
+      "bracelet": "Blue and black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1206,6 +1299,8 @@
       "model": "AIKON-IC AUTOMATIC 43MM",
       "reference": "AC6008-SSL40-331-4",
       "product_code": "AC6008-SSL40-331-4",
+      "dial": "Black, carbon, silver printing",
+      "bracelet": "Turquoise and black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1229,6 +1324,8 @@
       "model": "AIKON-IC FROZEN CARBON",
       "reference": "AC6008-TTL50-630-2",
       "product_code": "AC6008-TTL50-630-2",
+      "dial": "Green frozen carbon, frozen carbon",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Titanium",
       "case_size_mm": 43,
       "human_review": {
@@ -1252,6 +1349,7 @@
       "model": "AIKON-IC MASTER TRIPLE RETROGRADE",
       "reference": "AC6068-SSL20-230-2",
       "product_code": "AC6068-SSL20-230-2",
+      "dial": "Anthracite",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1297,6 +1395,8 @@
       "model": "AIKON-IC AUTOMATIC CHRONOGRAPH SKELETON",
       "reference": "AC8018-SSL20-030-2",
       "product_code": "AC8018-SSL20-030-2",
+      "dial": "Sapphire dial with translucent grey varnish and grey flange, rhodium counter rings",
+      "bracelet": "Black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1320,6 +1420,8 @@
       "model": "AIKON-IC AUTOMATIC CHRONOGRAPH SKELETON",
       "reference": "AC8018-SSL20-030-4",
       "product_code": "AC8018-SSL20-030-4",
+      "dial": "Sapphire dial with translucent blue varnish and blue flange, blue counter rings",
+      "bracelet": "Blue and black, bi-rubber strap with imitation nylon-textured rubber, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -1343,6 +1445,8 @@
       "model": "AIKON QUARTZ DATE 35MM",
       "reference": "AI1106-PVP02-170-1",
       "product_code": "AI1106-PVP02-170-1",
+      "dial": "White mother-of-pearl, black printings",
+      "bracelet": "Two-tone stainless steel and rose gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and rose gold PVD-plated",
       "case_size_mm": 35,
       "human_review": {
@@ -1366,6 +1470,8 @@
       "model": "AIKON QUARTZ DATE 35MM",
       "reference": "AI1106-PVPD2-170-1",
       "product_code": "AI1106-PVPD2-170-1",
+      "dial": "White mother-of-pearl, black printings",
+      "bracelet": "Two-tone stainless steel and rose gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and rose gold PVD-plated",
       "case_size_mm": 35,
       "human_review": {
@@ -1389,6 +1495,8 @@
       "model": "AIKON QUARTZ DATE 35MM",
       "reference": "AI1106-SS000-150-7",
       "product_code": "AI1106-SS000-150-7",
+      "dial": "White, sun-brushed, black printings",
+      "bracelet": "White, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 35,
       "human_review": {
@@ -1412,6 +1520,8 @@
       "model": "AIKON QUARTZ DATE 35MM",
       "reference": "AI1106-SS000-170-7",
       "product_code": "AI1106-SS000-170-7",
+      "dial": "White mother-of-pearl",
+      "bracelet": "White, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 35,
       "human_review": {
@@ -1435,6 +1545,8 @@
       "model": "AIKON QUARTZ DATE 35MM",
       "reference": "AI1106-SS002-170-1",
       "product_code": "AI1106-SS002-170-1",
+      "dial": "White mother-of-pearl",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 35,
       "human_review": {
@@ -1458,6 +1570,8 @@
       "model": "AIKON QUARTZ DATE 35MM",
       "reference": "AI1106-SS002-350-1",
       "product_code": "AI1106-SS002-350-1",
+      "dial": "Black, sun-brushed",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 35,
       "human_review": {
@@ -1481,6 +1595,8 @@
       "model": "AIKON QUARTZ DATE 40MM",
       "reference": "AI1108-SS002-330-1",
       "product_code": "AI1108-SS002-330-1",
+      "dial": "Black, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1504,6 +1620,8 @@
       "model": "AIKON QUARTZ DATE 40MM",
       "reference": "AI1108-SS002-430-1",
       "product_code": "AI1108-SS002-430-1",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1527,6 +1645,8 @@
       "model": "AIKON QUARTZ DATE 40MM",
       "reference": "AI1108-SS002-630-1",
       "product_code": "AI1108-SS002-630-1",
+      "dial": "Green, sun-brushed",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1550,6 +1670,8 @@
       "model": "AIKON QUARTZ DATE 40MM",
       "reference": "AI1108-SS00F-330-A",
       "product_code": "AI1108-SS00F-330-A",
+      "dial": "Black, sun-brushed, silver powder printing",
+      "bracelet": "Black, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1573,6 +1695,8 @@
       "model": "AIKON QUARTZ DATE 40MM",
       "reference": "AI1108-SS00F-430-C",
       "product_code": "AI1108-SS00F-430-C",
+      "dial": "Blue, sun-brushed, silver powder printing",
+      "bracelet": "Blue, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1596,6 +1720,8 @@
       "model": "AIKON QUARTZ DATE 40MM",
       "reference": "AI1108-SS00F-630-D",
       "product_code": "AI1108-SS00F-630-D",
+      "dial": "Green, sun-brushed",
+      "bracelet": "Green, stainless steel bracelet, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1619,6 +1745,8 @@
       "model": "AIKON QUARTZ CHRONOGRAPH DUOTONE",
       "reference": "AI1118-PVY03-130-1",
       "product_code": "AI1118-PVY03-130-1",
+      "dial": "White",
+      "bracelet": "Two-tone stainless steel and yellow gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and yellow gold PVD-plated",
       "case_size_mm": 42,
       "human_review": {
@@ -1642,6 +1770,8 @@
       "model": "AIKON QUARTZ CHRONOGRAPH",
       "reference": "AI1118-SS002-230-1",
       "product_code": "AI1118-SS002-230-1",
+      "dial": "Grey, sun-brushed, blue counter rings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1665,6 +1795,8 @@
       "model": "AIKON QUARTZ CHRONOGRAPH",
       "reference": "AI1118-SS002-330-1",
       "product_code": "AI1118-SS002-330-1",
+      "dial": "Black, sun-brushed, rhodium counter rings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1688,6 +1820,8 @@
       "model": "AIKON QUARTZ CHRONOGRAPH",
       "reference": "AI1118-SS002-430-1",
       "product_code": "AI1118-SS002-430-1",
+      "dial": "Dark blue, sun-brushed, rhodium counter rings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1711,6 +1845,8 @@
       "model": "AIKON AUTOMATIC DATE 35MM",
       "reference": "AI6006-SS002-170-1",
       "product_code": "AI6006-SS002-170-1",
+      "dial": "White mother-of-pearl",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 35,
       "human_review": {
@@ -1734,6 +1870,8 @@
       "model": "AIKON AUTOMATIC LIMITED SUMMER EDITION 35MM",
       "reference": "AI6006-SS00F-550-E",
       "product_code": "AI6006-SS00F-550-E",
+      "dial": "Pink, clous de paris motif",
+      "bracelet": "Pink, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 35,
       "human_review": {
@@ -1757,6 +1895,8 @@
       "model": "AIKON AUTOMATIC CERAMIC 39MM",
       "reference": "AI6007-CRM72-130-7",
       "product_code": "AI6007-CRM72-130-7",
+      "dial": "White, lacquered",
+      "bracelet": "White, ceramic bracelet",
       "metal": "Ceramic",
       "case_size_mm": 39,
       "human_review": {
@@ -1780,6 +1920,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SP012-130-1",
       "product_code": "AI6007-SP012-130-1",
+      "dial": "Silver, clous de paris motif",
+      "bracelet": "Two-tone stainless steel and 18k rose gold plating bracelet",
       "metal": "Two-tone stainless steel and 18K rose gold plating",
       "case_size_mm": 39,
       "human_review": {
@@ -1803,6 +1945,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS000-330-2",
       "product_code": "AI6007-SS000-330-2",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Black, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1826,6 +1970,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS000-430-4",
       "product_code": "AI6007-SS000-430-4",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1849,6 +1995,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS001-330-1",
       "product_code": "AI6007-SS001-330-1",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1872,6 +2020,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS001-430-1",
       "product_code": "AI6007-SS001-430-1",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1895,6 +2045,8 @@
       "model": "AIKON AUTOMATIC SKELETON",
       "reference": "AI6007-SS002-030-1",
       "product_code": "AI6007-SS002-030-1",
+      "dial": "Sapphire crystal with dark grey flange",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1918,6 +2070,8 @@
       "model": "AIKON AUTOMATIC SKELETON",
       "reference": "AI6007-SS002-031-1",
       "product_code": "AI6007-SS002-031-1",
+      "dial": "Sapphire dial with translucent blue varnish and grey flange",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1941,6 +2095,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS002-130-1",
       "product_code": "AI6007-SS002-130-1",
+      "dial": "Silver, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1964,6 +2120,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS002-170-1",
       "product_code": "AI6007-SS002-170-1",
+      "dial": "White mother-of-pearl",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1987,6 +2145,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS002-330-1",
       "product_code": "AI6007-SS002-330-1",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2010,6 +2170,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS002-331-1",
       "product_code": "AI6007-SS002-331-1",
+      "dial": "Clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2033,6 +2195,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS002-430-1",
       "product_code": "AI6007-SS002-430-1",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2056,6 +2220,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS00F-330-A",
       "product_code": "AI6007-SS00F-330-A",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Black, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2079,6 +2245,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS00F-430-C",
       "product_code": "AI6007-SS00F-430-C",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2102,6 +2270,8 @@
       "model": "AIKON AUTOMATIC DATE 39MM",
       "reference": "AI6007-SS00F-630-D",
       "product_code": "AI6007-SS00F-630-D",
+      "dial": "Green, clous de paris motif",
+      "bracelet": "Green, stainless steel bracelet, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2125,6 +2295,8 @@
       "model": "AIKON AUTOMATIC CERAMIC 42MM",
       "reference": "AI6008-CRM22-330-2",
       "product_code": "AI6008-CRM22-330-2",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Black, ceramic bracelet",
       "metal": "Ceramic",
       "case_size_mm": 42,
       "human_review": {
@@ -2148,6 +2320,8 @@
       "model": "AIKON Liberty",
       "reference": "AI6008-S1S1B-690-6",
       "product_code": "AI6008-S1S1B-690-6",
+      "dial": "Brass with Clou de Paris in “Bartholdi Green”",
+      "bracelet": "Buffalo leather strap",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2171,6 +2345,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS000-330-2",
       "product_code": "AI6008-SS000-330-2",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Black, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2194,6 +2370,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS000-430-4",
       "product_code": "AI6008-SS000-430-4",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2217,6 +2395,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS000-630-5",
       "product_code": "AI6008-SS000-630-5",
+      "dial": "Green, clous de paris motif",
+      "bracelet": "Green, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2240,6 +2420,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS001-331-1",
       "product_code": "AI6008-SS001-331-1",
+      "dial": "Clous de paris motif",
+      "bracelet": "Brown, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2263,6 +2445,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS001-430-1",
       "product_code": "AI6008-SS001-430-1",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2286,6 +2470,8 @@
       "model": "AIKON AUTOMATIC SKELETON",
       "reference": "AI6008-SS002-030-1",
       "product_code": "AI6008-SS002-030-1",
+      "dial": "Sapphire dial with translucent grey varnish and grey flange",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2309,6 +2495,8 @@
       "model": "AIKON AUTOMATIC SKELETON",
       "reference": "AI6008-SS002-031-1",
       "product_code": "AI6008-SS002-031-1",
+      "dial": "Sapphire dial with translucent blue varnish and blue flange",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2332,6 +2520,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS002-330-1",
       "product_code": "AI6008-SS002-330-1",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2355,6 +2545,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS002-331-1",
       "product_code": "AI6008-SS002-331-1",
+      "dial": "Clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2378,6 +2570,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS002-430-1",
       "product_code": "AI6008-SS002-430-1",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2401,6 +2595,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS002-630-1",
       "product_code": "AI6008-SS002-630-1",
+      "dial": "Green, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2424,6 +2620,8 @@
       "model": "AIKON AUTOMATIC SKELETON",
       "reference": "AI6008-SS00F-030-A",
       "product_code": "AI6008-SS00F-030-A",
+      "dial": "Sapphire dial with translucent grey varnish and grey flange",
+      "bracelet": "Grey, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2447,6 +2645,8 @@
       "model": "AIKON AUTOMATIC SKELETON",
       "reference": "AI6008-SS00F-031-C",
       "product_code": "AI6008-SS00F-031-C",
+      "dial": "Sapphire dial with translucent blue varnish and blue flange",
+      "bracelet": "Blue, stainless steel bracelet, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2470,6 +2670,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS00F-230-A",
       "product_code": "AI6008-SS00F-230-A",
+      "dial": "Grey, clous de paris motif",
+      "bracelet": "Grey, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2493,6 +2695,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS00F-330-A",
       "product_code": "AI6008-SS00F-330-A",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Black, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2516,6 +2720,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS00F-430-C",
       "product_code": "AI6008-SS00F-430-C",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, stainless steel bracelet, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2539,6 +2745,8 @@
       "model": "AIKON AUTOMATIC DATE 42MM",
       "reference": "AI6008-SS00F-630-D",
       "product_code": "AI6008-SS00F-630-D",
+      "dial": "Green, clous de paris motif",
+      "bracelet": "Green, stainless steel bracelet, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2562,6 +2770,8 @@
       "model": "AIKON AUTOMATIC TITANIUM",
       "reference": "AI6008-TT032-230-1",
       "product_code": "AI6008-TT032-230-1",
+      "dial": "Grey, clous de paris motif",
+      "bracelet": "Titanium bracelet",
       "metal": "Titanium",
       "case_size_mm": 42,
       "human_review": {
@@ -2585,6 +2795,8 @@
       "model": "AIKON AUTOMATIC TITANIUM",
       "reference": "AI6008-TT032-430-1",
       "product_code": "AI6008-TT032-430-1",
+      "dial": "Purple, clous de paris motif",
+      "bracelet": "Titanium bracelet",
       "metal": "Titanium",
       "case_size_mm": 42,
       "human_review": {
@@ -2608,6 +2820,8 @@
       "model": "AIKON AUTOMATIC SKELETON 45MM LABEL NOIR",
       "reference": "AI6028-DLB0B-030-H",
       "product_code": "AI6028-DLB0B-030-H",
+      "dial": "Sapphire dial with translucent black varnish and turquoise flange",
+      "bracelet": "Grey, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 45,
       "human_review": {
@@ -2631,6 +2845,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6038-SS000-330-2",
       "product_code": "AI6038-SS000-330-2",
+      "dial": "Black, sun-brushed squares, polished rings",
+      "bracelet": "Black, rubber strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2654,6 +2870,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6038-SS002-330-1",
       "product_code": "AI6038-SS002-330-1",
+      "dial": "Black, sun-brushed squares, polished rings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2677,6 +2895,8 @@
       "model": "AIKON MASTER GRAND DATE BLACK",
       "reference": "AI6118-DLB0B-330-2",
       "product_code": "AI6118-DLB0B-330-2",
+      "dial": "Black, sun-brushed",
+      "bracelet": "Black, synthetic leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 45,
       "human_review": {
@@ -2700,6 +2920,8 @@
       "model": "AIKON MASTER GRAND DATE",
       "reference": "AI6118-DLB0J-530-J",
       "product_code": "AI6118-DLB0J-530-J",
+      "dial": "Orange, sun-brushed, black printings",
+      "bracelet": "Orange, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 45,
       "human_review": {
@@ -2723,6 +2945,7 @@
       "model": "AIKON MASTER GRAND DATE",
       "reference": "AI6118-SS00E-430-C",
       "product_code": "AI6118-SS00E-430-C",
+      "dial": "Dark blue, sun-brushed",
       "metal": "Stainless steel",
       "case_size_mm": 45,
       "human_review": {
@@ -2746,6 +2969,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6218-SS002-230-1",
       "product_code": "AI6218-SS002-230-1",
+      "dial": "Silver, clous de paris motif, blue counters",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2769,6 +2994,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6218-SS002-330-1",
       "product_code": "AI6218-SS002-330-1",
+      "dial": "Black, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2792,6 +3019,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6218-SS002-430-1",
       "product_code": "AI6218-SS002-430-1",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2815,6 +3044,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6218-SS002-530-1",
       "product_code": "AI6218-SS002-530-1",
+      "dial": "Gold, clous de paris motif, black counters",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2838,6 +3069,8 @@
       "model": "AIKON AUTOMATIC CHRONOGRAPH",
       "reference": "AI6218-SS002-630-1",
       "product_code": "AI6218-SS002-630-1",
+      "dial": "Green, clous de paris motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2861,6 +3094,8 @@
       "model": "AIKON MANUAL 39MM COLLECTORS EDITION",
       "reference": "AI7007-SS00E-430-C",
       "product_code": "AI7007-SS00E-430-C",
+      "dial": "Blue, clous de paris motif",
+      "bracelet": "Blue, stainless steel bracelet, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2884,6 +3119,8 @@
       "model": "FIABA DATE 32MM",
       "reference": "FA1004-SS002-110-1",
       "product_code": "FA1004-SS002-110-1",
+      "dial": "Silver, black printings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 32,
       "human_review": {
@@ -2907,6 +3144,8 @@
       "model": "FIABA 32MM DUOTONE",
       "reference": "FA1104-SSY13-B20-1",
       "product_code": "FA1104-SSY13-B20-1",
+      "dial": "White mother-of-pearl",
+      "bracelet": "Two-tone stainless steel and yellow gold pvd-plated bracelet",
       "metal": "Two-tone stainless steel and yellow gold PVD-plated",
       "case_size_mm": 32,
       "human_review": {
@@ -2930,6 +3169,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-PVP01-110-2",
       "product_code": "FA1205-PVP01-110-2",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'M logo",
       "metal": "Rose gold PVD-plated stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -2953,6 +3194,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-PVP02-110-1",
       "product_code": "FA1205-PVP02-110-1",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Rose gold pvd-plated stainless steel bracelet",
       "metal": "Rose gold PVD-plated stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -2976,6 +3219,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-PVP02-110-A",
       "product_code": "FA1205-PVP02-110-A",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Two-tone stainless steel and rose gold pvd-plated bracelet",
       "metal": "Rose gold PVD-plated stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -2999,6 +3244,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-PVY01-110-2",
       "product_code": "FA1205-PVY01-110-2",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Yellow gold PVD-plated stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3022,6 +3269,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-PVY02-110-1",
       "product_code": "FA1205-PVY02-110-1",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Yellow gold pvd-plated stainless steel bracelet",
       "metal": "Yellow gold PVD-plated stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3045,6 +3294,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-PVY02-110-A",
       "product_code": "FA1205-PVY02-110-A",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Two-tone stainless steel and yellow gold pvd-plated bracelet",
       "metal": "Yellow gold PVD-plated stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3068,6 +3319,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SD502-110-1",
       "product_code": "FA1205-SD502-110-1",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3091,6 +3344,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS001-110-2",
       "product_code": "FA1205-SS001-110-2",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Black, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3114,6 +3369,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS001-110-3",
       "product_code": "FA1205-SS001-110-3",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Brown, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3137,6 +3394,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS001-160-4",
       "product_code": "FA1205-SS001-160-4",
+      "dial": "White mother-of-pearl, central flinqué motif",
+      "bracelet": "Light blue, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3160,6 +3419,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS001-160-5",
       "product_code": "FA1205-SS001-160-5",
+      "dial": "White mother-of-pearl, central flinqué motif",
+      "bracelet": "Green, leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3183,6 +3444,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS002-110-1",
       "product_code": "FA1205-SS002-110-1",
+      "dial": "Silver, central flinqué motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3206,6 +3469,8 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS002-160-1",
       "product_code": "FA1205-SS002-160-1",
+      "dial": "White mother-of-pearl, central flinqué motif",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3229,6 +3494,7 @@
       "model": "FIABA SQUARE",
       "reference": "FA1205-SS002-410-1",
       "product_code": "FA1205-SS002-410-1",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": "24 x 34",
       "human_review": {
@@ -3318,6 +3584,8 @@
       "model": "MASTERPIECE SQUARE WHEEL",
       "reference": "MP6058-SS001-110-1",
       "product_code": "MP6058-SS001-110-1",
+      "dial": "Silver, clous de paris motif, black printings",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3341,6 +3609,8 @@
       "model": "MASTERPIECE SQUARE WHEEL",
       "reference": "MP6058-SS001-310-1",
       "product_code": "MP6058-SS001-310-1",
+      "dial": "Anthracite, côtes de genève motif, silver powder printing",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3364,6 +3634,8 @@
       "model": "MASTERPIECE EMBRACE",
       "reference": "MP6068-SS001-430-1",
       "product_code": "MP6068-SS001-430-1",
+      "dial": "Aventurine, silver powder printing",
+      "bracelet": "Dark blue, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3387,6 +3659,8 @@
       "model": "MASTERPIECE TRIPLE RETROGRADE",
       "reference": "MP6538-SS001-110-1",
       "product_code": "MP6538-SS001-110-1",
+      "dial": "Silver, clous de paris motif",
+      "bracelet": "Blue, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3410,6 +3684,8 @@
       "model": "MASTERPIECE TRIPLE RETROGRADE",
       "reference": "MP6538-SS001-310-1",
       "product_code": "MP6538-SS001-310-1",
+      "dial": "Anthracite, côtes de genève motif, rose gold pvd-plated counter rings",
+      "bracelet": "Black, calf leather strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3433,6 +3709,7 @@
       "model": "MASTERPIECE SKELETON LABEL NOIR",
       "reference": "MP7228-DLB04-090-2",
       "product_code": "MP7228-DLB04-090-2",
+      "bracelet": "Black, nylon strap, featuring the Maurice Lacroix 'm' logo",
       "metal": "Gunmetal DLC-plated stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3456,6 +3733,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-DLB00-330-5",
       "product_code": "PT1008-DLB00-330-5",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Green, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3479,6 +3758,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-SSL20-330-2",
       "product_code": "PT1008-SSL20-330-2",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Black, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3502,6 +3783,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-SSL22-330-1",
       "product_code": "PT1008-SSL22-330-1",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3525,6 +3808,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-SSL40-430-4",
       "product_code": "PT1008-SSL40-430-4",
+      "dial": "Blue smoked translucid dial",
+      "bracelet": "Dark blue, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3548,6 +3833,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-SSL42-430-1",
       "product_code": "PT1008-SSL42-430-1",
+      "dial": "Blue smoked translucid dial",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3571,6 +3858,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-SSL50-330-5",
       "product_code": "PT1008-SSL50-330-5",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Green, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3594,6 +3883,8 @@
       "model": "PONTOS S SOLAR",
       "reference": "PT1008-SSL52-330-1",
       "product_code": "PT1008-SSL52-330-1",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3617,6 +3908,8 @@
       "model": "PONTOS S SOLAR CHRONOGRAPH",
       "reference": "PT1038-DLB00-330-6",
       "product_code": "PT1038-DLB00-330-6",
+      "dial": "Black",
+      "bracelet": "Orange, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3640,6 +3933,8 @@
       "model": "PONTOS S SOLAR CHRONOGRAPH",
       "reference": "PT1038-SSL20-330-2",
       "product_code": "PT1038-SSL20-330-2",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Black rubber FKM strap with Maurice Lacroix debossed",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3663,6 +3958,8 @@
       "model": "PONTOS S SOLAR CHRONOGRAPH",
       "reference": "PT1038-SSL22-330-1",
       "product_code": "PT1038-SSL22-330-1",
+      "dial": "Black smoked translucid dial",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3686,6 +3983,8 @@
       "model": "PONTOS S SOLAR CHRONOGRAPH",
       "reference": "PT1038-SSL40-430-4",
       "product_code": "PT1038-SSL40-430-4",
+      "dial": "Blue smoked translucid dial",
+      "bracelet": "Blue rubber FKM strap with Maurice Lacroix debossed",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3709,6 +4008,8 @@
       "model": "PONTOS S SOLAR CHRONOGRAPH",
       "reference": "PT1038-SSL42-430-1",
       "product_code": "PT1038-SSL42-430-1",
+      "dial": "Blue smoked translucid dial",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Black DLC-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3732,6 +4033,8 @@
       "model": "PONTOS S CHRONOGRAPH",
       "reference": "PT6038-SSL22-430-1",
       "product_code": "PT6038-SSL22-430-1",
+      "dial": "Dark blue, sand blasted, rhodium counter rings",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel with ceramic bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -3755,6 +4058,8 @@
       "model": "PONTOS S DIVER",
       "reference": "PT6248-SS002-131-1",
       "product_code": "PT6248-SS002-131-1",
+      "dial": "White, lacquered",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3778,6 +4083,8 @@
       "model": "PONTOS S DIVER",
       "reference": "PT6248-SS002-331-1",
       "product_code": "PT6248-SS002-331-1",
+      "dial": "Black",
+      "bracelet": "Stainless steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3801,6 +4108,8 @@
       "model": "PONTOS S DIVER",
       "reference": "PT6248-SS00L-130-4",
       "product_code": "PT6248-SS00L-130-4",
+      "dial": "White, lacquered",
+      "bracelet": "Dark blue, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3824,6 +4133,8 @@
       "model": "PONTOS S DIVER",
       "reference": "PT6248-SS00L-330-J",
       "product_code": "PT6248-SS00L-330-J",
+      "dial": "Black",
+      "bracelet": "Orange, rubber strap, featuring the 'Maurice Lacroix' name",
       "metal": "Stainless steel",
       "case_size_mm": 42,
       "human_review": {

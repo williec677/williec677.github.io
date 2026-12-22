@@ -11,6 +11,7 @@
       "reference": "3997-BK-MB",
       "product_code": "3997-BK-MB",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -35,6 +36,7 @@
       "reference": "3997-BL-MB",
       "product_code": "3997-BL-MB",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -59,6 +61,7 @@
       "reference": "3997-WT-MB",
       "product_code": "3997-WT-MB",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -83,6 +86,7 @@
       "reference": "GL0057",
       "product_code": "GL0057",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -107,6 +111,7 @@
       "reference": "GL0060",
       "product_code": "GL0060",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -131,6 +136,7 @@
       "reference": "GL0061",
       "product_code": "GL0061",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -155,6 +161,7 @@
       "reference": "GL0062",
       "product_code": "GL0062",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -179,6 +186,7 @@
       "reference": "GL0063",
       "product_code": "GL0063",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -203,6 +211,7 @@
       "reference": "GL0064",
       "product_code": "GL0064",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -227,6 +236,7 @@
       "reference": "GL0065",
       "product_code": "GL0065",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -251,6 +261,7 @@
       "reference": "GL0066",
       "product_code": "GL0066",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -275,6 +286,7 @@
       "reference": "GL0067",
       "product_code": "GL0067",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -299,6 +311,7 @@
       "reference": "GL0068",
       "product_code": "GL0068",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -323,6 +336,7 @@
       "reference": "GL0069",
       "product_code": "GL0069",
       "dial": "Yellow",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -347,6 +361,7 @@
       "reference": "GL0070",
       "product_code": "GL0070",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -371,6 +386,7 @@
       "reference": "GL0076",
       "product_code": "GL0076",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -395,6 +411,7 @@
       "reference": "GL0077",
       "product_code": "GL0077",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -419,6 +436,7 @@
       "reference": "GL0078",
       "product_code": "GL0078",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -443,6 +461,7 @@
       "reference": "GL0080",
       "product_code": "GL0080",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -467,6 +486,7 @@
       "reference": "GL0083",
       "product_code": "GL0083",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -491,6 +511,7 @@
       "reference": "GL0084",
       "product_code": "GL0084",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -515,6 +536,7 @@
       "reference": "GL0087",
       "product_code": "GL0087",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -539,6 +561,7 @@
       "reference": "GL0090",
       "product_code": "GL0090",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -563,6 +586,7 @@
       "reference": "GL0091",
       "product_code": "GL0091",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -587,6 +611,7 @@
       "reference": "GL0092",
       "product_code": "GL0092",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -611,6 +636,7 @@
       "reference": "GL0093",
       "product_code": "GL0093",
       "dial": "Black",
+      "bracelet": "Fabric Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -635,6 +661,7 @@
       "reference": "GL0094",
       "product_code": "GL0094",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -659,6 +686,7 @@
       "reference": "GL0101",
       "product_code": "GL0101",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -683,6 +711,7 @@
       "reference": "GL0102",
       "product_code": "GL0102",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -707,6 +736,7 @@
       "reference": "GL0104",
       "product_code": "GL0104",
       "dial": "Silver",
+      "bracelet": "Stainless Steel and Rose Gold Plated Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -731,6 +761,7 @@
       "reference": "GL0107",
       "product_code": "GL0107",
       "dial": "Black",
+      "bracelet": "Stainless Steel and Rose Gold Plated Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -755,6 +786,7 @@
       "reference": "GL0108",
       "product_code": "GL0108",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -779,6 +811,7 @@
       "reference": "GL0109",
       "product_code": "GL0109",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -803,6 +836,7 @@
       "reference": "GL0113",
       "product_code": "GL0113",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -827,6 +861,7 @@
       "reference": "GL0114",
       "product_code": "GL0114",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -851,6 +886,7 @@
       "reference": "GL0115",
       "product_code": "GL0115",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -875,6 +911,7 @@
       "reference": "GL0116",
       "product_code": "GL0116",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -899,6 +936,7 @@
       "reference": "GL0120",
       "product_code": "GL0120",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -923,6 +961,7 @@
       "reference": "GL0121",
       "product_code": "GL0121",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -947,6 +986,7 @@
       "reference": "GL0141",
       "product_code": "GL0141",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -971,6 +1011,7 @@
       "reference": "GL0142",
       "product_code": "GL0142",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -995,6 +1036,7 @@
       "reference": "GL0144",
       "product_code": "GL0144",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1019,6 +1061,7 @@
       "reference": "GL0145",
       "product_code": "GL0145",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1043,6 +1086,7 @@
       "reference": "GL0146",
       "product_code": "GL0146",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1067,6 +1111,7 @@
       "reference": "GL0149",
       "product_code": "GL0149",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1091,6 +1136,7 @@
       "reference": "GL0150",
       "product_code": "GL0150",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1115,6 +1161,7 @@
       "reference": "GL0151",
       "product_code": "GL0151",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1139,6 +1186,7 @@
       "reference": "GL0156",
       "product_code": "GL0156",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -1163,6 +1211,7 @@
       "reference": "GL0166",
       "product_code": "GL0166",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 44,
       "human_review": {
@@ -1187,6 +1236,7 @@
       "reference": "GL0167",
       "product_code": "GL0167",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 44,
       "human_review": {
@@ -1211,6 +1261,7 @@
       "reference": "GL0171",
       "product_code": "GL0171",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1235,6 +1286,7 @@
       "reference": "GL0173",
       "product_code": "GL0173",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1259,6 +1311,7 @@
       "reference": "GL0174",
       "product_code": "GL0174",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1283,6 +1336,7 @@
       "reference": "GL0175",
       "product_code": "GL0175",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1307,6 +1361,7 @@
       "reference": "GL0185",
       "product_code": "GL0185",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1331,6 +1386,7 @@
       "reference": "GL0186",
       "product_code": "GL0186",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1355,6 +1411,7 @@
       "reference": "GL0187",
       "product_code": "GL0187",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1379,6 +1436,7 @@
       "reference": "GL0188",
       "product_code": "GL0188",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1403,6 +1461,7 @@
       "reference": "GL0189",
       "product_code": "GL0189",
       "dial": "Silver",
+      "bracelet": "Carbon Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1427,6 +1486,7 @@
       "reference": "GL0192",
       "product_code": "GL0192",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1451,6 +1511,7 @@
       "reference": "GL0194",
       "product_code": "GL0194",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -1475,6 +1536,7 @@
       "reference": "GL0195",
       "product_code": "GL0195",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -1499,6 +1561,7 @@
       "reference": "GL0200",
       "product_code": "GL0200",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 48.5,
       "human_review": {
@@ -1523,6 +1586,7 @@
       "reference": "GL0242",
       "product_code": "GL0242",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1547,6 +1611,7 @@
       "reference": "GL0243",
       "product_code": "GL0243",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 48,
       "human_review": {
@@ -1571,6 +1636,7 @@
       "reference": "GL0244",
       "product_code": "GL0244",
       "dial": "Black",
+      "bracelet": "Carbon Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1595,6 +1661,7 @@
       "reference": "GL0247",
       "product_code": "GL0247",
       "dial": "Gold",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -1619,6 +1686,7 @@
       "reference": "GL0249",
       "product_code": "GL0249",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1643,6 +1711,7 @@
       "reference": "GL0253",
       "product_code": "GL0253",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1667,6 +1736,7 @@
       "reference": "GL0254",
       "product_code": "GL0254",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -1691,6 +1761,7 @@
       "reference": "GL0255",
       "product_code": "GL0255",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -1715,6 +1786,7 @@
       "reference": "GL0256",
       "product_code": "GL0256",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -1739,6 +1811,7 @@
       "reference": "GL0257",
       "product_code": "GL0257",
       "dial": "Blue",
+      "bracelet": "Satin Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -1763,6 +1836,7 @@
       "reference": "GL0258",
       "product_code": "GL0258",
       "dial": "Black",
+      "bracelet": "Satin Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -1787,6 +1861,7 @@
       "reference": "GL0259",
       "product_code": "GL0259",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1811,6 +1886,7 @@
       "reference": "GL0260",
       "product_code": "GL0260",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1835,6 +1911,7 @@
       "reference": "GL0261",
       "product_code": "GL0261",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1859,6 +1936,7 @@
       "reference": "GL0264",
       "product_code": "GL0264",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1883,6 +1961,7 @@
       "reference": "GL0265",
       "product_code": "GL0265",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1907,6 +1986,7 @@
       "reference": "GL0266",
       "product_code": "GL0266",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1931,6 +2011,7 @@
       "reference": "GL0268",
       "product_code": "GL0268",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -1955,6 +2036,7 @@
       "reference": "GL0269",
       "product_code": "GL0269",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1979,6 +2061,7 @@
       "reference": "GL0270",
       "product_code": "GL0270",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2003,6 +2086,7 @@
       "reference": "GL0271",
       "product_code": "GL0271",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2027,6 +2111,7 @@
       "reference": "GL0272",
       "product_code": "GL0272",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2051,6 +2136,7 @@
       "reference": "GL0273",
       "product_code": "GL0273",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2075,6 +2161,7 @@
       "reference": "GL0274",
       "product_code": "GL0274",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2099,6 +2186,7 @@
       "reference": "GL0275",
       "product_code": "GL0275",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2123,6 +2211,7 @@
       "reference": "GL0276",
       "product_code": "GL0276",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2147,6 +2236,7 @@
       "reference": "GL0278",
       "product_code": "GL0278",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2171,6 +2261,7 @@
       "reference": "GL0279",
       "product_code": "GL0279",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2195,6 +2286,7 @@
       "reference": "GL0280",
       "product_code": "GL0280",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2219,6 +2311,7 @@
       "reference": "GL0281",
       "product_code": "GL0281",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -2243,6 +2336,7 @@
       "reference": "GL0282",
       "product_code": "GL0282",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2267,6 +2361,7 @@
       "reference": "GL0283",
       "product_code": "GL0283",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 43,
       "human_review": {
@@ -2291,6 +2386,7 @@
       "reference": "GL0284",
       "product_code": "GL0284",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2315,6 +2411,7 @@
       "reference": "GL0285",
       "product_code": "GL0285",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2339,6 +2436,7 @@
       "reference": "GL0286",
       "product_code": "GL0286",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 43,
       "human_review": {
@@ -2363,6 +2461,7 @@
       "reference": "GL0287",
       "product_code": "GL0287",
       "dial": "Red",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -2387,6 +2486,7 @@
       "reference": "GL0288",
       "product_code": "GL0288",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2411,6 +2511,7 @@
       "reference": "GL0290",
       "product_code": "GL0290",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2435,6 +2536,7 @@
       "reference": "GL0291",
       "product_code": "GL0291",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2459,6 +2561,7 @@
       "reference": "GL0292",
       "product_code": "GL0292",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2483,6 +2586,7 @@
       "reference": "GL0293",
       "product_code": "GL0293",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2507,6 +2611,7 @@
       "reference": "GL0294",
       "product_code": "GL0294",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2531,6 +2636,7 @@
       "reference": "GL0295",
       "product_code": "GL0295",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2555,6 +2661,7 @@
       "reference": "GL0296",
       "product_code": "GL0296",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -2579,6 +2686,7 @@
       "reference": "GL0297",
       "product_code": "GL0297",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2603,6 +2711,7 @@
       "reference": "GL0298",
       "product_code": "GL0298",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2627,6 +2736,7 @@
       "reference": "GL0299",
       "product_code": "GL0299",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2651,6 +2761,7 @@
       "reference": "GL0303",
       "product_code": "GL0303",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2675,6 +2786,7 @@
       "reference": "GL0304",
       "product_code": "GL0304",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2699,6 +2811,7 @@
       "reference": "GL0305",
       "product_code": "GL0305",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2723,6 +2836,7 @@
       "reference": "GL0306",
       "product_code": "GL0306",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2747,6 +2861,7 @@
       "reference": "GL0307",
       "product_code": "GL0307",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2771,6 +2886,7 @@
       "reference": "GL0308",
       "product_code": "GL0308",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2795,6 +2911,7 @@
       "reference": "GL0309",
       "product_code": "GL0309",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2819,6 +2936,7 @@
       "reference": "GL0310",
       "product_code": "GL0310",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2843,6 +2961,7 @@
       "reference": "GL0311",
       "product_code": "GL0311",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2867,6 +2986,7 @@
       "reference": "GL0312",
       "product_code": "GL0312",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2891,6 +3011,7 @@
       "reference": "GL0314",
       "product_code": "GL0314",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2915,6 +3036,7 @@
       "reference": "GL0315",
       "product_code": "GL0315",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2939,6 +3061,7 @@
       "reference": "GL0316",
       "product_code": "GL0316",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -2963,6 +3086,7 @@
       "reference": "GL0317",
       "product_code": "GL0317",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -2987,6 +3111,7 @@
       "reference": "GL0318",
       "product_code": "GL0318",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3011,6 +3136,7 @@
       "reference": "GL0319",
       "product_code": "GL0319",
       "dial": "Green",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3035,6 +3161,7 @@
       "reference": "GL0320",
       "product_code": "GL0320",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3059,6 +3186,7 @@
       "reference": "GL0321",
       "product_code": "GL0321",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3083,6 +3211,7 @@
       "reference": "GL0322",
       "product_code": "GL0322",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3107,6 +3236,7 @@
       "reference": "GL0323",
       "product_code": "GL0323",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3131,6 +3261,7 @@
       "reference": "GL0324",
       "product_code": "GL0324",
       "dial": "Brown",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3155,6 +3286,7 @@
       "reference": "GL0325",
       "product_code": "GL0325",
       "dial": "Green",
+      "bracelet": "Rubber Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -3179,6 +3311,7 @@
       "reference": "GL0326",
       "product_code": "GL0326",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3203,6 +3336,7 @@
       "reference": "GL0327",
       "product_code": "GL0327",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3227,6 +3361,7 @@
       "reference": "GL0328",
       "product_code": "GL0328",
       "dial": "Brown",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3251,6 +3386,7 @@
       "reference": "GL0329",
       "product_code": "GL0329",
       "dial": "Green",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3275,6 +3411,7 @@
       "reference": "GL0330",
       "product_code": "GL0330",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -3299,6 +3436,7 @@
       "reference": "GL0331",
       "product_code": "GL0331",
       "dial": "Rose Gold",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -3323,6 +3461,7 @@
       "reference": "GL0332",
       "product_code": "GL0332",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 46,
       "human_review": {
@@ -3347,6 +3486,7 @@
       "reference": "GL0333",
       "product_code": "GL0333",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3371,6 +3511,7 @@
       "reference": "GL0335",
       "product_code": "GL0335",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3395,6 +3536,7 @@
       "reference": "GL0336",
       "product_code": "GL0336",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3419,6 +3561,7 @@
       "reference": "GL0337",
       "product_code": "GL0337",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3443,6 +3586,7 @@
       "reference": "GL0338",
       "product_code": "GL0338",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3467,6 +3611,7 @@
       "reference": "GL0339",
       "product_code": "GL0339",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3491,6 +3636,7 @@
       "reference": "GL0340",
       "product_code": "GL0340",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3515,6 +3661,7 @@
       "reference": "GL0341",
       "product_code": "GL0341",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3539,6 +3686,7 @@
       "reference": "GL0342",
       "product_code": "GL0342",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3563,6 +3711,7 @@
       "reference": "GL0343",
       "product_code": "GL0343",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3587,6 +3736,7 @@
       "reference": "GL0344",
       "product_code": "GL0344",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3611,6 +3761,7 @@
       "reference": "GL0345",
       "product_code": "GL0345",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3635,6 +3786,7 @@
       "reference": "GL0346",
       "product_code": "GL0346",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -3659,6 +3811,7 @@
       "reference": "GL0348",
       "product_code": "GL0348",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3683,6 +3836,7 @@
       "reference": "GL0349",
       "product_code": "GL0349",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3707,6 +3861,7 @@
       "reference": "GL0350",
       "product_code": "GL0350",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3731,6 +3886,7 @@
       "reference": "GL0351",
       "product_code": "GL0351",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3755,6 +3911,7 @@
       "reference": "GL0352",
       "product_code": "GL0352",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3779,6 +3936,7 @@
       "reference": "GL0353",
       "product_code": "GL0353",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3803,6 +3961,7 @@
       "reference": "GL0354",
       "product_code": "GL0354",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3827,6 +3986,7 @@
       "reference": "GL0355",
       "product_code": "GL0355",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3851,6 +4011,7 @@
       "reference": "GL0356",
       "product_code": "GL0356",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3875,6 +4036,7 @@
       "reference": "GL0357",
       "product_code": "GL0357",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3899,6 +4061,7 @@
       "reference": "GL0358",
       "product_code": "GL0358",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3923,6 +4086,7 @@
       "reference": "GL0359",
       "product_code": "GL0359",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3947,6 +4111,7 @@
       "reference": "GL0360",
       "product_code": "GL0360",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3971,6 +4136,7 @@
       "reference": "GL0361",
       "product_code": "GL0361",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -3995,6 +4161,7 @@
       "reference": "GL0362",
       "product_code": "GL0362",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4019,6 +4186,7 @@
       "reference": "GL0363",
       "product_code": "GL0363",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4043,6 +4211,7 @@
       "reference": "GL0364",
       "product_code": "GL0364",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4067,6 +4236,7 @@
       "reference": "GL0365",
       "product_code": "GL0365",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4091,6 +4261,7 @@
       "reference": "GL0366",
       "product_code": "GL0366",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4115,6 +4286,7 @@
       "reference": "GL0367",
       "product_code": "GL0367",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4139,6 +4311,7 @@
       "reference": "GL0368",
       "product_code": "GL0368",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4163,6 +4336,7 @@
       "reference": "GL0369",
       "product_code": "GL0369",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -4187,6 +4361,7 @@
       "reference": "GL0370",
       "product_code": "GL0370",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4211,6 +4386,7 @@
       "reference": "GL0371",
       "product_code": "GL0371",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4235,6 +4411,7 @@
       "reference": "GL0372",
       "product_code": "GL0372",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4259,6 +4436,7 @@
       "reference": "GL0373",
       "product_code": "GL0373",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4283,6 +4461,7 @@
       "reference": "GL0374",
       "product_code": "GL0374",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -4307,6 +4486,7 @@
       "reference": "GL0375",
       "product_code": "GL0375",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -4331,6 +4511,7 @@
       "reference": "GL0376",
       "product_code": "GL0376",
       "dial": "Silver",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4355,6 +4536,7 @@
       "reference": "GL0377",
       "product_code": "GL0377",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4379,6 +4561,7 @@
       "reference": "GL0378",
       "product_code": "GL0378",
       "dial": "Silver",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4403,6 +4586,7 @@
       "reference": "GL0379",
       "product_code": "GL0379",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4427,6 +4611,7 @@
       "reference": "GL0380",
       "product_code": "GL0380",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4451,6 +4636,7 @@
       "reference": "GL0381",
       "product_code": "GL0381",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4475,6 +4661,7 @@
       "reference": "GL0382",
       "product_code": "GL0382",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4499,6 +4686,7 @@
       "reference": "GL0383",
       "product_code": "GL0383",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4523,6 +4711,7 @@
       "reference": "GL0386",
       "product_code": "GL0386",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4547,6 +4736,7 @@
       "reference": "GL0387",
       "product_code": "GL0387",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4571,6 +4761,7 @@
       "reference": "GL0388",
       "product_code": "GL0388",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4595,6 +4786,7 @@
       "reference": "GL0389",
       "product_code": "GL0389",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -4619,6 +4811,7 @@
       "reference": "GL0390",
       "product_code": "GL0390",
       "dial": "Gray",
+      "bracelet": "Nylon Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -4643,6 +4836,7 @@
       "reference": "GL0392",
       "product_code": "GL0392",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4667,6 +4861,7 @@
       "reference": "GL0393",
       "product_code": "GL0393",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4691,6 +4886,7 @@
       "reference": "GL0394",
       "product_code": "GL0394",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4715,6 +4911,7 @@
       "reference": "GL0395",
       "product_code": "GL0395",
       "dial": "Burgundy",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4739,6 +4936,7 @@
       "reference": "GL0396",
       "product_code": "GL0396",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4763,6 +4961,7 @@
       "reference": "GL0397",
       "product_code": "GL0397",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4787,6 +4986,7 @@
       "reference": "GL0399",
       "product_code": "GL0399",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4811,6 +5011,7 @@
       "reference": "GL0400",
       "product_code": "GL0400",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4835,6 +5036,7 @@
       "reference": "GL0401",
       "product_code": "GL0401",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4859,6 +5061,7 @@
       "reference": "GL0402",
       "product_code": "GL0402",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4883,6 +5086,7 @@
       "reference": "GL0403",
       "product_code": "GL0403",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4907,6 +5111,7 @@
       "reference": "GL0404",
       "product_code": "GL0404",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4931,6 +5136,7 @@
       "reference": "GL0405",
       "product_code": "GL0405",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4955,6 +5161,7 @@
       "reference": "GL0406",
       "product_code": "GL0406",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -4979,6 +5186,7 @@
       "reference": "GL0407",
       "product_code": "GL0407",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5003,6 +5211,7 @@
       "reference": "GL0408",
       "product_code": "GL0408",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5027,6 +5236,7 @@
       "reference": "GL0409",
       "product_code": "GL0409",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -5051,6 +5261,7 @@
       "reference": "GL0410",
       "product_code": "GL0410",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5075,6 +5286,7 @@
       "reference": "GL0411",
       "product_code": "GL0411",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5099,6 +5311,7 @@
       "reference": "GL0412",
       "product_code": "GL0412",
       "dial": "Charcoal",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5123,6 +5336,7 @@
       "reference": "GL0413",
       "product_code": "GL0413",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5147,6 +5361,7 @@
       "reference": "GL0414",
       "product_code": "GL0414",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5171,6 +5386,7 @@
       "reference": "GL0415",
       "product_code": "GL0415",
       "dial": "Silver",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5195,6 +5411,7 @@
       "reference": "GL0416",
       "product_code": "GL0416",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5219,6 +5436,7 @@
       "reference": "GL0417",
       "product_code": "GL0417",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5243,6 +5461,7 @@
       "reference": "GL0418",
       "product_code": "GL0418",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5267,6 +5486,7 @@
       "reference": "GL0419",
       "product_code": "GL0419",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5291,6 +5511,7 @@
       "reference": "GL0420",
       "product_code": "GL0420",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -5315,6 +5536,7 @@
       "reference": "GL0421",
       "product_code": "GL0421",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -5339,6 +5561,7 @@
       "reference": "GL0422",
       "product_code": "GL0422",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5363,6 +5586,7 @@
       "reference": "GL0423",
       "product_code": "GL0423",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5387,6 +5611,7 @@
       "reference": "GL0424",
       "product_code": "GL0424",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5411,6 +5636,7 @@
       "reference": "GL0425",
       "product_code": "GL0425",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -5435,6 +5661,7 @@
       "reference": "GL0426",
       "product_code": "GL0426",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5459,6 +5686,7 @@
       "reference": "GL0427",
       "product_code": "GL0427",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5483,6 +5711,7 @@
       "reference": "GL0428",
       "product_code": "GL0428",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5507,6 +5736,7 @@
       "reference": "GL0429",
       "product_code": "GL0429",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5531,6 +5761,7 @@
       "reference": "GL0430",
       "product_code": "GL0430",
       "dial": "Rose Gold",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -5555,6 +5786,7 @@
       "reference": "GL0431",
       "product_code": "GL0431",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5579,6 +5811,7 @@
       "reference": "GL0432",
       "product_code": "GL0432",
       "dial": "Blue",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5603,6 +5836,7 @@
       "reference": "GL0433",
       "product_code": "GL0433",
       "dial": "Black",
+      "bracelet": "Rubber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5627,6 +5861,7 @@
       "reference": "GL0434",
       "product_code": "GL0434",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5651,6 +5886,7 @@
       "reference": "GL0435",
       "product_code": "GL0435",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5675,6 +5911,7 @@
       "reference": "GL0436",
       "product_code": "GL0436",
       "dial": "Orange",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5699,6 +5936,7 @@
       "reference": "GL0437",
       "product_code": "GL0437",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5723,6 +5961,7 @@
       "reference": "GL0438",
       "product_code": "GL0438",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5747,6 +5986,7 @@
       "reference": "GL0440",
       "product_code": "GL0440",
       "dial": "White",
+      "bracelet": "Fabric Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5771,6 +6011,7 @@
       "reference": "GL0441",
       "product_code": "GL0441",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5795,6 +6036,7 @@
       "reference": "GL0442",
       "product_code": "GL0442",
       "dial": "Ivory",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5819,6 +6061,7 @@
       "reference": "GL0443",
       "product_code": "GL0443",
       "dial": "Ivory",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5843,6 +6086,7 @@
       "reference": "GL0444",
       "product_code": "GL0444",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5867,6 +6111,7 @@
       "reference": "GL0445",
       "product_code": "GL0445",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5891,6 +6136,7 @@
       "reference": "GL0446",
       "product_code": "GL0446",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5915,6 +6161,7 @@
       "reference": "GL0447",
       "product_code": "GL0447",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5939,6 +6186,7 @@
       "reference": "GL0448",
       "product_code": "GL0448",
       "dial": "Orange",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5963,6 +6211,7 @@
       "reference": "GL0449",
       "product_code": "GL0449",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -5987,6 +6236,7 @@
       "reference": "GL0450",
       "product_code": "GL0450",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6011,6 +6261,7 @@
       "reference": "GL0451",
       "product_code": "GL0451",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6035,6 +6286,7 @@
       "reference": "GL0452",
       "product_code": "GL0452",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -6059,6 +6311,7 @@
       "reference": "GL0453",
       "product_code": "GL0453",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6083,6 +6336,7 @@
       "reference": "GL0454",
       "product_code": "GL0454",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6107,6 +6361,7 @@
       "reference": "GL0455",
       "product_code": "GL0455",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6131,6 +6386,7 @@
       "reference": "GL0456",
       "product_code": "GL0456",
       "dial": "Rose Gold",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6155,6 +6411,7 @@
       "reference": "GL0457",
       "product_code": "GL0457",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6179,6 +6436,7 @@
       "reference": "GL0458",
       "product_code": "GL0458",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6203,6 +6461,7 @@
       "reference": "GL0459",
       "product_code": "GL0459",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -6227,6 +6486,7 @@
       "reference": "GL0460",
       "product_code": "GL0460",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6251,6 +6511,7 @@
       "reference": "GL0461",
       "product_code": "GL0461",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6275,6 +6536,7 @@
       "reference": "GL0462",
       "product_code": "GL0462",
       "dial": "Orange",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6299,6 +6561,7 @@
       "reference": "GL0463",
       "product_code": "GL0463",
       "dial": "Orange",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6323,6 +6586,7 @@
       "reference": "GL0464",
       "product_code": "GL0464",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6347,6 +6611,7 @@
       "reference": "GL0465",
       "product_code": "GL0465",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6371,6 +6636,7 @@
       "reference": "GL0466",
       "product_code": "GL0466",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6395,6 +6661,7 @@
       "reference": "GL0467",
       "product_code": "GL0467",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6419,6 +6686,7 @@
       "reference": "GL0468",
       "product_code": "GL0468",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6443,6 +6711,7 @@
       "reference": "GL0469",
       "product_code": "GL0469",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6467,6 +6736,7 @@
       "reference": "GL0470",
       "product_code": "GL0470",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6491,6 +6761,7 @@
       "reference": "GL0471",
       "product_code": "GL0471",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6515,6 +6786,7 @@
       "reference": "GL0472",
       "product_code": "GL0472",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6539,6 +6811,7 @@
       "reference": "GL0473",
       "product_code": "GL0473",
       "dial": "White",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6563,6 +6836,7 @@
       "reference": "GL0474",
       "product_code": "GL0474",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6587,6 +6861,7 @@
       "reference": "GL0475",
       "product_code": "GL0475",
       "dial": "White",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6611,6 +6886,7 @@
       "reference": "GL0476",
       "product_code": "GL0476",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6635,6 +6911,7 @@
       "reference": "GL0477",
       "product_code": "GL0477",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6659,6 +6936,7 @@
       "reference": "GL0478",
       "product_code": "GL0478",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -6683,6 +6961,7 @@
       "reference": "GL0482",
       "product_code": "GL0482",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -6707,6 +6986,7 @@
       "reference": "GL0483",
       "product_code": "GL0483",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -6731,6 +7011,7 @@
       "reference": "GL0484",
       "product_code": "GL0484",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6755,6 +7036,7 @@
       "reference": "GL0485",
       "product_code": "GL0485",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6779,6 +7061,7 @@
       "reference": "GL0486",
       "product_code": "GL0486",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6803,6 +7086,7 @@
       "reference": "GL0487",
       "product_code": "GL0487",
       "dial": "Khaki",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6827,6 +7111,7 @@
       "reference": "GL0490",
       "product_code": "GL0490",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6851,6 +7136,7 @@
       "reference": "GL0491",
       "product_code": "GL0491",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6875,6 +7161,7 @@
       "reference": "GL0492",
       "product_code": "GL0492",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6899,6 +7186,7 @@
       "reference": "GL0493",
       "product_code": "GL0493",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6923,6 +7211,7 @@
       "reference": "GL0494",
       "product_code": "GL0494",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6947,6 +7236,7 @@
       "reference": "GL0495",
       "product_code": "GL0495",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6971,6 +7261,7 @@
       "reference": "GL0496",
       "product_code": "GL0496",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -6995,6 +7286,7 @@
       "reference": "GL0497",
       "product_code": "GL0497",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7019,6 +7311,7 @@
       "reference": "GL0498",
       "product_code": "GL0498",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7043,6 +7336,7 @@
       "reference": "GL0499",
       "product_code": "GL0499",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7067,6 +7361,7 @@
       "reference": "GL0501",
       "product_code": "GL0501",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7091,6 +7386,7 @@
       "reference": "GL0502",
       "product_code": "GL0502",
       "dial": "Silver",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7115,6 +7411,7 @@
       "reference": "GL0503",
       "product_code": "GL0503",
       "dial": "Silver",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7139,6 +7436,7 @@
       "reference": "GL0504",
       "product_code": "GL0504",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7163,6 +7461,7 @@
       "reference": "GL0505",
       "product_code": "GL0505",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7187,6 +7486,7 @@
       "reference": "GL0506",
       "product_code": "GL0506",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7211,6 +7511,7 @@
       "reference": "GL0507",
       "product_code": "GL0507",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7235,6 +7536,7 @@
       "reference": "GL0508",
       "product_code": "GL0508",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7259,6 +7561,7 @@
       "reference": "GL0509",
       "product_code": "GL0509",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7283,6 +7586,7 @@
       "reference": "GL0510",
       "product_code": "GL0510",
       "dial": "Blue",
+      "bracelet": "Fabric Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7307,6 +7611,7 @@
       "reference": "GL0511",
       "product_code": "GL0511",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7331,6 +7636,7 @@
       "reference": "GL0513",
       "product_code": "GL0513",
       "dial": "Black",
+      "bracelet": "Fabric Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7355,6 +7661,7 @@
       "reference": "GL0514",
       "product_code": "GL0514",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7379,6 +7686,7 @@
       "reference": "GL0515",
       "product_code": "GL0515",
       "dial": "Gray",
+      "bracelet": "Fabric Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7403,6 +7711,7 @@
       "reference": "GL0516",
       "product_code": "GL0516",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7427,6 +7736,7 @@
       "reference": "GL0517",
       "product_code": "GL0517",
       "dial": "Black",
+      "bracelet": "Fabric Strap",
       "metal": "Bronze",
       "case_size_mm": 39,
       "human_review": {
@@ -7451,6 +7761,7 @@
       "reference": "GL0518",
       "product_code": "GL0518",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Bronze",
       "case_size_mm": 39,
       "human_review": {
@@ -7475,6 +7786,7 @@
       "reference": "GL0519",
       "product_code": "GL0519",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Bronze",
       "case_size_mm": 39,
       "human_review": {
@@ -7499,6 +7811,7 @@
       "reference": "GL0520",
       "product_code": "GL0520",
       "dial": "Burgundy",
+      "bracelet": "Nylon Strap",
       "metal": "Bronze",
       "case_size_mm": 39,
       "human_review": {
@@ -7523,6 +7836,7 @@
       "reference": "GL0521",
       "product_code": "GL0521",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7547,6 +7861,7 @@
       "reference": "GL0522",
       "product_code": "GL0522",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7571,6 +7886,7 @@
       "reference": "GL0523",
       "product_code": "GL0523",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7595,6 +7911,7 @@
       "reference": "GL0524",
       "product_code": "GL0524",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7619,6 +7936,7 @@
       "reference": "GL0525",
       "product_code": "GL0525",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7643,6 +7961,7 @@
       "reference": "GL0526",
       "product_code": "GL0526",
       "dial": "Gray",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7667,6 +7986,7 @@
       "reference": "GL0528",
       "product_code": "GL0528",
       "dial": "Blue",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7691,6 +8011,7 @@
       "reference": "GL0529",
       "product_code": "GL0529",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7715,6 +8036,7 @@
       "reference": "GL0530",
       "product_code": "GL0530",
       "dial": "Burgundy",
+      "bracelet": "Fabric Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7739,6 +8061,7 @@
       "reference": "GL0531",
       "product_code": "GL0531",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7763,6 +8086,7 @@
       "reference": "GL0533",
       "product_code": "GL0533",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7787,6 +8111,7 @@
       "reference": "GL0534",
       "product_code": "GL0534",
       "dial": "Yellow",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7811,6 +8136,7 @@
       "reference": "GL0535",
       "product_code": "GL0535",
       "dial": "Turquoise",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -7835,6 +8161,7 @@
       "reference": "GL0536",
       "product_code": "GL0536",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7859,6 +8186,7 @@
       "reference": "GL0537",
       "product_code": "GL0537",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7883,6 +8211,7 @@
       "reference": "GL0538",
       "product_code": "GL0538",
       "dial": "White",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7907,6 +8236,7 @@
       "reference": "GL0539",
       "product_code": "GL0539",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7931,6 +8261,7 @@
       "reference": "GL0540",
       "product_code": "GL0540",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -7955,6 +8286,7 @@
       "reference": "GL0543",
       "product_code": "GL0543",
       "dial": "Turquoise",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -7979,6 +8311,7 @@
       "reference": "GL0544",
       "product_code": "GL0544",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 36,
       "human_review": {
@@ -8003,6 +8336,7 @@
       "reference": "GL0545",
       "product_code": "GL0545",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -8027,6 +8361,7 @@
       "reference": "GL0546",
       "product_code": "GL0546",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -8051,6 +8386,7 @@
       "reference": "GL0547",
       "product_code": "GL0547",
       "dial": "Champagne",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 42,
       "human_review": {
@@ -8075,6 +8411,7 @@
       "reference": "GL0548",
       "product_code": "GL0548",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 44,
       "human_review": {
@@ -8099,6 +8436,7 @@
       "reference": "GL0549",
       "product_code": "GL0549",
       "dial": "Brown",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 44,
       "human_review": {
@@ -8123,6 +8461,7 @@
       "reference": "GL0550",
       "product_code": "GL0550",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 44,
       "human_review": {
@@ -8147,6 +8486,7 @@
       "reference": "GL0551",
       "product_code": "GL0551",
       "dial": "Gold",
+      "bracelet": "Leather Strap",
       "metal": "Bronze",
       "case_size_mm": 44,
       "human_review": {
@@ -8171,6 +8511,7 @@
       "reference": "GL0552",
       "product_code": "GL0552",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8195,6 +8536,7 @@
       "reference": "GL0553",
       "product_code": "GL0553",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8219,6 +8561,7 @@
       "reference": "GL0554",
       "product_code": "GL0554",
       "dial": "White",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8243,6 +8586,7 @@
       "reference": "GL0555",
       "product_code": "GL0555",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8267,6 +8611,7 @@
       "reference": "GL0556",
       "product_code": "GL0556",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -8291,6 +8636,7 @@
       "reference": "GL0557",
       "product_code": "GL0557",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -8315,6 +8661,7 @@
       "reference": "GL0558",
       "product_code": "GL0558",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8339,6 +8686,7 @@
       "reference": "GL0559",
       "product_code": "GL0559",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8363,6 +8711,7 @@
       "reference": "GL0560",
       "product_code": "GL0560",
       "dial": "Black",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8387,6 +8736,7 @@
       "reference": "GL0561",
       "product_code": "GL0561",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8411,6 +8761,7 @@
       "reference": "GL0562",
       "product_code": "GL0562",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8435,6 +8786,7 @@
       "reference": "GL0563",
       "product_code": "GL0563",
       "dial": "Gray",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8459,6 +8811,7 @@
       "reference": "GL0564",
       "product_code": "GL0564",
       "dial": "Beige",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8483,6 +8836,7 @@
       "reference": "GL0565",
       "product_code": "GL0565",
       "dial": "Beige",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8507,6 +8861,7 @@
       "reference": "GL0566",
       "product_code": "GL0566",
       "dial": "Beige",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8531,6 +8886,7 @@
       "reference": "GL0567",
       "product_code": "GL0567",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8555,6 +8911,7 @@
       "reference": "GL0568",
       "product_code": "GL0568",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8579,6 +8936,7 @@
       "reference": "GL0569",
       "product_code": "GL0569",
       "dial": "Blue",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8603,6 +8961,7 @@
       "reference": "GL0570",
       "product_code": "GL0570",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8627,6 +8986,7 @@
       "reference": "GL0571",
       "product_code": "GL0571",
       "dial": "Black",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -8651,6 +9011,7 @@
       "reference": "GL0572",
       "product_code": "GL0572",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8675,6 +9036,7 @@
       "reference": "GL0573",
       "product_code": "GL0573",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8699,6 +9061,7 @@
       "reference": "GL0574",
       "product_code": "GL0574",
       "dial": "Black",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8723,6 +9086,7 @@
       "reference": "GL0575",
       "product_code": "GL0575",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8747,6 +9111,7 @@
       "reference": "GL0576",
       "product_code": "GL0576",
       "dial": "Gray",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8771,6 +9136,7 @@
       "reference": "GL0577",
       "product_code": "GL0577",
       "dial": "Gray",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8795,6 +9161,7 @@
       "reference": "GL0578",
       "product_code": "GL0578",
       "dial": "Beige",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8819,6 +9186,7 @@
       "reference": "GL0579",
       "product_code": "GL0579",
       "dial": "Beige",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8843,6 +9211,7 @@
       "reference": "GL0580",
       "product_code": "GL0580",
       "dial": "Beige",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8867,6 +9236,7 @@
       "reference": "GL0581",
       "product_code": "GL0581",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8891,6 +9261,7 @@
       "reference": "GL0582",
       "product_code": "GL0582",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8915,6 +9286,7 @@
       "reference": "GL0583",
       "product_code": "GL0583",
       "dial": "Blue",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8939,6 +9311,7 @@
       "reference": "GL0584",
       "product_code": "GL0584",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8963,6 +9336,7 @@
       "reference": "GL0585",
       "product_code": "GL0585",
       "dial": "Black",
+      "bracelet": "Fiber Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -8987,6 +9361,7 @@
       "reference": "GL1006",
       "product_code": "GL1006",
       "dial": "Black",
+      "bracelet": "Cordura Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -9011,6 +9386,7 @@
       "reference": "GL1007",
       "product_code": "GL1007",
       "dial": "Black",
+      "bracelet": "Cordura Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -9035,6 +9411,7 @@
       "reference": "GL1012",
       "product_code": "GL1012",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9059,6 +9436,7 @@
       "reference": "GL1013",
       "product_code": "GL1013",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9083,6 +9461,7 @@
       "reference": "GL1014",
       "product_code": "GL1014",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9107,6 +9486,7 @@
       "reference": "GL1015",
       "product_code": "GL1015",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9131,6 +9511,7 @@
       "reference": "GL1016",
       "product_code": "GL1016",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9155,6 +9536,7 @@
       "reference": "GL1017",
       "product_code": "GL1017",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9179,6 +9561,7 @@
       "reference": "GL1018",
       "product_code": "GL1018",
       "dial": "Gray",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9203,6 +9586,7 @@
       "reference": "GL1021",
       "product_code": "GL1021",
       "dial": "Green",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9227,6 +9611,7 @@
       "reference": "GL1022",
       "product_code": "GL1022",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9251,6 +9636,7 @@
       "reference": "GL1023",
       "product_code": "GL1023",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9275,6 +9661,7 @@
       "reference": "GL1024",
       "product_code": "GL1024",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9299,6 +9686,7 @@
       "reference": "GL1025",
       "product_code": "GL1025",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9323,6 +9711,7 @@
       "reference": "GL1026",
       "product_code": "GL1026",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9347,6 +9736,7 @@
       "reference": "GL1027",
       "product_code": "GL1027",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9371,6 +9761,7 @@
       "reference": "GL1028",
       "product_code": "GL1028",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9395,6 +9786,7 @@
       "reference": "GL1029",
       "product_code": "GL1029",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9419,6 +9811,7 @@
       "reference": "GL1030",
       "product_code": "GL1030",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9443,6 +9836,7 @@
       "reference": "GL1031",
       "product_code": "GL1031",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9467,6 +9861,7 @@
       "reference": "GL1032",
       "product_code": "GL1032",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9491,6 +9886,7 @@
       "reference": "GL1033",
       "product_code": "GL1033",
       "dial": "Green",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9515,6 +9911,7 @@
       "reference": "GL1034",
       "product_code": "GL1034",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9539,6 +9936,7 @@
       "reference": "GL1035",
       "product_code": "GL1035",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9563,6 +9961,7 @@
       "reference": "GL1036",
       "product_code": "GL1036",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9587,6 +9986,7 @@
       "reference": "GL1037",
       "product_code": "GL1037",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9611,6 +10011,7 @@
       "reference": "GL1038",
       "product_code": "GL1038",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9635,6 +10036,7 @@
       "reference": "GL1039",
       "product_code": "GL1039",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9659,6 +10061,7 @@
       "reference": "GL1040",
       "product_code": "GL1040",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9683,6 +10086,7 @@
       "reference": "GL1041",
       "product_code": "GL1041",
       "dial": "Black",
+      "bracelet": "Nylon Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9707,6 +10111,7 @@
       "reference": "GL1042",
       "product_code": "GL1042",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -9731,6 +10136,7 @@
       "reference": "GL1043",
       "product_code": "GL1043",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -9755,6 +10161,7 @@
       "reference": "GL1044",
       "product_code": "GL1044",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -9779,6 +10186,7 @@
       "reference": "GL1045",
       "product_code": "GL1045",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -9803,6 +10211,7 @@
       "reference": "GL1046",
       "product_code": "GL1046",
       "dial": "Silver",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -9827,6 +10236,7 @@
       "reference": "GL1047",
       "product_code": "GL1047",
       "dial": "Burgundy",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -9851,6 +10261,7 @@
       "reference": "GL1048",
       "product_code": "GL1048",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -9875,6 +10286,7 @@
       "reference": "GL1049",
       "product_code": "GL1049",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -9899,6 +10311,7 @@
       "reference": "GL1050",
       "product_code": "GL1050",
       "dial": "Ivory",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -9923,6 +10336,7 @@
       "reference": "GL1051",
       "product_code": "GL1051",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9947,6 +10361,7 @@
       "reference": "GL1052",
       "product_code": "GL1052",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9971,6 +10386,7 @@
       "reference": "GL1053",
       "product_code": "GL1053",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -9995,6 +10411,7 @@
       "reference": "GL1054",
       "product_code": "GL1054",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -10019,6 +10436,7 @@
       "reference": "GL1055",
       "product_code": "GL1055",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -10043,6 +10461,7 @@
       "reference": "GL1056",
       "product_code": "GL1056",
       "dial": "Brown",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "14K Rose Gold and Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -10067,6 +10486,7 @@
       "reference": "GL1057",
       "product_code": "GL1057",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "14K Rose Gold and Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -10091,6 +10511,7 @@
       "reference": "GL1058",
       "product_code": "GL1058",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -10115,6 +10536,7 @@
       "reference": "GL1060",
       "product_code": "GL1060",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10139,6 +10561,7 @@
       "reference": "GL1061",
       "product_code": "GL1061",
       "dial": "Black",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10163,6 +10586,7 @@
       "reference": "GL1062",
       "product_code": "GL1062",
       "dial": "Blue",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10187,6 +10611,7 @@
       "reference": "GL1063",
       "product_code": "GL1063",
       "dial": "Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10211,6 +10636,7 @@
       "reference": "GL1064",
       "product_code": "GL1064",
       "dial": "Navy",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10235,6 +10661,7 @@
       "reference": "GL1065",
       "product_code": "GL1065",
       "dial": "Dark Green",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10259,6 +10686,7 @@
       "reference": "GL1066",
       "product_code": "GL1066",
       "dial": "Black",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10283,6 +10711,7 @@
       "reference": "GL1067",
       "product_code": "GL1067",
       "dial": "Blue",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -10307,6 +10736,7 @@
       "reference": "GL1068",
       "product_code": "GL1068",
       "dial": "Ivory",
+      "bracelet": "Leather Strap",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {

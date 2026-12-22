@@ -10,6 +10,8 @@
       "model": "Epos 3285",
       "reference": "3285.131.20.30.25",
       "product_code": "3285.131.20.30.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 37,
       "human_review": {
@@ -33,6 +35,8 @@
       "model": "Epos 3285",
       "reference": "3285.131.20.35.25",
       "product_code": "3285.131.20.35.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 37,
       "human_review": {
@@ -56,6 +60,8 @@
       "model": "Epos 3336 SK",
       "reference": "3336.155.20.28.15",
       "product_code": "3336.155.20.28.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 37.5,
       "human_review": {
@@ -79,6 +85,8 @@
       "model": "Epos 3336 SK",
       "reference": "3336.157.24.23.15",
       "product_code": "3336.157.24.23.15",
+      "dial": "Champagne",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 37.5,
       "human_review": {
@@ -102,6 +110,8 @@
       "model": "Epos 3365",
       "reference": "3365.228.20.35.30",
       "product_code": "3365.228.20.35.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 44,
       "human_review": {
@@ -125,6 +135,8 @@
       "model": "Epos 3369 OH",
       "reference": "3369.193.20.28.25",
       "product_code": "3369.193.20.28.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42.7,
       "human_review": {
@@ -148,6 +160,8 @@
       "model": "Epos 3369 OH",
       "reference": "3369.193.20.35.25",
       "product_code": "3369.193.20.35.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42.7,
       "human_review": {
@@ -171,6 +185,8 @@
       "model": "Epos 3369 OH",
       "reference": "3369.193.20.38.25",
       "product_code": "3369.193.20.38.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42.7,
       "human_review": {
@@ -194,6 +210,8 @@
       "model": "Epos 3369 OH",
       "reference": "3369.193.22.25.25",
       "product_code": "3369.193.22.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42.7,
       "human_review": {
@@ -217,6 +235,8 @@
       "model": "Epos 3369 OH",
       "reference": "3369.193.22.28.27",
       "product_code": "3369.193.22.28.27",
+      "dial": "Silver",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42.7,
       "human_review": {
@@ -240,6 +260,8 @@
       "model": "Epos 3373 5-MIN Repeater LE",
       "reference": "3373.808.20.15.25",
       "product_code": "3373.808.20.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -263,6 +285,8 @@
       "model": "Epos 3383 Vertical BD",
       "reference": "3383.618.20.65.25",
       "product_code": "3383.618.20.65.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -286,6 +310,8 @@
       "model": "Epos 3383 Vertical BD",
       "reference": "3383.618.20.68.25",
       "product_code": "3383.618.20.68.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -309,6 +335,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.15.15",
       "product_code": "3387.152.20.15.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -332,6 +360,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.15.30",
       "product_code": "3387.152.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -355,6 +385,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.16.15",
       "product_code": "3387.152.20.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -378,6 +410,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.16.30",
       "product_code": "3387.152.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -401,6 +435,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.18.15",
       "product_code": "3387.152.20.18.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -424,6 +460,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.18.30",
       "product_code": "3387.152.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -447,6 +485,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.20.15",
       "product_code": "3387.152.20.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -470,6 +510,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.20.30",
       "product_code": "3387.152.20.20.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -493,6 +535,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.48.15",
       "product_code": "3387.152.20.48.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -516,6 +560,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.20.48.30",
       "product_code": "3387.152.20.48.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -539,6 +585,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.15.15",
       "product_code": "3387.152.24.15.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -562,6 +610,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.15.34",
       "product_code": "3387.152.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -585,6 +635,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.16.15",
       "product_code": "3387.152.24.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -608,6 +660,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.16.34",
       "product_code": "3387.152.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -631,6 +685,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.18.15",
       "product_code": "3387.152.24.18.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -654,6 +710,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.18.34",
       "product_code": "3387.152.24.18.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -677,6 +735,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.20.15",
       "product_code": "3387.152.24.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -700,6 +760,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.20.34",
       "product_code": "3387.152.24.20.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -723,6 +785,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.28.15",
       "product_code": "3387.152.24.28.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -746,6 +810,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.28.34",
       "product_code": "3387.152.24.28.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -769,6 +835,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.48.15",
       "product_code": "3387.152.24.48.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -792,6 +860,8 @@
       "model": "Epos 3387",
       "reference": "3387.152.24.48.34",
       "product_code": "3387.152.24.48.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -815,6 +885,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.20.17.25",
       "product_code": "3390.152.20.17.25",
+      "dial": "Brown",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -838,6 +910,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.20.17.27",
       "product_code": "3390.152.20.17.27",
+      "dial": "Brown",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -861,6 +935,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.20.17.30",
       "product_code": "3390.152.20.17.30",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -884,6 +960,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.20.25.25",
       "product_code": "3390.152.20.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -907,6 +985,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.20.25.30",
       "product_code": "3390.152.20.25.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -930,6 +1010,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.10.25",
       "product_code": "3390.152.22.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -953,6 +1035,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.10.32",
       "product_code": "3390.152.22.10.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -976,6 +1060,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.16.25",
       "product_code": "3390.152.22.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -999,6 +1085,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.16.32",
       "product_code": "3390.152.22.16.32",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1022,6 +1110,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.17.25",
       "product_code": "3390.152.22.17.25",
+      "dial": "Brown",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1045,6 +1135,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.17.27",
       "product_code": "3390.152.22.17.27",
+      "dial": "Brown",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1068,6 +1160,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.17.32",
       "product_code": "3390.152.22.17.32",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1091,6 +1185,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.20.25",
       "product_code": "3390.152.22.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1114,6 +1210,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.20.32",
       "product_code": "3390.152.22.20.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1137,6 +1235,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.25.25",
       "product_code": "3390.152.22.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1160,6 +1260,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.22.25.32",
       "product_code": "3390.152.22.25.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1183,6 +1285,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.25.17.25",
       "product_code": "3390.152.25.17.25",
+      "dial": "Brown",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1206,6 +1310,8 @@
       "model": "Epos 3390",
       "reference": "3390.152.25.17.35",
       "product_code": "3390.152.25.17.35",
+      "dial": "Brown",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1229,6 +1335,8 @@
       "model": "Epos 3390 SK",
       "reference": "3390.156.22.20.25",
       "product_code": "3390.156.22.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1252,6 +1360,8 @@
       "model": "Epos 3390 SK",
       "reference": "3390.156.22.20.32",
       "product_code": "3390.156.22.20.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1275,6 +1385,8 @@
       "model": "Epos 3390 24H",
       "reference": "3390.302.20.54.25",
       "product_code": "3390.302.20.54.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1298,6 +1410,8 @@
       "model": "Epos 3390 24H",
       "reference": "3390.302.20.54.27",
       "product_code": "3390.302.20.54.27",
+      "dial": "Dark Grey",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1321,6 +1435,8 @@
       "model": "Epos 3390 24H",
       "reference": "3390.302.20.54.30",
       "product_code": "3390.302.20.54.30",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1344,6 +1460,8 @@
       "model": "Epos 3390 24H",
       "reference": "3390.302.22.14.25",
       "product_code": "3390.302.22.14.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1367,6 +1485,8 @@
       "model": "Epos 3390 24H",
       "reference": "3390.302.22.14.32",
       "product_code": "3390.302.22.14.32",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1390,6 +1510,8 @@
       "model": "Epos 3393 MP",
       "reference": "3393.238.20.10.25",
       "product_code": "3393.238.20.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1413,6 +1535,8 @@
       "model": "Epos 3394 DD",
       "reference": "3394.228.20.20.25",
       "product_code": "3394.228.20.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1436,6 +1560,8 @@
       "model": "Epos 3395 BD",
       "reference": "3395.812.20.20.25",
       "product_code": "3395.812.20.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1459,6 +1585,8 @@
       "model": "Epos 3399",
       "reference": "3399.132.20.28.25",
       "product_code": "3399.132.20.28.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "38.5 x 32",
       "human_review": {
@@ -1482,6 +1610,8 @@
       "model": "Epos 3399 OH",
       "reference": "3399.133.20.25.25",
       "product_code": "3399.133.20.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "38.5 x 32",
       "human_review": {
@@ -1505,6 +1635,8 @@
       "model": "Epos 3399 OH",
       "reference": "3399.133.20.28.25",
       "product_code": "3399.133.20.28.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "38.5 x 32",
       "human_review": {
@@ -1528,6 +1660,8 @@
       "model": "Epos 3400 GMT LE",
       "reference": "3400.122.24.25.25",
       "product_code": "3400.122.24.25.25",
+      "dial": "Black / White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 47",
       "human_review": {
@@ -1551,6 +1685,8 @@
       "model": "Epos 3400 GMT LE",
       "reference": "3400.122.24.35.25",
       "product_code": "3400.122.24.35.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 47",
       "human_review": {
@@ -1574,6 +1710,8 @@
       "model": "Epos 3401 PILOT",
       "reference": "3401.132.20.35.55",
       "product_code": "3401.132.20.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1597,6 +1735,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.24.15.25",
       "product_code": "3401.132.24.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1620,6 +1760,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.24.15.34",
       "product_code": "3401.132.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1643,6 +1785,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.24.17.27",
       "product_code": "3401.132.24.17.27",
+      "dial": "Brown",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1666,6 +1810,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.24.17.34",
       "product_code": "3401.132.24.17.34",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1689,6 +1835,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.24.58.25",
       "product_code": "3401.132.24.58.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1712,6 +1860,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.24.58.34",
       "product_code": "3401.132.24.58.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1735,6 +1885,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.25.15.55",
       "product_code": "3401.132.25.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1758,6 +1910,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.25.19.25",
       "product_code": "3401.132.25.19.25",
+      "dial": "Black / Rose",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1781,6 +1935,8 @@
       "model": "Epos 3401",
       "reference": "3401.132.25.19.55",
       "product_code": "3401.132.25.19.55",
+      "dial": "Black / Rose",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1804,6 +1960,8 @@
       "model": "Epos 3401 PILOT",
       "reference": "3401.132.25.35.24",
       "product_code": "3401.132.25.35.24",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1827,6 +1985,8 @@
       "model": "Epos 3401 PILOT",
       "reference": "3401.132.25.35.55",
       "product_code": "3401.132.25.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1850,6 +2010,8 @@
       "model": "Epos 3402 DD",
       "reference": "3402.142.20.38.25",
       "product_code": "3402.142.20.38.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1873,6 +2035,8 @@
       "model": "Epos 3402 DD",
       "reference": "3402.142.20.38.30",
       "product_code": "3402.142.20.38.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1896,6 +2060,8 @@
       "model": "Epos 3402",
       "reference": "3402.142.22.15.25",
       "product_code": "3402.142.22.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1919,6 +2085,8 @@
       "model": "Epos 3402",
       "reference": "3402.142.22.15.32",
       "product_code": "3402.142.22.15.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1942,6 +2110,8 @@
       "model": "Epos 3402",
       "reference": "3402.142.22.34.25",
       "product_code": "3402.142.22.34.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1965,6 +2135,8 @@
       "model": "Epos 3402",
       "reference": "3402.142.22.34.32",
       "product_code": "3402.142.22.34.32",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1988,6 +2160,8 @@
       "model": "Epos 3402",
       "reference": "3402.142.22.38.25",
       "product_code": "3402.142.22.38.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2011,6 +2185,8 @@
       "model": "Epos 3402",
       "reference": "3402.142.22.38.32",
       "product_code": "3402.142.22.38.32",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2034,6 +2210,8 @@
       "model": "Epos 3404 BD",
       "reference": "3404.608.20.15.25",
       "product_code": "3404.608.20.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2057,6 +2235,8 @@
       "model": "Epos 3404 BD",
       "reference": "3404.608.20.15.30",
       "product_code": "3404.608.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2080,6 +2260,8 @@
       "model": "Epos 3405 JH",
       "reference": "3405.672.20.15.25",
       "product_code": "3405.672.20.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2103,6 +2285,8 @@
       "model": "Epos 3405 JH",
       "reference": "3405.672.20.15.30",
       "product_code": "3405.672.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2126,6 +2310,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.70.15",
       "product_code": "3408.208.20.70.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2149,6 +2335,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.70.30",
       "product_code": "3408.208.20.70.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2172,6 +2360,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.74.15",
       "product_code": "3408.208.20.74.15",
+      "dial": "Muted Olive Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2195,6 +2385,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.74.30",
       "product_code": "3408.208.20.74.30",
+      "dial": "Muted Olive Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2218,6 +2410,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.75.15",
       "product_code": "3408.208.20.75.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2241,6 +2435,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.75.30",
       "product_code": "3408.208.20.75.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2264,6 +2460,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.76.15",
       "product_code": "3408.208.20.76.15",
+      "dial": "Powder Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2287,6 +2485,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.76.30",
       "product_code": "3408.208.20.76.30",
+      "dial": "Powder Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2310,6 +2510,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.77.15",
       "product_code": "3408.208.20.77.15",
+      "dial": "Warm Sand-toned",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2333,6 +2535,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.77.30",
       "product_code": "3408.208.20.77.30",
+      "dial": "Warm Sand-toned",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2356,6 +2560,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.79.15",
       "product_code": "3408.208.20.79.15",
+      "dial": "Dark Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2379,6 +2585,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.20.79.30",
       "product_code": "3408.208.20.79.30",
+      "dial": "Dark Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2402,6 +2610,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.16.15",
       "product_code": "3408.208.24.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2425,6 +2635,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.16.34",
       "product_code": "3408.208.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2448,6 +2660,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.31.15",
       "product_code": "3408.208.24.31.15",
+      "dial": "Beige",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2471,6 +2685,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.31.34",
       "product_code": "3408.208.24.31.34",
+      "dial": "Beige",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2494,6 +2710,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.70.15",
       "product_code": "3408.208.24.70.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2517,6 +2735,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.70.34",
       "product_code": "3408.208.24.70.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2540,6 +2760,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.75.15",
       "product_code": "3408.208.24.75.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2563,6 +2785,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.75.34",
       "product_code": "3408.208.24.75.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2586,6 +2810,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.79.15",
       "product_code": "3408.208.24.79.15",
+      "dial": "Dark Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2609,6 +2835,8 @@
       "model": "Epos 3408",
       "reference": "3408.208.24.79.34",
       "product_code": "3408.208.24.79.34",
+      "dial": "Dark Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2632,6 +2860,8 @@
       "model": "Epos 3409",
       "reference": "3409.132.20.15.25",
       "product_code": "3409.132.20.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2655,6 +2885,8 @@
       "model": "Epos 3409",
       "reference": "3409.132.20.15.30",
       "product_code": "3409.132.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2678,6 +2910,8 @@
       "model": "Epos 3409",
       "reference": "3409.132.20.18.25",
       "product_code": "3409.132.20.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2701,6 +2935,8 @@
       "model": "Epos 3409",
       "reference": "3409.132.20.18.30",
       "product_code": "3409.132.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2724,6 +2960,8 @@
       "model": "Epos 3410 DD",
       "reference": "3410.142.20.15.25",
       "product_code": "3410.142.20.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2747,6 +2985,8 @@
       "model": "Epos 3410 DD",
       "reference": "3410.142.20.15.30",
       "product_code": "3410.142.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2770,6 +3010,8 @@
       "model": "Epos 3410 DD",
       "reference": "3410.142.20.18.25",
       "product_code": "3410.142.20.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2793,6 +3035,8 @@
       "model": "Epos 3410 DD",
       "reference": "3410.142.20.18.30",
       "product_code": "3410.142.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2816,6 +3060,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.20.14.25",
       "product_code": "3411.131.20.14.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2839,6 +3085,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.20.14.30",
       "product_code": "3411.131.20.14.30",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2862,6 +3110,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.20.25.25",
       "product_code": "3411.131.20.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2885,6 +3135,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.20.25.30",
       "product_code": "3411.131.20.25.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2908,6 +3160,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.20.28.25",
       "product_code": "3411.131.20.28.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2931,6 +3185,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.24.14.25",
       "product_code": "3411.131.24.14.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2954,6 +3210,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.24.14.34",
       "product_code": "3411.131.24.14.34",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -2977,6 +3235,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.24.25.25",
       "product_code": "3411.131.24.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3000,6 +3260,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.24.25.34",
       "product_code": "3411.131.24.25.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3023,6 +3285,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.24.28.25",
       "product_code": "3411.131.24.28.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3046,6 +3310,8 @@
       "model": "Epos 3411",
       "reference": "3411.131.24.28.34",
       "product_code": "3411.131.24.28.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3069,6 +3335,8 @@
       "model": "Epos 3415",
       "reference": "3415.868.20.34.25",
       "product_code": "3415.868.20.34.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39.5,
       "human_review": {
@@ -3092,6 +3360,8 @@
       "model": "Epos 3415",
       "reference": "3415.868.20.36.25",
       "product_code": "3415.868.20.36.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39.5,
       "human_review": {
@@ -3115,6 +3385,8 @@
       "model": "Epos 3415",
       "reference": "3415.868.24.10.25",
       "product_code": "3415.868.24.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 39.5,
       "human_review": {
@@ -3138,6 +3410,8 @@
       "model": "Epos 3416",
       "reference": "3416.122.25.35.55",
       "product_code": "3416.122.25.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": "42 x 36",
       "human_review": {
@@ -3161,6 +3435,8 @@
       "model": "Epos 3416",
       "reference": "3416.122.50.35.55",
       "product_code": "3416.122.50.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": "42 x 36",
       "human_review": {
@@ -3184,6 +3460,8 @@
       "model": "Epos 3416",
       "reference": "3416.122.60.35.55",
       "product_code": "3416.122.60.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": "42 x 36",
       "human_review": {
@@ -3207,6 +3485,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.14.15",
       "product_code": "3420.152.20.14.15",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3230,6 +3510,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.14.30",
       "product_code": "3420.152.20.14.30",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3253,6 +3535,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.18.15",
       "product_code": "3420.152.20.18.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3276,6 +3560,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.18.30",
       "product_code": "3420.152.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3299,6 +3585,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.70.15",
       "product_code": "3420.152.20.70.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3322,6 +3610,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.70.30",
       "product_code": "3420.152.20.70.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3345,6 +3635,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.73.15",
       "product_code": "3420.152.20.73.15",
+      "dial": "Petrol Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3368,6 +3660,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.73.30",
       "product_code": "3420.152.20.73.30",
+      "dial": "Petrol Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3391,6 +3685,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.74.15",
       "product_code": "3420.152.20.74.15",
+      "dial": "Muted Olive Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3414,6 +3710,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.74.30",
       "product_code": "3420.152.20.74.30",
+      "dial": "Muted Olive Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3437,6 +3735,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.75.15",
       "product_code": "3420.152.20.75.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3460,6 +3760,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.75.30",
       "product_code": "3420.152.20.75.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3483,6 +3785,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.76.15",
       "product_code": "3420.152.20.76.15",
+      "dial": "Powder Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3506,6 +3810,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.76.30",
       "product_code": "3420.152.20.76.30",
+      "dial": "Powder Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3529,6 +3835,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.77.15",
       "product_code": "3420.152.20.77.15",
+      "dial": "Warm Sand-toned",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3552,6 +3860,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.77.30",
       "product_code": "3420.152.20.77.30",
+      "dial": "Warm Sand-toned",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3575,6 +3885,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.79.15",
       "product_code": "3420.152.20.79.15",
+      "dial": "Dark Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3598,6 +3910,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.20.79.30",
       "product_code": "3420.152.20.79.30",
+      "dial": "Dark Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3621,6 +3935,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.14.15",
       "product_code": "3420.152.24.14.15",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3644,6 +3960,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.14.34",
       "product_code": "3420.152.24.14.34",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3667,6 +3985,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.16.15",
       "product_code": "3420.152.24.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3690,6 +4010,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.16.34",
       "product_code": "3420.152.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3713,6 +4035,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.70.15",
       "product_code": "3420.152.24.70.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3736,6 +4060,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.70.34",
       "product_code": "3420.152.24.70.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3759,6 +4085,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.73.15",
       "product_code": "3420.152.24.73.15",
+      "dial": "Petrol Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3782,6 +4110,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.73.34",
       "product_code": "3420.152.24.73.34",
+      "dial": "Petrol Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3805,6 +4135,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.74.15",
       "product_code": "3420.152.24.74.15",
+      "dial": "Muted Olive Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3828,6 +4160,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.74.34",
       "product_code": "3420.152.24.74.34",
+      "dial": "Muted Olive Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3851,6 +4185,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.75.15",
       "product_code": "3420.152.24.75.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3874,6 +4210,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.75.34",
       "product_code": "3420.152.24.75.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3897,6 +4235,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.77.15",
       "product_code": "3420.152.24.77.15",
+      "dial": "Warm Sand-toned",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3920,6 +4260,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.77.34",
       "product_code": "3420.152.24.77.34",
+      "dial": "Warm Sand-toned",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3943,6 +4285,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.79.15",
       "product_code": "3420.152.24.79.15",
+      "dial": "Dark Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3966,6 +4310,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.24.79.34",
       "product_code": "3420.152.24.79.34",
+      "dial": "Dark Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3989,6 +4335,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.25.14.15",
       "product_code": "3420.152.25.14.15",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4012,6 +4360,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.25.14.35",
       "product_code": "3420.152.25.14.35",
+      "dial": "Dark Grey",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4035,6 +4385,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.25.19.15",
       "product_code": "3420.152.25.19.15",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4058,6 +4410,8 @@
       "model": "Epos 3420",
       "reference": "3420.152.25.19.35",
       "product_code": "3420.152.25.19.35",
+      "dial": "Dark Grey",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4081,6 +4435,8 @@
       "model": "Epos 3420 SK",
       "reference": "3420.155.20.14.15",
       "product_code": "3420.155.20.14.15",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4104,6 +4460,8 @@
       "model": "Epos 3420 SK",
       "reference": "3420.155.20.14.30",
       "product_code": "3420.155.20.14.30",
+      "dial": "Dark Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4127,6 +4485,8 @@
       "model": "Epos 3420 SK",
       "reference": "3420.155.20.16.15",
       "product_code": "3420.155.20.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4150,6 +4510,8 @@
       "model": "Epos 3421",
       "reference": "3421.228.25.15.55",
       "product_code": "3421.228.25.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4173,6 +4535,8 @@
       "model": "Epos 3421",
       "reference": "3421.228.50.15.55",
       "product_code": "3421.228.50.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4196,6 +4560,8 @@
       "model": "Epos 3421",
       "reference": "3421.228.60.15.55",
       "product_code": "3421.228.60.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4219,6 +4585,8 @@
       "model": "Epos 3422 OH",
       "reference": "3422.133.25.35.55",
       "product_code": "3422.133.25.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4242,6 +4610,8 @@
       "model": "Epos 3422 OH",
       "reference": "3422.133.50.35.55",
       "product_code": "3422.133.50.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4265,6 +4635,8 @@
       "model": "Epos 3422 OH",
       "reference": "3422.133.60.35.55",
       "product_code": "3422.133.60.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4288,6 +4660,8 @@
       "model": "Epos 3422 SK",
       "reference": "3422.135.25.15.55",
       "product_code": "3422.135.25.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4311,6 +4685,8 @@
       "model": "Epos 3422 SK",
       "reference": "3422.135.60.15.55",
       "product_code": "3422.135.60.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 42.5,
       "human_review": {
@@ -4334,6 +4710,8 @@
       "model": "Epos 3424 OH",
       "reference": "3424.183.25.15.25",
       "product_code": "3424.183.25.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4357,6 +4735,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.20.20.25",
       "product_code": "3426.132.20.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4380,6 +4760,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.20.65.30",
       "product_code": "3426.132.20.65.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4403,6 +4785,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.20.68.25",
       "product_code": "3426.132.20.68.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4426,6 +4810,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.20.68.30",
       "product_code": "3426.132.20.68.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4449,6 +4835,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.22.20.25",
       "product_code": "3426.132.22.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4472,6 +4860,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.22.20.32",
       "product_code": "3426.132.22.20.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4495,6 +4885,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.22.65.25",
       "product_code": "3426.132.22.65.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4518,6 +4910,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.22.65.32",
       "product_code": "3426.132.22.65.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4541,6 +4935,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.22.68.25",
       "product_code": "3426.132.22.68.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4564,6 +4960,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.22.68.32",
       "product_code": "3426.132.22.68.32",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4587,6 +4985,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.32.20.25",
       "product_code": "3426.132.32.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4610,6 +5010,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.32.65.25",
       "product_code": "3426.132.32.65.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4633,6 +5035,8 @@
       "model": "Epos 3426",
       "reference": "3426.132.32.68.25",
       "product_code": "3426.132.32.68.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4656,6 +5060,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.20.55.25",
       "product_code": "3427.130.20.55.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4679,6 +5085,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.20.57.25",
       "product_code": "3427.130.20.57.25",
+      "dial": "Brown",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4702,6 +5110,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.20.57.27",
       "product_code": "3427.130.20.57.27",
+      "dial": "Brown",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4725,6 +5135,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.20.58.25",
       "product_code": "3427.130.20.58.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4748,6 +5160,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.34.55.25",
       "product_code": "3427.130.34.55.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4771,6 +5185,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.34.57.25",
       "product_code": "3427.130.34.57.25",
+      "dial": "Brown",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4794,6 +5210,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.34.57.27",
       "product_code": "3427.130.34.57.27",
+      "dial": "Brown",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4817,6 +5235,8 @@
       "model": "Epos 3427",
       "reference": "3427.130.34.58.25",
       "product_code": "3427.130.34.58.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4840,6 +5260,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.20.14.25",
       "product_code": "3433.228.20.14.25",
+      "dial": "Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -4863,6 +5285,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.20.14.30",
       "product_code": "3433.228.20.14.30",
+      "dial": "Grey",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -4886,6 +5310,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.20.14.55",
       "product_code": "3433.228.20.14.55",
+      "dial": "Grey",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -4909,6 +5335,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.20.16.25",
       "product_code": "3433.228.20.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -4932,6 +5360,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.20.16.30",
       "product_code": "3433.228.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -4955,6 +5385,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.20.16.55",
       "product_code": "3433.228.20.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -4978,6 +5410,8 @@
       "model": "Epos 3433 Pilot",
       "reference": "3433.228.20.35.24",
       "product_code": "3433.228.20.35.24",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5001,6 +5435,8 @@
       "model": "Epos 3433 Pilot",
       "reference": "3433.228.20.35.30",
       "product_code": "3433.228.20.35.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5024,6 +5460,8 @@
       "model": "Epos 3433 Pilot",
       "reference": "3433.228.20.35.55",
       "product_code": "3433.228.20.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5047,6 +5485,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.24.16.25",
       "product_code": "3433.228.24.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5070,6 +5510,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.24.16.34",
       "product_code": "3433.228.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5093,6 +5535,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.24.16.55",
       "product_code": "3433.228.24.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5116,6 +5560,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.35.15.25",
       "product_code": "3433.228.35.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5139,6 +5585,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.35.15.30",
       "product_code": "3433.228.35.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5162,6 +5610,8 @@
       "model": "Epos 3433",
       "reference": "3433.228.35.15.55",
       "product_code": "3433.228.35.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5185,6 +5635,8 @@
       "model": "Epos 3433 Pilot",
       "reference": "3433.228.35.35.24",
       "product_code": "3433.228.35.35.24",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5208,6 +5660,8 @@
       "model": "Epos 3433 Pilot",
       "reference": "3433.228.35.35.30",
       "product_code": "3433.228.35.35.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5231,6 +5685,8 @@
       "model": "Epos 3433 Pilot",
       "reference": "3433.228.35.35.55",
       "product_code": "3433.228.35.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5254,6 +5710,8 @@
       "model": "Epos 3434 OH Pilot",
       "reference": "3434.183.20.35.24",
       "product_code": "3434.183.20.35.24",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5277,6 +5735,8 @@
       "model": "Epos 3434 OH Pilot",
       "reference": "3434.183.20.35.55",
       "product_code": "3434.183.20.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5300,6 +5760,8 @@
       "model": "Epos 3434 OH LE",
       "reference": "3434.183.20.38.25",
       "product_code": "3434.183.20.38.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5323,6 +5785,8 @@
       "model": "Epos 3434 OH LE",
       "reference": "3434.183.24.38.25",
       "product_code": "3434.183.24.38.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -5346,6 +5810,8 @@
       "model": "Epos 3439 BM North Star",
       "reference": "3439.322.20.16.25",
       "product_code": "3439.322.20.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5369,6 +5835,8 @@
       "model": "Epos 3439 BM North Star",
       "reference": "3439.322.20.16.30",
       "product_code": "3439.322.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5392,6 +5860,8 @@
       "model": "Epos 3439 BM Classic",
       "reference": "3439.322.20.18.25",
       "product_code": "3439.322.20.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5415,6 +5885,8 @@
       "model": "Epos 3439 BM Classic",
       "reference": "3439.322.20.18.30",
       "product_code": "3439.322.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5438,6 +5910,8 @@
       "model": "Epos 3439 BM V-Style",
       "reference": "3439.322.20.26.25",
       "product_code": "3439.322.20.26.25",
+      "dial": "Blue / White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5461,6 +5935,8 @@
       "model": "Epos 3439 BM V-Style",
       "reference": "3439.322.20.26.30",
       "product_code": "3439.322.20.26.30",
+      "dial": "Blue / White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5484,6 +5960,8 @@
       "model": "Epos 3439 BM North Star",
       "reference": "3439.322.24.16.25",
       "product_code": "3439.322.24.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5507,6 +5985,8 @@
       "model": "Epos 3439 BM Classic",
       "reference": "3439.322.24.18.25",
       "product_code": "3439.322.24.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5530,6 +6010,8 @@
       "model": "Epos 3439 BM Classic",
       "reference": "3439.322.24.18.34",
       "product_code": "3439.322.24.18.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5553,6 +6035,8 @@
       "model": "Epos 3439 BM V-Style",
       "reference": "3439.322.24.26.25",
       "product_code": "3439.322.24.26.25",
+      "dial": "Blue / White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5576,6 +6060,8 @@
       "model": "Epos 3439 BM V-Style",
       "reference": "3439.322.24.26.34",
       "product_code": "3439.322.24.26.34",
+      "dial": "Blue / White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41.7,
       "human_review": {
@@ -5599,6 +6085,8 @@
       "model": "Epos 3440 BM",
       "reference": "3440.322.20.14.25",
       "product_code": "3440.322.20.14.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5622,6 +6110,8 @@
       "model": "Epos 3440 BM",
       "reference": "3440.322.20.16.25",
       "product_code": "3440.322.20.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5645,6 +6135,8 @@
       "model": "Epos 3440 BM",
       "reference": "3440.322.24.14.25",
       "product_code": "3440.322.24.14.25",
+      "dial": "Dark Grey",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5668,6 +6160,8 @@
       "model": "Epos 3440 BM",
       "reference": "3440.322.24.16.25",
       "product_code": "3440.322.24.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 42,
       "human_review": {
@@ -5691,6 +6185,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.20.95.30",
       "product_code": "3441.142.20.95.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5714,6 +6210,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.20.95.50",
       "product_code": "3441.142.20.95.50",
+      "dial": "Black",
+      "bracelet": "White Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5737,6 +6235,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.20.95.55",
       "product_code": "3441.142.20.95.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5760,6 +6260,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.96.96.30",
       "product_code": "3441.142.96.96.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5783,6 +6285,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.96.96.50",
       "product_code": "3441.142.96.96.50",
+      "dial": "Blue",
+      "bracelet": "White Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5806,6 +6310,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.96.96.56",
       "product_code": "3441.142.96.96.56",
+      "dial": "Blue",
+      "bracelet": "Blue Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5829,6 +6335,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.99.92.30",
       "product_code": "3441.142.99.92.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5852,6 +6360,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.99.92.50",
       "product_code": "3441.142.99.92.50",
+      "dial": "Black",
+      "bracelet": "White Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5875,6 +6385,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.99.92.52",
       "product_code": "3441.142.99.92.52",
+      "dial": "Black",
+      "bracelet": "Orange Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5898,6 +6410,8 @@
       "model": "Epos 3441 Diver DD",
       "reference": "3441.142.99.92.55",
       "product_code": "3441.142.99.92.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 43,
       "human_review": {
@@ -5921,6 +6435,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.165.20.25.25",
       "product_code": "3500.165.20.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -5944,6 +6460,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.165.20.25.30",
       "product_code": "3500.165.20.25.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -5967,6 +6485,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.165.20.26.25",
       "product_code": "3500.165.20.26.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -5990,6 +6510,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.165.20.26.30",
       "product_code": "3500.165.20.26.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6013,6 +6535,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.165.20.28.25",
       "product_code": "3500.165.20.28.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6036,6 +6560,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.165.20.28.30",
       "product_code": "3500.165.20.28.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6059,6 +6585,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.169.24.25.25",
       "product_code": "3500.169.24.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6082,6 +6610,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.169.24.25.34",
       "product_code": "3500.169.24.25.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6105,6 +6635,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.169.25.25.25",
       "product_code": "3500.169.25.25.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6128,6 +6660,8 @@
       "model": "Epos 3500 SK LE",
       "reference": "3500.169.25.25.35",
       "product_code": "3500.169.25.25.35",
+      "dial": "Black",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6151,6 +6685,8 @@
       "model": "Epos 3501",
       "reference": "3501.132.34.13.25",
       "product_code": "3501.132.34.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6174,6 +6710,8 @@
       "model": "Epos 3501",
       "reference": "3501.132.34.13.44",
       "product_code": "3501.132.34.13.44",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6197,6 +6735,8 @@
       "model": "Epos 3501",
       "reference": "3501.132.34.15.25",
       "product_code": "3501.132.34.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6220,6 +6760,8 @@
       "model": "Epos 3501",
       "reference": "3501.132.34.15.44",
       "product_code": "3501.132.34.15.44",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6243,6 +6785,8 @@
       "model": "Epos 3501",
       "reference": "3501.132.34.18.44",
       "product_code": "3501.132.34.18.44",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6266,6 +6810,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.20.13.25",
       "product_code": "3501.135.20.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6289,6 +6835,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.20.13.30",
       "product_code": "3501.135.20.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6312,6 +6860,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.20.16.25",
       "product_code": "3501.135.20.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6335,6 +6885,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.20.16.30",
       "product_code": "3501.135.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6358,6 +6910,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.20.18.25",
       "product_code": "3501.135.20.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6381,6 +6935,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.20.18.30",
       "product_code": "3501.135.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6404,6 +6960,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.34.13.25",
       "product_code": "3501.135.34.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6427,6 +6985,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.34.13.44",
       "product_code": "3501.135.34.13.44",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6450,6 +7010,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.34.16.25",
       "product_code": "3501.135.34.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6473,6 +7035,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.34.16.44",
       "product_code": "3501.135.34.16.44",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6496,6 +7060,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.34.18.25",
       "product_code": "3501.135.34.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6519,6 +7085,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.135.34.18.44",
       "product_code": "3501.135.34.18.44",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6542,6 +7110,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.139.25.15.25",
       "product_code": "3501.139.25.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6565,6 +7135,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.139.25.15.35",
       "product_code": "3501.139.25.15.35",
+      "dial": "Black",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6588,6 +7160,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.20.13.25",
       "product_code": "3501.13B.20.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6611,6 +7185,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.20.13.30",
       "product_code": "3501.13B.20.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6634,6 +7210,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.20.16.25",
       "product_code": "3501.13B.20.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6657,6 +7235,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.20.16.30",
       "product_code": "3501.13B.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6680,6 +7260,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.20.18.25",
       "product_code": "3501.13B.20.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6703,6 +7285,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.20.18.30",
       "product_code": "3501.13B.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6726,6 +7310,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.25.15.25",
       "product_code": "3501.13B.25.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6749,6 +7335,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.25.15.35",
       "product_code": "3501.13B.25.15.35",
+      "dial": "Black",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6772,6 +7360,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.34.13.25",
       "product_code": "3501.13B.34.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6795,6 +7385,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.34.13.44",
       "product_code": "3501.13B.34.13.44",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6818,6 +7410,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.34.16.25",
       "product_code": "3501.13B.34.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6841,6 +7435,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.34.16.44",
       "product_code": "3501.13B.34.16.44",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6864,6 +7460,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.34.18.25",
       "product_code": "3501.13B.34.18.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6887,6 +7485,8 @@
       "model": "Epos 3501 SK",
       "reference": "3501.13B.34.18.44",
       "product_code": "3501.13B.34.18.44",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6910,6 +7510,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.93.25",
       "product_code": "3501.142.20.93.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6933,6 +7535,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.93.30",
       "product_code": "3501.142.20.93.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6956,6 +7560,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.95.25",
       "product_code": "3501.142.20.95.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -6979,6 +7585,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.95.30",
       "product_code": "3501.142.20.95.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7002,6 +7610,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.96.25",
       "product_code": "3501.142.20.96.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7025,6 +7635,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.96.30",
       "product_code": "3501.142.20.96.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7048,6 +7660,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.98.25",
       "product_code": "3501.142.20.98.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7071,6 +7685,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.20.98.30",
       "product_code": "3501.142.20.98.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7094,6 +7710,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.93.25",
       "product_code": "3501.142.24.93.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7117,6 +7735,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.93.34",
       "product_code": "3501.142.24.93.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7140,6 +7760,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.95.25",
       "product_code": "3501.142.24.95.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7163,6 +7785,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.95.34",
       "product_code": "3501.142.24.95.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7186,6 +7810,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.96.25",
       "product_code": "3501.142.24.96.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7209,6 +7835,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.96.34",
       "product_code": "3501.142.24.96.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7232,6 +7860,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.98.25",
       "product_code": "3501.142.24.98.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7255,6 +7885,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.24.98.34",
       "product_code": "3501.142.24.98.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7278,6 +7910,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.93.25",
       "product_code": "3501.142.34.93.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7301,6 +7935,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.93.44",
       "product_code": "3501.142.34.93.44",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7324,6 +7960,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.95.25",
       "product_code": "3501.142.34.95.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7347,6 +7985,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.95.44",
       "product_code": "3501.142.34.95.44",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7370,6 +8010,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.96.25",
       "product_code": "3501.142.34.96.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7393,6 +8035,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.96.44",
       "product_code": "3501.142.34.96.44",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7416,6 +8060,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.98.25",
       "product_code": "3501.142.34.98.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7439,6 +8085,8 @@
       "model": "Epos 3501 DD",
       "reference": "3501.142.34.98.44",
       "product_code": "3501.142.34.98.44",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -7462,6 +8110,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.03.13.34",
       "product_code": "3504.131.03.13.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7485,6 +8135,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.05.15.34",
       "product_code": "3504.131.05.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7508,6 +8160,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.06.16.34",
       "product_code": "3504.131.06.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7531,6 +8185,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.13.13.32",
       "product_code": "3504.131.13.13.32",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7554,6 +8210,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.15.15.32",
       "product_code": "3504.131.15.15.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7577,6 +8235,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.16.16.32",
       "product_code": "3504.131.16.16.32",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7600,6 +8260,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.20.15.30",
       "product_code": "3504.131.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7623,6 +8285,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.20.15.55",
       "product_code": "3504.131.20.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7646,6 +8310,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.20.15.65",
       "product_code": "3504.131.20.15.65",
+      "dial": "Black",
+      "bracelet": "Black Nato",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7669,6 +8335,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.43.13.42",
       "product_code": "3504.131.43.13.42",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7692,6 +8360,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.45.15.42",
       "product_code": "3504.131.45.15.42",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7715,6 +8385,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.46.16.42",
       "product_code": "3504.131.46.16.42",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7738,6 +8410,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.53.13.44",
       "product_code": "3504.131.53.13.44",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7761,6 +8435,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.55.15.44",
       "product_code": "3504.131.55.15.44",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7784,6 +8460,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.56.16.44",
       "product_code": "3504.131.56.16.44",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7807,6 +8485,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.33.53",
       "product_code": "3504.131.80.33.53",
+      "dial": "Green",
+      "bracelet": "Green Rubber",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7830,6 +8510,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.33.63",
       "product_code": "3504.131.80.33.63",
+      "dial": "Green",
+      "bracelet": "Green Nato",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7853,6 +8535,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.33.90",
       "product_code": "3504.131.80.33.90",
+      "dial": "Green",
+      "bracelet": "Titanium",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7876,6 +8560,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.35.55",
       "product_code": "3504.131.80.35.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7899,6 +8585,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.35.65",
       "product_code": "3504.131.80.35.65",
+      "dial": "Black",
+      "bracelet": "Black Nato",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7922,6 +8610,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.35.90",
       "product_code": "3504.131.80.35.90",
+      "dial": "Black",
+      "bracelet": "Titanium",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7945,6 +8635,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.36.56",
       "product_code": "3504.131.80.36.56",
+      "dial": "Blue",
+      "bracelet": "Blue Rubber",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7968,6 +8660,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.36.66",
       "product_code": "3504.131.80.36.66",
+      "dial": "Blue",
+      "bracelet": "Blue Nato",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -7991,6 +8685,8 @@
       "model": "Epos 3504 Diver Titanium",
       "reference": "3504.131.80.36.90",
       "product_code": "3504.131.80.36.90",
+      "dial": "Blue",
+      "bracelet": "Titanium",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8014,6 +8710,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.93.13.30",
       "product_code": "3504.131.93.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8037,6 +8735,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.93.13.53",
       "product_code": "3504.131.93.13.53",
+      "dial": "Green",
+      "bracelet": "Green Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8060,6 +8760,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.93.13.63",
       "product_code": "3504.131.93.13.63",
+      "dial": "Green",
+      "bracelet": "Green Nato",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8083,6 +8785,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.96.16.30",
       "product_code": "3504.131.96.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8106,6 +8810,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.96.16.56",
       "product_code": "3504.131.96.16.56",
+      "dial": "Blue",
+      "bracelet": "Blue Rubber",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8129,6 +8835,8 @@
       "model": "Epos 3504 Diver",
       "reference": "3504.131.96.16.66",
       "product_code": "3504.131.96.16.66",
+      "dial": "Blue",
+      "bracelet": "Blue Nato",
       "metal": "Stainless Steel / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8152,6 +8860,8 @@
       "model": "Epos 3504 Diver COSC LE",
       "reference": "3504.138.85.35.95",
       "product_code": "3504.138.85.35.95",
+      "dial": "Black",
+      "bracelet": "Black Titanium",
       "metal": "Titanium / Ceramic Bezel",
       "case_size_mm": 41.5,
       "human_review": {
@@ -8175,6 +8885,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.51.30",
       "product_code": "3505.132.20.51.30",
+      "dial": "Black / Red",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8198,6 +8910,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.51.55",
       "product_code": "3505.132.20.51.55",
+      "dial": "Black / Red",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8221,6 +8935,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.52.30",
       "product_code": "3505.132.20.52.30",
+      "dial": "Blue / Orange",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8244,6 +8960,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.52.55",
       "product_code": "3505.132.20.52.55",
+      "dial": "Blue / Orange",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8267,6 +8985,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.54.30",
       "product_code": "3505.132.20.54.30",
+      "dial": "Grey / White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8290,6 +9010,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.54.55",
       "product_code": "3505.132.20.54.55",
+      "dial": "Grey / White",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8313,6 +9035,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.55.30",
       "product_code": "3505.132.20.55.30",
+      "dial": "Black / Yellow",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8336,6 +9060,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.55.55",
       "product_code": "3505.132.20.55.55",
+      "dial": "Black / Yellow",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8359,6 +9085,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.56.30",
       "product_code": "3505.132.20.56.30",
+      "dial": "Blue / Yellow",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8382,6 +9110,8 @@
       "model": "Epos 3505",
       "reference": "3505.132.20.56.55",
       "product_code": "3505.132.20.56.55",
+      "dial": "Blue / Yellow",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8405,6 +9135,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.11.30",
       "product_code": "3505.139.20.11.30",
+      "dial": "Black / Red",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8428,6 +9160,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.11.55",
       "product_code": "3505.139.20.11.55",
+      "dial": "Black / Red",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8451,6 +9185,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.12.30",
       "product_code": "3505.139.20.12.30",
+      "dial": "Blue / Orange",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8474,6 +9210,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.12.55",
       "product_code": "3505.139.20.12.55",
+      "dial": "Blue / Orange",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8497,6 +9235,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.14.30",
       "product_code": "3505.139.20.14.30",
+      "dial": "Grey / White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8520,6 +9260,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.14.55",
       "product_code": "3505.139.20.14.55",
+      "dial": "Grey / White",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8543,6 +9285,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.15.30",
       "product_code": "3505.139.20.15.30",
+      "dial": "Black / Yellow",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8566,6 +9310,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.15.55",
       "product_code": "3505.139.20.15.55",
+      "dial": "Black / Yellow",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8589,6 +9335,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.16.30",
       "product_code": "3505.139.20.16.30",
+      "dial": "Blue / Yellow",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8612,6 +9360,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.16.55",
       "product_code": "3505.139.20.16.55",
+      "dial": "Blue / Yellow",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8635,6 +9385,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.93.30",
       "product_code": "3505.139.20.93.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8658,6 +9410,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.95.30",
       "product_code": "3505.139.20.95.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8681,6 +9435,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.95.55",
       "product_code": "3505.139.20.95.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8704,6 +9460,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.96.30",
       "product_code": "3505.139.20.96.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8727,6 +9485,8 @@
       "model": "Epos 3505 SK",
       "reference": "3505.139.20.96.55",
       "product_code": "3505.139.20.96.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8750,6 +9510,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.20.13.30",
       "product_code": "3506.132.20.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8773,6 +9535,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.20.13.55",
       "product_code": "3506.132.20.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8796,6 +9560,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.20.15.30",
       "product_code": "3506.132.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8819,6 +9585,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.20.15.55",
       "product_code": "3506.132.20.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8842,6 +9610,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.20.16.30",
       "product_code": "3506.132.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8865,6 +9635,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.20.16.55",
       "product_code": "3506.132.20.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8888,6 +9660,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.22.13.32",
       "product_code": "3506.132.22.13.32",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8911,6 +9685,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.22.13.55",
       "product_code": "3506.132.22.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8934,6 +9710,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.22.15.32",
       "product_code": "3506.132.22.15.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8957,6 +9735,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.22.15.55",
       "product_code": "3506.132.22.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -8980,6 +9760,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.22.16.32",
       "product_code": "3506.132.22.16.32",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9003,6 +9785,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.22.16.55",
       "product_code": "3506.132.22.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9026,6 +9810,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.24.13.34",
       "product_code": "3506.132.24.13.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9049,6 +9835,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.24.15.34",
       "product_code": "3506.132.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9072,6 +9860,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.24.16.34",
       "product_code": "3506.132.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9095,6 +9885,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.25.15.35",
       "product_code": "3506.132.25.15.35",
+      "dial": "Black",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9118,6 +9910,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.34.13.30",
       "product_code": "3506.132.34.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9141,6 +9935,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.34.13.55",
       "product_code": "3506.132.34.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9164,6 +9960,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.34.15.30",
       "product_code": "3506.132.34.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9187,6 +9985,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.34.15.55",
       "product_code": "3506.132.34.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9210,6 +10010,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.34.16.30",
       "product_code": "3506.132.34.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9233,6 +10035,8 @@
       "model": "Epos 3506",
       "reference": "3506.132.34.16.55",
       "product_code": "3506.132.34.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9256,6 +10060,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.20.13.30",
       "product_code": "3506.133.20.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9279,6 +10085,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.20.13.55",
       "product_code": "3506.133.20.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9302,6 +10110,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.20.15.30",
       "product_code": "3506.133.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9325,6 +10135,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.20.15.55",
       "product_code": "3506.133.20.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9348,6 +10160,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.20.16.30",
       "product_code": "3506.133.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9371,6 +10185,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.20.16.55",
       "product_code": "3506.133.20.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9394,6 +10210,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.24.13.34",
       "product_code": "3506.133.24.13.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9417,6 +10235,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.24.15.34",
       "product_code": "3506.133.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9440,6 +10260,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.24.16.34",
       "product_code": "3506.133.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9463,6 +10285,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.25.15.35",
       "product_code": "3506.133.25.15.35",
+      "dial": "Black",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9486,6 +10310,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.34.13.30",
       "product_code": "3506.133.34.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9509,6 +10335,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.34.13.55",
       "product_code": "3506.133.34.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9532,6 +10360,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.34.15.30",
       "product_code": "3506.133.34.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9555,6 +10385,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.34.15.55",
       "product_code": "3506.133.34.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9578,6 +10410,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.34.16.30",
       "product_code": "3506.133.34.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9601,6 +10435,8 @@
       "model": "Epos 3506 OH",
       "reference": "3506.133.34.16.55",
       "product_code": "3506.133.34.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9624,6 +10460,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.20.13.30",
       "product_code": "3506.139.20.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9647,6 +10485,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.20.13.55",
       "product_code": "3506.139.20.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9670,6 +10510,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.20.15.30",
       "product_code": "3506.139.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9693,6 +10535,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.20.15.55",
       "product_code": "3506.139.20.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9716,6 +10560,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.20.16.30",
       "product_code": "3506.139.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9739,6 +10585,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.20.16.55",
       "product_code": "3506.139.20.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9762,6 +10610,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.24.13.34",
       "product_code": "3506.139.24.13.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9785,6 +10635,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.24.15.34",
       "product_code": "3506.139.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9808,6 +10660,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.24.16.34",
       "product_code": "3506.139.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9831,6 +10685,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.25.15.35",
       "product_code": "3506.139.25.15.35",
+      "dial": "Black",
+      "bracelet": "Black Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9854,6 +10710,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.34.13.30",
       "product_code": "3506.139.34.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9877,6 +10735,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.34.13.55",
       "product_code": "3506.139.34.13.55",
+      "dial": "Green",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9900,6 +10760,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.34.15.30",
       "product_code": "3506.139.34.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9923,6 +10785,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.34.15.55",
       "product_code": "3506.139.34.15.55",
+      "dial": "Black",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9946,6 +10810,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.34.16.30",
       "product_code": "3506.139.34.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9969,6 +10835,8 @@
       "model": "Epos 3506 SK",
       "reference": "3506.139.34.16.55",
       "product_code": "3506.139.34.16.55",
+      "dial": "Blue",
+      "bracelet": "Black Rubber",
       "metal": "Stainless Steel",
       "case_size_mm": 41,
       "human_review": {
@@ -9992,6 +10860,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.10.25",
       "product_code": "3511.152.20.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10015,6 +10885,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.10.30",
       "product_code": "3511.152.20.10.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10038,6 +10910,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.13.25",
       "product_code": "3511.152.20.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10061,6 +10935,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.13.30",
       "product_code": "3511.152.20.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10084,6 +10960,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.15.25",
       "product_code": "3511.152.20.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10107,6 +10985,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.15.30",
       "product_code": "3511.152.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10130,6 +11010,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.16.25",
       "product_code": "3511.152.20.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10153,6 +11035,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.20.16.30",
       "product_code": "3511.152.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10176,6 +11060,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.10.25",
       "product_code": "3511.152.24.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10199,6 +11085,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.10.34",
       "product_code": "3511.152.24.10.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10222,6 +11110,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.13.25",
       "product_code": "3511.152.24.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10245,6 +11135,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.13.34",
       "product_code": "3511.152.24.13.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10268,6 +11160,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.15.25",
       "product_code": "3511.152.24.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10291,6 +11185,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.15.34",
       "product_code": "3511.152.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10314,6 +11210,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.16.25",
       "product_code": "3511.152.24.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10337,6 +11235,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.24.16.34",
       "product_code": "3511.152.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10360,6 +11260,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.10.25",
       "product_code": "3511.152.34.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10383,6 +11285,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.10.30",
       "product_code": "3511.152.34.10.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10406,6 +11310,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.13.25",
       "product_code": "3511.152.34.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10429,6 +11335,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.13.30",
       "product_code": "3511.152.34.13.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10452,6 +11360,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.15.25",
       "product_code": "3511.152.34.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10475,6 +11385,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.15.30",
       "product_code": "3511.152.34.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10498,6 +11410,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.16.25",
       "product_code": "3511.152.34.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10521,6 +11435,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.34.16.30",
       "product_code": "3511.152.34.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10544,6 +11460,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.10.25",
       "product_code": "3511.152.55.10.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10567,6 +11485,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.10.34",
       "product_code": "3511.152.55.10.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10590,6 +11510,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.13.25",
       "product_code": "3511.152.55.13.25",
+      "dial": "Green",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10613,6 +11535,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.13.34",
       "product_code": "3511.152.55.13.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10636,6 +11560,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.15.25",
       "product_code": "3511.152.55.15.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10659,6 +11585,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.15.34",
       "product_code": "3511.152.55.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10682,6 +11610,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.16.25",
       "product_code": "3511.152.55.16.25",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10705,6 +11635,8 @@
       "model": "Epos 3511",
       "reference": "3511.152.55.16.34",
       "product_code": "3511.152.55.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "40 x 40",
       "human_review": {
@@ -10728,6 +11660,8 @@
       "model": "Epos 4314 OH",
       "reference": "4314.133.20.50.10",
       "product_code": "4314.133.20.50.10",
+      "dial": "White",
+      "bracelet": "White Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10751,6 +11685,8 @@
       "model": "Epos 4314 OH",
       "reference": "4314.133.20.56.16",
       "product_code": "4314.133.20.56.16",
+      "dial": "Blue",
+      "bracelet": "Blue Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10774,6 +11710,8 @@
       "model": "Epos 4314 OH Diamond",
       "reference": "4314.133.20.80.10",
       "product_code": "4314.133.20.80.10",
+      "dial": "White",
+      "bracelet": "White Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10797,6 +11735,8 @@
       "model": "Epos 4314 OH Diamond",
       "reference": "4314.133.20.83.13",
       "product_code": "4314.133.20.83.13",
+      "dial": "Rose",
+      "bracelet": "Pink Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10820,6 +11760,8 @@
       "model": "Epos 4314 OH Diamond",
       "reference": "4314.133.20.85.15",
       "product_code": "4314.133.20.85.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10843,6 +11785,8 @@
       "model": "Epos 4314 OH Diamond",
       "reference": "4314.133.20.86.16",
       "product_code": "4314.133.20.86.16",
+      "dial": "Blue",
+      "bracelet": "Blue Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10866,6 +11810,8 @@
       "model": "Epos 4314 OH Diamond",
       "reference": "4314.133.20.89.10",
       "product_code": "4314.133.20.89.10",
+      "dial": "White",
+      "bracelet": "White Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 32,
       "human_review": {
@@ -10889,6 +11835,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.15.15",
       "product_code": "4387.152.20.15.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -10912,6 +11860,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.15.30",
       "product_code": "4387.152.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -10935,6 +11885,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.16.15",
       "product_code": "4387.152.20.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -10958,6 +11910,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.16.30",
       "product_code": "4387.152.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -10981,6 +11935,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.18.15",
       "product_code": "4387.152.20.18.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11004,6 +11960,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.18.30",
       "product_code": "4387.152.20.18.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11027,6 +11985,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.20.15",
       "product_code": "4387.152.20.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11050,6 +12010,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.20.30",
       "product_code": "4387.152.20.20.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11073,6 +12035,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.28.15",
       "product_code": "4387.152.20.28.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11096,6 +12060,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.28.30",
       "product_code": "4387.152.20.28.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11119,6 +12085,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.48.15",
       "product_code": "4387.152.20.48.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11142,6 +12110,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.20.48.30",
       "product_code": "4387.152.20.48.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11165,6 +12135,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.15.15",
       "product_code": "4387.152.24.15.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11188,6 +12160,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.15.34",
       "product_code": "4387.152.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11211,6 +12185,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.16.15",
       "product_code": "4387.152.24.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11234,6 +12210,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.16.34",
       "product_code": "4387.152.24.16.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11257,6 +12235,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.18.15",
       "product_code": "4387.152.24.18.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11280,6 +12260,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.18.34",
       "product_code": "4387.152.24.18.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11303,6 +12285,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.20.15",
       "product_code": "4387.152.24.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11326,6 +12310,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.20.34",
       "product_code": "4387.152.24.20.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11349,6 +12335,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.28.15",
       "product_code": "4387.152.24.28.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11372,6 +12360,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.28.34",
       "product_code": "4387.152.24.28.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11395,6 +12385,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.48.15",
       "product_code": "4387.152.24.48.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11418,6 +12410,8 @@
       "model": "Epos 4387",
       "reference": "4387.152.24.48.34",
       "product_code": "4387.152.24.48.34",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 31.5,
       "human_review": {
@@ -11441,6 +12435,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.10.15",
       "product_code": "4390.152.20.10.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11464,6 +12460,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.10.30",
       "product_code": "4390.152.20.10.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11487,6 +12485,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.16.15",
       "product_code": "4390.152.20.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11510,6 +12510,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.16.30",
       "product_code": "4390.152.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11533,6 +12535,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.17.15",
       "product_code": "4390.152.20.17.15",
+      "dial": "Brown",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11556,6 +12560,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.17.17",
       "product_code": "4390.152.20.17.17",
+      "dial": "Brown",
+      "bracelet": "Brown Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11579,6 +12585,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.17.30",
       "product_code": "4390.152.20.17.30",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11602,6 +12610,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.20.15",
       "product_code": "4390.152.20.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11625,6 +12635,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.20.30",
       "product_code": "4390.152.20.20.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11648,6 +12660,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.25.15",
       "product_code": "4390.152.20.25.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11671,6 +12685,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.20.25.30",
       "product_code": "4390.152.20.25.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11694,6 +12710,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.20.86.15",
       "product_code": "4390.152.20.86.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11717,6 +12735,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.20.86.16",
       "product_code": "4390.152.20.86.16",
+      "dial": "Blue",
+      "bracelet": "Blue Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11740,6 +12760,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.20.86.30",
       "product_code": "4390.152.20.86.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11763,6 +12785,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.20.88.10",
       "product_code": "4390.152.20.88.10",
+      "dial": "Silver",
+      "bracelet": "White Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11786,6 +12810,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.20.88.15",
       "product_code": "4390.152.20.88.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11809,6 +12835,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.20.88.30",
       "product_code": "4390.152.20.88.30",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11832,6 +12860,8 @@
       "model": "Epos 4390 North Star Diamond",
       "reference": "4390.152.20.96.15",
       "product_code": "4390.152.20.96.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11855,6 +12885,8 @@
       "model": "Epos 4390 North Star Diamond",
       "reference": "4390.152.20.96.16",
       "product_code": "4390.152.20.96.16",
+      "dial": "Blue",
+      "bracelet": "Blue Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11878,6 +12910,8 @@
       "model": "Epos 4390 North Star Diamond",
       "reference": "4390.152.20.96.30",
       "product_code": "4390.152.20.96.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11901,6 +12935,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.10.15",
       "product_code": "4390.152.22.10.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11924,6 +12960,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.10.32",
       "product_code": "4390.152.22.10.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11947,6 +12985,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.16.15",
       "product_code": "4390.152.22.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11970,6 +13010,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.16.32",
       "product_code": "4390.152.22.16.32",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -11993,6 +13035,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.20.15",
       "product_code": "4390.152.22.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12016,6 +13060,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.20.32",
       "product_code": "4390.152.22.20.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12039,6 +13085,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.25.15",
       "product_code": "4390.152.22.25.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12062,6 +13110,8 @@
       "model": "Epos 4390",
       "reference": "4390.152.22.25.32",
       "product_code": "4390.152.22.25.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12085,6 +13135,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.22.86.15",
       "product_code": "4390.152.22.86.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12108,6 +13160,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.22.86.16",
       "product_code": "4390.152.22.86.16",
+      "dial": "Blue",
+      "bracelet": "Blue Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12131,6 +13185,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.22.86.32",
       "product_code": "4390.152.22.86.32",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12154,6 +13210,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.22.88.10",
       "product_code": "4390.152.22.88.10",
+      "dial": "Silver",
+      "bracelet": "White Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12177,6 +13235,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.22.88.15",
       "product_code": "4390.152.22.88.15",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12200,6 +13260,8 @@
       "model": "Epos 4390 Diamond",
       "reference": "4390.152.22.88.32",
       "product_code": "4390.152.22.88.32",
+      "dial": "Silver",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12223,6 +13285,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.155.20.20.15",
       "product_code": "4390.155.20.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12246,6 +13310,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.155.20.20.30",
       "product_code": "4390.155.20.20.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12269,6 +13335,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.155.20.25.15",
       "product_code": "4390.155.20.25.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12292,6 +13360,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.155.20.25.30",
       "product_code": "4390.155.20.25.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12315,6 +13385,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.156.22.20.15",
       "product_code": "4390.156.22.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12338,6 +13410,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.156.22.20.32",
       "product_code": "4390.156.22.20.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12361,6 +13435,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.156.22.25.15",
       "product_code": "4390.156.22.25.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12384,6 +13460,8 @@
       "model": "Epos 4390 SK",
       "reference": "4390.156.22.25.32",
       "product_code": "4390.156.22.25.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12407,6 +13485,8 @@
       "model": "Epos 4391",
       "reference": "4391.832.20.16.15",
       "product_code": "4391.832.20.16.15",
+      "dial": "Blue",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12430,6 +13510,8 @@
       "model": "Epos 4391",
       "reference": "4391.832.20.16.30",
       "product_code": "4391.832.20.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12453,6 +13535,8 @@
       "model": "Epos 4401",
       "reference": "4401.122.24.15.15",
       "product_code": "4401.122.24.15.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 29,
       "human_review": {
@@ -12476,6 +13560,8 @@
       "model": "Epos 4401",
       "reference": "4401.122.24.15.34",
       "product_code": "4401.122.24.15.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 29,
       "human_review": {
@@ -12499,6 +13585,8 @@
       "model": "Epos 4413 Diver",
       "reference": "4413.121.20.15.30",
       "product_code": "4413.121.20.15.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -12522,6 +13610,8 @@
       "model": "Epos 4413 Diver",
       "reference": "4413.121.96.16.30",
       "product_code": "4413.121.96.16.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -12545,6 +13635,8 @@
       "model": "Epos 4413 Diver",
       "reference": "4413.121.96.36.30",
       "product_code": "4413.121.96.36.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 30,
       "human_review": {
@@ -12568,6 +13660,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.22.20.25",
       "product_code": "4426.132.22.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12591,6 +13685,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.22.65.25",
       "product_code": "4426.132.22.65.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12614,6 +13710,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.22.68.25",
       "product_code": "4426.132.22.68.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12637,6 +13735,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.22.80.15",
       "product_code": "4426.132.22.80.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12660,6 +13760,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.22.85.15",
       "product_code": "4426.132.22.85.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12683,6 +13785,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.32.20.25",
       "product_code": "4426.132.32.20.25",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12706,6 +13810,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.32.65.25",
       "product_code": "4426.132.32.65.25",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12729,6 +13835,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.32.68.25",
       "product_code": "4426.132.32.68.25",
+      "dial": "Silver",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12752,6 +13860,8 @@
       "model": "Epos 4426",
       "reference": "4426.132.32.85.15",
       "product_code": "4426.132.32.85.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12775,6 +13885,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.20.20.15",
       "product_code": "4432.122.20.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12798,6 +13910,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.20.20.30",
       "product_code": "4432.122.20.20.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12821,6 +13935,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.20.25.15",
       "product_code": "4432.122.20.25.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12844,6 +13960,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.20.25.30",
       "product_code": "4432.122.20.25.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12867,6 +13985,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.24.20.15",
       "product_code": "4432.122.24.20.15",
+      "dial": "White",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12890,6 +14010,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.24.20.34",
       "product_code": "4432.122.24.20.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12913,6 +14035,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.24.25.15",
       "product_code": "4432.122.24.25.15",
+      "dial": "Black",
+      "bracelet": "Black Leather",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12936,6 +14060,8 @@
       "model": "Epos 4432",
       "reference": "4432.122.24.25.34",
       "product_code": "4432.122.24.25.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 29.5,
       "human_review": {
@@ -12959,6 +14085,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.20.83.36",
       "product_code": "8000.700.20.83.36",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -12982,6 +14110,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.20.86.36",
       "product_code": "8000.700.20.86.36",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13005,6 +14135,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.20.88.36",
       "product_code": "8000.700.20.88.36",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13028,6 +14160,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.20.95.36",
       "product_code": "8000.700.20.95.36",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13051,6 +14185,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.22.86.37",
       "product_code": "8000.700.22.86.37",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13074,6 +14210,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.22.88.37",
       "product_code": "8000.700.22.88.37",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13097,6 +14235,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.22.89.37",
       "product_code": "8000.700.22.89.37",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13120,6 +14260,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.22.95.37",
       "product_code": "8000.700.22.95.37",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13143,6 +14285,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.34.83.47",
       "product_code": "8000.700.34.83.47",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13166,6 +14310,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.34.87.47",
       "product_code": "8000.700.34.87.47",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13189,6 +14335,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.34.88.47",
       "product_code": "8000.700.34.88.47",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13212,6 +14360,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.34.89.47",
       "product_code": "8000.700.34.89.47",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13235,6 +14385,8 @@
       "model": "Epos 8000",
       "reference": "8000.700.34.95.47",
       "product_code": "8000.700.34.95.47",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 34,
       "human_review": {
@@ -13258,6 +14410,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.20.80.30",
       "product_code": "8002.702.20.80.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13281,6 +14435,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.20.83.30",
       "product_code": "8002.702.20.83.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13304,6 +14460,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.20.85.30",
       "product_code": "8002.702.20.85.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13327,6 +14485,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.20.86.30",
       "product_code": "8002.702.20.86.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13350,6 +14510,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.22.80.32",
       "product_code": "8002.702.22.80.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13373,6 +14535,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.22.85.32",
       "product_code": "8002.702.22.85.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13396,6 +14560,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.22.89.32",
       "product_code": "8002.702.22.89.32",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13419,6 +14585,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.24.80.34",
       "product_code": "8002.702.24.80.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13442,6 +14610,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.24.83.34",
       "product_code": "8002.702.24.83.34",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13465,6 +14635,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.24.85.34",
       "product_code": "8002.702.24.85.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13488,6 +14660,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.24.86.34",
       "product_code": "8002.702.24.86.34",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13511,6 +14685,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.24.87.34",
       "product_code": "8002.702.24.87.34",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13534,6 +14710,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.24.89.34",
       "product_code": "8002.702.24.89.34",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13557,6 +14735,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.34.80.44",
       "product_code": "8002.702.34.80.44",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13580,6 +14760,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.34.83.44",
       "product_code": "8002.702.34.83.44",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13603,6 +14785,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.34.85.44",
       "product_code": "8002.702.34.85.44",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13626,6 +14810,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.34.86.44",
       "product_code": "8002.702.34.86.44",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13649,6 +14835,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.34.87.44",
       "product_code": "8002.702.34.87.44",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13672,6 +14860,8 @@
       "model": "Epos 8002",
       "reference": "8002.702.34.89.44",
       "product_code": "8002.702.34.89.44",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "21.5 x 24.8",
       "human_review": {
@@ -13695,6 +14885,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.20.80.30",
       "product_code": "8003.700.20.80.30",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13718,6 +14910,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.20.83.30",
       "product_code": "8003.700.20.83.30",
+      "dial": "Green",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13741,6 +14935,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.20.85.30",
       "product_code": "8003.700.20.85.30",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13764,6 +14960,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.20.86.30",
       "product_code": "8003.700.20.86.30",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13787,6 +14985,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.22.80.32",
       "product_code": "8003.700.22.80.32",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13810,6 +15010,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.22.85.32",
       "product_code": "8003.700.22.85.32",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13833,6 +15035,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.22.86.32",
       "product_code": "8003.700.22.86.32",
+      "dial": "Blue",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13856,6 +15060,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.22.89.32",
       "product_code": "8003.700.22.89.32",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13879,6 +15085,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.24.80.34",
       "product_code": "8003.700.24.80.34",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13902,6 +15110,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.24.85.34",
       "product_code": "8003.700.24.85.34",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13925,6 +15135,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.24.87.34",
       "product_code": "8003.700.24.87.34",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13948,6 +15160,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.24.89.34",
       "product_code": "8003.700.24.89.34",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13971,6 +15185,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.34.80.44",
       "product_code": "8003.700.34.80.44",
+      "dial": "White",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -13994,6 +15210,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.34.85.44",
       "product_code": "8003.700.34.85.44",
+      "dial": "Black",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -14017,6 +15235,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.34.87.44",
       "product_code": "8003.700.34.87.44",
+      "dial": "Brown",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
@@ -14040,6 +15260,8 @@
       "model": "Epos 8003",
       "reference": "8003.700.34.89.44",
       "product_code": "8003.700.34.89.44",
+      "dial": "Burgundy",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": "32 x 32.4",
       "human_review": {
