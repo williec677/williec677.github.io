@@ -331,13 +331,13 @@ def main_flow(browser, origin, width, height, output):
     card = page.locator('#wanted-watches li').first
     expect(card).to_contain_text('126710BLNR')
     expect(card).to_contain_text('No target set')
-    card.get_by_role('button').click()
+    card.locator('button[data-wanted]').click()
     expect(page.get_by_label('Target price (USD, optional)')).to_have_value('')
     page.get_by_label('Target price (USD, optional)').fill('12345.67')
     page.get_by_role('button', name='Save watch').click()
     expect(card).to_contain_text('$12,345.67')
     capture(page, output, '10-wishlist')
-    card.get_by_role('button').click()
+    card.locator('button[data-wanted]').click()
     capture(page, output, '11-wishlist-edit')
     page.get_by_role('button', name='Cancel', exact=True).click()
 
@@ -692,7 +692,7 @@ def summary_and_targets(browser, origin):
         tab(page, 'Wishlist')
         card = page.locator('#wanted-watches li').first
         for amount in ['11799.99', '11800']:
-            card.get_by_role('button').click()
+            card.locator('button[data-wanted]').click()
             page.locator('#wanted-form input[name=target]').fill(amount)
             page.get_by_role('button', name='Save watch').click()
             expect(page.locator('#wanted-dialog')).to_be_hidden()
@@ -905,6 +905,137 @@ def wrist_restore(browser, origin, backup):
         assert page.evaluate("() => JSON.parse(localStorage.getItem('mrtictoctalk:vault-extras:v1')).wear") == saved
         assert not errors, errors
 
+def milestones_and_compare(chromium, origin, width, height):
+    if width >= 1280:
+        profile = TemporaryDirectory(dir=StaticBuild.workspace, ignore_cleanup_errors=True)
+        context = chromium.launch_persistent_context(profile.name, executable_path=shutil.which('chromium'),
+                                                     viewport={'width': width, 'height': height}, accept_downloads=True)
+        context.on('close', lambda _: profile.cleanup())
+    else:
+        context = mobile(chromium, width, height, origin)
+    with context:
+        page = context.new_page()
+        page.set_default_timeout(10000)
+        errors, loaded = [], []
+        page.on('console', lambda item: errors.append(item.text) if item.type == 'error' else None)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('request', lambda request: loaded.append(urlsplit(request.url).path))
+        goto_app(page, origin)
+        expect(page.locator('#onboarding')).to_be_visible()
+        page.wait_for_timeout(800)
+        for lazy in ['/app/milestones.js', '/app/compare.js', '/app/backup.js', '/app/discovery.js',
+                     '/app/wishlist-view.js', '/assets/vendor/minisearch-7.2.0.mjs']:
+            assert lazy not in loaded, (lazy, loaded)
+        expect(page.locator('#milestones')).to_be_hidden()
+        page.locator('#onboarding-skip').click()
+
+        def badge(name):
+            return page.locator('#milestones .milestone[data-badge="' + name + '"]')
+
+        def owned(reference):
+            tab(page, 'Add')
+            quick_result(page, reference).locator('.quick-add').click()
+            expect(quick_result(page, reference).locator('.quick-add')).to_have_text('✓')
+
+        owned('124060')
+        tab(page, 'Home')
+        expect(page.locator('#milestones')).to_be_visible()
+        expect(badge('multi-brand').locator('.milestone-progress')).to_have_text('1 of 3 brands')
+        expect(page.locator('#milestones')).to_be_visible()
+        assert '/app/milestones.js' in loaded
+        expect(badge('first-watch')).to_have_attribute('data-unlocked', 'true')
+        expect(badge('rotation')).to_have_attribute('data-unlocked', 'false')
+        expect(badge('rotation').locator('.milestone-progress')).to_have_text('1 of 3 watches')
+        expect(badge('backed-up')).to_have_attribute('data-unlocked', 'false')
+        owned('310.30.42.50.01.002')
+        owned(REF)
+        tab(page, 'Home')
+        expect(badge('rotation')).to_have_attribute('data-unlocked', 'true')
+        expect(badge('multi-brand')).to_have_attribute('data-unlocked', 'true')
+        expect(badge('wrist-regular')).to_have_attribute('data-unlocked', 'false')
+        expect(badge('five-box').locator('.milestone-progress')).to_have_text('3 of 5 watches')
+        check_layout(page, width, height) if width < 1280 else None
+
+        ids = page.evaluate("""() => { for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i);
+          try { const data = JSON.parse(localStorage.getItem(key)); if (Array.isArray(data.watches)) return data.watches.map(w => w.id); } catch {} } return []; }""")
+        assert len(ids) == 3, ids
+        today = datetime.date.today()
+        wear = {(today - datetime.timedelta(days=ago)).isoformat(): [ids[0]] for ago in (1, 3, 6)}
+        page.evaluate("""wear => localStorage.setItem('mrtictoctalk:vault-extras:v1', JSON.stringify(
+            {format: 'mrtictoctalk.vault-extras', version: 1, wear, serials: {}}))""", wear)
+        page.reload()
+        expect(badge('wrist-regular')).to_have_attribute('data-unlocked', 'true')
+
+        # Wishlist target unlocks Wishlist Hunter, and Wishlist Compare opens pre-loaded.
+        tab(page, 'Add')
+        page.locator('[data-save="wishlist"]').click()
+        quick_result(page, '126610LN').locator('.quick-add').click()
+        tab(page, 'Wishlist')
+        card = page.locator('#wanted-watches li').first
+        expect(card.locator('.card-compare')).to_have_text('Compare')
+        tab(page, 'Home')
+        expect(badge('wishlist-hunter')).to_have_attribute('data-unlocked', 'false')
+        tab(page, 'Wishlist')
+        card.locator('button[data-wanted]').click()
+        page.locator('#wanted-form input[name=target]').fill('9000')
+        page.get_by_role('button', name='Save watch').click()
+        expect(page.locator('#wanted-dialog')).to_be_hidden()
+        tab(page, 'Home')
+        expect(badge('wishlist-hunter')).to_have_attribute('data-unlocked', 'true')
+
+        tab(page, 'Wishlist')
+        page.locator('#wanted-watches li').first.locator('.card-compare').click()
+        dialog = page.locator('#comparison')
+        expect(dialog).to_be_visible()
+        assert '/app/compare.js' in loaded
+        expect(dialog.locator('.compare-row').nth(1)).to_contain_text('126610LN')
+        expect(dialog.locator('.compare-row').first.locator('span')).to_have_count(1)
+        expect(dialog).to_contain_text('Wishlist target')
+        expect(dialog).to_contain_text('$9,000')
+        page.locator('#compare-query').fill('124060')
+        dialog.locator('#compare-results button').first.click()
+        expect(dialog.locator('.compare-row').first.locator('span')).to_have_count(2)
+        expect(dialog.locator('.compare-row').nth(1)).to_contain_text('124060')
+        assert dialog.evaluate('el => el.scrollWidth <= el.clientWidth')
+        page.locator('#close-compare').click()
+        expect(dialog).to_be_hidden()
+
+        tab(page, 'Collection')
+        owned_card = page.locator('#watches li').filter(has_text='124060')
+        owned_card.locator('.card-compare').click()
+        expect(dialog).to_be_visible()
+        expect(dialog.locator('.compare-row').nth(1)).to_contain_text('124060')
+        expect(dialog.locator('.compare-row').first.locator('span')).to_have_count(1)
+        expect(page.locator('#compare-pick')).to_be_visible()
+        page.locator('#compare-query').fill('126710BLNR')
+        dialog.locator('#compare-results button').first.click()
+        expect(dialog.locator('.compare-row').first.locator('span')).to_have_count(2)
+        expect(dialog.locator('.compare-row').nth(1)).to_contain_text('126710BLNR')
+        expect(dialog).to_contain_text('Verified price')
+        page.locator('#close-compare').click()
+        expect(dialog).to_be_hidden()
+
+        # Detail view Compare shortcut.
+        page.locator('#watches li').filter(has_text=REF).locator('.tile-main').click()
+        page.locator('#view-content .card-compare').click()
+        expect(dialog).to_be_visible()
+        expect(dialog.locator('.compare-row').nth(1)).to_contain_text(REF)
+        page.locator('#close-compare').click()
+
+        # Backup export unlocks Vault Backed Up; lazy Backup, Discovery and Wishlist modules still work.
+        tab(page, 'More')
+        save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+        assert '/app/backup.js' in loaded
+        tab(page, 'Home')
+        expect(badge('backed-up')).to_have_attribute('data-unlocked', 'true')
+        tab(page, 'Add')
+        page.locator('[data-save="collection"]').click()
+        page.locator('#query').fill('')
+        expect(page.locator('#brand-tiles .brand-tile').first).to_be_visible()
+        assert '/app/discovery.js' in loaded and '/app/wishlist-view.js' in loaded
+        assert not errors, errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
@@ -932,6 +1063,9 @@ def main():
             wrist_and_brands(browser, origin, 390, 844, exported)
             wrist_and_brands(browser, origin, 1280, 800, exported)
             wrist_restore(browser, origin, exported[0])
+            milestones_and_compare(browser, origin, 390, 844)
+            milestones_and_compare(browser, origin, 1280, 800)
+            print('Collector Badges, card Compare shortcuts and lazy modules on 390px and 1280px passed', flush=True)
             print('Wrist Check, wear sorting, brand progress and wear backup on 390px and 1280px passed', flush=True)
             add_destination_history(browser, origin)
             edit_history(browser, origin)

@@ -1,4 +1,16 @@
-import { button, make } from '../watch-search/collection-actions.js';
+// Local helpers keep the cold startup free of the catalogue lookup and search modules.
+const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+function button(label, action, className) {
+  const control = make('button', label, className);
+  control.type = 'button';
+  control.addEventListener('click', action);
+  return control;
+}
 
 import { PREFS, readLocal, savePreference } from './portfolio.mjs';
 

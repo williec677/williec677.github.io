@@ -123,14 +123,14 @@ test('Wrist Check days survive JSON backup export, merge and replace', async () 
   assert.deepEqual(wrist.wearDates(other.extras.load(), sd, '2026-12-21'), ['2026-12-21', '2026-12-19', '2026-12-15']);
 });
 
-test('the service worker precaches the Wrist Check module at version 20', () => {
+test('the service worker precaches the Wrist Check module at version 21', () => {
   const fs = require('node:fs');
   const source = fs.readFileSync(path.join(__dirname, '../../app/sw.js'), 'utf8');
-  assert.match(source, /const VERSION = 20;/);
+  assert.match(source, /const VERSION = 21;/);
   assert.match(source, /'\/app\/wrist\.js'/);
 });
 
-test('service worker v20 precaches wrist.js and deletes the v19 shell and photo caches', async () => {
+test('service worker v21 precaches wrist.js and deletes the v20 shell and photo caches', async () => {
   const fs = require('node:fs');
   const vm = require('node:vm');
   const source = fs.readFileSync(path.join(__dirname, '../../app/sw.js'), 'utf8');
@@ -139,7 +139,7 @@ test('service worker v20 precaches wrist.js and deletes the v19 shell and photo 
   const handlers = new Map(), cached = [], removed = [], opened = [];
   const self = {location: {origin: 'https://mrtictoctalk.com'}, clients: {claim: async () => {}}, skipWaiting: async () => {},
     addEventListener: (name, fn) => handlers.set(name, fn)};
-  const keys = [prefix + 'shell-19', prefix + 'photos-19', prefix + 'shell-20', prefix + 'photos-20', 'unrelated'];
+  const keys = [prefix + 'shell-20', prefix + 'photos-20', prefix + 'shell-21', prefix + 'photos-21', 'unrelated'];
   vm.runInNewContext(source, {self, URL, Request, Response,
     caches: {open: async key => { opened.push(key); return {addAll: async requests => { for (const request of requests) cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); }, put: async () => {}}; },
       keys: async () => keys, delete: async key => { removed.push(key); return true; },
@@ -147,8 +147,8 @@ test('service worker v20 precaches wrist.js and deletes the v19 shell and photo 
     fetch: async request => { cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); return new Response(index); }});
   const run = name => new Promise((resolve, reject) => handlers.get(name)({waitUntil: task => task.then(resolve, reject)}));
   await run('install');
-  assert.ok(opened.includes(prefix + 'shell-20'), opened.join(','));
+  assert.ok(opened.includes(prefix + 'shell-21'), opened.join(','));
   assert.ok(cached.includes('/app/wrist.js'), 'wrist.js is precached');
   await run('activate');
-  assert.deepEqual(removed.sort(), [prefix + 'photos-19', prefix + 'shell-19']);
+  assert.deepEqual(removed.sort(), [prefix + 'photos-20', prefix + 'shell-20']);
 });

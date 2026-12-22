@@ -1,15 +1,42 @@
-import { caption, completion, meter, setupFilters } from './discovery.js';
 import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
-import { button, itemOf, make } from '../watch-search/collection-actions.js';
-import { clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } from '../watch-search/photos.js';
-import { referenceKey } from '../watch-search/lookup.js';
 import { collectionValue, formatValue } from './values.mjs';
-import { priceIndex, pricePanel } from './prices.mjs';
 import { setupInstall, setupWorker } from './install.js';
-import { setupWishlist } from './wishlist-view.js';
 import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
   signedValue, snapshot } from './portfolio.mjs';
+
+// Catalogue, photo, discovery, price and Wishlist view modules load on demand (see loadCatalogueTools),
+// so an empty first visit does not download the lookup and search library before the first screen.
+const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+function button(label, action, className) {
+  const control = make('button', label, className);
+  control.type = 'button';
+  control.addEventListener('click', action);
+  return control;
+}
+const caption = value => String(value ?? '').replace(/\s*[-–—]+\s*/g, ' · ');
+const referenceKey = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+let completion, meter, setupFilters, itemOf, clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto,
+  priceIndex, pricePanel;
+let toolsRequest;
+function loadCatalogueTools() {
+  toolsRequest ??= Promise.all([
+    import('./discovery.js'), import('../watch-search/collection-actions.js'),
+    import('../watch-search/photos.js'), import('./prices.mjs')
+  ]).then(([discovery, actions, photos, pricesModule]) => {
+    ({ completion, meter, setupFilters } = discovery);
+    ({ itemOf } = actions);
+    ({ clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } = photos);
+    ({ priceIndex, pricePanel } = pricesModule);
+  }).catch(error => { toolsRequest = undefined; throw error; });
+  return toolsRequest;
+}
+const toolsReady = () => Boolean(watchPhoto);
 
 const byId = id => document.getElementById(id);
 const db = openCollection();
@@ -71,9 +98,33 @@ function message(node, text = '') {
 }
 
 const status = (text = '') => { byId('status').textContent = text; };
-const wishlist = setupWishlist({ priceFor: watch => prices?.forRecord(exactRecord(watch, catalogue)),
-  status, showDialog, closeDialog, requestClose,
-  photoOf: watch => photoOf(watch, { owner: false }), shoppingLink, startSearch: () => startAdd('wishlist') });
+let wishlistView, wishlistViewRequest;
+function loadWishlistView() {
+  wishlistViewRequest ??= loadCatalogueTools().then(() => import('./wishlist-view.js')).then(({ setupWishlist }) => {
+    wishlistView = setupWishlist({ priceFor: watch => prices?.forRecord(exactRecord(watch, catalogue)),
+      status, showDialog, closeDialog, requestClose,
+      photoOf: watch => photoOf(watch, { owner: false }), shoppingLink, startSearch: () => startAdd('wishlist'),
+      compare: watch => openCardCompare(watch) });
+    return wishlistView;
+  }).catch(error => { wishlistViewRequest = undefined; throw error; });
+  return wishlistViewRequest;
+}
+const wishlistUnavailable = () => status('The Wishlist could not be loaded. Try again.');
+const wishlist = {
+  reload: () => { if (wishlistView) wishlistView.reload(); },
+  load: () => loadWishlistView().then(view => view.reload()).catch(wishlistUnavailable),
+  open: watch => loadWishlistView().then(view => view.open(watch)).catch(wishlistUnavailable),
+  remove: async watch => (await loadWishlistView()).remove(watch),
+  quickAdd: async item => (await loadWishlistView()).quickAdd(item),
+  editing: () => wishlistView?.editing() ?? false
+};
+function savedWishlist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mrtictoctalk:app-wishlist:v1') ?? '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch { return [{}]; }
+}
+const hasWishlist = () => savedWishlist().length > 0;
 let backup, loadingBackup;
 async function loadBackup() {
   if (backup || loadingBackup) return;
@@ -82,7 +133,7 @@ async function loadBackup() {
     const { setupBackup } = await import('./backup.js');
     backup = setupBackup({
       db, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
-      reloadWishlist: () => { wishlist.reload(); warmCollection(); }
+      reloadWishlist: () => { wishlist.load(); warmCollection(); }
     });
     byId('backup-feedback').textContent = '';
     refreshBackupControls();
@@ -161,6 +212,16 @@ for (const dialog of document.querySelectorAll('dialog')) {
 function showTab(next, { focus = true, focusSearch = true } = {}) {
   tab = next;
   if (next === 'more') loadBackup();
+  if (next === 'wishlist') {
+    if (!wishlistView && !savedWishlist().length) {
+      byId('add-wanted').hidden = byId('manual-wanted').hidden = false;
+      byId('empty-wishlist').hidden = false;
+    }
+    wishlist.load();
+  }
+  if ((next === 'wishlist' || next === 'collection') && !toolsReady()) {
+    loadCatalogueTools().then(() => { reloadCollection(); if (next === 'wishlist') wishlist.load(); }).catch(() => {});
+  }
   view = history.state?.vaultView;
   if (next === 'add') setAddDestination(history.state?.vaultAddDestination ?? 'collection');
   for (const name of tabs) {
@@ -355,6 +416,11 @@ function ownedCard({ watch, cents, label }, { selectable = false } = {}) {
     control.addEventListener('contextmenu', event => event.preventDefault());
   }
   li.append(control);
+  if (!selectable || !selecting) {
+    const shortcut = button('Compare', () => openCardCompare(watch), 'secondary card-compare');
+    shortcut.setAttribute('aria-label', 'Compare ' + watchName(watch) + (watch.reference ? ' ' + watch.reference : ''));
+    li.append(shortcut);
+  }
   wrist?.decorateCard(li, watch);
   return li;
 }
@@ -404,6 +470,24 @@ function selectedVariants() {
 }
 
 byId('close-compare').addEventListener('click', requestClose);
+let cardCompareRequest;
+function openCardCompare(watch) {
+  cardCompareRequest ??= import('./compare.js').then(({ setupCardCompare }) => {
+    const load = () => preloadCatalogue();
+    load.catalogue = () => catalogue;
+    return setupCardCompare({
+      loadCatalogue: load, recordFor: item => exactRecord(item, catalogue) ?? (item.catalogue_id ? null : null),
+      nameOf: watchName, caption, specsOf: specificationFields,
+      itemName: record => watchName(itemOf(record, photoData)),
+      priceText: record => {
+        const price = prices?.forRecord(record)?.value;
+        return price?.cents > 0 ? formatValue(price.cents) + ' · ' + price.label : 'No verified price for this variant yet';
+      },
+      formatValue, showDialog, status
+    });
+  }).catch(error => { cardCompareRequest = undefined; status('Compare could not be loaded. Try again.'); throw error; });
+  cardCompareRequest.then(open => open(watch)).catch(() => {});
+}
 byId('compare').addEventListener('click', () => {
   const records = selectedVariants();
   if (!records.length) return;
@@ -523,6 +607,36 @@ function renderHome(entries, totals) {
   byId('value-chart').parentElement.hidden = byId('ranges').hidden = points.length < 2;
   refreshChart();
   renderOnboarding();
+  refreshMilestones();
+}
+
+new MutationObserver(() => refreshMilestones()).observe(byId('wanted-watches'), { childList: true });
+let milestonesModule, milestonesRequest;
+function readWear() {
+  try { return JSON.parse(localStorage.getItem('mrtictoctalk:vault-extras:v1') ?? '{}')?.wear ?? {}; }
+  catch { return {}; }
+}
+function refreshMilestones() {
+  const root = byId('milestones');
+  if (!state || state.error) { root.hidden = true; return; }
+  const wishlistItems = savedWishlist();
+  if (!state.watches.length && !wishlistItems.length) { root.hidden = true; return; }
+  milestonesRequest ??= import('./milestones.js').then(module => (milestonesModule = module))
+    .catch(error => { milestonesRequest = undefined; throw error; });
+  milestonesRequest.then(module => {
+    if (state.error) { root.hidden = true; return; }
+    const watches = state.watches;
+    const wishes = savedWishlist();
+    if (!watches.length && !wishes.length) { root.hidden = true; return; }
+    const matchedBrands = catalogue ? watches.map(watch => exactRecord(watch, catalogue)?.maker).filter(Boolean)
+      : watches.filter(watch => watch.catalogue_id && watch.matched_by !== 'none').map(watch => watch.brand);
+    module.renderMilestones(root, module.collectorBadges({
+      watches, matchedBrands, wishlist: wishes,
+      wristDays: module.wristDayCount(readWear(), watches.map(watch => watch.id)),
+      backedUp: Boolean(state.backed_up_on)
+    }));
+    root.hidden = false;
+  }).catch(() => { root.hidden = true; });
 }
 
 function renderCollection(entries = ownedEntries()) {
@@ -609,13 +723,24 @@ function warmCollection() {
 }
 
 function reloadCollection() {
+  if (!toolsReady()) {
+    try { state = db.load(); } catch (error) { state = { error: error.message, watches: [] }; }
+    if (!state.watches.length) render();
+    if (state.watches.length || state.error || hasWishlist() || tab === 'add' || tab === 'wishlist') {
+      loadCatalogueTools().then(() => {
+        if (hasWishlist() || tab === 'wishlist') wishlist.load();
+        reloadCollection();
+      }).catch(() => status('Some vault tools could not be loaded. Reload to try again.'));
+    } else if (hasWishlist() || tab === 'wishlist') wishlist.load();
+    return;
+  }
   try { state = db.load(); }
   catch (error) { state = { error: error.message, watches: [] }; }
   render();
   const note = collectionNotice({ ...state, conflicts: [] });
   if (note) status(note);
   refreshOwnershipNotice(state.conflicts);
-  if (state.watches.length || byId('wanted-watches').childElementCount || tab === 'add') {
+  if (state.watches.length || byId('wanted-watches').childElementCount || hasWishlist() || tab === 'add') {
     if (window.requestIdleCallback) window.requestIdleCallback(warmCollection, { timeout: 500 });
     else window.setTimeout(warmCollection, 0);
   }
@@ -838,14 +963,14 @@ function showBrandProgress() {
 }
 
 function preloadCatalogue() {
-  catalogueRequest ??= Promise.all([
+  catalogueRequest ??= loadCatalogueTools().then(() => Promise.all([
     import('../watch-search/search-box.js').then(module => module.searchCatalogue()),
     loadPhotos().catch(() => undefined),
     fetch('./observations.json', { credentials: 'omit' }).then(response => {
       if (!response.ok) throw Error('Prices unavailable');
       return response.json();
     }).catch(() => [])
-  ]).then(([data, images, observations]) => {
+  ])).then(([data, images, observations]) => {
     catalogue = data;
     photoData = images;
     prices = priceIndex(data.records, observations);
@@ -1089,6 +1214,11 @@ query.addEventListener('keydown', event => {
 });
 byId('more-results').addEventListener('click', () => appendResults()?.focus());
 byId('manual').addEventListener('click', () => destination === 'wishlist' ? wishlist.open() : openAdd());
+// A tap that lands before the Wishlist view has loaded opens the same action once it is ready.
+byId('manual-wanted').addEventListener('click', () => { if (!wishlistView) wishlist.open(); });
+byId('add-wanted').addEventListener('click', () => {
+  if (!wishlistView) loadWishlistView().then(() => startAdd('wishlist')).catch(wishlistUnavailable);
+});
 
 function openAdd() {
   duplicateRevision = undefined;
@@ -1183,7 +1313,7 @@ window.addEventListener('storage', event => { if (ownsKey(event.key)) reloadColl
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     reloadCollection();
-    wishlist.reload();
+    if (wishlistView || hasWishlist()) wishlist.load();
     if (state.watches.length) latestPhotos().catch(() => {});
   }
 });
@@ -1512,7 +1642,9 @@ function renderDetail(root, { watch, cents, label }) {
     Condition: watch.condition, 'Box and papers': watch.box_papers, Notes: watch.notes
   });
   info.append(make('h2', 'Ownership'), ownership);
-  root.replaceChildren(photo, controls, overview, market, values, info, details);
+  const shortcut = button('Compare', () => openCardCompare(watch), 'secondary card-compare');
+  shortcut.setAttribute('aria-label', 'Compare ' + watchName(watch) + (watch.reference ? ' ' + watch.reference : ''));
+  root.replaceChildren(photo, controls, overview, market, values, info, shortcut, details);
 }
 
 async function updatePhoto(watch, file) {

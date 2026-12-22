@@ -8,7 +8,7 @@ import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-export function setupWishlist({ priceFor, status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch }) {
+export function setupWishlist({ priceFor, status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch, compare }) {
   const store = openWishlist();
   const list = byId('wanted-watches');
   const add = byId('add-wanted');
@@ -46,6 +46,11 @@ export function setupWishlist({ priceFor, status, showDialog, closeDialog, reque
         }
       }
       row.append(edit, shoppingLink(watch));
+      if (compare) {
+        const shortcut = button('Compare', () => compare(watch), 'secondary card-compare');
+        shortcut.setAttribute('aria-label', 'Compare ' + nameOf(watch) + (watch.reference ? ' ' + watch.reference : ''));
+        row.append(shortcut);
+      }
       return row;
     }));
     if (focused) focusWatch(focused);
