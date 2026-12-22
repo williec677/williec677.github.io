@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m126900-0001",
+    "product_code": "M126900-0001",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Smooth",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/air-king/m126900-0001",
+    "price_usd": 8150,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "126900",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 40
+  }
+]

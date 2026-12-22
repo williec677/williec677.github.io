@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m124273-0001",
+    "product_code": "M124273-0001",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Black",
+    "bezel": "Smooth",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/explorer/m124273-0001",
+    "price_usd": 14600,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "124273",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 36
+  }
+]

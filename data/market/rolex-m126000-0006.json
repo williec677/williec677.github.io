@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m126000-0006",
+    "product_code": "M126000-0006",
+    "metal": "Oystersteel",
+    "dial": "Turquoise blue",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m126000-0006",
+    "price_usd": 6750,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "126000",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 36
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "rolex-m52506-0003",
+    "product_code": "M52506-0003",
+    "metal": "Platinum",
+    "dial": "Ice blue, rice-grain motif",
+    "bezel": "Domed and fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/1908/m52506-0003",
+    "price_usd": 33600,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Rolex",
+    "reference": "52506",
+    "bracelet": "Leather strap, matt black alligator leather",
+    "case_size_mm": 39
+  }
+]
