@@ -4,7 +4,7 @@
   <li class="directory-row" id="{{ watch[0] | escape }}" data-watch-model="{{ watch[1] | escape }}" data-watch-reference="{{ watch[4] | escape }}"><img src="{{ watch[6] | escape }}" width="64" height="64" loading="lazy" alt="{{ watch[7] | escape }}">
     <div class="watch-browse-links">
       <a href="{{ family_url }}{{ watch[5] }}/">{{ watch[4] | escape }}</a>
-      {%- unless watch[8] == empty -%}<p>{{ watch[8] | escape }}</p>{%- endunless -%}
+      {%- unless watch[8] == empty -%}<p>{{ watch[8] | replace: ' - ', ' / ' | escape }}</p>{%- endunless -%}
       {%- include watch-source.html -%}
     </div>
   </li>

@@ -52,6 +52,7 @@ const picture = (photo, size = 64, decorativeName = false) => '<img src="' + e(s
   '" width="' + size + '" height="' + size + '" loading="lazy" alt="' + e(photo.alt) + '"' +
   (decorativeName ? ' aria-hidden="true"' : '') + '>';
 const wording = value => display(value).replace(/ (?:-|–|—) /g, ' ').replace(/[–—]/g, ' ');
+const material = value => display(value).replace(/\s+(?:-|–|—)\s+|[–—]/g, " / ");
 const hero = photo => '<figure class="directory-photo">' + picture(photo, 192) + '</figure>';
 
 const tile = (href, title, count, photo) => '<a class="watch-tile" href="' + e(href) + '">' + (photo ? picture(photo, 64, true) : '') + e(wording(title)) +
@@ -115,7 +116,7 @@ function identity(record) {
 
 function referenceSpec(record, summary) {
   const size = record.case_size_mm && record.case_size_mm + ' mm';
-  const facts = [record.model, record.dial, record.bezel, record.bracelet, size, record.metal];
+  const facts = [record.model, record.dial, record.bezel, record.bracelet, size, material(record.metal)];
   const item = [...identity(record), record.product_code, facts.map(value => value ? wording(value) : '')];
   // Only priced variants need the original identity fields for saving from the directory.
   if (summary) {
@@ -126,7 +127,7 @@ function referenceSpec(record, summary) {
 }
 
 function rowData(record, photo) {
-  const details = [record.dial, record.case_size_mm && record.case_size_mm + ' mm', record.metal]
+  const details = [record.dial, record.case_size_mm && record.case_size_mm + ' mm', material(record.metal)]
     .filter(Boolean).map(wording).join(' · ');
   return [...identity(record), record.reference, slug(record.reference), photo.thumb, photo.alt, details];
 }
