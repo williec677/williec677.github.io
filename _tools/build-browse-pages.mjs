@@ -358,3 +358,5 @@ if (process.argv[1] && resolve(process.argv[1]) === current) {
   if (process.argv[2] === '--check-built') measure(await readPages(resolve(process.argv[3], 'watches')), { report: true, source: false });
   else await build(process.argv[2] ? resolve(process.argv[2]) : output);
 }
+
+// Wave 12A: watch photos may also arrive from lazy per-brand shards under watch-search/data/photos/.
