@@ -639,6 +639,26 @@ function refreshMilestones() {
   }).catch(() => { root.hidden = true; });
 }
 
+// Collection Snapshot loads only when the collector owns a watch, never on an empty first visit.
+let insightsModule, insightsRequest;
+function refreshInsights() {
+  const owned = state && !state.error ? state.watches : [];
+  if (!owned.length) {
+    insightsModule?.renderInsights([document.getElementById('insights'), document.getElementById('collection-insights')], []);
+    return;
+  }
+  insightsRequest ??= import('./insights.js').then(module => (insightsModule = module))
+    .catch(error => { insightsRequest = undefined; throw error; });
+  insightsRequest.then(module => {
+    const watches = state.error ? [] : state.watches;
+    module.renderInsights([
+      watches.length ? module.insightsRoot('insights', byId('milestones')) : document.getElementById('insights'),
+      watches.length ? module.insightsRoot('collection-insights', byId('collection').querySelector('.collection-controls'), 'afterend')
+        : document.getElementById('collection-insights')
+    ], watches, { catalogue, prices });
+  }).catch(() => {});
+}
+
 function renderCollection(entries = ownedEntries()) {
   const { binders } = binderData();
   const chips = byId('binder-chips');
@@ -705,6 +725,7 @@ function render() {
   renderHome(entries, totals);
   refreshAddButtons();
   renderCollection(entries);
+  refreshInsights();
   if (view && !photoBusy) renderView();
   if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
   byId('backup-reminder').hidden = !needsBackup(state);

@@ -66,9 +66,9 @@ test('the empty cold startup does not statically import catalogue, photo, discov
   assert.match(app, /import\('\.\/compare\.js'\)/);
 });
 
-test('service worker v21 precaches milestones and compare and removes v20 caches', async () => {
+test('service worker v22 precaches milestones and compare and removes v20 caches', async () => {
   const source = fs.readFileSync(path.join(root, 'app/sw.js'), 'utf8');
-  assert.match(source, /const VERSION = 21;/);
+  assert.match(source, /const VERSION = 22;/);
   const index = fs.readFileSync(path.join(root, 'watch-search/data/index.json'), 'utf8');
   const prefix = 'mrtictoctalk-vault-app-';
   const handlers = new Map(), cached = [], removed = [];
@@ -86,5 +86,5 @@ test('service worker v21 precaches milestones and compare and removes v20 caches
     assert.ok(cached.includes(file), file);
   }
   await run('activate');
-  assert.deepEqual(removed.sort(), [prefix + 'photos-20', prefix + 'shell-20']);
+  assert.deepEqual(removed.sort(), [prefix + 'photos-20', prefix + 'photos-21', prefix + 'shell-20', prefix + 'shell-21']);
 });
