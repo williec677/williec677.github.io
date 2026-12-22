@@ -1,7 +1,12 @@
-import { display, normalize, referenceKey, stylesOf } from './lookup.js';
+import { display, normalize, referenceKey, slug, stylesOf } from './lookup.js';
 
 const imagePath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
+// Official brand photos may also be served from the dedicated media repository, pinned to one commit or tag on jsDelivr.
+const cdnPath = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@[a-z0-9._-]+\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
+const imageUrl = path => typeof path === 'string' && !path.includes('..') && (imagePath.test(path) || cdnPath.test(path));
 const photoId = /^[a-z0-9-]+$/;
+const brandSlug = /^[a-z0-9-]+$/;
+const shardFile = /^[a-z0-9-]+\.json$/;
 export const photoIdentityFields = ['maker', 'collection', 'model', 'reference', 'product_code', 'metal', 'dial', 'bezel', 'bracelet'];
 const kinds = ['own', 'open_license', 'brand_cleared', 'brand_uncleared', 'illustration'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
@@ -11,15 +16,13 @@ const present = value => value != null && (typeof value !== 'string' || value.tr
 const models = '/assets/img/models/';
 let photoRequest;
 
-export function validPhotos(data) {
-  if (data?.format !== 'mrtictoctalk.watch-photos' || data.version !== 2 || !object(data.photos) ||
-      'matches' in data || 'brands' in data || !Array.isArray(data.takedown) || !data.takedown.every(nonempty)) return false;
+function validEntries(photos) {
   const codes = new Set(), files = new Set();
-  for (const [id, photo] of Object.entries(data.photos)) {
+  for (const [id, photo] of Object.entries(photos)) {
     if (!photoId.test(id) || !object(photo) || !object(photo.watch) ||
         Object.keys(photo.watch).length !== photoIdentityFields.length ||
         !photoIdentityFields.every(field => nonempty(photo.watch[field])) ||
-        ![photo.file, photo.thumb].every(path => typeof path === 'string' && imagePath.test(path) && !files.has(path)) ||
+        ![photo.file, photo.thumb].every(path => imageUrl(path) && !files.has(path)) ||
         ![photo.width, photo.height].every(n => Number.isInteger(n) && n > 0 && n <= 3000) ||
         !['alt', 'credit', 'author', 'license', 'license_url', 'source_url'].every(key => nonempty(photo[key])) ||
         !kinds.includes(photo.kind) || !['ok', 'hold'].includes(photo.status) ||
@@ -32,6 +35,85 @@ export function validPhotos(data) {
     files.add(photo.thumb);
   }
   return true;
+}
+
+// Optional per-brand shards: { "grand-seiko": "grand-seiko.json" }. Omitted shards keep the plain v2 manifest valid.
+function validShardMap(shards) {
+  return shards === undefined || object(shards) &&
+    Object.entries(shards).every(([brand, file]) => brandSlug.test(brand) && typeof file === 'string' && shardFile.test(file));
+}
+
+export function validPhotos(data) {
+  return data?.format === 'mrtictoctalk.watch-photos' && data.version === 2 && object(data.photos) &&
+    !('matches' in data) && !('brands' in data) && Array.isArray(data.takedown) && data.takedown.every(nonempty) &&
+    validShardMap(data.shards) && validEntries(data.photos);
+}
+
+export function validPhotoShard(data, brand) {
+  return typeof brand === 'string' && brandSlug.test(brand) && data?.format === 'mrtictoctalk.watch-photos-shard' &&
+    data.version === 1 && data.brand === brand && object(data.photos) &&
+    !('matches' in data) && !('brands' in data) && validEntries(data.photos) &&
+    Object.values(data.photos).every(photo => slug(photo.watch.maker) === brand);
+}
+
+export function photoBrandSlug(brandOrMaker) {
+  const value = slug(brandOrMaker);
+  return brandSlug.test(value) ? value : '';
+}
+
+const shardRequests = new Map();
+const mergedShards = new WeakMap();
+
+// Adds one validated shard to the root manifest in place. Root entries always win, and the root takedown list is kept,
+// so a takedown by watch id or maker name also blocks shard photos.
+function mergeShard(data, shard) {
+  const codes = new Set(Object.values(data.photos).map(photo => label(photo.watch.product_code)));
+  const files = new Set(Object.values(data.photos).flatMap(photo => [photo.file, photo.thumb]));
+  for (const [id, photo] of Object.entries(shard.photos)) {
+    const code = label(photo.watch.product_code);
+    if (Object.hasOwn(data.photos, id) || codes.has(code) || files.has(photo.file) || files.has(photo.thumb)) continue;
+    data.photos[id] = photo;
+    codes.add(code);
+    files.add(photo.file);
+    files.add(photo.thumb);
+  }
+  return data;
+}
+
+// Loads one brand's photo shard on demand. Brands without a shard return the manifest unchanged with no network request.
+export async function loadBrandPhotos(brandOrMaker, { data } = {}) {
+  data ??= await loadPhotos();
+  const brand = photoBrandSlug(brandOrMaker);
+  const file = brand && object(data?.shards) && Object.hasOwn(data.shards, brand) ? data.shards[brand] : undefined;
+  if (typeof file !== 'string' || !shardFile.test(file) || !validPhotos(data)) return data;
+  let loaded = mergedShards.get(data);
+  if (!loaded) mergedShards.set(data, loaded = new Set());
+  if (loaded.has(brand)) return data;
+  const url = brand + ' ' + new URL('./data/photos/' + file, import.meta.url).href;
+  if (!shardRequests.has(url)) {
+    shardRequests.set(url, fetch(url.slice(brand.length + 1), {
+      mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000)
+    }).then(async response => {
+      if (!response.ok) throw new Error('The watch photos could not load.');
+      const shard = await response.json();
+      if (!validPhotoShard(shard, brand)) throw new Error('The watch photos could not be read.');
+      return shard;
+    }).catch(error => {
+      shardRequests.delete(url);
+      throw error;
+    }));
+  }
+  const shard = await shardRequests.get(url);
+  if (!loaded.has(brand)) {
+    mergeShard(data, shard);
+    loaded.add(brand);
+  }
+  return data;
+}
+
+function shardPending(data, brandOrMaker) {
+  const brand = photoBrandSlug(brandOrMaker);
+  return Boolean(brand && object(data?.shards) && Object.hasOwn(data.shards, brand) && !mergedShards.get(data)?.has(brand));
 }
 
 export function loadPhotos() {
@@ -173,7 +255,7 @@ export function photoFor(watch, data, context) {
 const blobs = new Map();
 function thumbnailBlob(path) {
   if (!blobs.has(path)) {
-    blobs.set(path, fetch(path, { mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    blobs.set(path, fetch(path, { mode: cdnPath.test(path) ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(response => response.ok ? response.blob() : null)
       .then(blob => blob ? URL.createObjectURL(blob) : null).catch(() => null));
   }
@@ -220,7 +302,9 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
   paintPhoto(img, initial);
   const render = (photos, lookups) => {
     const photo = photoFor(watch, photos, lookups);
-    if (privateView && !blobs.size) preparePhotos(photos);
+    // Private views request every approved thumbnail together, including thumbnails from a shard that just loaded.
+    if (privateView) preparePhotos(photos);
+    for (const previous of frame.querySelectorAll('figcaption')) previous.remove();
     paintPhoto(img, photo, { large, privateView });
     if (!caption && !(badge && photo.level === 'silhouette')) return;
     const text = document.createElement('figcaption');
@@ -232,9 +316,18 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
     } else if (photo.brand) text.append(photo.brand);
     if (text.textContent) frame.append(text);
   };
-  if (data) render(data, context);
+  const show = (photos, lookups) => {
+    render(photos, lookups);
+    // A sharded brand loads its own photo list on demand, then the figure is painted again.
+    const maker = watch.maker ?? watch.brand ?? (lookups?.records ? exactRecord(watch, lookups)?.maker : undefined);
+    if (!photos || !shardPending(photos, maker)) return;
+    loadBrandPhotos(maker, { data: photos }).then(merged => {
+      render(merged, lookups);
+    }).catch(() => {});
+  };
+  if (data) show(data, context);
   else if (!privateView || context) {
-    loadPhotos().then(photos => render(photos, context)).catch(() => {});
+    loadPhotos().then(photos => show(photos, context)).catch(() => {});
   }
   return frame;
 }
@@ -244,6 +337,9 @@ export function savedPhoto(watch, size, caption = false) {
   loadPhotoContext().then(async context => {
     if (!frame.isConnected) return;
     const data = await loadPhotos();
+    const maker = watch.maker ?? watch.brand ?? exactRecord(watch, context)?.maker;
+    if (shardPending(data, maker)) await loadBrandPhotos(maker, { data }).catch(() => {});
+    if (!frame.isConnected) return;
     frame.replaceChildren(...watchPhoto(watch, { size, caption, privateView: true, context, data }).childNodes);
   }).catch(() => {});
   return frame;

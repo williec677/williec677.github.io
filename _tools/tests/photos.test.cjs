@@ -281,3 +281,187 @@ test('both backup formats preserve confirmed photos and accept earlier records',
   }) : null }).load();
   assert.equal(saved.watches[0].model, legacy.model);
 });
+
+// Wave 12A: pinned jsDelivr delivery and lazy per-brand photo shards.
+const cdn = 'https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@';
+const clone = value => JSON.parse(JSON.stringify(value));
+const photoIdentityFieldsForTest = ['maker', 'collection', 'model', 'reference', 'product_code', 'metal', 'dial', 'bezel', 'bracelet'];
+const tudorRecord = records.find(record => record.maker === 'Tudor' && record.model &&
+  photoIdentityFieldsForTest.every(field => typeof record[field] === 'string' && record[field].trim()));
+const cdnPhoto = (record, name) => ({
+  ...clone(photos.photos['rolex-sea-dweller-126600']),
+  file: cdn + 'v1/' + name + '/' + name + '.webp',
+  thumb: cdn + 'v1/' + name + '/' + name + '-thumb.webp',
+  source_url: record.source_url,
+  watch: Object.fromEntries(photoIdentityFieldsForTest.map(field => [field, record[field]]))
+});
+const shardOf = (brand, entries) => ({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand, photos: entries });
+
+test('photo files may be local WebP paths or pinned jsDelivr media repository URLs only', async () => {
+  const { validPhotos, validPhotoShard } = await matcher;
+  const base = clone(photos.photos['rolex-sea-dweller-126600']);
+  const withPaths = (file, thumb) => ({ ...clone(photos), photos: { 'rolex-sea-dweller-126600': { ...base, file, thumb } } });
+  const local = base.file, localThumb = base.thumb;
+  for (const [file, thumb] of [
+    [local, localThumb],
+    [cdn + 'v1/rolex/sea-dweller-126600.webp', cdn + 'v1/rolex/sea-dweller-126600-thumb.webp'],
+    [cdn + '3f2a9c1/rolex/sea-dweller.webp', localThumb],
+    [cdn + 'release_2026.12/rolex/sea-dweller.webp', cdn + 'release_2026.12/rolex/sea-dweller-thumb.webp']
+  ]) assert(validPhotos(withPaths(file, thumb)), file);
+  for (const bad of [
+    'http://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@v1/rolex/sea-dweller.webp',
+    'https://cdn.jsdelivr.net/gh/someone/mrtictoctalk-watch-media@v1/rolex/sea-dweller.webp',
+    'https://cdn.jsdelivr.net/gh/williec677/other-repo@v1/rolex/sea-dweller.webp',
+    'https://raw.githubusercontent.com/williec677/mrtictoctalk-watch-media/v1/rolex/sea-dweller.webp',
+    'https://evil.example/rolex/sea-dweller.webp',
+    '//cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@v1/rolex/sea-dweller.webp',
+    cdn + 'v1/rolex/sea-dweller.webp?raw=1',
+    cdn + 'v1/rolex/sea-dweller.webp#x',
+    cdn + 'v1/rolex/../sea-dweller.webp',
+    cdn + '../rolex/sea-dweller.webp',
+    cdn + 'v1/rolex/sea-dweller.png',
+    cdn + 'v1/rolex/sea-dweller.jpg',
+    cdn + 'v1/rolex/Sea-Dweller.webp',
+    cdn + '/rolex/sea-dweller.webp',
+    cdn + 'v1/rolex/sea-dweller.webp ',
+    '/assets/img/watches/../secrets.webp',
+    '/assets/img/watches/rolex-sea-dweller.png',
+    'assets/img/watches/rolex-sea-dweller.webp'
+  ]) {
+    assert(!validPhotos(withPaths(bad, localThumb)), bad);
+    assert(!validPhotos(withPaths(local, bad)), bad);
+    assert(!validPhotoShard(shardOf('rolex', { 'rolex-sea-dweller-126600': { ...base, file: bad } }), 'rolex'), bad);
+  }
+});
+
+test('shards keep every strict photo rule from the root manifest', async () => {
+  const { validPhotoShard, validPhotos, photoIdentityFields } = await matcher;
+  assert(tudorRecord, 'Tudor fixture record');
+  const entry = cdnPhoto(tudorRecord, 'tudor');
+  const shard = shardOf('tudor', { 'tudor-one': entry });
+  assert(validPhotoShard(shard, 'tudor'));
+  const edit = change => { const copy = clone(shard); change(copy); return copy; };
+  const invalid = [
+    edit(s => { s.format = 'mrtictoctalk.watch-photos'; }),
+    edit(s => { s.version = 2; }),
+    edit(s => { s.brand = 'rolex'; }),
+    edit(s => { s.matches = []; }),
+    edit(s => { s.photos['tudor-two'] = { ...clone(entry), file: entry.file.replace('tudor.webp', 'two.webp'), thumb: entry.thumb.replace('tudor-thumb', 'two-thumb') }; }),
+    edit(s => { s.photos['tudor-one'].kind = 'brand_uncleared'; s.photos['tudor-one'].status = 'ok'; }),
+    edit(s => { s.photos['tudor-one'].thumb = s.photos['tudor-one'].file; }),
+    edit(s => { s.photos['tudor-one'].width = 3001; }),
+    edit(s => { s.photos['tudor-one'].height = 1.5; }),
+    edit(s => { s.photos['tudor-one'].credit = ''; }),
+    edit(s => { s.photos['tudor-one'].checked_on = 'today'; }),
+    edit(s => { s.photos['tudor-one'].status = 'pending'; }),
+    ...photoIdentityFields.map(field => edit(s => { delete s.photos['tudor-one'].watch[field]; })),
+    ...photoIdentityFields.map(field => edit(s => { s.photos['tudor-one'].watch[field] = ' '; }))
+  ];
+  for (const bad of invalid) assert(!validPhotoShard(bad, 'tudor'), JSON.stringify(bad).slice(0, 160));
+  assert(!validPhotoShard(shard, 'Tudor'));
+  assert(!validPhotoShard(null, 'tudor'));
+  const held = edit(s => { s.photos['tudor-one'].kind = 'brand_uncleared'; s.photos['tudor-one'].status = 'hold'; });
+  assert(validPhotoShard(held, 'tudor'));
+  const rolexShard = shardOf('tudor', { 'tudor-one': clone(photos.photos['rolex-sea-dweller-126600']) });
+  assert(!validPhotoShard(rolexShard, 'tudor'), 'a shard only holds its own brand');
+
+  assert(validPhotos(photos), 'the published v2 manifest without shards stays valid');
+  assert(validPhotos({ ...clone(photos), shards: { tudor: 'tudor.json', 'grand-seiko': 'grand-seiko.json' } }));
+  for (const shards of [[], 'tudor', { Tudor: 'tudor.json' }, { tudor: '../tudor.json' }, { tudor: 'tudor.js' },
+    { tudor: 'photos/tudor.json' }, { tudor: 1 }, { '../tudor': 'tudor.json' }]) {
+    assert(!validPhotos({ ...clone(photos), shards }), JSON.stringify(shards));
+  }
+});
+
+test('brand photo shards load lazily, once per brand, and merge without replacing root photos', async () => {
+  const { loadBrandPhotos, photoFor, photoBrandSlug } = await matcher;
+  assert.equal(photoBrandSlug('Grand Seiko'), 'grand-seiko');
+  assert.equal(photoBrandSlug('A. Lange & Söhne'), 'a-lange-sohne');
+  const entry = cdnPhoto(tudorRecord, 'tudor');
+  const shard = shardOf('tudor', { 'tudor-one': entry });
+  const calls = [];
+  const originalFetch = globalThis.fetch;
+  let respond = () => ({ ok: true, json: async () => clone(shard) });
+  globalThis.fetch = async url => { calls.push(String(url)); return respond(String(url)); };
+  try {
+    const plain = clone(photos);
+    assert.equal(await loadBrandPhotos('Tudor', { data: plain }), plain);
+    assert.equal(await loadBrandPhotos('Rolex', { data: plain }), plain);
+    assert.equal(calls.length, 0, 'no shard map means no network request');
+
+    const data = { ...clone(photos), shards: { tudor: 'tudor.json' } };
+    assert.equal(await loadBrandPhotos('Rolex', { data }), data);
+    assert.equal(await loadBrandPhotos('Seiko', { data }), data);
+    assert.equal(calls.length, 0, 'brands without a shard make no request');
+    assert.equal(photoFor(tudorRecord, data).level, 'silhouette');
+
+    const [a, b, c] = await Promise.all([
+      loadBrandPhotos('Tudor', { data }), loadBrandPhotos('tudor', { data }), loadBrandPhotos('TUDOR', { data })
+    ]);
+    assert.equal(a, data); assert.equal(b, data); assert.equal(c, data);
+    assert.equal(calls.length, 1, 'concurrent requests share one fetch');
+    assert(calls[0].endsWith('/watch-search/data/photos/tudor.json'), calls[0]);
+    await loadBrandPhotos('Tudor', { data });
+    assert.equal(calls.length, 1, 'loaded shards are cached');
+    assert.equal(photoFor(tudorRecord, data).matched, 'tudor-one');
+    assert.equal(photoFor(tudorRecord, data).src, entry.file);
+    assert.equal(photoFor({ ...tudorRecord, dial: 'Definitely another dial' }, data).level, 'silhouette');
+    for (const [id, photo] of Object.entries(photos.photos)) assert.deepEqual(data.photos[id], photo, id);
+
+    // Root entries win over shard entries with the same id or product code.
+    const rootWins = { ...clone(photos), shards: { rolex: 'rolex.json' } };
+    const changed = clone(photos.photos['rolex-sea-dweller-126600']);
+    changed.file = cdn + 'v1/rolex/changed.webp';
+    changed.thumb = cdn + 'v1/rolex/changed-thumb.webp';
+    // Each shard stays internally unique; 'rolex-copy' repeats a root product code under a new id.
+    const responses = [
+      shardOf('rolex', { 'rolex-sea-dweller-126600': changed }),
+      shardOf('rolex', { 'rolex-copy': { ...changed, file: cdn + 'v1/rolex/copy.webp', thumb: cdn + 'v1/rolex/copy-thumb.webp' } })
+    ];
+    respond = () => ({ ok: true, json: async () => responses.shift() });
+    await loadBrandPhotos('Rolex', { data: rootWins });
+    assert.deepEqual(rootWins.photos['rolex-sea-dweller-126600'], photos.photos['rolex-sea-dweller-126600']);
+    assert(!('rolex-copy' in rootWins.photos), 'a shard cannot add a second photo for a root product code');
+    const rootCode = { ...clone(photos), shards: { rolex: 'rolex-copy.json' } };
+    await loadBrandPhotos('Rolex', { data: rootCode });
+    assert.equal(responses.length, 0);
+    assert(!('rolex-copy' in rootCode.photos), 'a shard cannot add a second photo for a root product code');
+    assert.deepEqual(rootCode.photos['rolex-sea-dweller-126600'], photos.photos['rolex-sea-dweller-126600']);
+
+    // Invalid or failed shards are rejected, leave the manifest untouched and can be retried.
+    const broken = { ...clone(photos), shards: { tudor: 'tudor-retry.json' } };
+    respond = () => ({ ok: true, json: async () => ({ ...clone(shard), brand: 'rolex' }) });
+    await assert.rejects(loadBrandPhotos('Tudor', { data: broken }), /could not be read/);
+    assert(!('tudor-one' in broken.photos));
+    respond = () => ({ ok: false });
+    await assert.rejects(loadBrandPhotos('Tudor', { data: broken }), /could not load/);
+    respond = () => ({ ok: true, json: async () => clone(shard) });
+    await loadBrandPhotos('Tudor', { data: broken });
+    assert.equal(photoFor(tudorRecord, broken).matched, 'tudor-one');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('the root takedown list blocks shard photos by watch id and by maker name', async () => {
+  const { loadBrandPhotos, photoFor, eligiblePhoto } = await matcher;
+  const shard = shardOf('tudor', { 'tudor-one': cdnPhoto(tudorRecord, 'tudor') });
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => clone(shard) });
+  try {
+    for (const takedown of [[], ['tudor-one'], ['Tudor'], [' tudor ']]) {
+      const data = { ...clone(photos), takedown, shards: { tudor: 'tudor.json' } };
+      await loadBrandPhotos('Tudor', { data });
+      assert.deepEqual(data.takedown, takedown);
+      const expected = takedown.length ? 'silhouette' : 'exact';
+      assert.equal(photoFor(tudorRecord, data).level, expected, JSON.stringify(takedown));
+      assert.equal(eligiblePhoto(data, 'tudor-one'), !takedown.length);
+    }
+    const withShardTakedown = { ...clone(photos), shards: { tudor: 'tudor.json' } };
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ ...clone(shard), takedown: [] }) });
+    await loadBrandPhotos('Tudor', { data: withShardTakedown });
+    assert.deepEqual(withShardTakedown.takedown, []);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
