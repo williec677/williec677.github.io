@@ -9,6 +9,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGA211",
       "product_code": "SBGA211",
+      "bracelet": "High-Intensity Titanium",
       "metal": "High-Intensity Titanium",
       "case_size_mm": 41,
       "human_review": {
@@ -31,6 +32,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGA375",
       "product_code": "SBGA375",
+      "dial": "Midnight blue",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -99,6 +101,7 @@
       "collection": "Elegance Collection",
       "reference": "SBGA407",
       "product_code": "SBGA407",
+      "dial": "Light blue",
       "bracelet": "Crocodile leather",
       "metal": "Stainless steel",
       "case_size_mm": 40.2,
@@ -144,6 +147,8 @@
       "collection": "Heritage Collection",
       "reference": "SBGA415",
       "product_code": "SBGA415",
+      "dial": "Light gray",
+      "bracelet": "High-Intensity Titanium",
       "metal": "High-Intensity Titanium",
       "case_size_mm": 40,
       "human_review": {
@@ -188,6 +193,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGA429",
       "product_code": "SBGA429",
+      "dial": "Shadow gray",
       "metal": "Stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -342,6 +348,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGA507",
       "product_code": "SBGA507",
+      "bracelet": "Stainless steel",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -698,6 +705,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH301",
       "product_code": "SBGH301",
+      "dial": "Black",
       "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
@@ -742,6 +750,8 @@
       "collection": "Heritage Collection",
       "reference": "SBGH343",
       "product_code": "SBGH343",
+      "dial": "Light green",
+      "bracelet": "High-Intensity Titanium",
       "metal": "High-Intensity Titanium",
       "case_size_mm": 38,
       "human_review": {
@@ -764,6 +774,8 @@
       "collection": "Heritage Collection",
       "reference": "SBGH345",
       "product_code": "SBGH345",
+      "dial": "Deep scarlet",
+      "bracelet": "Ever brilliant steel",
       "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
@@ -808,6 +820,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH349",
       "product_code": "SBGH349",
+      "bracelet": "High-Intensity Titanium",
       "metal": "High-Intensity Titanium",
       "case_size_mm": 40,
       "human_review": {
@@ -852,6 +865,8 @@
       "collection": "Heritage Collection",
       "reference": "SBGH353",
       "product_code": "SBGH353",
+      "dial": "Deep blue",
+      "bracelet": "Ever brilliant steel",
       "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
@@ -874,6 +889,7 @@
       "collection": "Heritage Collection",
       "reference": "SBGH368",
       "product_code": "SBGH368",
+      "dial": "Warm pink",
       "bracelet": "Crocodile leather",
       "metal": "18k rose gold",
       "case_size_mm": 38,
@@ -1141,6 +1157,7 @@
       "collection": "Sport Collection",
       "reference": "SBGM245",
       "product_code": "SBGM245",
+      "dial": "Deep blue",
       "metal": "Stainless steel",
       "case_size_mm": 40.5,
       "human_review": {
@@ -1185,6 +1202,7 @@
       "collection": "Elegance Collection",
       "reference": "SBGM255",
       "product_code": "SBGM255",
+      "dial": "White",
       "bracelet": "Crocodile leather",
       "metal": "Stainless steel",
       "case_size_mm": 39.5,
@@ -2370,6 +2388,8 @@
       "collection": "Heritage Collection",
       "reference": "SLGH013",
       "product_code": "SLGH013",
+      "dial": "Light blue",
+      "bracelet": "Ever brilliant steel",
       "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2414,6 +2434,8 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGH029",
       "product_code": "SLGH029",
+      "dial": "Deep black",
+      "bracelet": "High-Intensity Titanium",
       "metal": "High-Intensity Titanium",
       "case_size_mm": 40,
       "human_review": {
@@ -2458,6 +2480,8 @@
       "collection": "Evolution 9 Collection",
       "reference": "SLGH033",
       "product_code": "SLGH033",
+      "dial": "Green",
+      "bracelet": "Ever brilliant steel",
       "metal": "Ever brilliant steel",
       "case_size_mm": 40,
       "human_review": {
