@@ -146,3 +146,50 @@ test('reviewed import preserves evidence, ignores repeats and refuses changes to
   assert.throws(()=>mergeObservations(merged,[reviewed(listing(1,9000))],[record]),/overwrite/);
   assert.throws(()=>mergeObservations(previous,[reviewed({...listing(1),observed_date:'2020-01-01'})],[record]),/Stale/);
 });
+
+test('Wave 11 official US maker pages are accepted only on their exact official host and path', async () => {
+  const {validatePrices} = await refresh;
+  const catalogue = await records;
+  const cases = [
+    ['Oris', 'https://www.oris.ch/en-US/product/watch/', [
+      'https://www.oris.ch/en-GB/product/watch/aquis/aquis-date/x', 'https://www.oris.ch/de-CH/product/watch/aquis/aquis-date/x',
+      'https://oris.ch/en-US/product/watch/aquis/aquis-date/x', 'https://www.oris.ch/en-US/product/strap/leather/x',
+      'https://www.oris.ch.evil.test/en-US/product/watch/aquis/aquis-date/x']],
+    ['Epos', 'https://epos.ch/en/product/', [
+      'https://epos.ch/de/product/x/', 'https://epos.ch/fr/product/x/', 'https://www.epos.ch/en/product/x/',
+      'https://epos.ch/en/product-category/timeless/', 'https://epos.ch.evil.test/en/product/x/']],
+    ['Glycine', 'https://www.glycinewatches.com/products/', [
+      'https://glycinewatches.com/products/x', 'https://www.glycinewatches.com/collections/x',
+      'https://www.glycinewatches.ch/products/x', 'https://www.glycinewatches.com.evil.test/products/x']],
+    ['Maurice Lacroix', 'https://www.mauricelacroix.com/us_en/', [
+      'https://www.mauricelacroix.com/ch_de/watches/x.html', 'https://www.mauricelacroix.com/eu_en/watches/x.html',
+      'https://mauricelacroix.com/us_en/watches/x.html', 'https://www.mauricelacroix.com.evil.test/us_en/watches/x.html']]
+  ];
+  for (const [maker, prefix, bad] of cases) {
+    const published = rows.find(row => row.brand === maker && row.price_type === 'msrp' && row.source_url.startsWith(prefix));
+    assert(published, 'Expected a published ' + maker + ' MSRP');
+    const record = catalogue.find(r => r.id === published.id);
+    const history = require('../../data/market/' + published.id + '.json');
+    assert.equal(record.source_url, published.source_url);
+    assert.doesNotThrow(() => validatePrices(history, [record]), maker);
+    for (const source_url of bad)
+      assert.throws(() => validatePrices(history.map(row => ({...row, source_url})), [{...record, source_url}]),
+        undefined, maker + ' ' + source_url);
+    assert.throws(() => validatePrices(history.map(row => ({...row, source_name: maker})), [record]), undefined, maker + ' source name');
+  }
+});
+
+test('rectangular watches with a W x H case size string stay outside priced eligibility', async () => {
+  const {validatePrices} = await refresh;
+  const catalogue = await records;
+  const rectangular = catalogue.filter(r => typeof r.case_size_mm === 'string');
+  assert(rectangular.length > 0);
+  const priced = new Set(rows.map(row => row.id));
+  assert(rectangular.every(r => !priced.has(r.id)), 'No rectangular W x H watch may carry a price row');
+  const sample = rows.find(row => row.brand === 'Herbelin');
+  const target = rectangular.find(r => r.maker === 'Herbelin');
+  const fake = {...sample, ...Object.fromEntries(['id','product_code','reference','metal','dial','bracelet'].map(k => [k, target[k]])),
+    case_size_mm: target.case_size_mm, source_url: target.source_url};
+  delete fake.count; delete fake.sources;
+  assert.throws(() => validatePrices([fake], [target]), /Catalogue variant mismatch/);
+});
