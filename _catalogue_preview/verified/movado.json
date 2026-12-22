@@ -10,6 +10,8 @@
       "model": "Alta SE Chronograph",
       "reference": "0607754",
       "product_code": "0607754",
+      "dial": "Black with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel and ceramic",
       "case_size_mm": 43,
       "human_review": {
@@ -33,6 +35,8 @@
       "model": "Alta SE Chronograph",
       "reference": "0607755",
       "product_code": "0607755",
+      "dial": "Grey with index",
+      "bracelet": "Stainless steel and yellow PVD-finished stainless steel link bracelet",
       "metal": "stainless steel and yellow PVD-finished stainless steel and",
       "case_size_mm": 43,
       "human_review": {
@@ -56,6 +60,8 @@
       "model": "Alta SE",
       "reference": "0607787",
       "product_code": "0607787",
+      "dial": "Black with index skeleton",
+      "bracelet": "Black PVD-finished stainless steel link bracelet",
       "metal": "black PVD-finished stainless steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -79,6 +85,8 @@
       "model": "Alta Centurion Chronograph",
       "reference": "0607856",
       "product_code": "0607856",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet dura stainless steel 904L",
       "metal": "dura stainless steel 904L",
       "case_size_mm": 41,
       "human_review": {
@@ -102,6 +110,8 @@
       "model": "Alta Centurion Chronograph",
       "reference": "0607857",
       "product_code": "0607857",
+      "dial": "Cool grey with index",
+      "bracelet": "Link bracelet dura stainless steel 904L",
       "metal": "dura stainless steel 904L and 18K yellow gold",
       "case_size_mm": 41,
       "human_review": {
@@ -125,6 +135,8 @@
       "model": "Alta SE",
       "reference": "0607906",
       "product_code": "0607906",
+      "dial": "Silver-toned metallic with index skeleton",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and dura stainless steel 904L",
       "case_size_mm": 43.5,
       "human_review": {
@@ -148,6 +160,8 @@
       "model": "Centurion",
       "reference": "0607967",
       "product_code": "0607967",
+      "dial": "Black with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and dura stainless steel 904L",
       "case_size_mm": 40,
       "human_review": {
@@ -171,6 +185,8 @@
       "model": "Centurion",
       "reference": "0607968",
       "product_code": "0607968",
+      "dial": "Teal with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and dura stainless steel 904L",
       "case_size_mm": 40,
       "human_review": {
@@ -194,6 +210,8 @@
       "model": "Centurion",
       "reference": "0607970",
       "product_code": "0607970",
+      "dial": "Silver white with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and light yellow PVD-finished dura stainless",
       "case_size_mm": 40,
       "human_review": {
@@ -217,6 +235,8 @@
       "model": "Centurion Chronograph",
       "reference": "0608074",
       "product_code": "0608074",
+      "dial": "Slate bue with index",
+      "bracelet": "Link bracelet grey mid PVD-finished stainless steel",
       "metal": "grey mid PVD-finished stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -240,6 +260,8 @@
       "model": "Alta Centurion Chronograph",
       "reference": "0608083",
       "product_code": "0608083",
+      "dial": "White with index",
+      "bracelet": "Link bracelet dura stainless steel 904L",
       "metal": "dura stainless steel 904L",
       "case_size_mm": 41,
       "human_review": {
@@ -263,6 +285,8 @@
       "model": "Centurion Chronograph",
       "reference": "0608109",
       "product_code": "0608109",
+      "dial": "Black with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -286,6 +310,8 @@
       "model": "Centurion Chronograph",
       "reference": "0608111",
       "product_code": "0608111",
+      "dial": "Green with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -309,7 +335,9 @@
       "model": "Derrick Adams x Movado",
       "reference": "0650007",
       "product_code": "0650007",
+      "dial": "Multicolored Museum with flat dot",
       "metal": "blue ionic plated stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -331,7 +359,9 @@
       "model": "Derrick Adams x Movado",
       "reference": "0650008",
       "product_code": "0650008",
+      "dial": "Multicolored Museum with flat dot",
       "metal": "rose gold ionic plated tone stainless steel",
+      "case_size_mm": 30,
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -353,6 +383,8 @@
       "model": "BOLD Fusion",
       "reference": "3600849",
       "product_code": "3600849",
+      "dial": "Black with applied markers",
+      "bracelet": "Black silicone strap",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 42.3,
       "human_review": {
@@ -376,6 +408,8 @@
       "model": "BOLD Fusion",
       "reference": "3600851",
       "product_code": "3600851",
+      "dial": "Black with applied markers",
+      "bracelet": "Black silicone strap",
       "metal": "bronze ion-plated stainless steel",
       "case_size_mm": 42.3,
       "human_review": {
@@ -399,6 +433,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3600854",
       "product_code": "3600854",
+      "dial": "Rose gold with index",
+      "bracelet": "Black silicone strap",
       "metal": "rose gold ionic-plated tone on stainless steel",
       "case_size_mm": 44.5,
       "human_review": {
@@ -422,6 +458,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3600855",
       "product_code": "3600855",
+      "dial": "Black with index",
+      "bracelet": "Black silicone strap",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 44.5,
       "human_review": {
@@ -445,6 +483,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3600857",
       "product_code": "3600857",
+      "dial": "Black with index",
+      "bracelet": "Black ionic plated stainless steel link bracelet",
       "metal": "black ceramic black ionic plated stainless steel",
       "case_size_mm": 44.5,
       "human_review": {
@@ -468,6 +508,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3600859",
       "product_code": "3600859",
+      "dial": "Blue with index",
+      "bracelet": "Blue ionic plated stainless steel link bracelet",
       "metal": "dark blue ion-plated stainless steel",
       "case_size_mm": 44.5,
       "human_review": {
@@ -491,6 +533,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3600898",
       "product_code": "3600898",
+      "dial": "Black with index",
+      "bracelet": "Bronze PVD-finished stainless steel link bracelet",
       "metal": "bronze PVD-finished stainless steel",
       "case_size_mm": 44.5,
       "human_review": {
@@ -514,6 +558,8 @@
       "model": "BOLD",
       "reference": "3600915",
       "product_code": "3600915",
+      "dial": "Black with index",
+      "bracelet": "Cognac leather strap",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -537,6 +583,8 @@
       "model": "BOLD Bangle",
       "reference": "3600938",
       "product_code": "3600938",
+      "dial": "Yellow mother-of-pearl Museum with crystal set dot",
+      "bracelet": "Pale gold ionic-plated stainless steel bangle bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -560,6 +608,8 @@
       "model": "BOLD Quest",
       "reference": "3600940",
       "product_code": "3600940",
+      "dial": "Blue with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -583,6 +633,8 @@
       "model": "BOLD Quest",
       "reference": "3600941",
       "product_code": "3600941",
+      "dial": "Black with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -606,6 +658,8 @@
       "model": "BOLD Quest",
       "reference": "3600942",
       "product_code": "3600942",
+      "dial": "Green with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "two-tone stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -629,6 +683,8 @@
       "model": "BOLD Quest",
       "reference": "3600943",
       "product_code": "3600943",
+      "dial": "White with index",
+      "bracelet": "Pale gold ionic plated stainless steel link bracelet",
       "metal": "pale gold ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -652,6 +708,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3600957",
       "product_code": "3600957",
+      "dial": "White Museum with flat dot",
+      "bracelet": "Blush leather",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -674,6 +732,8 @@
       "model": "BOLD",
       "reference": "3600958",
       "product_code": "3600958",
+      "dial": "Blue Museum with flat dot",
+      "bracelet": "Stainless steel mesh bracelet",
       "metal": "stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -697,6 +757,8 @@
       "model": "BOLD Fusion",
       "reference": "3601079",
       "product_code": "3601079",
+      "dial": "Black with index",
+      "bracelet": "Black silicone",
       "metal": "stainless steel and black ceramic",
       "case_size_mm": 42.3,
       "human_review": {
@@ -720,6 +782,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601083",
       "product_code": "3601083",
+      "dial": "Black Museum with flat dot",
+      "bracelet": "Cognac nappa leather strap",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -743,6 +807,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601087",
       "product_code": "3601087",
+      "dial": "Silver-toned metallic Museum with flat dot",
+      "bracelet": "Two-tone stainless steel link bracelet",
       "metal": "two-tone stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -766,6 +832,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601095",
       "product_code": "3601095",
+      "dial": "Gold-toned metallic Museum with flat dot",
+      "bracelet": "Pale gold ionic-plated stainless steel link bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -789,6 +857,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601097",
       "product_code": "3601097",
+      "dial": "Blue Museum with flat dot",
+      "bracelet": "Blue ionic plated stainless steel link bracelet",
       "metal": "blue ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -812,6 +882,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601105",
       "product_code": "3601105",
+      "dial": "Silver-toned metallic Museum with flat dot",
+      "bracelet": "Two-tone stainless steel link bracelet",
       "metal": "two-tone stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -835,6 +907,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601106",
       "product_code": "3601106",
+      "dial": "Gold-toned metallic Museum with crystal set dot",
+      "bracelet": "Pale gold ionic-plated stainless steel link bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -858,6 +932,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601112",
       "product_code": "3601112",
+      "dial": "Black Museum with flat dot",
+      "bracelet": "Black ionic plated stainless steel link bracelet",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -881,6 +957,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601123",
       "product_code": "3601123",
+      "dial": "Black Museum with flat dot",
+      "bracelet": "Black nappa leather strap",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -904,6 +982,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601141",
       "product_code": "3601141",
+      "dial": "Silver-toned metallic Museum with flat dot",
+      "bracelet": "Stainless steel and ionic rose gold plated stainless steel link bracelet",
       "metal": "stainless steel and ionic rose gold plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -927,6 +1007,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601151",
       "product_code": "3601151",
+      "dial": "Silver-toned metallic Museum with flat dot with crystal pavé",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -950,6 +1032,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601155",
       "product_code": "3601155",
+      "dial": "Blue Museum with flat dot",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "blue ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -973,6 +1057,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601156",
       "product_code": "3601156",
+      "dial": "Green Museum with flat dot",
+      "bracelet": "Pale gold ionic-plated stainless steel link bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -996,6 +1082,8 @@
       "model": "BOLD Bangle",
       "reference": "3601160",
       "product_code": "3601160",
+      "dial": "Silver-toned metallic crystal Museum with flat dot",
+      "bracelet": "Stainless steel bangle bracelet",
       "metal": "stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1019,6 +1107,8 @@
       "model": "BOLD Bangle",
       "reference": "3601161",
       "product_code": "3601161",
+      "dial": "Light gold crystal Museum with flat dot",
+      "bracelet": "Pale gold ionic-plated stainless steel bangle bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1042,6 +1132,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601163",
       "product_code": "3601163",
+      "dial": "Rose gold Museum with flat dot",
+      "bracelet": "Rose gold ionic plated stainless steel link bracelet",
       "metal": "rose gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1064,6 +1156,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601164",
       "product_code": "3601164",
+      "dial": "Light blue Museum with flat dot",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1086,6 +1180,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601165",
       "product_code": "3601165",
+      "dial": "White Museum with flat dot",
+      "bracelet": "Pale gold ionic plated stainless steel link bracelet",
       "metal": "pale gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1108,6 +1204,8 @@
       "model": "BOLD Bangle",
       "reference": "3601178",
       "product_code": "3601178",
+      "dial": "Pink mother-of-pearl Museum with crystal set dot",
+      "bracelet": "Stainless steel bangle bracelet",
       "metal": "stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1131,6 +1229,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601183",
       "product_code": "3601183",
+      "dial": "Light rose gold Museum with crystal set dot",
+      "bracelet": "Blush leather",
       "metal": "light rose gold ionic plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1154,6 +1254,8 @@
       "model": "BOLD Quest Chronograph",
       "reference": "3601185",
       "product_code": "3601185",
+      "dial": "Yellow light and black with index skeleton",
+      "bracelet": "Link bracelet light gold ionic plated stainless steel",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1177,6 +1279,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601191",
       "product_code": "3601191",
+      "dial": "Silver-toned metallic Museum with flat dot",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1200,6 +1304,8 @@
       "model": "BOLD Fusion",
       "reference": "3601193",
       "product_code": "3601193",
+      "dial": "Blue with index",
+      "bracelet": "Blue silicone",
       "metal": "stainless steel and blue ceramic",
       "case_size_mm": 42.3,
       "human_review": {
@@ -1223,6 +1329,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601210",
       "product_code": "3601210",
+      "dial": "Champagne metallic Museum with flat dot",
+      "bracelet": "Cognac leather strap",
       "metal": "pale gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1245,6 +1353,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601211",
       "product_code": "3601211",
+      "dial": "White Museum with flat dot",
+      "bracelet": "White leather strap",
       "metal": "rose gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1267,6 +1377,8 @@
       "model": "BOLD TR90 Chronograph",
       "reference": "3601216",
       "product_code": "3601216",
+      "dial": "Grey with index",
+      "bracelet": "Grey silicone strap",
       "metal": "black TR90 composite material",
       "case_size_mm": 43.5,
       "human_review": {
@@ -1290,6 +1402,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601217",
       "product_code": "3601217",
+      "dial": "Silver-toned metallic Museum with flat dot with crystal pavé",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1313,6 +1427,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601218",
       "product_code": "3601218",
+      "dial": "Gold-toned metallic Museum with flat dot with crystal pavé",
+      "bracelet": "Pale gold ionic plated stainless steel link bracelet",
       "metal": "pale gold ionic plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1336,6 +1452,8 @@
       "model": "BOLD Quest",
       "reference": "3601221",
       "product_code": "3601221",
+      "dial": "Blue with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1359,6 +1477,8 @@
       "model": "BOLD Quest",
       "reference": "3601223",
       "product_code": "3601223",
+      "dial": "Black with index",
+      "bracelet": "Ionic light gold plated steel link bracelet",
       "metal": "ionic light gold plated steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1382,6 +1502,8 @@
       "model": "BOLD Quest",
       "reference": "3601224",
       "product_code": "3601224",
+      "dial": "Grey with index",
+      "bracelet": "Black ionic plated stainless steel link bracelet",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1405,6 +1527,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601225",
       "product_code": "3601225",
+      "dial": "Light gold Museum with flat dot",
+      "bracelet": "Link bracelet light gold ionic plated stainless steel",
       "metal": "light gold ionic plated stainless steel and crystals",
       "case_size_mm": 34,
       "human_review": {
@@ -1428,6 +1552,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601226",
       "product_code": "3601226",
+      "dial": "Coffee Museum with flat dot skeleton",
+      "bracelet": "Chocolat nappa leather strap",
       "metal": "coffee ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1451,6 +1577,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601238",
       "product_code": "3601238",
+      "dial": "Silver white Museum with crystal set dot",
+      "bracelet": "Pale gold ionic plated stainless steel and white ceramic link bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1474,6 +1602,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601240",
       "product_code": "3601240",
+      "dial": "Silver Super-LuminNova® Blue transparent skeleton with index",
+      "bracelet": "Blue silicone",
       "metal": "stainless steel and blue ceramic",
       "case_size_mm": 44.5,
       "human_review": {
@@ -1497,6 +1627,8 @@
       "model": "BOLD",
       "reference": "3601246",
       "product_code": "3601246",
+      "dial": "Black with index",
+      "bracelet": "Black ionic plated stainless steel mesh bracelet",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1520,6 +1652,8 @@
       "model": "BOLD Fusion",
       "reference": "3601247",
       "product_code": "3601247",
+      "dial": "Black and gold transparent crystal Museum with flat dot skeleton",
+      "bracelet": "Anthracite fabric black rubber strap",
       "metal": "ionic light gold plated steel",
       "case_size_mm": 43.5,
       "human_review": {
@@ -1543,6 +1677,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601261",
       "product_code": "3601261",
+      "dial": "Pink Museum with flat dot",
+      "bracelet": "Ice violet leather",
       "metal": "light rose gold ionic plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1566,6 +1702,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601262",
       "product_code": "3601262",
+      "dial": "Apricot Museum with flat dot",
+      "bracelet": "Tan leather",
       "metal": "stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1589,6 +1727,8 @@
       "model": "BOLD Evolution 2.0 Chronograph",
       "reference": "3601265",
       "product_code": "3601265",
+      "dial": "Brown with index",
+      "bracelet": "Link bracelet light gold ionic plated stainless steel",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1612,6 +1752,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601266",
       "product_code": "3601266",
+      "dial": "Light rose gold Museum with crystal set dot",
+      "bracelet": "Light rose gold ionic plated stainless steel link bracelet",
       "metal": "light rose gold ionic plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -1635,6 +1777,8 @@
       "model": "BOLD Bangle",
       "reference": "3601269",
       "product_code": "3601269",
+      "dial": "Warm grey tone mother-of-pearl Museum with crystal set dot",
+      "bracelet": "Bangle bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1658,6 +1802,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601277",
       "product_code": "3601277",
+      "dial": "Silver Museum with flat dot",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel with crystals",
       "case_size_mm": 34,
       "human_review": {
@@ -1681,6 +1827,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601283",
       "product_code": "3601283",
+      "dial": "Grey Museum with flat dot",
+      "bracelet": "Link bracelet stainless steel and light rose gold ionic plated stainless steel",
       "metal": "stainless steel and light rose gold ionic plated stainless s",
       "case_size_mm": 34,
       "human_review": {
@@ -1704,6 +1852,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601284",
       "product_code": "3601284",
+      "dial": "Black and grey transparent Super-LuminNova® GL skeleton with index",
+      "bracelet": "Black silicone",
       "metal": "black ionic plated stainless steel and black ceramic",
       "case_size_mm": 44.5,
       "human_review": {
@@ -1727,6 +1877,8 @@
       "model": "BOLD Quest Mini",
       "reference": "3601290",
       "product_code": "3601290",
+      "dial": "Mid grey with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1750,6 +1902,8 @@
       "model": "BOLD Quest Mini",
       "reference": "3601291",
       "product_code": "3601291",
+      "dial": "White with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "two-tone stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1773,6 +1927,8 @@
       "model": "BOLD Quest Mini",
       "reference": "3601293",
       "product_code": "3601293",
+      "dial": "Champagne metallic with index",
+      "bracelet": "Link bracelet light rose gold ionic plated stainless steel",
       "metal": "light rose gold ionic plated stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1796,6 +1952,8 @@
       "model": "BOLD Quest Mini",
       "reference": "3601294",
       "product_code": "3601294",
+      "dial": "Champagne metallic with index",
+      "bracelet": "Link bracelet light gold ionic plated stainless steel",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 28,
       "human_review": {
@@ -1819,6 +1977,8 @@
       "model": "BOLD Fusion",
       "reference": "3601296",
       "product_code": "3601296",
+      "dial": "Green with index",
+      "bracelet": "Black silicone",
       "metal": "light rose gold ionic plated stainless steel and green ceram",
       "case_size_mm": 42.3,
       "human_review": {
@@ -1842,6 +2002,8 @@
       "model": "BOLD Evolution 2.0 Chronograph",
       "reference": "3601299",
       "product_code": "3601299",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -1865,6 +2027,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601300",
       "product_code": "3601300",
+      "dial": "Silver Museum with crystal set dot",
+      "bracelet": "Link bracelet stainless steel and blush ceramic",
       "metal": "stainless steel with crystals",
       "case_size_mm": 34,
       "human_review": {
@@ -1888,6 +2052,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601301",
       "product_code": "3601301",
+      "dial": "Taupe Museum with crystal set dot",
+      "bracelet": "Link bracelet light gold ionic plated stainless steel and taupe ceramic",
       "metal": "light gold ionic plated stainless steel and crystals",
       "case_size_mm": 34,
       "human_review": {
@@ -1911,6 +2077,8 @@
       "model": "BOLD Quest Chronograph",
       "reference": "3601304",
       "product_code": "3601304",
+      "dial": "Silver and blue with index skeleton",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -1934,6 +2102,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601307",
       "product_code": "3601307",
+      "dial": "Transparent black and grey Super-LuminNova® Black skeleton with index",
+      "bracelet": "Black silicone",
       "metal": "light yellow gold ionic plated stainless steel and black cer",
       "case_size_mm": 44.5,
       "human_review": {
@@ -1957,6 +2127,8 @@
       "model": "BOLD Evolution 2.0 Mini",
       "reference": "3601325",
       "product_code": "3601325",
+      "dial": "Pink Museum with flat dot",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1979,6 +2151,8 @@
       "model": "BOLD Evolution 2.0 Mini",
       "reference": "3601328",
       "product_code": "3601328",
+      "dial": "White Museum with flat dot",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2001,6 +2175,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601331",
       "product_code": "3601331",
+      "dial": "Blue with index",
+      "bracelet": "Blue silicone",
       "metal": "stainless steel and blue ceramic",
       "case_size_mm": 44.5,
       "human_review": {
@@ -2024,6 +2200,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601332",
       "product_code": "3601332",
+      "dial": "Cherry with index",
+      "bracelet": "Black silicone",
       "metal": "light rose gold ionic plated stainless steel and cherry cera",
       "case_size_mm": 44.5,
       "human_review": {
@@ -2047,6 +2225,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601333",
       "product_code": "3601333",
+      "dial": "Green with index",
+      "bracelet": "Black silicone",
       "metal": "light rose gold ionic plated stainless steel and green ceram",
       "case_size_mm": 44.5,
       "human_review": {
@@ -2070,6 +2250,8 @@
       "model": "BOLD Evolution 2.0 Mini",
       "reference": "3601381",
       "product_code": "3601381",
+      "dial": "Champagne Museum with flat dot",
+      "bracelet": "Chalk leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2092,6 +2274,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601382",
       "product_code": "3601382",
+      "dial": "Light blue Museum with flat dot",
+      "bracelet": "Deep teal leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2115,6 +2299,8 @@
       "model": "BOLD Quest",
       "reference": "3601386",
       "product_code": "3601386",
+      "dial": "White with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2138,6 +2324,8 @@
       "model": "BOLD Quest",
       "reference": "3601387",
       "product_code": "3601387",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2161,6 +2349,8 @@
       "model": "BOLD Verso S",
       "reference": "3601388",
       "product_code": "3601388",
+      "dial": "Gunmetal with index with Arabic index",
+      "bracelet": "Black leather",
       "metal": "gunmetal ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2184,6 +2374,8 @@
       "model": "BOLD Verso S",
       "reference": "3601389",
       "product_code": "3601389",
+      "dial": "Blue with index with Arabic index",
+      "bracelet": "Navy leather",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2207,6 +2399,8 @@
       "model": "BOLD Verso S",
       "reference": "3601390",
       "product_code": "3601390",
+      "dial": "Green with index with Arabic index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2230,6 +2424,8 @@
       "model": "BOLD Verso S",
       "reference": "3601391",
       "product_code": "3601391",
+      "dial": "Military grey with index with Arabic index",
+      "bracelet": "Link bracelet grey ionic plated stainless steel",
       "metal": "grey ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2253,6 +2449,8 @@
       "model": "BOLD Verso S",
       "reference": "3601392",
       "product_code": "3601392",
+      "dial": "Light yellow gold with Arabic index with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2276,6 +2474,8 @@
       "model": "BOLD Verso S Chronograph",
       "reference": "3601393",
       "product_code": "3601393",
+      "dial": "Light yellow gold with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2299,6 +2499,8 @@
       "model": "BOLD Verso S Chronograph",
       "reference": "3601394",
       "product_code": "3601394",
+      "dial": "Light grey with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2322,6 +2524,8 @@
       "model": "BOLD Verso S Chronograph",
       "reference": "3601395",
       "product_code": "3601395",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2345,6 +2549,8 @@
       "model": "BOLD Verso S Chronograph",
       "reference": "3601396",
       "product_code": "3601396",
+      "dial": "Black with index",
+      "bracelet": "Link bracelet black ionic plated stainless steel",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2368,6 +2574,8 @@
       "model": "BOLD Verso S Chronograph",
       "reference": "3601397",
       "product_code": "3601397",
+      "dial": "Military grey with index",
+      "bracelet": "Link bracelet military grey ionic plated stainless steel",
       "metal": "military grey ionic plated stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2391,6 +2599,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601398",
       "product_code": "3601398",
+      "dial": "Green and grey and Super-LuminNova® Natural GL and transparent skeleton with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and green ceramic",
       "case_size_mm": 44.5,
       "human_review": {
@@ -2414,6 +2624,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601399",
       "product_code": "3601399",
+      "dial": "Black and grey and Super-LuminNova® Natural GL and transparent skeleton with index",
+      "bracelet": "Link bracelet black ionic plated stainless steel",
       "metal": "black ionic plated stainless steel and black ceramic",
       "case_size_mm": 44.5,
       "human_review": {
@@ -2437,6 +2649,8 @@
       "model": "BOLD Fusion Chronograph",
       "reference": "3601400",
       "product_code": "3601400",
+      "dial": "Black and grey and Super-LuminNova® Black and transparent with index skeleton",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel and black cer",
       "case_size_mm": 44.5,
       "human_review": {
@@ -2460,6 +2674,8 @@
       "model": "BOLD Bangle Mini",
       "reference": "3601401",
       "product_code": "3601401",
+      "dial": "Yellow gold with pavé crystals Museum with flat dot",
+      "bracelet": "Bangle bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -2483,6 +2699,8 @@
       "model": "BOLD Bangle Mini",
       "reference": "3601402",
       "product_code": "3601402",
+      "dial": "Silver Museum with flat dot with pavé crystals",
+      "bracelet": "Bangle bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -2506,6 +2724,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601405",
       "product_code": "3601405",
+      "dial": "Light pink Museum with flat dot",
+      "bracelet": "Dusty rose leather",
       "metal": "stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2529,6 +2749,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601411",
       "product_code": "3601411",
+      "dial": "Soft champagne Museum with flat dot",
+      "bracelet": "Sage green leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2552,6 +2774,8 @@
       "model": "BOLD TR90",
       "reference": "3601416",
       "product_code": "3601416",
+      "dial": "Black with index",
+      "bracelet": "Black silicone",
       "metal": "black TR90 composite material",
       "case_size_mm": 42,
       "human_review": {
@@ -2575,6 +2799,8 @@
       "model": "BOLD TR90",
       "reference": "3601417",
       "product_code": "3601417",
+      "dial": "White with index",
+      "bracelet": "White silicone",
       "metal": "white TR90 composite material",
       "case_size_mm": 42,
       "human_review": {
@@ -2598,6 +2824,8 @@
       "model": "BOLD TR90 Chronograph",
       "reference": "3601420",
       "product_code": "3601420",
+      "dial": "Black with index",
+      "bracelet": "Black silicone",
       "metal": "black TR90 composite material",
       "case_size_mm": 43.5,
       "human_review": {
@@ -2621,6 +2849,8 @@
       "model": "BOLD TR90 Chronograph",
       "reference": "3601421",
       "product_code": "3601421",
+      "dial": "Black with index",
+      "bracelet": "Black silicone",
       "metal": "black TR90 composite material",
       "case_size_mm": 43.5,
       "human_review": {
@@ -2644,6 +2874,8 @@
       "model": "BOLD Evolution 2.0",
       "reference": "3601422",
       "product_code": "3601422",
+      "dial": "Blue Museum with flat dot",
+      "bracelet": "Link bracelet grey ionic plated stainless steel",
       "metal": "grey ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2667,6 +2899,8 @@
       "model": "BOLD Bangle Mini",
       "reference": "3601426",
       "product_code": "3601426",
+      "dial": "Silver Museum with flat dot with pavé crystals",
+      "bracelet": "Bangle bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2689,6 +2923,8 @@
       "model": "BOLD Bangle Mini",
       "reference": "3601427",
       "product_code": "3601427",
+      "dial": "Light yellow gold Museum with flat dot with pavé crystals",
+      "bracelet": "Bangle bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2711,6 +2947,8 @@
       "model": "BOLD Nuvo",
       "reference": "3601428",
       "product_code": "3601428",
+      "dial": "Champagne with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2733,6 +2971,8 @@
       "model": "BOLD Evolution 2.0 Mini",
       "reference": "3601432",
       "product_code": "3601432",
+      "dial": "Light green Museum with flat dot",
+      "bracelet": "White leather",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2755,6 +2995,8 @@
       "model": "BOLD Nuvo",
       "reference": "3601433",
       "product_code": "3601433",
+      "dial": "Light blue with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2777,6 +3019,8 @@
       "model": "BOLD Nuvo",
       "reference": "3601434",
       "product_code": "3601434",
+      "dial": "Champagne with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and pale gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2799,6 +3043,8 @@
       "model": "BOLD Quest",
       "reference": "3601435",
       "product_code": "3601435",
+      "dial": "Brown with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -2822,6 +3068,8 @@
       "model": "BOLD Verso",
       "reference": "3601439",
       "product_code": "3601439",
+      "dial": "Light yellow gold with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2845,6 +3093,8 @@
       "model": "BOLD Verso",
       "reference": "3601443",
       "product_code": "3601443",
+      "dial": "Black with index",
+      "bracelet": "Link bracelet black ionic plated stainless steel",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2868,6 +3118,8 @@
       "model": "BOLD Verso S Chronograph",
       "reference": "3601444",
       "product_code": "3601444",
+      "dial": "Dark blue with index",
+      "bracelet": "Link bracelet dark blue ionic plated stainless steel",
       "metal": "dark blue ionic plated stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -2891,6 +3143,8 @@
       "model": "BOLD Verso S",
       "reference": "3601454",
       "product_code": "3601454",
+      "dial": "Blue with index with Arabic index",
+      "bracelet": "Cognac leather",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2914,6 +3168,8 @@
       "model": "BOLD Verso S",
       "reference": "3601479",
       "product_code": "3601479",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet",
       "metal": "blue ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -2937,6 +3193,8 @@
       "model": "Face",
       "reference": "3640106",
       "product_code": "3640106",
+      "dial": "White with index",
+      "bracelet": "Cognac leather strap",
       "metal": "stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -2960,6 +3218,8 @@
       "model": "Face",
       "reference": "3640107",
       "product_code": "3640107",
+      "dial": "Black with index",
+      "bracelet": "Black leather strap",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -2983,6 +3243,8 @@
       "model": "Face",
       "reference": "3640112",
       "product_code": "3640112",
+      "dial": "Black with index",
+      "bracelet": "Cognac leather strap",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3006,6 +3268,8 @@
       "model": "Face",
       "reference": "3640113",
       "product_code": "3640113",
+      "dial": "Gold-toned metallic with index",
+      "bracelet": "Pale gold ionic-plated stainless steel mesh bracelet",
       "metal": "pale gold ionic-plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3029,6 +3293,8 @@
       "model": "Face",
       "reference": "3640116",
       "product_code": "3640116",
+      "dial": "Black with index",
+      "bracelet": "Black ionic plated stainless steel link bracelet",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3052,6 +3318,8 @@
       "model": "Face",
       "reference": "3640121",
       "product_code": "3640121",
+      "dial": "White with index",
+      "bracelet": "White leather strap",
       "metal": "blue ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3075,6 +3343,8 @@
       "model": "Face",
       "reference": "3640132",
       "product_code": "3640132",
+      "dial": "Lavender with index",
+      "bracelet": "Plum vegan leather strap",
       "metal": "stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3098,6 +3368,8 @@
       "model": "Face",
       "reference": "3640140",
       "product_code": "3640140",
+      "dial": "Black Museum with concave dot",
+      "bracelet": "Black leather",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3121,6 +3393,8 @@
       "model": "Face",
       "reference": "3640142",
       "product_code": "3640142",
+      "dial": "Red Museum with flat dot",
+      "bracelet": "Red leather strap",
       "metal": "stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3144,6 +3418,8 @@
       "model": "Face",
       "reference": "3640143",
       "product_code": "3640143",
+      "dial": "White Museum with concave dot",
+      "bracelet": "White leather",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3167,6 +3443,8 @@
       "model": "Face",
       "reference": "3640145",
       "product_code": "3640145",
+      "dial": "Pink Museum with flat dot",
+      "bracelet": "Pink leather strap",
       "metal": "stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3190,6 +3468,8 @@
       "model": "Face",
       "reference": "3640153",
       "product_code": "3640153",
+      "dial": "Orange Museum with concave dot",
+      "bracelet": "Grey leather",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3213,6 +3493,8 @@
       "model": "Face",
       "reference": "3640154",
       "product_code": "3640154",
+      "dial": "Pink Museum with concave dot with index",
+      "bracelet": "Pink leather",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3236,6 +3518,8 @@
       "model": "Face",
       "reference": "3640155",
       "product_code": "3640155",
+      "dial": "White Museum with concave dot",
+      "bracelet": "Brown leather",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3259,6 +3543,8 @@
       "model": "Face",
       "reference": "3640160",
       "product_code": "3640160",
+      "dial": "Blue Museum with concave dot",
+      "bracelet": "Black leather",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3282,6 +3568,8 @@
       "model": "Face Chronograph",
       "reference": "3640163",
       "product_code": "3640163",
+      "dial": "Olive green with index",
+      "bracelet": "Olive leather",
       "metal": "blue ionic plated stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3305,6 +3593,8 @@
       "model": "Face",
       "reference": "3640165",
       "product_code": "3640165",
+      "dial": "Olive Museum with concave dot",
+      "bracelet": "Light green leather",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3328,6 +3618,8 @@
       "model": "Face",
       "reference": "3640166",
       "product_code": "3640166",
+      "dial": "Blue Museum with concave dot",
+      "bracelet": "Grey leather",
       "metal": "ice blue ion-plated stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3351,6 +3643,8 @@
       "model": "Face",
       "reference": "3640167",
       "product_code": "3640167",
+      "dial": "Orange Museum with concave dot",
+      "bracelet": "Dark pink leather",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3374,6 +3668,8 @@
       "model": "Face",
       "reference": "3640168",
       "product_code": "3640168",
+      "dial": "Light blue Museum with concave dot",
+      "bracelet": "Dark blue leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3397,6 +3693,8 @@
       "model": "Face",
       "reference": "3640179",
       "product_code": "3640179",
+      "dial": "Slate Museum with concave dot",
+      "bracelet": "Navy blue leather",
       "metal": "blue ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3420,6 +3718,8 @@
       "model": "Face",
       "reference": "3640182",
       "product_code": "3640182",
+      "dial": "Red wine Museum with concave dot",
+      "bracelet": "Dark cherry leather",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3443,6 +3743,8 @@
       "model": "Face",
       "reference": "3640183",
       "product_code": "3640183",
+      "dial": "Red Museum with concave dot",
+      "bracelet": "Red leather",
       "metal": "stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -3466,6 +3768,8 @@
       "model": "Face Chronograph",
       "reference": "3640189",
       "product_code": "3640189",
+      "dial": "Forest green with index",
+      "bracelet": "Dark teal leather",
       "metal": "stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3489,6 +3793,8 @@
       "model": "Face Chronograph",
       "reference": "3640190",
       "product_code": "3640190",
+      "dial": "Warm ivory with index",
+      "bracelet": "Soft tan leather",
       "metal": "stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3512,6 +3818,8 @@
       "model": "Face Chronograph",
       "reference": "3640191",
       "product_code": "3640191",
+      "dial": "Rich brown with index",
+      "bracelet": "Dark expresso leather",
       "metal": "beige gold ion-plated stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3535,6 +3843,8 @@
       "model": "Face Chronograph",
       "reference": "3640193",
       "product_code": "3640193",
+      "dial": "Light grey with index",
+      "bracelet": "Light blue leather",
       "metal": "stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3558,6 +3868,8 @@
       "model": "Face Chronograph",
       "reference": "3640194",
       "product_code": "3640194",
+      "dial": "Black with index",
+      "bracelet": "Black leather",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -3581,6 +3893,8 @@
       "model": "Face",
       "reference": "3640195",
       "product_code": "3640195",
+      "dial": "Dark grey with index",
+      "bracelet": "Dark grey leather",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3604,6 +3918,8 @@
       "model": "Face",
       "reference": "3640197",
       "product_code": "3640197",
+      "dial": "White with index",
+      "bracelet": "Chocolate leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3627,6 +3943,8 @@
       "model": "Face",
       "reference": "3640198",
       "product_code": "3640198",
+      "dial": "Dark green with index",
+      "bracelet": "Cognac leather",
       "metal": "stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3650,6 +3968,8 @@
       "model": "Face",
       "reference": "3640200",
       "product_code": "3640200",
+      "dial": "Golden orange with index",
+      "bracelet": "Navy leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3673,6 +3993,8 @@
       "model": "Baby Face",
       "reference": "3640206",
       "product_code": "3640206",
+      "dial": "White with index Museum with concave dot",
+      "bracelet": "Mesh bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -3696,6 +4018,8 @@
       "model": "Baby Face",
       "reference": "3640208",
       "product_code": "3640208",
+      "dial": "Deep green with index Museum with concave dot",
+      "bracelet": "Navy leather",
       "metal": "stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -3719,6 +4043,8 @@
       "model": "Baby Face",
       "reference": "3640209",
       "product_code": "3640209",
+      "dial": "Blue with index Museum with concave dot",
+      "bracelet": "Mesh bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -3742,6 +4068,8 @@
       "model": "Baby Face",
       "reference": "3640210",
       "product_code": "3640210",
+      "dial": "Deep orchid Museum with concave dot with index",
+      "bracelet": "Mesh bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -3765,6 +4093,8 @@
       "model": "Baby Face",
       "reference": "3640211",
       "product_code": "3640211",
+      "dial": "Lilac chiffon Museum with concave dot with index",
+      "bracelet": "Warm brown leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -3788,6 +4118,8 @@
       "model": "Baby Face",
       "reference": "3640212",
       "product_code": "3640212",
+      "dial": "Cherry red with index Museum with concave dot",
+      "bracelet": "Black leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 22.5,
       "human_review": {
@@ -3811,6 +4143,8 @@
       "model": "Face",
       "reference": "3640213",
       "product_code": "3640213",
+      "dial": "Black with index",
+      "bracelet": "Black leather",
       "metal": "black ionic plated stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -3834,6 +4168,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650122",
       "product_code": "3650122",
+      "dial": "Green with index",
+      "bracelet": "Cognac leather strap",
       "metal": "yellow gold ionic-plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3857,6 +4193,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650124",
       "product_code": "3650124",
+      "dial": "Blue with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3880,6 +4218,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650126",
       "product_code": "3650126",
+      "dial": "Navy with index",
+      "bracelet": "Two-tone stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -3903,6 +4243,8 @@
       "model": "Heritage Silhouette",
       "reference": "3650130",
       "product_code": "3650130",
+      "dial": "Black with Arabic index",
+      "bracelet": "Black leather strap",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3926,6 +4268,8 @@
       "model": "Heritage Silhouette",
       "reference": "3650131",
       "product_code": "3650131",
+      "dial": "Navy with Arabic index",
+      "bracelet": "Tan leather strap",
       "metal": "yellow gold ionic-plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3949,6 +4293,8 @@
       "model": "Heritage Datron",
       "reference": "3650144",
       "product_code": "3650144",
+      "dial": "Blue with index",
+      "bracelet": "Cognac calfskin strap",
       "metal": "yellow gold ionic-plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3972,6 +4318,8 @@
       "model": "Heritage Datron",
       "reference": "3650145",
       "product_code": "3650145",
+      "dial": "White with index",
+      "bracelet": "Chocolate calfskin strap",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -3995,6 +4343,8 @@
       "model": "Heritage Calendoplan Chronograph",
       "reference": "3650147",
       "product_code": "3650147",
+      "dial": "Super-LuminNova® white with index",
+      "bracelet": "Cognac calfskin strap",
       "metal": "stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -4018,6 +4368,8 @@
       "model": "Heritage Calendoplan Chronograph",
       "reference": "3650148",
       "product_code": "3650148",
+      "dial": "Navy Super-LuminNova® with index",
+      "bracelet": "Cognac calfskin strap",
       "metal": "yellow gold ionic-plated stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -4041,6 +4393,8 @@
       "model": "Heritage Silhouette",
       "reference": "3650154",
       "product_code": "3650154",
+      "dial": "White with index",
+      "bracelet": "Tan leather strap",
       "metal": "yellow gold ionic-plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4064,6 +4418,8 @@
       "model": "Alta Super Sub Sea Chronograph",
       "reference": "3650159",
       "product_code": "3650159",
+      "dial": "White with Arabic index",
+      "bracelet": "Dura stainless steel 904L link bracelet",
       "metal": "blue ceramic dura stainless steel 904L",
       "case_size_mm": 43,
       "human_review": {
@@ -4087,6 +4443,8 @@
       "model": "Alta Super Sub Sea Chronograph",
       "reference": "3650160",
       "product_code": "3650160",
+      "dial": "Black with Arabic index",
+      "bracelet": "Dura stainless steel 904L link bracelet",
       "metal": "black ceramic dura stainless steel 904L",
       "case_size_mm": 43,
       "human_review": {
@@ -4110,6 +4468,8 @@
       "model": "Heritage Calendoplan Chronograph",
       "reference": "3650161",
       "product_code": "3650161",
+      "dial": "Blue with index",
+      "bracelet": "Cognac calfskin strap",
       "metal": "stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4133,6 +4493,8 @@
       "model": "Alta Super Sub Sea Chronograph",
       "reference": "3650165",
       "product_code": "3650165",
+      "dial": "White with Arabic index",
+      "bracelet": "Cognac leather strap",
       "metal": "blue ceramic dura stainless steel 904L",
       "case_size_mm": 43,
       "human_review": {
@@ -4156,6 +4518,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650167",
       "product_code": "3650167",
+      "dial": "Green with index",
+      "bracelet": "Two-tone stainless steel link bracelet",
       "metal": "stainless steel and yellow gold ionic plated stainless steel",
       "case_size_mm": 42,
       "human_review": {
@@ -4179,6 +4543,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650168",
       "product_code": "3650168",
+      "dial": "Grey with index",
+      "bracelet": "Grey leather strap",
       "metal": "bronze ionic plated stainless steel and charcoal aluminum",
       "case_size_mm": 42,
       "human_review": {
@@ -4202,6 +4568,8 @@
       "model": "Heritage Kingmatic",
       "reference": "3650169",
       "product_code": "3650169",
+      "dial": "Green with index",
+      "bracelet": "Mesh bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4224,6 +4592,8 @@
       "model": "Heritage Kingmatic",
       "reference": "3650170",
       "product_code": "3650170",
+      "dial": "Vintage ivory with index",
+      "bracelet": "Mesh bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4246,6 +4616,8 @@
       "model": "Heritage Kingmatic",
       "reference": "3650173",
       "product_code": "3650173",
+      "dial": "Champagne with index",
+      "bracelet": "Black leather",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4268,6 +4640,8 @@
       "model": "Heritage Datron",
       "reference": "3650174",
       "product_code": "3650174",
+      "dial": "Green with index",
+      "bracelet": "Chocolate calfskin strap",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4291,6 +4665,8 @@
       "model": "Heritage Datron",
       "reference": "3650175",
       "product_code": "3650175",
+      "dial": "Blue Super-LuminNova® with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4314,6 +4690,8 @@
       "model": "Heritage Silhouette",
       "reference": "3650187",
       "product_code": "3650187",
+      "dial": "Ivory with Arabic index with index",
+      "bracelet": "Chocolate leather strap",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4337,6 +4715,8 @@
       "model": "Alta Super Sub Sea Chronograph",
       "reference": "3650200",
       "product_code": "3650200",
+      "dial": "White with Arabic index",
+      "bracelet": "Chocolate leather strap",
       "metal": "green ceramic dura stainless steel 904L",
       "case_size_mm": 43,
       "human_review": {
@@ -4360,6 +4740,8 @@
       "model": "Alta Super Sub Sea Chronograph",
       "reference": "3650201",
       "product_code": "3650201",
+      "dial": "White with Arabic index",
+      "bracelet": "Dura stainless steel 904L link bracelet",
       "metal": "green ceramic dura stainless steel 904L",
       "case_size_mm": 43,
       "human_review": {
@@ -4383,6 +4765,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650202",
       "product_code": "3650202",
+      "dial": "Black with index",
+      "bracelet": "Cognac leather",
       "metal": "stainless steel and black aluminum",
       "case_size_mm": 42,
       "human_review": {
@@ -4406,6 +4790,8 @@
       "model": "Heritage Calendoplan S Chronograph",
       "reference": "3650203",
       "product_code": "3650203",
+      "dial": "Black with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and black aluminum",
       "case_size_mm": 42,
       "human_review": {
@@ -4429,6 +4815,8 @@
       "model": "Heritage Calendoplan Chronograph",
       "reference": "3650211",
       "product_code": "3650211",
+      "dial": "Navy with index",
+      "bracelet": "Two-tone stainless steel link bracelet",
       "metal": "two-tone stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -4452,6 +4840,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650212",
       "product_code": "3650212",
+      "dial": "Blue with index",
+      "bracelet": "Blue leather",
       "metal": "stainless steel",
       "case_size_mm": 37,
       "human_review": {
@@ -4475,6 +4865,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650213",
       "product_code": "3650213",
+      "dial": "Green with index",
+      "bracelet": "Green leather",
       "metal": "stainless steel and pale gold ionic plated stainless steel",
       "case_size_mm": 37,
       "human_review": {
@@ -4498,6 +4890,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650214",
       "product_code": "3650214",
+      "dial": "Brown with index",
+      "bracelet": "Chocolate leather",
       "metal": "stainless steel and light rose gold ionic plated stainless s",
       "case_size_mm": 37,
       "human_review": {
@@ -4521,6 +4915,8 @@
       "model": "Heritage Ondoplan",
       "reference": "3650216",
       "product_code": "3650216",
+      "dial": "Grey with index",
+      "bracelet": "Stainless steel link bracelet",
       "metal": "stainless steel and pale gold ionic plated stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4544,6 +4940,8 @@
       "model": "Heritage Ondoplan",
       "reference": "3650217",
       "product_code": "3650217",
+      "dial": "Pale gold with index",
+      "bracelet": "Pale gold ionic plated stainless steel link bracelet",
       "metal": "pale gold ionic plated stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -4567,6 +4965,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650219",
       "product_code": "3650219",
+      "dial": "Black with index",
+      "bracelet": "Black leather",
       "metal": "stainless steel",
       "case_size_mm": 37,
       "human_review": {
@@ -4590,6 +4990,8 @@
       "model": "Heritage Silhouette",
       "reference": "3650220",
       "product_code": "3650220",
+      "dial": "Charcoal grey with index",
+      "bracelet": "Mesh bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4613,6 +5015,8 @@
       "model": "Heritage Silhouette",
       "reference": "3650221",
       "product_code": "3650221",
+      "dial": "Ivory with index",
+      "bracelet": "Mesh bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4636,6 +5040,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650229",
       "product_code": "3650229",
+      "dial": "Cypress with index",
+      "bracelet": "Cognac leather",
       "metal": "stainless steel and light gold ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4659,6 +5065,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650230",
       "product_code": "3650230",
+      "dial": "Navy blue with index",
+      "bracelet": "Chocolate leather",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4682,6 +5090,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650231",
       "product_code": "3650231",
+      "dial": "Light pink with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 27,
       "human_review": {
@@ -4705,6 +5115,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650234",
       "product_code": "3650234",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4728,6 +5140,8 @@
       "model": "Heritage Kingmatic",
       "reference": "3650237",
       "product_code": "3650237",
+      "dial": "Black with index",
+      "bracelet": "Brown leather",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4750,6 +5164,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650238",
       "product_code": "3650238",
+      "dial": "White with index",
+      "bracelet": "Link bracelet stainless steel and pale gold ionic plated stainless steel",
       "metal": "stainless steel and pale gold ionic plated stainless steel",
       "case_size_mm": 27,
       "human_review": {
@@ -4773,6 +5189,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650239",
       "product_code": "3650239",
+      "dial": "White with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "case_size_mm": 27,
       "human_review": {
@@ -4796,6 +5214,8 @@
       "model": "Heritage Calendoplan",
       "reference": "3650241",
       "product_code": "3650241",
+      "dial": "White with index",
+      "bracelet": "Link bracelet light gold ionic plated stainless steel",
       "metal": "light gold ionic plated stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -4819,6 +5239,8 @@
       "model": "Heritage 1917",
       "reference": "3650246",
       "product_code": "3650246",
+      "dial": "Green with index with Arabic index",
+      "bracelet": "Cognac leather",
       "metal": "two-tone stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4841,6 +5263,8 @@
       "model": "Heritage 1917",
       "reference": "3650247",
       "product_code": "3650247",
+      "dial": "Cherry with Arabic index with index",
+      "bracelet": "Cherry leather",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4863,6 +5287,8 @@
       "model": "Heritage 1917",
       "reference": "3650248",
       "product_code": "3650248",
+      "dial": "Blue with Arabic index with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4885,6 +5311,8 @@
       "model": "Heritage 1917",
       "reference": "3650249",
       "product_code": "3650249",
+      "dial": "Taupe with Arabic index with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "two-tone stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4907,6 +5335,8 @@
       "model": "Heritage 1917",
       "reference": "3650250",
       "product_code": "3650250",
+      "dial": "Silver white with index with Arabic index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel with lab grow",
       "human_review": {
         "status": "reviewed",
@@ -4929,6 +5359,8 @@
       "model": "Heritage 1917",
       "reference": "3650251",
       "product_code": "3650251",
+      "dial": "Champagne metallic with index with Arabic index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel with lab grown diamonds",
       "human_review": {
         "status": "reviewed",
@@ -4951,6 +5383,8 @@
       "model": "Heritage 1917",
       "reference": "3650253",
       "product_code": "3650253",
+      "dial": "Green vintage with index with Arabic index",
+      "bracelet": "Cognac leather",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4973,6 +5407,8 @@
       "model": "Heritage 1917",
       "reference": "3650254",
       "product_code": "3650254",
+      "dial": "Silver white with Arabic index with index",
+      "bracelet": "Black leather",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -4995,6 +5431,8 @@
       "model": "Heritage 1917",
       "reference": "3650255",
       "product_code": "3650255",
+      "dial": "Blue vintage with Arabic index with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -5017,6 +5455,8 @@
       "model": "Heritage 1917",
       "reference": "3650257",
       "product_code": "3650257",
+      "dial": "Charcoal grey with Arabic index with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel and pale gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -5039,6 +5479,8 @@
       "model": "Heritage Tempo-Matic",
       "reference": "3650264",
       "product_code": "3650264",
+      "dial": "Blue with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -5061,6 +5503,8 @@
       "model": "Heritage Tempo-Matic",
       "reference": "3650265",
       "product_code": "3650265",
+      "dial": "Warm grey with index",
+      "bracelet": "Link bracelet light yellow gold ionic plated stainless steel",
       "metal": "light yellow gold ionic plated stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -5083,6 +5527,8 @@
       "model": "Heritage Tempo-Matic",
       "reference": "3650266",
       "product_code": "3650266",
+      "dial": "Dark red with index",
+      "bracelet": "Link bracelet stainless steel",
       "metal": "stainless steel",
       "human_review": {
         "status": "reviewed",
