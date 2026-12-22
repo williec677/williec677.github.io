@@ -731,6 +731,145 @@ def summary_and_targets(browser, origin):
         print(f'PASS {width}px summary, exact target, cancel, replace and recovery', flush=True)
 
 
+
+def wrist_and_brands(chromium, origin, width, height, exported):
+    context = mobile(chromium, width, height, origin)
+    if width >= 1280:
+        context.close()
+        profile = TemporaryDirectory(dir=StaticBuild.workspace, ignore_cleanup_errors=True)
+        context = chromium.launch_persistent_context(profile.name, executable_path=shutil.which('chromium'),
+                                                     viewport={'width': width, 'height': height}, accept_downloads=True)
+        context.on('close', lambda _: profile.cleanup())
+    with context:
+        page = context.new_page()
+        page.set_default_timeout(10000)
+        errors = []
+        page.on('console', lambda item: errors.append(item.text) if item.type == 'error' else None)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        goto_app(page, origin)
+        page.locator('#onboarding-skip').click()
+        tab(page, 'Add')
+        for reference in ['124060', '126710BLNR', REF]:
+            row = quick_result(page, reference)
+            if reference == '126710BLNR':
+                row = page.locator('#results li').filter(has_text='M126710BLNR · 0002')
+            row.locator('.quick-add').click()
+            expect(row.locator('.quick-add')).to_have_text('✓')
+        tab(page, 'Collection')
+        cards = page.locator('#watches li')
+        expect(cards).to_have_count(3)
+        expect(page.locator('#watches .worn-toggle')).to_have_count(3)
+        card = cards.filter(has_text='124060')
+        expect(card.locator('.wear-badge')).to_have_text('Not worn yet')
+        toggle = card.locator('.worn-toggle')
+        expect(toggle).to_have_text('Worn Today')
+        toggle.click()
+        toggle = page.locator('#watches li').filter(has_text='124060').locator('.worn-toggle')
+        expect(toggle).to_have_text('Worn Today ✓')
+        expect(toggle).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#watches li').filter(has_text='124060').locator('.wear-badge')).to_have_text('Worn 1× · Today')
+        page.reload()
+        expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
+        tab(page, 'Collection')
+        card = page.locator('#watches li').filter(has_text='124060')
+        expect(card.locator('.worn-toggle')).to_have_text('Worn Today ✓')
+        expect(card.locator('.wear-badge')).to_have_text('Worn 1× · Today')
+        card.locator('.worn-toggle').click()
+        card = page.locator('#watches li').filter(has_text='124060')
+        expect(card.locator('.worn-toggle')).to_have_text('Worn Today')
+        expect(card.locator('.worn-toggle')).to_have_attribute('aria-pressed', 'false')
+        expect(card.locator('.wear-badge')).to_have_text('Not worn yet')
+        page.reload()
+        tab(page, 'Collection')
+        expect(page.locator('#watches li').filter(has_text='124060').locator('.wear-badge')).to_have_text('Not worn yet')
+
+        # Seed earlier Wrist Check days: 124060 worn 3 days, Hamilton once, BLNR never.
+        ids = page.evaluate("""() => Object.fromEntries(JSON.parse(localStorage.getItem('mrtictoctalk:/collector-vault/:v2') || 'null')?.watches?.map(w => [w.reference, w.id]) ?? [])""")
+        if not ids:
+            ids = page.evaluate("""() => { for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i);
+              try { const data = JSON.parse(localStorage.getItem(key)); if (Array.isArray(data.watches)) return Object.fromEntries(data.watches.map(w => [w.reference, w.id])); } catch {} } return {}; }""")
+        assert {'124060', '126710BLNR', REF} <= set(ids), ids
+        today = datetime.date.today()
+        day = lambda ago: (today - datetime.timedelta(days=ago)).isoformat()
+        page.evaluate("""wear => localStorage.setItem('mrtictoctalk:vault-extras:v1', JSON.stringify(
+            {format: 'mrtictoctalk.vault-extras', version: 1, wear, serials: {}}))""",
+                      {day(0): [ids['124060']], day(2): [ids['124060'], ids[REF]], day(5): [ids['124060']]})
+        page.reload()
+        tab(page, 'Collection')
+        expect(page.locator('#watches li').filter(has_text='124060').locator('.wear-badge')).to_have_text('Worn 3× · Today')
+        expect(page.locator('#watches li').filter(has_text=REF).locator('.wear-badge')).to_have_text('Worn 1× · 2d ago')
+        order = lambda: [next(ref for ref in ['124060', '126710BLNR', REF] if ref in text)
+                         for text in page.locator('#watches li').all_inner_texts()]
+        page.locator('#watch-sort').select_option('most-worn')
+        assert order() == ['124060', REF, '126710BLNR'], order()
+        page.locator('#watch-sort').select_option('least-worn')
+        assert order() == ['126710BLNR', REF, '124060'], order()
+        check_layout(page, width, height)
+
+        # Detail view toggle.
+        page.locator('#watch-sort').select_option('recent')
+        page.locator('#watches li').filter(has_text=REF).locator('.tile-main').click()
+        detail = page.locator('.detail-wrist')
+        expect(detail.locator('.wear-badge')).to_have_text('Worn 1× · 2d ago')
+        detail.locator('.worn-toggle').click()
+        expect(page.locator('.detail-wrist .worn-toggle')).to_have_text('Worn Today ✓')
+        expect(page.locator('.detail-wrist .wear-badge')).to_have_text('Worn 2× · Today')
+        page.go_back()
+
+        # Home brand progress.
+        tab(page, 'Home')
+        sets = page.locator('#brand-sets')
+        expect(sets).to_be_visible()
+        expect(sets.locator('.wear-stat')).to_contain_text('Wrist checks this month')
+        expect(sets.locator('.wear-stat')).to_contain_text('Worn today: 2')
+        labels = sets.locator('.brand-set-label').all_inner_texts()
+        assert labels[0].startswith('Rolex · 2 of '), labels
+        assert any(label.startswith('Hamilton · 1 of ') for label in labels), labels
+        bars = sets.locator('.brand-set progress')
+        assert bars.first.get_attribute('value') == '2'
+        check_layout(page, width, height)
+        sets.locator('.brand-set').first.click()
+        expect(page.locator('#query')).to_be_visible()
+        brand_select = page.locator('#facets select').first
+        expect(brand_select).to_have_value('Rolex')
+        rows = page.locator('#results li')
+        expect(rows.first).to_be_visible()
+        makers = page.evaluate("""() => [...document.querySelectorAll('#results li .tile-copy strong')].map(n => n.textContent)""")
+        assert makers and all(text.startswith('Rolex') for text in makers), makers
+        check_layout(page, width, height)
+
+        # Backup export carries the Wrist Check days.
+        tab(page, 'More')
+        backup = json.loads(save_download(page, page.locator('#export-json')))
+        wear = backup['vault_extras']['wear']
+        assert sorted(d for d, lst in wear.items() if ids['124060'] in lst) == sorted([day(0), day(2), day(5)]), wear
+        assert day(0) in wear and ids[REF] in wear[day(0)], wear
+        exported.append(backup)
+        assert not errors, errors
+    return backup
+
+
+def wrist_restore(browser, origin, backup):
+    with mobile(browser, 390, 844, origin) as context:
+        page = context.new_page()
+        errors = []
+        page.on('console', lambda item: errors.append(item.text) if item.type == 'error' else None)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        goto_app(page, origin)
+        tab(page, 'More')
+        restore(page, 'wrist.json', json.dumps(backup).encode())
+        tab(page, 'Collection')
+        expect(page.locator('#watches li').filter(has_text='124060').locator('.wear-badge')).to_have_text('Worn 3× · Today')
+        expect(page.locator('#watches li').filter(has_text='124060').locator('.worn-toggle')).to_have_text('Worn Today ✓')
+        saved = page.evaluate("() => JSON.parse(localStorage.getItem('mrtictoctalk:vault-extras:v1')).wear")
+        assert saved == backup['vault_extras']['wear'], (saved, backup['vault_extras']['wear'])
+        # Merge keeps the restored days.
+        tab(page, 'More')
+        page.locator('#restore-mode').select_option('merge')
+        restore(page, 'wrist.json', json.dumps(backup).encode())
+        assert page.evaluate("() => JSON.parse(localStorage.getItem('mrtictoctalk:vault-extras:v1')).wear") == saved
+        assert not errors, errors
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
@@ -754,6 +893,11 @@ def main():
                     backup_with_photos_in_find(browser, origin, backup)
                     bulk_delete_cleanup(browser, origin, backup)
                 print(f'{width} × {height}: catalogue, collection, offline Wishlist, installability and layout passed', flush=True)
+            exported = []
+            wrist_and_brands(browser, origin, 390, 844, exported)
+            wrist_and_brands(browser, origin, 1280, 800, exported)
+            wrist_restore(browser, origin, exported[0])
+            print('Wrist Check, wear sorting, brand progress and wear backup on 390px and 1280px passed', flush=True)
             add_destination_history(browser, origin)
             edit_history(browser, origin)
             print('Add destination history, clean editor exits and repeated Back passed', flush=True)

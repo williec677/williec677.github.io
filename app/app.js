@@ -14,7 +14,27 @@ import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, save
 const byId = id => document.getElementById(id);
 const db = openCollection();
 const preparePhoto = async file => (await import('../assets/js/vault-photos.js')).preparePhoto(file);
-let prices;
+let prices, wrist;
+let wristRequest;
+function loadWrist() {
+  wristRequest ??= import('./wrist.js').then(module => {
+    wrist = module;
+    module.setupWrist({ rerender: () => render(), catalogue: () => catalogue, browse: browseBrand });
+    render();
+  }).catch(() => { wristRequest = undefined; });
+}
+async function browseBrand(name) {
+  destination = 'collection';
+  navigateTab('add');
+  try {
+    await preloadCatalogue();
+    if (filters.brand !== name) {
+      byId('reset-facets').click();
+      filters.chooseBrand(name);
+    }
+    byId('search-status').scrollIntoView({ block: 'start' });
+  } catch { status('The catalogue could not be loaded. Try again.'); }
+}
 const query = byId('query');
 const addForm = byId('add-form');
 const valueDialog = byId('value-dialog');
@@ -335,6 +355,7 @@ function ownedCard({ watch, cents, label }, { selectable = false } = {}) {
     control.addEventListener('contextmenu', event => event.preventDefault());
   }
   li.append(control);
+  wrist?.decorateCard(li, watch);
   return li;
 }
 
@@ -526,6 +547,8 @@ function renderCollection(entries = ownedEntries()) {
     (!brand.value || watch.brand === brand.value) && (!unvalued || cents == null) &&
     [watch.brand, watch.model, watch.reference].join(' ').toLocaleLowerCase().includes(search));
   if (sorters[sort]) visible.sort(sorters[sort]);
+  const worn = wrist?.sortOwned(visible, sort, watchName);
+  if (worn) visible.splice(0, visible.length, ...worn);
   const list = byId('watches');
   const focusId = list.contains(document.activeElement) ? document.activeElement.dataset.watch : null;
   list.classList.toggle('compact', layout === 'list');
@@ -548,8 +571,11 @@ function renderCollection(entries = ownedEntries()) {
 
 function render() {
   const { watches } = state;
+  if (watches.length && !wrist) loadWrist();
+  wrist?.refreshWear();
   const totals = collectionValue(watches, prices);
   const entries = ownedEntries(totals);
+  wrist ? wrist.renderWristHome(state.error ? [] : watches) : (byId('brand-sets').hidden = true);
   if (catalogue) {
     progress = completion(catalogue, watches);
     const root = byId('collection-progress');
@@ -1460,6 +1486,7 @@ function renderDetail(root, { watch, cents, label }) {
   const overview = make('div', undefined, 'detail-overview');
   overview.append(make('h2', watchName(watch)), make('p', caption(watch.reference), 'reference'),
     make('p', cents == null ? 'Add value' : formatValue(cents), 'detail-value'));
+  if (wrist) overview.append(wrist.detailWrist(watch));
   if (cents != null) overview.append(make('p', sourceLabel(label), 'label'));
   const values = make('section', undefined, 'surface detail-section');
   const list = make('dl', undefined, 'facts');
