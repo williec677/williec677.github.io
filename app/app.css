@@ -597,3 +597,6 @@ details.surface[open] summary { margin-bottom: 12px; }
 #share-text { margin-bottom: 14px; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.7; font-variant-numeric: tabular-nums; }
 .target-hit { display: block; color: #82e2b7; overflow-wrap: anywhere; font-size: .875rem; }
 #restore-mode { width: 100%; }
+
+.share-option { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.share-option input { width: 22px; min-height: 22px; margin: 0; }

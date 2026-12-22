@@ -129,8 +129,9 @@ test('market data count comes from all three files and the directory keeps every
   const chartData = html.match(/<script id="market-data" type="application\/json">(.*?)<\/script>/s);
   assert.deepEqual(JSON.parse(chartData[1]), rows);
   const app = readFileSync(resolve(process.env.SITE_DIR, 'app/index.html'), 'utf8');
-  const prices = app.match(/<script id="market-data" type="application\/json">(.*?)<\/script>/s);
-  assert.deepEqual(JSON.parse(prices[1]), json(dir + 'prices.json'));
+  assert.ok(!app.includes('id="market-data"'));
+  const prices = readFileSync(resolve(process.env.SITE_DIR, 'app/observations.json'), 'utf8');
+  assert.deepEqual(JSON.parse(prices), json(dir + 'prices.json'));
   if (process.env.BASE_SITE_DIR) {
     const base = readFileSync(resolve(process.env.BASE_SITE_DIR, 'market-intelligence/index.html'), 'utf8');
     const originals = [...base.matchAll(/<details class="data-record"[^>]*data-record-id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
