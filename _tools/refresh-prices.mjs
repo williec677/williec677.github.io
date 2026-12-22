@@ -41,7 +41,11 @@ function checkSource(row, record) {
     assert((/^\/(en-us|us-en|us)\//.test(url.pathname) || (url.hostname === 'www.tudorwatch.com' && /^\/en\//.test(url.pathname)) ||
       (['timex.com', 'www.timex.com'].includes(url.hostname) && /^\/products\//.test(url.pathname)) ||
       (url.hostname === 'www.christopherward.com' && /\.html$/.test(url.pathname)) ||
-      (url.hostname === 'www.orientwatchusa.com' && /^\/products\//.test(url.pathname))) && row.source_name === record.maker + ' US' &&
+      (url.hostname === 'www.orientwatchusa.com' && /^\/products\//.test(url.pathname)) ||
+      (url.hostname === 'www.oris.ch' && /^\/en-US\/product\/watch\//.test(url.pathname)) ||
+      (url.hostname === 'epos.ch' && /^\/en\/product\//.test(url.pathname)) ||
+      (url.hostname === 'www.glycinewatches.com' && /^\/products\//.test(url.pathname)) ||
+      (url.hostname === 'www.mauricelacroix.com' && /^\/us_en\//.test(url.pathname))) && row.source_name === record.maker + ' US' &&
       ['msrp', 'retail'].includes(row.price_type), 'Expected the US maker page and price type');
   } else {
     const [name, ...types] = dealers.get(url.hostname.replace(/^www[.]/,'')) ?? [];
