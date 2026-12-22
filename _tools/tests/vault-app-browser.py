@@ -827,6 +827,41 @@ def wrist_and_brands(chromium, origin, width, height, exported):
         assert any(label.startswith('Hamilton · 1 of ') for label in labels), labels
         bars = sets.locator('.brand-set progress')
         assert bars.first.get_attribute('value') == '2'
+        # Share Summary never includes Wrist Check data.
+        page.locator('#share-card summary').click()
+        share = page.locator('#share-text').inner_text()
+        assert share and not re.search(r'worn|wrist', share, re.I), share
+        page.locator('#share-card summary').click()
+
+        # Duplicate copies of one catalogue variant count once, and unmatched manual watches are left out.
+        tab(page, 'More')
+        saved_backup = json.loads(save_download(page, page.locator('#export-json')))
+        sub = next(watch for watch in saved_backup['watches'] if watch['reference'] == '124060')
+        assert sub.get('catalogue_id'), sub
+        extra = json.loads(json.dumps(saved_backup))
+        extra['watches'].append(dict(sub, id='duplicate-sub'))
+        extra['watches'].append({'id': 'manual-rolex', 'brand': 'Rolex', 'model': 'Handmade custom piece', 'reference': '',
+                                 'era': 'unknown', 'source': 'manual', 'added_on': sub['added_on'],
+                                 'purchase_date': '', 'purchase': None, 'estimate': None, 'last_service': '', 'next_service': '',
+                                 'condition': '', 'box_papers': '', 'notes': ''})
+        page.locator('#restore-mode').select_option('replace')
+        restore(page, 'dedupe.json', json.dumps(extra).encode())
+        tab(page, 'Collection')
+        expect(page.locator('#watches li')).to_have_count(5)
+        tab(page, 'Home')
+        labels = sets.locator('.brand-set-label').all_inner_texts()
+        assert labels[0].startswith('Rolex · 2 of '), labels
+        assert any(label.startswith('Hamilton · 1 of ') for label in labels), labels
+        assert bars.first.get_attribute('value') == '2'
+        page.locator('#share-card summary').click()
+        share = page.locator('#share-text').inner_text()
+        assert 'Rolex · 4' in share and '3 of ' in share and not re.search(r'worn|wrist', share, re.I), share
+        page.locator('#share-card summary').click()
+        tab(page, 'More')
+        page.locator('#restore-mode').select_option('replace')
+        restore(page, 'original.json', json.dumps(saved_backup).encode())
+        tab(page, 'Home')
+        expect(sets.locator('.brand-set-label').first).to_contain_text('Rolex · 2 of ')
         check_layout(page, width, height)
         sets.locator('.brand-set').first.click()
         expect(page.locator('#query')).to_be_visible()

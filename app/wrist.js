@@ -2,7 +2,7 @@
    Wrist Check log (assets/js/vault-wear-log.js), which the main Vault JSON backup already carries. */
 import { make } from '../watch-search/collection-actions.js';
 import { daysBetween, localDay, openExtras } from '../assets/js/vault-wear-log.js';
-import { exactRecord } from '../watch-search/photos.js';
+import { completion } from './discovery.js';
 
 const byId = id => document.getElementById(id);
 let extras, wear = {}, rerender = () => {}, catalogueOf = () => null, browse = () => {};
@@ -31,16 +31,12 @@ export function sortByWear(entries, datesOf, direction, nameOf) {
   });
 }
 
-// Owned watches per brand against that brand's catalogue size, most owned first.
+// Unique matched catalogue variants owned per brand against that brand's catalogue size, most owned first.
+// Same logic as the catalogue completion meter: duplicate copies count once and unmatched manual watches are left out.
 export function brandProgress(watches, catalogue) {
   const totals = new Map(catalogue.index.brands.map(brand => [brand.name, brand.count]));
-  const owned = new Map();
-  for (const watch of watches) {
-    const brand = exactRecord(watch, catalogue)?.maker ?? String(watch.brand ?? '').trim();
-    const name = totals.has(brand) ? brand : [...totals.keys()].find(key => key.toLowerCase() === brand.toLowerCase());
-    if (name) owned.set(name, (owned.get(name) ?? 0) + 1);
-  }
-  return [...owned].map(([brand, count]) => ({ brand, owned: count, total: totals.get(brand) }))
+  return [...completion(catalogue, watches).brands].filter(([brand]) => totals.has(brand))
+    .map(([brand, count]) => ({ brand, owned: count, total: totals.get(brand) }))
     .sort((a, b) => b.owned - a.owned || a.brand.localeCompare(b.brand));
 }
 

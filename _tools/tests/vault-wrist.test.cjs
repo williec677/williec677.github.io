@@ -50,22 +50,35 @@ test('Most worn and Needs wrist time sort owned watches by wear count', async ()
   assert.equal(ids(entries), 'abcd', 'input order is not changed');
 });
 
-test('brand progress counts owned watches per catalogue brand, most owned first', async () => {
+test('brand progress counts unique matched catalogue variants per brand, most owned first', async () => {
   const {brandProgress} = await load('app/wrist.js');
+  const {completion} = await load('app/discovery.js');
   const catalogue = {
-    index: {brands: [{name: 'Rolex', count: 377}, {name: 'Tudor', count: 209}, {name: 'Omega', count: 300}]},
-    records: [{id: 'r1', maker: 'Rolex', product_code: 'M126600-0002', reference: '126600'}]
+    index: {brands: [{name: 'Rolex', count: 377}, {name: 'Tudor', count: 209}, {name: 'Hamilton', count: 284}]},
+    records: [
+      {id: 'r1', maker: 'Rolex', model: 'Submariner', collection: 'Submariner', product_code: 'M124060-0001', reference: '124060'},
+      {id: 'r2', maker: 'Rolex', model: 'GMT-Master II', collection: 'GMT-Master II', product_code: 'M126710BLNR-0002', reference: '126710BLNR'},
+      {id: 'h1', maker: 'Hamilton', model: 'Khaki Field Mechanical 38mm', collection: 'Khaki Field', product_code: 'H69439931', reference: 'H69439931'}
+    ]
   };
+  const sub = {brand: 'Rolex', model: 'Submariner', reference: '124060', catalogue_id: 'r1'};
   const watches = [
-    {id: '1', brand: 'rolex', model: 'Sea-Dweller'},
-    {id: '2', brand: 'Rolex', model: 'GMT'},
-    {id: '3', brand: 'Tudor', model: 'Black Bay'},
-    {id: '4', brand: 'Custom Brand', model: 'One off'},
-    {id: '5', brand: '', model: 'Unknown'}
+    {id: '1', ...sub},
+    {id: '2', ...sub}, // second copy of the same catalogue variant
+    {id: '3', brand: 'Rolex', model: 'GMT-Master II', reference: '126710BLNR', catalogue_id: 'r2'},
+    {id: '4', brand: 'Hamilton', model: 'Khaki Field Mechanical 38mm', reference: 'H69439931', catalogue_id: 'h1'},
+    {id: '5', brand: 'Rolex', model: 'My custom Rolex build', reference: ''}, // unmatched manual watch
+    {id: '6', brand: 'Tudor', model: 'Handmade Tudor homage', reference: ''}, // unmatched manual watch
+    {id: '7', brand: 'Custom Brand', model: 'One off'}
   ];
   assert.deepEqual(brandProgress(watches, catalogue), [
-    {brand: 'Rolex', owned: 2, total: 377}, {brand: 'Tudor', owned: 1, total: 209}
+    {brand: 'Rolex', owned: 2, total: 377}, {brand: 'Hamilton', owned: 1, total: 284}
   ]);
+  // Matches the existing catalogue completion counts exactly.
+  assert.deepEqual([...completion(catalogue, watches).brands].sort(), [['Hamilton', 1], ['Rolex', 2]]);
+  // Two copies alone count as 1, and an unmatched manual watch alone shows no brand bar.
+  assert.deepEqual(brandProgress([{id: 'a', ...sub}, {id: 'b', ...sub}], catalogue), [{brand: 'Rolex', owned: 1, total: 377}]);
+  assert.deepEqual(brandProgress([{id: 'c', brand: 'Rolex', model: 'My custom Rolex build'}], catalogue), []);
   assert.deepEqual(brandProgress([], catalogue), []);
 });
 
@@ -115,4 +128,27 @@ test('the service worker precaches the Wrist Check module at version 20', () => 
   const source = fs.readFileSync(path.join(__dirname, '../../app/sw.js'), 'utf8');
   assert.match(source, /const VERSION = 20;/);
   assert.match(source, /'\/app\/wrist\.js'/);
+});
+
+test('service worker v20 precaches wrist.js and deletes the v19 shell and photo caches', async () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const source = fs.readFileSync(path.join(__dirname, '../../app/sw.js'), 'utf8');
+  const index = fs.readFileSync(path.join(__dirname, '../../watch-search/data/index.json'), 'utf8');
+  const prefix = 'mrtictoctalk-vault-app-';
+  const handlers = new Map(), cached = [], removed = [], opened = [];
+  const self = {location: {origin: 'https://mrtictoctalk.com'}, clients: {claim: async () => {}}, skipWaiting: async () => {},
+    addEventListener: (name, fn) => handlers.set(name, fn)};
+  const keys = [prefix + 'shell-19', prefix + 'photos-19', prefix + 'shell-20', prefix + 'photos-20', 'unrelated'];
+  vm.runInNewContext(source, {self, URL, Request, Response,
+    caches: {open: async key => { opened.push(key); return {addAll: async requests => { for (const request of requests) cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); }, put: async () => {}}; },
+      keys: async () => keys, delete: async key => { removed.push(key); return true; },
+      match: async () => undefined},
+    fetch: async request => { cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); return new Response(index); }});
+  const run = name => new Promise((resolve, reject) => handlers.get(name)({waitUntil: task => task.then(resolve, reject)}));
+  await run('install');
+  assert.ok(opened.includes(prefix + 'shell-20'), opened.join(','));
+  assert.ok(cached.includes('/app/wrist.js'), 'wrist.js is precached');
+  await run('activate');
+  assert.deepEqual(removed.sort(), [prefix + 'photos-19', prefix + 'shell-19']);
 });
