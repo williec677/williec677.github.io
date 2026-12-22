@@ -2052,3 +2052,13 @@ Window checked: ~2026-12-21 6:20 PM ET through ~2026-12-22 8:25 AM ET. Published
 | 2026-12-22 | Hodinkee Year in Review #19 Longines HydroConquest 39mm; Fratello Omega event photo report; Worn & Wound My Year in Watches essay; Time+Tide Tom's 3 most worn watches of 2026; X News Vacheron Constantin Chrono24 2026 report (already covered Dec 18) | RSS, X News | Skipped: year in review / event photo report / essays / already covered |
 
 Window checked: ~2026-12-22 8:25 AM ET through ~2026-12-22 12:20 PM ET. Published: artya-tiny-purity-fossilised-wood-coral-haute-rive-honoris-monaco-news (12:20 PM ET).
+
+## Check run 2026-12-22 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-22 | CHECK RUN: Dec 22 6:20 PM ET news run. Window ~Dec 22 12:20 PM ET to ~Dec 22 6:20 PM ET. | Hodinkee, Monochrome, Fratello, W&W, Revolution, aBlogtoWatch, Time+Tide, SJX, Deployant, Quill & Pad, G-Central, Escapement, WatchAdvice RSS (WatchPro 403, Reddit 429, Watchonista 403, Horlogerie.no 404); X searchPostsAll & searchNews; web search (WatchPro, Reddit, YouTube, general); U-Treasure; ER-API Dec 22 rates (161.686 JPY/USD) | 1 standalone post |
+| 2026-12-22 | Transformers x Seiko Collaboration Watch (U-Treasure TN0700038100, The Transformers: The Movie 40th Anniversary): 300 pcs individually serial numbered, 39.8 x 47.0 x 12.8mm stainless steel, Hardlex, 10 bar, silver dial with Autobot red left subdial & Decepticon purple right subdial, dual emblems at 12, LumiBrite, Made in Japan quartz (+/-15 sec/mo, ~3 yr battery), steel bracelet with one push three fold clasp (14.5 to 19.5cm), 3 yr Seiko warranty, commemorative 40th anniversary tin box; preorders Dec 22, 2026 12:00 JST to Apr 30, 2027 23:59 JST at ¥59,400 tax incl. (about $367 USD conversion), shipping around Jul 21, 2027 | U-Treasure, Gizmochina, Dtimes, Fashiontrend (Dec 22) | Covered (standalone): 2026-12-22-seiko-transformers-40th-anniversary-limited-edition-watch-news |
+| 2026-12-22 | Worn & Wound Review: Santurce Pitirre True GMT Automatic ($999, 38mm, Miyota 9075, 300m, existing model review); Hodinkee Year in Review #18 (2026 Concorso d'Eleganza Villa d'Este with A. Lange & Sohne); WatchAdvice feature on Grand Seiko Evolution 9 Ushio 300 Diver (2026 GPHG design); WatchPro UK PM Andy Burnham 10 year plan column; no new confirmed updates on Casio UK Yotpo / Rolex / Omega cyberattack affected counts | RSS, web search, X | Skipped: review of existing model / year in review / GPHG feature / opinion column / no material breach update |
+
+Window checked: ~2026-12-22 12:20 PM ET through ~2026-12-22 6:20 PM ET. Published: seiko-transformers-40th-anniversary-limited-edition-watch-news (6:15 PM ET).
