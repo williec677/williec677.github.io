@@ -1,0 +1,18 @@
+[
+  {
+    "id": "grand-seiko-sbgh345",
+    "product_code": "SBGH345",
+    "metal": "Ever brilliant steel",
+    "dial": "Deep scarlet",
+    "source_name": "Grand Seiko US",
+    "source_url": "https://www.grand-seiko.com/us-en/collections/sbgh345g",
+    "price_usd": 7400,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Grand Seiko",
+    "reference": "SBGH345",
+    "bracelet": "Ever brilliant steel",
+    "case_size_mm": 40
+  }
+]
