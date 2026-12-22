@@ -10,6 +10,7 @@
       "model": "Panthère de Cartier",
       "reference": "HPI01129",
       "product_code": "HPI01129",
+      "bracelet": "Rhodium-finish 18K white gold",
       "metal": "White gold 750/1000",
       "case_size_mm": "30.3 x 22",
       "human_review": {
@@ -378,6 +379,7 @@
       "model": "Santos de Cartier",
       "reference": "HPI01687",
       "product_code": "HPI01687",
+      "dial": "Silvered sunray-effect",
       "metal": "White gold 750/1000",
       "case_size_mm": "47.5 x 39.8",
       "human_review": {
@@ -1114,6 +1116,8 @@
       "model": "Panthère de Cartier",
       "reference": "W2PN0016",
       "product_code": "W2PN0016",
+      "dial": "Silvered",
+      "bracelet": "Yellow gold 750/1000 and steel",
       "metal": "Stainless steel and gold",
       "case_size_mm": "42 x 31",
       "human_review": {
@@ -1390,6 +1394,7 @@
       "model": "Santos de Cartier",
       "reference": "W2SA0035",
       "product_code": "W2SA0035",
+      "bracelet": "Steel",
       "metal": "Stainless steel and gold",
       "case_size_mm": "47.5 x 37.7",
       "human_review": {
@@ -1873,6 +1878,8 @@
       "model": "Tank Must de Cartier",
       "reference": "W4TA0030",
       "product_code": "W4TA0030",
+      "dial": "Silvered",
+      "bracelet": "Black brushed calfskin strap",
       "metal": "Steel",
       "case_size_mm": "33.7 x 25.5",
       "human_review": {
@@ -2678,6 +2685,8 @@
       "model": "Panthère de Cartier",
       "reference": "WGPN0051",
       "product_code": "WGPN0051",
+      "dial": "Silvered",
+      "bracelet": "Yellow gold 750/1000",
       "metal": "Gold",
       "case_size_mm": "42 x 31",
       "human_review": {
@@ -2885,6 +2894,8 @@
       "model": "Santos de Cartier",
       "reference": "WGSA0010",
       "product_code": "WGSA0010",
+      "dial": "Silvered opaline",
+      "bracelet": "Yellow gold 750/1000",
       "metal": "Gold",
       "case_size_mm": "41.9 x 35.1",
       "human_review": {
@@ -3092,6 +3103,7 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0083",
       "product_code": "WGSA0083",
+      "bracelet": "Green alligator-skin strap",
       "metal": "Rose gold",
       "case_size_mm": "46.6 x 33.9",
       "human_review": {
@@ -3322,6 +3334,8 @@
       "model": "Santos-Dumont",
       "reference": "WGSA0113",
       "product_code": "WGSA0113",
+      "dial": "Copper inspired",
+      "bracelet": "Brown alligator leather strap",
       "metal": "Platinum",
       "case_size_mm": "46.6 x 33.9",
       "human_review": {
@@ -3621,6 +3635,7 @@
       "model": "Tank Normale",
       "reference": "WGTA0108",
       "product_code": "WGTA0108",
+      "bracelet": "Brown alligator-skin strap",
       "metal": "Gold",
       "case_size_mm": "32.6 x 25.7",
       "human_review": {
@@ -3828,6 +3843,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0300",
       "product_code": "WGTA0300",
+      "dial": "Silvered satin-brushed",
+      "bracelet": "Semi-matte navy blue alligator leather strap",
       "metal": "Gold",
       "case_size_mm": "44.4 x 24.4",
       "human_review": {
@@ -4035,6 +4052,8 @@
       "model": "Tank Américaine",
       "reference": "WGTA0353",
       "product_code": "WGTA0353",
+      "dial": "Satin-brushed silvered with sunray effect",
+      "bracelet": "Shiny navy blue alligator leather strap",
       "metal": "Gold",
       "case_size_mm": "27.95 x 15.2",
       "human_review": {
@@ -4265,6 +4284,7 @@
       "model": "Santos de Cartier skeleton",
       "reference": "WHSA0016",
       "product_code": "WHSA0016",
+      "bracelet": "Rose gold 750/1000",
       "metal": "Rose gold",
       "case_size_mm": "47.5 x 39.74",
       "human_review": {
@@ -4518,6 +4538,7 @@
       "model": "Tank Normale",
       "reference": "WHTA0021",
       "product_code": "WHTA0021",
+      "bracelet": "Brown alligator-skin strap",
       "metal": "Gold",
       "case_size_mm": "35.2 x 27.8",
       "human_review": {
@@ -5300,6 +5321,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0061",
       "product_code": "WJPN0061",
+      "dial": "Silver",
+      "bracelet": "Rose gold 750/1000",
       "metal": "Rose gold",
       "case_size_mm": "30.3 x 22",
       "human_review": {
@@ -5507,6 +5530,8 @@
       "model": "Panthère de Cartier",
       "reference": "WJPN0090",
       "product_code": "WJPN0090",
+      "dial": "Black lacquer",
+      "bracelet": "Yellow gold 750/1000",
       "metal": "Gold",
       "case_size_mm": "36.5 x 26.7",
       "human_review": {
@@ -5852,6 +5877,8 @@
       "model": "Tank Américaine",
       "reference": "WJTA0067",
       "product_code": "WJTA0067",
+      "dial": "Silvered, satin-finish and sunray-effect",
+      "bracelet": "White gold 750/1000",
       "metal": "White gold 750/1000",
       "case_size_mm": "27.95 x 15.2",
       "human_review": {
@@ -6634,6 +6661,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0010",
       "product_code": "WSSA0010",
+      "dial": "Silvered opaline",
+      "bracelet": "Steel",
       "metal": "Steel",
       "case_size_mm": "41.9 x 35.1",
       "human_review": {
@@ -6841,6 +6870,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0062",
       "product_code": "WSSA0062",
+      "dial": "Graduated green",
+      "bracelet": "Steel",
       "metal": "Steel",
       "case_size_mm": "47.5 x 39.8",
       "human_review": {
@@ -7048,6 +7079,8 @@
       "model": "Santos de Cartier",
       "reference": "WSSA0096",
       "product_code": "WSSA0096",
+      "dial": "Black",
+      "bracelet": "Steel",
       "metal": "Steel",
       "case_size_mm": "47.5 x 39.8",
       "human_review": {
@@ -7163,6 +7196,8 @@
       "model": "Tank Française",
       "reference": "WSTA0074",
       "product_code": "WSTA0074",
+      "dial": "Silvered",
+      "bracelet": "Steel",
       "metal": "Steel",
       "case_size_mm": "32 x 27",
       "human_review": {
@@ -7370,6 +7405,8 @@
       "model": "Tank Américaine",
       "reference": "WSTA0116",
       "product_code": "WSTA0116",
+      "dial": "Silvered sunray",
+      "bracelet": "Shiny blue alligator-skin strap",
       "metal": "Steel",
       "case_size_mm": "27.95 x 15.2",
       "human_review": {
