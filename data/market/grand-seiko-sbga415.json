@@ -1,0 +1,18 @@
+[
+  {
+    "id": "grand-seiko-sbga415",
+    "product_code": "SBGA415",
+    "metal": "High-Intensity Titanium",
+    "dial": "Light gray",
+    "source_name": "Grand Seiko US",
+    "source_url": "https://www.grand-seiko.com/us-en/collections/sbga415g",
+    "price_usd": 7200,
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2026-12-21",
+    "brand": "Grand Seiko",
+    "reference": "SBGA415",
+    "bracelet": "High-Intensity Titanium",
+    "case_size_mm": 40
+  }
+]
