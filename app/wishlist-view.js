@@ -1,3 +1,4 @@
+import { targetHits } from './prices.mjs';
 import { caption } from './discovery.js';
 import { dollarsToCents, moneyInput } from '../watch-search/collection-store.js';
 import { button, make } from '../watch-search/collection-actions.js';
@@ -7,7 +8,7 @@ import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-export function setupWishlist({ status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch }) {
+export function setupWishlist({ priceFor, status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch }) {
   const store = openWishlist();
   const list = byId('wanted-watches');
   const add = byId('add-wanted');
@@ -37,6 +38,13 @@ export function setupWishlist({ status, showDialog, closeDialog, requestClose, p
       if (watch.target === null) copy.append(make('span', 'No target set', 'reference'));
       else copy.append(make('span', 'Target price', 'reference'),
         make('span', formatValue(watch.target), 'watch-value'));
+      if (watch.target !== null) {
+        const hits = targetHits(priceFor(watch), watch.target);
+        if (hits.length) {
+          copy.append(make('strong', 'At or below target', 'target-hit'));
+          for (const hit of hits) copy.append(make('span', hit, 'target-hit'));
+        }
+      }
       row.append(edit, shoppingLink(watch));
       return row;
     }));

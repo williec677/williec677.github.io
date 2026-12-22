@@ -81,3 +81,20 @@ export function pricePanel(summary, heading = 'h2', watch = {}) {
     }).join('')+'</div><a href="/market-intelligence/methodology/">Methodology</a> · '+
     '<a href="https://www.facebook.com/MrTicTocTalk">Report a bad price</a></section>';
 }
+
+export function targetHits(summary, target) {
+  if (!summary || !Number.isSafeInteger(target)) return [];
+  const tiers = [['msrp', 'Official Retail (MSRP)'], ['retail', 'Official Retail'],
+    ['listing', 'Dealer Asking'], ['sold', 'Completed Sold']];
+  const groups = Array.isArray(summary.groups) ? summary.groups : [];
+  const valid = value => Number.isSafeInteger(value) && value > 0;
+  return tiers.flatMap(([type, label]) => groups
+    .filter(row => row.price_type === type && row.count > 0 && !row.stale)
+    .flatMap(row => {
+      // Official quotes use the brand price. Market tiers use a median only once it is shown (3 or more comps).
+      const amount = retail(row) ? Math.round(row.price_usd * 100) : row.count >= 3 ? row.median : null;
+      if (!valid(amount) || amount > target) return [];
+      const condition = row.condition ? ' · ' + row.condition.replace('_', ' ') : '';
+      return [label + condition + ' · ' + formatValue(amount) + ' · ' + row.observed_date];
+    }));
+}

@@ -81,7 +81,7 @@ def goto_app(page, origin):
     page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
     assert page.evaluate('isSecureContext')
     assert page.evaluate('navigator.serviceWorker.controller.scriptURL') == origin + '/app/sw.js'
-    expect(page.locator('meta[name=robots]')).to_have_attribute('content', 'noindex, nofollow')
+    expect(page.locator('meta[name=robots]')).to_have_attribute('content', 'index, follow')
 
 
 def tab(page, name):
@@ -104,6 +104,7 @@ def quick_result(page, reference):
 def restore(page, name, data):
     page.locator('#backup-file').set_input_files(
         {'name': name, 'mimeType': 'application/json', 'buffer': data})
+    page.once('dialog', lambda dialog: dialog.accept())
     page.get_by_role('button', name='Import backup').click()
     expect(page.locator('#backup-feedback')).to_contain_text('imported')
 
@@ -329,8 +330,8 @@ def main_flow(browser, origin, width, height, output):
     expect(card).to_contain_text('126710BLNR')
     expect(card).to_contain_text('No target set')
     card.get_by_role('button').click()
-    expect(page.get_by_label('Target price (USD)')).to_have_value('')
-    page.get_by_label('Target price (USD)').fill('12345.67')
+    expect(page.get_by_label('Target price (USD, optional)')).to_have_value('')
+    page.get_by_label('Target price (USD, optional)').fill('12345.67')
     page.get_by_role('button', name='Save watch').click()
     expect(card).to_contain_text('$12,345.67')
     capture(page, output, '10-wishlist')
@@ -616,6 +617,80 @@ def update_flow(browser, origin, source):
     context.close()
 
 
+def summary_and_targets(browser, origin):
+    for width in [320, 360, 390, 412, 1280]:
+        context = browser.new_context(viewport={'width': width, 'height': 840}, is_mobile=width < 600,
+                                      has_touch=width < 600)
+        context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin + '/')
+                      else route.abort())
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(navigator, 'share', {value: ({text}) => window.shared = text})")
+        goto_app(page, origin)
+        tab(page, 'Add')
+        page.locator('#query').fill('126710BLNR')
+        priced = page.locator('#results li').filter(has_text='M126710BLNR · 0003')
+        priced.locator('.quick-add').click()
+        expect(priced.locator('.owned-badge')).to_be_visible()
+        tab(page, 'More')
+        backup = json.loads(save_download(page, page.locator('#export-json')))
+        duplicate = dict(backup['watches'][0], id='another', purchase=250099, notes='private note')
+        backup['watches'].append(duplicate)
+        restore(page, 'pair.json', json.dumps(backup).encode())
+        tab(page, 'Home')
+        page.locator('#share-card summary').click()
+        summary = page.locator('#share-text')
+        for expected in ['Rolex · 2', '1 of ', 'unique variants', '$23,600', '$2,500.99']:
+            expect(summary).to_contain_text(expected)
+        page.locator('#share-summary').click()
+        assert page.evaluate('window.shared') == summary.text_content()
+        assert 'private note' not in summary.text_content()
+        check_layout(page, width, 840)
+        tab(page, 'Wishlist')
+        page.locator('#add-wanted').click()
+        page.locator('#query').fill('126710BLNR')
+        priced.locator('.quick-add').click()
+        tab(page, 'Wishlist')
+        card = page.locator('#wanted-watches li').first
+        for amount in ['11799.99', '11800']:
+            card.get_by_role('button').click()
+            page.locator('#wanted-form input[name=target]').fill(amount)
+            page.get_by_role('button', name='Save watch').click()
+            expect(page.locator('#wanted-dialog')).to_be_hidden()
+            expect(card.locator('.target-hit')).to_have_count(2 if amount == '11800' else 0)
+        expect(card).to_contain_text('Official Retail')
+        check_layout(page, width, 840)
+        tab(page, 'More')
+        page.locator('#restore-mode').select_option('replace')
+        empty = json.dumps(dict(backup, watches=[])).encode()
+        page.locator('#backup-file').set_input_files({'name':'empty.json', 'mimeType':'application/json', 'buffer':empty})
+        page.once('dialog', lambda d: d.dismiss())
+        page.locator('#import-backup').click()
+        expect(page.locator('#backup-feedback')).to_have_text('Restore cancelled.')
+        assert len(json.loads(save_download(page, page.locator('#export-json')))['watches']) == 2
+        if width == 320:
+            page.evaluate('''() => {
+                const write = Storage.prototype.setItem;
+                Storage.prototype.setItem = function(key, value) {
+                    if (key.endsWith('before-replace:v1')) throw new DOMException('Full', 'QuotaExceededError');
+                    write.call(this, key, value);
+                };
+                window.enableStorage = () => { Storage.prototype.setItem = write; };
+            }''')
+            page.once('dialog', lambda dialog: dialog.accept())
+            page.locator('#import-backup').click()
+            expect(page.locator('#backup-feedback')).to_contain_text('Your collection is unchanged')
+            page.evaluate('enableStorage()')
+            assert len(json.loads(save_download(page, page.locator('#export-json')))['watches']) == 2
+        restore(page, 'empty.json', empty)
+        assert not json.loads(save_download(page, page.locator('#export-json')))['watches']
+        copy = save_download(page, page.locator('#recovery'))
+        assert len(json.loads(copy)['watches']) == 2
+        restore(page, 'recover.json', copy)
+        check_layout(page, width, 840)
+        context.close()
+        print(f'PASS {width}px summary, exact target, cancel, replace and recovery', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
@@ -628,6 +703,9 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         origin = 'http://127.0.0.1:' + str(server.server_port)
         with sync_playwright() as playwright:
+            desktop = playwright.chromium.launch(executable_path=shutil.which('chromium'))
+            summary_and_targets(desktop, origin)
+            desktop.close()
             browser = playwright.chromium
             for width, height in VIEWPORTS:
                 backup, wanted = main_flow(browser, origin, width, height, args.screens if width == 412 else None)
