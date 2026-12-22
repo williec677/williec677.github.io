@@ -617,3 +617,31 @@ details.surface[open] summary { margin-bottom: 12px; }
 .brand-set progress::-moz-progress-bar { background: var(--gold); }
 @media (min-width: 900px) { .brand-sets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; } }
 .worn-toggle, .brand-set { scroll-margin-bottom: 110px; scroll-margin-top: 80px; }
+
+/* Collector Badges and card Compare shortcuts */
+.milestones { margin: 14px 0; }
+.milestone-strip {
+  display: flex; gap: 8px; list-style: none; margin: 0; padding: 2px 2px 8px;
+  overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.milestone {
+  flex: 0 0 auto; scroll-snap-align: start; min-width: 132px; max-width: 170px;
+  display: grid; gap: 3px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); color: var(--muted); font-size: .82rem;
+}
+.milestone strong { color: var(--text); font-size: .9rem; line-height: 1.25; }
+.milestone-star { color: var(--muted); font-size: 1.1rem; line-height: 1; }
+.milestone[data-unlocked="true"] { border-color: var(--gold); }
+.milestone[data-unlocked="true"] .milestone-star { color: var(--gold); }
+.milestone progress { width: 100%; height: 6px; accent-color: var(--gold); }
+.card:has(> .card-compare), .wanted-card:has(> .card-compare) { display: flex; flex-direction: column; }
+.card:has(> .card-compare) > .tile-main, .wanted-card:has(> .card-compare) > button[data-wanted] { height: auto; flex: 1 0 auto; }
+.card-compare {
+  display: block !important; width: calc(100% - 16px); margin: 0 8px 8px; padding: 4px 12px; min-height: 36px;
+  border: 1px solid var(--border) !important; border-radius: 10px !important; text-align: center !important; font-size: .85rem;
+}
+.card > .card-compare + .worn-toggle { margin-top: 0; }
+.compare-pick { display: grid; gap: 8px; margin-top: 12px; }
+.compare-pick input { width: 100%; }
+#compare-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 40vh; overflow-y: auto; }
+#compare-results button { width: 100%; text-align: left; }

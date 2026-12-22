@@ -391,7 +391,7 @@ def ownership_and_offline_management(browser, origin, _):
         expect(page.locator('#missing')).to_have_text('1 watch has no value yet. Add estimates')
         page.reload()
         expect(page.locator('#total')).to_have_text('$9,500')
-        watch = page.get_by_role('button', name=re.compile('Independent Workshop watch'))
+        watch = page.get_by_role('button', name=re.compile('^Independent Workshop watch'))
         expect(watch).to_contain_text('Paid')
         watch.click()
         edit_owned(page)

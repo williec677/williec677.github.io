@@ -78,6 +78,7 @@ description: Track your watch collection, compare verified prices with Wishlist 
         <button type="button" data-install class="secondary">Install the app</button></div>
     </div>
     <div id="install-banner" class="surface install" hidden></div>
+    <section id="milestones" class="milestones" aria-labelledby="milestones-title" hidden></section>
     <section id="leaders" class="home-group" aria-labelledby="leaders-title" hidden>
       <div class="section-heading"><h2 id="leaders-title">Most valuable</h2><button type="button" id="view-all" class="text-button">View all</button></div>
       <ul id="most-valuable" class="cards compact"></ul>
@@ -275,6 +276,12 @@ description: Track your watch collection, compare verified prices with Wishlist 
 <dialog id="comparison" aria-labelledby="compare-title">
   <div class="section-heading"><h2 id="compare-title">Watch Compare</h2><button type="button" class="secondary" id="close-compare">Close</button></div>
   <div id="variants"></div>
+  <div id="compare-pick" class="compare-pick" hidden>
+    <label for="compare-query">Compare with another watch from the catalogue</label>
+    <input id="compare-query" type="search" autocomplete="off" placeholder="Brand, model or reference">
+    <p id="compare-status" class="label" role="status"></p>
+    <ul id="compare-results" aria-label="Catalogue matches"></ul>
+  </div>
 </dialog>
 <dialog id="value-dialog" aria-labelledby="value-title">
   <h2 id="value-title">Edit watch</h2>
