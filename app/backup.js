@@ -27,6 +27,18 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   const feedback = byId('backup-feedback');
   const clear = byId('clear-backup-file');
   const controls = ['export-json', 'export-csv', 'export-wishlist', 'import-backup', 'clear-backup-file'].map(byId);
+  const mode = byId('restore-mode');
+  const recovery = byId('recovery');
+  const recoveryKey = 'mrtictoctalk:app-before-replace:v1';
+  try { recovery.hidden = !localStorage.getItem(recoveryKey); }
+  catch { /* The collection store reports unavailable storage. */ }
+  recovery.addEventListener('click', () => operation(() => {
+    const raw = localStorage.getItem(recoveryKey);
+    parseBackup(raw);
+    download(raw, 'Vault-recovery.json', 'application/json');
+    return 'Your recovery copy is ready.';
+  }));
+  controls.push(mode, recovery);
   let busy = false;
 
   async function operation(task) {
@@ -67,6 +79,31 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     return 'Your export is ready to download.';
   }
 
+  async function restoreRecords(incoming, action, current) {
+    // Recovery from corrupt storage already retains the raw records in the shared store.
+    if (action !== 'replace' || current.error || !(current.watches.length || current.conflicts.length)) {
+      return db.restore(incoming, action, current.revision);
+    }
+    const copy = JSON.stringify({ ...JSON.parse(backupText(current)), ...backupPortfolio(current.watches) });
+    parseBackup(copy);
+    if (db.load().revision !== current.revision) throw Error('Collection changed. Review it and try again.');
+    const previous = localStorage.getItem(recoveryKey);
+    try { localStorage.setItem(recoveryKey, copy); }
+    catch { throw Error('Cannot save a recovery copy. Your collection is unchanged.'); }
+    recovery.hidden = false;
+    try {
+      return await db.restore(incoming, action, current.revision);
+    } catch (error) {
+      // A failed write must not discard a previous recovery point or a newer tab's copy.
+      if (localStorage.getItem(recoveryKey) === copy && db.load().revision === current.revision) {
+        if (previous === null) localStorage.removeItem(recoveryKey);
+        else localStorage.setItem(recoveryKey, previous);
+        recovery.hidden = previous === null;
+      }
+      throw error;
+    }
+  }
+
   async function importCollection(raw) {
     const { jpegFromDataUrl, splitPhotos, thumbFromBlob } = await import('../assets/js/vault-photos.js');
     const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
@@ -75,9 +112,15 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     const incoming = parseBackup(main);
     const current = db.load();
     const recovering = Boolean(current.error);
-    if (recovering && !window.confirm('Restore this backup to recover your unreadable collection? The original records will be kept for recovery.')) {
-      return null;
-    }
+    const action = recovering ? 'replace' : mode.value;
+    const count = incoming.watches.length;
+    const question = recovering
+      ? 'Recover your unreadable collection with ' + count + ' watches? Original records will be retained.'
+      : action === 'replace'
+        ? 'Replace ' + current.watches.length + ' saved watches with ' + count +
+          '? This overwrites the previous recovery copy with your current watch records. Existing photos are kept.'
+        : 'Merge ' + count + ' watches into your collection? Saved details take priority. Conflicts stay in your backup.';
+    if (!window.confirm(question)) return null;
 
     // Prepare photos before writing any watch records. A retry merges over any
     // records already restored if a browser storage write fails later.
@@ -93,7 +136,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       catch { skipped++; }
     }
 
-    const restored = await db.restore(incoming, recovering ? 'replace' : 'merge', current.revision);
+    const restored = await restoreRecords(incoming, action, current);
     try {
       for (const [id, photo] of prepared) await photoStore.set(id, photo);
       if (extras) {
@@ -119,7 +162,9 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     return 'Your Wishlist backup is ready to download.';
   }));
 
-  input.addEventListener('change', () => { clear.hidden = !input.files.length; });
+  const showClear = () => { clear.hidden = !input.files.length; };
+  showClear();
+  input.addEventListener('change', showClear);
   clear.addEventListener('click', () => {
     input.value = '';
     clear.hidden = true;
@@ -135,11 +180,14 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       const wanted = readWishlistBackup(raw);
       let note;
       if (wanted) {
+        if (!window.confirm('Merge ' + wanted.length + ' Wishlist entries? Saved matches will be kept.')) {
+          return 'Restore cancelled.';
+        }
         await wishlist.merge(wanted);
         reloadWishlist();
         note = 'Wishlist backup imported. For matching IDs, the saved Wishlist entry was kept.';
       } else note = await importCollection(raw);
-      if (note) { input.value = ''; clear.hidden = true; }
+      if (note) { mode.value = 'merge'; input.value = ''; clear.hidden = true; }
       return note ?? 'Restore cancelled.';
     });
   });

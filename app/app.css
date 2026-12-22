@@ -590,3 +590,10 @@ select {
 .compare-row + .compare-row, #brand-values section { border-top: 1px solid var(--border); }
 #brand-values section { padding-block: 10px; }
 #brand-values strong { color: var(--gold); }
+
+details.surface summary { cursor: pointer; color: var(--gold); font-weight: 600; }
+details.surface[open] summary { margin-bottom: 12px; }
+#share-card { background: linear-gradient(135deg, #29363b, var(--surface)); }
+#share-text { margin-bottom: 14px; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.target-hit { display: block; color: #82e2b7; overflow-wrap: anywhere; font-size: .875rem; }
+#restore-mode { width: 100%; }

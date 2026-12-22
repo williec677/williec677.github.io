@@ -151,7 +151,7 @@ def phone_layout(browser, origin, output):
         assert brand.evaluate("""field => field.scrollWidth <= field.clientWidth &&
           field.scrollHeight <= field.clientHeight + 1 &&
           field.clientHeight > 2 * parseFloat(getComputedStyle(field).lineHeight)""")
-        for field in (brand, editor.get_by_label('Target price (USD)')):
+        for field in (brand, editor.get_by_label('Target price (USD, optional)')):
             assert field.evaluate("node => getComputedStyle(node).webkitTapHighlightColor") == 'rgba(0, 0, 0, 0)'
         model = editor.get_by_label('Model', exact=True)
         name = 'UnbrokenModel' * 12
@@ -161,7 +161,7 @@ def phone_layout(browser, origin, output):
             input.scrollWidth <= input.clientWidth && input.scrollHeight <= input.clientHeight + 1 &&
             input.clientHeight > 2 * parseFloat(getComputedStyle(input).lineHeight)
         """)
-        editor.get_by_label('Target price (USD)').fill('1234.50')
+        editor.get_by_label('Target price (USD, optional)').fill('1234.50')
         capture(page, output, 's25-wishlist-editor')
         # Shrink the layout viewport to exercise the available height with a keyboard open.
         context.new_cdp_session(page).send('Emulation.setDeviceMetricsOverride', {
@@ -307,7 +307,7 @@ def backups(browser, origin, output):
         page.locator('#manual-wanted').click()
         editor = page.get_by_role('dialog')
         editor.get_by_label('Model', exact=True).fill('Speedmaster')
-        editor.get_by_label('Target price (USD)').fill('4000.25')
+        editor.get_by_label('Target price (USD, optional)').fill('4000.25')
         editor.get_by_role('button', name='Save watch').click()
         tab(page, 'More')
         owned = phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
@@ -331,15 +331,19 @@ def backups(browser, origin, output):
         expect(feedback).to_contain_text('could be read')
         page.get_by_role('button', name='Clear selection').click()
         expect(page.locator('#backup-file')).to_be_focused()
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, owned)
         expect(feedback).to_have_text('Backup imported.')
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, wanted)
         expect(feedback).to_contain_text('Wishlist backup imported.')
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, owned)
         expect(feedback).to_have_text('Backup imported.')
         incoming = json.loads(wanted)
         incoming['watches'][0]['target'] = 900
         incoming['watches'].append({'id': 'new-wanted', 'brand': '', 'model': 'Roadster', 'reference': '', 'target': 155000})
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, json.dumps(incoming).encode())
         expect(feedback).to_contain_text('For matching IDs, the saved Wishlist entry was kept.')
         capture(page, output, 's25-backups')
@@ -395,7 +399,7 @@ def ownership_and_offline_management(browser, origin, _):
         context.set_offline(True)
         page.wait_for_function('!navigator.onLine')
         tab(page, 'More')
-        expect(page.locator('#backup-help')).to_have_text('Import either JSON backup. If a Wishlist ID matches, your saved entry is kept.')
+        expect(page.locator('#backup-help')).to_have_text('Merge keeps saved details and records conflicts. Replace saves a recovery copy of your current watch records. Wishlist imports always merge and keep saved matches.')
         expect(page.locator('#backup-reminder')).to_have_text('Your collection is due for a backup.')
         assert page.get_by_text('Keep a copy of your collection by exporting a backup.').count() == 0
         page.get_by_role('link', name='Open the full Vault').click()
@@ -574,7 +578,7 @@ def immediate_dialog_reload(browser, origin, _):
             else:
                 page.locator('#manual-wanted').click()
                 editor.get_by_label('Model', exact=True).fill('Reload watch')
-                editor.get_by_label('Target price (USD)').fill('5')
+                editor.get_by_label('Target price (USD, optional)').fill('5')
                 submit = editor.get_by_role('button', name='Save watch')
             boot = page.evaluate('window.testBootId')
             assert boot
@@ -606,9 +610,11 @@ def ownership_conflict_dismissal(browser, origin, _):
         tab(page, 'More')
         legacy = {'format': 'mrtictoctalk.collector-vault', 'version': 2, 'watches': [
             {'id': 'legacy-owned-watch', 'brand': 'Independent', 'model': 'Workshop watch', 'purchase': 950000}]}
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, json.dumps(legacy).encode())
         expect(page.locator('#backup-feedback')).to_have_text('Backup imported.')
         legacy['watches'][0]['purchase'] = 910000
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, json.dumps(legacy).encode())
         expect(page.locator('#backup-feedback')).to_have_text('Backup imported.')
         tab(page, 'Collection')
@@ -627,6 +633,7 @@ def ownership_conflict_dismissal(browser, origin, _):
         expect(notice).to_be_hidden()
         tab(page, 'More')
         legacy['watches'][0]['purchase'] = 930000
+        page.once('dialog', lambda dialog: dialog.accept())
         select_backup(page, json.dumps(legacy).encode())
         expect(page.locator('#backup-feedback')).to_have_text('Backup imported.')
         tab(page, 'Collection')

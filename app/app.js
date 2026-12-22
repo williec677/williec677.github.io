@@ -9,7 +9,6 @@ import { priceIndex, pricePanel } from './prices.mjs';
 import { priceSearch, priceSearchUrl } from './price-search.mjs';
 import { setupInstall, setupWorker } from './install.js';
 import { setupWishlist } from './wishlist-view.js';
-import { setupBackup } from './backup.js';
 import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
   signedValue, snapshot } from './portfolio.mjs';
 
@@ -54,11 +53,28 @@ function message(node, text = '') {
 }
 
 const status = (text = '') => { byId('status').textContent = text; };
-const wishlist = setupWishlist({ status, showDialog, closeDialog, requestClose,
+const wishlist = setupWishlist({ priceFor: watch => prices?.forRecord(exactRecord(watch, catalogue)),
+  status, showDialog, closeDialog, requestClose,
   photoOf: watch => photoOf(watch, { owner: false }), shoppingLink, startSearch: () => startAdd('wishlist') });
-const backup = setupBackup({
-  db, latestPhotos, reload: reloadCollection, reloadWishlist: wishlist.reload, refreshControls: refreshBackupControls
-});
+let backup, loadingBackup;
+async function loadBackup() {
+  if (backup || loadingBackup) return;
+  loadingBackup = true;
+  try {
+    const { setupBackup } = await import('./backup.js');
+    backup = setupBackup({
+      db, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
+      reloadWishlist: () => { wishlist.reload(); warmCollection(); }
+    });
+    byId('backup-feedback').textContent = '';
+    refreshBackupControls();
+  } catch {
+    byId('backup-feedback').textContent = 'Backup tools unavailable. Reopen More to retry.';
+  } finally {
+    loadingBackup = false;
+  }
+}
+
 setupInstall({ banner: byId('install-banner'), more: byId('install-more'), status, showSteps: steps => {
   byId('install-steps').replaceChildren(...steps.map(step => make('li', step)));
   showDialog(byId('install-dialog'));
@@ -67,7 +83,7 @@ byId('close-install').addEventListener('click', requestClose);
 byId('close-preview').addEventListener('click', requestClose);
 setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
-  editing: () => backup.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
+  editing: () => backup?.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
 
 const formSnapshot = form => JSON.stringify([...new FormData(form)]
@@ -126,6 +142,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
 
 function showTab(next, { focus = true, focusSearch = true } = {}) {
   tab = next;
+  if (next === 'more') loadBackup();
   view = history.state?.vaultView;
   if (next === 'add') setAddDestination(history.state?.vaultAddDestination ?? 'collection');
   for (const name of tabs) {
@@ -386,6 +403,46 @@ byId('compare').addEventListener('click', () => {
   showDialog(byId('comparison'));
 });
 
+function renderSummary(watches) {
+  const card = byId('share-card');
+  card.hidden = !watches.length || Boolean(state.error);
+  if (card.hidden) return;
+  const brands = new Map();
+  const verified = [], purchases = [];
+  for (const watch of watches) {
+    const brand = caption(watch.brand || 'Unknown brand');
+    brands.set(brand, (brands.get(brand) ?? 0) + 1);
+    const value = prices?.forWatch(watch)?.value;
+    if (value) verified.push(value.cents);
+    if (watch.purchase != null) purchases.push(watch.purchase);
+  }
+  const total = amounts => amounts.length
+    ? formatValue(amounts.reduce((sum, amount) => sum + BigInt(amount), 0n)) + ' (' + countLabel(amounts.length) + ')'
+    : 'Unavailable';
+  byId('share-text').textContent = [
+    "Collector's Vault · " + countLabel(watches.length),
+    ...[...brands].sort((a, b) => b[1] - a[1]).map(([brand, count]) => brand + ' · ' + count),
+    catalogue ? progress.ids.size + ' of ' + catalogue.index.count + ' unique variants' : 'Catalogue unavailable',
+    'Verified value · ' + total(verified),
+    'Purchase total · ' + total(purchases)
+  ].join('\n');
+}
+
+byId('share-summary').addEventListener('click', async () => {
+  const text = byId('share-text').textContent;
+  const feedback = byId('share-status');
+  feedback.textContent = '';
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else {
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = 'Summary copied.';
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') feedback.textContent = 'Select the summary text to copy it.';
+  }
+});
+
 function renderHome(entries, totals) {
   renderBreakdown(state.watches);
   const { total, missing } = totals;
@@ -490,6 +547,7 @@ function render() {
     showBrandProgress();
     updateBadges();
   }
+  renderSummary(watches);
   renderHome(entries, totals);
   refreshAddButtons();
   renderCollection(entries);
@@ -500,7 +558,9 @@ function render() {
 }
 
 function refreshBackupControls() {
-  byId('export-json').disabled = byId('export-csv').disabled = backup.busy() || Boolean(state.error);
+  const disabled = !backup || backup.busy();
+  byId('export-json').disabled = byId('export-csv').disabled = disabled || Boolean(state.error);
+  byId('export-wishlist').disabled = byId('backup-file').disabled = byId('import-backup').disabled = disabled;
 }
 
 function warmCollection() {

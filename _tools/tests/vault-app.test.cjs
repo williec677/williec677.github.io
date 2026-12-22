@@ -242,3 +242,39 @@ test('Vault app counts purchase prices when an estimate and exact retail match a
       { cents: null, label: 'Add value' }]
   });
 });
+
+test('Wishlist checks each price tier independently and ignores absent or invalid prices', async () => {
+  const { priceIndex, targetHits } = await import('../../app/prices.mjs');
+  const record = { id: 'one', maker: 'Rolex', product_code: 'AB', reference: 'AB', metal: 'steel', dial: 'blue',
+    bracelet: 'steel', bezel: 'black', case_size_mm: 40 };
+  const row = (price_type, extra, observed_date = '2026-01-02') =>
+    ({ ...record, brand: 'Rolex', price_type, count: 1, observed_date, condition: 'unworn', ...extra });
+  const prices = priceIndex([record], [row('retail', { price_usd: 101 }),
+    row('listing', { count: 4, median: 9900 }),
+    row('sold', { count: 3, median: 8000 }), row('sold', { count: 2, median: 100 }),
+    row('msrp', { price_usd: null }), row('listing', { count: 3, median: 0 }),
+    row('sold', { count: 5, median: 7000, stale: ['old'] }),
+    { ...row('msrp', { price_usd: 1 }), dial: 'red' }]);
+  const summary = prices.forRecord(record);
+  assert.deepEqual(targetHits(summary, null), []);
+  assert.deepEqual(targetHits(null, 10000), []);
+  assert.deepEqual(targetHits(summary, 7999), []);
+  assert.deepEqual(targetHits(summary, 10000), [
+    'Dealer Asking · unworn · $99 · 2026-01-02', 'Completed Sold · unworn · $80 · 2026-01-02'
+  ]);
+  assert.equal(targetHits(summary, 10100).length, 3);
+});
+
+test('Built Vault has one public canonical, matching structured data and one sitemap entry', t => {
+  if (!process.env.SITE_DIR) return t.skip('Provide SITE_DIR to verify the Jekyll build.');
+  const built = name => fs.readFileSync(path.join(process.env.SITE_DIR, name), 'utf8');
+  const html = built('app/index.html');
+  const url = 'https://mrtictoctalk.com/app/';
+  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(match => match[1]), [url]);
+  assert.doesNotMatch(html, /noindex|nofollow/i);
+  assert.match(html, /Where are my watches saved/);
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data['@type'], 'WebApplication');
+  assert.equal(data.url, url);
+  assert.equal(built('sitemap.xml').split('<loc>' + url + '</loc>').length, 2);
+});
