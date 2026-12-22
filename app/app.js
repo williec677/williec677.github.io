@@ -413,6 +413,8 @@ const includePaid = byId('include-paid');
 
 function renderSummary(watches) {
   const card = byId('share-card');
+  // Once no purchase prices remain, sharing them needs a fresh opt in.
+  if (!watches.some(watch => watch.purchase != null)) includePaid.checked = false;
   card.hidden = !watches.length || Boolean(state.error);
   if (card.hidden) return;
   const brands = new Map();
@@ -816,7 +818,7 @@ function preloadCatalogue() {
     fetch('./observations.json', { credentials: 'omit' }).then(response => {
       if (!response.ok) throw Error('Prices unavailable');
       return response.json();
-    })
+    }).catch(() => [])
   ]).then(([data, images, observations]) => {
     catalogue = data;
     photoData = images;
