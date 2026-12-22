@@ -10,6 +10,9 @@
       "model": "GALET - Small Seconds - Steel",
       "reference": "10630B28",
       "product_code": "10630B28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -32,6 +35,9 @@
       "model": "GALET - Small Seconds - Steel & Mother-of-pearl",
       "reference": "10630B59",
       "product_code": "10630B59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -54,6 +60,9 @@
       "model": "GALET - Small Seconds - Yellow Gold Pvd",
       "reference": "10630BP28",
       "product_code": "10630BP28",
+      "dial": "Guilloché White Silver, White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -76,6 +85,9 @@
       "model": "GALET - Small Seconds - Mother-of-pearl & Yellow Gold Pvd",
       "reference": "10630BP59",
       "product_code": "10630BP59",
+      "dial": "Genuine White Mother-of-Pearl, White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -98,6 +110,9 @@
       "model": "GALET - Small Seconds - Two-tone",
       "reference": "10630BT28",
       "product_code": "10630BT28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -120,6 +135,9 @@
       "model": "GALET - Small Seconds - Two-tone & Mother-of-pearl",
       "reference": "10630BT59",
       "product_code": "10630BT59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -142,6 +160,9 @@
       "model": "GALET - Small Seconds - Rose Gold Pvd",
       "reference": "10630BTR28",
       "product_code": "10630BTR28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -164,6 +185,9 @@
       "model": "GALET - Small Seconds - Rose Gold PVD & Mother-of-pearl",
       "reference": "10630BTR59",
       "product_code": "10630BTR59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 31.5,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -186,6 +210,9 @@
       "model": "ART DÉCO - Small Seconds - Steel & Brown Leather",
       "reference": "10638/22MA",
       "product_code": "10638/22MA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "30 x 35.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -208,6 +235,9 @@
       "model": "ART DÉCO - Small Seconds - Gilt & Leather Gold",
       "reference": "10638/P08GO",
       "product_code": "10638/P08GO",
+      "dial": "Silver White",
+      "bracelet": "Leather",
+      "case_size_mm": "30 x 35.5",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -230,6 +260,9 @@
       "model": "ART DÉCO - Small Seconds - Rose Gold PVD & Leather",
       "reference": "10638/PR22GO",
       "product_code": "10638/PR22GO",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "30 x 35.5",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -252,6 +285,9 @@
       "model": "ART DÉCO - Small Seconds - Two-tone & Leather",
       "reference": "10638/T08GO",
       "product_code": "10638/T08GO",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "30 x 35.5",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -274,6 +310,9 @@
       "model": "ART DÉCO - Small Seconds - Two-tone & Camel Leather",
       "reference": "10638/T22GO",
       "product_code": "10638/T22GO",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "30 x 35.5",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -296,6 +335,9 @@
       "model": "ART DÉCO - Small Seconds - Steel & Leather",
       "reference": "10638AP08",
       "product_code": "10638AP08",
+      "dial": "Silver White",
+      "bracelet": "Leather",
+      "case_size_mm": "30 x 35.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -318,6 +360,9 @@
       "model": "INSPIRATION - Small Seconds - Steel & Camel Leather",
       "reference": "10647AP17TRGD",
       "product_code": "10647AP17TRGD",
+      "dial": "Eggshell",
+      "bracelet": "Leather",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -340,6 +385,9 @@
       "model": "INSPIRATION - Small Seconds - Blue & Gold",
       "reference": "10647P15",
       "product_code": "10647P15",
+      "dial": "Blue, Deep Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -362,6 +410,9 @@
       "model": "NEWPORT - Slim Mechanical - Blue",
       "reference": "1222AP15",
       "product_code": "1222AP15",
+      "dial": "Deep Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -384,6 +435,9 @@
       "model": "NEWPORT - Slim Mechanical - Steel",
       "reference": "1222B15S",
       "product_code": "1222B15S",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -406,6 +460,9 @@
       "model": "NEWPORT - Slim Mechanical - Blue & Gold",
       "reference": "1222T15BL",
       "product_code": "1222T15BL",
+      "dial": "Deep Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -428,6 +485,9 @@
       "model": "CAP CAMARAT - Quartz Date - Steel & Navy Blue",
       "reference": "12245B15",
       "product_code": "12245B15",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -450,6 +510,9 @@
       "model": "CAP CAMARAT - Quartz Date - Steel & Green",
       "reference": "12245B16",
       "product_code": "12245B16",
+      "dial": "Horizontal finishing, Gradient green",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -472,6 +535,9 @@
       "model": "CAP CAMARAT - Quartz Date - Arctic Blue",
       "reference": "12245B25",
       "product_code": "12245B25",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -494,6 +560,9 @@
       "model": "CAP CAMARAT SQUARE - Quartz - Blue & FKM Blue",
       "reference": "12246A115CB",
       "product_code": "12246A115CB",
+      "dial": "Cobalt Blue, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -516,6 +585,9 @@
       "model": "CAP CAMARAT SQUARE - Quartz - Khaki & Fkm",
       "reference": "12246A116CK",
       "product_code": "12246A116CK",
+      "dial": "Horizontal finishing, Khaki",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -538,6 +610,9 @@
       "model": "CAP CAMARAT - Square - Black & Blue",
       "reference": "12246A15CA",
       "product_code": "12246A15CA",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -560,6 +635,9 @@
       "model": "CAP CAMARAT - Square - Black & Green",
       "reference": "12246A16CA",
       "product_code": "12246A16CA",
+      "dial": "Horizontal finishing, Gradient green",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -582,6 +660,9 @@
       "model": "CAP CAMARAT - Square - Black & Red",
       "reference": "12246A18CA",
       "product_code": "12246A18CA",
+      "dial": "Bordeaux gradient, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -604,6 +685,9 @@
       "model": "CAP CAMARAT - Square - Steel & Blue",
       "reference": "12246B15",
       "product_code": "12246B15",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -626,6 +710,9 @@
       "model": "CAP CAMARAT - Square Quartz - Steel & Green",
       "reference": "12246B16",
       "product_code": "12246B16",
+      "dial": "Horizontal finishing, Gradient green",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -648,6 +735,9 @@
       "model": "CAP CAMARAT - Square Quartz - Steel & Red",
       "reference": "12246B18",
       "product_code": "12246B18",
+      "dial": "Bordeaux gradient, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -670,6 +760,9 @@
       "model": "CAP CAMARAT - Square - Arctic Blue",
       "reference": "12246B25",
       "product_code": "12246B25",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -692,6 +785,9 @@
       "model": "CAP CAMARAT SQUARE - Square Quartz - Black & 1N Gold Pvd",
       "reference": "12246P1N14CA",
       "product_code": "12246P1N14CA",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -714,6 +810,9 @@
       "model": "CLASSIQUE - Quartz - Steel & Black Leather",
       "reference": "12248AP08",
       "product_code": "12248AP08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -736,6 +835,9 @@
       "model": "CLASSIQUE - Quartz - PVD Yellow Gold & Brown Leather",
       "reference": "12248P08MA",
       "product_code": "12248P08MA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -758,6 +860,9 @@
       "model": "NEWPORT - Heritage Originals Blue Leather",
       "reference": "12255T35",
       "product_code": "12255T35",
+      "dial": "Blue Guilloché",
+      "bracelet": "Leather",
+      "case_size_mm": 38.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -780,6 +885,9 @@
       "model": "NEWPORT - Quartz Date - Textile",
       "reference": "12288A15BL",
       "product_code": "12288A15BL",
+      "dial": "Deep Blue",
+      "bracelet": "Textile",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -802,6 +910,9 @@
       "model": "NEWPORT - Quartz Date - Steel, Blue & Leather",
       "reference": "12288A15GD",
       "product_code": "12288A15GD",
+      "dial": "Gradient Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -824,6 +935,9 @@
       "model": "NEWPORT - Quartz - Brown & Brown Leather",
       "reference": "12288A27MA",
       "product_code": "12288A27MA",
+      "dial": "Gradient brown",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -846,6 +960,9 @@
       "model": "NEWPORT - Quartz - Steel & Blue",
       "reference": "12288B15",
       "product_code": "12288B15",
+      "dial": "Gradient Blue",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -868,6 +985,9 @@
       "model": "NEWPORT - Slim Moon Phase - Steel & Leather",
       "reference": "12722AP15",
       "product_code": "12722AP15",
+      "dial": "Deep Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 41.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -890,6 +1010,9 @@
       "model": "NEWPORT - Slim Moon Phase - Steel",
       "reference": "12722B25",
       "product_code": "12722B25",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 41.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -912,6 +1035,9 @@
       "model": "NEWPORT - Slim Moon Phase - Two-tone & Leather",
       "reference": "12722T15BL",
       "product_code": "12722T15BL",
+      "dial": "Deep Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 41.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -934,6 +1060,9 @@
       "model": "INSPIRATION",
       "reference": "12747AP11GD",
       "product_code": "12747AP11GD",
+      "dial": "White",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -956,6 +1085,9 @@
       "model": "INSPIRATION - Moon Phase - Steel & Camel Leather",
       "reference": "12747AP12",
       "product_code": "12747AP12",
+      "dial": "Brushed white silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -978,6 +1110,9 @@
       "model": "INSPIRATION - Moon Phase - Steel & Leather",
       "reference": "12747AP17TR",
       "product_code": "12747AP17TR",
+      "dial": "Eggshell",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1000,6 +1135,9 @@
       "model": "INSPIRATION - Moon Phase - Rose Gold PVD & Gold Leather",
       "reference": "12747PR11GD",
       "product_code": "12747PR11GD",
+      "dial": "White",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -1022,6 +1160,9 @@
       "model": "NEWPORT - Automatic - Black Ceramic",
       "reference": "1325CRN04",
       "product_code": "1325CRN04",
+      "dial": "Polished Black Ceramic",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 38,
       "metal": "Ceramic",
       "human_review": {
         "status": "reviewed",
@@ -1044,6 +1185,9 @@
       "model": "NEWPORT - Automatic - Ceramic",
       "reference": "1335CRN04",
       "product_code": "1335CRN04",
+      "dial": "Polished Black Ceramic",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "Ceramic",
       "human_review": {
         "status": "reviewed",
@@ -1066,6 +1210,9 @@
       "model": "NEWPORT - Héritage Originals - Bicolor & Blue",
       "reference": "14255T35",
       "product_code": "14255T35",
+      "dial": "Blue Guilloché",
+      "bracelet": "Leather",
+      "case_size_mm": 29,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1088,6 +1235,9 @@
       "model": "NEWPORT - Quartz Date - Mother-of-pearl & Diamonds",
       "reference": "14288AP89FU",
       "product_code": "14288AP89FU",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": 34.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1110,6 +1260,9 @@
       "model": "NEWPORT - Quartz Date - Steel & Blue",
       "reference": "14288B15",
       "product_code": "14288B15",
+      "dial": "Gradient Blue",
+      "bracelet": "316L Steel",
+      "case_size_mm": 34.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1132,6 +1285,9 @@
       "model": "NEWPORT - Quartz Date - Steel, Mother-of-pearl & Diamonds",
       "reference": "14288B89",
       "product_code": "14288B89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 34.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1154,6 +1310,9 @@
       "model": "CAP CAMARAT - GMT - Steel & Blue",
       "reference": "1445/B15",
       "product_code": "1445/B15",
+      "dial": "Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1176,6 +1335,9 @@
       "model": "CAP CAMARAT - GMT - Steel",
       "reference": "1445/B25",
       "product_code": "1445/B25",
+      "dial": "Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1198,6 +1360,9 @@
       "model": "CAP CAMARAT - Quartz - Steel & Violet",
       "reference": "14545B111",
       "product_code": "14545B111",
+      "dial": "Horizontal finishing, Parma",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1220,6 +1385,9 @@
       "model": "CAP CAMARAT",
       "reference": "14545B19T",
       "product_code": "14545B19T",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1242,6 +1410,9 @@
       "model": "CAP CAMARAT - Quartz - Steel & Arctic Blue",
       "reference": "14545B25",
       "product_code": "14545B25",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1264,6 +1435,9 @@
       "model": "CAP CAMARAT - Steel - Black Mother-of-pearl",
       "reference": "14545B49",
       "product_code": "14545B49",
+      "dial": "Horizontal finishing, Genuine black mother-of-pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1286,6 +1460,9 @@
       "model": "CAP CAMARAT - Quartz - Yellow Gold Pvd",
       "reference": "14545BP1N11",
       "product_code": "14545BP1N11",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1308,6 +1485,9 @@
       "model": "CAP CAMARAT - Quartz - Rose Gold PVD & Mother-of-pearl",
       "reference": "14545BPR19",
       "product_code": "14545BPR19",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -1330,6 +1510,9 @@
       "model": "CAP CAMARAT - Quartz - Black Mother-of-pearl",
       "reference": "14545BPR49",
       "product_code": "14545BPR49",
+      "dial": "Horizontal finishing, Genuine black mother-of-pearl",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -1352,6 +1535,9 @@
       "model": "CAP CAMARAT - Quartz - Bi-color",
       "reference": "14545BT11N",
       "product_code": "14545BT11N",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1374,6 +1560,9 @@
       "model": "CAP CAMARAT - Quartz - Two-tone & Mother-of-pearl",
       "reference": "14545BT19",
       "product_code": "14545BT19",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1396,6 +1585,9 @@
       "model": "CAP CAMARAT - Quartz - Two-tone & Mother-of-pearl",
       "reference": "14545BTR19",
       "product_code": "14545BTR19",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -1418,6 +1610,9 @@
       "model": "CAP CAMARAT - Two-tone - Black Mother-of-pearl",
       "reference": "14545BTR49",
       "product_code": "14545BTR49",
+      "dial": "Horizontal finishing, Genuine black mother-of-pearl",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -1440,6 +1635,9 @@
       "model": "CAP CAMARAT - Quartz - PVD Yellow Gold & White",
       "reference": "14545P1N11CW",
       "product_code": "14545P1N11CW",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "FKM rubber, Yellow PVD",
+      "case_size_mm": 33,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1462,6 +1660,9 @@
       "model": "CAP CAMARAT - Square Quartz - Black & Steel",
       "reference": "14546B14",
       "product_code": "14546B14",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "316L Steel",
+      "case_size_mm": "35 x 35",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1484,6 +1685,9 @@
       "model": "CAP CAMARAT - Square Quartz - Blue & Steel",
       "reference": "14546B15",
       "product_code": "14546B15",
+      "dial": "Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "35 x 35",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1506,6 +1710,9 @@
       "model": "CAP CAMARAT - Automatic - Steel & Blue",
       "reference": "1545B15",
       "product_code": "1545B15",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 37,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1528,6 +1735,9 @@
       "model": "CAP CAMARAT - Automatic - Steel & Mother-of-pearl",
       "reference": "1545B19",
       "product_code": "1545B19",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 37,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1550,6 +1760,9 @@
       "model": "CAP CAMARAT - Automatic Ceramic - Matte Black",
       "reference": "1545BCRN14M",
       "product_code": "1545BCRN14M",
+      "dial": "Horizontal finishing, Matte Black",
+      "bracelet": "Ceramic",
+      "case_size_mm": 37,
       "metal": "316L Stainless Steel, Ceramic",
       "human_review": {
         "status": "reviewed",
@@ -1572,6 +1785,9 @@
       "model": "CAP CAMARAT - Automatic Ceramic - Polished Black",
       "reference": "1545BCRN14P",
       "product_code": "1545BCRN14P",
+      "dial": "Polished Black, Horizontal finishing",
+      "bracelet": "Ceramic",
+      "case_size_mm": 37,
       "metal": "316L Stainless Steel, Ceramic",
       "human_review": {
         "status": "reviewed",
@@ -1594,6 +1810,9 @@
       "model": "GALET - Automatic - Steel",
       "reference": "1630B28",
       "product_code": "1630B28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1616,6 +1835,9 @@
       "model": "GALET - Automatic - Steel & Mother-of-pearl",
       "reference": "1630B59",
       "product_code": "1630B59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1638,6 +1860,9 @@
       "model": "GALET - Automatic - Diamonds",
       "reference": "1630B72Y89",
       "product_code": "1630B72Y89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 33.5,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -1660,6 +1885,9 @@
       "model": "GALET - Automatic - Bi-color",
       "reference": "1630BT28",
       "product_code": "1630BT28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 33.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1682,6 +1910,9 @@
       "model": "GALET - Automatic - Two-tone & Mother-of-pearl",
       "reference": "1630BT59",
       "product_code": "1630BT59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 33.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -1704,6 +1935,9 @@
       "model": "CAP CAMARAT - Automatic Date - Steel & Blue",
       "reference": "1645B15",
       "product_code": "1645B15",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1726,6 +1960,9 @@
       "model": "CAP CAMARAT - Automatic Date - Steel & Green",
       "reference": "1645B16",
       "product_code": "1645B16",
+      "dial": "Horizontal finishing, Gradient green",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1748,6 +1985,9 @@
       "model": "CAP CAMARAT - Automatic - Arctic Blue",
       "reference": "1645B25",
       "product_code": "1645B25",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1770,6 +2010,9 @@
       "model": "CAP CAMARAT - Automatic - Steel",
       "reference": "1645B42",
       "product_code": "1645B42",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1792,6 +2035,9 @@
       "model": "CAP CAMARAT - Automatic Skeleton - Steel",
       "reference": "1645BSQ116",
       "product_code": "1645BSQ116",
+      "dial": "Khaki",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1814,6 +2060,9 @@
       "model": "CAP CAMARAT - Automatic Skeleton - Blue",
       "reference": "1645SQ115CBC",
       "product_code": "1645SQ115CBC",
+      "dial": "Cobalt Blue",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1836,6 +2085,9 @@
       "model": "CAP CAMARAT - Automatic Skeleton - Khaki",
       "reference": "1645SQ116CK",
       "product_code": "1645SQ116CK",
+      "dial": "Khaki",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1858,6 +2110,9 @@
       "model": "CAP CAMARAT - Square Automatic - Khaki & Steel",
       "reference": "1646A116CK",
       "product_code": "1646A116CK",
+      "dial": "Khaki",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1880,6 +2135,9 @@
       "model": "CAP CAMARAT - Square Automatic - Steel & Black",
       "reference": "1646A14CA",
       "product_code": "1646A14CA",
+      "dial": "Horizontal finishing, Black, Sunburst",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1902,6 +2160,9 @@
       "model": "CAP CAMARAT - Square Automatic - Green",
       "reference": "1646A16CA",
       "product_code": "1646A16CA",
+      "dial": "Horizontal finishing, English Green Gradient, Gradient green",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1924,6 +2185,9 @@
       "model": "CAP CAMARAT SQUARE - Automatic - Blue & Steel",
       "reference": "1646B115",
       "product_code": "1646B115",
+      "dial": "Cobalt Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1946,6 +2210,9 @@
       "model": "CAP CAMARAT - Square Automatic - Steel & Blue",
       "reference": "1646B15",
       "product_code": "1646B15",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1968,6 +2235,9 @@
       "model": "CAP CAMARAT - Square Automatic - Green & Steel",
       "reference": "1646B16",
       "product_code": "1646B16",
+      "dial": "Horizontal finishing, English Green Gradient, Gradient green",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -1990,6 +2260,9 @@
       "model": "CAP CAMARAT - Square Automatic - Blue",
       "reference": "1646B25",
       "product_code": "1646B25",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2012,6 +2285,9 @@
       "model": "CAP CAMARAT - Square Automatic - 1N Gold PVD Steel & Black",
       "reference": "1646P1N14CA",
       "product_code": "1646P1N14CA",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "39 x 39",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2034,6 +2310,9 @@
       "model": "INSPIRATION - Automatic - Blue & Brown Leather",
       "reference": "1647AP15BR",
       "product_code": "1647AP15BR",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2056,6 +2335,9 @@
       "model": "INSPIRATION - Automatic - Green & Steel",
       "reference": "1647AP16BR",
       "product_code": "1647AP16BR",
+      "dial": "Sunburst, Green",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2078,6 +2360,9 @@
       "model": "INSPIRATION - Automatic - Green & Brown Leather",
       "reference": "1647P16BR",
       "product_code": "1647P16BR",
+      "dial": "Sunburst, Green",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2100,6 +2385,9 @@
       "model": "NEWPORT - Automatic - Mother-of-pearl & Diamonds",
       "reference": "1658AP89GD",
       "product_code": "1658AP89GD",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2122,6 +2410,9 @@
       "model": "NEWPORT - Automatic Skeleton - Steel",
       "reference": "1658BSQ12",
       "product_code": "1658BSQ12",
+      "dial": "Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2144,6 +2435,9 @@
       "model": "CLASSIQUE - Quartz - Gilt & Brown Leather",
       "reference": "16845P08MA",
       "product_code": "16845P08MA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2166,6 +2460,9 @@
       "model": "CITY - Quartz - Milanese Mesh",
       "reference": "16915AP19B",
       "product_code": "16915AP19B",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 30.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2188,6 +2485,9 @@
       "model": "NEWPORT - Slim Quartz - Steel & Blue Leather",
       "reference": "16922AP19BL",
       "product_code": "16922AP19BL",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2210,6 +2510,9 @@
       "model": "NEWPORT - Slim - Blue Mother-of-pearl & Leather",
       "reference": "16922AP60BL",
       "product_code": "16922AP60BL",
+      "dial": "Genuine Blue Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2232,6 +2535,9 @@
       "model": "NEWPORT - Slim Quartz - Steel & Mother-of-pearl",
       "reference": "16922B09",
       "product_code": "16922B09",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2254,6 +2560,9 @@
       "model": "NEWPORT SLIM - Quartz - Arctic Blue & Steel",
       "reference": "16922B125",
       "product_code": "16922B125",
+      "dial": "Arctic Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2276,6 +2585,9 @@
       "model": "NEWPORT SLIM - Quartz - Champagne Rose & Steel",
       "reference": "16922B18",
       "product_code": "16922B18",
+      "dial": "Rose Champagne, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2298,6 +2610,9 @@
       "model": "NEWPORT - Slim - Steel & White Mother-of-pearl",
       "reference": "16922B19",
       "product_code": "16922B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2320,6 +2635,9 @@
       "model": "NEWPORT - Slim - Steel & Blue Mother-of-pearl",
       "reference": "16922B60",
       "product_code": "16922B60",
+      "dial": "Genuine Blue Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2342,6 +2660,9 @@
       "model": "NEWPORT - Slim Quartz - Yellow Gold PVD & Mother-of-pearl",
       "reference": "16922BP09",
       "product_code": "16922BP09",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2364,6 +2685,9 @@
       "model": "NEWPORT SLIM - Quartz - Champagne & Yellow Gold Pvd",
       "reference": "16922BP13",
       "product_code": "16922BP13",
+      "dial": "Champagne, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2386,6 +2710,9 @@
       "model": "NEWPORT - Slim - Yellow Gold & Blue Pvd",
       "reference": "16922BP15",
       "product_code": "16922BP15",
+      "dial": "Deep Blue",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2408,6 +2735,9 @@
       "model": "NEWPORT - Slim - Yellow Gold PVD & Mother-of-pearl",
       "reference": "16922BP19",
       "product_code": "16922BP19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2430,6 +2760,9 @@
       "model": "NEWPORT SLIM - Quartz - Champagne & Steel",
       "reference": "16922BT13",
       "product_code": "16922BT13",
+      "dial": "Champagne, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2452,6 +2785,9 @@
       "model": "NEWPORT - Slim - Two-tone",
       "reference": "16922BT15",
       "product_code": "16922BT15",
+      "dial": "Deep Blue",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2474,6 +2810,9 @@
       "model": "NEWPORT SLIM",
       "reference": "16922BT19",
       "product_code": "16922BT19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2496,6 +2835,9 @@
       "model": "NEWPORT - Slim - Yellow Gold PVD & Blue Leather",
       "reference": "16922P15BL",
       "product_code": "16922P15BL",
+      "dial": "Deep Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2518,6 +2860,9 @@
       "model": "NEWPORT - Slim - Two-tone & Leather",
       "reference": "16922T15BL",
       "product_code": "16922T15BL",
+      "dial": "Deep Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 32,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2540,6 +2885,9 @@
       "model": "VE AVENUE - Quartz - White Mother-of-pearl & Camel Leather",
       "reference": "17037/09GO",
       "product_code": "17037/09GO",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": "22.5 x 17",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2562,6 +2910,9 @@
       "model": "VE AVENUE - Quartz - Steel & Brown Leather",
       "reference": "17037AP01GD",
       "product_code": "17037AP01GD",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "22.5 x 17",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2584,6 +2935,9 @@
       "model": "VE AVENUE - Double Tour Strap - Steel & Brown Leather",
       "reference": "17037AP01GDL",
       "product_code": "17037AP01GDL",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "22.5 x 17",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2606,6 +2960,9 @@
       "model": "VE AVENUE - Quartz - Yellow Gold PVD & Black Leather",
       "reference": "17037P01NG",
       "product_code": "17037P01NG",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "22.5 x 17",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2628,6 +2985,9 @@
       "model": "VE AVENUE - Double Wrap Strap - Steel & Orange",
       "reference": "17037TR21MDL",
       "product_code": "17037TR21MDL",
+      "dial": "White lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": "22.5 x 17",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -2650,6 +3010,9 @@
       "model": "VE AVENUE - Quartz - Powder Rose Leather",
       "reference": "17037TR21NA",
       "product_code": "17037TR21NA",
+      "dial": "White lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": "22.5 x 17",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -2672,6 +3035,9 @@
       "model": "EPSILON - Quartz - Steel & Blue",
       "reference": "17116/B15",
       "product_code": "17116/B15",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2694,6 +3060,9 @@
       "model": "EPSILON - Quartz - Mother-of-pearl & Steel",
       "reference": "17116B19",
       "product_code": "17116B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2716,6 +3085,9 @@
       "model": "EPSILON - Quartz - Mother-of-pearl Diamonds & Steel",
       "reference": "17116B68Y19",
       "product_code": "17116B68Y19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -2738,6 +3110,9 @@
       "model": "EPSILON - Quartz Steel - Blue & Diamonds",
       "reference": "17116B68Y85",
       "product_code": "17116B68Y85",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -2760,6 +3135,9 @@
       "model": "EPSILON - Quartz - Steel & Blue",
       "reference": "17116B85",
       "product_code": "17116B85",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -2782,6 +3160,9 @@
       "model": "EPSILON - Quartz - Steel & Diamonds",
       "reference": "17116B89",
       "product_code": "17116B89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2804,6 +3185,9 @@
       "model": "EPSILON - Quartz - Yellow Gold PVD & Mother-of-pearl",
       "reference": "17116BP1N19",
       "product_code": "17116BP1N19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2826,6 +3210,9 @@
       "model": "EPSILON - Quartz - Gold Tone PVD & Diamonds",
       "reference": "17116BP1N68Y83",
       "product_code": "17116BP1N68Y83",
+      "dial": "Champagne",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -2848,6 +3235,9 @@
       "model": "EPSILON - Quartz - Mother-of-pearl & Steel / Gold Pvd",
       "reference": "17116BT19",
       "product_code": "17116BT19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2870,6 +3260,9 @@
       "model": "EPSILON - Quartz - Mother-of-pearl Diamonds & Bi-color",
       "reference": "17116BT68Y19",
       "product_code": "17116BT68Y19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -2892,6 +3285,9 @@
       "model": "EPSILON - Quartz - Two-tone & Diamonds",
       "reference": "17116BT89",
       "product_code": "17116BT89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -2914,6 +3310,9 @@
       "model": "VE AVENUE - Quartz - White Mother-of-pearl & Teal Leather",
       "reference": "17137/08BV",
       "product_code": "17137/08BV",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2936,6 +3335,9 @@
       "model": "VE AVENUE - Quartz - Mother-of-pearl & Pink Leather",
       "reference": "17137/19ROZ",
       "product_code": "17137/19ROZ",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -2958,6 +3360,9 @@
       "model": "VE AVENUE - Quartz - Rose Gold PVD & Leather",
       "reference": "17137/PR08GO",
       "product_code": "17137/PR08GO",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -2980,6 +3385,9 @@
       "model": "VE AVENUE - Quartz - Steel & Milanese Mesh",
       "reference": "17137AP08B",
       "product_code": "17137AP08B",
+      "dial": "Silver, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3002,6 +3410,9 @@
       "model": "VE AVENUE - Quartz - Steel & Camel Leather",
       "reference": "17137AP08GD",
       "product_code": "17137AP08GD",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3024,6 +3435,9 @@
       "model": "VE AVENUE - Quartz - Mother-of-pearl & Milanese Mesh",
       "reference": "17137AP19B",
       "product_code": "17137AP19B",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3046,6 +3460,9 @@
       "model": "VE AVENUE - Quartz - Steel & Camel Leather",
       "reference": "17137P08GD",
       "product_code": "17137P08GD",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3068,6 +3485,9 @@
       "model": "VE AVENUE - Quartz - Rose Gold PVD & Brown",
       "reference": "17137PR11GD",
       "product_code": "17137PR11GD",
+      "dial": "White lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -3090,6 +3510,9 @@
       "model": "VE AVENUE - Quartz - Steel & Orange",
       "reference": "17137TR11MD",
       "product_code": "17137TR11MD",
+      "dial": "White lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": "25.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3112,6 +3535,9 @@
       "model": "FIL - Quartz Round - Steel & White",
       "reference": "17206B11",
       "product_code": "17206B11",
+      "dial": "Silver White",
+      "bracelet": "316L Steel",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3134,6 +3560,9 @@
       "model": "FIL - Quartz Round - Steel & Black",
       "reference": "17206B14",
       "product_code": "17206B14",
+      "dial": "Black, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3156,6 +3585,9 @@
       "model": "FIL - Quartz Round - Steel & White Mother-of-pearl",
       "reference": "17206B19",
       "product_code": "17206B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3178,6 +3610,9 @@
       "model": "FIL - Quartz - Steel & Black",
       "reference": "17206B24T",
       "product_code": "17206B24T",
+      "dial": "Black, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3200,6 +3635,9 @@
       "model": "FIL - Quartz - Steel & Mother-of-pearl",
       "reference": "17206B29T",
       "product_code": "17206B29T",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3222,6 +3660,9 @@
       "model": "FIL - Quartz Round - Gold-toned & White",
       "reference": "17206BP11",
       "product_code": "17206BP11",
+      "dial": "Silver White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3244,6 +3685,9 @@
       "model": "FIL - Quartz Ronde - Gold & Black",
       "reference": "17206BP14",
       "product_code": "17206BP14",
+      "dial": "Black, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3266,6 +3710,9 @@
       "model": "FIL - Quartz - PVD Yellow Gold & White Mother-of-pearl",
       "reference": "17206BP19",
       "product_code": "17206BP19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3288,6 +3735,9 @@
       "model": "FIL - Quartz - Gold & Black",
       "reference": "17206BP24",
       "product_code": "17206BP24",
+      "dial": "Black, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3310,6 +3760,9 @@
       "model": "FIL - Quartz - Gold-plated & Mother-of-pearl",
       "reference": "17206BP29",
       "product_code": "17206BP29",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3332,6 +3785,9 @@
       "model": "FIL - Quartz - Steel & White",
       "reference": "17207B11",
       "product_code": "17207B11",
+      "dial": "Silver White",
+      "bracelet": "316L Steel",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3354,6 +3810,9 @@
       "model": "FIL",
       "reference": "17207B14",
       "product_code": "17207B14",
+      "dial": "Black",
+      "bracelet": "316L Steel",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3376,6 +3835,9 @@
       "model": "FIL - Quartz - PVD Yellow & White Gold",
       "reference": "17207BP11",
       "product_code": "17207BP11",
+      "dial": "Silver White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3398,6 +3860,9 @@
       "model": "FIL - Quartz - Yellow Gold & Black Pvd",
       "reference": "17207BP14",
       "product_code": "17207BP14",
+      "dial": "Black, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3420,6 +3885,9 @@
       "model": "LADY H - Quartz - Stainless Steel and Black Leather",
       "reference": "17312AP12",
       "product_code": "17312AP12",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3442,6 +3910,9 @@
       "model": "LADY H - Quartz - Steel & Mother-of-pearl",
       "reference": "17312B19",
       "product_code": "17312B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3464,6 +3935,9 @@
       "model": "LADY H - Quartz - Yellow Gold PVD & Black Mother-of-pearl",
       "reference": "17312BMP1N49",
       "product_code": "17312BMP1N49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3486,6 +3960,9 @@
       "model": "LADY H - Quartz - Bi-color & Mother-of-pearl",
       "reference": "17312BMT1N19",
       "product_code": "17312BMT1N19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3508,6 +3985,9 @@
       "model": "LADY H - Quartz - Mother-of-pearl & Yellow Gold Pvd",
       "reference": "17312BP1N19",
       "product_code": "17312BP1N19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3530,6 +4010,9 @@
       "model": "LADY H - Quartz - White Mother-of-pearl & Bi-color",
       "reference": "17312BT1N19",
       "product_code": "17312BT1N19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3552,6 +4035,9 @@
       "model": "LADY H - Quartz - Yellow Gold PVD & Black Leather",
       "reference": "17312P1N14",
       "product_code": "17312P1N14",
+      "dial": "Black, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3574,6 +4060,9 @@
       "model": "LADY H - Quartz - Steel & Gold PVD Or Camel Leather",
       "reference": "17312T1N12GD",
       "product_code": "17312T1N12GD",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 22,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3596,6 +4085,8 @@
       "model": "LUNA - Mini Quartz - Steel & Black Leather",
       "reference": "17407AP08",
       "product_code": "17407AP08",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3618,6 +4109,9 @@
       "model": "LUNA - Mini Quartz - Diamonds & Black Leather",
       "reference": "17407AP54Y08",
       "product_code": "17407AP54Y08",
+      "dial": "Silver White",
+      "bracelet": "Leather",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3640,6 +4134,9 @@
       "model": "LUNA - Mini Quartz - Steel",
       "reference": "17407B08",
       "product_code": "17407B08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3662,6 +4159,9 @@
       "model": "LUNA - Mini Quartz - Steel & Diamonds",
       "reference": "17407B54Y08",
       "product_code": "17407B54Y08",
+      "dial": "Silver White",
+      "bracelet": "316L Steel",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3684,6 +4184,9 @@
       "model": "LUNA - Mini Quartz - Yellow Gold Pvd",
       "reference": "17407BP1N08",
       "product_code": "17407BP1N08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, FKM rubber",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3706,6 +4209,9 @@
       "model": "LUNA - Mini Quartz - PVD Yellow Gold & Diamonds",
       "reference": "17407BP1N54Y08",
       "product_code": "17407BP1N54Y08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3728,6 +4234,9 @@
       "model": "LUNA - Mini Quartz - Two-tone Steel",
       "reference": "17407BT08",
       "product_code": "17407BT08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3750,6 +4259,9 @@
       "model": "LUNA - Mini Quartz - Two-tone & Diamonds",
       "reference": "17407BT54Y08",
       "product_code": "17407BT54Y08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3772,6 +4284,9 @@
       "model": "LUNA - Mini Quartz - Yellow Gold PVD & Camel Leather",
       "reference": "17407P1N08GD",
       "product_code": "17407P1N08GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "18.6 x 20",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3794,6 +4309,9 @@
       "model": "OCTOGÔNE - Quartz - Steel & Indexes",
       "reference": "17426B08",
       "product_code": "17426B08",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": "24.5 x 24.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3816,6 +4334,9 @@
       "model": "OCTOGÔNE - Quartz - PVD Yellow Gold & Index",
       "reference": "17426BP08",
       "product_code": "17426BP08",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "24.5 x 24.5",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -3838,6 +4359,9 @@
       "model": "GALET - Quartz - Steel",
       "reference": "17430B28",
       "product_code": "17430B28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3860,6 +4384,9 @@
       "model": "GALET - Quartz - Steel & Zirconium",
       "reference": "17430B59",
       "product_code": "17430B59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3882,6 +4409,9 @@
       "model": "GALET - Quartz - Diamonds",
       "reference": "17430B72Y89",
       "product_code": "17430B72Y89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3904,6 +4434,9 @@
       "model": "GALET - Quartz - Silver-tone & Steel",
       "reference": "17430BC28",
       "product_code": "17430BC28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3926,6 +4459,9 @@
       "model": "GALET - Quartz - Silver Diamonds & Steel",
       "reference": "17430BC72Y28",
       "product_code": "17430BC72Y28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3948,6 +4484,9 @@
       "model": "GALET - Quartz - Mother-of-pearl Diamonds & Steel",
       "reference": "17430BC72Y89",
       "product_code": "17430BC72Y89",
+      "dial": "Genuine White Mother-of-Pearl, Diamonds",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -3970,6 +4509,9 @@
       "model": "GALET - Quartz - Mother-of-pearl & Steel",
       "reference": "17430BC89",
       "product_code": "17430BC89",
+      "dial": "Genuine White Mother-of-Pearl, Diamonds",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -3992,6 +4534,9 @@
       "model": "GALET - Two-tone Quartz - White",
       "reference": "17430BCT28",
       "product_code": "17430BCT28",
+      "dial": "White",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4014,6 +4559,9 @@
       "model": "GALET - Two-tone Quartz - Mother-of-pearl & Zirconia",
       "reference": "17430BCT59",
       "product_code": "17430BCT59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4036,6 +4584,9 @@
       "model": "GALET - Quartz - Yellow Gold Pvd",
       "reference": "17430BP28",
       "product_code": "17430BP28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4058,6 +4609,9 @@
       "model": "GALET - Quartz - Mother-of-pearl & Yellow Gold Pvd",
       "reference": "17430BP59",
       "product_code": "17430BP59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4080,6 +4634,9 @@
       "model": "GALET - Quartz - Two-tone",
       "reference": "17430BT28",
       "product_code": "17430BT28",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4102,6 +4659,9 @@
       "model": "GALET - Quartz - Two-tone & Zirconium",
       "reference": "17430BT59",
       "product_code": "17430BT59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4124,6 +4684,9 @@
       "model": "GALET - Quartz - Rose Gold PVD & Zirconium",
       "reference": "17430BTR59",
       "product_code": "17430BTR59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -4146,6 +4709,9 @@
       "model": "PERLES - Quartz - Mother-of-pearl & Diamonds",
       "reference": "17433B89",
       "product_code": "17433B89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 21,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4168,6 +4734,9 @@
       "model": "PERLES - Quartz - Yellow Gold PVD & Diamonds",
       "reference": "17433BP1N89",
       "product_code": "17433BP1N89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 21,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4190,6 +4759,9 @@
       "model": "OCTOGÔNE - Square Quartz - Steel & White Mother-of-pearl",
       "reference": "17436B19",
       "product_code": "17436B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "22.2 x 22.2",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4212,6 +4784,9 @@
       "model": "OCTOGÔNE - Square Quartz - Steel & Black Mother-of-pearl",
       "reference": "17436B49",
       "product_code": "17436B49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "22.2 x 22.2",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4234,6 +4809,9 @@
       "model": "OCTOGÔNE - Quartz - Gilded & Mother-of-pearl",
       "reference": "17436BP19",
       "product_code": "17436BP19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "22.2 x 22.2",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4256,6 +4834,9 @@
       "model": "OCTOGÔNE - Square Quartz - Gold & Black Mother-of-pearl",
       "reference": "17436BP49",
       "product_code": "17436BP49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "22.2 x 22.2",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4278,6 +4859,9 @@
       "model": "VE AVENUE - Quartz - Steel & Orange Leather",
       "reference": "17437AP08MD",
       "product_code": "17437AP08MD",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4300,6 +4884,9 @@
       "model": "VE AVENUE - Quartz - Steel & Milanese Mesh",
       "reference": "17437AP21B",
       "product_code": "17437AP21B",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4322,6 +4909,9 @@
       "model": "VE AVENUE - Quartz - Mother-of-pearl & Brown Leather",
       "reference": "17437AP21GD",
       "product_code": "17437AP21GD",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4344,6 +4934,9 @@
       "model": "VE AVENUE - Quartz - Rose Leather",
       "reference": "17437AP21NA",
       "product_code": "17437AP21NA",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4366,6 +4959,9 @@
       "model": "VE AVENUE - Quartz - Mother-of-pearl & Blue Leather",
       "reference": "17437AP29B",
       "product_code": "17437AP29B",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4388,6 +4984,9 @@
       "model": "VE AVENUE - Double Wrap - Orange Leather & Mother-of-pearl",
       "reference": "17437AP29MDL",
       "product_code": "17437AP29MDL",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4410,6 +5009,9 @@
       "model": "VE AVENUE - Quartz - Gold-toned & Python-embossed Leather",
       "reference": "17437P08PYT",
       "product_code": "17437P08PYT",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "20.5 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4432,6 +5034,9 @@
       "model": "ART DÉCO",
       "reference": "17438AP08B",
       "product_code": "17438AP08B",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4454,6 +5059,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Steel & Blue Leather",
       "reference": "17438AP08BL",
       "product_code": "17438AP08BL",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4476,6 +5084,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Steel & Gold Leather",
       "reference": "17438AP08GD",
       "product_code": "17438AP08GD",
+      "dial": "Silver, White",
+      "bracelet": "Leather",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4498,6 +5109,9 @@
       "model": "ART DÉCO",
       "reference": "17438AP22BL",
       "product_code": "17438AP22BL",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4520,6 +5134,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Steel & Camel Leather",
       "reference": "17438AP22GD",
       "product_code": "17438AP22GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4542,6 +5159,9 @@
       "model": "ART DÉCO - Quartz - Steel Double Wrap",
       "reference": "17438BLA08",
       "product_code": "17438BLA08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4564,6 +5184,9 @@
       "model": "ART DÉCO - Quartz - Yellow Gold PVD Double Tour",
       "reference": "17438BLP1N08",
       "product_code": "17438BLP1N08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4586,6 +5209,9 @@
       "model": "ART DÉCO - Quartz - Yellow Gold Pvd",
       "reference": "17438BP1N08",
       "product_code": "17438BP1N08",
+      "dial": "Silver White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4608,6 +5234,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Yellow Gold Pvd",
       "reference": "17438BP1N22",
       "product_code": "17438BP1N22",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4630,6 +5259,9 @@
       "model": "ART DÉCO - Quartz - Two-tone",
       "reference": "17438BT08",
       "product_code": "17438BT08",
+      "dial": "Silver White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4652,6 +5284,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Bi-color",
       "reference": "17438BT22",
       "product_code": "17438BT22",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4674,6 +5309,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Yellow Gold PVD & Leather",
       "reference": "17438P1N22GD",
       "product_code": "17438P1N22GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4696,6 +5334,9 @@
       "model": "ART DÉCO - Tonneau Quartz - Two-tone & Camel Leather",
       "reference": "17438T22GD",
       "product_code": "17438T22GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "17.8 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4718,6 +5359,9 @@
       "model": "OCTOGÔNE - Quartz - Stainless Steel & White Mother-of-pearl",
       "reference": "17446AP101",
       "product_code": "17446AP101",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4740,6 +5384,9 @@
       "model": "OCTOGÔNE - Quartz - Mother-of-pearl & Leather",
       "reference": "17446AP19",
       "product_code": "17446AP19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Velvet-Finish Leather, Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4762,6 +5409,9 @@
       "model": "OCTOGÔNE - Quartz - Black & Leather",
       "reference": "17446AP49",
       "product_code": "17446AP49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "Velvet-Finish Leather, Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4784,6 +5434,9 @@
       "model": "OCTOGÔNE - Chevrons - Steel & Mother-of-pearl",
       "reference": "17446B19",
       "product_code": "17446B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4806,6 +5459,9 @@
       "model": "OCTOGÔNE - Chevrons - Steel & Black Mother-of-pearl",
       "reference": "17446B49",
       "product_code": "17446B49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -4828,6 +5484,9 @@
       "model": "OCTOGÔNE - Chevrons - Yellow Gold PVD & Mother-of-pearl",
       "reference": "17446BP19",
       "product_code": "17446BP19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4850,6 +5509,9 @@
       "model": "OCTOGÔNE - Chevrons - Yellow Gold PVD & Black Mother-of-pearl",
       "reference": "17446BP49",
       "product_code": "17446BP49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4872,6 +5534,9 @@
       "model": "OCTOGÔNE - Chevrons - Mother-of-pearl & Rose Gold Pvd",
       "reference": "17446BPR19",
       "product_code": "17446BPR19",
+      "dial": "Genuine White Mother-of-Pearl, White",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -4894,6 +5559,9 @@
       "model": "OCTOGÔNE - Chevrons - Black Mother-of-pearl & Rose Gold Pvd",
       "reference": "17446BPR49",
       "product_code": "17446BPR49",
+      "dial": "Genuine black mother-of-pearl, Black",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -4916,6 +5584,9 @@
       "model": "OCTOGÔNE - Quartz - Yellow Gold PVD & White Mother-of-pearl",
       "reference": "17446P101",
       "product_code": "17446P101",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4938,6 +5609,9 @@
       "model": "OCTOGÔNE - Quartz - Gilt & Leather",
       "reference": "17446P19",
       "product_code": "17446P19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Velvet-Finish Leather, Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4960,6 +5634,9 @@
       "model": "OCTOGÔNE - Quartz - Black Mother-of-pearl & Leather",
       "reference": "17446P49",
       "product_code": "17446P49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "Velvet-Finish Leather, Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -4982,6 +5659,9 @@
       "model": "OCTOGÔNE - Mother-of-pearl & Rose Gold Pvd",
       "reference": "17446PR19",
       "product_code": "17446PR19",
+      "dial": "Genuine White Mother-of-Pearl, White",
+      "bracelet": "Velvet-Finish Leather, Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -5004,6 +5684,9 @@
       "model": "OCTOGÔNE - Quartz - Black Mother-of-pearl & Leather",
       "reference": "17446PR49",
       "product_code": "17446PR49",
+      "dial": "Genuine black mother-of-pearl, Black",
+      "bracelet": "Velvet-Finish Leather, Leather",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -5026,6 +5709,9 @@
       "model": "LUNA - Quartz - Steel & Black",
       "reference": "17457AP01",
       "product_code": "17457AP01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5048,6 +5734,9 @@
       "model": "LUNA - Quartz - Ostrich Leather",
       "reference": "17457AP01GD",
       "product_code": "17457AP01GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5070,6 +5759,9 @@
       "model": "LUNA - Quartz - Diamonds & Black Leather",
       "reference": "17457AP62Y01",
       "product_code": "17457AP62Y01",
+      "dial": "Silver White",
+      "bracelet": "Leather",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -5092,6 +5784,9 @@
       "model": "LUNA - Quartz - Steel",
       "reference": "17457B01",
       "product_code": "17457B01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5114,6 +5809,9 @@
       "model": "LUNA - Quartz - Steel & Diamonds",
       "reference": "17457B62Y01",
       "product_code": "17457B62Y01",
+      "dial": "Silver White",
+      "bracelet": "316L Steel",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -5136,6 +5834,9 @@
       "model": "LUNA - Quartz - 1N Gold PVD Steel",
       "reference": "17457BP1N01",
       "product_code": "17457BP1N01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5158,6 +5859,9 @@
       "model": "LUNA - Quartz - Yellow Gold PVD & Diamonds",
       "reference": "17457BP1N62Y01",
       "product_code": "17457BP1N62Y01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -5180,6 +5884,9 @@
       "model": "LUNA - Quartz - Two-tone Steel",
       "reference": "17457BT01",
       "product_code": "17457BT01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5202,6 +5909,9 @@
       "model": "LUNA - Quartz - Two-tone & Diamonds",
       "reference": "17457BT62Y01",
       "product_code": "17457BT62Y01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -5224,6 +5934,9 @@
       "model": "LUNA",
       "reference": "17457BTR01",
       "product_code": "17457BTR01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -5246,6 +5959,9 @@
       "model": "LUNA - Quartz - Gold & Camel Leather",
       "reference": "17457P01GD",
       "product_code": "17457P01GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5268,6 +5984,9 @@
       "model": "LUNA - Quartz - Two-tone & Black Leather",
       "reference": "17457T01",
       "product_code": "17457T01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5290,6 +6009,9 @@
       "model": "LUNA - Quartz - Rose Gold PVD & Black Leather",
       "reference": "17457TR01",
       "product_code": "17457TR01",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "24 x 24",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -5312,6 +6034,9 @@
       "model": "CAP CAMARAT - Automatic Diver - Steel",
       "reference": "1745A14CMD",
       "product_code": "1745A14CMD",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5334,6 +6059,9 @@
       "model": "CAP CAMARAT - Automatic Diver - Black",
       "reference": "1745N14CA",
       "product_code": "1745N14CA",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel, DLC Treatment",
       "human_review": {
         "status": "reviewed",
@@ -5356,6 +6084,9 @@
       "model": "CAP CAMARAT - Automatic Diver",
       "reference": "1745N14CMD",
       "product_code": "1745N14CMD",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel, DLC Treatment",
       "human_review": {
         "status": "reviewed",
@@ -5378,6 +6109,9 @@
       "model": "CAP CAMARAT - Automatic Titanium Diver - Black",
       "reference": "1745TITICA",
       "product_code": "1745TITICA",
+      "dial": "Matte Titanium, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "Matte Titanium",
       "human_review": {
         "status": "reviewed",
@@ -5400,6 +6134,9 @@
       "model": "CAP CAMARAT - Automatic Titanium Diver - Khaki",
       "reference": "1745TITICK",
       "product_code": "1745TITICK",
+      "dial": "Matte Titanium, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "Matte Titanium",
       "human_review": {
         "status": "reviewed",
@@ -5422,6 +6159,9 @@
       "model": "ART DÉCO - Quartz - Steel & Black Leather",
       "reference": "17468AP08",
       "product_code": "17468AP08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "27.5 x 32.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5444,6 +6184,9 @@
       "model": "ART DÉCO - Quartz - Steel & Brown Leather",
       "reference": "17468AP22GD",
       "product_code": "17468AP22GD",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "27.5 x 32.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5466,6 +6209,9 @@
       "model": "ART DÉCO - Quartz - Two-tone Steel & Black Leather",
       "reference": "17468T08",
       "product_code": "17468T08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "27.5 x 32.5",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5488,6 +6234,9 @@
       "model": "ART DÉCO - Quartz - Steel & Milanese Mesh",
       "reference": "17478/22BM",
       "product_code": "17478/22BM",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5510,6 +6259,8 @@
       "model": "ART DÉCO - Quartz - Steel & Leather",
       "reference": "17478AP08",
       "product_code": "17478AP08",
+      "bracelet": "Leather",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5532,6 +6283,9 @@
       "model": "ART DÉCO - Quartz - Steel & Navy Blue Leather",
       "reference": "17478AP08BL",
       "product_code": "17478AP08BL",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Leather",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5554,6 +6308,9 @@
       "model": "ART DÉCO - Quartz - Steel & Black",
       "reference": "17478AP22BL",
       "product_code": "17478AP22BL",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Leather",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5576,6 +6333,9 @@
       "model": "ART DÉCO - Quartz - Steel & Camel Leather",
       "reference": "17478AP22GD",
       "product_code": "17478AP22GD",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5598,6 +6358,9 @@
       "model": "ART DÉCO - Quartz - Steel & Roman Numerals",
       "reference": "17478B08",
       "product_code": "17478B08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5620,6 +6383,9 @@
       "model": "ART DÉCO - Quartz - Steel",
       "reference": "17478B22",
       "product_code": "17478B22",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5642,6 +6408,9 @@
       "model": "ART DÉCO - Quartz - Yellow Gold Pvd",
       "reference": "17478BP08",
       "product_code": "17478BP08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5664,6 +6433,9 @@
       "model": "ART DÉCO - Quartz - Gold-tone & Arabic Numerals",
       "reference": "17478BP22",
       "product_code": "17478BP22",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5686,6 +6458,9 @@
       "model": "ART DÉCO - Quartz - Yellow Gold PVD & Zirconium",
       "reference": "17478BP59",
       "product_code": "17478BP59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5708,6 +6483,9 @@
       "model": "ART DÉCO - Quartz - Two-tone",
       "reference": "17478BT08",
       "product_code": "17478BT08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5730,6 +6508,9 @@
       "model": "ART DÉCO - Quartz - Two-tone & Zirconium",
       "reference": "17478BT59",
       "product_code": "17478BT59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5752,6 +6533,9 @@
       "model": "ART DÉCO - Quartz - Gold-plated Steel & Black Leather",
       "reference": "17478P08",
       "product_code": "17478P08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5774,6 +6558,9 @@
       "model": "ART DÉCO - Quartz - Bicolor & Camel Leather",
       "reference": "17478T22GD",
       "product_code": "17478T22GD",
+      "dial": "Vertical Brushed Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20.3 x 24.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5796,6 +6583,9 @@
       "model": "ÉQUINOXE - Quartz - Steel & Camel Leather",
       "reference": "17497AP08GD",
       "product_code": "17497AP08GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5818,6 +6608,9 @@
       "model": "ÉQUINOXE - Quartz - Steel & Taupe Leather",
       "reference": "17497AP08TA",
       "product_code": "17497AP08TA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5840,6 +6633,9 @@
       "model": "ÉQUINOXE - Quartz - PVD Yellow Gold & Taupe",
       "reference": "17497P08TA",
       "product_code": "17497P08TA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 28,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5862,6 +6658,9 @@
       "model": "LADY H - Quartz - Steel & Taupe Leather",
       "reference": "17512AP28TA",
       "product_code": "17512AP28TA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5884,6 +6683,9 @@
       "model": "LADY H - Quartz - Yellow Gold PVD & Burgundy Leather",
       "reference": "17512P1N28BU",
       "product_code": "17512P1N28BU",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5906,6 +6708,9 @@
       "model": "LADY H - Quartz - Two-tone & Leather",
       "reference": "17512T1N28GD",
       "product_code": "17512T1N28GD",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 26,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -5928,6 +6733,9 @@
       "model": "VE AVENUE - Quartz - Steel & Camel Leather",
       "reference": "17537AP01GD",
       "product_code": "17537AP01GD",
+      "dial": "White lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5950,6 +6758,9 @@
       "model": "VE AVENUE - Quartz - Steel & Black Leather",
       "reference": "17537AP04",
       "product_code": "17537AP04",
+      "dial": "Black lacquer",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5972,6 +6783,9 @@
       "model": "VE AVENUE - Quartz - Camel Leather & Index",
       "reference": "17537AP08GD",
       "product_code": "17537AP08GD",
+      "dial": "Guilloché Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -5994,6 +6808,9 @@
       "model": "VE AVENUE - Double Wrap Bracelet - Camel Leather & Indexes",
       "reference": "17537AP08GDL",
       "product_code": "17537AP08GDL",
+      "dial": "Guilloché Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6016,6 +6833,9 @@
       "model": "VE AVENUE - Quartz - Orange Leather & Index",
       "reference": "17537AP08MD",
       "product_code": "17537AP08MD",
+      "dial": "Guilloché Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6038,6 +6858,9 @@
       "model": "VE AVENUE - Quartz - Steel & Taupe Leather",
       "reference": "17537AP08TA",
       "product_code": "17537AP08TA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6060,6 +6883,9 @@
       "model": "VE AVENUE - Quartz - Steel & White",
       "reference": "17537B01",
       "product_code": "17537B01",
+      "dial": "White lacquered",
+      "bracelet": "316L Steel",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6082,6 +6908,9 @@
       "model": "VE AVENUE - Quartz - Steel & Black",
       "reference": "17537B04",
       "product_code": "17537B04",
+      "dial": "Black lacquer",
+      "bracelet": "316L Steel",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6104,6 +6933,9 @@
       "model": "VE AVENUE - Quartz - Steel & Indexes",
       "reference": "17537B08",
       "product_code": "17537B08",
+      "dial": "Guilloché Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6126,6 +6958,9 @@
       "model": "VE AVENUE - Quartz - Yellow Gold PVD & Camel Leather",
       "reference": "17537P01GD",
       "product_code": "17537P01GD",
+      "dial": "White lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6148,6 +6983,9 @@
       "model": "VE AVENUE - Quartz - Yellow Gold PVD & Bordeaux",
       "reference": "17537P08BU",
       "product_code": "17537P08BU",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6170,6 +7008,9 @@
       "model": "VE AVENUE - Quartz - Yellow Gold Plated, Leather & Indexes",
       "reference": "17537P08GD",
       "product_code": "17537P08GD",
+      "dial": "Guilloché Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "23.4 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6192,6 +7033,9 @@
       "model": "CAP CAMARAT - Square Lady - White",
       "reference": "17546A12CW",
       "product_code": "17546A12CW",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6214,6 +7058,9 @@
       "model": "CAP CAMARAT - Square Lady - Champagne & White",
       "reference": "17546A13CW",
       "product_code": "17546A13CW",
+      "dial": "Champagne, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6236,6 +7083,9 @@
       "model": "CAP CAMARAT - Square Lady - Champagne Rose & White",
       "reference": "17546A18CW",
       "product_code": "17546A18CW",
+      "dial": "Rose Champagne, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6258,6 +7108,9 @@
       "model": "CAP CAMARAT - Square Dame - Arctic Blue & White",
       "reference": "17546A25CW",
       "product_code": "17546A25CW",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6280,6 +7133,9 @@
       "model": "CAP CAMARAT - Square Lady - White",
       "reference": "17546B12",
       "product_code": "17546B12",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6302,6 +7158,9 @@
       "model": "CAP CAMARAT - Square Dame - Champagne",
       "reference": "17546B13",
       "product_code": "17546B13",
+      "dial": "Champagne, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6324,6 +7183,9 @@
       "model": "CAP CAMARAT - Square - Champagne Rosé",
       "reference": "17546B18",
       "product_code": "17546B18",
+      "dial": "Rose Champagne, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6346,6 +7208,9 @@
       "model": "CAP CAMARAT - Square Lady - Arctic Blue",
       "reference": "17546B25",
       "product_code": "17546B25",
+      "dial": "Arctic Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6368,6 +7233,9 @@
       "model": "CAP CAMARAT - Square Lady - Mother-of-pearl & Diamonds",
       "reference": "17546BT1N89",
       "product_code": "17546BT1N89",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6390,6 +7258,9 @@
       "model": "CAP CAMARAT - Square Lady - Mother-of-pearl & Diamonds",
       "reference": "17546P1N89CW",
       "product_code": "17546P1N89CW",
+      "dial": "Genuine White Mother-of-Pearl, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "30 x 30",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6412,6 +7283,9 @@
       "model": "OCTOGÔNE - Quartz - White Mother-of-pearl & Steel",
       "reference": "17556B19",
       "product_code": "17556B19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6434,6 +7308,9 @@
       "model": "OCTOGÔNE - Quartz - Black Mother-of-pearl & Steel",
       "reference": "17556B49",
       "product_code": "17556B49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6456,6 +7333,9 @@
       "model": "OCTOGÔNE - Quartz - White Mother-of-pearl & Yellow Gold Pvd",
       "reference": "17556BP1N19",
       "product_code": "17556BP1N19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6478,6 +7358,9 @@
       "model": "OCTOGÔNE - Quartz - Black Mother-of-pearl & Yellow Gold Pvd",
       "reference": "17556BP1N49",
       "product_code": "17556BP1N49",
+      "dial": "Genuine black mother-of-pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "26.4 x 20.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6500,6 +7383,9 @@
       "model": "ART DÉCO - 1925's - Anthracite",
       "reference": "17567AP04GR",
       "product_code": "17567AP04GR",
+      "dial": "Anthracite, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "37 x 27",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6522,6 +7408,9 @@
       "model": "ART DÉCO - 1925's - Steel & Leather",
       "reference": "17567AP22GD",
       "product_code": "17567AP22GD",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "37 x 27",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6544,6 +7433,9 @@
       "model": "ART DÉCO - 1925's - Yellow Gold PVD & Leather",
       "reference": "17567P22GD",
       "product_code": "17567P22GD",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "37 x 27",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6566,6 +7458,9 @@
       "model": "ART DÉCO - 1925's - Anthracite",
       "reference": "17567PR04GR",
       "product_code": "17567PR04GR",
+      "dial": "Anthracite, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "37 x 27",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -6588,6 +7483,9 @@
       "model": "ART DÉCO - 1925's Empire - Steel",
       "reference": "17577AP04N",
       "product_code": "17577AP04N",
+      "dial": "Black lacquer",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6610,6 +7508,9 @@
       "model": "ART DÉCO - 1925's - Steel & Camel Leather",
       "reference": "17577AP22GD",
       "product_code": "17577AP22GD",
+      "dial": "Silver, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6632,6 +7533,9 @@
       "model": "ART DÉCO 1925's - 1925's Empire - Steel & Diamond",
       "reference": "17577AP40Y04",
       "product_code": "17577AP40Y04",
+      "dial": "Black lacquer",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -6654,6 +7558,9 @@
       "model": "ART DÉCO 1925's - 1925's Empire - Steel & Diamond",
       "reference": "17577AP40Y84",
       "product_code": "17577AP40Y84",
+      "dial": "Diamonds, Black lacquer",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -6676,6 +7583,9 @@
       "model": "ART DÉCO - 1925's - Steel & Diamonds",
       "reference": "17577AP84",
       "product_code": "17577AP84",
+      "dial": "Black lacquer",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6698,6 +7608,9 @@
       "model": "ART DÉCO - 1925's - Gold Plated & Diamonds",
       "reference": "17577P84",
       "product_code": "17577P84",
+      "dial": "Black lacquer, Diamond",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -6720,6 +7633,9 @@
       "model": "ART DÉCO - 1925's Empire - Rose Gold Pvd",
       "reference": "17577PR04BR",
       "product_code": "17577PR04BR",
+      "dial": "Black lacquer",
+      "bracelet": "Leather",
+      "case_size_mm": "29.5 x 22",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -6742,6 +7658,9 @@
       "model": "NEWPORT - Automatic & Day Date - Blue Textile",
       "reference": "1768A15BL",
       "product_code": "1768A15BL",
+      "dial": "Black-Blue Gradient",
+      "bracelet": "Textile",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6764,6 +7683,9 @@
       "model": "NEWPORT - Automatic - Blue",
       "reference": "1768A15CB",
       "product_code": "1768A15CB",
+      "dial": "Black-Blue Gradient",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6786,6 +7708,9 @@
       "model": "NEWPORT - Automatic - Blue & Camel Leather",
       "reference": "1768A15GD",
       "product_code": "1768A15GD",
+      "dial": "Black-Blue Gradient",
+      "bracelet": "Leather",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6808,6 +7733,9 @@
       "model": "NEWPORT - Automatic - Steel & Blue",
       "reference": "1768B15",
       "product_code": "1768B15",
+      "dial": "Black-Blue Gradient",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6830,6 +7758,9 @@
       "model": "NEWPORT - Diver Automatic - Blue Rehaut",
       "reference": "1774AN154",
       "product_code": "1774AN154",
+      "dial": "Matte Black",
+      "bracelet": "Textile",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6852,6 +7783,9 @@
       "model": "NEWPORT - Automatic Diver - Steel & Blue",
       "reference": "1774BL15CB",
       "product_code": "1774BL15CB",
+      "dial": "Black-Blue Gradient",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6874,6 +7808,9 @@
       "model": "NEWPORT - Titanium Carbon Automatic - Black",
       "reference": "1788CTN14CA",
       "product_code": "1788CTN14CA",
+      "dial": "route du rhum decor, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -6896,6 +7833,9 @@
       "model": "NEWPORT - Carbon Titanium Automatic - Yellow",
       "reference": "1788CTN14CY",
       "product_code": "1788CTN14CY",
+      "dial": "route du rhum decor, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -6918,6 +7858,9 @@
       "model": "NEWPORT - Automatic - Carbon Titanium Beige Black",
       "reference": "1788CTN153",
       "product_code": "1788CTN153",
+      "dial": "Grey-Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 43,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -6940,6 +7883,9 @@
       "model": "NEWPORT - Carbon Titanium Automatic - Blue",
       "reference": "1788CTN15CB",
       "product_code": "1788CTN15CB",
+      "dial": "Blue, route du rhum decor",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -6962,6 +7908,9 @@
       "model": "INSPIRATION - Petite Seconde - Steel & Black",
       "reference": "18247AP14",
       "product_code": "18247AP14",
+      "dial": "Black",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -6984,6 +7933,9 @@
       "model": "INSPIRATION - Small Seconds - Steel & Leather",
       "reference": "18247AP17TRGD",
       "product_code": "18247AP17TRGD",
+      "dial": "Eggshell",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7006,6 +7958,9 @@
       "model": "INSPIRATION - Small Seconds - Black Leather",
       "reference": "18247P14",
       "product_code": "18247P14",
+      "dial": "Black",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7028,6 +7983,9 @@
       "model": "INSPIRATION - Small Seconds - Blue Leather",
       "reference": "18247P15",
       "product_code": "18247P15",
+      "dial": "Blue, Deep Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7050,6 +8008,9 @@
       "model": "NEWPORT - Quartz - Steel & Diamonds",
       "reference": "18289B89",
       "product_code": "18289B89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -7072,6 +8033,9 @@
       "model": "NEWPORT - Quartz - Two-tone Steel",
       "reference": "18289BT1N12",
       "product_code": "18289BT1N12",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7094,6 +8058,9 @@
       "model": "NEWPORT - Quartz - Two-tone Steel & Leather",
       "reference": "18289BT1N35",
       "product_code": "18289BT1N35",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7116,6 +8083,9 @@
       "model": "NEWPORT - Quartz - Two-tone & Diamonds",
       "reference": "18289BT1N89",
       "product_code": "18289BT1N89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -7138,6 +8108,9 @@
       "model": "NEWPORT - Quartz - Steel",
       "reference": "18289T1N35",
       "product_code": "18289T1N35",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7160,6 +8133,9 @@
       "model": "NEWPORT - Quartz - Grey & Grey Leather",
       "reference": "18389A22GR",
       "product_code": "18389A22GR",
+      "dial": "Vertical Brushed Grey",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7182,6 +8158,9 @@
       "model": "NEWPORT - Quartz - Black & Beige Leather",
       "reference": "18389A24SA",
       "product_code": "18389A24SA",
+      "dial": "Matte Black",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7204,6 +8183,9 @@
       "model": "NEWPORT - Quartz - Blue & Blue Leather",
       "reference": "18389A45",
       "product_code": "18389A45",
+      "dial": "Blue lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7226,6 +8208,9 @@
       "model": "NEWPORT - Quartz - Steel",
       "reference": "18389B22",
       "product_code": "18389B22",
+      "dial": "Vertical Brushed Grey",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7248,6 +8233,9 @@
       "model": "NEWPORT - Quartz - Two-tone Steel",
       "reference": "18389BT1N35",
       "product_code": "18389BT1N35",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7270,6 +8258,9 @@
       "model": "NEWPORT - Quartz - Two-tone Steel & Leather",
       "reference": "18389T1N35",
       "product_code": "18389T1N35",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7292,6 +8283,9 @@
       "model": "EQUINOXE",
       "reference": "18397PR29GR",
       "product_code": "18397PR29GR",
+      "dial": "Genuine White Mother-of-Pearl, Silver White",
+      "bracelet": "Leather",
+      "case_size_mm": 34,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -7314,6 +8308,9 @@
       "model": "CAP CAMARAT SQUARE - Skeleton - Khaki Titanium",
       "reference": "1846SQTDCK",
       "product_code": "1846SQTDCK",
+      "dial": "Titanium Grey",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "Matte Titanium",
       "human_review": {
         "status": "reviewed",
@@ -7336,6 +8333,9 @@
       "model": "CAP CAMARAT SQUARE - Skeleton - Titanium Orange",
       "reference": "1846SQTDCMD",
       "product_code": "1846SQTDCMD",
+      "dial": "Titanium Grey",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "Matte Titanium",
       "human_review": {
         "status": "reviewed",
@@ -7358,6 +8358,9 @@
       "model": "NEWPORT - Carbon Titanium Skeleton - Black",
       "reference": "1888SQCTN14CA",
       "product_code": "1888SQCTN14CA",
+      "dial": "Black, Circular brushed black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -7380,6 +8383,9 @@
       "model": "NEWPORT - Carbon Titanium Skeleton - Yellow",
       "reference": "1888SQCTN14CY",
       "product_code": "1888SQCTN14CY",
+      "dial": "Black, Circular brushed black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -7402,6 +8408,9 @@
       "model": "CITY - Quartz - Blue & Brown Leather",
       "reference": "19515AP15GD",
       "product_code": "19515AP15GD",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 38.7,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7424,6 +8433,9 @@
       "model": "NEWPORT - Slim - Steel & Black Leather",
       "reference": "19522AP15",
       "product_code": "19522AP15",
+      "dial": "Deep Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7446,6 +8458,9 @@
       "model": "NEWPORT - Slim - Blue & Anthracite",
       "reference": "19522AP15S",
       "product_code": "19522AP15S",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7468,6 +8483,9 @@
       "model": "NEWPORT SLIM - Quartz - Arctic Blue & Steel",
       "reference": "19522B125",
       "product_code": "19522B125",
+      "dial": "Arctic Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7490,6 +8508,9 @@
       "model": "NEWPORT SLIM - Quartz - Blue & Steel",
       "reference": "19522B15S",
       "product_code": "19522B15S",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7512,6 +8533,9 @@
       "model": "NEWPORT - Slim - Two-tone Steel & Leather",
       "reference": "19522T15BL",
       "product_code": "19522T15BL",
+      "dial": "Deep Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7534,6 +8558,9 @@
       "model": "INSPIRATION - Automatic - Steel & Black Leather",
       "reference": "2047AP08",
       "product_code": "2047AP08",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7556,6 +8583,9 @@
       "model": "INSPIRATION - Automatic - Steel & Brown Leather",
       "reference": "2047AP16MA",
       "product_code": "2047AP16MA",
+      "dial": "Green Guilloché",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7578,6 +8608,9 @@
       "model": "INSPIRATION - Automatic - Two-tone Steel & Leather",
       "reference": "2047P08MA",
       "product_code": "2047P08MA",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7600,6 +8633,9 @@
       "model": "INSPIRATION - Automatic - Gold PVD & Brown Leather",
       "reference": "2047P16MA",
       "product_code": "2047P16MA",
+      "dial": "Green Guilloché",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7622,6 +8658,9 @@
       "model": "CAP CAMARAT - Chronograph - Steel & Black",
       "reference": "245A42CA",
       "product_code": "245A42CA",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7644,6 +8683,9 @@
       "model": "CAP CAMARAT - Automatic Chronograph - Blue & Black Fkm",
       "reference": "245A45CA",
       "product_code": "245A45CA",
+      "dial": "Blue, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7666,6 +8708,9 @@
       "model": "CAP CAMARAT - Automatic Chronograph - Green & Black Fkm",
       "reference": "245A46CA",
       "product_code": "245A46CA",
+      "dial": "Horizontal finishing, Green",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7688,6 +8733,9 @@
       "model": "CAP CAMARAT - Chronograph - Steel & Blue",
       "reference": "245B25",
       "product_code": "245B25",
+      "dial": "Blue, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7710,6 +8758,9 @@
       "model": "NEWPORT - Maréographe - Steel & Textile",
       "reference": "24688A15",
       "product_code": "24688A15",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Textile",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7732,6 +8783,9 @@
       "model": "NEWPORT - Tide Indicator - Steel & Blue",
       "reference": "24688A15CB",
       "product_code": "24688A15CB",
+      "dial": "Blue, Sunburst",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7754,6 +8808,9 @@
       "model": "NEWPORT - Automatic Chrono - Black & Rose Gold Pvd",
       "reference": "256TRCN14",
       "product_code": "256TRCN14",
+      "dial": "Black",
+      "bracelet": "Leather",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -7776,6 +8833,9 @@
       "model": "NEWPORT - Automatic Chronograph - Steel & Leather",
       "reference": "268A65",
       "product_code": "268A65",
+      "dial": "Matte Black",
+      "bracelet": "Leather",
+      "case_size_mm": 43.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7798,6 +8858,9 @@
       "model": "INSPIRATION - Automatic Moon Phase - Steel & Grey Leather",
       "reference": "2847AP08GR",
       "product_code": "2847AP08GR",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7820,6 +8883,9 @@
       "model": "INSPIRATION - Automatic Moon Phase - Two-tone Steel & Grey Leather",
       "reference": "2847P08GR",
       "product_code": "2847P08GR",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": 38,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7842,6 +8908,9 @@
       "model": "NEWPORT - Automatic Lady Moon Phase - Two-tone",
       "reference": "2879BT1N11",
       "product_code": "2879BT1N11",
+      "dial": "Lunar decor, Silver White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7864,6 +8933,9 @@
       "model": "NEWPORT - Automatic Lady Moon Phase - Mother-of-pearl",
       "reference": "2879T1N19BL",
       "product_code": "2879T1N19BL",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -7886,6 +8958,9 @@
       "model": "NEWPORT - Automatic Moon Phase - Blue",
       "reference": "2889A15LBL",
       "product_code": "2889A15LBL",
+      "dial": "Blue lacquered",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7908,6 +8983,9 @@
       "model": "NEWPORT - Automatic Moon Phase - Steel",
       "reference": "2889B15",
       "product_code": "2889B15",
+      "dial": "Lunar decor, Blue",
+      "bracelet": "316L Steel",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7930,6 +9008,9 @@
       "model": "NEWPORT - Carbon Titanium Chronograph - Black",
       "reference": "288CTN14CA",
       "product_code": "288CTN14CA",
+      "dial": "route du rhum decor, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 46.5,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -7952,6 +9033,9 @@
       "model": "NEWPORT - Titanium Carbon Chronograph - Yellow",
       "reference": "288CTN14CY",
       "product_code": "288CTN14CY",
+      "dial": "route du rhum decor, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 46.5,
       "metal": "Forged carbon, DLC treated titanium",
       "human_review": {
         "status": "reviewed",
@@ -7974,6 +9058,9 @@
       "model": "CAP CAMARAT SQUARE - Chronograph - Blue & Blue Fkm",
       "reference": "35646A115CB",
       "product_code": "35646A115CB",
+      "dial": "Cobalt Blue, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -7996,6 +9083,9 @@
       "model": "CAP CAMARAT SQUARE - Chronograph - Khaki & Fkm",
       "reference": "35646A116CK",
       "product_code": "35646A116CK",
+      "dial": "Horizontal finishing, Khaki",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8018,6 +9108,9 @@
       "model": "CAP CAMARAT - Square Chronograph - Black",
       "reference": "35646A14CA",
       "product_code": "35646A14CA",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8040,6 +9133,9 @@
       "model": "CAP CAMARAT - Square Chronograph - Steel",
       "reference": "35646A42CA",
       "product_code": "35646A42CA",
+      "dial": "Silver White, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8062,6 +9158,9 @@
       "model": "CAP CAMARAT - Square Chronograph - Black & Steel",
       "reference": "35646B14",
       "product_code": "35646B14",
+      "dial": "Black, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8084,6 +9183,9 @@
       "model": "CAP CAMARAT - Square Chronograph - Blue",
       "reference": "35646B25",
       "product_code": "35646B25",
+      "dial": "Blue, Cobalt Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8106,6 +9208,9 @@
       "model": "CAP CAMARAT - Quartz - Bicolor Steel & Fkm",
       "reference": "35646P1N14CA",
       "product_code": "35646P1N14CA",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "40.5 x 40.5",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8128,6 +9233,9 @@
       "model": "INSPIRATION - Chronograph - Steel & Camel Leather",
       "reference": "35647AP12GD",
       "product_code": "35647AP12GD",
+      "dial": "Brushed white silver",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8150,6 +9258,9 @@
       "model": "INSPIRATION - Chronograph - Steel & Leather",
       "reference": "35647AP17TRGD",
       "product_code": "35647AP17TRGD",
+      "dial": "Eggshell",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8172,6 +9283,9 @@
       "model": "INSPIRATION - Chronograph - Gilded & Camel Leather",
       "reference": "35647P12SU",
       "product_code": "35647P12SU",
+      "dial": "Brushed white silver",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8194,6 +9308,9 @@
       "model": "INSPIRATION - Chronograph - Gold-tone & Black Leather",
       "reference": "35647P17GR",
       "product_code": "35647P17GR",
+      "dial": "Eggshell",
+      "bracelet": "Leather",
+      "case_size_mm": 40,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8216,6 +9333,9 @@
       "model": "NEWPORT - Heritage Chrono - Milanese Mesh",
       "reference": "35664AP24B",
       "product_code": "35664AP24B",
+      "dial": "Black, Brushed Black",
+      "bracelet": "316L Steel",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8238,6 +9358,9 @@
       "model": "NEWPORT - Heritage Chronograph - Steel and Leather",
       "reference": "35664AP24BR",
       "product_code": "35664AP24BR",
+      "dial": "Black, Brushed Black",
+      "bracelet": "Leather",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8260,6 +9383,9 @@
       "model": "NEWPORT - Heritage Chronograph - Steel & Textile",
       "reference": "35664AP25",
       "product_code": "35664AP25",
+      "dial": "Blue",
+      "bracelet": "Textile",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8282,6 +9408,9 @@
       "model": "NEWPORT - Heritage Chronograph - Milanese Mesh",
       "reference": "35664AP25B",
       "product_code": "35664AP25B",
+      "dial": "Blue",
+      "bracelet": "316L Steel",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8304,6 +9433,9 @@
       "model": "NEWPORT - Heritage Chronograph - Steel & Blue",
       "reference": "35664AP25CB",
       "product_code": "35664AP25CB",
+      "dial": "Blue",
+      "bracelet": "FKM rubber",
+      "case_size_mm": "42 x 42",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8326,6 +9458,9 @@
       "model": "NEWPORT - Chrono Lady - Steel, Diamonds & Leather",
       "reference": "35688AP89FU",
       "product_code": "35688AP89FU",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "Leather",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8348,6 +9483,9 @@
       "model": "NEWPORT - Chronograph Lady - Steel & Diamonds",
       "reference": "35688B89",
       "product_code": "35688B89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8370,6 +9508,9 @@
       "model": "NEWPORT - Lady Chronograph - Two-tone",
       "reference": "35688BT19",
       "product_code": "35688BT19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8392,6 +9533,9 @@
       "model": "NEWPORT - Chronograph - Bicolor",
       "reference": "35688BT89",
       "product_code": "35688BT89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8414,6 +9558,9 @@
       "model": "NEWPORT - Ladies' Chronograph - Two-tone & Mother-of-pearl",
       "reference": "35688BTR19",
       "product_code": "35688BTR19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -8436,6 +9583,9 @@
       "model": "NEWPORT - Lady Chronograph - Rose Gold PVD & Diamonds",
       "reference": "35688BTR89",
       "product_code": "35688BTR89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 35,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -8458,6 +9608,9 @@
       "model": "CAP CAMARAT - Chronograph - Steel & Black Fkm",
       "reference": "37645A14TR",
       "product_code": "37645A14TR",
+      "dial": "Horizontal finishing, Black, Sunburst",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8480,6 +9633,9 @@
       "model": "CAP CAMARAT - Chronograph - Black & Blue",
       "reference": "37645A15CA",
       "product_code": "37645A15CA",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8502,6 +9658,9 @@
       "model": "CAP CAMARAT - Chronograph - Steel & Rose Gold Pvd",
       "reference": "37645B14TR",
       "product_code": "37645B14TR",
+      "dial": "Horizontal finishing, Black, Sunburst",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8524,6 +9683,9 @@
       "model": "CAP CAMARAT",
       "reference": "37645B15",
       "product_code": "37645B15",
+      "dial": "Gradient Blue, Horizontal finishing",
+      "bracelet": "316L Steel",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8546,6 +9708,9 @@
       "model": "CAP CAMARAT - Chronograph - Rose Gold PVD Steel",
       "reference": "37645BPR14",
       "product_code": "37645BPR14",
+      "dial": "Horizontal finishing, Black, Sunburst",
+      "bracelet": "316L Steel, PVD Gold Rose",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -8568,6 +9733,9 @@
       "model": "CAP CAMARAT - Chronograph - Black & Rose Gold Pvd",
       "reference": "37645PR14CA",
       "product_code": "37645PR14CA",
+      "dial": "Horizontal finishing, Black",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 42,
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -8590,6 +9758,9 @@
       "model": "NEWPORT - Heritage Originals - Chronograph",
       "reference": "37654T35",
       "product_code": "37654T35",
+      "dial": "Blue Guilloché",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8612,6 +9783,9 @@
       "model": "NEWPORT - Chronograph - Textile",
       "reference": "37658AP15BL",
       "product_code": "37658AP15BL",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Textile",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8634,6 +9808,9 @@
       "model": "NEWPORT - Chronograph - Blue & Brown Leather",
       "reference": "37658AP15GD",
       "product_code": "37658AP15GD",
+      "dial": "Blue, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8656,6 +9833,9 @@
       "model": "NEWPORT - Chronograph - Grey, White & Brown Leather",
       "reference": "37658AP24MA",
       "product_code": "37658AP24MA",
+      "dial": "Anthracite, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8678,6 +9858,9 @@
       "model": "NEWPORT - Chronograph - White, Grey & Brown Leather",
       "reference": "37658AP42MA",
       "product_code": "37658AP42MA",
+      "dial": "Silver White, Sunburst",
+      "bracelet": "Leather",
+      "case_size_mm": 40.5,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8700,6 +9883,9 @@
       "model": "NEWPORT - Chronograph - Black PVD Steel",
       "reference": "37688/GA35",
       "product_code": "37688/GA35",
+      "dial": "Gradient Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel, Anthracite PVD",
       "human_review": {
         "status": "reviewed",
@@ -8722,6 +9908,9 @@
       "model": "NEWPORT - Chronograph - Black PVD Steel",
       "reference": "37688/GA35CA",
       "product_code": "37688/GA35CA",
+      "dial": "Gradient Blue",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel, Anthracite PVD",
       "human_review": {
         "status": "reviewed",
@@ -8744,6 +9933,9 @@
       "model": "NEWPORT - Chronograph - Steel, Blue & Black",
       "reference": "37688A35CB",
       "product_code": "37688A35CB",
+      "dial": "Gradient Blue",
+      "bracelet": "FKM rubber",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8766,6 +9958,9 @@
       "model": "NEWPORT - Chronograph - Black & Camel Leather",
       "reference": "37688A35GD",
       "product_code": "37688A35GD",
+      "dial": "Gradient Blue",
+      "bracelet": "Leather",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8788,6 +9983,9 @@
       "model": "NEWPORT - Chronograph - Steel & Camel Leather",
       "reference": "37688A42GD",
       "product_code": "37688A42GD",
+      "dial": "Brushed white silver",
+      "bracelet": "Leather",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8810,6 +10008,9 @@
       "model": "NEWPORT - Chronograph - Black PVD Steel",
       "reference": "37688AG65",
       "product_code": "37688AG65",
+      "dial": "Brushed Black",
+      "bracelet": "Leather",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel, Anthracite PVD",
       "human_review": {
         "status": "reviewed",
@@ -8832,6 +10033,9 @@
       "model": "NEWPORT - Chronograph - Steel & Black",
       "reference": "37688B35",
       "product_code": "37688B35",
+      "dial": "Gradient Blue",
+      "bracelet": "316L Steel",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8854,6 +10058,9 @@
       "model": "NEWPORT - Chronograph Quartz - Steel",
       "reference": "37688B42",
       "product_code": "37688B42",
+      "dial": "Brushed white silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": 43,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8876,6 +10083,9 @@
       "model": "ANTARÈS - Square Quartz - Steel",
       "reference": "A17144AP01B2",
       "product_code": "A17144AP01B2",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8898,6 +10108,9 @@
       "model": "ANTARÈS - Square Quartz - Steel & Camel Leather",
       "reference": "A17144AP01C02",
       "product_code": "A17144AP01C02",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8920,6 +10133,9 @@
       "model": "ANTARÈS - Square Quartz - Steel & Blue Leather",
       "reference": "A17144AP01C126",
       "product_code": "A17144AP01C126",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -8942,6 +10158,9 @@
       "model": "ANTARÈS - Square Quartz - Yellow Gold Pvd",
       "reference": "A17144P01B2P",
       "product_code": "A17144P01B2P",
+      "dial": "Guilloché White Silver",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8964,6 +10183,9 @@
       "model": "ANTARÈS - Square Quartz - Yellow Gold PVD & Camel Leather",
       "reference": "A17144P01C02",
       "product_code": "A17144P01C02",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -8986,6 +10208,9 @@
       "model": "ANTARÈS - Quartz Originale - Steel & Pink Leather",
       "reference": "A17344AP01C125",
       "product_code": "A17344AP01C125",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20 x 25",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9008,6 +10233,9 @@
       "model": "ANTARÈS - Quartz Originale - Steel & Blue Leather",
       "reference": "A17344AP01C126",
       "product_code": "A17344AP01C126",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20 x 25",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9030,6 +10258,9 @@
       "model": "ANTARÈS - Original Quartz - Steel & Orange Leather",
       "reference": "A17344AP01C127",
       "product_code": "A17344AP01C127",
+      "dial": "Guilloché White Silver",
+      "bracelet": "Leather",
+      "case_size_mm": "20 x 25",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9052,6 +10283,9 @@
       "model": "ANTARÈS - Quartz Classique - Steel",
       "reference": "A17443AP01B",
       "product_code": "A17443AP01B",
+      "dial": "Silver White",
+      "bracelet": "316L Steel",
+      "case_size_mm": 29,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9074,6 +10308,9 @@
       "model": "ANTARÈS - Quartz Classique - Yellow Gold Pvd",
       "reference": "A17443P01BP",
       "product_code": "A17443P01BP",
+      "dial": "Silver White",
+      "bracelet": "316L Steel, Yellow PVD",
+      "case_size_mm": 29,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9096,6 +10333,8 @@
       "model": "ANTARÈS - Cambered - Tradition",
       "reference": "H17048AP01",
       "product_code": "H17048AP01",
+      "dial": "Silver White",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9118,6 +10357,8 @@
       "model": "ANTARÈS - Curved - Diamonds",
       "reference": "H17048AP26Y01",
       "product_code": "H17048AP26Y01",
+      "dial": "Silver White",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9140,6 +10381,8 @@
       "model": "ANTARÈS - Curved - Set Diamonds & Mother-of-pearl",
       "reference": "H17048AP26Y89",
       "product_code": "H17048AP26Y89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9162,6 +10405,8 @@
       "model": "ANTARÈS - Curved - Classique",
       "reference": "H17048AP28",
       "product_code": "H17048AP28",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9184,6 +10429,8 @@
       "model": "ANTARÈS - Curved - Mother-of-pearl & Zirconia",
       "reference": "H17048AP59",
       "product_code": "H17048AP59",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9206,6 +10453,8 @@
       "model": "ANTARÈS - Curved - Diamonds & Mother-of-pearl",
       "reference": "H17048AP89",
       "product_code": "H17048AP89",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9228,6 +10477,8 @@
       "model": "ANTARÈS - Curved - Yellow Gold Pvd",
       "reference": "H17048P01",
       "product_code": "H17048P01",
+      "dial": "Silver White, White",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9250,6 +10501,8 @@
       "model": "ANTARÈS - Curved - Classique Golden",
       "reference": "H17048P28",
       "product_code": "H17048P28",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "24 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9272,6 +10525,8 @@
       "model": "ANTARÈS - Square - Clous de Paris",
       "reference": "H17144AP02",
       "product_code": "H17144AP02",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9294,6 +10549,8 @@
       "model": "ANTARÈS - Square - Black",
       "reference": "H17144AP04",
       "product_code": "H17144AP04",
+      "dial": "Black lacquer",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9316,6 +10573,8 @@
       "model": "ANTARÈS - Square Index - Steel",
       "reference": "H17144AP08",
       "product_code": "H17144AP08",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9338,6 +10597,8 @@
       "model": "ANTARÈS - Square - Genuine Mother-of-pearl",
       "reference": "H17144AP09",
       "product_code": "H17144AP09",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9360,6 +10621,8 @@
       "model": "ANTARÈS - Square - White & Diamonds",
       "reference": "H17144AP52Y02",
       "product_code": "H17144AP52Y02",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9382,6 +10645,8 @@
       "model": "ANTARÈS - Square - Black & Diamonds",
       "reference": "H17144AP52Y04",
       "product_code": "H17144AP52Y04",
+      "dial": "Black, Black lacquer",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9404,6 +10669,8 @@
       "model": "ANTARÈS - Square Index - Diamonds",
       "reference": "H17144AP52Y08",
       "product_code": "H17144AP52Y08",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9426,6 +10693,8 @@
       "model": "ANTARÈS - Square - Diamonds & Mother-of-pearl",
       "reference": "H17144AP52Y09",
       "product_code": "H17144AP52Y09",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9448,6 +10717,8 @@
       "model": "ANTARÈS - Square - Yellow Gold Pvd",
       "reference": "H17144P09",
       "product_code": "H17144P09",
+      "dial": "Genuine White Mother-of-Pearl, White",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9470,6 +10741,8 @@
       "model": "ANTARÈS - Square - Rose Gold Pvd",
       "reference": "H17144PR09",
       "product_code": "H17144PR09",
+      "dial": "Genuine White Mother-of-Pearl, White",
+      "case_size_mm": "19.4 x 19.4",
       "metal": "316L Stainless Steel, PVD Gold Rose",
       "human_review": {
         "status": "reviewed",
@@ -9492,6 +10765,8 @@
       "model": "ANTARÈS - Rectangle - Quartz - Silver White",
       "reference": "H17344AP01",
       "product_code": "H17344AP01",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "20 x 25",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9514,6 +10789,8 @@
       "model": "ANTARÈS - Round - Tradition",
       "reference": "H17443AP01",
       "product_code": "H17443AP01",
+      "dial": "Silver White",
+      "case_size_mm": 29,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9536,6 +10813,8 @@
       "model": "ANTARÈS - Round - Mother-of-pearl",
       "reference": "H17443AP19",
       "product_code": "H17443AP19",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": 29,
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9558,6 +10837,8 @@
       "model": "ANTARÈS - Round - Yellow Gold Pvd",
       "reference": "H17443P01",
       "product_code": "H17443P01",
+      "dial": "Silver White",
+      "case_size_mm": 29,
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9580,6 +10861,8 @@
       "model": "ANTARÈS - Rectangle - Black",
       "reference": "H17444AP04",
       "product_code": "H17444AP04",
+      "dial": "Black lacquer",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9602,6 +10885,8 @@
       "model": "ANTARÈS - Rectangle - Mother-of-pearl",
       "reference": "H17444AP09",
       "product_code": "H17444AP09",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9624,6 +10909,8 @@
       "model": "ANTARÈS - Rectangle - Mother-of-pearl",
       "reference": "H17444AP19N",
       "product_code": "H17444AP19N",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9646,6 +10933,8 @@
       "model": "ANTARÈS - Rectangle - Diamonds & Blue Hands",
       "reference": "H17444AP70Y12",
       "product_code": "H17444AP70Y12",
+      "dial": "White, Clous de Paris",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel, Diamonds",
       "human_review": {
         "status": "reviewed",
@@ -9668,6 +10957,8 @@
       "model": "ANTARÈS - Rectangle - Blue Agate",
       "reference": "H17444APS05",
       "product_code": "H17444APS05",
+      "dial": "Natural Blue Agate",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9690,6 +10981,8 @@
       "model": "ANTARÈS - Rectangle - Malachite",
       "reference": "H17444APS06",
       "product_code": "H17444APS06",
+      "dial": "Natural Malachite",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9712,6 +11005,8 @@
       "model": "ANTARÈS - Rectangle - Tiger's Eye",
       "reference": "H17444APS07",
       "product_code": "H17444APS07",
+      "dial": "Tiger's Eye Natural Stone",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel",
       "human_review": {
         "status": "reviewed",
@@ -9734,6 +11029,8 @@
       "model": "ANTARÈS - Rectangle - White & Yellow Gold Pvd",
       "reference": "H17444P02",
       "product_code": "H17444P02",
+      "dial": "Guilloché White Silver",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9756,6 +11053,8 @@
       "model": "ANTARÈS - Rectangle - Gold & Black",
       "reference": "H17444P04",
       "product_code": "H17444P04",
+      "dial": "Black, Black lacquer",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9778,6 +11077,8 @@
       "model": "ANTARÈS - Rectangle - Gold & Mother-of-pearl",
       "reference": "H17444P09",
       "product_code": "H17444P09",
+      "dial": "Genuine White Mother-of-Pearl",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
@@ -9800,6 +11101,8 @@
       "model": "ANTARÈS - Rectangle - Gold & Tiger's Eye",
       "reference": "H17444PS07",
       "product_code": "H17444PS07",
+      "dial": "Tiger's Eye Natural Stone",
+      "case_size_mm": "27 x 19",
       "metal": "316L Stainless Steel, Yellow PVD",
       "human_review": {
         "status": "reviewed",
