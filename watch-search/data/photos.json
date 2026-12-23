@@ -328,6 +328,10 @@
     "steinhart": "steinhart.json",
     "favre-leuba": "favre-leuba.json",
     "fortis": "fortis.json",
-    "lorier": "lorier.json"
+    "lorier": "lorier.json",
+    "bell-ross": "bell-ross.json",
+    "archimede": "archimede.json",
+    "luminox": "luminox.json",
+    "marathon": "marathon.json"
   }
 }
