@@ -335,7 +335,7 @@ test('photo files may be local WebP paths or pinned jsDelivr media repository UR
 });
 
 test('shards keep every strict photo rule from the root manifest', async () => {
-  const { validPhotoShard, validPhotos, photoIdentityFields } = await matcher;
+  const { validPhotoShard, validPhotos, photoIdentityFields, requiredPhotoIdentityFields, photoFor } = await matcher;
   assert(tudorRecord, 'Tudor fixture record');
   const entry = cdnPhoto(tudorRecord, 'tudor');
   const shard = shardOf('tudor', { 'tudor-one': entry });
@@ -354,12 +354,20 @@ test('shards keep every strict photo rule from the root manifest', async () => {
     edit(s => { s.photos['tudor-one'].credit = ''; }),
     edit(s => { s.photos['tudor-one'].checked_on = 'today'; }),
     edit(s => { s.photos['tudor-one'].status = 'pending'; }),
-    ...photoIdentityFields.map(field => edit(s => { delete s.photos['tudor-one'].watch[field]; })),
-    ...photoIdentityFields.map(field => edit(s => { s.photos['tudor-one'].watch[field] = ' '; }))
+    ...requiredPhotoIdentityFields.map(field => edit(s => { delete s.photos['tudor-one'].watch[field]; })),
+    ...photoIdentityFields.map(field => edit(s => { s.photos['tudor-one'].watch[field] = ' '; })),
+    edit(s => { s.photos['tudor-one'].watch.extra = 'not allowed'; })
   ];
   for (const bad of invalid) assert(!validPhotoShard(bad, 'tudor'), JSON.stringify(bad).slice(0, 160));
   assert(!validPhotoShard(shard, 'Tudor'));
   assert(!validPhotoShard(null, 'tudor'));
+  const omittedBezel = edit(s => { delete s.photos['tudor-one'].watch.bezel; });
+  assert(validPhotoShard(omittedBezel, 'tudor'), 'officially omitted optional spec fields stay valid without fabrication');
+  const recWithoutBezel = { ...tudorRecord };
+  delete recWithoutBezel.bezel;
+  const partialData = { ...clone(photos), photos: { 'tudor-one': omittedBezel.photos['tudor-one'] } };
+  assert.equal(photoFor(recWithoutBezel, partialData).matched, 'tudor-one');
+  assert.equal(photoFor(tudorRecord, partialData).matched, null, 'a photo omitting bezel must not match a watch that specifies bezel');
   const held = edit(s => { s.photos['tudor-one'].kind = 'brand_uncleared'; s.photos['tudor-one'].status = 'hold'; });
   assert(validPhotoShard(held, 'tudor'));
   const rolexShard = shardOf('tudor', { 'tudor-one': clone(photos.photos['rolex-sea-dweller-126600']) });

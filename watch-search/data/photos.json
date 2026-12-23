@@ -332,6 +332,12 @@
     "bell-ross": "bell-ross.json",
     "archimede": "archimede.json",
     "luminox": "luminox.json",
-    "marathon": "marathon.json"
+    "marathon": "marathon.json",
+    "seiko": "seiko.json",
+    "grand-seiko": "grand-seiko.json",
+    "nomos-glashutte": "nomos-glashutte.json",
+    "piaget": "piaget.json",
+    "ulysse-nardin": "ulysse-nardin.json",
+    "h-moser-cie": "h-moser-cie.json"
   }
 }
