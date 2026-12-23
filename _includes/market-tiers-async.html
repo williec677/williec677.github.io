@@ -1,0 +1,37 @@
+<section class="tier-picker" data-tier-source="{{ '/app/observations.json' | relative_url }}">
+  <label for="tier-watch">Compare prices by exact variant</label>
+  <select id="tier-watch"></select>
+  <div id="tier-results" aria-live="polite"></div>
+  <noscript><p class="product-note">Enable JavaScript to compare verified US retail prices by exact watch variant.</p></noscript>
+  <script type="module">
+    import {pricePanel} from '/app/prices.mjs';
+    const section = document.querySelector('.tier-picker');
+    const selector = document.querySelector('#tier-watch');
+    const results = document.querySelector('#tier-results');
+    const source = section?.dataset.tierSource || '/app/observations.json';
+    (async () => {
+      try {
+        const response = await fetch(source, { credentials: 'omit' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const rows = await response.json();
+        const byId = new Map();
+        for (const row of rows) {
+          if (!byId.has(row.id)) byId.set(row.id, []);
+          byId.get(row.id).push(row);
+        }
+        const frag = document.createDocumentFragment();
+        for (const [id, row] of new Map(rows.map(r => [r.id, r]))) {
+          frag.append(new Option((row.brand + ' · ' + row.product_code + ' · ' + row.dial).replace(/[–—]/g, ' '), id));
+        }
+        selector.append(frag);
+        function render() {
+          results.innerHTML = pricePanel({groups: byId.get(selector.value) || []});
+        }
+        selector.addEventListener('change', render);
+        render();
+      } catch {
+        results.innerHTML = '<p class="product-note">Verified variant prices are temporarily unavailable. Please refresh to try again.</p>';
+      }
+    })();
+  </script>
+</section>
