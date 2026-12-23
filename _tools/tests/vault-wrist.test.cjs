@@ -126,7 +126,7 @@ test('Wrist Check days survive JSON backup export, merge and replace', async () 
 test('the service worker precaches the Wrist Check module at version 22', () => {
   const fs = require('node:fs');
   const source = fs.readFileSync(path.join(__dirname, '../../app/sw.js'), 'utf8');
-  assert.match(source, /const VERSION = 22;/);
+  assert.ok(Number(/const VERSION = (\d+);/.exec(source)?.[1]) >= 22);
   assert.match(source, /'\/app\/wrist\.js'/);
 });
 
@@ -147,7 +147,8 @@ test('service worker v22 precaches wrist.js and deletes the v20 shell and photo 
     fetch: async request => { cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); return new Response(index); }});
   const run = name => new Promise((resolve, reject) => handlers.get(name)({waitUntil: task => task.then(resolve, reject)}));
   await run('install');
-  assert.ok(opened.includes(prefix + 'shell-22'), opened.join(','));
+  const version = Number(/const VERSION = (\d+);/.exec(source)[1]);
+  assert.ok(opened.includes(prefix + 'shell-' + version), opened.join(','));
   assert.ok(cached.includes('/app/wrist.js'), 'wrist.js is precached');
   await run('activate');
   assert.deepEqual(removed.sort(), [prefix + 'photos-20', prefix + 'photos-21', prefix + 'shell-20', prefix + 'shell-21']);

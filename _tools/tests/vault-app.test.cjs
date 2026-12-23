@@ -278,3 +278,40 @@ test('Built Vault has one public canonical, matching structured data and one sit
   assert.equal(data.url, url);
   assert.equal(built('sitemap.xml').split('<loc>' + url + '</loc>').length, 2);
 });
+
+test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
+  const source = read('app/sw.js');
+  assert.match(source, /const VERSION = 23;/);
+  const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
+  const cache = new Map();
+  const handlers = new Map();
+  const origin = 'https://example.test';
+  let offline = false;
+  const self = { location: { origin }, addEventListener: (name, fn) => handlers.set(name, fn) };
+  vm.runInNewContext(source, {
+    self, URL, Request, Response, DataView,
+    caches: { open: async () => ({
+      match: key => cache.get(key)?.clone(),
+      put: (key, response) => cache.set(key, response.clone()),
+      keys: () => [...cache.keys()]
+    }) },
+    fetch: async request => {
+      if (offline) throw Error('Offline');
+      return new Response(request.url.endsWith('/bad.json') ? '{"format":"other"}' : shard,
+        { headers: { 'content-type': 'application/json' } });
+    }
+  });
+  const get = path => new Promise(resolve => handlers.get('fetch')({
+    request: new Request(origin + path), respondWith: resolve
+  }));
+  const goodPath = '/watch-search/data/photos/rolex.json';
+  const badPath = '/watch-search/data/photos/bad.json';
+  assert.equal((await get(goodPath)).status, 200);
+  assert.equal((await get(badPath)).status, 200);
+  assert.ok(cache.has(goodPath), 'valid photo shard should be cached');
+  assert.ok(!cache.has(badPath), 'invalid photo shard must not be cached');
+  offline = true;
+  const offlineRes = await get(goodPath);
+  assert.equal(offlineRes.status, 200);
+  assert.equal(await offlineRes.text(), shard);
+});

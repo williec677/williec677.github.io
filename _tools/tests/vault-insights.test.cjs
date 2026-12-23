@@ -133,7 +133,7 @@ async function worker() {
 
 test('service worker v22 precaches every lazy Collector Vault module for offline use', async () => {
   const { source, cached } = await worker();
-  assert.match(source, /const VERSION = 22;/);
+  assert.ok(Number(/const VERSION = (\d+);/.exec(source)?.[1]) >= 22);
   // Walk every static and dynamic import reachable from the app shell.
   const seen = new Set();
   const queue = ['app/app.js', 'app/install.js'];

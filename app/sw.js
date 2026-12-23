@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 22;
+const VERSION = 23;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -24,6 +24,7 @@ const STATIC = [
   '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json'
 ];
 const brandFile = /^[a-z0-9]+(?:-[a-z0-9]+)*-[1-9]\d*\.json$/;
+const photoShardFile = /^[a-z0-9-]+\.json$/;
 const photoPath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
 const publicRequest = path => new Request(new URL(path, self.location.origin), {
   credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer'
@@ -86,6 +87,23 @@ async function cachedPhoto(path) {
   return new Response(null, { status: 204 });
 }
 
+async function cachedPhotoShard(path) {
+  const cache = await caches.open(SHELL);
+  const cached = await cache.match(path);
+  if (cached) return cached;
+  const response = await fetch(publicRequest(path));
+  if (response.ok) {
+    const copy = response.clone();
+    try {
+      const data = await copy.clone().json();
+      if (data && data.format === 'mrtictoctalk.watch-photos-shard' && data.version === 1) {
+        await cache.put(path, copy);
+      }
+    } catch { /* Non-JSON or quota failure must not block the response. */ }
+  }
+  return response;
+}
+
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
@@ -96,6 +114,8 @@ self.addEventListener('fetch', event => {
   if (home || STATIC.includes(path) || path === CATALOGUE ||
       path.startsWith('/watch-search/data/') && brandFile.test(path.slice('/watch-search/data/'.length))) {
     event.respondWith(caches.open(SHELL).then(async cache => (await cache.match(home ? '/app/' : path)) ?? fetch(request)));
+  } else if (path.startsWith('/watch-search/data/photos/') && photoShardFile.test(path.slice('/watch-search/data/photos/'.length))) {
+    event.respondWith(cachedPhotoShard(path));
   } else if (photoPath.test(path)) {
     event.respondWith(cachedPhoto(path));
   }
