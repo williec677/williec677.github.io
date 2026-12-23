@@ -271,18 +271,39 @@ export function photoFor(watch, data, context) {
 }
 
 const blobs = new Map();
+// At most 6 jsDelivr thumbnail fetches run at once, so a large saved collection never floods the browser.
+const CDN_FETCH_LIMIT = 6;
+let cdnActive = 0;
+const cdnWaiting = [];
+async function withCdnSlot(task) {
+  if (cdnActive >= CDN_FETCH_LIMIT) await new Promise(resolve => cdnWaiting.push(resolve));
+  else cdnActive++;
+  try {
+    return await task();
+  } finally {
+    const next = cdnWaiting.shift();
+    if (next) next();
+    else cdnActive--;
+  }
+}
 function thumbnailBlob(path) {
   if (!blobs.has(path)) {
-    blobs.set(path, fetch(path, { mode: cdnPath.test(path) ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
-      .then(response => response.ok ? response.blob() : null)
-      .then(blob => {
-        if (blob) return URL.createObjectURL(blob);
-        blobs.delete(path);
-        return null;
-      }).catch(() => {
-        blobs.delete(path);
-        return null;
-      }));
+    const remote = cdnPath.test(path);
+    const load = async () => {
+      const response = await fetch(path, { mode: remote ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      // The service worker answers an uncached offline photo with an empty 204, which response.ok accepts.
+      if (response.status !== 200) return null;
+      const blob = await response.blob();
+      if (!blob || blob.size === 0 || !/^image\//i.test(blob.type)) return null;
+      return URL.createObjectURL(blob);
+    };
+    blobs.set(path, (remote ? withCdnSlot(load) : load()).then(url => {
+      if (!url) blobs.delete(path);
+      return url;
+    }).catch(() => {
+      blobs.delete(path);
+      return null;
+    }));
   }
   return blobs.get(path);
 }
