@@ -94,7 +94,7 @@ const exactPhotoPaths = new Set([
   'app/app.js', 'app/sw.js',
   'assets/js/vault-extras.js', 'strap-finder/index.html'
 ]);
-const isPhotoUi = path => photoUiPaths.has(path) ||
+const isPhotoUi = path => photoUiPaths.has(path) || /^watch-search\/data\/photos\/[a-z0-9-]+\.json$/.test(path) ||
   /^_tools\/tests\/photos-screens\/(?:add-watch|confirm-watch|my-watches|browse-family|market-record)\.jpg$/.test(path) ||
   /^assets\/img\/models\/(?:[a-z0-9-]+\/[a-z0-9-]+\.webp|silhouette-(?:sport|dress|chrono)\.svg)$/.test(path);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
