@@ -3,7 +3,7 @@ layout: post
 title: "Nivada Grenchen Unveils Three Hand Wound Antarctic Chronograph Models, Plus Rolex Data Breach Expands to South Korea and Germany"
 seo_title: "Nivada Grenchen Antarctic Chronograph (38.5mm Hand Wound ETA 7750) and Rolex Data Breach Update in South Korea and Germany"
 description: "Nivada Grenchen opens early access for its first ever Antarctic Chronograph in three dials with a compact 38.5mm steel case and hand wound Swiss ETA 7750, while Rolex confirms its December 2026 customer data breach also reached South Korea and Germany."
-date: 2026-12-23 08:30:00 -0500
+date: 2026-12-23 08:20:00 -0500
 category_label: News
 cluster: news
 tags: [news, nivada grenchen, antarctic chronograph, chronograph, hand wound watch, swiss watches, rolex, data breach, cybersecurity, watch industry news, watch releases]
