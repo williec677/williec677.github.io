@@ -10,14 +10,15 @@ const MAX_RAW_HTML_BYTES = 150 * 1024;
 
 test('market-intelligence source defers variant price data instead of inlining prices.json', () => {
   const page = fs.readFileSync(path.join(root, 'market-intelligence/index.html'), 'utf8');
-  assert.ok(page.includes('{% include market-tiers-async.html %}'));
-  assert.ok(!page.includes('{% include market-tiers.html %}'));
+  assert.ok(page.includes('{% include market-tiers.html src="/app/observations.json" %}'));
+  assert.ok(!page.includes('market-tiers-async.html'));
   assert.ok(!page.includes('site.data.market.prices'));
+  assert.ok(!fs.existsSync(path.join(root, '_includes/market-tiers-async.html')), 'market-tiers-async.html was consolidated into market-tiers.html');
 
-  const include = fs.readFileSync(path.join(root, '_includes/market-tiers-async.html'), 'utf8');
-  assert.ok(include.includes('/app/observations.json'));
-  assert.ok(!include.includes('id="tier-data"'));
-  assert.ok(!include.includes('site.data.market.prices'));
+  const include = fs.readFileSync(path.join(root, '_includes/market-tiers.html'), 'utf8');
+  assert.ok(include.includes("fetch(source, { credentials: 'omit' })"));
+  assert.ok(!include.split('{%- else %}')[0].includes('id="tier-data"'));
+  assert.ok(!include.split('{%- else %}')[0].includes('site.data.market.prices'));
 });
 
 test('built market-intelligence HTML stays slim and preserves SEO metadata and data integrity', t => {
@@ -37,7 +38,7 @@ test('built market-intelligence HTML stays slim and preserves SEO metadata and d
     'Expected market-intelligence/index.html to stay under ' + MAX_RAW_HTML_BYTES + ' bytes, got ' + rawBytes + ' bytes'
   );
   assert.ok(!html.includes('id="tier-data"'), 'Inline #tier-data blob must not be embedded in HTML');
-  assert.ok(html.includes('data-tier-source="/app/observations.json"'), 'Tier picker must point to /app/observations.json');
+  assert.ok(html.includes('const source = "/app/observations.json";'), 'Tier picker must point to /app/observations.json');
 
   // Preserve SEO-critical SSR HTML and head metadata
   assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/mrtictoctalk\.com\/market-intelligence\/"/i);
