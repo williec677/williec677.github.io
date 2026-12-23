@@ -347,6 +347,13 @@
     "omega": "omega.json",
     "cartier": "cartier.json",
     "longines": "longines.json",
-    "hamilton": "hamilton.json"
+    "hamilton": "hamilton.json",
+    "breguet": "breguet.json",
+    "glashutte-original": "glashutte-original.json",
+    "mido": "mido.json",
+    "rado": "rado.json",
+    "swatch": "swatch.json",
+    "junghans": "junghans.json",
+    "frederique-constant": "frederique-constant.json"
   }
 }
