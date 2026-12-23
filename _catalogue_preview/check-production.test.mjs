@@ -62,7 +62,7 @@ async function writePublic(root, records = RECORDS, { extra = {}, skip = [] } = 
 }
 
 // head: what the pull request changes in git. site: how the built site differs from production.
-async function scenario({ head = async () => {}, site = async () => {}, source = RECORDS, sourceEdit } = {}) {
+async function scenario({ head = async () => {}, site = async () => {}, source = RECORDS, sourceEdit, base, baseBuilt = {} } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'check-production-'));
   const repo = join(dir, 'repo');
   const git = (...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', ...args], { cwd: repo, encoding: 'utf8' });
@@ -74,6 +74,7 @@ async function scenario({ head = async () => {}, site = async () => {}, source =
   await put(repo, 'about.md', 'About\n');
   await put(repo, '_catalogue_preview/verified/rolex.json', sourceFile(RECORDS));
   await put(repo, '_catalogue_preview/notes.md', 'Notes\n');
+  if (base) await base(repo, put);
   git('add', '-A'); git('commit', '-q', '-m', 'base');
   const baseRef = git('rev-parse', 'HEAD').trim();
   await head(repo, put);
@@ -84,6 +85,7 @@ async function scenario({ head = async () => {}, site = async () => {}, source =
   for (const root of [baseDir, siteDir]) {
     for (const [path, text] of Object.entries(baseSite)) await put(root, path, text);
     await writePublic(root);
+    for (const [path, text] of Object.entries(baseBuilt)) await put(root, path, text);
   }
   await site(siteDir, put);
   const run = () => checkProduction({ baseSite: baseDir, previewSite: siteDir, baseRef, head: 'HEAD', cwd: repo });
@@ -444,4 +446,84 @@ test('production validates declared brand photo shards and rejects undeclared or
   await passes(fixture(), { catalogue: false });
   await fails(fixture({ shards: null }), /files that are not planned/);
   await fails(fixture({ shard: { ...validShard, photos: { 'rolex-m124060-0001': { ...shardEntry, watch: { ...watch, dial: 'Blue' } } } } }), /mismatched dial/);
+});
+
+// A catalogue bezel backfill may copy the exact verified bezel onto existing Market Intelligence records, and nothing else.
+test('a catalogue bezel backfill may sync only that exact bezel onto existing market records', async () => {
+  const blankBezel = [verified('rolex-m124060-0001', { bezel: '' }), verified('rolex-m126610-0001')];
+  const filled = [verified('rolex-m124060-0001'), verified('rolex-m126610-0001')];
+  const bezel = filled[0].bezel;
+  const quote = (id, over = {}) => ({
+    id, product_code: id.split('-')[1].toUpperCase() + '-0001', metal: 'Oystersteel', dial: 'Black',
+    source_name: 'Rolex US', source_url: 'https://www.rolex.com/en-us/watches/submariner/' + id.split('-')[1],
+    price_usd: 10050, condition: 'unworn', price_type: 'msrp', observed_date: '2026-11-13', brand: 'Rolex',
+    reference: id.split('-')[1].replace('m', '').slice(0, 6), case_size_mm: 41, bracelet: 'Oyster', count: 1, sources: [], ...over
+  });
+  const prices = [quote('rolex-m124060-0001'), quote('rolex-m126610-0001', { bezel: 'Rotatable' })];
+  const synced = [{ ...prices[0], bezel }, prices[1]];
+  const history = rows => rows.map(({ count, sources, ...row }) => [row]);
+  const marketFiles = rows => ({
+    '_data/market/prices.json': rows,
+    'data/market/rolex-m124060-0001.json': history(rows)[0],
+    'data/market/rolex-m126610-0001.json': history(rows)[1]
+  });
+  const tierPage = rows => '<p>Market Intelligence</p>\n<script type="application/json" id="tier-data">' + JSON.stringify(rows, null, 2) + '<\/script>\n';
+  const base = async (repo, write) => {
+    await write(repo, '_catalogue_preview/verified/rolex.json', sourceFile(blankBezel));
+    for (const [path, value] of Object.entries(marketFiles(prices))) await write(repo, path, value);
+  };
+  // Jekyll publishes data/market/ but never _data/.
+  const publishedMarket = rows => Object.fromEntries(Object.entries(marketFiles(rows)).filter(([path]) => path.startsWith('data/')));
+  const baseBuilt = {
+    ...publishedMarket(prices),
+    'app/observations.json': prices,
+    'market-intelligence/index.html': tierPage(prices)
+  };
+  // rows: the market records the pull request writes. built: how the built site's market copies differ.
+  const backfill = ({ rows = synced, files, built = {}, catalogue = filled, extra } = {}) => ({
+    base,
+    baseBuilt,
+    head: async (repo, write) => {
+      await write(repo, '_catalogue_preview/verified/rolex.json', sourceFile(catalogue));
+      for (const [path, value] of Object.entries(files ?? marketFiles(rows))) await write(repo, path, value);
+      if (extra) await extra(repo, write);
+    },
+    site: async (siteDir, write) => {
+      await writePublic(siteDir, catalogue);
+      const out = { ...publishedMarket(rows), 'app/observations.json': rows, 'market-intelligence/index.html': tierPage(rows), ...built };
+      for (const [path, value] of Object.entries(out)) {
+        if (value === null) await rm(join(siteDir, path), { force: true }); else await write(siteDir, path, value);
+      }
+    }
+  });
+
+  await passes(backfill(), { catalogue: true });
+  // The built market copies are checked too, even when only they drift.
+  await fails(backfill({ built: { 'data/market/rolex-m124060-0001.json': [{ ...history(synced)[0][0], price_usd: 10051 }] } }), /may only add bezel/);
+  await fails(backfill({ built: { 'app/observations.json': [{ ...synced[0], source_url: 'https://example.com/' }, synced[1]] } }), /may only add bezel/);
+  await fails(backfill({ built: { 'market-intelligence/index.html': tierPage(synced).replace('<p>Market', '<p>Changed Market') } }), /changed outside its embedded market prices/);
+
+  // Negative cases: any other market change still fails hard.
+  await fails(backfill({ rows: [{ ...synced[0], price_usd: 10051 }, synced[1]] }), /may only add bezel/);
+  await fails(backfill({ rows: [{ ...synced[0], source_url: 'https://www.rolex.com/en-us/watches/submariner/other' }, synced[1]] }), /may only add bezel/);
+  await fails(backfill({ rows: [...synced, quote('rolex-m228238-0001')] }), /may not add or delete market records/);
+  await fails(backfill({ rows: [synced[0]] }), /may not add or delete market records/);
+  await fails(backfill({ rows: [{ ...synced[0], bezel: 'Bidirectional' }, synced[1]] }), /does not match the verified catalogue bezel/);
+  await fails(backfill({ rows: [prices[0], { ...prices[1], bezel: 'Rotatable, changed' }] }), /bezel is already set/);
+  // The verified brand file changes (second record gains a bracelet note) but the synced record itself has no verified bezel.
+  await fails(backfill({ catalogue: [blankBezel[0], verified('rolex-m126610-0001', { bracelet: 'Oyster, three-piece solid links' })] }),
+    /verified catalogue has no bezel|files that are not planned|differs from the verified source/);
+  // Removing a bezel is not a backfill.
+  await fails(backfill({ rows: [synced[0], { ...prices[1], bezel: '' }] }), /bezel is already set/);
+  await fails(backfill({ files: { ...marketFiles(synced), 'data/market/rolex-m228238-0001.json': [quote('rolex-m228238-0001')] } }), /may only modify existing market files/);
+  await fails(backfill({ extra: async (repo, write) => write(repo, 'about.md', 'Changed\n') }), /Unexpected branch change about\.md/);
+  // Without a verified brand file edit, market files stay off limits to a catalogue pull request.
+  await fails({
+    base, baseBuilt,
+    head: async (repo, write) => { await catalogueEdit(repo, write); for (const [path, value] of Object.entries(marketFiles(synced))) await write(repo, path, value); },
+    site: async (siteDir, write) => {
+      await writePublic(siteDir, blankBezel);
+      for (const [path, value] of Object.entries({ ...publishedMarket(synced), 'app/observations.json': synced, 'market-intelligence/index.html': tierPage(synced) })) await write(siteDir, path, value);
+    }
+  }, /only alongside a bezel backfill/);
 });

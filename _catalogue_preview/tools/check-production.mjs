@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertNoPrice, hasPriceText } from '../verified.mjs';
+import { assertNoPrice, hasPriceText, publicRecord } from '../verified.mjs';
 import { INTERNAL, plan, PUBLIC_UI } from '../public-build.mjs';
 import { checkVaultAppIntegration } from '../../_tools/check-vault-app-integration.mjs';
 
@@ -98,6 +98,78 @@ const isPhotoUi = path => photoUiPaths.has(path) || /^watch-search\/data\/photos
   /^_tools\/tests\/photos-screens\/(?:add-watch|confirm-watch|my-watches|browse-family|market-record)\.jpg$/.test(path) ||
   /^assets\/img\/models\/(?:[a-z0-9-]+\/[a-z0-9-]+\.webp|silhouette-(?:sport|dress|chrono)\.svg)$/.test(path);
 const inPublic = path => path === PUBLIC_DIR || path.startsWith(PUBLIC_DIR + '/');
+
+// A catalogue pull request that backfills bezel on verified records may also copy that exact bezel onto the matching
+// Market Intelligence records, and nothing else. Only these market files may ride along.
+const verifiedBrandFile = /^_catalogue_preview\/verified\/[^/]+\.json$/;
+const marketDataFile = /^data\/market\/[^/]+\.json$/;
+const marketPrices = '_data/market/prices.json';
+const isMarketFile = path => path === marketPrices || marketDataFile.test(path);
+// Built pages that embed _data/market/prices.json verbatim.
+const embeddedPrices = new Map([
+  ['app/observations.json', null],
+  ['market-intelligence/index.html', /(<script type="application\/json" id="tier-data">)([\s\S]*?)(<\/script>)/g]
+]);
+const blank = value => value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+function canonical(value) {
+  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+  if (isObject(value)) return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + canonical(value[key])).join(',') + '}';
+  return JSON.stringify(value);
+}
+const parseJson = (text, label) => {
+  try { return JSON.parse(text); } catch { assert.fail(label + ' is not valid JSON'); }
+};
+
+// The verified publicRecord bezel of every catalogue record, by id, plus each record's product_code.
+function catalogueBezels(git, rev) {
+  const names = git('ls-tree', '--name-only', rev, '_catalogue_preview/verified/').split('\n').filter(name => name.endsWith('.json'));
+  const byId = new Map();
+  for (const name of names) {
+    const data = parseJson(git('show', rev + ':' + name), name);
+    for (const record of Array.isArray(data?.records) ? data.records : []) {
+      let bezel;
+      try { bezel = publicRecord(record).bezel; } catch { bezel = undefined; }
+      byId.set(record.id, { bezel, product_code: record.product_code });
+    }
+  }
+  return byId;
+}
+
+// Every changed market record must already exist, have had no bezel, and differ only by gaining the exact verified bezel.
+function assertBezelOnlySync(beforeText, afterText, label, bezels) {
+  const before = parseJson(beforeText, label + ' on main');
+  const after = parseJson(afterText, label + ' in the pull request');
+  assert(Array.isArray(before) && Array.isArray(after), label + ': market data must be an array of records');
+  assert.equal(after.length, before.length, label + ': a catalogue bezel sync may not add or delete market records');
+  before.forEach((old, index) => {
+    const now = after[index];
+    const where = label + ' record ' + (isObject(old) && typeof old.id === 'string' ? old.id : '#' + index);
+    assert(isObject(old) && isObject(now), where + ' must be a market record object');
+    assert.equal(now.id, old.id, where + ': a catalogue bezel sync may not add, delete or reorder market records');
+    if (canonical(now) === canonical(old)) return;
+    assert(blank(old.bezel), where + ': its bezel is already set, so a catalogue bezel sync may not change this record');
+    assert(typeof now.bezel === 'string' && now.bezel.trim() !== '', where + ': a catalogue bezel sync may only add a bezel');
+    const { bezel: _oldBezel, ...oldRest } = old;
+    const { bezel: _newBezel, ...newRest } = now;
+    assert.equal(canonical(newRest), canonical(oldRest),
+      where + ': a catalogue bezel sync may only add bezel; a price, currency, date, source URL or other field changed');
+    const verified = bezels.get(now.id);
+    assert(verified && typeof verified.bezel === 'string' && verified.bezel !== '',
+      where + ': the verified catalogue has no bezel for this record');
+    assert.equal(now.product_code, verified.product_code, where + ': its product_code does not match the verified catalogue record');
+    assert.equal(now.bezel, verified.bezel, where + ': its bezel does not match the verified catalogue bezel');
+  });
+}
+
+// Splits a built page that embeds the prices into the unchanged markup around it and the embedded JSON.
+function splitEmbedded(text, pattern, label) {
+  if (!pattern) return { around: '', json: text };
+  const parts = [...text.matchAll(pattern)];
+  assert.equal(parts.length, 1, label + ' must embed the market prices exactly once');
+  const [match] = parts;
+  return { around: text.slice(0, match.index) + match[1] + match[3] + text.slice(match.index + match[0].length), json: match[2] };
+}
 
 export async function checkProduction({ baseSite, previewSite, baseRef, head = 'HEAD', cwd = process.cwd() }) {
   assert(baseSite && previewSite && baseRef, 'Supply the base build, branch build and base revision');
@@ -228,6 +300,24 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     }
   }
 
+  // Market bezel sync: allowed only in a catalogue change that edits a verified brand file and touches market files,
+  // and only when every changed market record gains exactly its verified catalogue bezel.
+  let marketSync = false;
+  let syncBezels;
+  if (catalogue && paths.some(isMarketFile)) {
+    assert(changes.some(([status, file]) => status === 'M' && verifiedBrandFile.test(file)),
+      'Market data may change in a catalogue pull request only alongside a bezel backfill of _catalogue_preview/verified/<brand>.json');
+    for (const [status, ...names] of changes) {
+      for (const path of names) if (isMarketFile(path)) assert.equal(status, 'M', path + ': a catalogue bezel sync may only modify existing market files');
+    }
+    syncBezels = catalogueBezels(git, head);
+    const syncBase = git('merge-base', base, head).trim();
+    for (const path of new Set(paths.filter(isMarketFile))) {
+      assertBezelOnlySync(git('show', syncBase + ':' + path), git('show', head + ':' + path), path, syncBezels);
+    }
+    marketSync = true;
+  }
+
   if (catalogue) {
     // Permit only the exact copy and title corrections alongside the data audit.
     // Editorial approval is still enforced separately by the workflow.
@@ -253,7 +343,8 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
       // still checked for staleness by the browse-pages test and for size by measure() above.
       // The directory builder and its tests (#76 size budget, #78 brand-page pagination) may ride along with a catalogue
       // change, because the catalogue is what the builder publishes; every other site file is still refused.
-      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW || isDirectoryPage(path) || directoryToolPaths.has(path), 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
+      for (const path of names) assert(isCatalogue(path) || path === WORKFLOW || isDirectoryPage(path) || directoryToolPaths.has(path) ||
+        (marketSync && isMarketFile(path)), 'Unexpected branch change ' + path + ' (catalogue changes may not be mixed with other site changes)');
     }
     const outside = list => list.filter(path => !inPublic(path) && !path.startsWith('watches/'));
     assert.deepEqual(outside(built), outside(baseline), 'Production output inventory changed outside /watch-search/');
@@ -261,9 +352,21 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
       const html = await get(previewSite, path);
       const before = await get(baseSite, path);
       assert.deepEqual(html.match(noindex), before.match(noindex), path);
+      if (marketSync && html !== before && embeddedPrices.get(path)) {
+        const was = splitEmbedded(before, embeddedPrices.get(path), path);
+        const now = splitEmbedded(html, embeddedPrices.get(path), path);
+        assert.equal(now.around, was.around, path + ' changed outside its embedded market prices');
+        assertBezelOnlySync(was.json, now.json, path, syncBezels);
+        continue;
+      }
       assert.equal(html, handlePages.has(path) ? fixHandle(before) : before, path + ' changed');
     }
     for (const path of outside(baseline).filter(path => /\.[a-z0-9]+$/i.test(path) && !/\.html$/.test(path) && !timeStamped.has(path))) {
+      if (marketSync && (marketDataFile.test(path) || embeddedPrices.get(path) === null) &&
+          !(await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path)))) {
+        assertBezelOnlySync(await get(baseSite, path), await get(previewSite, path), path, syncBezels);
+        continue;
+      }
       assert((await readFile(join(previewSite, path))).equals(await readFile(join(baseSite, path))), path + ' changed');
     }
     const notDirectory = list => list.filter(entry => !/^<loc>https?:\/\/[^/]+\/watches\//.test(entry));
