@@ -209,7 +209,7 @@ async function pagesWithPhotos(photos) {
   const alphabetical = [...makers].sort((a, b) => byName(a.name, b.name));
   page('/watches/', 'Watch Brands', 'Browse ' + watchCount(manifest.count) + ' from ' +
     new Intl.ListFormat('en').format(alphabetical.map(entry => entry.name)) + ', checked against maker websites.',
-  '<h1>Watch Brands</h1>\n{% include market-tiers.html %}\n' + tileSection('Popular brands', byCount.map(brandTile)) +
+  '<h1>Watch Brands</h1>\n{% include market-tiers.html src="/app/observations.json" %}\n' + tileSection('Popular brands', byCount.map(brandTile)) +
   tileSection('A to Z', alphabetical.map(brandTile)) + stylesSection(all, styles));
 
   for (const { name: maker, records } of alphabetical) {

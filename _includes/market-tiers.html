@@ -2,6 +2,28 @@
   <label for="tier-watch">Compare prices by exact variant</label>
   <select id="tier-watch"></select>
   <div id="tier-results" aria-live="polite"></div>
+  {%- if include.src %}
+  <script type="module">
+    import {pricePanel} from '/app/prices.mjs';
+    const selector = document.querySelector('#tier-watch');
+    const results = document.querySelector('#tier-results');
+    try {
+      const response = await fetch({{ include.src | jsonify }}, { credentials: 'omit' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const rows = await response.json();
+      for (const [id,row] of new Map(rows.map(r=>[r.id,r]))) {
+        selector.add(new Option((row.brand+' · '+row.product_code+' · '+row.dial).replace(/[–—]/g,' '),id));
+      }
+      function render() {
+        results.innerHTML = pricePanel({groups:rows.filter(r=>r.id===selector.value)});
+      }
+      selector.addEventListener('change',render);
+      render();
+    } catch {
+      results.textContent = 'Unable to load verified price comparisons right now.';
+    }
+  </script>
+  {%- else %}
   <script type="application/json" id="tier-data">{{ site.data.market.prices | jsonify | replace: '<', '\u003c' }}</script>
   <script type="module">
     import {pricePanel} from '/app/prices.mjs';
@@ -16,4 +38,5 @@
     selector.addEventListener('change',render);
     render();
   </script>
+  {%- endif %}
 </section>
