@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { assertNoPrice, hasPriceText, PUBLIC_FIELDS, publicRecord, readVerifiedFile } from './verified.mjs';
 
-import { validPhotos } from '../watch-search/photos.js';
+import { validPhotos, validPhotoShard } from '../watch-search/photos.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const PUBLIC_DIR = join(here, '..', 'watch-search');
@@ -106,10 +106,20 @@ export async function build(output = PUBLIC_DIR, files) {
     written.set(path, data);
   }
   // Catalogue regeneration takes the checked-in UI as its source.
+  const shardBrands = new Map();
   for (const name of PUBLIC_UI) {
     const data = await readFile(join(PUBLIC_DIR, name));
     if (name.endsWith('.js')) sizes[name] = budget('search', data, name);
     written.set(name, data);
+    if (name === 'data/photos.json') {
+      const photos = JSON.parse(data.toString('utf8'));
+      assert(validPhotos(photos), 'Invalid photo manifest');
+      for (const [brand, file] of Object.entries(photos.shards ?? {})) {
+        const shardPath = 'data/photos/' + file;
+        shardBrands.set(shardPath, brand);
+        written.set(shardPath, await readFile(join(PUBLIC_DIR, shardPath)));
+      }
+    }
   }
   for (const name of ['collection-store.js', 'collection.js']) {
     const data = await readFile(join(PUBLIC_DIR, name));
@@ -130,6 +140,7 @@ export async function build(output = PUBLIC_DIR, files) {
       const object = JSON.parse(text);
       assertNoPrice(object, path);
       if (path === 'data/photos.json') assert(validPhotos(object), 'Invalid photo manifest');
+      else if (shardBrands.has(path)) assert(validPhotoShard(object, shardBrands.get(path)), 'Invalid photo shard ' + path);
       else if (path !== 'data/index.json') assertPublicRecords(object, allowed);
     }
   }

@@ -289,5 +289,8 @@
       }
     }
   },
-  "takedown": []
+  "takedown": [],
+  "shards": {
+    "rolex": "rolex.json"
+  }
 }

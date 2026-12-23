@@ -385,6 +385,7 @@ test('brand photo shards load lazily, once per brand, and merge without replacin
   globalThis.fetch = async url => { calls.push(String(url)); return respond(String(url)); };
   try {
     const plain = clone(photos);
+    delete plain.shards;
     assert.equal(await loadBrandPhotos('Tudor', { data: plain }), plain);
     assert.equal(await loadBrandPhotos('Rolex', { data: plain }), plain);
     assert.equal(calls.length, 0, 'no shard map means no network request');
