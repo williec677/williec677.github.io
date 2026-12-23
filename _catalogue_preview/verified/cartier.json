@@ -128,6 +128,7 @@
       "product_code": "HPI01451",
       "metal": "Gold",
       "case_size_mm": 22.2,
+      "bracelet": "metal strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -151,6 +152,7 @@
       "product_code": "HPI01453",
       "metal": "Gold",
       "case_size_mm": 22.2,
+      "bracelet": "metal strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -174,6 +176,7 @@
       "product_code": "HPI01454",
       "metal": "White gold 750/1000",
       "case_size_mm": 22.2,
+      "bracelet": "metal strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -220,6 +223,7 @@
       "product_code": "HPI01515",
       "metal": "White gold 750/1000",
       "case_size_mm": 37,
+      "bracelet": "alligator-skin strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1189,6 +1193,7 @@
       "product_code": "W2RD0009",
       "metal": "Stainless steel and gold",
       "case_size_mm": "42.5 x 34.92",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -1212,6 +1217,7 @@
       "product_code": "W2RD0010",
       "metal": "Stainless steel and gold",
       "case_size_mm": "47.2 x 38.8",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2804,6 +2810,7 @@
       "product_code": "WGRD0011",
       "metal": "Gold",
       "case_size_mm": "42.5 x 34.92",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2827,6 +2834,7 @@
       "product_code": "WGRD0012",
       "metal": "Gold",
       "case_size_mm": "47.2 x 38.8",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3267,6 +3275,7 @@
       "product_code": "WGSA0110",
       "metal": "Gold",
       "case_size_mm": "47.5 x 37.7",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3430,6 +3439,7 @@
       "product_code": "WGSA0122",
       "metal": "Gold",
       "case_size_mm": "43.5 x 31.4",
+      "bracelet": "interchangeable metal bracelet",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3476,6 +3486,7 @@
       "product_code": "WGSA0124",
       "metal": "Platinum 950/1000 - White gold 750/1000",
       "case_size_mm": "43.5 x 31.4",
+      "bracelet": "interchangeable metal bracelet",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -4171,6 +4182,7 @@
       "product_code": "WGTO0009",
       "metal": "Gold",
       "case_size_mm": "26.15 x 23.7",
+      "bracelet": "leather strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5047,6 +5059,7 @@
       "product_code": "WJBB0099",
       "metal": "Rose gold",
       "case_size_mm": 33,
+      "bracelet": "interchangeable leather strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6571,6 +6584,7 @@
       "product_code": "WSRD0014",
       "metal": "Steel",
       "case_size_mm": "47.2 x 38.8",
+      "bracelet": "interchangeable metal bracelet and rubber straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6594,6 +6608,7 @@
       "product_code": "WSRD0019",
       "metal": "Steel",
       "case_size_mm": "42.5 x 34.92",
+      "bracelet": "interchangeable metal bracelet and leather strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6617,6 +6632,7 @@
       "product_code": "WSRD0020",
       "metal": "Steel",
       "case_size_mm": "47.2 x 38.8",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6989,6 +7005,7 @@
       "product_code": "WSSA0083",
       "metal": "Steel",
       "case_size_mm": "47.5 x 37.7",
+      "bracelet": "interchangeable metal bracelet and rubber straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7106,6 +7123,7 @@
       "product_code": "WSSA0107",
       "metal": "Steel",
       "case_size_mm": "41.9 x 35.1",
+      "bracelet": "interchangeable metal bracelet and leather straps",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7246,6 +7264,7 @@
       "product_code": "WSTA0092",
       "metal": "Steel",
       "case_size_mm": "33.7 x 25.5",
+      "bracelet": "steel bracelet",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7455,6 +7474,7 @@
       "product_code": "WSTA0121",
       "metal": "Steel",
       "case_size_mm": "29.5 x 22",
+      "bracelet": "steel bracelet",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7570,6 +7590,7 @@
       "product_code": "WSTA0137",
       "metal": "Steel",
       "case_size_mm": "29.5 x 22",
+      "bracelet": "calfskin strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -7593,6 +7614,7 @@
       "product_code": "WSTA0138",
       "metal": "Steel",
       "case_size_mm": "33.7 x 25.5",
+      "bracelet": "calfskin strap",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

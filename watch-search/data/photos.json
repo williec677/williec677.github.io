@@ -343,6 +343,10 @@
     "mondaine": "mondaine.json",
     "sternglas": "sternglas.json",
     "meistersinger": "meistersinger.json",
-    "circula": "circula.json"
+    "circula": "circula.json",
+    "omega": "omega.json",
+    "cartier": "cartier.json",
+    "longines": "longines.json",
+    "hamilton": "hamilton.json"
   }
 }
