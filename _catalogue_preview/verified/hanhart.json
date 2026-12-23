@@ -10,6 +10,9 @@
       "model": "PIONEER TachyTele antique white, 40 mm",
       "reference": "712.200-6428",
       "product_code": "712.200-6428",
+      "dial": "Old white",
+      "bezel": "Fluted bezel",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -33,6 +36,9 @@
       "model": "PIONEER TachyTele black, 40 mm",
       "reference": "712.210-6428",
       "product_code": "712.210-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel with red marking",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -56,6 +62,9 @@
       "model": "PIONEER Mk I antique white, 40 mm",
       "reference": "714.200-6428",
       "product_code": "714.200-6428",
+      "dial": "Old white",
+      "bezel": "Fluted bezel with red marking",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -79,6 +88,9 @@
       "model": "PIONEER Mk I black, 40 mm",
       "reference": "714.210-6428",
       "product_code": "714.210-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel with red marking",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -102,6 +114,9 @@
       "model": "PIONEER Mk I Reverse Panda, 40 mm",
       "reference": "714.211-6428",
       "product_code": "714.211-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Steel bracelet",
       "metal": "Satin/polished stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -125,6 +140,9 @@
       "model": "PIONEER Mk II antique white, 40 mm",
       "reference": "716.200-6428",
       "product_code": "716.200-6428",
+      "dial": "Old white",
+      "bezel": "Fluted bezel with red marking",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -148,6 +166,9 @@
       "model": "PIONEER Mk II black, 40 mm",
       "reference": "716.210-6428",
       "product_code": "716.210-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel with red marking",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -171,6 +192,9 @@
       "model": "PIONEER Mk II Reverse Panda, 40 mm",
       "reference": "716.211-6428",
       "product_code": "716.211-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Steel bracelet",
       "metal": "Satin/polished stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -194,6 +218,9 @@
       "model": "PIONEER TwinDicator, antique white, smooth bezel, 45 mm",
       "reference": "730.200-6428",
       "product_code": "730.200-6428",
+      "dial": "White",
+      "bezel": "Smooth bezel",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -217,6 +244,9 @@
       "model": "PIONEER TwinDicator, black, smooth bezel, 45 mm",
       "reference": "730.210-6428",
       "product_code": "730.210-6428",
+      "dial": "Black",
+      "bezel": "Smooth bezel",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -240,6 +270,9 @@
       "model": "PIONEER TwinDicator, antique white, fluted bezel, 45 mm",
       "reference": "731.200-6428",
       "product_code": "731.200-6428",
+      "dial": "White",
+      "bezel": "Fluted bezel",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -263,6 +296,9 @@
       "model": "PIONEER TwinDicator, black, fluted bezel, 45 mm",
       "reference": "731.210-6428",
       "product_code": "731.210-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel with red insert",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -286,6 +322,9 @@
       "model": "PIONEER MonoScope black, smooth bezel, 45 mm",
       "reference": "732.210-6428",
       "product_code": "732.210-6428",
+      "dial": "Black",
+      "bezel": "Smooth bezel",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -309,6 +348,9 @@
       "model": "PIONEER MonoScope silver, smooth bezel, 45 mm",
       "reference": "732.220-6428",
       "product_code": "732.220-6428",
+      "dial": "silver",
+      "bezel": "Smooth bezel",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -332,6 +374,9 @@
       "model": "PIONEER MonoScope, black fluted bezel, 45 mm",
       "reference": "733.210-6428",
       "product_code": "733.210-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel with red marking",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -355,6 +400,9 @@
       "model": "PIONEER MonoScope silver, fluted bezel, 45 mm",
       "reference": "733.220-6428",
       "product_code": "733.220-6428",
+      "dial": "silver",
+      "bezel": "Fluted bezel",
+      "bracelet": "Stainless Steel",
       "metal": "Stainless Steel",
       "case_size_mm": 45,
       "human_review": {
@@ -378,6 +426,9 @@
       "model": "PIONEER Preventor9 antique white, 40 mm",
       "reference": "752.200-6428",
       "product_code": "752.200-6428",
+      "dial": "Old white",
+      "bezel": "Smooth bezel",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -401,6 +452,9 @@
       "model": "PIONEER Preventor9 black, 40 mm",
       "reference": "752.210-6428",
       "product_code": "752.210-6428",
+      "dial": "Black",
+      "bezel": "Smooth bezel",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
@@ -424,6 +478,9 @@
       "model": "AQUASPHERE FreeFall Blue, 42mm",
       "reference": "772.270-3338",
       "product_code": "772.270-3338",
+      "dial": "Modern Hanhart logo",
+      "bezel": "Fluted, blue bezel with ceramic inlay and red marking",
+      "bracelet": "Hook Strap™ textile strap",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -446,6 +503,9 @@
       "model": "AQUASPHERE FreeFall Blue, 42mm",
       "reference": "772.270-6428",
       "product_code": "772.270-6428",
+      "dial": "Modern Hanhart logo",
+      "bezel": "Fluted, blue bezel with ceramic inlay and red marking",
+      "bracelet": "Stainless steel with folding clasp, diving extension and fine adjustment option",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -468,6 +528,9 @@
       "model": "AQUASPHERE Ocean Fade, 42mm",
       "reference": "772.271-3338",
       "product_code": "772.271-3338",
+      "dial": "Modern Hanhart logo",
+      "bezel": "Fluted, black bezel with ceramic inlay and red marking",
+      "bracelet": "Hook Strap™",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -490,6 +553,9 @@
       "model": "AQUASPHERE Ocean Fade, 42mm",
       "reference": "772.271-6428",
       "product_code": "772.271-6428",
+      "dial": "Modern Hanhart logo",
+      "bezel": "Fluted, blue bezel with ceramic inlay and red marking",
+      "bracelet": "Stainless Steel",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -512,6 +578,8 @@
       "model": "THERMOSPHERE, 42 mm, Hook Strap",
       "reference": "775.274-3338",
       "product_code": "775.274-3338",
+      "dial": "Dark blue dial with modern Hanhart logo",
+      "bezel": "Fluted blue bezel with ceramic insert",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -535,6 +603,8 @@
       "model": "THERMOSPHERE, 42 mm, Steel bracelet",
       "reference": "775.274-6428",
       "product_code": "775.274-6428",
+      "dial": "Dark blue dial with modern Hanhart logo",
+      "bezel": "Fluted blue bezel with ceramic insert",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -558,6 +628,9 @@
       "model": "UR Frosted Meteorite AQUASPHERE, 42 mm",
       "reference": "775L.247-6428",
       "product_code": "775L.247-6428",
+      "dial": "Dial made of meteorite rock",
+      "bezel": "Gray bezel with ceramic inlay",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -581,6 +654,8 @@
       "model": "AQUASPHERE Matte Black, 42 mm, Hookstrap",
       "reference": "777.210-3038",
       "product_code": "777.210-3038",
+      "dial": "Black dial with a modern Hanhart logo",
+      "bezel": "Fluted black bezel with ceramic inlay",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -604,6 +679,8 @@
       "model": "AQUASPHERE Matte Black, 42 mm, stainless steel strap",
       "reference": "777.210-6428",
       "product_code": "777.210-6428",
+      "dial": "Black dial with a modern Hanhart logo",
+      "bezel": "Fluted black bezel with ceramic inlay",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -627,6 +704,9 @@
       "model": "AQUASPHERE Ocean Fade, 42mm",
       "reference": "777.271-6428",
       "product_code": "777.271-6428",
+      "dial": "Modern Hanhart logo",
+      "bezel": "Fluted, black bezel with ceramic inlay and red marking",
+      "bracelet": "Stainless Steel",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -649,6 +729,9 @@
       "model": "Silva black, 38.5 mm",
       "reference": "782.210-9428",
       "product_code": "782.210-9428",
+      "dial": "Black",
+      "bezel": "Smooth bezel",
+      "bracelet": "Milanaise steel",
       "metal": "Stainless steel, polished",
       "case_size_mm": 38.5,
       "human_review": {
@@ -672,6 +755,9 @@
       "model": "Silva Rosé, 38.5 mm",
       "reference": "782.230-9428",
       "product_code": "782.230-9428",
+      "dial": "Pastel pink",
+      "bezel": "Smooth bezel",
+      "bracelet": "Milanaise steel",
       "metal": "Stainless steel, polished",
       "case_size_mm": 38.5,
       "human_review": {
@@ -695,6 +781,9 @@
       "model": "Silva White, 38.5 mm",
       "reference": "782.250-9428",
       "product_code": "782.250-9428",
+      "dial": "White",
+      "bezel": "Smooth bezel",
+      "bracelet": "Milanaise steel bracelet",
       "metal": "Stainless steel, polished",
       "case_size_mm": 38.5,
       "human_review": {
@@ -718,6 +807,9 @@
       "model": "Silva Pistachio, 38.5 mm",
       "reference": "782.290-9428",
       "product_code": "782.290-9428",
+      "dial": "Pistachio green",
+      "bezel": "Smooth bezel",
+      "bracelet": "Milanaise steel",
       "metal": "Stainless steel, polished",
       "case_size_mm": 38.5,
       "human_review": {
@@ -741,6 +833,9 @@
       "model": "PIONEER Preventor HD12™ black, 39 mm",
       "reference": "792.810-6429",
       "product_code": "792.810-6429",
+      "dial": "Historical Hanhart logo",
+      "bezel": "Smooth bezel",
+      "bracelet": "Robust stainless steel bracelet with folding clasp with transparent hard material coating (PVD)",
       "metal": "Satin-finished/polished, hardened HD12™ steel",
       "human_review": {
         "status": "reviewed",
@@ -763,6 +858,9 @@
       "model": "PIONEER Preventor HD12™ blue, 39 mm",
       "reference": "792.870-6429",
       "product_code": "792.870-6429",
+      "dial": "Historical Hanhart logo",
+      "bezel": "Smooth bezel",
+      "bracelet": "Robust stainless steel bracelet with folding clasp with transparent hard material coating (PVD)",
       "metal": "Satin-finished/polished, hardened HD12™ steel",
       "human_review": {
         "status": "reviewed",
@@ -785,6 +883,9 @@
       "model": "Preventor HD12™ «Silk Purple», 39 mm",
       "reference": "792L.874-6429",
       "product_code": "792L.874-6429",
+      "dial": "Historical Hanhart logo",
+      "bezel": "Smooth bezel",
+      "bracelet": "Robust stainless steel bracelet with folding clasp with transparent hard material coating (PVD)",
       "metal": "Satin-finished/polished, hardened HD12™ steel",
       "human_review": {
         "status": "reviewed",
@@ -807,6 +908,9 @@
       "model": "Preventor HD12™ Black Forest Green, 36mm, Edelstahl-Armband",
       "reference": "793L.890-6429",
       "product_code": "793L.890-6429",
+      "dial": "Historical Hanhart logo",
+      "bezel": "Smooth bezel",
+      "bracelet": "Robust stainless steel bracelet with folding clasp with transparent hard material coating (PVD)",
       "metal": "Satin-finished/polished, hardened HD12™ steel",
       "human_review": {
         "status": "reviewed",
@@ -829,6 +933,9 @@
       "model": "417 ES 1954 Flyback Panda, 39 mm",
       "reference": "H701.201-6428",
       "product_code": "H701.201-6428",
+      "dial": "Panda dial",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Stainless steel",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -852,6 +959,9 @@
       "model": "417 ES Moby Dick, 39 mm",
       "reference": "H701.202-6428",
       "product_code": "H701.202-6428",
+      "dial": "Historical logo and bicompax layout",
+      "bezel": "Fluted stainless steel bezel, bi-directional, continuously rotating",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -875,6 +985,9 @@
       "model": "417 ES 1954, 39 mm",
       "reference": "H701.210-6428",
       "product_code": "H701.210-6428",
+      "dial": "Historical logo",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Stainless steel",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -898,6 +1011,9 @@
       "model": "417 ES 1954 Flyback Reverse Panda, 39 mm",
       "reference": "H701.211-6428",
       "product_code": "H701.211-6428",
+      "dial": "Reverse panda dial",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Stahlarmband",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -921,6 +1037,9 @@
       "model": "417 ES 1954 Heritage Flyback, 39mm",
       "reference": "H701.212-6428",
       "product_code": "H701.212-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Stainless steel",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -944,6 +1063,9 @@
       "model": "417 TI Desert Pilot, 39 mm",
       "reference": "H701L.250",
       "product_code": "H701L.250",
+      "dial": "Sand colors",
+      "bezel": "Fluted stainless steel bezel, bi-directional, continuously rotating",
+      "bracelet": "FKM Rubber",
       "metal": "Titanium Grade 5, matte",
       "case_size_mm": 39,
       "human_review": {
@@ -967,6 +1089,9 @@
       "model": "417 C Panna Flyback, 39 mm, Bracelet",
       "reference": "H701L.950-6428",
       "product_code": "H701L.950-6428",
+      "dial": "Creme",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with creme insert (SLN)",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel, satin-finished/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -990,6 +1115,8 @@
       "model": "417 C Panna Flyback, 39 mm",
       "reference": "H701L.950-HFXX",
       "product_code": "H701L.950-HFXX",
+      "dial": "Cream",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
       "metal": "Stainless steel, satin-finished/polished",
       "case_size_mm": 39,
       "human_review": {
@@ -1013,6 +1140,9 @@
       "model": "415 ES Panda, 39 mm",
       "reference": "H703.201-6428",
       "product_code": "H703.201-6428",
+      "dial": "Historical wing logo",
+      "bezel": "Bezel with black ceramic inlay",
+      "bracelet": "Stainless steel",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1035,6 +1165,9 @@
       "model": "415 ES Iconic, 39 mm",
       "reference": "H703.210-6428",
       "product_code": "H703.210-6428",
+      "dial": "Historical wing logo",
+      "bezel": "Bezel with black ceramic inlay",
+      "bracelet": "Steel strap",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1057,6 +1190,9 @@
       "model": "415 ES Reverse Panda, 39 mm",
       "reference": "H703.211-6428",
       "product_code": "H703.211-6428",
+      "dial": "Historical wing logo",
+      "bezel": "Bezel with black ceramic inlay",
+      "bracelet": "Stainless steel",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1079,6 +1215,9 @@
       "model": "415 ES Pure, 39 mm",
       "reference": "H703.215-6428",
       "product_code": "H703.215-6428",
+      "dial": "Historical wing logo",
+      "bezel": "Bezel with black ceramic inlay",
+      "bracelet": "Steel strap",
       "metal": "Satin/polished stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1101,6 +1240,9 @@
       "model": "Red Lion Mk II, 39 mm",
       "reference": "H704L.210-1010",
       "product_code": "H704L.210-1010",
+      "dial": "Matte black dial",
+      "bezel": "Rotatable stainless steel bezel, can be turned on both sides",
+      "bracelet": "FKM rubber strap (fluoroelastomer)",
       "metal": "Satin/polished stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1124,6 +1266,9 @@
       "model": "Red Lion Mk II, 39 mm",
       "reference": "H704L.210-6428",
       "product_code": "H704L.210-6428",
+      "dial": "Matte black dial",
+      "bezel": "Rotatable stainless steel bezel, can be turned on both sides",
+      "bracelet": "Stainless Steel Bracelet",
       "metal": "Satin/polished stainless steel",
       "case_size_mm": 39,
       "human_review": {
@@ -1147,6 +1292,9 @@
       "model": "417 ES Flyback Panda, 42 mm",
       "reference": "H721.201-6428",
       "product_code": "H721.201-6428",
+      "dial": "Panda dial",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Steel strap",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -1170,6 +1318,9 @@
       "model": "417 ES Moby Dick, 42 mm",
       "reference": "H721.202-6428",
       "product_code": "H721.202-6428",
+      "dial": "Historical logo and bicompax layout",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with light insert",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -1193,6 +1344,9 @@
       "model": "417 ES, 42 mm",
       "reference": "H721.210-6428",
       "product_code": "H721.210-6428",
+      "dial": "Historical logo and bicompax layout",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -1216,6 +1370,9 @@
       "model": "417 ES Flyback Reverse Panda, 42 mm",
       "reference": "H721.211-6428",
       "product_code": "H721.211-6428",
+      "dial": "Reverse panda dial",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Steel bracelet",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -1239,6 +1396,9 @@
       "model": "417 ES Heritage Flyback, 42mm",
       "reference": "H721.212-6428",
       "product_code": "H721.212-6428",
+      "dial": "Black",
+      "bezel": "Fluted bezel, bidirectional, continuously rotatable with red insert",
+      "bracelet": "Stainless steel",
       "metal": "Stainless steel, satin/polished",
       "case_size_mm": 42,
       "human_review": {
@@ -1262,6 +1422,9 @@
       "model": "417 TI Desert Pilot, 42 mm",
       "reference": "H721L.250",
       "product_code": "H721L.250",
+      "dial": "Sand colors",
+      "bezel": "Fluted stainless steel bezel, bi-directional, continuously rotating",
+      "bracelet": "FKM Rubber",
       "metal": "Titanium Grade 5, matte",
       "case_size_mm": 42,
       "human_review": {
@@ -1285,6 +1448,9 @@
       "model": "417 ES Mocha Flyback Date, 42 mm",
       "reference": "H721L.282-6428",
       "product_code": "H721L.282-6428",
+      "dial": "Mocha-brown",
+      "bezel": "Smooth bezel",
+      "bracelet": "Robust stainless steel bracelet with folding clasp",
       "metal": "Satin/polished stainless steel",
       "case_size_mm": 42,
       "human_review": {
