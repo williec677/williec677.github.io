@@ -2085,3 +2085,13 @@ Window checked: ~2026-12-22 6:20 PM ET through ~2026-12-23 8:20 AM ET. Published
 | 2026-12-23 | Follow ups added: DKSH / Maurice Lacroix / Saat&Saat deal closing (expected end of Q1 2027) and any leadership/new CEO announcement after Stéphane Waser's departure; plus open follow ups from Dec 21 to Dec 23 AM | log | Open |
 
 Window checked: ~2026-12-23 8:20 AM ET through ~2026-12-23 12:15 PM ET. Published: dksh-sells-maurice-lacroix-to-saat-and-saat-chf-17-million-news (12:15 PM ET).
+
+## Check run 2026-12-23 ~6:16 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-23 | CHECK RUN: ~6:16 PM ET. Window ~2026-12-23 12:15 PM ET through ~2026-12-23 6:16 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search + fetch), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, Escapement, WatchAdvice, Teddy Baldassarre RSS; Horlogerie.no; r/Watches & YouTube (web search); X (searchPostsAll + searchNews); ER-API Dec 23 rates (CHF 0.864931, EUR 0.934368, GBP 0.781844, JPY 161.6419 per USD). | RSS, web search, X, Horlogerie.no | 0 posts published (nothing new worth a standalone post) |
+| 2026-12-23 | Time+Tide Set To Open Franchised Clubhouse In Istanbul: 4th global location and first franchised Clubhouse (2,000 sq ft inside the 5 star Fairmont Quasar Istanbul, targeting January 2027, exact date and local pricing not yet finalized; carrying microbrands including Studio Underd0g, Serica, Beaucroft) | WatchPro (Dec 23) | Skipped / held: minor regional retail expansion with no finalized date or prices; revisit when January 2027 opening date or broader retail news lands |
+| 2026-12-23 | WatchAdvice Armin Strom Dual Time GMT Resonance Manufacture Edition Meteorite (launched Nov 17, 2026, logged Nov 22) & 10 Best TV Dial Watches guide; Hodinkee Year in Review #16 (Sylvain Pinaud Tourbillon); Worn & Wound Best of 2026 Readers Poll Under $1,500; aBlogtoWatch Marvin Flying Dutchman GMT giveaway winner; Teddy Baldassarre 15 Oldest Watch Brands listicle; Gear Patrol Today in Gear Citizen Promaster Air NK0040 (covered Nov 14); Casio MTS-120D-3AV US listing (launched Dec 5); Seiko x TRUST 50th Anniversary chronograph (launched Dec 16, JDM tuning collab); no new confirmed Rolex / Omega / Casio UK breach updates | RSS, web search, X, Horlogerie.no | Skipped: already covered / older launches / year end recaps / polls / listicles / giveaway / no new breach facts |
+
+Window checked: ~2026-12-23 12:15 PM ET through ~2026-12-23 6:16 PM ET. Published: none.
