@@ -304,6 +304,9 @@
     "yema": "yema.json",
     "squale": "squale.json",
     "serica": "serica.json",
-    "formex": "formex.json"
+    "formex": "formex.json",
+    "oris": "oris.json",
+    "citizen": "citizen.json",
+    "patek-philippe": "patek-philippe.json"
   }
 }
