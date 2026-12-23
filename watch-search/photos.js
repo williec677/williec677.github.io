@@ -9,6 +9,8 @@ const photoId = /^[a-z0-9-]+$/;
 const brandSlug = /^[a-z0-9-]+$/;
 const shardFile = /^[a-z0-9-]+\.json$/;
 export const photoIdentityFields = ['maker', 'collection', 'model', 'reference', 'product_code', 'metal', 'dial', 'bezel', 'bracelet'];
+export const requiredPhotoIdentityFields = ['maker', 'collection', 'reference', 'product_code'];
+const photoIdentityFieldSet = new Set(photoIdentityFields);
 const kinds = ['own', 'open_license', 'brand_cleared', 'brand_uncleared', 'illustration'];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
@@ -21,8 +23,8 @@ function validEntries(photos) {
   const codes = new Set(), files = new Set();
   for (const [id, photo] of Object.entries(photos)) {
     if (!photoId.test(id) || !object(photo) || !object(photo.watch) ||
-        Object.keys(photo.watch).length !== photoIdentityFields.length ||
-        !photoIdentityFields.every(field => nonempty(photo.watch[field])) ||
+        !Object.keys(photo.watch).every(field => photoIdentityFieldSet.has(field) && nonempty(photo.watch[field])) ||
+        !requiredPhotoIdentityFields.every(field => nonempty(photo.watch[field])) ||
         ![photo.file, photo.thumb].every(path => imageUrl(path) && !files.has(path)) ||
         ![photo.width, photo.height].every(n => Number.isInteger(n) && n > 0 && n <= 3000) ||
         !['alt', 'credit', 'author', 'license', 'license_url', 'source_url'].every(key => nonempty(photo[key])) ||
@@ -207,10 +209,12 @@ export function confirmedWatch(watch, record) {
 function identityAgrees(watch, record, requireAll = false) {
   const agrees = (values, ...expected) => {
     const supplied = values.filter(present);
+    const hasExpected = expected.some(nonempty);
+    if (!hasExpected) return supplied.length === 0;
     return (!requireAll || supplied.length > 0) && supplied.every(value =>
       typeof value === 'string' && expected.some(candidate => nonempty(candidate) && label(value) === label(candidate)));
   };
-  return nonempty(record.model) &&
+  return (record.model === undefined || nonempty(record.model)) &&
     agrees([watch.maker, watch.brand], record.maker) &&
     agrees([watch.reference], record.reference, requireAll ? undefined : record.product_code) &&
     agrees([watch.product_code], record.product_code) &&
