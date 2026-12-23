@@ -292,6 +292,8 @@
   "takedown": [],
   "shards": {
     "rolex": "rolex.json",
-    "tudor": "tudor.json"
+    "tudor": "tudor.json",
+    "breitling": "breitling.json",
+    "tissot": "tissot.json"
   }
 }
