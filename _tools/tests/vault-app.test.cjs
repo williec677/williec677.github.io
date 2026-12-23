@@ -316,17 +316,13 @@ test('Vault worker v23 caches validated photo shard JSON on fetch for offline us
   assert.equal(await offlineRes.text(), shard);
 });
 
-test('Vault share meta tags use the app title, description, canonical and on site image with no dash punctuation', () => {
+test('Vault share meta tags sit inside head, use the app title, description, canonical and on site image, with no dash punctuation', () => {
   const decode = text => text.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const source = read('app/index.html');
+  const layout = read('_layouts/vault-app.html');
   const url = 'https://mrtictoctalk.com/app/';
   const description = /^description: (.+)$/m.exec(source)[1].trim();
   const image = 'https://mrtictoctalk.com/assets/img/og-default.png';
-  // The source keeps Liquid for the description, canonical URL and image; the Jekyll build renders them.
-  const built = process.env.SITE_DIR ? fs.readFileSync(path.join(process.env.SITE_DIR, 'app/index.html'), 'utf8')
-    : source.replaceAll('{{ page.description | escape }}', description.replaceAll("'", '&#39;'))
-      .replaceAll('{{ page.url | absolute_url }}', url)
-      .replaceAll("{{ '/assets/img/og-default.png' | absolute_url }}", image);
   const title = "Collector's Vault | MrTicTocTalk";
   const alt = "MrTicTocTalk Collector's Vault watch collection app";
   const expected = {
@@ -334,22 +330,42 @@ test('Vault share meta tags use the app title, description, canonical and on sit
     'og:url': url, 'og:image': image, 'og:image:alt': alt, 'twitter:card': 'summary_large_image',
     'twitter:title': title, 'twitter:description': description, 'twitter:image': image
   };
-  // Without a build, the source must still carry the Liquid tags that produce the canonical URL and image.
-  if (!process.env.SITE_DIR) {
-    assert.ok(source.includes('content="{{ page.url | absolute_url }}"'));
-    assert.equal(source.split("content=\"{{ '/assets/img/og-default.png' | absolute_url }}\"").length, 3);
-  }
-  for (const html of [built]) {
+  const shareTag = /<meta (?:property|name)="(?:og|twitter):/;
+  const split = html => {
+    const headEnd = html.indexOf('</head>'), bodyStart = html.indexOf('<body');
+    assert.ok(headEnd > 0 && bodyStart > headEnd, 'page has head before body');
+    return [html.slice(0, headEnd), html.slice(bodyStart)];
+  };
+  const check = (head, rendered) => {
     const found = {};
-    for (const [, key, value] of html.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">/g)) {
+    for (const [, key, value] of head.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">/g)) {
       assert.ok(!(key in found), 'duplicate ' + key);
-      found[key] = decode(value);
+      found[key] = rendered ? decode(value) : value;
     }
-    for (const [key, value] of Object.entries(expected)) assert.equal(found[key], value, key);
-    for (const key of ['og:url', 'og:image', 'twitter:image']) assert.ok(found[key].startsWith('https://mrtictoctalk.com/'), key);
+    for (const [key, value] of Object.entries(expected)) {
+      if (rendered) assert.equal(found[key], value, key);
+      else assert.ok(key in found, 'layout head has ' + key);
+    }
+    if (rendered) for (const key of ['og:url', 'og:image', 'twitter:image']) assert.ok(found[key].startsWith('https://mrtictoctalk.com/'), key);
     for (const [key, value] of Object.entries(found)) {
       assert.doesNotMatch(value, /[\u2013\u2014\u2012\u2015]| - |--/, key + ' has dash punctuation');
     }
+  };
+  // The layout that renders the /app/ head carries the tags, and the app page body source carries none.
+  const [layoutHead, layoutBody] = split(layout);
+  assert.match(layoutHead, shareTag);
+  assert.doesNotMatch(layoutBody, shareTag);
+  check(layoutHead, false);
+  assert.ok(layoutHead.includes('content="{{ page.url | absolute_url }}"'));
+  assert.match(layoutHead, /og:image" content="\{\{ page\.image \| default: '\/assets\/img\/og-default\.png' \| absolute_url \| escape \}\}"/);
+  assert.doesNotMatch(source, shareTag);
+  assert.match(source, /^layout: vault-app$/m);
+  if (process.env.SITE_DIR) {
+    const built = fs.readFileSync(path.join(process.env.SITE_DIR, 'app/index.html'), 'utf8');
+    const [head, body] = split(built);
+    assert.match(head, shareTag, 'built /app/ has share tags in head');
+    assert.doesNotMatch(body, shareTag, 'built /app/ has no share tags in body');
+    check(head, true);
   }
   assert.ok(fs.existsSync(path.join(root, 'assets/img/og-default.png')), 'share image exists in the repo');
 });

@@ -10,6 +10,19 @@
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta name="description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="{{ site.lang | escape }}">
+  <meta property="og:title" content="Collector's Vault | MrTicTocTalk">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ page.image | default: '/assets/img/og-default.png' | absolute_url | escape }}">
+  <meta property="og:image:alt" content="MrTicTocTalk Collector's Vault watch collection app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Collector's Vault | MrTicTocTalk">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="{{ page.image | default: '/assets/img/og-default.png' | absolute_url | escape }}">
+  <meta name="twitter:image:alt" content="MrTicTocTalk Collector's Vault watch collection app">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebApplication","name":"Collector's Vault",
      "url":{{ page.url | absolute_url | jsonify }},"description":{{ page.description | jsonify }},
