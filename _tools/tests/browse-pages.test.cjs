@@ -236,4 +236,27 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
   assert.ok(ids.has('watches-rolex-submariner'));
   assert.ok(ids.has('watches-rolex-sea-dweller'));
   assert.equal(affiliate(model)[0].searchParams.get('_nkw'), campaign.searchParams.get('_nkw'));
+
+  // /watches/ defers variant price data to /app/observations.json so raw HTML stays slim for crawlers.
+  const directoryIndex = pages.get('index.html');
+  assert.ok(Buffer.byteLength(directoryIndex) < 100_000,
+    'Built /watches/index.html should stay under 100 KB raw HTML, got ' + Buffer.byteLength(directoryIndex) + ' bytes');
+  assert.doesNotMatch(directoryIndex, /id="tier-data"/);
+  assert.match(directoryIndex, /<h1>Watch Brands<\/h1>/);
+  assert.match(directoryIndex, /fetch\("\/app\/observations\.json"/);
+  const { brands } = JSON.parse(await fs.readFile(join(root, 'watch-search/data/index.json'), 'utf8'));
+  const { brandPath } = await import('../../watch-search/lookup.js');
+  for (const { name } of brands) {
+    assert.ok(directoryIndex.includes('href="' + brandPath(name) + '"'), 'Missing brand link for ' + name);
+  }
+});
+
+test('/watches/ index defers variant price JSON to /app/observations.json', async () => {
+  const { createPages } = await load;
+  const pages = await createPages();
+  const indexHtml = pages.get('index.html');
+  assert.match(indexHtml, /\{% include market-tiers\.html src="\/app\/observations\.json" %\}/);
+  assert.doesNotMatch(indexHtml, /\{% include market-tiers\.html %\}/);
+  const includeHtml = await fs.readFile(join(root, '_includes/market-tiers.html'), 'utf8');
+  assert.match(includeHtml, /\{%-?\s*if include\.src\s*%\}/);
 });
