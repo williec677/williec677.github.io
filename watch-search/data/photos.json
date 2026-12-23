@@ -294,6 +294,9 @@
     "rolex": "rolex.json",
     "tudor": "tudor.json",
     "breitling": "breitling.json",
-    "tissot": "tissot.json"
+    "tissot": "tissot.json",
+    "glycine": "glycine.json",
+    "christopher-ward": "christopher-ward.json",
+    "orient": "orient.json"
   }
 }
