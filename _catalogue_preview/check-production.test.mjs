@@ -411,3 +411,37 @@ test('shared search can change the templates with unchanged verified catalogue b
     await write(repo, '_posts/unrelated.md', 'Unrelated');
   }, site }, /Unexpected branch change/);
 });
+
+test('production validates declared brand photo shards and rejects undeclared or mismatched shards', async () => {
+  const record = outputsFor(RECORDS)[1].object.find(row => row.reference === '124060');
+  const { maker, collection, model, reference, product_code, metal, dial, bezel, bracelet } = record;
+  const watch = { maker, collection, model, reference, product_code, metal, dial, bezel, bracelet };
+  const sha = '4ab392f4f8dbe32cdbe7ee442215cfa1390180ff';
+  const cdnBase = 'https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@' + sha + '/rolex/';
+  const shardEntry = {
+    watch, file: cdnBase + 'm124060-0001.webp', thumb: cdnBase + 'm124060-0001-thumb.webp',
+    width: 640, height: 640, status: 'ok', kind: 'brand_cleared', checked_on: '2026-12-22',
+    alt: 'Steel Rolex Submariner', credit: 'Rolex', author: 'Rolex', license: 'Rolex photos approved by Will',
+    license_url: 'https://www.rolex.com/legal-notice', source_url: record.source_url
+  };
+  const validShard = { format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: { 'rolex-m124060-0001': shardEntry } };
+  const fixture = ({ shards = { rolex: 'rolex.json' }, shard = validShard } = {}) => {
+    const manifest = { format: 'mrtictoctalk.watch-photos', version: 2, photos: {}, takedown: [], ...(shards ? { shards } : {}) };
+    return {
+      head: async (repo, write) => {
+        await write(repo, '_tools/build-browse-pages.mjs', '// directory generation\n');
+        await write(repo, '_data/photo_takedown.json', []);
+        await write(repo, '_data/photo_manifest.json', []);
+        await write(repo, 'watch-search/data/photos.json', manifest);
+        await write(repo, 'watch-search/data/photos/rolex.json', shard);
+      },
+      site: async (site, write) => {
+        await write(site, 'watch-search/data/photos.json', manifest);
+        await write(site, 'watch-search/data/photos/rolex.json', shard);
+      }
+    };
+  };
+  await passes(fixture(), { catalogue: false });
+  await fails(fixture({ shards: null }), /files that are not planned/);
+  await fails(fixture({ shard: { ...validShard, photos: { 'rolex-m124060-0001': { ...shardEntry, watch: { ...watch, dial: 'Blue' } } } } }), /mismatched dial/);
+});
