@@ -121,9 +121,9 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) {
     // Only exact verified jsDelivr watch media URLs are handled; every other cross-origin request is untouched.
-    // Only visible <img> loads are cached. preparePhotos() CORS fetch() prefetches (destination '') pass straight
-    // through untouched, so thousands of catalogue thumbnails never enter PHOTOS or the photo write queue.
-    if (request.destination === 'image' && !url.search && !url.hash &&
+    // Cache both visible <img> loads (destination 'image') and Vault thumbnailBlob() CORS fetches (destination ''),
+    // while ignoring other destinations (e.g. script/document). preparePhotos() never bulk-prefetches jsDelivr URLs.
+    if ((request.destination === 'image' || request.destination === '') && !url.search && !url.hash &&
         url.href.startsWith('https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@') &&
         cdnPhoto.test(url.href)) {
       event.respondWith(cachedPhoto(url.href, true, event));

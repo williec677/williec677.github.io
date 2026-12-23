@@ -142,30 +142,83 @@ test('Vault worker returns a visible jsDelivr image before its background cache 
   assert.ok(w.stores.get('mrtictoctalk-vault-app-photos-26').has(url));
 });
 
-test('300 concurrent preparePhotos() CORS prefetches never delay or evict 3 visible saved-watch images', async () => {
+test('Vault worker caches both <img> and Vault thumbnailBlob() CORS fetches and ignores non-image destinations', async () => {
   const w = cdnWorker();
-  const prefetches = Array.from({ length: 300 }, (_, i) =>
-    cdn + sha + '/seiko/prefetch-' + i + '-thumb.webp');
-  const saved = ['rolex/sea-dweller-126600-thumb.webp', 'tudor/black-bay-thumb.webp', 'omega/speedmaster-thumb.webp']
-    .map(name => cdn + sha + '/' + name);
-  // Cold cache: every preparePhotos() prefetch is a CORS fetch() whose destination is '' (or 'empty').
-  const prefetchResults = prefetches.map((url, i) => w.dispatch(url, { mode: 'cors' }, i % 2 ? 'empty' : ''));
-  for (const result of prefetchResults) assert.equal(result, undefined, 'prefetch passes straight through the worker');
-  const started = Date.now();
-  const images = await Promise.race([
-    Promise.all(saved.map(url => w.dispatch(url, {}, 'image'))),
-    new Promise(resolve => setTimeout(() => resolve('blocked'), 3000))
-  ]);
-  assert.notEqual(images, 'blocked', 'visible saved-watch images must not wait behind prefetches');
-  assert.ok(Date.now() - started < 3000);
-  for (const image of images) assert.equal(image.status, 200);
+  const imgUrl = cdn + sha + '/rolex/sea-dweller-126600.webp';
+  const fetchUrl = cdn + sha + '/grand-seiko/sbga211-thumb.webp';
+  for (const dest of ['script', 'document', 'style', 'font']) {
+    assert.equal(await w.dispatch(cdn + sha + '/seiko/hab001j1-thumb.webp', {}, dest), undefined, dest);
+  }
+  assert.equal((await w.dispatch(imgUrl, {}, 'image')).status, 200);
+  assert.equal((await w.dispatch(fetchUrl, { mode: 'cors' }, '')).status, 200);
   await w.settle();
   const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
-  assert.ok(photos, 'PHOTOS cache exists');
-  for (const url of saved) assert.ok(photos.has(url), 'saved-watch image cached: ' + url);
-  for (const url of prefetches) assert.equal(photos.has(url), false, 'prefetch not cached: ' + url);
-  assert.deepEqual([...photos.keys()].sort(), [...saved].sort());
-  assert.equal(w.fetched.length, 3, 'the worker itself only fetched the 3 visible images');
+  assert.ok(photos.has(imgUrl), '<img> load cached');
+  assert.ok(photos.has(fetchUrl), 'Vault thumbnailBlob() CORS fetch cached');
+  w.setOffline(true);
+  assert.equal((await w.dispatch(fetchUrl, { mode: 'cors' }, '')).status, 200);
+});
+
+test('preparePhotos() never bulk-prefetches 300+ jsDelivr thumbnails while 3 saved-watch fetches cache cleanly without blocking', async () => {
+  const { preparePhotos, paintPhoto } = await import('../../watch-search/photos.js');
+  const w = cdnWorker();
+  const localThumb = '/assets/img/models/rolex/sea-dweller-126600-thumb.webp';
+  const saved = [
+    cdn + sha + '/grand-seiko/sbga211-thumb.webp',
+    cdn + sha + '/seiko/hab001j1-thumb.webp',
+    cdn + sha + '/grand-seiko/sbga375-thumb.webp'
+  ];
+  const entries = {
+    'local-one': {
+      status: 'ok', thumb: localThumb, file: localThumb.replace('-thumb', ''),
+      watch: { maker: 'Rolex' }
+    }
+  };
+  for (let i = 0; i < 300; i++) {
+    entries['seiko-bulk-' + i] = {
+      status: 'ok',
+      thumb: cdn + sha + '/seiko/prefetch-' + i + '-thumb.webp',
+      file: cdn + sha + '/seiko/prefetch-' + i + '.webp',
+      watch: { maker: 'Seiko' }
+    };
+  }
+  const origFetch = globalThis.fetch;
+  const origCreate = URL.createObjectURL;
+  const pageFetches = [];
+  globalThis.fetch = async (url, init) => {
+    pageFetches.push(String(url));
+    if (String(url).startsWith('https://cdn.jsdelivr.net/')) {
+      return w.dispatch(String(url), init, '');
+    }
+    return new Response(w.webp, { status: 200, headers: { 'content-type': 'image/webp' } });
+  };
+  URL.createObjectURL = () => 'blob:verified';
+  try {
+    preparePhotos({ photos: entries, takedown: [] });
+    assert.deepEqual(pageFetches, [localThumb], 'preparePhotos() only prefetches same-origin thumbnails, zero jsDelivr bulk flood');
+
+    const imgs = saved.map(thumb => {
+      const img = { src: '', alt: '' };
+      paintPhoto(img, { thumb, src: thumb.replace('-thumb', ''), alt: 'Saved watch', matched: 'id' }, { privateView: true });
+      return img;
+    });
+    await new Promise(resolve => setTimeout(resolve, 100));
+    await w.settle();
+
+    for (const img of imgs) assert.equal(img.src, 'blob:verified');
+    const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
+    assert.ok(photos, 'PHOTOS cache exists');
+    assert.deepEqual([...photos.keys()].sort(), [...saved].sort(), 'only the 3 visible saved-watch thumbnails enter PHOTOS');
+    assert.equal(w.fetched.length, 3, 'worker fetched only the 3 visible saved-watch thumbnails');
+
+    w.setOffline(true);
+    for (const url of saved) {
+      assert.equal((await w.dispatch(url, { mode: 'cors' }, '')).status, 200, 'saved watch serves offline: ' + url);
+    }
+  } finally {
+    globalThis.fetch = origFetch;
+    URL.createObjectURL = origCreate;
+  }
 });
 
 test('Vault page viewport meta enables safe-area insets with viewport-fit=cover', () => {

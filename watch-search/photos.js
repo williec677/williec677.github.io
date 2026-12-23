@@ -219,7 +219,7 @@ function identityAgrees(watch, record, requireAll = false) {
     agrees([watch.reference], record.reference, requireAll ? undefined : record.product_code) &&
     agrees([watch.product_code], record.product_code) &&
     agrees([watch.collection], record.collection) &&
-    agrees([watch.model], record.model) &&
+    agrees([watch.model], record.model, !requireAll && !nonempty(record.model) ? record.collection : undefined) &&
     Object.entries(specificationAliases).every(([key, fields]) =>
       agrees([...fields.map(field => watch[field]), watch.specs?.[key]], record[key]));
 }
@@ -275,15 +275,24 @@ function thumbnailBlob(path) {
   if (!blobs.has(path)) {
     blobs.set(path, fetch(path, { mode: cdnPath.test(path) ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(response => response.ok ? response.blob() : null)
-      .then(blob => blob ? URL.createObjectURL(blob) : null).catch(() => null));
+      .then(blob => {
+        if (blob) return URL.createObjectURL(blob);
+        blobs.delete(path);
+        return null;
+      }).catch(() => {
+        blobs.delete(path);
+        return null;
+      }));
   }
   return blobs.get(path);
 }
 
-// All approved register thumbnails are requested together. A visitor's saved watches never select a request.
+// Same-origin register thumbnails are requested together so a visitor's saved watches never select a same-origin
+// image request. Cross-origin jsDelivr thumbnails (thousands of sharded entries) are fetched on demand with
+// credentials: 'omit' and referrerPolicy: 'no-referrer' to prevent browser resource exhaustion.
 export function preparePhotos(data) {
   for (const [id, photo] of Object.entries(data.photos)) {
-    if (eligiblePhoto(data, id)) thumbnailBlob(photo.thumb);
+    if (eligiblePhoto(data, id) && imagePath.test(photo.thumb)) thumbnailBlob(photo.thumb);
   }
 }
 
@@ -301,7 +310,7 @@ export function paintPhoto(img, photo, { large = false, privateView = false } = 
     img.src = src;
   };
   if (privateView && photo.matched) {
-    blobs.get(photo.thumb)?.then(apply);
+    thumbnailBlob(photo.thumb).then(apply);
   } else apply(large ? photo.src : photo.thumb);
 }
 
