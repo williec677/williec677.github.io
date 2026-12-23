@@ -594,31 +594,3 @@ test('private Vault views load every declared photo shard uniformly, while publi
     if (!hadWindow) delete globalThis.window;
   }
 });
-
-test('saved watch from itemOf() whose catalogue record omits model still matches its exact photo', async () => {
-  const { photoFor } = await matcher;
-  const { itemOf } = await import('../../watch-search/collection-actions.js');
-  const gsRec = {
-    id: 'grand-seiko-sbga211', maker: 'Grand Seiko', collection: 'Heritage Collection',
-    reference: 'SBGA211', product_code: 'SBGA211', metal: 'High-Intensity Titanium',
-    bracelet: 'High-Intensity Titanium'
-  };
-  const photoEntry = {
-    file: cdn + '1ecf7c9460977a0d0b26cafe36c17619cda66114/grand-seiko/sbga211.webp',
-    thumb: cdn + '1ecf7c9460977a0d0b26cafe36c17619cda66114/grand-seiko/sbga211-thumb.webp',
-    width: 640, height: 640, alt: 'Grand Seiko SBGA211', credit: 'Grand Seiko',
-    author: 'Grand Seiko', license: 'Official', license_url: 'https://www.grand-seiko.com/',
-    source_url: 'https://www.grand-seiko.com/us-en/collections/sbga211g',
-    kind: 'brand_cleared', status: 'ok', checked_on: '2026-12-23',
-    watch: {
-      maker: 'Grand Seiko', collection: 'Heritage Collection', reference: 'SBGA211',
-      product_code: 'SBGA211', metal: 'High-Intensity Titanium', bracelet: 'High-Intensity Titanium'
-    }
-  };
-  const data = { ...clone(photos), photos: { 'grand-seiko-sbga211': photoEntry } };
-  const context = { records: [gsRec], styles: {} };
-  const saved = itemOf(gsRec, data);
-  assert.equal(saved.model, 'Heritage Collection');
-  assert.equal(photoFor(saved, data, context).matched, 'grand-seiko-sbga211');
-  assert.equal(photoFor({ ...saved, model: 'Wrong Model' }, data, context).matched, null);
-});

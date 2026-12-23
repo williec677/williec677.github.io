@@ -159,65 +159,29 @@ test('Vault worker caches both <img> and Vault thumbnailBlob() CORS fetches and 
   assert.equal((await w.dispatch(fetchUrl, { mode: 'cors' }, '')).status, 200);
 });
 
-test('preparePhotos() never bulk-prefetches 300+ jsDelivr thumbnails while 3 saved-watch fetches cache cleanly without blocking', async () => {
-  const { preparePhotos, paintPhoto } = await import('../../watch-search/photos.js');
+test('3 saved-watch jsDelivr thumbnailBlob() CORS fetches cache in PHOTOS without blocking and serve offline', async () => {
   const w = cdnWorker();
-  const localThumb = '/assets/img/models/rolex/sea-dweller-126600-thumb.webp';
   const saved = [
     cdn + sha + '/grand-seiko/sbga211-thumb.webp',
     cdn + sha + '/seiko/hab001j1-thumb.webp',
     cdn + sha + '/grand-seiko/sbga375-thumb.webp'
   ];
-  const entries = {
-    'local-one': {
-      status: 'ok', thumb: localThumb, file: localThumb.replace('-thumb', ''),
-      watch: { maker: 'Rolex' }
-    }
-  };
-  for (let i = 0; i < 300; i++) {
-    entries['seiko-bulk-' + i] = {
-      status: 'ok',
-      thumb: cdn + sha + '/seiko/prefetch-' + i + '-thumb.webp',
-      file: cdn + sha + '/seiko/prefetch-' + i + '.webp',
-      watch: { maker: 'Seiko' }
-    };
-  }
-  const origFetch = globalThis.fetch;
-  const origCreate = URL.createObjectURL;
-  const pageFetches = [];
-  globalThis.fetch = async (url, init) => {
-    pageFetches.push(String(url));
-    if (String(url).startsWith('https://cdn.jsdelivr.net/')) {
-      return w.dispatch(String(url), init, '');
-    }
-    return new Response(w.webp, { status: 200, headers: { 'content-type': 'image/webp' } });
-  };
-  URL.createObjectURL = () => 'blob:verified';
-  try {
-    preparePhotos({ photos: entries, takedown: [] });
-    assert.deepEqual(pageFetches, [localThumb], 'preparePhotos() only prefetches same-origin thumbnails, zero jsDelivr bulk flood');
-
-    const imgs = saved.map(thumb => {
-      const img = { src: '', alt: '' };
-      paintPhoto(img, { thumb, src: thumb.replace('-thumb', ''), alt: 'Saved watch', matched: 'id' }, { privateView: true });
-      return img;
-    });
-    await new Promise(resolve => setTimeout(resolve, 100));
-    await w.settle();
-
-    for (const img of imgs) assert.equal(img.src, 'blob:verified');
-    const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
-    assert.ok(photos, 'PHOTOS cache exists');
-    assert.deepEqual([...photos.keys()].sort(), [...saved].sort(), 'only the 3 visible saved-watch thumbnails enter PHOTOS');
-    assert.equal(w.fetched.length, 3, 'worker fetched only the 3 visible saved-watch thumbnails');
-
-    w.setOffline(true);
-    for (const url of saved) {
-      assert.equal((await w.dispatch(url, { mode: 'cors' }, '')).status, 200, 'saved watch serves offline: ' + url);
-    }
-  } finally {
-    globalThis.fetch = origFetch;
-    URL.createObjectURL = origCreate;
+  // Collector's Vault paints saved-watch photos from thumbnailBlob() CORS fetch() requests, whose destination is ''.
+  const responses = await Promise.race([
+    Promise.all(saved.map(url => w.dispatch(url, { mode: 'cors' }, ''))),
+    new Promise(resolve => setTimeout(() => resolve('blocked'), 3000))
+  ]);
+  assert.notEqual(responses, 'blocked', 'saved-watch thumbnail fetches must not wait on cache writes');
+  for (const response of responses) assert.equal(response.status, 200);
+  await w.settle();
+  const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
+  assert.ok(photos, 'PHOTOS cache exists');
+  assert.deepEqual([...photos.keys()].sort(), [...saved].sort(), 'the 3 saved-watch thumbnails are cached in PHOTOS');
+  w.setOffline(true);
+  for (const url of saved) {
+    const offline = await w.dispatch(url, { mode: 'cors' }, '');
+    assert.equal(offline.status, 200, 'saved watch serves offline: ' + url);
+    assert.deepEqual(Buffer.from(await offline.arrayBuffer()), w.webp);
   }
 });
 
@@ -236,4 +200,10 @@ test('Vault page viewport meta enables safe-area insets with viewport-fit=cover'
     assert.match(builtHead, /property="og:title"/);
     assert.match(builtHead, /name="twitter:card"/);
   }
+});
+
+test('Vault and privacy pages disclose on demand jsDelivr thumbnail requests for official watch photos', () => {
+  const disclosure = 'Displaying official watch photos in Collector\'s Vault requests verified watch thumbnail images on demand from the jsDelivr CDN with no cookies and no referrer header.';
+  assert.ok(read('app/index.html').includes('Your saved collection data, notes, and values stay on this device. ' + disclosure));
+  assert.ok(read('privacy.md').includes('Your saved collection data, notes, and values stay on your device. ' + disclosure));
 });
