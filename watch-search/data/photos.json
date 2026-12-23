@@ -324,6 +324,10 @@
     "laco": "laco.json",
     "alpina": "alpina.json",
     "shinola": "shinola.json",
-    "girard-perregaux": "girard-perregaux.json"
+    "girard-perregaux": "girard-perregaux.json",
+    "steinhart": "steinhart.json",
+    "favre-leuba": "favre-leuba.json",
+    "fortis": "fortis.json",
+    "lorier": "lorier.json"
   }
 }

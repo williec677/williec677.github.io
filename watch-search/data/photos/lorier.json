@@ -1,0 +1,33 @@
+{
+ "format": "mrtictoctalk.watch-photos-shard",
+ "version": 1,
+ "brand": "lorier",
+ "photos": {
+  "lorier-897080": {
+   "file": "https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@c61b8b83f5da2195d42d88ea0903f43485819325/lorier/897080.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@c61b8b83f5da2195d42d88ea0903f43485819325/lorier/897080-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Lorier Hyperion 897080 in 316L marine-grade stainless steel with Black dial and 316L marine-grade stainless steel bracelet with solid endlinks",
+   "credit": "Lorier",
+   "author": "Lorier",
+   "license": "Lorier photos approved by Will",
+   "license_url": "https://www.lorierwatches.com/pages/terms-of-service",
+   "source_url": "https://www.lorierwatches.com/products/watch-hyperion-black-date-bracelet-897080",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-23",
+   "watch": {
+    "maker": "Lorier",
+    "collection": "Hyperion",
+    "model": "Hyperion",
+    "reference": "897080",
+    "product_code": "897080",
+    "metal": "316L marine-grade stainless steel",
+    "dial": "Black",
+    "bezel": "24-click bidirectional bezel, Sapphire bezel insert",
+    "bracelet": "316L marine-grade stainless steel bracelet with solid endlinks"
+   }
+  }
+ }
+}
