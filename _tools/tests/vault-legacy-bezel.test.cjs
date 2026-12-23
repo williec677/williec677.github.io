@@ -86,20 +86,20 @@ test('a bezel-less saved watch never guesses when several bezel variants share i
   assert.ok(prices.forWatch({ ...legacy, catalogue_id: blue.id })?.value);
 });
 
-test('Vault service worker is version 24, precaches no shard gate and drops older shell and photo caches', async () => {
+test('Vault service worker is version 25, precaches no shard gate and drops older shell and photo caches', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 24;/);
+  assert.match(source, /const VERSION = 25;/);
   assert.doesNotMatch(source, /photo-shards/);
   assert.doesNotMatch(read('app/app.js'), /photo-shards|installPhotoShardGate|savedBrands/);
   assert.equal(fs.existsSync(path.join(root, 'app/photo-shards.mjs')), false);
   const prefix = 'mrtictoctalk-vault-app-';
   const handlers = new Map(), removed = [];
-  const keys = [prefix + 'shell-22', prefix + 'photos-22', prefix + 'shell-23', prefix + 'photos-23',
-    prefix + 'shell-24', prefix + 'photos-24', 'unrelated'];
+  const keys = [prefix + 'shell-23', prefix + 'photos-23', prefix + 'shell-24', prefix + 'photos-24',
+    prefix + 'shell-25', prefix + 'photos-25', 'unrelated'];
   const self = { location: { origin: 'https://mrtictoctalk.com' }, clients: { claim: async () => {} },
     addEventListener: (name, fn) => handlers.set(name, fn) };
   vm.runInNewContext(source, { self, URL, Request, Response, fetch: async () => new Response('{}'),
     caches: { open: async () => ({}), keys: async () => keys, delete: async key => { removed.push(key); return true; } } });
   await new Promise((resolve, reject) => handlers.get('activate')({ waitUntil: task => task.then(resolve, reject) }));
-  assert.deepEqual(removed.sort(), [prefix + 'photos-22', prefix + 'photos-23', prefix + 'shell-22', prefix + 'shell-23']);
+  assert.deepEqual(removed.sort(), [prefix + 'photos-23', prefix + 'photos-24', prefix + 'shell-23', prefix + 'shell-24']);
 });
