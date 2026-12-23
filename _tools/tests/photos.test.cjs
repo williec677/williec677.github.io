@@ -594,3 +594,96 @@ test('private Vault views load every declared photo shard uniformly, while publi
     if (!hadWindow) delete globalThis.window;
   }
 });
+
+test('saved watch from itemOf() whose catalogue record omits model still matches its exact photo', async () => {
+  const { photoFor } = await matcher;
+  const { itemOf } = await import('../../watch-search/collection-actions.js');
+  const gsRec = {
+    id: 'grand-seiko-sbga211', maker: 'Grand Seiko', collection: 'Heritage Collection',
+    reference: 'SBGA211', product_code: 'SBGA211', metal: 'High-Intensity Titanium',
+    bracelet: 'High-Intensity Titanium'
+  };
+  const photoEntry = {
+    file: cdn + '1ecf7c9460977a0d0b26cafe36c17619cda66114/grand-seiko/sbga211.webp',
+    thumb: cdn + '1ecf7c9460977a0d0b26cafe36c17619cda66114/grand-seiko/sbga211-thumb.webp',
+    width: 640, height: 640, alt: 'Grand Seiko SBGA211', credit: 'Grand Seiko',
+    author: 'Grand Seiko', license: 'Official', license_url: 'https://www.grand-seiko.com/',
+    source_url: 'https://www.grand-seiko.com/us-en/collections/sbga211g',
+    kind: 'brand_cleared', status: 'ok', checked_on: '2026-12-23',
+    watch: {
+      maker: 'Grand Seiko', collection: 'Heritage Collection', reference: 'SBGA211',
+      product_code: 'SBGA211', metal: 'High-Intensity Titanium', bracelet: 'High-Intensity Titanium'
+    }
+  };
+  const data = { ...clone(photos), photos: { 'grand-seiko-sbga211': photoEntry } };
+  const context = { records: [gsRec], styles: {} };
+  const saved = itemOf(gsRec, data);
+  assert.equal(saved.model, 'Heritage Collection');
+  assert.equal(photoFor(saved, data, context).matched, 'grand-seiko-sbga211');
+  assert.equal(photoFor({ ...saved, model: 'Wrong Model' }, data, context).matched, null);
+});
+
+test('thumbnailBlob rejects HTTP 204, empty and non-image responses, clears them, and a later 200 image/webp retry succeeds', async () => {
+  const { paintPhoto } = await matcher;
+  const thumb = cdn + '1ecf7c9460977a0d0b26cafe36c17619cda66114/grand-seiko/sbga211-thumb.webp';
+  const originalFetch = globalThis.fetch, originalCreate = URL.createObjectURL;
+  let created = 0;
+  URL.createObjectURL = () => 'blob:retry-' + (++created);
+  const tick = () => new Promise(resolve => setTimeout(resolve, 20));
+  let attempt = 0;
+  const paint = async (url = thumb) => {
+    const img = { src: '', alt: '' };
+    paintPhoto(img, { thumb: url, src: url.replace('-thumb', ''), alt: 'Grand Seiko SBGA211', matched: 'grand-seiko-sbga211' }, { privateView: true });
+    await tick();
+    return img.src;
+  };
+  try {
+    for (const bad of [
+      () => new Response(null, { status: 204 }),
+      () => new Response(new Uint8Array(0), { status: 200, headers: { 'content-type': 'image/webp' } }),
+      () => new Response('<html>error</html>', { status: 200, headers: { 'content-type': 'text/html' } }),
+      () => new Response(null, { status: 404 })
+    ]) {
+      // A fresh URL per case, because a successful thumbnail stays cached as a blob URL.
+      const url = thumb.replace('sbga211-thumb', 'sbga211-retry-' + (++attempt) + '-thumb');
+      globalThis.fetch = async () => bad();
+      assert.equal(await paint(url), '', 'rejected response leaves the silhouette');
+      globalThis.fetch = async () => new Response(new Uint8Array([82, 73, 70, 70]), { status: 200, headers: { 'content-type': 'image/webp' } });
+      assert.match(await paint(url), /^blob:retry-/, 'a later 200 image/webp retry succeeds');
+      globalThis.fetch = async () => { throw new Error('a successful thumbnail must stay cached'); };
+      assert.match(await paint(url), /^blob:retry-/, 'successful blob reused');
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+    URL.createObjectURL = originalCreate;
+  }
+});
+
+test('concurrent jsDelivr thumbnail fetches never exceed 6 in flight', async () => {
+  const { paintPhoto } = await matcher;
+  const originalFetch = globalThis.fetch, originalCreate = URL.createObjectURL;
+  URL.createObjectURL = () => 'blob:queued';
+  let active = 0, peak = 0, started = 0;
+  globalThis.fetch = async () => {
+    active++; started++; peak = Math.max(peak, active);
+    await new Promise(resolve => setTimeout(resolve, 15));
+    active--;
+    return new Response(new Uint8Array([82, 73, 70, 70]), { status: 200, headers: { 'content-type': 'image/webp' } });
+  };
+  try {
+    const imgs = Array.from({ length: 40 }, (_, i) => {
+      const img = { src: '', alt: '' };
+      const thumb = cdn + '1ecf7c9460977a0d0b26cafe36c17619cda66114/seiko/queue-' + i + '-thumb.webp';
+      paintPhoto(img, { thumb, src: thumb, alt: 'Queued ' + i, matched: 'seiko-queue-' + i }, { privateView: true });
+      return img;
+    });
+    for (let i = 0; i < 400 && imgs.some(img => img.src !== 'blob:queued'); i++) await new Promise(resolve => setTimeout(resolve, 10));
+    assert.equal(started, 40, 'every queued thumbnail is eventually fetched');
+    assert.ok(imgs.every(img => img.src === 'blob:queued'));
+    assert.ok(peak <= 6, 'peak concurrent jsDelivr fetches ' + peak);
+    assert.ok(peak > 1, 'fetches still run concurrently');
+  } finally {
+    globalThis.fetch = originalFetch;
+    URL.createObjectURL = originalCreate;
+  }
+});
