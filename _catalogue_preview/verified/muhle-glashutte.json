@@ -1529,6 +1529,8 @@
       "reference": "M1-28-62-200-KB",
       "product_code": "M1-28-62-200-KB",
       "dial": "Blue",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Black rubber strap with titanium folding clasp",
       "metal": "Titanium",
       "human_review": {
         "status": "reviewed",
@@ -1552,6 +1554,8 @@
       "reference": "M1-28-62-200-KB-II",
       "product_code": "M1-28-62-200-KB-II",
       "dial": "Blue",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Blue rubber strap with titanium folding clasp",
       "metal": "Titanium",
       "human_review": {
         "status": "reviewed",
@@ -1575,6 +1579,8 @@
       "reference": "M1-29-63-200-LB-II",
       "product_code": "M1-29-63-200-LB-II",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Leather strap with pin buckle",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1598,6 +1604,8 @@
       "reference": "M1-29-63-200-LK",
       "product_code": "M1-29-63-200-LK",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Leather/rubber strap with pin buckle",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1621,6 +1629,8 @@
       "reference": "M1-29-65-200-LB",
       "product_code": "M1-29-65-200-LB",
       "dial": "Silver, Clous de Paris embossing",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Leather strap with pin buckle",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2242,6 +2252,8 @@
       "reference": "M1-41-02-200-KB-II",
       "product_code": "M1-41-02-200-KB-II",
       "dial": "Nautical blue",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Rubber strap",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2265,6 +2277,8 @@
       "reference": "M1-41-02-200-MB-II",
       "product_code": "M1-41-02-200-MB-II",
       "dial": "Nautical blue",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Metal bracelet",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2288,6 +2302,8 @@
       "reference": "M1-41-02-200-MB-III",
       "product_code": "M1-41-02-200-MB-III",
       "dial": "Nautical blue",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Stainless steel/rubber bracelet with folding clasp",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2311,6 +2327,8 @@
       "reference": "M1-41-03-200-KB",
       "product_code": "M1-41-03-200-KB",
       "dial": "Black",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Rubber strap",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2334,6 +2352,8 @@
       "reference": "M1-41-03-200-MB",
       "product_code": "M1-41-03-200-MB",
       "dial": "Black",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Metal-/Rubber strap",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2357,6 +2377,8 @@
       "reference": "M1-41-08-200-KB",
       "product_code": "M1-41-08-200-KB",
       "dial": "Cream covered with Super-LumiNova",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Rubber strap with folding clasp",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2380,6 +2402,8 @@
       "reference": "M1-41-08-200-MB",
       "product_code": "M1-41-08-200-MB",
       "dial": "Cream covered with Super-LumiNova",
+      "bezel": "Rubber bezel.",
+      "bracelet": "Metal-/Rubber strap with folding clasp",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2403,6 +2427,8 @@
       "reference": "M1-41-33-200-KB",
       "product_code": "M1-41-33-200-KB",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Rubber strap with folding clasp",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2426,6 +2452,8 @@
       "reference": "M1-41-33-200-MB",
       "product_code": "M1-41-33-200-MB",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Metal bracelet with folding clasp",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -2449,6 +2477,9 @@
       "reference": "M1-41-83-200-CB",
       "product_code": "M1-41-83-200-CB",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "High performance strap with pin buckle",
+      "metal": "Stainless steel with Titanium carbide coating",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -2471,6 +2502,9 @@
       "reference": "M1-41-83-200-KB",
       "product_code": "M1-41-83-200-KB",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel.",
+      "bracelet": "Rubber strap with DLC-coated folding clasp",
+      "metal": "Stainless steel with titancarbid-coating",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3036,6 +3070,10 @@
       "model": "Teutonia IV Lady in anthracite with a bezel in 18-karat gold",
       "reference": "M1-44-53-2-200-AB-I",
       "product_code": "M1-44-53-2-200-AB-I",
+      "dial": "Anthracite",
+      "bezel": "Brushed/polished stainless steel with an 18kt yellow gold bezel.",
+      "bracelet": "Alcantara strap with pin buckle and quick-release spring bar",
+      "metal": "Brushed/polished stainless steel with an 18kt yellow gold bezel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3057,6 +3095,10 @@
       "model": "Teutonia IV Lady in raspberry with an 18-karat yellow gold bezel",
       "reference": "M1-44-59-2-200-AB-II",
       "product_code": "M1-44-59-2-200-AB-II",
+      "dial": "Raspberry",
+      "bezel": "Brushed/polished stainless steel with an 18kt yellow gold bezel.",
+      "bracelet": "Alcantara strap with pin buckle and quick-release spring bars",
+      "metal": "Brushed/polished stainless steel with an 18kt yellow gold bezel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3079,6 +3121,9 @@
       "reference": "M1-52-02-200-CK",
       "product_code": "M1-52-02-200-CK",
       "dial": "Blue with an embossed texture",
+      "bezel": "Bidirectional rotating bezel with blue ceramic inlay.",
+      "bracelet": "Canvas-rubber strap with pin buckle",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3101,6 +3146,9 @@
       "reference": "M1-52-02-200-MB",
       "product_code": "M1-52-02-200-MB",
       "dial": "Blue with an embossed texture",
+      "bezel": "Bidirectional rotating bezel with blue ceramic inlay.",
+      "bracelet": "Bracelet with folding clasp",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3123,6 +3171,9 @@
       "reference": "M1-52-13-200-CK",
       "product_code": "M1-52-13-200-CK",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel with black ceramic inlay.",
+      "bracelet": "Canvas-rubber strap with pin buckle",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3145,6 +3196,9 @@
       "reference": "M1-52-13-200-MB",
       "product_code": "M1-52-13-200-MB",
       "dial": "Black",
+      "bezel": "Bidirectional rotating bezel with black ceramic inlay.",
+      "bracelet": "Bracelet with folding clasp",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3167,6 +3221,9 @@
       "reference": "M1-52-22-200-CK",
       "product_code": "M1-52-22-200-CK",
       "dial": "Blue with an embossed texture",
+      "bezel": "Bidirectional rotating compass-bezel with blue ceramic inlay.",
+      "bracelet": "Canvas-rubber strap with pin buckle",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3189,6 +3246,9 @@
       "reference": "M1-52-22-200-MB",
       "product_code": "M1-52-22-200-MB",
       "dial": "Blue with an embossed texture",
+      "bezel": "Bidirectional rotating compass-bezel with blue ceramic inlay.",
+      "bracelet": "Bracelet with folding clasp",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3211,6 +3271,9 @@
       "reference": "M1-52-42-200-LK",
       "product_code": "M1-52-42-200-LK",
       "dial": "Deep blue",
+      "bezel": "Bidirectional rotating bezel with ceramic inlay.",
+      "bracelet": "Leather-/Rubberstrap",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3233,6 +3296,9 @@
       "reference": "M1-52-42-200-MB",
       "product_code": "M1-52-42-200-MB",
       "dial": "Deep blue",
+      "bezel": "Bidirectional rotating bezel with ceramic inlay.",
+      "bracelet": "Stainless steel bracelet",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -3255,6 +3321,9 @@
       "reference": "M1-52-42-200-NB",
       "product_code": "M1-52-42-200-NB",
       "dial": "Deep blue",
+      "bezel": "Bidirectional rotating bezel with ceramic inlay.",
+      "bracelet": "Textile strap with pin buckle",
+      "metal": "Ground/polished stainless steel",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",

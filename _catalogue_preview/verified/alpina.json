@@ -11,6 +11,8 @@
       "reference": "AL-140BLW3S26",
       "product_code": "AL-140BLW3S26",
       "dial": "Navy blue",
+      "bezel": "The stainless steel case features remarkable finishing: a circular satin-finished bezel, lugs, and a case middle with a vertical satin finish, contrasted by mirror-polished and beveled edges.",
+      "bracelet": "Cordura fabric",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -78,6 +80,9 @@
       "reference": "AL-140BT3AE6",
       "product_code": "AL-140BT3AE6",
       "dial": "Black",
+      "bezel": "Its striking look is highlighted by a bezel with an ultra-resistant carbon fiber insert.",
+      "bracelet": "Rubber",
+      "metal": "Brushed & polished stainless steel 3-part case with carbon fiber insert on bezel",
       "case_size_mm": "37.5 x 38.9",
       "human_review": {
         "status": "reviewed",
@@ -306,6 +311,9 @@
       "reference": "AL-220LNWP2AED6",
       "product_code": "AL-220LNWP2AED6",
       "dial": "Ice blue",
+      "bezel": "The brushed and polished stainless steel case measures 34 x 35.20 mm and is enhanced by a bezel set with 102 diamonds.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
@@ -351,6 +359,9 @@
       "reference": "AL-220S2AE2B",
       "product_code": "AL-220S2AE2B",
       "dial": "Silver",
+      "bezel": "The alternating finish on the bezel and strap adds a touch of discreet luxury, affirming its sporty-chic identity.",
+      "bracelet": "Stainless steel and PVD rose gold",
+      "metal": "Stainless steel and PVD rose gold",
       "case_size_mm": "34 x 35.2",
       "human_review": {
         "status": "reviewed",
@@ -514,6 +525,9 @@
       "reference": "AL-520BY4H6",
       "product_code": "AL-520BY4H6",
       "dial": "Black",
+      "bezel": "The luminescent gold hands and internal diver's bezel recall the codes of classic diver's watches.",
+      "bracelet": "Calf leather with crocodile pattern embossing",
+      "metal": "Stainless steel 316l",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -536,6 +550,10 @@
       "model": "Diver Extreme Automatic Alpina x The Real Time Show",
       "reference": "AL-520G3VE6",
       "product_code": "AL-520G3VE6",
+      "dial": "Grey",
+      "bezel": "It is fitted with a black rubber strap and features a matte black ceramic unidirectional diving bezel.",
+      "bracelet": "Rubber",
+      "metal": "Brushed and polished stainless steel 3-part case",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -559,6 +577,9 @@
       "reference": "AL-520GR4H6",
       "product_code": "AL-520GR4H6",
       "dial": "Green",
+      "bezel": "The green sunray dial and internal diving bezel evoke the depths of the sea.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -651,6 +672,9 @@
       "reference": "AL-525B3VE6",
       "product_code": "AL-525B3VE6",
       "dial": "Black",
+      "bezel": "The 39 x 40.50 mm brushed and polished stainless steel case is topped with a unidirectional diving bezel in matt black ceramic, offering both elegance and functionality.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -674,6 +698,9 @@
       "reference": "AL-525B4AE6",
       "product_code": "AL-525B4AE6",
       "dial": "Black",
+      "bezel": "The steel cushion case, the triangular screw-down bezel and the integrated rubber strap are distinctive elements of the Alpiner Extreme Automatic.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
@@ -766,6 +793,9 @@
       "reference": "AL-525BO3VE6",
       "product_code": "AL-525BO3VE6",
       "dial": "Black & Orange",
+      "bezel": "The unidirectional notched ceramic bezel and water resistance to 300m guarantee performance and robustness.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -902,6 +932,10 @@
       "model": "Diver Extreme Automatic",
       "reference": "AL-525G3VE6B",
       "product_code": "AL-525G3VE6B",
+      "dial": "Grey",
+      "bezel": "The unidirectional notched ceramic bezel and water resistance to 300 m ensure performance and robustness.",
+      "bracelet": "Stainless steel 316l",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -948,6 +982,9 @@
       "reference": "AL-525GR4AE6",
       "product_code": "AL-525GR4AE6",
       "dial": "British racing green",
+      "bezel": "The triangular screw-in bezel and the integrated rubber strap reinforce the sporty character of the watch.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
@@ -992,6 +1029,10 @@
       "model": "Diver Extreme Automatic",
       "reference": "AL-525K3VE6",
       "product_code": "AL-525K3VE6",
+      "dial": "Green",
+      "bezel": "The brushed and polished stainless steel case and matte black ceramic bezel give it a rugged yet contemporary style.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -1037,6 +1078,9 @@
       "reference": "AL-525LB3AE6B",
       "product_code": "AL-525LB3AE6B",
       "dial": "Ice blue",
+      "bezel": "The Alpiner Extreme is distinguished by its meticulous finishes: vertical satin-brushed surfaces on the bezel and strap, circular on the cushion, contrasting with mirror-polished edges.",
+      "bracelet": "Brushed and polished stainless steel",
+      "metal": "Brushed and polished stainless steel",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -1060,6 +1104,9 @@
       "reference": "AL-525N3VE6",
       "product_code": "AL-525N3VE6",
       "dial": "Blue",
+      "bezel": "The unidirectional ceramic notched bezel and 300 m water resistance guarantee performance and robustness.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",
@@ -1083,6 +1130,9 @@
       "reference": "AL-525N4AE6",
       "product_code": "AL-525N4AE6",
       "dial": "Blue",
+      "bezel": "The steel cushion case, the triangular screw-in bezel and the integrated rubber strap are characteristic elements of the Alpiner Extreme Automatic.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": "41 x 42.5",
       "human_review": {
         "status": "reviewed",
@@ -1106,6 +1156,9 @@
       "reference": "AL-525N4AQ6",
       "product_code": "AL-525N4AQ6",
       "dial": "Blue",
+      "bezel": "The Alpiner 4 Automatic is distinguished by its bi-directional rotating bezel and anti-reflective convex sapphire crystal.",
+      "bracelet": "Calf leather",
+      "metal": "Stainless steel 316l",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1129,6 +1182,9 @@
       "reference": "AL-525NS4AQ6B",
       "product_code": "AL-525NS4AQ6B",
       "dial": "Blue",
+      "bezel": "This Alpiner 4 is distinguished by its bidirectional rotating bezel and anti-reflective convex sapphire crystal.",
+      "bracelet": "Stainless steel 316l",
+      "metal": "Stainless steel 316l",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1220,6 +1276,9 @@
       "reference": "AL-525S4H6",
       "product_code": "AL-525S4H6",
       "dial": "silver colour & Black",
+      "bezel": "The luminescent silver hands, internal diving bezel and engraved caseback bear witness to the attention paid to detail.",
+      "bracelet": "Rubber",
+      "metal": "Stainless steel 316l",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1243,6 +1302,9 @@
       "reference": "AL-525T3VE6",
       "product_code": "AL-525T3VE6",
       "dial": "Turquoise",
+      "bezel": "Designed as a full-fledged navigation instrument, this timepiece features a bidirectional carbon bezel displaying cardinal points and a 360° compass graduation.",
+      "bracelet": "Two-tone rubber",
+      "metal": "Brushed & polished stainless steel 3-part case with carbon fiber insert on bi-directional",
       "case_size_mm": "39 x 40.5",
       "human_review": {
         "status": "reviewed",

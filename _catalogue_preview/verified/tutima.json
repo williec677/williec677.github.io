@@ -299,6 +299,8 @@
       "reference": "6106-03",
       "product_code": "6106-03",
       "dial": "Green dégradé",
+      "bezel": "Rotating, fluted bezel with luminous marking.",
+      "bracelet": "Cordura® strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -323,6 +325,8 @@
       "reference": "6106-04",
       "product_code": "6106-04",
       "dial": "Green dégradé",
+      "bezel": "Rotating, fluted bezel with luminous marking.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -347,6 +351,8 @@
       "reference": "6107-01",
       "product_code": "6107-01",
       "dial": "Blue dégradé",
+      "bezel": "Rotating, fluted, colored ceramic bezel with luminous marking.",
+      "bracelet": "Cordura® strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -371,6 +377,8 @@
       "reference": "6107-04",
       "product_code": "6107-04",
       "dial": "Green dégradé",
+      "bezel": "Rotating, fluted ceramic bezel with luminous marking.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -395,6 +403,8 @@
       "reference": "6107-05",
       "product_code": "6107-05",
       "dial": "Black",
+      "bezel": "Rotating, fluted, colored ceramic bezel with luminous marking.",
+      "bracelet": "Textile-/leather strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -419,6 +429,8 @@
       "reference": "6107-06",
       "product_code": "6107-06",
       "dial": "Black",
+      "bezel": "Rotating, fluted, colored ceramic bezel with luminous marking.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -683,6 +695,8 @@
       "reference": "6151-01",
       "product_code": "6151-01",
       "dial": "Velvet black",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Kevlar with titanium clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -707,6 +721,8 @@
       "reference": "6151-02",
       "product_code": "6151-02",
       "dial": "Velvet black",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Solid titanium bracelet with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -731,6 +747,8 @@
       "reference": "6151-07",
       "product_code": "6151-07",
       "dial": "Signal Orange",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ kevlar strap with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -755,6 +773,8 @@
       "reference": "6151-08",
       "product_code": "6151-08",
       "dial": "Signal Orange",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Solid titanium bracelet with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -779,6 +799,8 @@
       "reference": "6151-09",
       "product_code": "6151-09",
       "dial": "Yellow",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ kevlar strap with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -803,6 +825,8 @@
       "reference": "6151-10",
       "product_code": "6151-10",
       "dial": "Yellow",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Solid titanium bracelet with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -827,6 +851,8 @@
       "reference": "6151-11",
       "product_code": "6151-11",
       "dial": "Blue",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ kevlar strap with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -851,6 +877,8 @@
       "reference": "6151-12",
       "product_code": "6151-12",
       "dial": "Blue",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Solid titanium bracelet with folding clasp",
       "metal": "Solid pearl-blasted titanium",
       "case_size_mm": 44,
       "human_review": {
@@ -875,6 +903,8 @@
       "reference": "6155-02",
       "product_code": "6155-02",
       "dial": "Black",
+      "bezel": "Unidirectionally rotatable ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel with ceramic lunette",
       "case_size_mm": 44,
       "human_review": {
@@ -899,6 +929,8 @@
       "reference": "6155-03",
       "product_code": "6155-03",
       "dial": "Blue dégradé",
+      "bezel": "Unidirectionally rotatable ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel with ceramic lunette",
       "case_size_mm": 44,
       "human_review": {
@@ -923,6 +955,8 @@
       "reference": "6155-04",
       "product_code": "6155-04",
       "dial": "Blue dégradé",
+      "bezel": "Unidirectionally rotatable ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel with ceramic lunette",
       "case_size_mm": 44,
       "human_review": {
@@ -947,6 +981,8 @@
       "reference": "6155-05",
       "product_code": "6155-05",
       "dial": "Green dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -971,6 +1007,8 @@
       "reference": "6155-06",
       "product_code": "6155-06",
       "dial": "Green dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -995,6 +1033,8 @@
       "reference": "6155-07",
       "product_code": "6155-07",
       "dial": "Red dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -1019,6 +1059,8 @@
       "reference": "6155-08",
       "product_code": "6155-08",
       "dial": "Red dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 44,
       "human_review": {
@@ -1043,6 +1085,8 @@
       "reference": "6155-09",
       "product_code": "6155-09",
       "dial": "Yellow dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 44,
       "human_review": {
@@ -1067,6 +1111,8 @@
       "reference": "6155-10",
       "product_code": "6155-10",
       "dial": "Yellow dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 44,
       "human_review": {
@@ -1091,6 +1137,8 @@
       "reference": "6156-01",
       "product_code": "6156-01",
       "dial": "Black",
+      "bezel": "Unidirectionally rotatable colored ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 40,
       "human_review": {
@@ -1115,6 +1163,8 @@
       "reference": "6156-02",
       "product_code": "6156-02",
       "dial": "Black",
+      "bezel": "Unidirectionally rotatable colored ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 40,
       "human_review": {
@@ -1139,6 +1189,8 @@
       "reference": "6156-04",
       "product_code": "6156-04",
       "dial": "Blue dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 40,
       "human_review": {
@@ -1163,6 +1215,8 @@
       "reference": "6156-05",
       "product_code": "6156-05",
       "dial": "Green dégradé",
+      "bezel": "Unidirectionally rotatable colored ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 40,
       "human_review": {
@@ -1187,6 +1241,8 @@
       "reference": "6156-06",
       "product_code": "6156-06",
       "dial": "Green dégradé",
+      "bezel": "Unidirectionally rotatable colored ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 40,
       "human_review": {
@@ -1211,6 +1267,8 @@
       "reference": "6156-08",
       "product_code": "6156-08",
       "dial": "Red dégradé",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel, brushed",
       "case_size_mm": 40,
       "human_review": {
@@ -1235,6 +1293,8 @@
       "reference": "6156-10",
       "product_code": "6156-10",
       "dial": "Glossy white",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Stainless steel bracelet with polished center links and folding clasp",
       "metal": "Stainless steel, polished and satin-finished",
       "case_size_mm": 40,
       "human_review": {
@@ -1259,6 +1319,8 @@
       "reference": "6156-11",
       "product_code": "6156-11",
       "dial": "Yellow dégradé",
+      "bezel": "Unidirectionally rotatable colored ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel, black PVD coated",
       "case_size_mm": 40,
       "human_review": {
@@ -1283,6 +1345,8 @@
       "reference": "6156-13",
       "product_code": "6156-13",
       "dial": "Deep Black",
+      "bezel": "Unidirectionally rotatable ceramic bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber-/ leather strap with folding clasp",
       "metal": "Stainless steel with ceramic lunette",
       "case_size_mm": 40,
       "human_review": {
@@ -1307,6 +1371,8 @@
       "reference": "6156-21",
       "product_code": "6156-21",
       "dial": "Matt black with decor",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber strap (FKM) black with pin buckle",
       "metal": "Stainless steel, polished and satin finished",
       "case_size_mm": 40.2,
       "human_review": {
@@ -1331,6 +1397,8 @@
       "reference": "6156-23",
       "product_code": "6156-23",
       "dial": "Matt green with decor",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber strap (FKM) green with pin buckle",
       "metal": "Stainless steel, polished and satin finished",
       "case_size_mm": 40.2,
       "human_review": {
@@ -1355,6 +1423,8 @@
       "reference": "6156-25",
       "product_code": "6156-25",
       "dial": "Matt white with decor",
+      "bezel": "Unidirectionally rotatable bezel with calibrations and luminous marking point coated with SuperLumiNova.",
+      "bracelet": "Rubber strap (FKM) white with pin buckle",
       "metal": "Stainless steel, polished and satin finished",
       "case_size_mm": 40.2,
       "human_review": {
@@ -1379,6 +1449,8 @@
       "reference": "6401-01",
       "product_code": "6401-01",
       "dial": "Velvet black",
+      "bezel": "Bidirectionally rotating bezel with luminous marking.",
+      "bracelet": "Leather strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1403,6 +1475,8 @@
       "reference": "6401-03",
       "product_code": "6401-03",
       "dial": "Velvet black",
+      "bezel": "Bidirectionally rotating bezel with luminous marking.",
+      "bracelet": "Kevlar strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1571,6 +1645,8 @@
       "reference": "6407-01",
       "product_code": "6407-01",
       "dial": "Blue dégradé",
+      "bezel": "Rotating bezel with luminous marking.",
+      "bracelet": "Cordura® strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1595,6 +1671,8 @@
       "reference": "6407-03",
       "product_code": "6407-03",
       "dial": "Green dégradé",
+      "bezel": "Rotating bezel with luminous marking.",
+      "bracelet": "Textile-/leather strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1619,6 +1697,8 @@
       "reference": "6407-05",
       "product_code": "6407-05",
       "dial": "Velvet black",
+      "bezel": "Rotating, colored ceramic bezel with luminous marking.",
+      "bracelet": "Kevlar strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1643,6 +1723,8 @@
       "reference": "6407-06",
       "product_code": "6407-06",
       "dial": "Velvet black",
+      "bezel": "Rotating, colored ceramic bezel with luminous marking.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1667,6 +1749,8 @@
       "reference": "6408-01",
       "product_code": "6408-01",
       "dial": "Velvet black",
+      "bezel": "Rotating, fluted bezel with red reference marker.",
+      "bracelet": "Leather strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1691,6 +1775,8 @@
       "reference": "6408-02",
       "product_code": "6408-02",
       "dial": "Velvet black",
+      "bezel": "Rotating, fluted bezel with red reference marker.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 41,
       "human_review": {
@@ -1715,6 +1801,8 @@
       "reference": "6420-01",
       "product_code": "6420-01",
       "dial": "Opalin anthracite",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1739,6 +1827,8 @@
       "reference": "6420-02",
       "product_code": "6420-02",
       "dial": "Opalin silver white",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1763,6 +1853,8 @@
       "reference": "6420-03",
       "product_code": "6420-03",
       "dial": "Opalin anthracite",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Alligator strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1787,6 +1879,8 @@
       "reference": "6420-04",
       "product_code": "6420-04",
       "dial": "Opalin silver white",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Alligator strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1811,6 +1905,8 @@
       "reference": "6420-05",
       "product_code": "6420-05",
       "dial": "Royal-Blue",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1835,6 +1931,8 @@
       "reference": "6420-06",
       "product_code": "6420-06",
       "dial": "Royal-Blue",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Alligator strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1859,6 +1957,8 @@
       "reference": "6420-07",
       "product_code": "6420-07",
       "dial": "Racing Red",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "human_review": {
         "status": "reviewed",
@@ -1882,6 +1982,8 @@
       "reference": "6420-09",
       "product_code": "6420-09",
       "dial": "Racing Red",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Alligator strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1906,6 +2008,8 @@
       "reference": "6421-09",
       "product_code": "6421-09",
       "dial": "Racing Yellow",
+      "bezel": "Bidirectionally rotating bezel with red reference marker.",
+      "bracelet": "Rubber strap with pin buckle",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1930,6 +2034,8 @@
       "reference": "6422-01",
       "product_code": "6422-01",
       "dial": "Opalin anthracite",
+      "bezel": "Bidirectionally rotating bezel with embossed numbers red reference marker.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -1954,6 +2060,8 @@
       "reference": "6422-02",
       "product_code": "6422-02",
       "dial": "Opalin anthracite",
+      "bezel": "Bidirectionally rotating bezel with embossed numbers red reference marker.",
+      "bracelet": "Alligator strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
@@ -2050,6 +2158,8 @@
       "reference": "6451-02",
       "product_code": "6451-02",
       "dial": "Velvet black",
+      "bezel": "Bidirectionally rotating bezel with inserted luminescent capsules.",
+      "bracelet": "Kevlar with titanium clasp",
       "metal": "Solid pearlblasted titanium",
       "case_size_mm": 46.5,
       "human_review": {
@@ -2074,6 +2184,8 @@
       "reference": "6451-03",
       "product_code": "6451-03",
       "dial": "Velvet black",
+      "bezel": "Bidirectionally rotating bezel with inserted luminescent capsules.",
+      "bracelet": "Solid titanium bracelet with folding clasp",
       "metal": "Solid pearlblasted titanium",
       "case_size_mm": 46.5,
       "human_review": {
@@ -2098,6 +2210,8 @@
       "reference": "6451-53",
       "product_code": "6451-53",
       "dial": "Safari green",
+      "bezel": "Bidirectionally rotating bezel with inserted luminescent capsules.",
+      "bracelet": "Rubber strap with titanium pin buckle",
       "metal": "Solid pearlblasted titanium",
       "case_size_mm": 46.5,
       "human_review": {
@@ -2505,6 +2619,8 @@
       "reference": "6701-02",
       "product_code": "6701-02",
       "dial": "Mother-of-Pearl",
+      "bezel": "Bezel with 48 diamonds VS1/H, ca.",
+      "bracelet": "Alligator strap with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
@@ -2553,6 +2669,8 @@
       "reference": "6703-01",
       "product_code": "6703-01",
       "dial": "Mother-of-Pearl",
+      "bezel": "Bezel with 46 diamonds, 0.69 carat in total.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2577,6 +2695,8 @@
       "reference": "6703-03",
       "product_code": "6703-03",
       "dial": "Blue",
+      "bezel": "Bezel with 46 diamonds, 0.69 carat in total.",
+      "bracelet": "Stainless steel bracelet with folding clasp",
       "metal": "Stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2601,6 +2721,8 @@
       "reference": "6703-04",
       "product_code": "6703-04",
       "dial": "Blue",
+      "bezel": "Bezel with 46 diamonds, 0.69 carat in total.",
+      "bracelet": "Leather strap",
       "metal": "Stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2625,6 +2747,8 @@
       "reference": "6703-06",
       "product_code": "6703-06",
       "dial": "Blue dégradé",
+      "bezel": "Bezel with 46 diamonds, 0.69 carat in total.",
+      "bracelet": "Leather strap",
       "metal": "Stainless steel",
       "case_size_mm": 34,
       "human_review": {
@@ -2649,6 +2773,8 @@
       "reference": "6703-08",
       "product_code": "6703-08",
       "dial": "Rose dégradé",
+      "bezel": "Bezel with 46 diamonds, 0.69 carat in total.",
+      "bracelet": "Leather strap",
       "metal": "Stainless steel",
       "case_size_mm": 34,
       "human_review": {

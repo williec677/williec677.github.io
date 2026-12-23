@@ -311,6 +311,19 @@
     "audemars-piguet": "audemars-piguet.json",
     "epos": "epos.json",
     "timex": "timex.json",
-    "bulova": "bulova.json"
+    "bulova": "bulova.json",
+    "doxa": "doxa.json",
+    "maurice-lacroix": "maurice-lacroix.json",
+    "raymond-weil": "raymond-weil.json",
+    "tutima": "tutima.json",
+    "herbelin": "herbelin.json",
+    "chopard": "chopard.json",
+    "bremont": "bremont.json",
+    "movado": "movado.json",
+    "muhle-glashutte": "muhle-glashutte.json",
+    "laco": "laco.json",
+    "alpina": "alpina.json",
+    "shinola": "shinola.json",
+    "girard-perregaux": "girard-perregaux.json"
   }
 }
