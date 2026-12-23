@@ -243,7 +243,8 @@ test('rendered directory uses the site layout and page-specific eBay tracking', 
     'Built /watches/index.html should stay under 100 KB raw HTML, got ' + Buffer.byteLength(directoryIndex) + ' bytes');
   assert.doesNotMatch(directoryIndex, /id="tier-data"/);
   assert.match(directoryIndex, /<h1>Watch Brands<\/h1>/);
-  assert.match(directoryIndex, /fetch\("\/app\/observations\.json"/);
+  assert.match(directoryIndex, /const source = "\/app\/observations\.json";/);
+  assert.match(directoryIndex, /fetch\(source, \{ credentials: 'omit' \}/);
   const { brands } = JSON.parse(await fs.readFile(join(root, 'watch-search/data/index.json'), 'utf8'));
   const { brandPath } = await import('../../watch-search/lookup.js');
   for (const { name } of brands) {

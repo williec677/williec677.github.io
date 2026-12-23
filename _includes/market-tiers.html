@@ -3,25 +3,69 @@
   <select id="tier-watch"></select>
   <div id="tier-results" aria-live="polite"></div>
   {%- if include.src %}
+  <noscript><p class="product-note">Enable JavaScript to compare verified US retail prices by exact watch variant.</p></noscript>
   <script type="module">
     import {pricePanel} from '/app/prices.mjs';
     const selector = document.querySelector('#tier-watch');
     const results = document.querySelector('#tier-results');
-    try {
-      const response = await fetch({{ include.src | jsonify }}, { credentials: 'omit' });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const rows = await response.json();
-      for (const [id,row] of new Map(rows.map(r=>[r.id,r]))) {
-        selector.add(new Option((row.brand+' · '+row.product_code+' · '+row.dial).replace(/[–—]/g,' '),id));
+    const section = selector.closest('.tier-picker');
+    const source = {{ include.src | jsonify }};
+    let pending = null;
+    let loaded = false;
+    let observer = null;
+    const triggers = ['focus', 'pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'];
+    function stopWatching() {
+      observer?.disconnect();
+      observer = null;
+      for (const type of triggers) {
+        selector.removeEventListener(type, load);
+        section.removeEventListener(type, load);
       }
-      function render() {
-        results.innerHTML = pricePanel({groups:rows.filter(r=>r.id===selector.value)});
-      }
-      selector.addEventListener('change',render);
-      render();
-    } catch {
-      results.textContent = 'Unable to load verified price comparisons right now.';
     }
+    function load() {
+      if (pending) return pending;
+      stopWatching();
+      results.textContent = 'Loading 7,046 official US prices\u2026';
+      pending = (async () => {
+        try {
+          // Single deduplicated request, started only after interaction or scroll.
+          const response = await fetch(source, { credentials: 'omit' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const rows = await response.json();
+          const fragment = document.createDocumentFragment();
+          for (const [id,row] of new Map(rows.map(r=>[r.id,r]))) {
+            fragment.append(new Option((row.brand+' · '+row.product_code+' · '+row.dial).replace(/[–—]/g,' '),id));
+          }
+          selector.append(fragment);
+          function render() {
+            results.innerHTML = pricePanel({groups:rows.filter(r=>r.id===selector.value)});
+          }
+          selector.addEventListener('change',render);
+          render();
+          loaded = true;
+        } catch {
+          pending = null;
+          results.textContent = 'Unable to load verified price comparisons right now.';
+          watch();
+        }
+      })();
+      return pending;
+    }
+    function watch() {
+      if (loaded || pending) return;
+      for (const type of triggers) {
+        selector.addEventListener(type, load, { passive: true });
+        section.addEventListener(type, load, { passive: true });
+      }
+      // Only pickers that start fully below the fold load on scroll; visible pickers wait for interaction.
+      if ('IntersectionObserver' in window && section.getBoundingClientRect().top >= window.innerHeight) {
+        observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) load();
+        });
+        observer.observe(section);
+      }
+    }
+    watch();
   </script>
   {%- else %}
   <script type="application/json" id="tier-data">{{ site.data.market.prices | jsonify | replace: '<', '\u003c' }}</script>

@@ -18,6 +18,10 @@ with sync_playwright() as playwright:
         for path in ('/market-intelligence/', '/watches/', '/watches/rolex/submariner/124060/'):
             page.goto(support.ORIGIN + path)
             cards = page.locator('.tier-card')
+            if page.locator('#tier-watch').count():
+                # The variant list loads lazily on first interaction with the picker.
+                page.locator('#tier-watch').focus()
+                expect(page.locator('#tier-watch option')).to_have_count(7046)
             expect(cards).to_have_count(3)
             if page.locator('#tier-watch').count():
                 page.select_option('#tier-watch', 'rolex-m124060-0001')
