@@ -21,7 +21,7 @@ test('external variant price data loads lazily, not on initial page load', () =>
   const include = read('_includes/market-tiers.html');
   const external = include.split('{%- else %}')[0];
   assert.match(external, /\{%- if include\.src %\}/);
-  // Exactly one fetch call, and it lives inside load(), which only runs from interaction or scroll triggers.
+  // Exactly one fetch call, and it lives inside load(), which only runs from explicit interaction triggers.
   assert.equal((external.match(/fetch\(/g) || []).length, 1);
   const loadBody = external.slice(external.indexOf('function load()'), external.indexOf('function watch()'));
   assert.ok(loadBody.includes("fetch(source, { credentials: 'omit' })"), 'fetch must be inside load()');
@@ -31,10 +31,12 @@ test('external variant price data loads lazily, not on initial page load', () =>
   for (const type of ['focus', 'pointerdown', 'mousedown', 'touchstart', 'click', 'keydown']) {
     assert.ok(external.includes("'" + type + "'"), 'missing interaction trigger ' + type);
   }
-  assert.ok(external.includes('IntersectionObserver'), 'below-the-fold pickers load when scrolled into view');
-  assert.ok(external.includes('getBoundingClientRect().top >= window.innerHeight'), 'visible pickers must not load from scroll observation at startup');
+  assert.ok(!include.includes('IntersectionObserver'), 'scrolling must never trigger the price data request');
+  assert.ok(!/\bscroll\b|onscroll|addEventListener\(\s*['"]scroll/.test(external), 'no scroll based trigger');
   assert.ok(external.includes('if (pending) return pending;'), 'fetch must be deduplicated');
-  assert.ok(external.includes('Loading 7,046 official US prices'));
+  assert.ok(!include.includes('7,046'), 'loading copy must not hardcode a price count');
+  assert.ok(external.includes("'Loading official US prices...'"), 'evergreen loading copy');
+  assert.ok(!/Loading[^'"]*[-\u2013\u2014]/.test(external), 'loading copy must not use dash punctuation');
   assert.ok(external.includes('Unable to load verified price comparisons right now.'));
 });
 

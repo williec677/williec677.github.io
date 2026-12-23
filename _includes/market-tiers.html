@@ -12,11 +12,8 @@
     const source = {{ include.src | jsonify }};
     let pending = null;
     let loaded = false;
-    let observer = null;
     const triggers = ['focus', 'pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'];
     function stopWatching() {
-      observer?.disconnect();
-      observer = null;
       for (const type of triggers) {
         selector.removeEventListener(type, load);
         section.removeEventListener(type, load);
@@ -25,10 +22,10 @@
     function load() {
       if (pending) return pending;
       stopWatching();
-      results.textContent = 'Loading 7,046 official US prices\u2026';
+      results.textContent = 'Loading official US prices...';
       pending = (async () => {
         try {
-          // Single deduplicated request, started only after interaction or scroll.
+          // Single deduplicated request, started only after the visitor interacts with the picker.
           const response = await fetch(source, { credentials: 'omit' });
           if (!response.ok) throw new Error('HTTP ' + response.status);
           const rows = await response.json();
@@ -56,13 +53,6 @@
       for (const type of triggers) {
         selector.addEventListener(type, load, { passive: true });
         section.addEventListener(type, load, { passive: true });
-      }
-      // Only pickers that start fully below the fold load on scroll; visible pickers wait for interaction.
-      if ('IntersectionObserver' in window && section.getBoundingClientRect().top >= window.innerHeight) {
-        observer = new IntersectionObserver(entries => {
-          if (entries.some(entry => entry.isIntersecting)) load();
-        });
-        observer.observe(section);
       }
     }
     watch();
