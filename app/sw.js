@@ -27,7 +27,8 @@ const brandFile = /^[a-z0-9]+(?:-[a-z0-9]+)*-[1-9]\d*\.json$/;
 const photoShardFile = /^[a-z0-9-]+\.json$/;
 const photoPath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
 // Verified watch photos pinned to a commit of the media repository on jsDelivr only.
-const cdnPhoto = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@(?:[0-9a-f]{40}|v\d+(?:\.\d+){0,2})\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
+// Only an immutable 40-character lowercase commit SHA is accepted; mutable @vN tags are not pinned.
+const cdnPhoto = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@[0-9a-f]{40}\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 const publicRequest = path => new Request(new URL(path, self.location.origin), {
   credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer'
 });
@@ -59,7 +60,7 @@ self.addEventListener('message', event => {
 });
 
 let photoWrites = Promise.resolve();
-async function cachedPhoto(path, remote = false) {
+async function cachedPhoto(path, remote = false, event = null) {
   const cache = await caches.open(PHOTOS);
   const cached = await cache.match(path);
   if (cached) return cached;
@@ -69,7 +70,7 @@ async function cachedPhoto(path, remote = false) {
       mode: 'cors', credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer'
     }) : publicRequest(path));
     const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
-    if (response.ok && (type?.startsWith('image/') || type === 'application/octet-stream')) {
+    if (response.ok && response.type !== 'opaque' && (type?.startsWith('image/') || type === 'application/octet-stream')) {
       const copy = response.clone();
       // Serialize writes so concurrent results cannot exceed the cap.
       photoWrites = photoWrites.catch(() => {}).then(async () => {
@@ -83,7 +84,12 @@ async function cachedPhoto(path, remote = false) {
         const keys = await cache.keys();
         for (const oldest of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(oldest);
       });
-      await photoWrites.catch(() => {}); // A storage quota must not prevent displaying the photo.
+      if (remote && event) {
+        // jsDelivr photos are shown immediately; the cache write and 80-photo cap trim finish in the background.
+        event.waitUntil(photoWrites.catch(() => {}));
+      } else {
+        await photoWrites.catch(() => {}); // A storage quota must not prevent displaying the photo.
+      }
     }
     if (response.ok) return response;
   } catch { /* A photo may not have been viewed before going offline. */ }
@@ -115,9 +121,12 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) {
     // Only exact verified jsDelivr watch media URLs are handled; every other cross-origin request is untouched.
-    if (!url.search && !url.hash && url.href.startsWith('https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@') &&
+    // Only visible <img> loads are cached. preparePhotos() CORS fetch() prefetches (destination '') pass straight
+    // through untouched, so thousands of catalogue thumbnails never enter PHOTOS or the photo write queue.
+    if (request.destination === 'image' && !url.search && !url.hash &&
+        url.href.startsWith('https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@') &&
         cdnPhoto.test(url.href)) {
-      event.respondWith(cachedPhoto(url.href, true));
+      event.respondWith(cachedPhoto(url.href, true, event));
     }
     return;
   }
