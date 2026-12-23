@@ -1,0 +1,53 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+  Same URL list as the jekyll-sitemap plugin, plus a real <lastmod> (YYYY-MM-DD) on every URL.
+  lastmod is the newest of the page's own dates (last_modified_at, or its publish date for posts)
+  and the last git commit date of its source file, recorded in _data/sitemap_lastmod.json
+  (regenerate with: node _tools/sitemap-lastmod.mjs <built site dir>).
+  A source file newer than that record (added or edited since) falls back to the record's snapshot date.
+{%- endcomment -%}
+{%- assign lmdata = site.data.sitemap_lastmod -%}
+{%- assign collections = site.collections | where_exp: 'collection', 'collection.output != false' -%}
+{%- for collection in collections -%}
+{%- assign docs = collection.docs | where_exp: 'doc', 'doc.sitemap != false' -%}
+{%- for doc in docs -%}
+{%- assign lm = '' -%}
+{%- if doc.last_modified_at or doc.date -%}{%- assign lm = doc.last_modified_at | default: doc.date | date: '%Y-%m-%d' -%}{%- endif -%}
+{%- assign gd = lmdata.files[doc.path] -%}
+{%- if gd and gd > lm -%}{%- assign lm = gd -%}{%- endif -%}
+{%- unless lm != '' -%}{%- assign lm = lmdata.snapshot -%}{%- endunless -%}
+  <url>
+    <loc>{{ doc.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ lm }}</lastmod>
+  </url>
+{%- endfor -%}
+{%- endfor -%}
+{%- assign pages = site.html_pages | where_exp: 'doc', 'doc.sitemap != false' | where_exp: 'doc', 'doc.url != "/404.html"' -%}
+{%- for p in pages -%}
+{%- assign lm = '' -%}
+{%- if p.last_modified_at -%}{%- assign lm = p.last_modified_at | date: '%Y-%m-%d' -%}{%- endif -%}
+{%- assign gd = lmdata.files[p.path] -%}
+{%- if gd and gd > lm -%}{%- assign lm = gd -%}{%- endif -%}
+{%- unless lm != '' -%}{%- assign lm = lmdata.snapshot -%}{%- endunless -%}
+  <url>
+    <loc>{{ p.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ lm }}</lastmod>
+  </url>
+{%- endfor -%}
+{%- assign static_files = site.static_files | where_exp: 'item', 'item.sitemap != false' | where_exp: 'item', 'item.name != "404.html"' -%}
+{%- for f in static_files -%}
+{%- if f.extname == '.htm' or f.extname == '.html' or f.extname == '.xhtml' or f.extname == '.pdf' -%}
+{%- assign src = f.path | remove_first: '/' -%}
+{%- assign lm = lmdata.files[src] | default: lmdata.snapshot -%}
+  <url>
+    <loc>{{ f.path | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ lm }}</lastmod>
+  </url>
+{%- endif -%}
+{%- endfor -%}
+</urlset>
