@@ -10,6 +10,9 @@
       "model": "Automatic Chronometer Black",
       "reference": "0330.1.6321.100",
       "product_code": "0330.1.6321.100",
+      "dial": "Vertical brush finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -31,6 +34,9 @@
       "model": "Automatic Chronometer Degrade",
       "reference": "0330.1.6324.100",
       "product_code": "0330.1.6324.100",
+      "dial": "Hand-applied Dégradé finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -52,6 +58,9 @@
       "model": "Automatic Chronometer Mamba Green 41mm",
       "reference": "0331.4.6300.710",
       "product_code": "0331.4.6300.710",
+      "dial": "Multi-finished and in-house manufactured dials with BGW9 Super-LumiNova on applied hands and indexes",
+      "bezel": "Zirconium Oxide Ceramic",
+      "metal": "Proprietary Carbon Fiber Composite",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -74,6 +83,9 @@
       "model": "Automatic Chronometer Arctic White 41mm",
       "reference": "0331.4.6311.910",
       "product_code": "0331.4.6311.910",
+      "dial": "Multi-finished and in-house manufactured dials with BGW9 Super-LumiNova on applied hands and indexes",
+      "bezel": "Zirconium Oxide Ceramic",
+      "metal": "Proprietary Carbon Fiber Composite",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -96,6 +108,9 @@
       "model": "Automatic Chronometer Electric Blue 41mm",
       "reference": "0331.4.6339.744",
       "product_code": "0331.4.6339.744",
+      "dial": "Multi-finished and in-house manufactured dials with BGW9 Super-LumiNova on applied hands and indexes",
+      "bezel": "Zirconium Oxide Ceramic",
+      "metal": "Proprietary Carbon Fiber Composite",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -118,6 +133,9 @@
       "model": "Automatic Chronometer Forged Carbon 41mm",
       "reference": "0331.4.6399.910",
       "product_code": "0331.4.6399.910",
+      "dial": "Multi-finished and in-house manufactured dials with BGW9 Super-LumiNova on applied hands and indexes",
+      "bezel": "Zirconium Oxide Ceramic",
+      "metal": "Proprietary Carbon Fiber Composite",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -140,6 +158,9 @@
       "model": "Automatic Chronometer \"Malachite\" 39 mm",
       "reference": "0333.1.6690.101",
       "product_code": "0333.1.6690.101",
+      "dial": "Malachite dial with distinctive, patterned coloration, in various shades and swirls from light green to almost black make every single dial a unique piece, non-identical to any other. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -162,6 +183,9 @@
       "model": "Baguette Diamond Automatic Chronometer Green 39 mm",
       "reference": "0333.1.6901.101",
       "product_code": "0333.1.6901.101",
+      "dial": "Hand-applied indices crafted from genuine baguette diamonds, totaling 0.29 carats. Vertical brush finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -184,6 +208,9 @@
       "model": "Automatic Chronometer \"Space Glacier\" 39 mm",
       "reference": "0333.9.6693.101",
       "product_code": "0333.9.6693.101",
+      "dial": "Muonionalusta meteorite dial, plated with 98% pure silver through electroplating, then coated with six hand-applied layers of translucent blue zapon lacquer.",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -206,6 +233,9 @@
       "model": "Automatic Chronometer \"Arctic White\" 41 mm",
       "reference": "0334.1.6612.100",
       "product_code": "0334.1.6612.100",
+      "dial": "Vertical brush finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -228,6 +258,9 @@
       "model": "Automatic Chronometer \"Dégradé\" 41 mm",
       "reference": "0334.1.6624.100",
       "product_code": "0334.1.6624.100",
+      "dial": "Vertical brush finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -250,6 +283,9 @@
       "model": "Automatic Chronometer \"Blue\" 41 mm",
       "reference": "0334.1.6631.100",
       "product_code": "0334.1.6631.100",
+      "dial": "Vertical brush finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -272,6 +308,9 @@
       "model": "Automatic Chronometer Space Ghost 41 mm",
       "reference": "0334.1.6643.100",
       "product_code": "0334.1.6643.100",
+      "dial": "Muonionalusta meteorite dial featuring a naturally occurring Widmanstätten pattern, formed through the ultra-slow cooling of the asteroid’s core.",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -294,6 +333,9 @@
       "model": "Automatic Chronometer \"Gamaret\" 41 mm",
       "reference": "0334.1.6651.100",
       "product_code": "0334.1.6651.100",
+      "dial": "Vertical brush finish with horizontally cut lines which are CNC machined into the dial base one by one. BGW9 Super-LumiNova on hands and indexes",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -316,6 +358,9 @@
       "model": "Automatic Chronometer Malachite 41 mm",
       "reference": "0334.1.6690.100",
       "product_code": "0334.1.6690.100",
+      "dial": "Genuine malachite dial with naturally formed bands, swirls and variations ranging from vivid green to almost black.",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -338,6 +383,9 @@
       "model": "Automatic Chronometer \"Uhrforum 20th Anniversary Limited Edition\" 41 mm",
       "reference": "0334.9.6601.100",
       "product_code": "0334.9.6601.100",
+      "dial": "Crafted exclusively for the Uhrforum 20th Anniversary Edition, the dial features a hand-applied electric-blue gradient that shifts to a deeper tone toward the outer edge.",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -360,6 +408,10 @@
       "model": "Automatic COSC \"Dark Matter\" 41 mm",
       "reference": "0336.4.6091.410",
       "product_code": "0336.4.6091.410",
+      "dial": "Solid Muonionalusta iron meteorite, finished with a precise dark-nickel treatment to amplify its natural Widmanstätten pattern.",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -382,6 +434,10 @@
       "model": "Automatic COSC \"Dark Matter Redshift\" 41 mm",
       "reference": "0336.4.6208.411",
       "product_code": "0336.4.6208.411",
+      "dial": "Solid Muonionalusta meteorite, precision-cut and etched to reveal its unique Widmanstätten crystalline structure, then finished with a black-gold galvanic coating.",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -404,6 +460,9 @@
       "model": "Automatic COSC \"Arctic White\" 41 mm",
       "reference": "0336.4.6612.410",
       "product_code": "0336.4.6612.410",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -426,6 +485,9 @@
       "model": "Automatic COSC \"Dégradé\" 41 mm",
       "reference": "0336.4.6624.410",
       "product_code": "0336.4.6624.410",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -448,6 +510,10 @@
       "model": "Automatic COSC \"Blue\" 41 mm",
       "reference": "0336.4.6631.410",
       "product_code": "0336.4.6631.410",
+      "dial": "Blue dial with vertical brush finish and CNC-milled horizontal lines, applied indices and hands with brushed surfaces and mirror-polished edges, and deep-filled BGW9 Super-LumiNova®",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -470,6 +536,9 @@
       "model": "Automatic COSC \"Gamaret\" 41 mm",
       "reference": "0336.4.6651.410",
       "product_code": "0336.4.6651.410",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -492,6 +561,10 @@
       "model": "Skeleton COSC \"Stradale\" 41 mm",
       "reference": "0336.9.6011.410",
       "product_code": "0336.9.6011.410",
+      "dial": "Subdial with a vertical brush finish. Gun-metal finished indices with vertical brush and diamond-cut bevels, deep-filled with Super-LumiNova® BGW9 Grade A",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -514,6 +587,10 @@
       "model": "Skeleton COSC \"Stradale Blue\" 41 mm",
       "reference": "0336.9.6023.410",
       "product_code": "0336.9.6023.410",
+      "dial": "Subdial with a vertical brush finish. Gun-metal finished indices with vertical brush and diamond-cut bevels, deep-filled with Super-LumiNova® BGW9 Grade A",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -536,6 +613,10 @@
       "model": "Skeleton COSC \"Stradale Viola\" 41 mm",
       "reference": "0336.9.6027.410",
       "product_code": "0336.9.6027.410",
+      "dial": "Subdial with a vertical brush finish. Gun-metal finished indices with vertical brush and diamond-cut bevels, deep-filled with Super-LumiNova® BGW9 Grade A",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -558,6 +639,10 @@
       "model": "Skeleton COSC \"GT\" 41 mm",
       "reference": "0336.9.6051.410",
       "product_code": "0336.9.6051.410",
+      "dial": "Subdial with a vertical brush finish. Gun-metal finished indices with vertical brush and diamond-cut bevels, deep-filled with Super-LumiNova® BGW9 Grade A",
+      "bezel": "Zirconium Oxide Ceramic (Zr2)",
+      "bracelet": "Ceramica bracelet with patented micro-adjustement system",
+      "metal": "Zirconium Oxide Ceramic (Zr2)",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -580,6 +665,9 @@
       "model": "Automatic COSC Radiant Bronze 39 mm",
       "reference": "0339.1.6681.101",
       "product_code": "0339.1.6681.101",
+      "dial": "Radiant Bronze dial with a vertical brushed finish that shifts between deeper, more subdued tones and brighter reflections as the light changes.",
+      "bezel": "Stainless steel 316L",
+      "metal": "Stainless steel 316L",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -602,6 +690,7 @@
       "model": "Automatic Basalt Grey 40 mm",
       "reference": "0660.1.6525.877",
       "product_code": "0660.1.6525.877",
+      "dial": "Basalt Grey with Super-LumiNova® BGW09 Grade A.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -624,6 +713,7 @@
       "model": "Automatic Deep Blue 40 mm",
       "reference": "0660.1.6532.722",
       "product_code": "0660.1.6532.722",
+      "dial": "Deep Blue with Super-LumiNova® BGW09 Grade A.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -646,6 +736,7 @@
       "model": "Automatic Ice Blue 40 mm",
       "reference": "0660.1.6535.723",
       "product_code": "0660.1.6535.723",
+      "dial": "Ice Blue with blacked-out Super-LumiNova® Grade A.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -668,6 +759,7 @@
       "model": "Automatic Golden Honey 40 mm",
       "reference": "0660.1.6585.822",
       "product_code": "0660.1.6585.822",
+      "dial": "Golden Honey with blacked-out Super-LumiNova® BGW09 Grade A.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -690,6 +782,7 @@
       "model": "Automatic Jet Black 40 mm",
       "reference": "0661.1.6526.877",
       "product_code": "0661.1.6526.877",
+      "dial": "Finely grained Jet Black dial with a sloped chapter ring, recessed Arabic numerals and hour markers individually hand-filled with Super-LumiNova® BGW9 Grade A, plus a triangle flanked by two dots at 12 o’clock and a color-matched date disc.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -712,6 +805,7 @@
       "model": "Automatic Tarmac Grey 40 mm",
       "reference": "0661.1.6546.822",
       "product_code": "0661.1.6546.822",
+      "dial": "Finely grained Tarmac Grey dial with a sloped chapter ring, recessed Arabic numerals and hour markers individually hand-filled with Super-LumiNova® BGW9 Grade A, plus a triangle flanked by two dots at 12 o’clock and a color-matched date disc.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -734,6 +828,7 @@
       "model": "Automatic Desert Sand 40 mm",
       "reference": "0661.1.6556.899",
       "product_code": "0661.1.6556.899",
+      "dial": "Finely grained Desert Sand dial with a sloped chapter ring, recessed Arabic numerals and hour markers individually hand-filled with blacked-out Super-LumiNova® Grade A, plus a triangle flanked by two dots at 12 o’clock and a color-matched date disc.",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -756,6 +851,7 @@
       "model": "Automatic COSC 300M Green 42 mm",
       "reference": "2200.1.6300.970",
       "product_code": "2200.1.6300.970",
+      "dial": "GREEN",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -778,6 +874,7 @@
       "model": "AUTOMATIC COSC 300M BLUE 42 MM",
       "reference": "2200.1.6333.101",
       "product_code": "2200.1.6333.101",
+      "dial": "BLUE",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -800,6 +897,7 @@
       "model": "Radiant Bronze COSC 300M",
       "reference": "2200.1.6381.101",
       "product_code": "2200.1.6381.101",
+      "dial": "BRONZE",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -821,6 +919,7 @@
       "model": "Automatic COSC 300M White 39.5 mm",
       "reference": "2201.1.6312.900",
       "product_code": "2201.1.6312.900",
+      "dial": "Multi-finished & hand-applied Dégradé. BGW9 Super-LumiNova on hands and indexes",
       "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
@@ -843,6 +942,7 @@
       "model": "Automatic COSC 300M Blue 39.5 mm",
       "reference": "2201.1.6333.101",
       "product_code": "2201.1.6333.101",
+      "dial": "Multi-finished & hand-applied Dégradé. BGW9 Super-LumiNova on hands and indexes",
       "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
@@ -865,6 +965,7 @@
       "model": "\"Baby\" Automatic COSC 300M \"Bahama Blue\"",
       "reference": "2201.1.6367.910",
       "product_code": "2201.1.6367.910",
+      "dial": "Lacquered & polished dial with BGW9 Super-LumiNova on hands and indexes",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -886,6 +987,7 @@
       "model": "Automatic COSC 300M Forged Carbon 39.5 mm",
       "reference": "2201.1.6399.101",
       "product_code": "2201.1.6399.101",
+      "dial": "Forged Carbon dial with BGW9 Super-LumiNova on hands and indexes",
       "case_size_mm": 39.5,
       "human_review": {
         "status": "reviewed",
@@ -908,6 +1010,7 @@
       "model": "AUTOMATIC GMT COSC 300M GREEN 42 MM",
       "reference": "2202.1.5300.101",
       "product_code": "2202.1.5300.101",
+      "dial": "GREEN",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -930,6 +1033,7 @@
       "model": "AUTOMATIC GMT COSC 300M WHITE 42 MM",
       "reference": "2202.1.5312.910",
       "product_code": "2202.1.5312.910",
+      "dial": "BLUE",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -952,6 +1056,7 @@
       "model": "AUTOMATIC GMT COSC 300M BLACK/BLUE 42 MM",
       "reference": "2202.1.5323.711",
       "product_code": "2202.1.5323.711",
+      "dial": "BLUE",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -974,6 +1079,7 @@
       "model": "AUTOMATIC GMT COSC 300M BLACK/RED 42 MM",
       "reference": "2202.1.5331.910",
       "product_code": "2202.1.5331.910",
+      "dial": "BLUE",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -996,6 +1102,7 @@
       "model": "AUTOMATIC GMT COSC 300M GREEN/GILT 42 MM",
       "reference": "2202.1.5388.111",
       "product_code": "2202.1.5388.111",
+      "dial": "GREEN ROSE GOLD",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1018,6 +1125,7 @@
       "model": "AUTOMATIC GMT COSC 300M BLACK/GILT 42 MM",
       "reference": "2202.1.5399.711",
       "product_code": "2202.1.5399.711",
+      "dial": "Black Rose Gold",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
