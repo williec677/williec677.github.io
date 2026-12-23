@@ -305,8 +305,8 @@ test('photo files may be local WebP paths or pinned jsDelivr media repository UR
   for (const [file, thumb] of [
     [local, localThumb],
     [cdn + 'v1/rolex/sea-dweller-126600.webp', cdn + 'v1/rolex/sea-dweller-126600-thumb.webp'],
-    [cdn + '3f2a9c1/rolex/sea-dweller.webp', localThumb],
-    [cdn + 'release_2026.12/rolex/sea-dweller.webp', cdn + 'release_2026.12/rolex/sea-dweller-thumb.webp']
+    [cdn + '3f2a9c1d4e5b6a7c8d9e0f1a2b3c4d5e6f7a8b9c/rolex/sea-dweller.webp', localThumb],
+    [cdn + 'v1.0.0/rolex/sea-dweller.webp', cdn + 'v1.0.0/rolex/sea-dweller-thumb.webp']
   ]) assert(validPhotos(withPaths(file, thumb)), file);
   for (const bad of [
     'http://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@v1/rolex/sea-dweller.webp',
@@ -463,5 +463,125 @@ test('the root takedown list blocks shard photos by watch id and by maker name',
     assert.deepEqual(withShardTakedown.takedown, []);
   } finally {
     globalThis.fetch = originalFetch;
+  }
+});
+
+test('jsDelivr media URLs must be pinned to a full commit SHA or a version tag, never a mutable branch ref', async () => {
+  const { validPhotos, validPhotoShard } = await matcher;
+  const base = clone(photos.photos['rolex-sea-dweller-126600']);
+  const withPaths = (file, thumb) => ({ ...clone(photos), photos: { 'rolex-sea-dweller-126600': { ...base, file, thumb } } });
+  const sha = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
+  for (const ref of [sha, 'v1', 'v1.0', 'v1.0.0', 'v12.3.4']) {
+    const file = cdn + ref + '/rolex/sea-dweller.webp', thumb = cdn + ref + '/rolex/sea-dweller-thumb.webp';
+    assert(validPhotos(withPaths(file, thumb)), ref);
+    assert(validPhotoShard(shardOf('rolex', { 'rolex-sea-dweller-126600': { ...base, file, thumb } }), 'rolex'), ref);
+  }
+  for (const ref of ['main', 'master', 'latest', 'wave12', 'HEAD', '3f2a9c1', 'release_2026.12', sha.toUpperCase(),
+    sha + 'a', 'v', 'v1.0.0.0', 'v1.0.0-beta', 'V1']) {
+    for (const bad of [cdn + ref + '/rolex/sea-dweller.webp', cdn + ref + '/rolex/sea-dweller-thumb.webp']) {
+      assert(!validPhotos(withPaths(bad, base.thumb)), bad);
+      assert(!validPhotos(withPaths(base.file, bad)), bad);
+      assert(!validPhotoShard(shardOf('rolex', { 'rolex-sea-dweller-126600': { ...base, file: bad } }), 'rolex'), bad);
+    }
+  }
+});
+
+// Minimal DOM stand-in so watchPhoto and savedPhoto can run under node --test.
+function fakeElement(tag) {
+  const children = [];
+  return {
+    tagName: tag, children: children, childNodes: children, attributes: {}, listeners: {},
+    append(...nodes) { children.push(...nodes); },
+    replaceChildren(...nodes) { children.splice(0, children.length, ...nodes); },
+    addEventListener(name, fn) { this.listeners[name] = fn; },
+    setAttribute(name, value) { this.attributes[name] = String(value); },
+    getAttribute(name) { return name in this.attributes ? this.attributes[name] : (name === 'src' ? this.src ?? null : null); },
+    querySelectorAll(selector) { return children.filter(child => child.tagName === selector); },
+    querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; },
+    isConnected: true
+  };
+}
+const settle = async (done, tries = 200) => {
+  for (let i = 0; i < tries && !done(); i++) await new Promise(resolve => setTimeout(resolve, 10));
+  await new Promise(resolve => setTimeout(resolve, 30));
+};
+const shardCalls = calls => calls.filter(url => url.includes('/watch-search/data/photos/')).map(url => url.split('/').pop()).sort();
+
+test('private Vault views load every declared photo shard uniformly, while public views load only the browsed brand', async () => {
+  const { watchPhoto, savedPhoto } = await matcher;
+  const rolexRecord = records.find(record => record.maker === 'Rolex' &&
+    photoIdentityFieldsForTest.every(field => typeof record[field] === 'string' && record[field].trim()));
+  const shards = {
+    tudor: shardOf('tudor', { 'tudor-one': cdnPhoto(tudorRecord, 'tudor') }),
+    rolex: shardOf('rolex', { 'rolex-shard-one': cdnPhoto(rolexRecord, 'rolex-shard') }),
+    omega: shardOf('omega', {})
+  };
+  // Distinct shard file names keep each scenario independent of the shared shard request cache.
+  // Shard responses are cached by URL, so every scenario uses its own shard file names and every request is visible.
+  let scenario = 0;
+  const manifest = tag => ({ ...clone(photos), shards: Object.fromEntries(['tudor', 'rolex', 'omega'].map(brand =>
+    [brand, brand + '-' + tag + '-' + scenario + '.json'])) });
+  const expectedShards = tag => ['omega', 'rolex', 'tudor'].map(brand => brand + '-' + tag + '-' + scenario + '.json');
+  const originalFetch = globalThis.fetch, originalDocument = globalThis.document, originalCreate = URL.createObjectURL;
+  globalThis.document = { createElement: fakeElement, querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, body: fakeElement('body') };
+  const hadWindow = 'window' in globalThis;
+  if (!hadWindow) globalThis.window = { addEventListener() {} };
+  const originalLocation = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  if (typeof location === 'undefined') Object.defineProperty(globalThis, 'location', { value: new URL('https://mrtictoctalk.com/collector-vault/'), configurable: true });
+  URL.createObjectURL = () => 'blob:test';
+  let calls = [], savedManifest;
+  globalThis.fetch = async url => {
+    url = String(url); calls.push(url);
+    const name = url.split('/').pop();
+    const brand = Object.keys(shards).find(key => name.startsWith(key + '-'));
+    if (brand && url.includes('/watch-search/data/photos/') && name.endsWith('.json')) return { ok: true, json: async () => clone(shards[brand]), blob: async () => null };
+    if (name === 'photos.json') return { ok: true, json: async () => savedManifest };
+    // Serve real repository files so the saved view can load its catalogue context.
+    const local = url.startsWith('file:') ? new URL(url) : null;
+    if (local && existsSync(local) && statSync(local).isFile()) {
+      return { ok: true, json: async () => JSON.parse(readFileSync(local, 'utf8')), blob: async () => null };
+    }
+    return { ok: false, json: async () => { throw new Error('not found'); }, blob: async () => null };
+  };
+  try {
+    // Private view of one saved Tudor watch: every declared shard is requested, in the same fixed order.
+    const privateSets = [];
+    for (const watch of [tudorRecord, rolexRecord, { maker: 'Omega', model: 'Speedmaster' }]) {
+      calls = []; scenario++;
+      watchPhoto(watch, { size: 96, privateView: true, data: manifest('private') });
+      await settle(() => shardCalls(calls).length >= 3);
+      privateSets.push([shardCalls(calls), expectedShards('private')]);
+    }
+    for (const [set, expected] of privateSets) assert.deepEqual(set, expected);
+
+    // Public browse of one Tudor: only the Tudor shard is requested.
+    calls = []; scenario++;
+    watchPhoto(tudorRecord, { size: 96, data: manifest('public') });
+    await settle(() => shardCalls(calls).length >= 1);
+    assert.deepEqual(shardCalls(calls), [expectedShards('public')[2]]);
+    calls = []; scenario++;
+    watchPhoto(rolexRecord, { size: 96, privateView: false, data: manifest('public') });
+    await settle(() => shardCalls(calls).length >= 1);
+    assert.deepEqual(shardCalls(calls), [expectedShards('public')[1]]);
+
+    // The saved Vault detail view (savedPhoto) also loads every declared shard, whatever the saved watch.
+    // loadPhotos caches one root manifest, so both saved views share it. The first saved view requests every declared
+    // shard, and the next saved view of a different brand adds no brand-specific shard request.
+    calls = []; scenario++;
+    savedManifest = manifest('saved');
+    const allSaved = expectedShards('saved');
+    savedPhoto(tudorRecord, 96);
+    await settle(() => shardCalls(calls).length >= 3);
+    assert.deepEqual(shardCalls(calls), allSaved);
+    calls = [];
+    savedPhoto({ maker: 'Omega', model: 'Speedmaster' }, 96);
+    await settle(() => false, 20);
+    assert.deepEqual(shardCalls(calls), [], 'a later saved view adds no shard request chosen by its brand');
+  } finally {
+    globalThis.fetch = originalFetch;
+    URL.createObjectURL = originalCreate;
+    if (originalDocument === undefined) delete globalThis.document; else globalThis.document = originalDocument;
+    if (!originalLocation) delete globalThis.location;
+    if (!hadWindow) delete globalThis.window;
   }
 });

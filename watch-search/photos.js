@@ -2,7 +2,8 @@ import { display, normalize, referenceKey, slug, stylesOf } from './lookup.js';
 
 const imagePath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
 // Official brand photos may also be served from the dedicated media repository, pinned to one commit or tag on jsDelivr.
-const cdnPath = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@[a-z0-9._-]+\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
+// Only immutable refs are accepted: a full 40 character commit SHA or a version tag such as v1 or v1.0.0.
+const cdnPath = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@(?:[0-9a-f]{40}|v\d+(?:\.\d+){0,2})\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 const imageUrl = path => typeof path === 'string' && !path.includes('..') && (imagePath.test(path) || cdnPath.test(path));
 const photoId = /^[a-z0-9-]+$/;
 const brandSlug = /^[a-z0-9-]+$/;
@@ -109,6 +110,19 @@ export async function loadBrandPhotos(brandOrMaker, { data } = {}) {
     loaded.add(brand);
   }
   return data;
+}
+
+// Loads every declared shard in a fixed alphabetical order, whatever watch is shown. Private Vault views use this so
+// a visitor's saved watches never decide which brand shards are requested. A shard that fails leaves the rest usable.
+export async function loadAllPhotoShards(data) {
+  data ??= await loadPhotos();
+  if (!object(data?.shards) || !validPhotos(data)) return data;
+  await Promise.all(Object.keys(data.shards).sort().map(brand => loadBrandPhotos(brand, { data }).catch(() => {})));
+  return data;
+}
+
+function anyShardPending(data) {
+  return object(data?.shards) && Object.keys(data.shards).some(brand => !mergedShards.get(data)?.has(brand));
 }
 
 function shardPending(data, brandOrMaker) {
@@ -318,6 +332,13 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
   };
   const show = (photos, lookups) => {
     render(photos, lookups);
+    // Private views load every declared shard uniformly, so saved watches never decide which shard is requested.
+    if (privateView) {
+      if (photos && anyShardPending(photos)) loadAllPhotoShards(photos).then(merged => {
+        render(merged, lookups);
+      }).catch(() => {});
+      return;
+    }
     // A sharded brand loads its own photo list on demand, then the figure is painted again.
     const maker = watch.maker ?? watch.brand ?? (lookups?.records ? exactRecord(watch, lookups)?.maker : undefined);
     if (!photos || !shardPending(photos, maker)) return;
@@ -337,8 +358,8 @@ export function savedPhoto(watch, size, caption = false) {
   loadPhotoContext().then(async context => {
     if (!frame.isConnected) return;
     const data = await loadPhotos();
-    const maker = watch.maker ?? watch.brand ?? exactRecord(watch, context)?.maker;
-    if (shardPending(data, maker)) await loadBrandPhotos(maker, { data }).catch(() => {});
+    // Every declared shard loads, so the saved watch's brand never decides the requests.
+    await loadAllPhotoShards(data).catch(() => {});
     if (!frame.isConnected) return;
     frame.replaceChildren(...watchPhoto(watch, { size, caption, privateView: true, context, data }).childNodes);
   }).catch(() => {});
