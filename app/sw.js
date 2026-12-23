@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 25;
+const VERSION = 26;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -26,6 +26,8 @@ const STATIC = [
 const brandFile = /^[a-z0-9]+(?:-[a-z0-9]+)*-[1-9]\d*\.json$/;
 const photoShardFile = /^[a-z0-9-]+\.json$/;
 const photoPath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
+// Verified watch photos pinned to a commit of the media repository on jsDelivr only.
+const cdnPhoto = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@(?:[0-9a-f]{40}|v\d+(?:\.\d+){0,2})\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 const publicRequest = path => new Request(new URL(path, self.location.origin), {
   credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer'
 });
@@ -57,12 +59,15 @@ self.addEventListener('message', event => {
 });
 
 let photoWrites = Promise.resolve();
-async function cachedPhoto(path) {
+async function cachedPhoto(path, remote = false) {
   const cache = await caches.open(PHOTOS);
   const cached = await cache.match(path);
   if (cached) return cached;
   try {
-    const response = await fetch(publicRequest(path));
+    // Cross-origin media is fetched in CORS mode so the status and bytes can be checked before caching.
+    const response = await fetch(remote ? new Request(path, {
+      mode: 'cors', credentials: 'omit', cache: 'reload', referrerPolicy: 'no-referrer'
+    }) : publicRequest(path));
     const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
     if (response.ok && (type?.startsWith('image/') || type === 'application/octet-stream')) {
       const copy = response.clone();
@@ -107,7 +112,15 @@ async function cachedPhotoShard(path) {
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) {
+    // Only exact verified jsDelivr watch media URLs are handled; every other cross-origin request is untouched.
+    if (!url.search && !url.hash && url.href.startsWith('https://cdn.jsdelivr.net/gh/williec677/mrtictoctalk-watch-media@') &&
+        cdnPhoto.test(url.href)) {
+      event.respondWith(cachedPhoto(url.href, true));
+    }
+    return;
+  }
   const path = url.pathname;
   const home = request.mode === 'navigate' && (path === '/app' || path === '/app/' || path === '/app/index.html');
   if (request.mode === 'navigate' && !home || url.search && !home) return;
