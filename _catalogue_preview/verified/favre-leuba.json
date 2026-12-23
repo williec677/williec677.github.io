@@ -586,6 +586,9 @@
       "reference": "00.20212.112.01.101",
       "product_code": "00.20212.112.01.101",
       "metal": "Steel",
+      "dial": "Black",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -609,6 +612,9 @@
       "reference": "00.20212.112.02.102",
       "product_code": "00.20212.112.02.102",
       "metal": "Steel",
+      "dial": "Blue",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -632,6 +638,9 @@
       "reference": "00.20212.112.03.101",
       "product_code": "00.20212.112.03.101",
       "metal": "Steel",
+      "dial": "Green",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -655,6 +664,9 @@
       "reference": "00.20212.112.05.105",
       "product_code": "00.20212.112.05.105",
       "metal": "Steel",
+      "dial": "Brown",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -678,6 +690,9 @@
       "reference": "00.20307.100.06.200",
       "product_code": "00.20307.100.06.200",
       "metal": "Steel",
+      "dial": "Gray",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Butterfly Clasp)",
       "case_size_mm": 39,
       "human_review": {
         "status": "reviewed",
@@ -701,6 +716,9 @@
       "reference": "00.20308.101.02.200",
       "product_code": "00.20308.101.02.200",
       "metal": "Steel",
+      "dial": "Blue",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Butterfly Clasp)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -724,6 +742,9 @@
       "reference": "00.20308.101.02.302",
       "product_code": "00.20308.101.02.302",
       "metal": "Steel",
+      "dial": "Blue",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -747,6 +768,9 @@
       "reference": "00.20308.101.03.200",
       "product_code": "00.20308.101.03.200",
       "metal": "Steel",
+      "dial": "Green",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Butterfly Clasp)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -770,6 +794,9 @@
       "reference": "00.20308.101.03.303",
       "product_code": "00.20308.101.03.303",
       "metal": "Steel",
+      "dial": "Green",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -793,6 +820,9 @@
       "reference": "00.20308.101.06.200",
       "product_code": "00.20308.101.06.200",
       "metal": "Steel",
+      "dial": "Gray",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Butterfly Clasp)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -816,6 +846,9 @@
       "reference": "00.20308.101.06.301",
       "product_code": "00.20308.101.06.301",
       "metal": "Steel",
+      "dial": "Gray",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -839,6 +872,9 @@
       "reference": "00.20308.101.51.200",
       "product_code": "00.20308.101.51.200",
       "metal": "Steel",
+      "dial": "Malachite",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Butterfly Clasp)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -862,6 +898,9 @@
       "reference": "00.20308.101.51.303",
       "product_code": "00.20308.101.51.303",
       "metal": "Steel",
+      "dial": "Malachite",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -885,6 +924,9 @@
       "reference": "00.20308.101.52.200",
       "product_code": "00.20308.101.52.200",
       "metal": "Steel",
+      "dial": "Meteorite",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Butterfly Clasp)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -908,6 +950,9 @@
       "reference": "00.20308.101.52.301",
       "product_code": "00.20308.101.52.301",
       "metal": "Steel",
+      "dial": "Meteorite",
+      "bezel": "Unidirectional Rotating Bezel",
+      "bracelet": "Steel (Pin Buckle)",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
