@@ -281,7 +281,7 @@ test('Built Vault has one public canonical, matching structured data and one sit
 
 test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 24;/);
+  assert.match(source, /const VERSION = 25;/);
   const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
   const cache = new Map();
   const handlers = new Map();
@@ -314,4 +314,42 @@ test('Vault worker v23 caches validated photo shard JSON on fetch for offline us
   const offlineRes = await get(goodPath);
   assert.equal(offlineRes.status, 200);
   assert.equal(await offlineRes.text(), shard);
+});
+
+test('Vault share meta tags use the app title, description, canonical and on site image with no dash punctuation', () => {
+  const decode = text => text.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const source = read('app/index.html');
+  const url = 'https://mrtictoctalk.com/app/';
+  const description = /^description: (.+)$/m.exec(source)[1].trim();
+  const image = 'https://mrtictoctalk.com/assets/img/og-default.png';
+  // The source keeps Liquid for the description, canonical URL and image; the Jekyll build renders them.
+  const built = process.env.SITE_DIR ? fs.readFileSync(path.join(process.env.SITE_DIR, 'app/index.html'), 'utf8')
+    : source.replaceAll('{{ page.description | escape }}', description.replaceAll("'", '&#39;'))
+      .replaceAll('{{ page.url | absolute_url }}', url)
+      .replaceAll("{{ '/assets/img/og-default.png' | absolute_url }}", image);
+  const title = "Collector's Vault | MrTicTocTalk";
+  const alt = "MrTicTocTalk Collector's Vault watch collection app";
+  const expected = {
+    'og:type': 'website', 'og:site_name': 'MrTicTocTalk Journal', 'og:title': title, 'og:description': description,
+    'og:url': url, 'og:image': image, 'og:image:alt': alt, 'twitter:card': 'summary_large_image',
+    'twitter:title': title, 'twitter:description': description, 'twitter:image': image
+  };
+  // Without a build, the source must still carry the Liquid tags that produce the canonical URL and image.
+  if (!process.env.SITE_DIR) {
+    assert.ok(source.includes('content="{{ page.url | absolute_url }}"'));
+    assert.equal(source.split("content=\"{{ '/assets/img/og-default.png' | absolute_url }}\"").length, 3);
+  }
+  for (const html of [built]) {
+    const found = {};
+    for (const [, key, value] of html.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">/g)) {
+      assert.ok(!(key in found), 'duplicate ' + key);
+      found[key] = decode(value);
+    }
+    for (const [key, value] of Object.entries(expected)) assert.equal(found[key], value, key);
+    for (const key of ['og:url', 'og:image', 'twitter:image']) assert.ok(found[key].startsWith('https://mrtictoctalk.com/'), key);
+    for (const [key, value] of Object.entries(found)) {
+      assert.doesNotMatch(value, /[\u2013\u2014\u2012\u2015]| - |--/, key + ' has dash punctuation');
+    }
+  }
+  assert.ok(fs.existsSync(path.join(root, 'assets/img/og-default.png')), 'share image exists in the repo');
 });
