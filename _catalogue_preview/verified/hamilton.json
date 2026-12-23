@@ -4336,6 +4336,7 @@
       "dial": "Green",
       "metal": "Stainless steel",
       "case_size_mm": 40,
+      "bracelet": "Silver Nato",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -5515,6 +5516,7 @@
       "dial": "Black",
       "metal": "Titanium",
       "case_size_mm": 42,
+      "bracelet": "Brown Nato",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
@@ -6787,6 +6789,7 @@
       "dial": "Red",
       "metal": "Stainless steel",
       "case_size_mm": 38,
+      "bracelet": "Red Nato",
       "human_review": {
         "status": "reviewed",
         "verdict": "PASS",
