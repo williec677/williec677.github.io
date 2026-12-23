@@ -307,6 +307,10 @@
     "formex": "formex.json",
     "oris": "oris.json",
     "citizen": "citizen.json",
-    "patek-philippe": "patek-philippe.json"
+    "patek-philippe": "patek-philippe.json",
+    "audemars-piguet": "audemars-piguet.json",
+    "epos": "epos.json",
+    "timex": "timex.json",
+    "bulova": "bulova.json"
   }
 }
