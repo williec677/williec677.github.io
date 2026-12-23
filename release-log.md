@@ -2074,3 +2074,14 @@ Window checked: ~2026-12-22 12:20 PM ET through ~2026-12-22 6:20 PM ET. Publishe
 | 2026-12-23 | Follow ups added: Nivada Grenchen Antarctic Chronograph official USD retail price & preorder launch date; Rolex data breach total affected count, attacker details, and any US/AD disclosures (plus existing open follow ups from Dec 21-22) | log | Open |
 
 Window checked: ~2026-12-22 6:20 PM ET through ~2026-12-23 8:20 AM ET. Published: nivada-grenchen-antarctic-chronograph-rolex-korea-germany-data-breach-news (8:30 AM ET).
+
+## Check run 2026-12-23 ~12:15 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-23 | CHECK RUN: ~12:15 PM ET. Window ~2026-12-23 8:20 AM ET through ~2026-12-23 12:15 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search), Revolution, Time+Tide, SJX, aBlogtoWatch, G-Central, Deployant, Quill & Pad, r/Watches (web search), X (searchPostsAll + searchNews), DKSH official press release, SWI swissinfo.ch, ER-API Dec 23 rates (CHF 0.864931/USD). | RSS, web search, X, DKSH, SWI swissinfo.ch | 1 post published: 2026-12-23-dksh-sells-maurice-lacroix-to-saat-and-saat-chf-17-million-news |
+| 2026-12-23 | DKSH Sells Maurice Lacroix to Saat&Saat: DKSH signed an agreement to sell 100% of Maurice Lacroix (including its Saignelégier, Canton of Jura manufacturing site) to Istanbul based watch distributor and retailer Saat&Saat (SAAT ve SAAT Sanayi ve Ticaret A.Ş.) for CHF 17 million (about $19.65 million USD at Dec 23 ER-API 0.864931 CHF/USD; SWI swissinfo.ch cited $19.62M), subject to customary closing adjustments; 2025 net sales approx. CHF 33 million (about $38.15M USD conversion); closing expected around end of Q1 2027. | DKSH press release (Dec 23), SJX Watches (Dec 23), SWI swissinfo.ch (Dec 23), WatchPro (Dec 23) | Covered (standalone): 2026-12-23-dksh-sells-maurice-lacroix-to-saat-and-saat-chf-17-million-news |
+| 2026-12-23 | Deployant Hublot Big Bang Winter Ceramic Sapphire (already covered Dec 16); aBlogtoWatch Airain Type 20 70 Ans (already covered Dec 17); Passion Horlogere Bell & Ross BR-05 Moonphase (already covered Nov 25); Hodinkee Business of Watches Podcast (EveryWatch co founder) & Year in Review #17 Tudor meetup; Monochrome Tanguy Huret & Pierre Billon portrait; Time+Tide top microbrand watches of 2026; WatchPro Rob Corder column on Rolex cyber attack (Dec 21, no new confirmed facts beyond Dec 23 AM Korea/Germany update) | RSS, web search, X | Skipped: already covered / podcasts / portraits / year end recaps / no new confirmed facts |
+| 2026-12-23 | Follow ups added: DKSH / Maurice Lacroix / Saat&Saat deal closing (expected end of Q1 2027) and any leadership/new CEO announcement after Stéphane Waser's departure; plus open follow ups from Dec 21 to Dec 23 AM | log | Open |
+
+Window checked: ~2026-12-23 8:20 AM ET through ~2026-12-23 12:15 PM ET. Published: dksh-sells-maurice-lacroix-to-saat-and-saat-chf-17-million-news (12:15 PM ET).
