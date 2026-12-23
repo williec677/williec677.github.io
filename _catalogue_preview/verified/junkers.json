@@ -11,6 +11,8 @@
       "reference": "100090101010",
       "product_code": "100090101010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -34,6 +36,8 @@
       "reference": "100090101011",
       "product_code": "100090101011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -57,6 +61,8 @@
       "reference": "100090101020",
       "product_code": "100090101020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -80,6 +86,8 @@
       "reference": "100090101021",
       "product_code": "100090101021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -103,6 +111,8 @@
       "reference": "100090101030",
       "product_code": "100090101030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -126,6 +136,8 @@
       "reference": "100090101031",
       "product_code": "100090101031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -149,6 +161,8 @@
       "reference": "100090101070",
       "product_code": "100090101070",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -172,6 +186,8 @@
       "reference": "100090101071",
       "product_code": "100090101071",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -195,6 +211,8 @@
       "reference": "100090201062",
       "product_code": "100090201062",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "NATO Grün",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -218,6 +236,8 @@
       "reference": "100090203030",
       "product_code": "100090203030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -241,6 +261,8 @@
       "reference": "100090203031",
       "product_code": "100090203031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -264,6 +286,8 @@
       "reference": "100090303020",
       "product_code": "100090303020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -287,6 +311,8 @@
       "reference": "100090303021",
       "product_code": "100090303021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -310,6 +336,8 @@
       "reference": "100090601010",
       "product_code": "100090601010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -333,6 +361,8 @@
       "reference": "100090601011",
       "product_code": "100090601011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -356,6 +386,8 @@
       "reference": "100090601020",
       "product_code": "100090601020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -379,6 +411,8 @@
       "reference": "100090601021",
       "product_code": "100090601021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -402,6 +436,8 @@
       "reference": "100090601030",
       "product_code": "100090601030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -425,6 +461,8 @@
       "reference": "100090601031",
       "product_code": "100090601031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -448,6 +486,8 @@
       "reference": "100090601050",
       "product_code": "100090601050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Braun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -471,6 +511,8 @@
       "reference": "100090601051",
       "product_code": "100090601051",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -494,6 +536,8 @@
       "reference": "100090701010",
       "product_code": "100090701010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -517,6 +561,8 @@
       "reference": "100090701011",
       "product_code": "100090701011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -540,6 +586,8 @@
       "reference": "100090701030",
       "product_code": "100090701030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -563,6 +611,8 @@
       "reference": "100090701031",
       "product_code": "100090701031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -586,6 +636,8 @@
       "reference": "100091001020",
       "product_code": "100091001020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -609,6 +661,8 @@
       "reference": "100091001021",
       "product_code": "100091001021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -632,6 +686,8 @@
       "reference": "100091001050",
       "product_code": "100091001050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -655,6 +711,8 @@
       "reference": "100091001051",
       "product_code": "100091001051",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -678,6 +736,8 @@
       "reference": "100091001060",
       "product_code": "100091001060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -701,6 +761,8 @@
       "reference": "100091001061",
       "product_code": "100091001061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -724,6 +786,8 @@
       "reference": "100091001120",
       "product_code": "100091001120",
       "metal": "Edelstahl",
+      "dial": "Petrol",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -747,6 +811,8 @@
       "reference": "100091001121",
       "product_code": "100091001121",
       "metal": "Edelstahl",
+      "dial": "Petrol",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -770,6 +836,8 @@
       "reference": "100091101020",
       "product_code": "100091101020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -793,6 +861,8 @@
       "reference": "100091101021",
       "product_code": "100091101021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -816,6 +886,8 @@
       "reference": "100091101030",
       "product_code": "100091101030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -839,6 +911,8 @@
       "reference": "100091101031",
       "product_code": "100091101031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -862,6 +936,8 @@
       "reference": "100091101050",
       "product_code": "100091101050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -885,6 +961,8 @@
       "reference": "100091101051",
       "product_code": "100091101051",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -908,6 +986,8 @@
       "reference": "100091101053",
       "product_code": "100091101053",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Braun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -931,6 +1011,8 @@
       "reference": "100091101060",
       "product_code": "100091101060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Braun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -954,6 +1036,8 @@
       "reference": "100091101061",
       "product_code": "100091101061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -977,6 +1061,8 @@
       "reference": "100091101120",
       "product_code": "100091101120",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1000,6 +1086,8 @@
       "reference": "100091101121",
       "product_code": "100091101121",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1023,6 +1111,8 @@
       "reference": "100091201020",
       "product_code": "100091201020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1046,6 +1136,8 @@
       "reference": "100091201050",
       "product_code": "100091201050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1069,6 +1161,8 @@
       "reference": "100091201120",
       "product_code": "100091201120",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1092,6 +1186,8 @@
       "reference": "100091301020",
       "product_code": "100091301020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1115,6 +1211,8 @@
       "reference": "100091301021",
       "product_code": "100091301021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1138,6 +1236,8 @@
       "reference": "100091301030",
       "product_code": "100091301030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1161,6 +1261,8 @@
       "reference": "100091301031",
       "product_code": "100091301031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1184,6 +1286,8 @@
       "reference": "100091301050",
       "product_code": "100091301050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1207,6 +1311,8 @@
       "reference": "100091301051",
       "product_code": "100091301051",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1230,6 +1336,8 @@
       "reference": "100091301120",
       "product_code": "100091301120",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1253,6 +1361,8 @@
       "reference": "100091301121",
       "product_code": "100091301121",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1276,6 +1386,8 @@
       "reference": "100091302020",
       "product_code": "100091302020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1299,6 +1411,8 @@
       "reference": "100091302021",
       "product_code": "100091302021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1322,6 +1436,8 @@
       "reference": "100091302030",
       "product_code": "100091302030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1345,6 +1461,8 @@
       "reference": "100091302031",
       "product_code": "100091302031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1368,6 +1486,8 @@
       "reference": "100091302050",
       "product_code": "100091302050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1391,6 +1511,8 @@
       "reference": "100091302051",
       "product_code": "100091302051",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1414,6 +1536,8 @@
       "reference": "100091302120",
       "product_code": "100091302120",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1437,6 +1561,8 @@
       "reference": "100091302121",
       "product_code": "100091302121",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1460,6 +1586,8 @@
       "reference": "100091303090",
       "product_code": "100091303090",
       "metal": "Edelstahl",
+      "dial": "Rot",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1483,6 +1611,8 @@
       "reference": "100091303091",
       "product_code": "100091303091",
       "metal": "Edelstahl",
+      "dial": "Rot",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1506,6 +1636,8 @@
       "reference": "100091402030",
       "product_code": "100091402030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1529,6 +1661,8 @@
       "reference": "100091402031",
       "product_code": "100091402031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1552,6 +1686,8 @@
       "reference": "100091403020",
       "product_code": "100091403020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1575,6 +1711,8 @@
       "reference": "100091403021",
       "product_code": "100091403021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1598,6 +1736,8 @@
       "reference": "100091403120",
       "product_code": "100091403120",
       "metal": "Edelstahl",
+      "dial": "Petrol",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1621,6 +1761,8 @@
       "reference": "100091403121",
       "product_code": "100091403121",
       "metal": "Edelstahl",
+      "dial": "Petrol",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1644,6 +1786,8 @@
       "reference": "100091601010",
       "product_code": "100091601010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1667,6 +1811,8 @@
       "reference": "100091601011",
       "product_code": "100091601011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1690,6 +1836,8 @@
       "reference": "100091601020",
       "product_code": "100091601020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1713,6 +1861,8 @@
       "reference": "100091601021",
       "product_code": "100091601021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1736,6 +1886,8 @@
       "reference": "100091901010",
       "product_code": "100091901010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1759,6 +1911,8 @@
       "reference": "100091901011",
       "product_code": "100091901011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1782,6 +1936,8 @@
       "reference": "100091901020",
       "product_code": "100091901020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1805,6 +1961,8 @@
       "reference": "100091901021",
       "product_code": "100091901021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1828,6 +1986,8 @@
       "reference": "100091901040",
       "product_code": "100091901040",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1851,6 +2011,8 @@
       "reference": "100091901041",
       "product_code": "100091901041",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1874,6 +2036,8 @@
       "reference": "100092001010",
       "product_code": "100092001010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1897,6 +2061,8 @@
       "reference": "100092001011",
       "product_code": "100092001011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1920,6 +2086,8 @@
       "reference": "100092001012",
       "product_code": "100092001012",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "NATO Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1943,6 +2111,8 @@
       "reference": "100092001020",
       "product_code": "100092001020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1966,6 +2136,8 @@
       "reference": "100092001021",
       "product_code": "100092001021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1989,6 +2161,8 @@
       "reference": "100092001022",
       "product_code": "100092001022",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "NATO Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2012,6 +2186,8 @@
       "reference": "100092001030",
       "product_code": "100092001030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2035,6 +2211,8 @@
       "reference": "100092001031",
       "product_code": "100092001031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2058,6 +2236,8 @@
       "reference": "100092001032",
       "product_code": "100092001032",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "NATO Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2081,6 +2261,8 @@
       "reference": "100092002010",
       "product_code": "100092002010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2104,6 +2286,8 @@
       "reference": "100092002011",
       "product_code": "100092002011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2127,6 +2311,8 @@
       "reference": "100092002012",
       "product_code": "100092002012",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "NATO Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2150,6 +2336,8 @@
       "reference": "100092002020",
       "product_code": "100092002020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2173,6 +2361,8 @@
       "reference": "100092002021",
       "product_code": "100092002021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2196,6 +2386,8 @@
       "reference": "100092002022",
       "product_code": "100092002022",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "NATO Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2219,6 +2411,8 @@
       "reference": "100092101010",
       "product_code": "100092101010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2242,6 +2436,8 @@
       "reference": "100092101011",
       "product_code": "100092101011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2265,6 +2461,8 @@
       "reference": "100092101020",
       "product_code": "100092101020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2288,6 +2486,8 @@
       "reference": "100092101021",
       "product_code": "100092101021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2311,6 +2511,8 @@
       "reference": "100092101041",
       "product_code": "100092101041",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2334,6 +2536,8 @@
       "reference": "100092201020",
       "product_code": "100092201020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2357,6 +2561,8 @@
       "reference": "100092201021",
       "product_code": "100092201021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2380,6 +2586,8 @@
       "reference": "100092301030",
       "product_code": "100092301030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2403,6 +2611,8 @@
       "reference": "100092301031",
       "product_code": "100092301031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2426,6 +2636,8 @@
       "reference": "100092301060",
       "product_code": "100092301060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2449,6 +2661,8 @@
       "reference": "100092301061",
       "product_code": "100092301061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2472,6 +2686,8 @@
       "reference": "100092302010",
       "product_code": "100092302010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2494,6 +2710,8 @@
       "model": "Flieger D-2000",
       "reference": "100092302030",
       "product_code": "100092302030",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2517,6 +2735,8 @@
       "reference": "100092402020",
       "product_code": "100092402020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2540,6 +2760,8 @@
       "reference": "100092501010",
       "product_code": "100092501010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2563,6 +2785,8 @@
       "reference": "100092501011",
       "product_code": "100092501011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Roségold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2586,6 +2810,8 @@
       "reference": "100092501070",
       "product_code": "100092501070",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2609,6 +2835,8 @@
       "reference": "100092501071",
       "product_code": "100092501071",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Roségold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2632,6 +2860,8 @@
       "reference": "100092501100",
       "product_code": "100092501100",
       "metal": "Edelstahl",
+      "dial": "Rot",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2655,6 +2885,8 @@
       "reference": "100092501101",
       "product_code": "100092501101",
       "metal": "Edelstahl",
+      "dial": "Rot",
+      "bracelet": "Edelstahl Roségold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2678,6 +2910,8 @@
       "reference": "100092701140",
       "product_code": "100092701140",
       "metal": "Edelstahl",
+      "dial": "Bronze",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2701,6 +2935,8 @@
       "reference": "100092801060",
       "product_code": "100092801060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2724,6 +2960,8 @@
       "reference": "100092901020",
       "product_code": "100092901020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2747,6 +2985,8 @@
       "reference": "100092901021",
       "product_code": "100092901021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2770,6 +3010,8 @@
       "reference": "100093001010",
       "product_code": "100093001010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2793,6 +3035,8 @@
       "reference": "100093001011",
       "product_code": "100093001011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2816,6 +3060,8 @@
       "reference": "100093001030",
       "product_code": "100093001030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2839,6 +3085,8 @@
       "reference": "100093001031",
       "product_code": "100093001031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2862,6 +3110,8 @@
       "reference": "100093101010",
       "product_code": "100093101010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Blau",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2885,6 +3135,8 @@
       "reference": "100093101011",
       "product_code": "100093101011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2908,6 +3160,8 @@
       "reference": "100093201020",
       "product_code": "100093201020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2931,6 +3185,8 @@
       "reference": "100093201021",
       "product_code": "100093201021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2954,6 +3210,8 @@
       "reference": "100093201030",
       "product_code": "100093201030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -2977,6 +3235,8 @@
       "reference": "100093201031",
       "product_code": "100093201031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3000,6 +3260,8 @@
       "reference": "100093202020",
       "product_code": "100093202020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3023,6 +3285,8 @@
       "reference": "100093202021",
       "product_code": "100093202021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3046,6 +3310,8 @@
       "reference": "100093203030",
       "product_code": "100093203030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3069,6 +3335,8 @@
       "reference": "100093203120",
       "product_code": "100093203120",
       "metal": "Edelstahl",
+      "dial": "Petrol",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3092,6 +3360,8 @@
       "reference": "100093301010",
       "product_code": "100093301010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3115,6 +3385,8 @@
       "reference": "100093301011",
       "product_code": "100093301011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3138,6 +3410,8 @@
       "reference": "100093301030",
       "product_code": "100093301030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3161,6 +3435,8 @@
       "reference": "100093301031",
       "product_code": "100093301031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3183,6 +3459,8 @@
       "model": "Dessau Streamline 40",
       "reference": "100095002020",
       "product_code": "100095002020",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3206,6 +3484,8 @@
       "reference": "100095002021",
       "product_code": "100095002021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3229,6 +3509,8 @@
       "reference": "100095002030",
       "product_code": "100095002030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Grau",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3252,6 +3534,8 @@
       "reference": "100095002031",
       "product_code": "100095002031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -3275,6 +3559,8 @@
       "reference": "100095101010",
       "product_code": "100095101010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Blau",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3298,6 +3584,8 @@
       "reference": "100095101011",
       "product_code": "100095101011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3321,6 +3609,8 @@
       "reference": "100095101020",
       "product_code": "100095101020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3344,6 +3634,8 @@
       "reference": "100095101021",
       "product_code": "100095101021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3367,6 +3659,8 @@
       "reference": "100095101030",
       "product_code": "100095101030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3390,6 +3684,8 @@
       "reference": "100095101031",
       "product_code": "100095101031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3413,6 +3709,8 @@
       "reference": "100095102010",
       "product_code": "100095102010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Blau",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3436,6 +3734,8 @@
       "reference": "100095102011",
       "product_code": "100095102011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3459,6 +3759,8 @@
       "reference": "100095102170",
       "product_code": "100095102170",
       "metal": "Edelstahl",
+      "dial": "Grau",
+      "bracelet": "Leder Grau",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3482,6 +3784,8 @@
       "reference": "100095102171",
       "product_code": "100095102171",
       "metal": "Edelstahl",
+      "dial": "Grau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3505,6 +3809,8 @@
       "reference": "100095102210",
       "product_code": "100095102210",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Blau",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3528,6 +3834,8 @@
       "reference": "100095102211",
       "product_code": "100095102211",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3551,6 +3859,8 @@
       "reference": "100095103040",
       "product_code": "100095103040",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Leder Rosa",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3574,6 +3884,8 @@
       "reference": "100095103041",
       "product_code": "100095103041",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3597,6 +3909,8 @@
       "reference": "100095103160",
       "product_code": "100095103160",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Grün",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3620,6 +3934,8 @@
       "reference": "100095103161",
       "product_code": "100095103161",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -3643,6 +3959,8 @@
       "reference": "100095201010",
       "product_code": "100095201010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3665,6 +3983,8 @@
       "model": "Baumuster Automatik",
       "reference": "100095201020",
       "product_code": "100095201020",
+      "dial": "Schwarz",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3688,6 +4008,8 @@
       "reference": "100095201030",
       "product_code": "100095201030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3711,6 +4033,8 @@
       "reference": "100095201060",
       "product_code": "100095201060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3734,6 +4058,8 @@
       "reference": "100095301030",
       "product_code": "100095301030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3757,6 +4083,8 @@
       "reference": "100095304030",
       "product_code": "100095304030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3780,6 +4108,8 @@
       "reference": "100095401020",
       "product_code": "100095401020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3803,6 +4133,8 @@
       "reference": "100095501030",
       "product_code": "100095501030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3826,6 +4158,8 @@
       "reference": "100095601020",
       "product_code": "100095601020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3849,6 +4183,8 @@
       "reference": "100095701150",
       "product_code": "100095701150",
       "metal": "Edelstahl",
+      "dial": "Gun",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3872,6 +4208,8 @@
       "reference": "100095801010",
       "product_code": "100095801010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3895,6 +4233,8 @@
       "reference": "100095801011",
       "product_code": "100095801011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3918,6 +4258,8 @@
       "reference": "100095801020",
       "product_code": "100095801020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3941,6 +4283,8 @@
       "reference": "100095801021",
       "product_code": "100095801021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3964,6 +4308,8 @@
       "reference": "100095801030",
       "product_code": "100095801030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -3987,6 +4333,8 @@
       "reference": "100095801031",
       "product_code": "100095801031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4010,6 +4358,8 @@
       "reference": "100095801060",
       "product_code": "100095801060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4033,6 +4383,8 @@
       "reference": "100095801061",
       "product_code": "100095801061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4056,6 +4408,8 @@
       "reference": "100095802011",
       "product_code": "100095802011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4079,6 +4433,8 @@
       "reference": "100095802012",
       "product_code": "100095802012",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "NATO Blau",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4102,6 +4458,8 @@
       "reference": "100095803130",
       "product_code": "100095803130",
       "metal": "Edelstahl",
+      "dial": "Leuchtfarbe",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4125,6 +4483,8 @@
       "reference": "100095803131",
       "product_code": "100095803131",
       "metal": "Edelstahl",
+      "dial": "Leuchtfarbe",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4148,6 +4508,8 @@
       "reference": "100095804010",
       "product_code": "100095804010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Blau",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4171,6 +4533,8 @@
       "reference": "100095804020",
       "product_code": "100095804020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4194,6 +4558,8 @@
       "reference": "100095804030",
       "product_code": "100095804030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4217,6 +4583,8 @@
       "reference": "100095804080",
       "product_code": "100095804080",
       "metal": "Edelstahl",
+      "dial": "Anthrazit",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4240,6 +4608,8 @@
       "reference": "100095890020",
       "product_code": "100095890020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4263,6 +4633,8 @@
       "reference": "100095901010",
       "product_code": "100095901010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4286,6 +4658,8 @@
       "reference": "100095901030",
       "product_code": "100095901030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4309,6 +4683,8 @@
       "reference": "100096001020",
       "product_code": "100096001020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4331,6 +4707,8 @@
       "model": "Dessau Streamline 34",
       "reference": "100096101031",
       "product_code": "100096101031",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4354,6 +4732,8 @@
       "reference": "100096102090",
       "product_code": "100096102090",
       "metal": "Edelstahl",
+      "dial": "Rosa",
+      "bracelet": "Leder Rosa",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4377,6 +4757,8 @@
       "reference": "100096102091",
       "product_code": "100096102091",
       "metal": "Edelstahl",
+      "dial": "Rosa",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4399,6 +4781,8 @@
       "model": "Junkers Annelise 34",
       "reference": "100096102110",
       "product_code": "100096102110",
+      "dial": "Beige",
+      "bracelet": "Leder Beige",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4422,6 +4806,8 @@
       "reference": "100096102111",
       "product_code": "100096102111",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4445,6 +4831,8 @@
       "reference": "100096102160",
       "product_code": "100096102160",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Grün",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4468,6 +4856,8 @@
       "reference": "100096102161",
       "product_code": "100096102161",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4491,6 +4881,8 @@
       "reference": "100096103040",
       "product_code": "100096103040",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4514,6 +4906,8 @@
       "reference": "100096103041",
       "product_code": "100096103041",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4537,6 +4931,8 @@
       "reference": "100096201031",
       "product_code": "100096201031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Roségold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4560,6 +4956,8 @@
       "reference": "100096203090",
       "product_code": "100096203090",
       "metal": "Edelstahl",
+      "dial": "Rosa",
+      "bracelet": "Leder Rosa",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4583,6 +4981,8 @@
       "reference": "100096203091",
       "product_code": "100096203091",
       "metal": "Edelstahl",
+      "dial": "Rosa",
+      "bracelet": "Edelstahl Roségold",
       "case_size_mm": 34,
       "human_review": {
         "status": "reviewed",
@@ -4606,6 +5006,8 @@
       "reference": "100096302150",
       "product_code": "100096302150",
       "metal": "Edelstahl",
+      "dial": "Gun",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4629,6 +5031,8 @@
       "reference": "100096302151",
       "product_code": "100096302151",
       "metal": "Edelstahl",
+      "dial": "Gun",
+      "bracelet": "Edelstahl",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4652,6 +5056,8 @@
       "reference": "100096401010",
       "product_code": "100096401010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4675,6 +5081,8 @@
       "reference": "100096401011",
       "product_code": "100096401011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4698,6 +5106,8 @@
       "reference": "100096401030",
       "product_code": "100096401030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4721,6 +5131,8 @@
       "reference": "100096401031",
       "product_code": "100096401031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4744,6 +5156,8 @@
       "reference": "100096401060",
       "product_code": "100096401060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4767,6 +5181,8 @@
       "reference": "100096401061",
       "product_code": "100096401061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4790,6 +5206,8 @@
       "reference": "100096501020",
       "product_code": "100096501020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4813,6 +5231,8 @@
       "reference": "100096501021",
       "product_code": "100096501021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4836,6 +5256,8 @@
       "reference": "100096601010",
       "product_code": "100096601010",
       "metal": "Bronze",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4859,6 +5281,8 @@
       "reference": "100096601020",
       "product_code": "100096601020",
       "metal": "Bronze",
+      "dial": "Schwarz",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4882,6 +5306,8 @@
       "reference": "100096602020",
       "product_code": "100096602020",
       "metal": "Bronze",
+      "dial": "Schwarz",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -4905,6 +5331,8 @@
       "reference": "100096801010",
       "product_code": "100096801010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Hellbraun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -4928,6 +5356,8 @@
       "reference": "100096801011",
       "product_code": "100096801011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -4951,6 +5381,8 @@
       "reference": "100096801020",
       "product_code": "100096801020",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -4974,6 +5406,8 @@
       "reference": "100096801021",
       "product_code": "100096801021",
       "metal": "Edelstahl",
+      "dial": "Schwarz",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -4997,6 +5431,8 @@
       "reference": "100096801040",
       "product_code": "100096801040",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5020,6 +5456,8 @@
       "reference": "100096801041",
       "product_code": "100096801041",
       "metal": "Edelstahl",
+      "dial": "Weiß",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5043,6 +5481,8 @@
       "reference": "100096801050",
       "product_code": "100096801050",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5066,6 +5506,8 @@
       "reference": "100096801051",
       "product_code": "100096801051",
       "metal": "Edelstahl",
+      "dial": "Beige",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5089,6 +5531,8 @@
       "reference": "100096801060",
       "product_code": "100096801060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Braun",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5112,6 +5556,8 @@
       "reference": "100096801061",
       "product_code": "100096801061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -5135,6 +5581,8 @@
       "reference": "100097001010",
       "product_code": "100097001010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5158,6 +5606,8 @@
       "reference": "100097001011",
       "product_code": "100097001011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5181,6 +5631,8 @@
       "reference": "100097001030",
       "product_code": "100097001030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5204,6 +5656,8 @@
       "reference": "100097001031",
       "product_code": "100097001031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5227,6 +5681,8 @@
       "reference": "100097001080",
       "product_code": "100097001080",
       "metal": "Edelstahl",
+      "dial": "Anthrazit",
+      "bracelet": "Leder Grau",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5250,6 +5706,8 @@
       "reference": "100097001081",
       "product_code": "100097001081",
       "metal": "Edelstahl",
+      "dial": "Anthrazit",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5273,6 +5731,8 @@
       "reference": "100097002030",
       "product_code": "100097002030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Grau",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5296,6 +5756,8 @@
       "reference": "100097002031",
       "product_code": "100097002031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5319,6 +5781,8 @@
       "reference": "100097002080",
       "product_code": "100097002080",
       "metal": "Edelstahl",
+      "dial": "Anthrazit",
+      "bracelet": "Leder Grau",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5342,6 +5806,8 @@
       "reference": "100097002081",
       "product_code": "100097002081",
       "metal": "Edelstahl",
+      "dial": "Grau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5365,6 +5831,8 @@
       "reference": "100097002180",
       "product_code": "100097002180",
       "metal": "Edelstahl",
+      "dial": "Orange",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5388,6 +5856,8 @@
       "reference": "100097002181",
       "product_code": "100097002181",
       "metal": "Edelstahl",
+      "dial": "Orange",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5411,6 +5881,8 @@
       "reference": "100097062331",
       "product_code": "100097062331",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Bicolor",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5434,6 +5906,8 @@
       "reference": "100097082231",
       "product_code": "100097082231",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Bicolor",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5457,6 +5931,8 @@
       "reference": "100097092090",
       "product_code": "100097092090",
       "metal": "Edelstahl",
+      "dial": "Rosa",
+      "bracelet": "Leder Rosa",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5480,6 +5956,8 @@
       "reference": "100097092091",
       "product_code": "100097092091",
       "metal": "Edelstahl",
+      "dial": "Rosa",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5503,6 +5981,8 @@
       "reference": "100097092160",
       "product_code": "100097092160",
       "metal": "Edelstahl",
+      "dial": "Türkis",
+      "bracelet": "Leder Türkis",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5526,6 +6006,8 @@
       "reference": "100097092161",
       "product_code": "100097092161",
       "metal": "Edelstahl",
+      "dial": "Türkis",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5549,6 +6031,8 @@
       "reference": "100097101010",
       "product_code": "100097101010",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5572,6 +6056,8 @@
       "reference": "100097101011",
       "product_code": "100097101011",
       "metal": "Edelstahl",
+      "dial": "Blau",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5595,6 +6081,8 @@
       "reference": "100097101030",
       "product_code": "100097101030",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5618,6 +6106,8 @@
       "reference": "100097101031",
       "product_code": "100097101031",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5641,6 +6131,8 @@
       "reference": "100097101060",
       "product_code": "100097101060",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Leder Braun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5664,6 +6156,8 @@
       "reference": "100097101061",
       "product_code": "100097101061",
       "metal": "Edelstahl",
+      "dial": "Grün",
+      "bracelet": "Edelstahl Silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -5687,6 +6181,8 @@
       "reference": "100097282230",
       "product_code": "100097282230",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Leder Schwarz",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -5710,6 +6206,8 @@
       "reference": "100097282231",
       "product_code": "100097282231",
       "metal": "Edelstahl",
+      "dial": "Silber",
+      "bracelet": "Edelstahl Gold",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",

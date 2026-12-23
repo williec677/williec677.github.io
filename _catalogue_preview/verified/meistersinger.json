@@ -10,6 +10,7 @@
       "model": "Perigraph - White",
       "reference": "AM1001G",
       "product_code": "AM1001G",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -32,6 +33,7 @@
       "model": "Perigraph - Black with petrol",
       "reference": "AM1002P",
       "product_code": "AM1002P",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -54,6 +56,7 @@
       "model": "Perigraph - Black with bordeaux",
       "reference": "AM1002R",
       "product_code": "AM1002R",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -76,6 +79,8 @@
       "model": "Perigraph - Ivory",
       "reference": "AM1003",
       "product_code": "AM1003",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -98,6 +103,8 @@
       "model": "Perigraph - Sunburst Blue",
       "reference": "AM1008",
       "product_code": "AM1008",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -120,6 +127,8 @@
       "model": "N°01 - White",
       "reference": "AM3301G",
       "product_code": "AM3301G",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -142,6 +151,8 @@
       "model": "№01 - Ivory",
       "reference": "AM3303",
       "product_code": "AM3303",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -164,6 +175,8 @@
       "model": "№01 - Sunburst Blue",
       "reference": "AM3308",
       "product_code": "AM3308",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -186,6 +199,7 @@
       "model": "№03 - White",
       "reference": "AM901G",
       "product_code": "AM901G",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -208,6 +222,8 @@
       "model": "№03 - Ivory",
       "reference": "AM903",
       "product_code": "AM903",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -230,6 +246,8 @@
       "model": "№03 - Sunburst Blue",
       "reference": "AM908",
       "product_code": "AM908",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -252,6 +270,8 @@
       "model": "Archao, Black",
       "reference": "AR902",
       "product_code": "AR902",
+      "metal": "Stainless steel",
+      "bracelet": "Kräftiges Sattellederband, Schwarz",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -274,6 +294,8 @@
       "model": "Archao DLC, Black",
       "reference": "AR902BL",
       "product_code": "AR902BL",
+      "metal": "Edelstahl mit DLC-Beschichtung",
+      "bracelet": "Kräftiges Sattellederband, Schwarz",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -296,6 +318,8 @@
       "model": "Archao, Blue",
       "reference": "AR908",
       "product_code": "AR908",
+      "metal": "Stainless steel",
+      "bracelet": "Kräftiges Sattellederband, Honig",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -318,6 +342,7 @@
       "model": "Archao DLC, Blue",
       "reference": "AR908BL",
       "product_code": "AR908BL",
+      "metal": "Edelstahl mit DLC-Beschichtung",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -340,6 +365,8 @@
       "model": "Archao DLC, Red",
       "reference": "AR911",
       "product_code": "AR911",
+      "metal": "Edelstahl mit DLC-Beschichtung",
+      "bracelet": "Kräftiges Sattellederband, Mahagoni",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -362,6 +389,8 @@
       "model": "Archao DLC, Red",
       "reference": "AR911BL",
       "product_code": "AR911BL",
+      "metal": "Edelstahl mit DLC-Beschichtung",
+      "bracelet": "Kräftiges Sattellederband, Mahagoni",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -384,6 +413,7 @@
       "model": "Astroscope - Black/Blue",
       "reference": "AS902B",
       "product_code": "AS902B",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -406,6 +436,7 @@
       "model": "Astroscope - Black/Old Radium",
       "reference": "AS902OR",
       "product_code": "AS902OR",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -428,6 +459,7 @@
       "model": "Bell Hora - Black with gold",
       "reference": "BHO902G",
       "product_code": "BHO902G",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -450,6 +482,7 @@
       "model": "Bell Hora - Sunburst Blue",
       "reference": "BHO908",
       "product_code": "BHO908",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -472,6 +505,7 @@
       "model": "Bell Hora - Natural Ivory",
       "reference": "BHO913",
       "product_code": "BHO913",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -494,6 +528,7 @@
       "model": "Bell Hora Medium blue/Gold",
       "reference": "BHO918G",
       "product_code": "BHO918G",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -516,6 +551,7 @@
       "model": "Perigraph - 38mm - White",
       "reference": "BM1101G",
       "product_code": "BM1101G",
+      "metal": "Stainless steel",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -538,6 +574,8 @@
       "model": "Perigraph - 38mm - Ivory",
       "reference": "BM1103",
       "product_code": "BM1103",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -560,6 +598,8 @@
       "model": "Perigraph - 38mm - Sunburst Blue",
       "reference": "BM1108",
       "product_code": "BM1108",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -582,6 +622,8 @@
       "model": "№03 38mm - White",
       "reference": "BM9901G",
       "product_code": "BM9901G",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -604,6 +646,8 @@
       "model": "№03 38mm - Ivory",
       "reference": "BM9903",
       "product_code": "BM9903",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -626,6 +670,8 @@
       "model": "№03 38mm - Sunburst Blue",
       "reference": "BM9908",
       "product_code": "BM9908",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -648,6 +694,7 @@
       "model": "№03 - 40mm - Black",
       "reference": "DM902C",
       "product_code": "DM902C",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -670,6 +717,7 @@
       "model": "№03 - 40mm - Ivory",
       "reference": "DM903C",
       "product_code": "DM903C",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -692,6 +740,7 @@
       "model": "Benjamin Franklin Edition",
       "reference": "ED-BF4H",
       "product_code": "ED-BF4H",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -736,6 +785,7 @@
       "model": "City Edition",
       "reference": "ED-C26",
       "product_code": "ED-C26",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -758,6 +808,7 @@
       "model": "Edition Planet Earth",
       "reference": "ED-EARTH",
       "product_code": "ED-EARTH",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -780,6 +831,7 @@
       "model": "Edition Golden Sixties",
       "reference": "ED-GOLDENSIXTIES",
       "product_code": "ED-GOLDENSIXTIES",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -802,6 +854,7 @@
       "model": "Edition Kaenos",
       "reference": "ED-KS905BL",
       "product_code": "ED-KS905BL",
+      "metal": "Edelstahl mit DLC-Beschichtung",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -824,6 +877,7 @@
       "model": "MeisterSinger X Alain Silberstein Edition Kaenos Grand Date",
       "reference": "ED-KSGD-AS2025",
       "product_code": "ED-KSGD-AS2025",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -846,6 +900,7 @@
       "model": "MeisterSinger X Alain Silberstein Edition Kaenos Open Date",
       "reference": "ED-KSOD-AS2025",
       "product_code": "ED-KSOD-AS2025",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -868,6 +923,7 @@
       "model": "Edition Kaenos Open Date",
       "reference": "ED-KSOD905BL",
       "product_code": "ED-KSOD905BL",
+      "metal": "Edelstahl mit DLC-Beschichtung",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -912,6 +968,7 @@
       "model": "Edition Napoléon",
       "reference": "ED-NAPOLEON",
       "product_code": "ED-NAPOLEON",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -956,6 +1013,7 @@
       "model": "Edition Johann Strauss Neo",
       "reference": "ED-NES-STRAUSS",
       "product_code": "ED-NES-STRAUSS",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1022,6 +1080,7 @@
       "model": "NL Edition",
       "reference": "ED-NL26",
       "product_code": "ED-NL26",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1044,6 +1103,7 @@
       "model": "Edition Ponte 25 de Abril",
       "reference": "ED-P25DA",
       "product_code": "ED-P25DA",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1066,6 +1126,7 @@
       "model": "Edition Passage",
       "reference": "ED-PASSAGE",
       "product_code": "ED-PASSAGE",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1088,6 +1149,7 @@
       "model": "Edition Pangaea",
       "reference": "ED-PDS911G",
       "product_code": "ED-PDS911G",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1110,6 +1172,7 @@
       "model": "Edition Pangaea with gold bezel",
       "reference": "ED-PDS911GLG",
       "product_code": "ED-PDS911GLG",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1132,6 +1195,7 @@
       "model": "Edition 24H",
       "reference": "ED-PM99-24H",
       "product_code": "ED-PM99-24H",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1154,6 +1218,7 @@
       "model": "Edition 24H",
       "reference": "ED-PM9903-24H",
       "product_code": "ED-PM9903-24H",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1198,6 +1263,7 @@
       "model": "Edition Panthero Jumping Hour Guillochage - Silver",
       "reference": "ED-PTJHG901",
       "product_code": "ED-PTJHG901",
+      "metal": "Stainless steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1220,6 +1286,7 @@
       "model": "Edition Panthero Jumping Hour Guillochage - Blue",
       "reference": "ED-PTJHG914",
       "product_code": "ED-PTJHG914",
+      "metal": "Stainless steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -1242,6 +1309,7 @@
       "model": "Edition Route 66",
       "reference": "ED-ROUTE66",
       "product_code": "ED-ROUTE66",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1286,6 +1354,7 @@
       "model": "Edition Unomat",
       "reference": "ED-UN902BLUBL",
       "product_code": "ED-UN902BLUBL",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -1308,6 +1377,7 @@
       "model": "Edition Unitas 1Z",
       "reference": "ED-Unitas-01E",
       "product_code": "ED-Unitas-01E",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1330,6 +1400,7 @@
       "model": "Edition Unitas 1Z Light Blue",
       "reference": "ED-Unitas-08E",
       "product_code": "ED-Unitas-08E",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1352,6 +1423,8 @@
       "model": "Kaenos - Black",
       "reference": "KS902",
       "product_code": "KS902",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1374,6 +1447,8 @@
       "model": "Kaenos - Sunburst Ice Blue",
       "reference": "KS914",
       "product_code": "KS914",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1396,6 +1471,8 @@
       "model": "Kaenos - Sunburst Grey",
       "reference": "KS927",
       "product_code": "KS927",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1418,6 +1495,8 @@
       "model": "Kaenos - Sunburst Petrol",
       "reference": "KS939",
       "product_code": "KS939",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1440,6 +1519,8 @@
       "model": "Kaenos Open Date - Black",
       "reference": "KSOD902",
       "product_code": "KSOD902",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1462,6 +1543,8 @@
       "model": "Kaenos Open Date - Sunburst Ice Blue",
       "reference": "KSOD914",
       "product_code": "KSOD914",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1484,6 +1567,8 @@
       "model": "Kaenos Open Date - Sunburst Grey",
       "reference": "KSOD927",
       "product_code": "KSOD927",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1506,6 +1591,8 @@
       "model": "Kaenos Open Date - Sunburst Petrol",
       "reference": "KSOD939",
       "product_code": "KSOD939",
+      "metal": "Stainless steel",
+      "bracelet": "Integriertes Metallband",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1528,6 +1615,8 @@
       "model": "Lunascope - Sunburst Blue",
       "reference": "LS908",
       "product_code": "LS908",
+      "metal": "Stainless steel",
+      "bracelet": "Shell Cordovan leather, dark brown",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1550,6 +1639,8 @@
       "model": "Lunascope - Sunburst Blue/Gold",
       "reference": "LS908G",
       "product_code": "LS908G",
+      "metal": "Stainless steel",
+      "bracelet": "Shell Cordovan leather, dark brown",
       "case_size_mm": 41,
       "human_review": {
         "status": "reviewed",
@@ -1572,6 +1663,7 @@
       "model": "Metris - Blue",
       "reference": "ME908",
       "product_code": "ME908",
+      "metal": "Stainless steel",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1594,6 +1686,7 @@
       "model": "Neo Plus - Black/Azureblue",
       "reference": "NE402T",
       "product_code": "NE402T",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1616,6 +1709,7 @@
       "model": "Neo Plus - Sunburst Blue",
       "reference": "NE408",
       "product_code": "NE408",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1638,6 +1732,7 @@
       "model": "Neo Plus - Sunburst Green Dégradé",
       "reference": "NE419D",
       "product_code": "NE419D",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1660,6 +1755,7 @@
       "model": "Neo - Ivory",
       "reference": "NE903N",
       "product_code": "NE903N",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1682,6 +1778,7 @@
       "model": "Neo - Sunburst Blue",
       "reference": "NE908N",
       "product_code": "NE908N",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1704,6 +1801,7 @@
       "model": "Neo - Azure blue",
       "reference": "NE914",
       "product_code": "NE914",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1726,6 +1824,7 @@
       "model": "Neo - Sunburst Green Dégradé",
       "reference": "NE919D",
       "product_code": "NE919D",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1748,6 +1847,7 @@
       "model": "Neo - White with sapphire glas",
       "reference": "NES901G",
       "product_code": "NES901G",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1770,6 +1870,8 @@
       "model": "Neo - Ivory with sapphire glas",
       "reference": "NES903",
       "product_code": "NES903",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1792,6 +1894,8 @@
       "model": "Neo - Sunburst blue with sapphire glas",
       "reference": "NES908",
       "product_code": "NES908",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -1814,6 +1918,8 @@
       "model": "Pangaea Day Date 365 - White",
       "reference": "PDD365901",
       "product_code": "PDD365901",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1836,6 +1942,8 @@
       "model": "Pangaea Day Date 365 - Grey",
       "reference": "PDD365927",
       "product_code": "PDD365927",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1858,6 +1966,7 @@
       "model": "Pangaea Day Date - Black with petrol",
       "reference": "PDD902P",
       "product_code": "PDD902P",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1880,6 +1989,7 @@
       "model": "Pangaea Day Date - Black with Bordeaux",
       "reference": "PDD902R",
       "product_code": "PDD902R",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1902,6 +2012,8 @@
       "model": "Pangaea Day Date - Ivory",
       "reference": "PDD903",
       "product_code": "PDD903",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1924,6 +2036,8 @@
       "model": "Pangaea Day Date - Sunburst Blue",
       "reference": "PDD908",
       "product_code": "PDD908",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1946,6 +2060,8 @@
       "model": "Pangaea Day Date - Steel blue with gold",
       "reference": "PDD917G",
       "product_code": "PDD917G",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, brown with white stitching",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1968,6 +2084,8 @@
       "model": "Pangaea - Silver",
       "reference": "PDS901B",
       "product_code": "PDS901B",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, brown",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -1990,6 +2108,8 @@
       "model": "Pangaea - Steel blue",
       "reference": "PDS917G",
       "product_code": "PDS917G",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, cognac",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2012,6 +2132,8 @@
       "model": "Pangaea - Steel blue",
       "reference": "PDS917GLG",
       "product_code": "PDS917GLG",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, cognac",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2034,6 +2156,7 @@
       "model": "Pangaea - White",
       "reference": "PM9901G",
       "product_code": "PM9901G",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2056,6 +2179,7 @@
       "model": "Pangaea - Ivory",
       "reference": "PM9903",
       "product_code": "PM9903",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2078,6 +2202,7 @@
       "model": "Pangaea - Sunburst Blue",
       "reference": "PM9908",
       "product_code": "PM9908",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2100,6 +2225,8 @@
       "model": "Pangaea - Aventurine",
       "reference": "PMN9908AV",
       "product_code": "PMN9908AV",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, brown",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2122,6 +2249,8 @@
       "model": "Pangaea - Aventurine with gold bezel",
       "reference": "PMN9908AV-1",
       "product_code": "PMN9908AV-1",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, brown",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2144,6 +2273,8 @@
       "model": "Primatic 365 - Sunburst bordeaux with gold",
       "reference": "PR365911G",
       "product_code": "PR365911G",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
@@ -2166,6 +2297,8 @@
       "model": "Primatic 365 - Sunburst steel blue with gold",
       "reference": "PR365917G",
       "product_code": "PR365917G",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
@@ -2188,6 +2321,8 @@
       "model": "Primatic - Black",
       "reference": "PR902",
       "product_code": "PR902",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
@@ -2210,6 +2345,8 @@
       "model": "Primatic - Ivory",
       "reference": "PR903",
       "product_code": "PR903",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
@@ -2232,6 +2369,8 @@
       "model": "Primatic - Medium blue",
       "reference": "PR918",
       "product_code": "PR918",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
@@ -2254,6 +2393,8 @@
       "model": "Primatic - Petrol",
       "reference": "PR919",
       "product_code": "PR919",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 41.5,
       "human_review": {
         "status": "reviewed",
@@ -2276,6 +2417,7 @@
       "model": "Panthero Jumping Hour - White",
       "reference": "PTJH901",
       "product_code": "PTJH901",
+      "metal": "Stainless steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -2298,6 +2440,8 @@
       "model": "Panthero Jumping Hour - Black",
       "reference": "PTJH902",
       "product_code": "PTJH902",
+      "metal": "Stainless steel",
+      "bracelet": "Rindsleder mit Krokoprägung, Schwarz glänzend",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -2320,6 +2464,8 @@
       "model": "Panthero Jumping Hour - Sunburst Blue",
       "reference": "PTJH917",
       "product_code": "PTJH917",
+      "metal": "Stainless steel",
+      "bracelet": "Milanese, classic",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -2342,6 +2488,7 @@
       "model": "Panthero Jumping Hour - Sunburst Golden Yellow",
       "reference": "PTJH935",
       "product_code": "PTJH935",
+      "metal": "Stainless steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -2364,6 +2511,7 @@
       "model": "Perigraph - Medium blue/yellow",
       "reference": "S-AM1018",
       "product_code": "S-AM1018",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2386,6 +2534,7 @@
       "model": "Special №03 43mm",
       "reference": "S-AM902B",
       "product_code": "S-AM902B",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2408,6 +2557,7 @@
       "model": "Astroscope - Black/Yellow",
       "reference": "S-AS902Y",
       "product_code": "S-AS902Y",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2430,6 +2580,7 @@
       "model": "Perigraph - 38mm - Medium blue/yellow",
       "reference": "S-BM1118",
       "product_code": "S-BM1118",
+      "metal": "Stainless steel",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2452,6 +2603,8 @@
       "model": "Perigraph - 38mm - Turquoise Blue",
       "reference": "S-BM1128",
       "product_code": "S-BM1128",
+      "metal": "Stainless steel",
+      "bracelet": "Kalbslederband mit Krokoprägung, mahagoni",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2474,6 +2627,8 @@
       "model": "Special №03 38mm",
       "reference": "S-BM9902B",
       "product_code": "S-BM9902B",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2496,6 +2651,8 @@
       "model": "№03 38mm - Turquoise Blue",
       "reference": "S-BM9928",
       "product_code": "S-BM9928",
+      "metal": "Stainless steel",
+      "bracelet": "Kalbslederband mit Krokoprägung, mahagoni",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2518,6 +2675,8 @@
       "model": "Neo Special - Light Red",
       "reference": "S-NES921S",
       "product_code": "S-NES921S",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2540,6 +2699,8 @@
       "model": "Neo Special - Light Blue",
       "reference": "S-NES924S",
       "product_code": "S-NES924S",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2562,6 +2723,8 @@
       "model": "Neo Special - Light Green",
       "reference": "S-NES929S",
       "product_code": "S-NES929S",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2584,6 +2747,8 @@
       "model": "Neo Special - Light Yellow",
       "reference": "S-NES935S",
       "product_code": "S-NES935S",
+      "metal": "Stainless steel",
+      "bracelet": "Finely meshed milanese bracelet",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2606,6 +2771,7 @@
       "model": "Pangaea Day Date - Black/Yellow",
       "reference": "S-PDD9Z25",
       "product_code": "S-PDD9Z25",
+      "metal": "Stainless steel",
       "case_size_mm": 40,
       "human_review": {
         "status": "reviewed",
@@ -2628,6 +2794,7 @@
       "model": "Singularis - Sunburst Blue",
       "reference": "SIN908",
       "product_code": "SIN908",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2650,6 +2817,7 @@
       "model": "Souscription Panthero Jumping Hour Guilloché",
       "reference": "SOUS-PTJHG927B",
       "product_code": "SOUS-PTJHG927B",
+      "metal": "Stainless steel",
       "case_size_mm": 40.5,
       "human_review": {
         "status": "reviewed",
@@ -2672,6 +2840,8 @@
       "model": "Stratoscope",
       "reference": "ST982",
       "product_code": "ST982",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2694,6 +2864,8 @@
       "model": "Stratoscope – Gold",
       "reference": "ST982G",
       "product_code": "ST982G",
+      "metal": "Stainless steel",
+      "bracelet": "Metal link bracelet",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2716,6 +2888,7 @@
       "model": "Unomat - Black/Old Radium",
       "reference": "UN902",
       "product_code": "UN902",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2738,6 +2911,8 @@
       "model": "Unomat - Black with Arctic Blue",
       "reference": "UN902BLU",
       "product_code": "UN902BLU",
+      "metal": "Stainless steel",
+      "bracelet": "Textile strap, black",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2760,6 +2935,7 @@
       "model": "Unomat - Black with Orange",
       "reference": "UN902OLU",
       "product_code": "UN902OLU",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2782,6 +2958,7 @@
       "model": "Unomat - Sunburst steel blue",
       "reference": "UN917",
       "product_code": "UN917",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2804,6 +2981,7 @@
       "model": "Unomat - Sunburst medium blue",
       "reference": "UN918",
       "product_code": "UN918",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2826,6 +3004,7 @@
       "model": "Unomat - Sunburst medium green",
       "reference": "UN919",
       "product_code": "UN919",
+      "metal": "Stainless steel",
       "case_size_mm": 43,
       "human_review": {
         "status": "reviewed",
@@ -2848,6 +3027,7 @@
       "model": "Vintago - Opaline Silver",
       "reference": "VT901",
       "product_code": "VT901",
+      "metal": "Stainless steel",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2870,6 +3050,7 @@
       "model": "Vintago - Ivory",
       "reference": "VT903",
       "product_code": "VT903",
+      "metal": "Stainless steel",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2892,6 +3073,7 @@
       "model": "Vintago - Blue",
       "reference": "VT908",
       "product_code": "VT908",
+      "metal": "Stainless steel",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -2914,6 +3096,7 @@
       "model": "Yaara - White with Gold",
       "reference": "YA901G",
       "product_code": "YA901G",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2936,6 +3119,7 @@
       "model": "Yaara - Anthracite with Gold",
       "reference": "YA907G",
       "product_code": "YA907G",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2958,6 +3142,7 @@
       "model": "Yaara - Iceblue with Gold",
       "reference": "YA914G",
       "product_code": "YA914G",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -2980,6 +3165,7 @@
       "model": "Yaara - Iceblue with Silver",
       "reference": "YA914S",
       "product_code": "YA914S",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -3002,6 +3188,7 @@
       "model": "Yaara - Salmon with Silver",
       "reference": "YA916S",
       "product_code": "YA916S",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -3024,6 +3211,7 @@
       "model": "Yaara - Mint with Silver",
       "reference": "YA929S",
       "product_code": "YA929S",
+      "metal": "Stainless steel",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -3046,6 +3234,8 @@
       "model": "Yaara - Silver-white with diamonds",
       "reference": "YAQ901AD",
       "product_code": "YAQ901AD",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, cognac",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -3068,6 +3258,8 @@
       "model": "Yaara - Silver-white with gold and diamonds",
       "reference": "YAQ901GD",
       "product_code": "YAQ901GD",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, cognac",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -3090,6 +3282,8 @@
       "model": "Yaara - Sunburst Blue with Gold",
       "reference": "YAQ917G",
       "product_code": "YAQ917G",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, cognac",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",
@@ -3112,6 +3306,8 @@
       "model": "Yaara - Sunburst Blue",
       "reference": "YAQ917S",
       "product_code": "YAQ917S",
+      "metal": "Stainless steel",
+      "bracelet": "Cowhide leather strap with croco print, brown",
       "case_size_mm": 36,
       "human_review": {
         "status": "reviewed",

@@ -10,6 +10,9 @@
       "model": "Berlin pianoschwarz",
       "reference": "S01-BE04-HE03",
       "product_code": "S01-BE04-HE03",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Schwarz",
+      "bracelet": "Heritage 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -32,6 +35,9 @@
       "model": "Berlin olivgrün",
       "reference": "S01-BE08-HE05",
       "product_code": "S01-BE08-HE05",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Olivgrün",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -54,6 +60,9 @@
       "model": "Berlin metrosilber",
       "reference": "S01-BE10-HE05",
       "product_code": "S01-BE10-HE05",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Silber",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -76,6 +85,9 @@
       "model": "Berlin sepia gold",
       "reference": "S01-BE14-HE01",
       "product_code": "S01-BE14-HE01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Sepia",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -98,6 +110,9 @@
       "model": "Hamburg Chrono Edition Küste",
       "reference": "S01-HC06-EB05",
       "product_code": "S01-HC06-EB05",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Dunkelblau",
+      "bracelet": "Editionsband 20 Küste",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -120,6 +135,9 @@
       "model": "Hamburg Chrono silber",
       "reference": "S01-HC10-VI11",
       "product_code": "S01-HC10-VI11",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Silber",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -142,6 +160,9 @@
       "model": "Hamburg Chrono dunkelgrün",
       "reference": "S01-HC35-VI17",
       "product_code": "S01-HC35-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelgrün",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -164,6 +185,9 @@
       "model": "Hamburg Chrono Edition Franzbrötchen",
       "reference": "S01-HCF66-VI32",
       "product_code": "S01-HCF66-VI32",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "orange",
+      "bracelet": "Vintage 20 mokka-orange",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -186,6 +210,9 @@
       "model": "Hamburg Chrono Edition Neuwerk",
       "reference": "S01-HCN03-VI29",
       "product_code": "S01-HCN03-VI29",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Anthrazit",
+      "bracelet": "Vintage 20 nero rot",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -208,6 +235,9 @@
       "model": "Hamburg Chrono Edition Neuwerk 2.0",
       "reference": "S01-HCN64-VI31",
       "product_code": "S01-HCN64-VI31",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Sturmgrau",
+      "bracelet": "Vintage 20 nero rot",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -230,6 +260,9 @@
       "model": "Hamburg Chrono Edition Vintage",
       "reference": "S01-HCV22-BR01",
       "product_code": "S01-HCV22-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Dunkelgrün",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -252,6 +285,9 @@
       "model": "Hamburg dunkelblau gold",
       "reference": "S01-HH07-HE01",
       "product_code": "S01-HH07-HE01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Dunkelblau",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -274,6 +310,9 @@
       "model": "Hamburg neugraphit",
       "reference": "S01-HH39-VI11",
       "product_code": "S01-HH39-VI11",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Graphit",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -296,6 +335,9 @@
       "model": "Hamburg dunkelblau bronze",
       "reference": "S01-HH46-VI17",
       "product_code": "S01-HH46-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelblau",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -318,6 +360,9 @@
       "model": "Hamburg silber",
       "reference": "S01-HH47-VI11",
       "product_code": "S01-HH47-VI11",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Silber",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -340,6 +385,9 @@
       "model": "Hamburg Edition Neuwerk 2.0",
       "reference": "S01-HHN65-VI29",
       "product_code": "S01-HHN65-VI29",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Sturmgrau",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -362,6 +410,9 @@
       "model": "Hamburg Edition 1911",
       "reference": "S01-HHT06-VI22",
       "product_code": "S01-HHT06-VI22",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Blau",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -384,6 +435,9 @@
       "model": "Hamburg Solar weiß",
       "reference": "S01-HS01-BR03",
       "product_code": "S01-HS01-BR03",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -406,6 +460,9 @@
       "model": "Hamburg Solar sepia",
       "reference": "S01-HS14-BR01",
       "product_code": "S01-HS14-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Sepia",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -428,6 +485,9 @@
       "model": "Hamburg Solar Edition Bronze",
       "reference": "S01-HSB35-VI17",
       "product_code": "S01-HSB35-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Schilfgrün",
+      "bracelet": "Vintage 20 mokka bronze",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -450,6 +510,9 @@
       "model": "Naos weiß",
       "reference": "S01-NA44-PR04",
       "product_code": "S01-NA44-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -472,6 +535,9 @@
       "model": "Naos pianoschwarz",
       "reference": "S01-NA53-PR07",
       "product_code": "S01-NA53-PR07",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Schwarz",
+      "bracelet": "Premium 20 schwarz silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -494,6 +560,9 @@
       "model": "Naos sandbraun",
       "reference": "S01-NA54-PR04",
       "product_code": "S01-NA54-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Hellbraun",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -516,6 +585,9 @@
       "model": "Naos tiefblau",
       "reference": "S01-NA58-MI04",
       "product_code": "S01-NA58-MI04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Blau",
+      "bracelet": "Milanaise 20 silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -538,6 +610,9 @@
       "model": "Naos Edition Heritage weiß",
       "reference": "S01-NAE02-BR01",
       "product_code": "S01-NAE02-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Weiß",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -560,6 +635,9 @@
       "model": "Naos Edition Heritage espresso",
       "reference": "S01-NAE21-BR04",
       "product_code": "S01-NAE21-BR04",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Espresso",
+      "bracelet": "Bridle 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -582,6 +660,9 @@
       "model": "Naos Großdatum alabaster",
       "reference": "S01-NAG26-BR02",
       "product_code": "S01-NAG26-BR02",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Alabaster",
+      "bracelet": "Bridle 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -604,6 +685,9 @@
       "model": "Naos Edition Bremen",
       "reference": "S01-NAH01-EB08",
       "product_code": "S01-NAH01-EB08",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Modena 20 schwarz silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -626,6 +710,9 @@
       "model": "Naos Edition Aventurin dunkelblau",
       "reference": "S01-NAN40-BR02",
       "product_code": "S01-NAN40-BR02",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Aventurin dunkelblau",
+      "bracelet": "Bridle 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -648,6 +735,9 @@
       "model": "Naos Edition Aventurin dunkelgrün",
       "reference": "S01-NAN41-BR01",
       "product_code": "S01-NAN41-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Aventurin dunkelgrün",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -670,6 +760,9 @@
       "model": "Naos Edition 1905",
       "reference": "S01-NAT35-VI17",
       "product_code": "S01-NAT35-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelgrün",
+      "bracelet": "Vintage 20 mokka bronze",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -692,6 +785,9 @@
       "model": "Naos Edition Argo Bronze",
       "reference": "S01-NAX48-VI17",
       "product_code": "S01-NAX48-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelgrün",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -714,6 +810,9 @@
       "model": "Naos XS silber",
       "reference": "S01-ND44-MI01",
       "product_code": "S01-ND44-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -736,6 +835,9 @@
       "model": "Naos XS gold",
       "reference": "S01-ND50-MI07",
       "product_code": "S01-ND50-MI07",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Weiß",
+      "bracelet": "Milanaise 16 gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -758,6 +860,9 @@
       "model": "Naos XS roségold",
       "reference": "S01-ND51-MI09",
       "product_code": "S01-ND51-MI09",
+      "metal": "316L Edelstahl, PVD Roségold, poliert",
+      "dial": "Weiß",
+      "bracelet": "Milanaise 16 roségold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -780,6 +885,9 @@
       "model": "Naos XS pianoschwarz",
       "reference": "S01-ND53-MI01",
       "product_code": "S01-ND53-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Pianoschwarz",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -802,6 +910,9 @@
       "model": "Naos XS sandbraun",
       "reference": "S01-ND54-MI01",
       "product_code": "S01-ND54-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Sandbraun",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -824,6 +935,9 @@
       "model": "Naos XS tiefblau",
       "reference": "S01-ND58-MI01",
       "product_code": "S01-ND58-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Tiefblau",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -846,6 +960,9 @@
       "model": "Naos XS Edition Flora salbei",
       "reference": "S01-ND62-KL09",
       "product_code": "S01-ND62-KL09",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Grün",
+      "bracelet": "Klassik 16 salbei",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -868,6 +985,9 @@
       "model": "Naos XS Edition Flora eisblau",
       "reference": "S01-ND63-KL10",
       "product_code": "S01-ND63-KL10",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Blau",
+      "bracelet": "Klassik 16 eisblau",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -890,6 +1010,9 @@
       "model": "Naos XS Edition Elyra silber",
       "reference": "S01-NDE10-MI01",
       "product_code": "S01-NDE10-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Silber",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -912,6 +1035,9 @@
       "model": "Naos XS Edition Elyra gold",
       "reference": "S01-NDE12-MI07",
       "product_code": "S01-NDE12-MI07",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Gold",
+      "bracelet": "Milanaise 16 gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -956,6 +1082,9 @@
       "model": "Naos XS Edition Perlmutt weiß",
       "reference": "S01-NDP44-MI01",
       "product_code": "S01-NDP44-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Perlmutt weiß",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -978,6 +1107,9 @@
       "model": "Naos XS Edition Perlmutt dunkelblau",
       "reference": "S01-NDP61-MI07",
       "product_code": "S01-NDP61-MI07",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Perlmutt dunkelblau",
+      "bracelet": "Milanaise 16 gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1000,6 +1132,9 @@
       "model": "Naos Mondphase mitternachtsblau",
       "reference": "S01-NM06-BR02",
       "product_code": "S01-NM06-BR02",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Mitternachtsblau",
+      "bracelet": "Bridle 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1022,6 +1157,9 @@
       "model": "Naos Mondphase mondsilber",
       "reference": "S01-NM52-BR03",
       "product_code": "S01-NM52-BR03",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Mondsilber",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1044,6 +1182,9 @@
       "model": "Naos Mondphase Edition Neuwerk",
       "reference": "S01-NMN03-VI29",
       "product_code": "S01-NMN03-VI29",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Sturmgrau",
+      "bracelet": "Vintage 20 nero rot",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1066,6 +1207,9 @@
       "model": "Naos Solar weiß",
       "reference": "S01-NS01-BR03",
       "product_code": "S01-NS01-BR03",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Weiß",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1088,6 +1232,9 @@
       "model": "Naos Solar dunkelgrün",
       "reference": "S01-NS22-BR01",
       "product_code": "S01-NS22-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Dunkelgrün",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1110,6 +1257,9 @@
       "model": "Naos Solar Edition Titan dunkelblau",
       "reference": "S01-NST06-HY06",
       "product_code": "S01-NST06-HY06",
+      "metal": "Titan Grad 2, gebürstet",
+      "dial": "Dunkelblau",
+      "bracelet": "Hybrid 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1132,6 +1282,9 @@
       "model": "Naos Solar Edition Titan sandbraun",
       "reference": "S01-NST26-HY06",
       "product_code": "S01-NST26-HY06",
+      "metal": "Titan Grad 2, gebürstet",
+      "dial": "Sandbraun",
+      "bracelet": "Hybrid 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1154,6 +1307,9 @@
       "model": "Naos XL weiß",
       "reference": "S01-NX44-PR04",
       "product_code": "S01-NX44-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1176,6 +1332,9 @@
       "model": "Naos XL pianoschwarz",
       "reference": "S01-NX53-PR07",
       "product_code": "S01-NX53-PR07",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Schwarz",
+      "bracelet": "Premium 20 schwarz silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1198,6 +1357,9 @@
       "model": "Naos XL sandbraun",
       "reference": "S01-NX54-PR04",
       "product_code": "S01-NX54-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Sandbraun",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1220,6 +1382,9 @@
       "model": "Naos XL Edition 1905",
       "reference": "S01-NXT35-VI17",
       "product_code": "S01-NXT35-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelgrün",
+      "bracelet": "Vintage 20 mokka bronze",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1242,6 +1407,9 @@
       "model": "Tachymeter 2.0 schwarz",
       "reference": "S01-TM03-ME14",
       "product_code": "S01-TM03-ME14",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Schwarz",
+      "bracelet": "Metallarmband 20 Tachymeter 2.0",
       "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
@@ -1264,6 +1432,9 @@
       "model": "Tachymeter 2.0 dunkelblau",
       "reference": "S01-TM06-ME14",
       "product_code": "S01-TM06-ME14",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Dunkelblau",
+      "bracelet": "Metallarmband 20 Tachymeter 2.0",
       "case_size_mm": 44,
       "human_review": {
         "status": "reviewed",
@@ -1286,6 +1457,9 @@
       "model": "Zirkel X silber",
       "reference": "S01-XX01-BR03",
       "product_code": "S01-XX01-BR03",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Silber",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1308,6 +1482,9 @@
       "model": "Berlin Automatik mitternachtsblau",
       "reference": "S02-BE06-HE04",
       "product_code": "S02-BE06-HE04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Mitternachtsblau",
+      "bracelet": "Heritage 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1330,6 +1507,9 @@
       "model": "Berlin Automatik sepia gold",
       "reference": "S02-BE14-HE01",
       "product_code": "S02-BE14-HE01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Sepia",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1352,6 +1532,9 @@
       "model": "Hamburg Automatik dunkelblau bronze",
       "reference": "S02-HH46-VI17",
       "product_code": "S02-HH46-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelblau",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1374,6 +1557,9 @@
       "model": "Hamburg Automatik silber",
       "reference": "S02-HH47-VI11",
       "product_code": "S02-HH47-VI11",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Silber",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1396,6 +1582,9 @@
       "model": "Hamburg Automatik Edition Marine",
       "reference": "S02-HHM07-HE01",
       "product_code": "S02-HHM07-HE01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Dunkelblau",
+      "bracelet": "Heritage 20 dunkelbraun",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1418,6 +1607,9 @@
       "model": "Hamburg Automatik Edition Neuwerk 2.0",
       "reference": "S02-HHN65-VI29",
       "product_code": "S02-HHN65-VI29",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Sturmgrau",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1440,6 +1632,9 @@
       "model": "Hamburg Automatik Edition Küste 2.0",
       "reference": "S02-HHX06-EB05",
       "product_code": "S02-HHX06-EB05",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Dunkelblau",
+      "bracelet": "Editionsband 20 Küste",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1462,6 +1657,9 @@
       "model": "Hamburg Pro Automatik alabaster",
       "reference": "S02-HP26-VI15",
       "product_code": "S02-HP26-VI15",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Alabaster",
+      "bracelet": "Vintage 20 nero",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1484,6 +1682,9 @@
       "model": "Hamburg Pro Automatik dunkelgrün",
       "reference": "S02-HP35-VI17",
       "product_code": "S02-HP35-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelgrün",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1506,6 +1707,9 @@
       "model": "Lumatik hellblau",
       "reference": "S02-LM17-NY05",
       "product_code": "S02-LM17-NY05",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Hellblau",
+      "bracelet": "Nylon 20 hellblau",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1528,6 +1732,9 @@
       "model": "Marus 2.0 schwarz",
       "reference": "S02-MA43-ME12",
       "product_code": "S02-MA43-ME12",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Schwarz",
+      "bracelet": "Metallarmband 20 Marus 2.0",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1550,6 +1757,9 @@
       "model": "Naos Automatik dunkelgrün gold",
       "reference": "S02-NA22-BR01",
       "product_code": "S02-NA22-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Dunkelgrün",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1572,6 +1782,9 @@
       "model": "Naos Automatik dunkelgrün bronze",
       "reference": "S02-NA35-VI17",
       "product_code": "S02-NA35-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Dunkelgrün",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1594,6 +1807,9 @@
       "model": "Naos Automatik alabaster bronze",
       "reference": "S02-NA42-VI17",
       "product_code": "S02-NA42-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Alabaster",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1616,6 +1832,9 @@
       "model": "Naos Automatik weiß silber",
       "reference": "S02-NA44-PR04",
       "product_code": "S02-NA44-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1638,6 +1857,9 @@
       "model": "Naos Automatik blau orange",
       "reference": "S02-NA45-PR07",
       "product_code": "S02-NA45-PR07",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Blau",
+      "bracelet": "Premium 20 schwarz silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1660,6 +1882,9 @@
       "model": "Naos Automatik sandbraun",
       "reference": "S02-NA54-PR04",
       "product_code": "S02-NA54-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Sandbraun",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1682,6 +1907,9 @@
       "model": "Naos Automatik Edition Heritage",
       "reference": "S02-NAE02-BR01",
       "product_code": "S02-NAE02-BR01",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Weiß",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1704,6 +1932,9 @@
       "model": "Naos Automatik Edition Bauhaus X gelb",
       "reference": "S02-NAI23-VI22",
       "product_code": "S02-NAI23-VI22",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß Gelb",
+      "bracelet": "Vintage 20 nero-gelb",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1726,6 +1957,9 @@
       "model": "Naos Automatik Edition Bauhaus X rot",
       "reference": "S02-NAI24-VI29",
       "product_code": "S02-NAI24-VI29",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß Rot",
+      "bracelet": "Vintage 20 nero rot",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1748,6 +1982,9 @@
       "model": "Naos Automatik Edition Bauhaus X blau",
       "reference": "S02-NAI45-VI30",
       "product_code": "S02-NAI45-VI30",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß Blau",
+      "bracelet": "Vintage 20 nero blau",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1770,6 +2007,9 @@
       "model": "Naos Automatik Edition 60",
       "reference": "S02-NAP16-MO01",
       "product_code": "S02-NAP16-MO01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Modena 20 schwarz silber",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1792,6 +2032,9 @@
       "model": "Naos XS Automatik silber",
       "reference": "S02-ND01-MI01",
       "product_code": "S02-ND01-MI01",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Milanaise 16 silber",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1814,6 +2057,9 @@
       "model": "Naos XS Automatik gold",
       "reference": "S02-ND02-MI07",
       "product_code": "S02-ND02-MI07",
+      "metal": "316L Edelstahl, PVD Gold, poliert",
+      "dial": "Weiß",
+      "bracelet": "Milanaise 16 gold",
       "case_size_mm": 33,
       "human_review": {
         "status": "reviewed",
@@ -1836,6 +2082,9 @@
       "model": "Naos Pro GMT Automatik dunkelblau",
       "reference": "S02-NG06-BR02",
       "product_code": "S02-NG06-BR02",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Dunkelblau",
+      "bracelet": "Bridle 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1858,6 +2107,9 @@
       "model": "Naos Pro GMT Automatik silber",
       "reference": "S02-NG10-BR03",
       "product_code": "S02-NG10-BR03",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Silber",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1880,6 +2132,9 @@
       "model": "Naos Pro Automatik anthrazit",
       "reference": "S02-NP11-BR03",
       "product_code": "S02-NP11-BR03",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Anthrazit",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1902,6 +2157,9 @@
       "model": "Naos Pro Automatik alabaster",
       "reference": "S02-NP26-BR03",
       "product_code": "S02-NP26-BR03",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Alabaster",
+      "bracelet": "Bridle 20 dunkelbraun",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1924,6 +2182,9 @@
       "model": "Naos Pro Edition Tuxberg",
       "reference": "S02-NPE45-BR02",
       "product_code": "S02-NPE45-BR02",
+      "metal": "316L Edelstahl, poliert und gebürstet",
+      "dial": "Eisblau",
+      "bracelet": "Bridle 20 schwarz",
       "case_size_mm": 38,
       "human_review": {
         "status": "reviewed",
@@ -1946,6 +2207,9 @@
       "model": "Naos XL Automatik alabaster bronze",
       "reference": "S02-NX42-VI17",
       "product_code": "S02-NX42-VI17",
+      "metal": "316L Edelstahl, PVD Bronze, gebürstet",
+      "dial": "Alabaster",
+      "bracelet": "Vintage 20 mokka",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
@@ -1968,6 +2232,9 @@
       "model": "Naos XL Automatik",
       "reference": "S02-NX44-PR04",
       "product_code": "S02-NX44-PR04",
+      "metal": "316L Edelstahl, poliert",
+      "dial": "Weiß",
+      "bracelet": "Premium 20 dunkelbraun silber",
       "case_size_mm": 42,
       "human_review": {
         "status": "reviewed",
