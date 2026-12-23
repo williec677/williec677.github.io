@@ -338,6 +338,11 @@
     "nomos-glashutte": "nomos-glashutte.json",
     "piaget": "piaget.json",
     "ulysse-nardin": "ulysse-nardin.json",
-    "h-moser-cie": "h-moser-cie.json"
+    "h-moser-cie": "h-moser-cie.json",
+    "junkers": "junkers.json",
+    "mondaine": "mondaine.json",
+    "sternglas": "sternglas.json",
+    "meistersinger": "meistersinger.json",
+    "circula": "circula.json"
   }
 }
