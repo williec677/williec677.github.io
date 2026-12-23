@@ -2,6 +2,10 @@ import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, ne
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { collectionValue, formatValue } from './values.mjs';
 import { setupInstall, setupWorker } from './install.js';
+import { installPhotoShardGate } from './photo-shards.mjs';
+
+// Private views ask for every brand photo shard at once; only shards of saved watch brands reach the network.
+installPhotoShardGate();
 import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
   signedValue, snapshot } from './portfolio.mjs';
 
