@@ -19,7 +19,7 @@ function button(label, action, className) {
   control.addEventListener('click', action);
   return control;
 }
-const caption = value => String(value ?? '').replace(/\s*[-–—]+\s*/g, ' · ');
+const caption = value => String(value ?? '').replace(/\s+[-–—]+\s+/g, ' · ');
 const referenceKey = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 let completion, meter, setupFilters, itemOf, clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto,
   priceIndex, pricePanel;

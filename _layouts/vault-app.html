@@ -6,6 +6,7 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171c20">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Vault">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -41,8 +42,13 @@
     <div class="app-frame brand">
       <img src="/assets/img/brand/favicon-32x32.png" width="36" height="36" alt="MrTicTocTalk">
       <span>Collector's Vault</span>
+      <nav class="app-header-links" aria-label="MrTicTocTalk">
+        <a href="https://www.youtube.com/@MrTicTocTalk" rel="noopener" target="_blank">YouTube @MrTicTocTalk</a>
+        <a href="/links/">All links</a>
+      </nav>
     </div>
   </header>
   {{ content }}
+  {% include analytics.html %}
 </body>
 </html>

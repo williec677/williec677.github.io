@@ -16,11 +16,11 @@ export function collectorBadges({ watches = [], matchedBrands = [], wishlist = [
   });
   return [
     badge('first-watch', 'First Watch', 1, owned, owned === 1 ? 'watch' : 'watches'),
-    badge('rotation', '3-Watch Rotation', 3, owned, 'watches'),
-    badge('multi-brand', 'Multi-Brand Collector', 3, brands, 'brands'),
+    badge('rotation', '3 Watch Rotation', 3, owned, 'watches'),
+    badge('multi-brand', 'Multi Brand Collector', 3, brands, 'brands'),
     badge('wrist-regular', 'Wrist Regular', 3, wristDays, 'days'),
     badge('wishlist-hunter', 'Wishlist Hunter', 1, targeted, 'target'),
-    badge('five-box', '5-Watch Box', 5, owned, 'watches'),
+    badge('five-box', '5 Watch Box', 5, owned, 'watches'),
     badge('backed-up', 'Vault Backed Up', 1, backedUp && owned ? 1 : 0, '')
   ];
 }

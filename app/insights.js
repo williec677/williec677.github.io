@@ -7,7 +7,7 @@ import { formatValue } from './values.mjs';
 import { exactRecord } from '../watch-search/photos.js';
 
 const text = value => String(value ?? '').trim();
-const caption = value => text(value).replace(/\s*[-\u2013\u2014]+\s*/g, ' · ');
+const caption = value => text(value).replace(/\s+[-\u2013\u2014]+\s+/g, ' · ');
 
 // Official US MSRP in cents for an owned watch, only when it matches one exact catalogue variant
 // that has an official MSRP row. Anything else stays unpriced.

@@ -22,7 +22,6 @@ Some posts on this site contain affiliate links. I earn a commission if you buy 
 * **Ferro & Company Watches.** Links to ferrowatches.com carry my referral code, and MRTICTOCTALK is my coupon code there for 10% off. I earn a commission on purchases made through those links or with that code.
 * **Suitisbest.** Links to suitisbest.com carry my referral code, and mrtictoctalk is my coupon code there. I earn a commission on purchases made through those links or with that code.
 * **Japan Watch Parts.** Links to japanwatchparts.co.uk carry my referral code. I earn a commission on purchases made through those links.
-* **Watchlog.** Links to watchlog.dev are my referral links. I earn a commission on paid plans bought through those links.
 
 The same partner links can appear in Collector's Vault at mrtictoctalk.com/app/, in the Partner shops section.
 

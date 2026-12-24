@@ -90,14 +90,6 @@
   url: "https://www.japanwatchparts.co.uk/?ref=mrtictoctalk"
   short: "Japanese watch parts"
   blurb: "Japanese watch parts for repairs and mods."
-- id: watchlog
-  name: "Watchlog"
-  group: accessories
-  kind: link
-  active: true
-  url: "https://www.watchlog.dev/r/william-c"
-  short: "watch price tracking"
-  blurb: "Watch price tracking and price drop alerts for collectors."
 
 # ---- Pending or inactive programs (December 2026). Do NOT activate before approval. ----
 # Blurbs below are reader facing so they are ready the day a program is approved and a link is pasted in.
