@@ -478,3 +478,119 @@ test('backup passphrases use a masked password dialog, never window.prompt, with
     assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /\.style\.|cssText|<style|setAttribute\('style'/);
   }
 });
+
+// ---------- crash-safe passphrase change: shadow photo rotation + startup recovery ----------
+const shadowIds = idb => [...idb.records.keys()].filter(id => String(id).startsWith('__rot__:'));
+const liveRecords = idb => [...idb.records.values()].filter(r => !String(r.id).startsWith('__rot__:'));
+
+async function readPhotosThroughApp() {
+  const db = await new Promise((resolve, reject) => {
+    const request = indexedDB.open('mrtictoctalk-vault-photos', 1);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  return await new Promise((resolve, reject) => {
+    const tx = db.transaction('photos', 'readonly');
+    const req = tx.objectStore('photos').getAll();
+    tx.oncomplete = () => resolve(req.result);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function assertPhotosReadable(ids) {
+  const photos = await readPhotosThroughApp();
+  assert.deepEqual(photos.map(p => p.id).sort(), [...ids].sort(), 'every owner photo is listed, no shadow copies');
+  for (const p of photos) {
+    assert.equal(await p.full.text(), 'full-' + p.id, 'photo ' + p.id + ' decrypts');
+    assert.equal(await p.thumb.text(), 'thumb-' + p.id);
+  }
+}
+
+test('crash after staging shadow photos but before the localStorage commit keeps the old passphrase working and startup removes orphan shadows', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const envelopeBefore = storage.m.get(store.SEALED_KEY);
+  const liveBefore = JSON.stringify(liveRecords(idb));
+  store._debug.simulateCrash = 'phase1';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  // The process is killed here: no catch or rollback runs, storage is exactly as the crash left it.
+  assert.equal(storage.m.get(store.SEALED_KEY), envelopeBefore, 'old envelope still committed');
+  assert.equal(JSON.stringify(liveRecords(idb)), liveBefore, 'live photos untouched under the old key');
+  assert.equal(shadowIds(idb).length, 2, 'new-key photos staged under shadow keys');
+
+  // Fresh restart.
+  store._debug.reset(storage);
+  store.install(storage);
+  assert.equal(store.status().mode, 'locked');
+  await assert.rejects(store.unlock('a brand new passphrase'), /Wrong passphrase/);
+  await store.unlock(PASS);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+  await assertPhotosReadable(['w1', 'w2']);
+  assert.equal(shadowIds(idb).length, 0, 'startup recovery removed orphaned shadow keys');
+  assert.equal(JSON.stringify(liveRecords(idb)), liveBefore, 'live old-key photos unchanged');
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined);
+  await store.verifyPersisted();
+});
+
+test('crash after the localStorage commit but before photo promotion makes the new passphrase active and startup promotes the shadow photos', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const liveBefore = JSON.stringify(liveRecords(idb));
+  store._debug.simulateCrash = 'phase2';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  const committed = JSON.parse(storage.m.get(store.SEALED_KEY));
+  assert.equal(typeof committed.pendingPhotoRotation, 'string', 'committed envelope names the pending rotation');
+  assert.equal(JSON.stringify(liveRecords(idb)), liveBefore, 'live photos not yet promoted');
+  assert.equal(shadowIds(idb).length, 2);
+
+  // Fresh restart.
+  store._debug.reset(storage);
+  store.install(storage);
+  assert.equal(store.status().mode, 'locked');
+  await assert.rejects(store.unlock(PASS), /Wrong passphrase/);
+  await store.unlock('a brand new passphrase');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+  await assertPhotosReadable(['w1', 'w2']);
+  assert.equal(shadowIds(idb).length, 0, 'shadow keys cleaned up');
+  assert.notEqual(JSON.stringify(liveRecords(idb)), liveBefore, 'live photos now hold the new-key copies');
+  assert.ok(liveRecords(idb).every(r => r.sealed));
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined, 'pendingPhotoRotation cleared');
+  assert.equal(store._debug.pendingRotation(), null);
+  await store.verifyPersisted();
+  // Saving afterwards keeps the new key and every photo readable.
+  storage.setItem('mrtictoctalk:app-wishlist:v1', 'AFTER-RECOVERY');
+  await store.flush();
+  await store.lock();
+  await store.unlock('a brand new passphrase');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'AFTER-RECOVERY');
+  await assertPhotosReadable(['w1', 'w2']);
+});
+
+test('a photo read that happens while a committed rotation is not yet promoted falls back to the shadow copy', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  store._debug.simulateCrash = 'phase2';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  store._debug.reset(storage);
+  store.install(storage);
+  idb.state.failWrites = 1; // promotion transaction fails on this start
+  await store.unlock('a brand new passphrase');
+  assert.equal(shadowIds(idb).length, 1, 'shadow copy kept for the next attempt');
+  await assertPhotosReadable(['w1']);
+  await store.verifyPersisted();
+  await store.flush();
+  assert.equal(shadowIds(idb).length, 0, 'later save finishes the promotion');
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined);
+  await store.lock();
+  await store.unlock('a brand new passphrase');
+  await assertPhotosReadable(['w1']);
+});

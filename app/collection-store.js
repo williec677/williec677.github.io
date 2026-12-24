@@ -218,6 +218,7 @@ function installPhotos() {
     queuePhotoWrite(async () => {
       const sealed = await encryptPhotoRecord(record);
       if (activeKey !== key) return;
+      if (pendingRotation) await finishPendingRotation(key);
       await writePhotoRecord(sealed);
     });
     return native.getAll.call(this);
@@ -227,7 +228,14 @@ function installPhotos() {
     if (mode === 'locked') throw lockedError();
     photoMemory.delete(id);
     unsaved = true;
-    queuePhotoWrite(() => deletePhotoRecord(id));
+    queuePhotoWrite(async () => {
+      // A pending shadow copy must not bring a deleted photo back during promotion.
+      if (pendingRotation && globalThis.indexedDB) {
+        await applyPhotoChanges([], [shadowPhotoId(pendingRotation, id)]);
+        await finishPendingRotation();
+      }
+      await deletePhotoRecord(id);
+    });
     return native.getAll.call(this);
   };
   proto.clear = function () {
@@ -235,7 +243,12 @@ function installPhotos() {
     if (mode === 'locked') throw lockedError();
     photoMemory.clear();
     unsaved = true;
-    queuePhotoWrite(() => replaceRawPhotos([]));
+    queuePhotoWrite(async () => {
+      if (pendingRotation && globalThis.indexedDB) { pendingRotation = null; }
+      await replaceRawPhotos([]);
+      const envelope = raw.get(SEALED_KEY);
+      if (envelope !== null && pendingRotationOf(envelope)) raw.set(SEALED_KEY, withPendingRotation(envelope, null));
+    });
     return native.getAll.call(this);
   };
 }
@@ -254,6 +267,121 @@ async function withPhotoStore(modeName, work) {
 const writePhotoRecord = record => withPhotoStore('readwrite', store => native.put.call(store, record));
 const deletePhotoRecord = id => withPhotoStore('readwrite', store => native.delete.call(store, id));
 
+// ---------- crash-safe photo key rotation (shadow keys + startup recovery) ----------
+// Changing the passphrase never overwrites live photo records before the new envelope is committed.
+// Phase 1 writes new-key copies under "__rot__:<rotationId>:<photoId>" shadow keys, leaving every live
+// record untouched under the old key. Phase 2 commits the new-key envelope, carrying
+// pendingPhotoRotation: <rotationId>, in one localStorage write; that write is the commit point.
+// Phase 3 promotes the shadow copies onto the live keys and clears the marker. If the browser stops at
+// any point, startup recovery either removes orphaned shadows (old envelope still active) or finishes
+// the promotion (new envelope active), so the collection and photos always open with one passphrase.
+export const ROTATION_PREFIX = '__rot__:';
+export const isShadowPhotoId = id => typeof id === 'string' && id.startsWith(ROTATION_PREFIX);
+const shadowPhotoId = (rotationId, photoId) => ROTATION_PREFIX + rotationId + ':' + photoId;
+function shadowParts(id) {
+  if (!isShadowPhotoId(id)) return null;
+  const rest = id.slice(ROTATION_PREFIX.length);
+  const split = rest.indexOf(':');
+  return split < 0 ? null : { rotationId: rest.slice(0, split), photoId: rest.slice(split + 1) };
+}
+const isLivePhotoRecord = record => !isShadowPhotoId(record?.id);
+
+function pendingRotationOf(envelopeText) {
+  try {
+    const value = JSON.parse(envelopeText)?.pendingPhotoRotation;
+    return typeof value === 'string' && value ? value : null;
+  } catch { return null; }
+}
+function withPendingRotation(envelopeText, rotationId) {
+  const box = JSON.parse(envelopeText);
+  if (rotationId) box.pendingPhotoRotation = rotationId;
+  else delete box.pendingPhotoRotation;
+  return JSON.stringify(box);
+}
+// The rotation whose new-key envelope is committed but whose photos may not be promoted yet.
+let pendingRotation = null;
+
+async function decryptPhotoAs(key, record, photoId) {
+  const payload = JSON.parse(await openText(key, record, PHOTO_AAD + photoId));
+  return { id: photoId, full: new Blob([atobBytes(payload.full)], { type: 'image/jpeg' }),
+    thumb: new Blob([atobBytes(payload.thumb)], { type: 'image/jpeg' }),
+    width: payload.width, height: payload.height, added: payload.added };
+}
+async function canDecryptPhoto(key, record, photoId) {
+  if (!record?.sealed) return false;
+  try { await decryptPhotoAs(key, record, photoId); return true; } catch { return false; }
+}
+
+// Given every stored record, returns the live owner photos, filling in from shadow copies of a
+// committed rotation when a live record is missing or still encrypted under the old key.
+async function resolveLivePhotos(records, key, rotationId) {
+  const live = new Map(records.filter(isLivePhotoRecord).map(record => [record.id, record]));
+  if (rotationId) {
+    for (const record of records) {
+      const parts = shadowParts(record.id);
+      if (!parts || parts.rotationId !== rotationId) continue;
+      const current = live.get(parts.photoId);
+      if (!current || !(await canDecryptPhoto(key, current, parts.photoId))) {
+        live.set(parts.photoId, { id: parts.photoId, sealed: true, iv: record.iv, data: record.data });
+      }
+    }
+  }
+  return [...live.values()];
+}
+
+async function applyPhotoChanges(puts, deletes) {
+  if (!puts.length && !deletes.length) return;
+  await withPhotoStore('readwrite', store => {
+    for (const record of puts) native.put.call(store, record);
+    for (const id of deletes) native.delete.call(store, id);
+  });
+}
+
+// Removes shadow copies that belong to no committed rotation (or to rotations other than keep).
+async function deleteOrphanShadows(keep = null) {
+  if (!globalThis.indexedDB) return;
+  const records = await readRawPhotos();
+  const orphans = records.filter(record => {
+    const parts = shadowParts(record.id);
+    return parts && parts.rotationId !== keep;
+  }).map(record => record.id);
+  await applyPhotoChanges([], orphans);
+}
+
+// Phase 3, idempotent. Promotes every "__rot__:<rotationId>:*" shadow copy to its live key in one
+// atomic IndexedDB transaction (keeping a live record that already decrypts with the new key, such as a
+// photo saved after the commit), deletes the shadow copies, then clears pendingPhotoRotation.
+export async function finalizePendingPhotoRotation(rotationId, key = activeKey) {
+  if (!rotationId) return;
+  if (globalThis.indexedDB) {
+    const records = await readRawPhotos();
+    const live = new Map(records.filter(isLivePhotoRecord).map(record => [record.id, record]));
+    const puts = [];
+    const deletes = [];
+    for (const record of records) {
+      const parts = shadowParts(record.id);
+      if (!parts || parts.rotationId !== rotationId) continue;
+      deletes.push(record.id);
+      const current = live.get(parts.photoId);
+      if (current && key && (await canDecryptPhoto(key, current, parts.photoId))) continue;
+      puts.push({ id: parts.photoId, sealed: true, iv: record.iv, data: record.data });
+    }
+    await applyPhotoChanges(puts, deletes);
+  }
+  const envelope = raw.get(SEALED_KEY);
+  if (envelope !== null && pendingRotationOf(envelope) === rotationId) raw.set(SEALED_KEY, withPendingRotation(envelope, null));
+  if (pendingRotation === rotationId) pendingRotation = null;
+}
+
+// Finishes a committed rotation that is still pending. Failures are left for the next start.
+async function finishPendingRotation(key = activeKey) {
+  const rotationId = pendingRotation ?? pendingRotationOf(raw.get(SEALED_KEY));
+  if (!rotationId) return;
+  pendingRotation = rotationId;
+  try { await finalizePendingPhotoRotation(rotationId, key); }
+  catch { /* retried on the next save or start; reads fall back to the shadow copies */ }
+}
+
 // ---------- encrypted commit ----------
 async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
@@ -263,6 +391,7 @@ async function commitMemory() {
   // Verify the round trip before touching the committed copy.
   const check = JSON.parse(await openAtRest(key, envelope));
   if (check.revision !== revision + 1 || check.entries.length !== memory.size) throw Error('The encrypted save could not be verified.');
+  if (pendingRotation) envelope = withPendingRotation(envelope, pendingRotation);
   raw.set(STAGING_KEY, envelope);
   const staged = raw.get(STAGING_KEY);
   JSON.parse(await openAtRest(key, staged));
@@ -279,12 +408,18 @@ function scheduleCommit() {
 }
 
 export async function flush() {
+  if (pendingRotation && activeKey && (mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress) {
+    const finish = writes.catch(() => {}).then(() => finishPendingRotation());
+    writes = finish.catch(() => {});
+    await finish;
+  }
   let previous;
   do { previous = writes; await previous.catch(() => {}); } while (previous !== writes);
   if (lastWriteError && activeKey && (mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress) {
     // An earlier save failed. Retry it now from the current in-memory data (records and every photo)
     // so a temporary problem such as full storage does not block saving forever.
     const retry = writes.catch(() => {}).then(async () => {
+      await finishPendingRotation();
       if (globalThis.indexedDB) {
         const sealed = [];
         for (const record of photoMemory.values()) sealed.push(await encryptPhotoRecord(record));
@@ -405,7 +540,14 @@ export async function unlock(passphrase) {
   const envelope = raw.get(SEALED_KEY);
   const opened = await unlockAtRest(envelope, passphrase);
   const payload = JSON.parse(opened.text);
-  const photos = await readRawPhotos();
+  // Startup recovery. A committed rotation named by the envelope is finished now; shadow copies that no
+  // committed envelope refers to are orphans from a rotation that stopped before its commit and are removed.
+  const rotationId = pendingRotationOf(envelope);
+  pendingRotation = rotationId;
+  if (rotationId) await finishPendingRotation(opened.key);
+  await deleteOrphanShadows(pendingRotation);
+  const stored = await readRawPhotos();
+  const photos = await resolveLivePhotos(stored, opened.key, pendingRotation);
   const decrypted = [];
   for (const record of photos) decrypted.push(await decryptPhotoRecord(opened.key, record));
   memory = new Map(payload.entries);
@@ -458,6 +600,7 @@ export async function disableEncryption(passphrase) {
   const check = await deriveKey(passphrase, header.salt, header.iterations);
   await openAtRest(check, raw.get(SEALED_KEY));
   await flush();
+  await finishPendingRotation();
   const entries = [...memory.entries()];
   const photos = [...photoMemory.values()];
   for (const [key, value] of entries) raw.set(key, value);
@@ -472,6 +615,8 @@ export async function disableEncryption(passphrase) {
   return status();
 }
 
+const simulatedCrash = () => Object.assign(Error('Simulated crash'), { simulatedCrash: true });
+
 export async function changePassphrase(current, next) {
   if (mode !== 'unlocked') throw Error('Unlock the Vault first.');
   if (keyChangeInProgress) throw Error('A passphrase change is already in progress.');
@@ -480,14 +625,16 @@ export async function changePassphrase(current, next) {
   keyChangeInProgress = true;
   try {
     await flush();
-    const old = { activeKey, salt, iterations };
+    // Finish any earlier rotation that was committed but not yet promoted.
+    await finishPendingRotation();
+    if (pendingRotation) throw Error('Could not change the passphrase because an earlier passphrase change is still finishing. Your current passphrase and all of your data are unchanged.');
+    await deleteOrphanShadows();
     const oldEnvelope = raw.get(SEALED_KEY);
-    const oldPhotos = await readRawPhotos();
     const newSalt = randomBytes(SALT_BYTES);
     const newKey = await deriveKey(next, newSalt, ITERATIONS);
     const unchanged = ' Your current passphrase and all of your data are unchanged.';
 
-    // 1. Prepare the new-key collection envelope and every new-key photo in memory, and verify each one.
+    // Prepare the new-key collection envelope and every new-key photo in memory, and verify each one.
     let newEnvelope, newPhotos;
     try {
       const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
@@ -498,6 +645,7 @@ export async function changePassphrase(current, next) {
       }
       newPhotos = [];
       for (const record of photoMemory.values()) {
+        if (isShadowPhotoId(record.id)) continue;
         const sealed = await encryptPhotoRecord(record, newKey);
         const back = await decryptPhotoRecord(newKey, sealed);
         if (back.full.size !== record.full.size || back.thumb.size !== record.thumb.size) throw Error('A re-encrypted photo could not be verified.');
@@ -507,40 +655,51 @@ export async function changePassphrase(current, next) {
       throw Error('Could not change the passphrase.' + unchanged + ' ' + error.message);
     }
 
-    // 2. Replace all stored photos in one atomic IndexedDB transaction.
-    let photosReplaced = false;
-    if (globalThis.indexedDB && (oldPhotos.length || newPhotos.length)) {
+    const rotationId = Array.from(randomBytes(12), b => b.toString(16).padStart(2, '0')).join('');
+    const shadows = newPhotos.map(record => ({ id: shadowPhotoId(rotationId, record.id), sealed: true, iv: record.iv, data: record.data }));
+
+    // Phase 1: stage the new-key photos under rotation-scoped shadow keys. Live records are not touched.
+    if (globalThis.indexedDB && shadows.length) {
       try {
-        await replaceRawPhotos(newPhotos);
-        photosReplaced = true;
-        const stored = await readRawPhotos();
-        if (stored.length !== newPhotos.length) throw Error('The stored photos did not match after saving.');
-        for (const record of stored) await decryptPhotoRecord(newKey, record);
+        await applyPhotoChanges(shadows, []);
+        if (_debug.simulateCrash === 'phase1') throw simulatedCrash();
+        const stored = new Map((await readRawPhotos()).map(record => [record.id, record]));
+        for (const shadow of shadows) {
+          const saved = stored.get(shadow.id);
+          if (!saved || saved.iv !== shadow.iv || saved.data !== shadow.data) throw Error('A staged photo could not be verified after saving.');
+          await decryptPhotoAs(newKey, saved, shadowParts(shadow.id).photoId);
+        }
       } catch (error) {
-        let restored = true;
-        if (photosReplaced) { try { await replaceRawPhotos(oldPhotos); } catch { restored = false; } }
-        throw Error('Could not change the passphrase because your photos could not be re-encrypted.' +
-          (restored ? unchanged : ' Your photos could not be restored automatically. Do not clear browser data; restore from a Full Vault bundle.') + ' ' + error.message);
+        if (error?.simulatedCrash) throw error;
+        try { await applyPhotoChanges([], shadows.map(shadow => shadow.id)); } catch { /* orphans are removed on the next start */ }
+        throw Error('Could not change the passphrase because your photos could not be re-encrypted.' + unchanged + ' ' + error.message);
       }
     }
 
-    // 3. Only now commit the new-key collection envelope (which carries the new salt and iteration count).
+    // Phase 2: the single atomic commit point. One localStorage write stores the new-key envelope with
+    // pendingPhotoRotation. Once it lands, the new passphrase is the active passphrase.
+    const committedEnvelope = shadows.length ? withPendingRotation(newEnvelope, rotationId) : newEnvelope;
     try {
-      raw.set(STAGING_KEY, newEnvelope);
-      const staged = raw.get(STAGING_KEY);
-      JSON.parse(await openAtRest(newKey, staged));
-      raw.set(SEALED_KEY, staged);
-      raw.remove(STAGING_KEY);
+      JSON.parse(await openAtRest(newKey, committedEnvelope));
+      raw.set(SEALED_KEY, committedEnvelope);
+      if (raw.get(SEALED_KEY) !== committedEnvelope) throw Error('The saved Vault did not match after saving.');
     } catch (error) {
       let restored = true;
-      try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
       try { if (raw.get(SEALED_KEY) !== oldEnvelope) raw.set(SEALED_KEY, oldEnvelope); } catch { restored = false; }
-      if (photosReplaced) { try { await replaceRawPhotos(oldPhotos); } catch { restored = false; } }
+      try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
+      try { await applyPhotoChanges([], shadows.map(shadow => shadow.id)); } catch { /* orphans are removed on the next start */ }
       throw Error('Could not change the passphrase because the encrypted Vault could not be saved.' +
         (restored ? unchanged : ' Your data could not be restored automatically. Do not clear browser data; restore from a Full Vault bundle.') + ' ' + error.message);
     }
     activeKey = newKey; salt = newSalt; iterations = ITERATIONS;
     revision += 1;
+    if (shadows.length) pendingRotation = rotationId;
+    if (_debug.simulateCrash === 'phase2') throw simulatedCrash();
+
+    // Phase 3: promote the shadow copies. If this fails, the new passphrase is already active and
+    // startup recovery (or the next save) finishes the promotion, so this is not reported as a failure.
+    if (shadows.length) await finishPendingRotation(newKey);
+    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
     unsaved = false;
     emit();
     return status();
@@ -566,7 +725,7 @@ export async function verifyPersisted() {
     if (stored.get(key) !== value) throw Error('The saved Vault does not match your current data.');
   }
   if (globalThis.indexedDB) {
-    const photos = await readRawPhotos();
+    const photos = await resolveLivePhotos(await readRawPhotos(), activeKey, pendingRotation);
     if (photos.length !== photoMemory.size) throw Error('The saved photos do not match your current photos.');
     for (const record of photos) {
       if (!photoMemory.has(record.id)) throw Error('The saved photos do not match your current photos.');
@@ -587,6 +746,9 @@ export const _debug = {
   photoCount: () => photoMemory.size,
   rawKeys: () => raw.keys(),
   rawGet: key => raw.get(key),
+  // Test hook: 'phase1' stops right after the shadow photo writes, 'phase2' right after the envelope commit.
+  simulateCrash: null,
+  pendingRotation: () => pendingRotation,
   reset: storage => {
     if (installed && storage) {
       const proto = Object.getPrototypeOf(storage);
@@ -595,7 +757,7 @@ export const _debug = {
     if (installed && globalThis.IDBObjectStore && native.getAll) {
       for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = native[name];
     }
-    installed = false; mode = 'plain'; lastWriteError = null; unsaved = false; keyChangeInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 
