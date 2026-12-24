@@ -1,3 +1,4 @@
+import { isLocked, startVaultSecurity } from './collection-store.js';
 import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { collectionValue, formatValue } from './values.mjs';
@@ -39,6 +40,7 @@ function loadCatalogueTools() {
 const toolsReady = () => Boolean(watchPhoto);
 
 const byId = id => document.getElementById(id);
+startVaultSecurity({ reload: () => { reloadCollection(); latestPhotos().catch(() => {}); } });
 const db = openCollection();
 const preparePhoto = async file => (await import('../assets/js/vault-photos.js')).preparePhoto(file);
 let prices, wrist;
@@ -135,6 +137,8 @@ async function loadBackup() {
       db, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
       reloadWishlist: () => { wishlist.load(); warmCollection(); }
     });
+    const { setupBundleTools } = await import('./backup.js');
+    setupBundleTools({ db, latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
     byId('backup-feedback').textContent = '';
     refreshBackupControls();
   } catch {
@@ -1804,3 +1808,5 @@ history.replaceState({ vaultTab: 'home', vaultIndex: 0 }, '');
 showTab('home', { focus: false });
 updateOnline();
 reloadCollection();
+
+window.addEventListener('vault-unlocked', () => { reloadCollection(); latestPhotos().catch(() => {}); });
