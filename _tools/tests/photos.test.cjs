@@ -539,9 +539,13 @@ test('private Vault views load every declared photo shard uniformly, while publi
   if (typeof location === 'undefined') Object.defineProperty(globalThis, 'location', { value: new URL('https://mrtictoctalk.com/collector-vault/'), configurable: true });
   URL.createObjectURL = () => 'blob:test';
   let calls = [], savedManifest;
+  const slow = Promise.withResolvers();
   globalThis.fetch = async url => {
     url = String(url); calls.push(url);
     const name = url.split('/').pop();
+    if (name.startsWith('omega-slow-')) await slow.promise;
+    if (name.startsWith('rolex-public-')) return Response.json(json('watch-search/data/photos/rolex.json'));
+    if (url === shards.tudor.photos['tudor-one'].thumb) return new Response('image', { headers: { 'Content-Type': 'image/webp' } });
     const brand = Object.keys(shards).find(key => name.startsWith(key + '-'));
     if (brand && url.includes('/watch-search/data/photos/') && name.endsWith('.json')) return { ok: true, json: async () => clone(shards[brand]), blob: async () => null };
     if (name === 'photos.json') return { ok: true, json: async () => savedManifest };
@@ -563,14 +567,31 @@ test('private Vault views load every declared photo shard uniformly, while publi
     }
     for (const [set, expected] of privateSets) assert.deepEqual(set, expected);
 
+    // One stalled shard must not hold up a ready private thumbnail.
+    calls = []; scenario++;
+    const frame = watchPhoto(tudorRecord, { privateView: true, data: manifest('slow') });
+    await settle(() => frame.querySelector('img').src === 'blob:test');
+    slow.resolve();
+    assert.deepEqual(shardCalls(calls), expectedShards('slow'));
+    assert.equal(frame.querySelector('img').src, 'blob:test', 'Tudor paints before Omega resolves');
+
     // Public browse of one Tudor: only the Tudor shard is requested.
     calls = []; scenario++;
     watchPhoto(tudorRecord, { size: 96, data: manifest('public') });
     await settle(() => shardCalls(calls).length >= 1);
     assert.deepEqual(shardCalls(calls), [expectedShards('public')[2]]);
     calls = []; scenario++;
-    watchPhoto(rolexRecord, { size: 96, privateView: false, data: manifest('public') });
-    await settle(() => shardCalls(calls).length >= 1);
+    const app = read('app/app.js');
+    const options = app.match(/pick\.append\(photoOf\(record, (\{[^}]+\})/)[1];
+    const addPhoto = new Function('watchPhoto', 'photoData', 'catalogue',
+      app.slice(app.indexOf('function photoOf('), app.indexOf('function shoppingLink(')) +
+      'return watch => photoOf(watch, ' + options + ');')(watchPhoto, manifest('public'));
+    const results = ['M126200-0002', 'M128235-0009', 'M126067-0002'].map(code => {
+      const img = addPhoto(records.find(record => record.product_code === code)).querySelector('img');
+      return { img, expected: 'https://mrtictoctalk.com/mrtictoctalk-watch-media/rolex/' + code.toLowerCase() + '-thumb.webp' };
+    });
+    await settle(() => results.every(({ img, expected }) => img.src === expected));
+    for (const { img, expected } of results) assert.equal(img.src, expected);
     assert.deepEqual(shardCalls(calls), [expectedShards('public')[1]]);
 
     // The saved Vault detail view (savedPhoto) also loads every declared shard, whatever the saved watch.
@@ -685,5 +706,12 @@ test('concurrent jsDelivr thumbnail fetches never exceed 6 in flight', async () 
   } finally {
     globalThis.fetch = originalFetch;
     URL.createObjectURL = originalCreate;
+  }
+});
+
+test('Vault captions preserve hyphens in names, product codes and dial descriptions', () => {
+  const caption = new Function(read('app/app.js').match(/^const caption = .*$/m)[0] + ' return caption;')();
+  for (const value of ['Rolex Day-Date 36', 'M126200-0002', 'M128235-0009', 'M126067-0002', 'Rosé-colour', 'Day - Date']) {
+    assert.equal(caption(value), value);
   }
 });

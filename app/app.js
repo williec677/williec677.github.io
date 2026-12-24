@@ -19,7 +19,7 @@ function button(label, action, className) {
   control.addEventListener('click', action);
   return control;
 }
-const caption = value => String(value ?? '').replace(/\s+[-–—]+\s+/g, ' · ');
+const caption = value => String(value ?? '').replace(/\s+[–—]+\s+/g, ' · ');
 const referenceKey = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 let completion, meter, setupFilters, itemOf, clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto,
   priceIndex, pricePanel;
@@ -307,7 +307,7 @@ document.querySelectorAll('[data-open]').forEach(control => control.addEventList
   else navigateTab(control.dataset.open);
 }));
 
-function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
+function photoOf(watch, { large = false, credit = false, owner = true, privateView = true } = {}) {
   const source = owner && (large ? photos?.full(watch.id) : photos?.thumb(watch.id));
   const size = large ? 340 : 160;
   if (source) {
@@ -319,8 +319,8 @@ function photoOf(watch, { large = false, credit = false, owner = true } = {}) {
     figure.append(img);
     return figure;
   }
-  const figure = watchPhoto(watch, { size, data: photoData, context: catalogue, privateView: true });
-  if (credit && photoData) {
+  const figure = watchPhoto(watch, { size, data: photoData, context: catalogue, privateView, caption: credit && !privateView });
+  if (privateView && credit && photoData) {
     const photo = photoFor(watch, photoData, catalogue);
     if (photo.matched) {
       const creditLine = make('p', undefined, 'photo-credit');
@@ -942,7 +942,7 @@ function appendResults() {
     }
     const price = prices.forRecord(record)?.value;
     if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + price.label, 'watch-value'));
-    pick.append(photoOf(record, { owner: false }), copy);
+    pick.append(photoOf(record, { owner: false, privateView: false }), copy);
     const quick = button('Add', () => quickAdd(item, destination, quick), 'quick-add');
     quick.dataset.variant = record.id;
     quick.dataset.name = name + ' ' + record.product_code;
@@ -1168,7 +1168,7 @@ function openPreview(record) {
   const root = byId('preview-content');
   const item = itemOf(record, photoData);
   byId('preview-title').textContent = watchName(item);
-  const hero = photoOf(record, { large: true, owner: false, credit: true });
+  const hero = photoOf(record, { large: true, owner: false, credit: true, privateView: false });
   hero.classList.add('detail-photo');
   root.replaceChildren(hero, make('p', caption(item.reference), 'reference'));
   const actions = make('div', undefined, 'actions');

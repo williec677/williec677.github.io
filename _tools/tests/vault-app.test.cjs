@@ -271,7 +271,9 @@ test('Built Vault has one public canonical, matching structured data and one sit
   const html = built('app/index.html');
   const url = 'https://mrtictoctalk.com/app/';
   assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(match => match[1]), [url]);
-  assert.doesNotMatch(html, /noindex|nofollow/i);
+  // Sponsored links carry rel="nofollow" independently of the page's indexing policy.
+  assert.match(html, /<meta name="robots" content="index, follow">/i);
+  assert.doesNotMatch(html, /<meta\b[^>]*(?:noindex|nofollow)/i);
   assert.match(html, /Where are my watches saved/);
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(data['@type'], 'WebApplication');
@@ -281,7 +283,7 @@ test('Built Vault has one public canonical, matching structured data and one sit
 
 test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 28;/);
+  assert.match(source, /const VERSION = 29;/);
   const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
   const cache = new Map();
   const handlers = new Map();
