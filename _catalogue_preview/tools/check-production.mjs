@@ -213,7 +213,14 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     ].join('\n'))
     .replaceAll('github.event.pull_request.base.sha', 'steps.baseline.outputs.sha');
   const exactBaselineSwitch = baseWorkflow !== matchedBaselineWorkflow && headWorkflow === matchedBaselineWorkflow;
-  assert(exactBaselineSwitch || outsideNodeStep(headWorkflow) === outsideNodeStep(baseWorkflow),
+  // One-time exception approved by Will (Dec 24, 2026): permit only the exact SHA pinning of
+  // actions/checkout and actions/jekyll-build-pages in PR #183. Once that pinned workflow is on the
+  // base, baseWorkflow equals matchedPinnedWorkflow, so this is false for every later pull request.
+  const matchedPinnedWorkflow = baseWorkflow
+    .replaceAll('        uses: actions/checkout@v7\n', '        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n')
+    .replaceAll('        uses: actions/jekyll-build-pages@v1\n', '        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1\n');
+  const exactShaPinSwitch = baseWorkflow !== matchedPinnedWorkflow && headWorkflow === matchedPinnedWorkflow;
+  assert(exactBaselineSwitch || exactShaPinSwitch || outsideNodeStep(headWorkflow) === outsideNodeStep(baseWorkflow),
     'The pr-checks workflow may not change outside its catalogue step');
   if (collectionOnly && paths.includes(WORKFLOW)) {
     assert(exactBaselineSwitch, 'Unexpected branch change ' + WORKFLOW + ' in a collection integration');
