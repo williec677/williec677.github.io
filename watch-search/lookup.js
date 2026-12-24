@@ -39,6 +39,16 @@ function sizeWords(value) {
     size, size + 'mm', ...words(size + ' mm')
   ]);
 }
+const decimalSize = value => /^\d+\.\d+$/.test(value);
+// Words a record carries apart from the bare decimal digits of its decimal case sizes. A decimal size such as "41.2"
+// still gives "41" and "mm", but not the bare "2", so a model-number query such as "GMT 2" can be told apart from a
+// watch that only matches "2" through its 41.2 mm case.
+function nonDecimalWords(record) {
+  const sizes = String(record.case_size_mm ?? '').split(' x ').filter(Boolean);
+  return new Set([...[record.maker, record.collection, record.model].flatMap(identityWords),
+    ...rawWords([record.dial, record.bezel, record.bracelet, record.metal].join(' ')),
+    ...sizes.flatMap(size => decimalSize(size) ? [size, size + 'mm', size.split('.')[0], 'mm'] : sizeWords(size))]);
+}
 
 export function materialOf(record) {
   const metal = normalize(record.metal);
@@ -132,6 +142,7 @@ function recordWords(record) {
 
 export function createLookup(records, aliases = []) {
   const terms = new Map(records.map(record => [record, new Set(recordWords(record))]));
+  const plain = new Map(records.map(record => [record, nonDecimalWords(record)]));
   const engine = indexFields(records, record => [...terms.get(record)]);
   const vocabulary = unique([...terms.values()].flatMap(set => [...set])).sort();
   const refTable = new Map(), punctuatedRefs = new Map(), prefixes = new Map(), corrections = new Map();
@@ -188,6 +199,7 @@ export function createLookup(records, aliases = []) {
   function query(text, { autocorrect = true } = {}) {
     const pieces = normalize(text).trim().split(/\s+/).filter(Boolean);
     // A two-dimension case size can be typed with "x" ("35 x 43", "35x43"); records index each dimension, so read the "x" as a separator.
+    const typedDecimal = /\d\.\d/.test(normalize(text));
     const originalTerms = words(String(text ?? '').replace(/(\d)\s*[x×]\s*(?=\d)/gi, (_, digit) => digit + ' '));
     const result = { watches: [], brands: [], models: [], ignored: [], corrections: [], brandOnly: false, terms: originalTerms };
     if (!originalTerms.length) return result;
@@ -270,7 +282,13 @@ export function createLookup(records, aliases = []) {
       result.watches = correctedAlias.available ? correctedAlias.watches : [];
     } else {
       const hits = found.length ? found : wordResults(engine, queryTerms);
-      result.watches = hits.map(hit => records[hit.id]).sort((a, b) =>
+      // Without a typed decimal, a Certina watch whose only match for a numeric term is the decimal digit of its case
+      // size (such as a 41.2 mm Certina DS-X GMT for "GMT 2") is not a match. Other watches and queries that type a
+      // decimal keep main's results.
+      const matchesTerm = (set, word) => [...set].some(term => term === word || (!digit.test(word) && term.startsWith(word)));
+      const decimalOnly = record => !typedDecimal && record.maker === 'Certina' && queryTerms.some(word => /^\d+$/.test(word) &&
+        matchesTerm(terms.get(record), word) && !matchesTerm(plain.get(record), word));
+      result.watches = hits.map(hit => records[hit.id]).filter(record => !decimalOnly(record)).sort((a, b) =>
         queryTerms.filter(word => terms.get(b).has(word)).length - queryTerms.filter(word => terms.get(a).has(word)).length);
       result.brands = brands.filter(({ maker }) => queryTerms.some(word =>
         words(maker).some(term => !digit.test(word) && term.startsWith(word))));

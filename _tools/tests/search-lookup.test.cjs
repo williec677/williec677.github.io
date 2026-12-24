@@ -267,3 +267,22 @@ test('a partial dotted reference such as Omega "310.20" still matches by referen
   assert.deepEqual(found('Omega 310.20'), ['omega-310-20-42-50-02-001']);
   assert.deepEqual(found('310.20.42'), ['omega-310-20-42-50-02-001']);
 });
+
+test('decimal collection names and decimal sizes with a spaced mm keep the results from before the Certina change', async () => {
+  for (const query of ['Code 11.59', 'Audemars Piguet Code 11.59']) {
+    const watches = (await run(query)).watches;
+    assert.equal(watches.length, 91, query);
+    assert.ok(watches.every(watch => watch.maker === 'Audemars Piguet' && /11\.59/.test(watch.collection + ' ' + watch.model)), query);
+  }
+  assert.equal((await run('Archimede SportTaucher 41.5 mm')).watches.length, 19);
+  assert.equal((await run('Alpina Alpiner 37.5 mm')).watches.length, 6);
+});
+
+test('"GMT 2" returns only the Rolex GMT-Master II, with no Certina DS-X GMT watch matched through its 41.2 mm case', async () => {
+  const expected = fromFamily('Rolex', 'GMT-Master II').map(record => record.id).sort();
+  assert.equal(expected.length, 13);
+  const watches = (await run('GMT 2')).watches;
+  assert.deepEqual(watches.map(record => record.id).sort(), expected);
+  assert.ok(!watches.some(watch => watch.maker === 'Certina'));
+  assert.ok(records.some(record => record.maker === 'Certina' && record.model === 'DS-X GMT' && String(record.case_size_mm).includes('41.2')));
+});

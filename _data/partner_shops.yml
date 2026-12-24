@@ -55,6 +55,50 @@
   short: "Sentinel watch pre orders"
   blurb: "Sentinel automatic watches with a hexagonal case and a Miyota 90S5 movement. The Verdant Sentinel is open for pre orders as of December 9, 2026."
 
+- id: addiesdive
+  name: "Addiesdive"
+  group: watches
+  kind: link
+  active: true
+  url: "https://addiesdivewatches.de/?ref=hhpwyvjv"
+  code: "MRTICTOCTALK"
+  short: "affordable automatic dive watches"
+  blurb: "Affordable automatic dive watches. Coupon code MRTICTOCTALK."
+- id: ferro
+  name: "Ferro & Company Watches"
+  group: watches
+  kind: link
+  active: true
+  url: "https://www.ferrowatches.com?ref=mrtictoctalk"
+  code: "MRTICTOCTALK"
+  short: "retro racing, pilot and dress watches"
+  blurb: "Retro racing, pilot and dress watches. Coupon code MRTICTOCTALK for 10% off."
+- id: suitisbest
+  name: "Suitisbest"
+  group: straps
+  kind: link
+  active: true
+  url: "https://suitisbest.com/?referral_code=C0XTRADCGTLS"
+  code: "mrtictoctalk"
+  short: "smartwatch bands and accessories"
+  blurb: "Smartwatch bands and accessories. Coupon code mrtictoctalk."
+- id: japan-watch-parts
+  name: "Japan Watch Parts"
+  group: accessories
+  kind: link
+  active: true
+  url: "https://www.japanwatchparts.co.uk/?ref=mrtictoctalk"
+  short: "Japanese watch parts"
+  blurb: "Japanese watch parts for repairs and mods."
+- id: watchlog
+  name: "Watchlog"
+  group: accessories
+  kind: link
+  active: true
+  url: "https://www.watchlog.dev/r/william-c"
+  short: "watch price tracking"
+  blurb: "Watch price tracking and price drop alerts for collectors."
+
 # ---- Pending or inactive programs (December 2026). Do NOT activate before approval. ----
 # Blurbs below are reader facing so they are ready the day a program is approved and a link is pasted in.
 # MEZZAR is skipped and stays inactive (not promoted).

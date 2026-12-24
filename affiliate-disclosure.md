@@ -4,7 +4,7 @@ title: Affiliate Disclosure
 permalink: /affiliate-disclosure/
 description: "How the MrTicTocTalk Journal earns money from affiliate links."
 ---
-_Last updated: December 9, 2026_
+_Last updated: December 23, 2026_
 
 Some posts on this site contain affiliate links. I earn a commission if you buy through them, at no extra cost to you. It helps keep the Journal free.
 
@@ -18,6 +18,13 @@ Some posts on this site contain affiliate links. I earn a commission if you buy 
 * **STYX Watch Protection.** Links to styxwatch.com carry my referral code. I earn a commission on purchases made through those links.
 * **Sangamon Watches.** Links to sangamonwatches.com carry my referral code. I earn a commission on purchases made through those links.
 * **Northern Star Watch.** Links to northernstarwatch.com carry my referral code. I earn a commission on watch pre orders made through those links.
+* **Addiesdive.** Links to addiesdivewatches.de carry my referral code, and MRTICTOCTALK is my coupon code there. I earn a commission on purchases made through those links or with that code.
+* **Ferro & Company Watches.** Links to ferrowatches.com carry my referral code, and MRTICTOCTALK is my coupon code there for 10% off. I earn a commission on purchases made through those links or with that code.
+* **Suitisbest.** Links to suitisbest.com carry my referral code, and mrtictoctalk is my coupon code there. I earn a commission on purchases made through those links or with that code.
+* **Japan Watch Parts.** Links to japanwatchparts.co.uk carry my referral code. I earn a commission on purchases made through those links.
+* **Watchlog.** Links to watchlog.dev are my referral links. I earn a commission on paid plans bought through those links.
+
+The same partner links can appear in Collector's Vault at mrtictoctalk.com/app/, in the Partner shops section.
 
 **What affiliate links do not change:**
 
