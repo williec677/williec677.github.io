@@ -44,36 +44,65 @@ function wipeWebStorage(storage) {
   return removed;
 }
 
-function deleteDatabase(idb, name) {
+// Connections this tab holds itself must be closed first, or this tab alone would block its own delete.
+async function closeOwnConnections(env) {
+  try { env.closeVaultConnections?.(); } catch { /* Deletion below still reports any block. */ }
+  try {
+    const photos = await import('../assets/js/vault-photos.js');
+    photos.closePhotoDatabase?.();
+  } catch { /* Photo module unavailable: no photo connection is held. */ }
+}
+
+export const DELETE_WAIT_MS = 3000;
+const DELETE_ATTEMPTS = 2;
+
+// Resolves only when the delete really finishes. A blocked request is given time (the blocking
+// connection may close) and retried; if it is still blocked, or it errors, the result is a failure.
+function deleteDatabaseOnce(idb, name, waitMs) {
   return new Promise(resolve => {
     let request;
-    try { request = idb.deleteDatabase(name); } catch { resolve({ name, ok: false }); return; }
-    const timer = setTimeout(() => resolve({ name, ok: false, blocked: true }), 8000);
-    request.onsuccess = () => { clearTimeout(timer); resolve({ name, ok: true }); };
-    request.onerror = () => { clearTimeout(timer); resolve({ name, ok: false }); };
-    // Blocked means another open connection holds it; it is deleted once that connection closes.
-    request.onblocked = () => { clearTimeout(timer); resolve({ name, ok: false, blocked: true }); };
+    let settled = false;
+    let blocked = false;
+    let timer;
+    const done = result => { if (settled) return; settled = true; clearTimeout(timer); resolve(result); };
+    try { request = idb.deleteDatabase(name); } catch { done({ name, ok: false, error: true }); return; }
+    timer = setTimeout(() => done({ name, ok: false, blocked, timedOut: true }), waitMs);
+    request.onsuccess = () => done({ name, ok: true });
+    request.onerror = () => done({ name, ok: false, error: true });
+    // Blocked means another open connection still holds the database. Wait for onsuccess or the timeout.
+    request.onblocked = () => { blocked = true; };
   });
 }
 
-// Empty every object store first, so owner photos are gone even while another open
-// connection (this page keeps its photo database open) blocks deleting the database itself.
+async function deleteDatabase(idb, name, waitMs) {
+  let result;
+  for (let attempt = 0; attempt < DELETE_ATTEMPTS; attempt++) {
+    result = await deleteDatabaseOnce(idb, name, waitMs);
+    if (result.ok || result.error) break;
+  }
+  return result;
+}
+
+// Empty every object store first, so owner photos are gone even if deleting the database itself fails.
 function clearDatabase(idb, name) {
   return new Promise(resolve => {
     let request;
     let existed = true;
-    try { request = idb.open(name); } catch { resolve(false); return; }
+    let settled = false;
+    const done = ok => { if (!settled) { settled = true; resolve(ok); } };
+    try { request = idb.open(name); } catch { done(false); return; }
     request.onupgradeneeded = () => { existed = false; };
-    request.onerror = () => resolve(false);
-    request.onblocked = () => resolve(false);
+    request.onerror = () => done(false);
+    request.onblocked = () => done(false);
     request.onsuccess = () => {
       const db = request.result;
-      const stores = [...db.objectStoreNames];
+      if (settled) { db.close(); return; } // Opened late after a block: never keep a connection that blocks deletion.
       const finish = ok => {
         db.close();
         if (!existed) { try { idb.deleteDatabase(name); } catch { /* Nothing stored. */ } }
-        resolve(ok);
+        done(ok);
       };
+      const stores = [...db.objectStoreNames];
       if (!stores.length) { finish(true); return; }
       try {
         const tx = db.transaction(stores, 'readwrite');
@@ -85,33 +114,41 @@ function clearDatabase(idb, name) {
   });
 }
 
-function countRecords(idb, name) {
+// Counts records left in a database. Returns { ok: true, count } or, when the database cannot be
+// opened or read, { ok: false, count: null, error }. An access error is never reported as 0 records.
+export function countRecords(idb, name) {
   return new Promise(resolve => {
     let request;
     let existed = true;
-    try { request = idb.open(name); } catch { resolve(0); return; }
+    let settled = false;
+    const done = result => { if (!settled) { settled = true; resolve(result); } };
+    const fail = error => done({ ok: false, count: null, error });
+    try { request = idb.open(name); } catch { fail('open'); return; }
     request.onupgradeneeded = () => { existed = false; };
-    request.onerror = () => resolve(0);
+    request.onerror = () => fail('open');
+    request.onblocked = () => fail('blocked');
     request.onsuccess = () => {
       const db = request.result;
-      if (!existed) { db.close(); try { idb.deleteDatabase(name); } catch {} resolve(0); return; }
+      if (settled) { db.close(); return; }
+      if (!existed) { db.close(); try { idb.deleteDatabase(name); } catch {} done({ ok: true, count: 0 }); return; }
       const stores = [...db.objectStoreNames];
-      if (!stores.length) { db.close(); resolve(0); return; }
+      if (!stores.length) { db.close(); done({ ok: true, count: 0 }); return; }
       try {
         const tx = db.transaction(stores, 'readonly');
         let total = 0;
         for (const store of stores) {
           const count = tx.objectStore(store).count();
           count.onsuccess = () => { total += count.result; };
+          count.onerror = () => { try { db.close(); } catch {} fail('read'); };
         }
-        tx.oncomplete = () => { db.close(); resolve(total); };
-        tx.onerror = tx.onabort = () => { db.close(); resolve(0); };
-      } catch { db.close(); resolve(0); }
+        tx.oncomplete = () => { db.close(); done({ ok: true, count: total }); };
+        tx.onerror = tx.onabort = () => { db.close(); fail('read'); };
+      } catch { db.close(); fail('read'); }
     };
   });
 }
 
-async function wipeIndexedDB(idb) {
+async function wipeIndexedDB(idb, env) {
   if (!idb) return [];
   const names = new Set([PHOTO_DB, ...KNOWN_LOCK_DBS]);
   if (typeof idb.databases === 'function') {
@@ -122,13 +159,19 @@ async function wipeIndexedDB(idb) {
       }
     } catch { /* Fall back to the known database names. */ }
   }
+  const waitMs = Number.isFinite(env?.eraseDeleteWaitMs) && env.eraseDeleteWaitMs > 0 ? env.eraseDeleteWaitMs : DELETE_WAIT_MS;
+  await closeOwnConnections(env);
   const results = [];
   for (const name of names) {
     const cleared = await clearDatabase(idb, name);
-    const deleted = await deleteDatabase(idb, name);
+    await closeOwnConnections(env);
+    const deleted = await deleteDatabase(idb, name, waitMs);
     const left = await countRecords(idb, name);
-    // A blocked delete is acceptable only when every store was emptied.
-    results.push({ name, ok: cleared && left === 0, deleted: deleted.ok, left });
+    // Erase is verified only when the database itself was deleted and a successful read confirms it is empty.
+    const verifiedEmpty = left.ok === true && left.count === 0;
+    const failure = !deleted.ok ? (deleted.blocked ? 'blocked' : 'error') : !verifiedEmpty ? 'unverified' : null;
+    results.push({ name, ok: deleted.ok && verifiedEmpty, deleted: deleted.ok, cleared,
+      left: left.ok ? left.count : null, verified: left.ok === true, failure });
   }
   return results;
 }
@@ -171,19 +214,38 @@ export async function permanentlyEraseAllData(env = globalThis) {
   const report = { localStorage: [], sessionStorage: [], databases: [], caches: [], workers: 0, remaining: [] };
   report.localStorage = wipeWebStorage(env.localStorage);
   try { env.sessionStorage?.clear(); } catch { /* Verified below when readable. */ }
-  report.databases = await wipeIndexedDB(env.indexedDB);
+  report.databases = await wipeIndexedDB(env.indexedDB, env);
   try { report.caches = await wipeCaches(env.caches); } catch { /* Cache storage may be unavailable. */ }
   try { report.workers = await unregisterWorkers(env.navigator?.serviceWorker); } catch { /* Optional. */ }
   // Second pass: another open tab may have written while the first pass ran.
   wipeWebStorage(env.localStorage);
   report.remaining = remaining(env);
   report.databasesBlocked = report.databases.filter(db => !db.ok).map(db => db.name);
+  report.databaseFailures = report.databases.filter(db => !db.ok)
+    .map(db => ({ name: db.name, failure: db.failure, recordsLeft: db.left }));
   try {
     if (env.caches?.keys) report.cachesLeft = await env.caches.keys();
   } catch { report.cachesLeft = []; }
   report.complete = report.remaining.length === 0 && report.databasesBlocked.length === 0 &&
     (report.cachesLeft ?? []).length === 0;
+  report.ok = report.complete;
   return report;
+}
+
+export function eraseFailureMessage(report) {
+  const failures = report?.databaseFailures ?? [];
+  const parts = [];
+  const named = kind => failures.filter(item => item.failure === kind).map(item => item.name);
+  const blocked = named('blocked');
+  const errored = named('error');
+  const unverified = named('unverified');
+  if (blocked.length) parts.push('the Vault database ' + blocked.join(', ') + ' could not be deleted because it is still open');
+  if (errored.length) parts.push('the Vault database ' + errored.join(', ') + ' could not be deleted because the browser reported an error');
+  if (unverified.length) parts.push('the Vault database ' + unverified.join(', ') + ' could not be checked to confirm it is empty');
+  if ((report?.remaining ?? []).length) parts.push('some saved Vault records are still stored');
+  if ((report?.cachesLeft ?? []).length) parts.push('some saved Vault offline files are still stored');
+  const detail = parts.length ? ': ' + parts.join('; ') : '';
+  return 'Erase did not finish' + detail + '. Nothing was marked as erased. Close every other Collector\'s Vault tab or window, then try again.';
 }
 
 export function setupErase({ status } = {}) {
@@ -233,7 +295,7 @@ export function setupErase({ status } = {}) {
     }
     if (!report.complete) {
       erasing = false;
-      feedback.textContent = 'Some data could not be erased. Close other Collector\'s Vault tabs or windows, then try again.';
+      feedback.textContent = eraseFailureMessage(report);
       return;
     }
     try { sessionStorage.setItem(ERASED_FLAG, '1'); } catch { /* The reload still shows an empty Vault. */ }

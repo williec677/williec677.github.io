@@ -230,7 +230,7 @@ function seededEnvironment() {
       'mrtictoctalk:collection:v1:lock': { gate: '1' },
       'mrtictoctalk:/collector-vault/:v2:lock': { gate: '1' }
     }),
-    caches: memoryCaches(['mrtictoctalk-vault-app-shell-31', 'mrtictoctalk-vault-app-photos-31']),
+    caches: memoryCaches(['mrtictoctalk-vault-app-shell-32', 'mrtictoctalk-vault-app-photos-32']),
     navigator: { serviceWorker: {
       getRegistrations: async () => [{ scope: 'https://mrtictoctalk.com/app/', active: { scriptURL: 'https://mrtictoctalk.com/app/sw.js' },
         unregister: async () => { unregistered++; return true; } }],
@@ -293,4 +293,177 @@ test('synthetic private markers never reach analytics, third-party requests or U
   const result = spawnSync(python, [script, site], { encoding: 'utf8', timeout: 240000 });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /PASS vault security browser checks/);
+});
+
+// ---- Permanent erase must never report success when IndexedDB deletion fails, is blocked, or cannot be verified ----
+
+// Wraps the memory IndexedDB: deleteDatabase can fail or be blocked, open can fail, and a held
+// connection in this tab blocks deletion until it is closed (as a real browser does).
+function faultyIndexedDB(initial, faults = {}) {
+  const base = memoryIndexedDB(initial);
+  const log = { deletes: [], closes: 0, held: new Set(faults.heldOpen ?? []) };
+  const later = fn => queueMicrotask(fn);
+  return {
+    log,
+    dbs: base.dbs,
+    databases: base.databases,
+    closeHeld() { log.closes++; log.held.clear(); },
+    open(name) {
+      if (faults.openError) {
+        const request = {};
+        later(() => request.onerror?.());
+        return request;
+      }
+      const request = base.open(name);
+      if (faults.readError) {
+        const baseSuccess = () => request.onsuccess;
+        let handler;
+        Object.defineProperty(request, 'onsuccess', {
+          get: () => handler,
+          set: fn => {
+            handler = () => {
+              const db = request.result;
+              const transaction = db.transaction;
+              db.transaction = (stores, mode) => {
+                if (mode === 'readonly') {
+                  const tx = {};
+                  tx.objectStore = () => ({ count() { const r = {}; later(() => tx.onerror?.()); return r; } });
+                  return tx;
+                }
+                return transaction(stores, mode);
+              };
+              fn();
+            };
+          }
+        });
+        void baseSuccess;
+      }
+      return request;
+    },
+    deleteDatabase(name) {
+      log.deletes.push(name);
+      const request = {};
+      if (faults.deleteError) { later(() => request.onerror?.()); return request; }
+      if (faults.deleteBlocked || log.held.has(name)) {
+        later(() => request.onblocked?.());
+        if (faults.deleteBlocked) return request;
+        // Held by this tab: completes only once that connection is closed.
+        const poll = setInterval(() => {
+          if (!log.held.has(name)) { clearInterval(poll); base.dbs.delete(name); request.onsuccess?.(); }
+        }, 5);
+        return request;
+      }
+      return base.deleteDatabase(name);
+    }
+  };
+}
+
+const eraseEnv = indexedDB => ({ localStorage: memoryStorage({ 'mrtictoctalk:collection:v1': MARKER }),
+  sessionStorage: memoryStorage(), indexedDB, caches: memoryCaches([]), navigator: {}, eraseDeleteWaitMs: 30 });
+
+test('deleteDatabase onerror makes Permanent Erase report failure, never success', async () => {
+  const { permanentlyEraseAllData, eraseFailureMessage } = await import(moduleUrl('app/erase.js'));
+  const indexedDB = faultyIndexedDB({ 'mrtictoctalk-vault-photos': { a: MARKER } }, { deleteError: true });
+  const report = await permanentlyEraseAllData(eraseEnv(indexedDB));
+  assert.equal(report.complete, false, JSON.stringify(report));
+  assert.equal(report.ok, false);
+  assert.ok(report.databasesBlocked.includes('mrtictoctalk-vault-photos'));
+  assert.ok(report.databaseFailures.every(item => item.failure === 'error'), JSON.stringify(report.databaseFailures));
+  const message = eraseFailureMessage(report);
+  assert.match(message, /Erase did not finish/);
+  assert.match(message, /mrtictoctalk-vault-photos.* could not be deleted because the browser reported an error/);
+  assert.match(message, /Close every other Collector's Vault tab or window, then try again\./);
+});
+
+test('deleteDatabase onblocked makes Permanent Erase report failure after waiting and retrying, never success', async () => {
+  const { permanentlyEraseAllData, eraseFailureMessage } = await import(moduleUrl('app/erase.js'));
+  const indexedDB = faultyIndexedDB({ 'mrtictoctalk-vault-photos': { a: MARKER } }, { deleteBlocked: true });
+  const report = await permanentlyEraseAllData(eraseEnv(indexedDB));
+  assert.equal(report.complete, false, JSON.stringify(report));
+  assert.equal(report.ok, false);
+  // Stores were emptied, which the old code treated as success; a blocked delete is now a failure.
+  assert.equal(indexedDB.dbs.get('mrtictoctalk-vault-photos')?.size ?? 0, 0);
+  assert.ok(report.databaseFailures.some(item => item.name === 'mrtictoctalk-vault-photos' && item.failure === 'blocked'));
+  assert.ok(indexedDB.log.deletes.filter(name => name === 'mrtictoctalk-vault-photos').length >= 2, 'blocked delete retried');
+  assert.match(eraseFailureMessage(report), /could not be deleted because it is still open/);
+});
+
+test('erase closes IndexedDB connections held by this tab before deleteDatabase, so its own photo connection cannot block it', async () => {
+  const { permanentlyEraseAllData } = await import(moduleUrl('app/erase.js'));
+  const indexedDB = faultyIndexedDB({ 'mrtictoctalk-vault-photos': { a: MARKER } }, { heldOpen: ['mrtictoctalk-vault-photos'] });
+  const env = eraseEnv(indexedDB);
+  env.closeVaultConnections = () => indexedDB.closeHeld();
+  const report = await permanentlyEraseAllData(env);
+  assert.ok(indexedDB.log.closes >= 1, 'own connections closed');
+  assert.equal(report.complete, true, JSON.stringify(report));
+  assert.equal(indexedDB.dbs.has('mrtictoctalk-vault-photos'), false);
+});
+
+test('the owner photo store closes its connection on request and on versionchange', async () => {
+  const photos = await import(moduleUrl('assets/js/vault-photos.js'));
+  const connections = [];
+  const previous = globalThis.indexedDB;
+  globalThis.indexedDB = {
+    open() {
+      const request = {};
+      queueMicrotask(() => {
+        const db = { closed: false, close() { this.closed = true; },
+          transaction() { const tx = { objectStore: () => ({ getAll() { const r = { result: [] }; queueMicrotask(() => tx.oncomplete?.()); return r; } }) }; return tx; } };
+        connections.push(db);
+        request.result = db;
+        request.onsuccess?.();
+      });
+      return request;
+    }
+  };
+  try {
+    const store = photos.openPhotoStore();
+    await store.init();
+    assert.equal(connections.length, 1);
+    connections[0].onversionchange();
+    assert.equal(connections[0].closed, true, 'versionchange closes the connection');
+    await store.init();
+    assert.equal(connections.length, 2, 'store reopens after its connection closed');
+    photos.closePhotoDatabase();
+    assert.equal(connections[1].closed, true, 'closePhotoDatabase closes the connection');
+  } finally {
+    if (previous === undefined) delete globalThis.indexedDB; else globalThis.indexedDB = previous;
+  }
+});
+
+test('countRecords never returns 0 on IndexedDB open or read errors, and erase verification fails', async () => {
+  const { permanentlyEraseAllData, countRecords, eraseFailureMessage } = await import(moduleUrl('app/erase.js'));
+  const openFails = faultyIndexedDB({ 'mrtictoctalk-vault-photos': { a: MARKER } }, { openError: true });
+  const opened = await countRecords(openFails, 'mrtictoctalk-vault-photos');
+  assert.equal(opened.ok, false);
+  assert.equal(opened.count, null);
+  assert.notEqual(opened.count, 0);
+  const throws = await countRecords({ open() { throw new Error('denied'); } }, 'mrtictoctalk-vault-photos');
+  assert.equal(throws.ok, false);
+  assert.equal(throws.count, null);
+
+  const readFails = faultyIndexedDB({ 'mrtictoctalk-vault-photos': { a: MARKER } }, { readError: true });
+  const read = await countRecords(readFails, 'mrtictoctalk-vault-photos');
+  assert.equal(read.ok, false);
+  assert.equal(read.count, null);
+
+  const empty = await countRecords(memoryIndexedDB(), 'mrtictoctalk-vault-photos');
+  assert.deepEqual(empty, { ok: true, count: 0 }, 'a missing database really is empty');
+
+  // Every database open fails (for example storage access denied): the verification read cannot run, so erase must not claim success.
+  const verifyFails = faultyIndexedDB({ 'mrtictoctalk-vault-photos': { a: MARKER } }, { openError: true });
+  const report = await permanentlyEraseAllData(eraseEnv(verifyFails));
+  assert.equal(report.complete, false, JSON.stringify(report));
+  assert.equal(report.ok, false);
+  assert.ok(report.databaseFailures.some(item => item.failure === 'unverified'));
+  assert.match(eraseFailureMessage(report), /could not be checked to confirm it is empty/);
+});
+
+test('build-time price escaping is a clean single pass for ampersands and markup characters', async () => {
+  const { pricePanel } = await import(moduleUrl('app/prices.mjs'));
+  const html = pricePanel({ groups: [{ id: 'x1', price_type: 'listing', condition: 'new', count: 1,
+    observed_date: '2026-12-01', source_name: 'Rolex & Co <A> "B"', source_url: 'https://shop.example.test/a?b=1&c=2', sources: [] }] });
+  assert.match(html, /Rolex &amp; Co &lt;A&gt; &quot;B&quot;/);
+  assert.match(html, /href="https:\/\/shop\.example\.test\/a\?b=1&amp;c=2"/);
+  assert.doesNotMatch(html, /&amp;(amp|lt|gt|quot);/, 'no double-escaped entities');
 });
