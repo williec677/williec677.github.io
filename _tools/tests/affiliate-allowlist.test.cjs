@@ -4,6 +4,7 @@
 // Read only: it never edits files. It checks the repository source and, when a
 // Jekyll build is available (CI builds it to ../pr_site), the built HTML too.
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -11,8 +12,19 @@ const { test } = require('node:test');
 const root = path.resolve(__dirname, '../..');
 const AMAZON_TAG = 'mrtictoctalk-20';
 const EBAY_CAMPID = '5339239000';
-// Built from pieces so this test file never contains the banned strings itself.
-const BANNED = ['watchlog' + '.dev', 'william' + '-c', 'cama' + 'cho'];
+// Keep private surname out of the public repo entirely via SHA-256 token hash.
+const BANNED = ['watchlog' + '.dev', 'william' + '-c'];
+const BANNED_WORD_HASHES = new Set(['d9100bd7edecaeee04226b2b9cae70573ef9053f1576f9e5ed1ed2da64c6a212']);
+function hasBannedWordHash(text) {
+  const seen = new Set();
+  for (const m of text.toLowerCase().matchAll(/[a-z]{5,20}/g)) {
+    const w = m[0];
+    if (seen.has(w)) continue;
+    seen.add(w);
+    if (BANNED_WORD_HASHES.has(crypto.createHash('sha256').update(w).digest('hex'))) return true;
+  }
+  return false;
+}
 
 // Approved partner programs: exact host plus the exact referral parameter and value.
 const PARTNERS = {
@@ -114,6 +126,7 @@ test('partner shops: every active entry is on the approved allowlist with its ex
     }
     const lower = (url + ' ' + (s.code || '')).toLowerCase();
     for (const b of BANNED) if (lower.includes(b)) problems.push(s.id + ': contains a banned string');
+    if (hasBannedWordHash(lower)) problems.push(s.id + ': contains a private name');
   }
   assert.deepEqual(problems, []);
 });
@@ -248,6 +261,7 @@ test('no Watchlog referral, username or owner last name anywhere in site source'
     if (!isText(file)) continue;
     const lower = fs.readFileSync(file, 'utf8').toLowerCase();
     for (const b of BANNED) if (lower.includes(b)) problems.push(rel(root, file) + ': contains a banned string');
+    if (hasBannedWordHash(lower)) problems.push(rel(root, file) + ': contains a private name');
   }
   assert.deepEqual(problems, []);
 });
