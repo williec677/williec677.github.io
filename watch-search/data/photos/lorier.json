@@ -28,6 +28,75 @@
     "bezel": "24-click bidirectional bezel, Sapphire bezel insert",
     "bracelet": "316L marine-grade stainless steel bracelet with solid endlinks"
    }
+  },
+  "lorier-278081": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/lorier/278081.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/lorier/278081-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Lorier Astra 278081 in 316L marine-grade stainless steel",
+   "credit": "Lorier",
+   "author": "Lorier",
+   "license": "Lorier photos approved by Will",
+   "license_url": "https://www.lorierwatches.com/pages/terms-of-service",
+   "source_url": "https://www.lorierwatches.com/products/watch-astra-white-nodate-bracelet-278081",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Lorier",
+    "collection": "Astra",
+    "model": "Astra",
+    "reference": "278081",
+    "product_code": "278081",
+    "metal": "316L marine-grade stainless steel"
+   }
+  },
+  "lorier-325080": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/lorier/325080.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/lorier/325080-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Lorier Falcon 325080 in 316L marine-grade stainless steel",
+   "credit": "Lorier",
+   "author": "Lorier",
+   "license": "Lorier photos approved by Will",
+   "license_url": "https://www.lorierwatches.com/pages/terms-of-service",
+   "source_url": "https://www.lorierwatches.com/products/watch-falcon-black-nodate-bracelet-325080",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Lorier",
+    "collection": "Falcon",
+    "model": "Falcon",
+    "reference": "325080",
+    "product_code": "325080",
+    "metal": "316L marine-grade stainless steel"
+   }
+  },
+  "lorier-737080": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/lorier/737080.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/lorier/737080-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Lorier Neptune 737080 in 316L marine-grade stainless steel",
+   "credit": "Lorier",
+   "author": "Lorier",
+   "license": "Lorier photos approved by Will",
+   "license_url": "https://www.lorierwatches.com/pages/terms-of-service",
+   "source_url": "https://www.lorierwatches.com/products/watch-neptune-black-nodate-bracelet-737080",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Lorier",
+    "collection": "Neptune",
+    "model": "Neptune",
+    "reference": "737080",
+    "product_code": "737080",
+    "metal": "316L marine-grade stainless steel"
+   }
   }
  }
 }

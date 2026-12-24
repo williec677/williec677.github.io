@@ -522,6 +522,56 @@
     "bezel": "Céramique polie bi-colore monobloc, « Golden green » et Ivoire",
     "bracelet": "Expédition, Acier 316L, tissé, plié, et usiné"
    }
+  },
+  "serica-5303-pld": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/serica/5303-pld.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/serica/5303-pld-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Serica Chronomètre de Plongée Amagnétique 5303 PLD in Acier 316L with Noir émail dial",
+   "credit": "Serica",
+   "author": "Serica",
+   "license": "Serica photos approved by Will",
+   "license_url": "https://serica-watches.com/policies/terms-of-service",
+   "source_url": "https://serica-watches.com/products/ref-5303-pld",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Serica",
+    "collection": "Chronomètre de Plongée",
+    "model": "Chronomètre de Plongée Amagnétique",
+    "reference": "5303 PLD",
+    "product_code": "5303 PLD",
+    "metal": "Acier 316L",
+    "dial": "Noir émail",
+    "bezel": "Insert céramique finition polie bleu abyssal"
+   }
+  },
+  "serica-5330": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/serica/5330.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/serica/5330-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Serica Chronomètre de plongée amagnétique à quantième 5330 in Acier 316L with Noir mat dial",
+   "credit": "Serica",
+   "author": "Serica",
+   "license": "Serica photos approved by Will",
+   "license_url": "https://serica-watches.com/policies/terms-of-service",
+   "source_url": "https://serica-watches.com/products/5330-chronometre-plongee-date",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Serica",
+    "collection": "Chronomètre de Plongée",
+    "model": "Chronomètre de plongée amagnétique à quantième",
+    "reference": "5330",
+    "product_code": "5330",
+    "metal": "Acier 316L",
+    "dial": "Noir mat",
+    "bezel": "Acier 316L et insert en céramique gris anthracite"
+   }
   }
  }
 }

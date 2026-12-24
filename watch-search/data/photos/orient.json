@@ -5800,6 +5800,94 @@
         "bezel": "Stainless Steel, Stationary",
         "bracelet": "Suede Strap"
       }
+    },
+    "orient-ra-aa0916l19b": {
+      "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-aa0916l19b.webp",
+      "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-aa0916l19b-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Orient Kanno RA-AA0916L19B",
+      "credit": "Orient",
+      "author": "Orient",
+      "license": "Orient photos approved by Will",
+      "license_url": "https://www.orientwatchusa.com/policies/terms-of-service",
+      "source_url": "https://www.orientwatchusa.com/products/ra-aa0916l19b",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-24",
+      "watch": {
+        "maker": "Orient",
+        "collection": "Diver",
+        "model": "Kanno",
+        "reference": "RA-AA0916L19B",
+        "product_code": "RA-AA0916L19B"
+      }
+    },
+    "orient-ra-ac0n03e10b": {
+      "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-ac0n03e10b.webp",
+      "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-ac0n03e10b-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Orient M-Force AC0N RA-AC0N03E10B",
+      "credit": "Orient",
+      "author": "Orient",
+      "license": "Orient photos approved by Will",
+      "license_url": "https://www.orientwatchusa.com/policies/terms-of-service",
+      "source_url": "https://www.orientwatchusa.com/products/ra-ac0n03e10b",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-24",
+      "watch": {
+        "maker": "Orient",
+        "collection": "Diver",
+        "model": "M-Force AC0N",
+        "reference": "RA-AC0N03E10B",
+        "product_code": "RA-AC0N03E10B"
+      }
+    },
+    "orient-ra-as0008b30b": {
+      "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-as0008b30b.webp",
+      "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-as0008b30b-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Orient AS00 Open Heart RA-AS0008B30B",
+      "credit": "Orient",
+      "author": "Orient",
+      "license": "Orient photos approved by Will",
+      "license_url": "https://www.orientwatchusa.com/policies/terms-of-service",
+      "source_url": "https://www.orientwatchusa.com/products/ra-as0008b30b",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-24",
+      "watch": {
+        "maker": "Orient",
+        "collection": "Contemporary",
+        "model": "AS00 Open Heart",
+        "reference": "RA-AS0008B30B",
+        "product_code": "RA-AS0008B30B"
+      }
+    },
+    "orient-ra-ba0003l10b": {
+      "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-ba0003l10b.webp",
+      "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/orient/ra-ba0003l10b-thumb.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Orient Multi-Year Calendar RA-BA0003L10B",
+      "credit": "Orient",
+      "author": "Orient",
+      "license": "Orient photos approved by Will",
+      "license_url": "https://www.orientwatchusa.com/policies/terms-of-service",
+      "source_url": "https://www.orientwatchusa.com/products/ra-ba0003l10b",
+      "kind": "brand_cleared",
+      "status": "ok",
+      "checked_on": "2026-12-24",
+      "watch": {
+        "maker": "Orient",
+        "collection": "Sport",
+        "model": "Multi-Year Calendar",
+        "reference": "RA-BA0003L10B",
+        "product_code": "RA-BA0003L10B"
+      }
     }
   }
 }

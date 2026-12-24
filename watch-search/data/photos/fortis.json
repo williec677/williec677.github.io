@@ -236,6 +236,94 @@
     "bezel": "Flat Orbit Bezel",
     "bracelet": "Block Bracelet"
    }
+  },
+  "fortis-f2040008": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f2040008.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f2040008-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Fortis Novonaut N-42 Legacy Edition F2040008",
+   "credit": "Fortis",
+   "author": "Fortis",
+   "license": "Fortis photos approved by Will",
+   "license_url": "https://www.fortis-swiss.com/policies/terms-of-service",
+   "source_url": "https://www.fortis-swiss.com/products/novonaut-n-42",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Fortis",
+    "collection": "Novonaut",
+    "model": "Novonaut N-42 Legacy Edition",
+    "reference": "F2040008",
+    "product_code": "F2040008"
+   }
+  },
+  "fortis-f2040020": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f2040020.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f2040020-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Fortis Novonaut N-42 TR Titanium Legacy TR F2040020",
+   "credit": "Fortis",
+   "author": "Fortis",
+   "license": "Fortis photos approved by Will",
+   "license_url": "https://www.fortis-swiss.com/policies/terms-of-service",
+   "source_url": "https://www.fortis-swiss.com/products/novonaut-n-42-tr",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Fortis",
+    "collection": "Novonaut",
+    "model": "Novonaut N-42 TR Titanium Legacy TR",
+    "reference": "F2040020",
+    "product_code": "F2040020"
+   }
+  },
+  "fortis-f4240004": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f4240004.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f4240004-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Fortis Flieger F-43 Bicompax Original F4240004",
+   "credit": "Fortis",
+   "author": "Fortis",
+   "license": "Fortis photos approved by Will",
+   "license_url": "https://www.fortis-swiss.com/policies/terms-of-service",
+   "source_url": "https://www.fortis-swiss.com/products/flieger-f-43-bicompax",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Fortis",
+    "collection": "Flieger",
+    "model": "Flieger F-43 Bicompax Original",
+    "reference": "F4240004",
+    "product_code": "F4240004"
+   }
+  },
+  "fortis-f6660000": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f6660000.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/fortis/f6660000-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Fortis Vagabond V-40 Stormy Gray F6660000",
+   "credit": "Fortis",
+   "author": "Fortis",
+   "license": "Fortis photos approved by Will",
+   "license_url": "https://www.fortis-swiss.com/policies/terms-of-service",
+   "source_url": "https://www.fortis-swiss.com/products/vagabond-v-40",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Fortis",
+    "collection": "Vagabond",
+    "model": "Vagabond V-40 Stormy Gray",
+    "reference": "F6660000",
+    "product_code": "F6660000"
+   }
   }
  }
 }

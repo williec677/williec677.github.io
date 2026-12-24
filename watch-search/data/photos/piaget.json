@@ -3599,6 +3599,30 @@
     "metal": "Brown coated cobalt",
     "bracelet": "Calf"
    }
+  },
+  "piaget-g0a48380": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/piaget/g0a48380.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/piaget/g0a48380-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Piaget Steel Diamond Watch G0A48380 in Stainless steel with Steel",
+   "credit": "Piaget",
+   "author": "Piaget",
+   "license": "Piaget photos approved by Will",
+   "license_url": "https://www.piaget.com/ww-en/terms-of-use",
+   "source_url": "https://www.piaget.com/ww-en/watches/possession/steel-diamond-watch-g0a48380",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Piaget",
+    "collection": "Possession",
+    "model": "Steel Diamond Watch",
+    "reference": "G0A48380",
+    "product_code": "G0A48380",
+    "metal": "Stainless steel",
+    "bracelet": "Steel"
+   }
   }
  }
 }

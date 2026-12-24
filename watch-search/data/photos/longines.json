@@ -20077,6 +20077,52 @@
     "dial": "Silver Sunray",
     "bracelet": "Stainless steel bracelet"
    }
+  },
+  "longines-l4-512-1-93-e": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/longines/l4-512-1-93-e.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/longines/l4-512-1-93-e-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Longines LA GRANDE CLASSIQUE DE LONGINES L4.512.1.93.E in Red PVD coating",
+   "credit": "Longines",
+   "author": "Longines",
+   "license": "Longines photos approved by Will",
+   "license_url": "https://www.longines.com/en-us/legal/terms-of-use",
+   "source_url": "https://www.longines.com/en-us/p/watch-la-grande-classique-de-longines-l4-512-1-93-e",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Longines",
+    "collection": "LA GRANDE CLASSIQUE DE LONGINES",
+    "model": "LA GRANDE CLASSIQUE DE LONGINES",
+    "reference": "L4.512.1.93.E",
+    "product_code": "L4.512.1.93.E",
+    "metal": "Red PVD coating"
+   }
+  },
+  "longines-l4-512-2-33-e": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/longines/l4-512-2-33-e.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/longines/l4-512-2-33-e-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Longines LA GRANDE CLASSIQUE DE LONGINES L4.512.2.33.E in Yellow PVD coating",
+   "credit": "Longines",
+   "author": "Longines",
+   "license": "Longines photos approved by Will",
+   "license_url": "https://www.longines.com/en-us/legal/terms-of-use",
+   "source_url": "https://www.longines.com/en-us/p/watch-la-grande-classique-de-longines-l4-512-2-33-e",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Longines",
+    "collection": "LA GRANDE CLASSIQUE DE LONGINES",
+    "model": "LA GRANDE CLASSIQUE DE LONGINES",
+    "reference": "L4.512.2.33.E",
+    "product_code": "L4.512.2.33.E",
+    "metal": "Yellow PVD coating"
+   }
   }
  }
 }
