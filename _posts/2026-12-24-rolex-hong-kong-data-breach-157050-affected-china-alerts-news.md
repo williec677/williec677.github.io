@@ -86,7 +86,7 @@ Because exposed records in Asia now include government identification numbers, p
 * **Watch your financial accounts and identity alerts:** Especially if you received a notice from Rolex Hong Kong or Rolex Shanghai, keep a close eye on bank statements, credit reports, and any unfamiliar login alerts.
 * **Remember what Rolex will never ask:** Across its regional notices, Rolex has emphasized that it will never ask customers for passwords, bank details, or payments in connection with this incident.
 
-If you are shopping for a Rolex on the secondary market while waiting out authorized dealer lists, always use a marketplace with formal authentication and buyer protection. And if you already wear a modern Submariner or Datejust and want to change up its look safely at home, you can verify exact lug widths on the [MrTicTocTalk Watch Strap Finder](https://mrtictoctalk.com/strap-finder/) or jump straight to the [Rolex Submariner 41mm strap page](https://mrtictoctalk.com/strap-finder/rolex-submariner-41.html).
+If you are shopping for a Rolex on the secondary market while waiting out authorized dealer lists, always use a marketplace with formal authentication and buyer protection. And if you already wear a modern Submariner or Datejust and want to change up its look safely at home, you can verify exact lug widths on the [MrTicTocTalk Watch Strap Finder](https://mrtictoctalk.com/strap-finder/) or jump straight to the [Rolex Submariner 41mm strap page](https://mrtictoctalk.com/strap-finder/rolex-submariner-41/).
 
 {% include ebay-shop.html lead="Shopping for a Rolex on the secondary market with buyer protection?" q="rolex+submariner" label="Rolex Submariner" q2="rolex+datejust" label2="Rolex Datejust" %}
 

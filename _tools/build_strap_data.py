@@ -213,7 +213,7 @@ add(CA,"G-Shock DW-5600",["DW-5600E"],None,None,"Resin strap",["G-Shock adapter 
  ["https://www.strapify.com.au/products/g-shock-16mm-to-22mm-adapter","https://www.strapmod.com/guides/watch-lug-width-chart/"],fit="proprietary",slug="casio-g-shock-dw-5600",q="dw5600+strap+adapter")
 add(CA,"G-Shock GA-2100 (CasiOak)",["GA-2100","GA-B2100"],"45.4mm",None,"Resin strap",["G-Shock adapter plus NATO","G-Shock adapter plus rubber"],
  "Proprietary mount with 16mm spring bar holes. Casio and others sell adapters that let you use 20mm or 22mm straps.",
- ["https://www.g-central.com/how-to-get-official-strap-adapters-for-g-shock-dw-5600-ga-2100-ga-b2100-gm-2100/","https://watchstrapsize.com/casio-g-shock-ga-2100-casioak-strap-size/"],fit="proprietary",slug="casio-g-shock-ga-2100",q="ga2100+strap+adapter")
+ ["https://www.g-central.com/how-to-get-official-strap-adapters-for-g-shock-dw-5600-ga-2100-ga-b2100-gm-2100/"],fit="proprietary",slug="casio-g-shock-ga-2100",q="ga2100+strap+adapter")
 add(CA,"Duro MDV106",["MDV106","MDV-106"],"44mm",22,"Resin strap",["NATO","Rubber","Jubilee style bracelet"],
  "The Duro is 22mm and might be the best value strap monster on this list.",
  ["https://watchthedetails.com/watches/casio/mdv-106","https://12and60.com/casio-duro-mdv-106-watch-review/"],slug="casio-duro-mdv106")
@@ -231,7 +231,7 @@ add(L,"HydroConquest 41mm",["L3.781"],"41mm",21,"Steel bracelet or rubber strap"
  [WB+"longines/x/l3-781-4-56-6"],slug="longines-hydroconquest-41")
 add(L,"Spirit 40mm",["L3.810"],"40mm",21,"Steel bracelet or leather strap",["Leather","NATO","Canvas"],
  "The 40mm Spirit pilot watch is 21mm.",
- [WB+"longines/x/l3-810-4-73-6","https://watchstrapsize.com/longines-spirit-40-strap-size/"],slug="longines-spirit-40")
+ [WB+"longines/x/l3-810-4-73-6"],slug="longines-spirit-40")
 add("Breitling","Navitimer B01 Chronograph 43",["AB0138"],"43mm",22,"Steel bracelet or leather strap",["Leather","Alligator style leather"],
  "The 43mm Navitimer is 22mm. We have not confirmed the 41mm and 46mm sizes yet.",
  [WB+"breitling/x/ab0138211b1a1"],slug="breitling-navitimer-43")
@@ -240,7 +240,7 @@ add("Cartier","Santos de Cartier Medium",["WSSA0029"],"35mm",None,"Steel bracele
  ["https://ateliertaha.com/blogs/journal/cartier-santos-quickswitch-strap-guide"],fit="proprietary",slug="cartier-santos-medium",q="cartier+santos+quickswitch+strap")
 add("Cartier","Tank Must Large",["WSTA0041"],"33.7 x 25.5mm",19,"Leather strap",["Leather","Suede","Alligator style leather"],
  "The Tank Must Large is 19mm. A slim leather strap keeps the dressy look.",
- ["https://www.cortinawatch.com/th/en/cartier/tank/wsta0041/","https://helvetus.com/blogs/cartier-strap-guide/cartier-tank-must-wsta0041-strap-guide"],slug="cartier-tank-must-large")
+ ["https://helvetus.com/blogs/cartier-strap-guide/cartier-tank-must-wsta0041-strap-guide"],slug="cartier-tank-must-large")
 add("Panerai","Luminor 44mm",["PAM01312","PAM00510"],"44mm",24,"Leather strap",["Leather","Rubber","Canvas","Sailcloth"],
  "The 44mm Luminor is 24mm. Panerai straps use a tube and screw system on many cases, so check your lug hardware before buying.",
  [WB+"panerai/x/pam01312",WB+"panerai/x/pam00510"],slug="panerai-luminor-44")

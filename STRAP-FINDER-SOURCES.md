@@ -17,7 +17,6 @@ Lug width: proprietary. Case: 35mm.
 
 ## Cartier Tank Must Large (WSTA0041)
 Lug width: 19mm. Case: 33.7 x 25.5mm.
-* https://www.cortinawatch.com/th/en/cartier/tank/wsta0041/
 * https://helvetus.com/blogs/cartier-strap-guide/cartier-tank-must-wsta0041-strap-guide
 
 ## Casio Duro MDV106 (MDV106, MDV-106)
@@ -33,7 +32,6 @@ Lug width: proprietary. Case: not listed.
 ## Casio G-Shock GA-2100 (CasiOak) (GA-2100, GA-B2100)
 Lug width: proprietary. Case: 45.4mm.
 * https://www.g-central.com/how-to-get-official-strap-adapters-for-g-shock-dw-5600-ga-2100-ga-b2100-gm-2100/
-* https://watchstrapsize.com/casio-g-shock-ga-2100-casioak-strap-size/
 
 ## Christopher Ward C60 Trident Pro 300 (40mm) (C60-40ADA31S0KK1)
 Lug width: 20mm. Case: 40mm.
@@ -85,7 +83,6 @@ Lug width: 21mm. Case: 41mm.
 ## Longines Spirit 40mm (L3.810)
 Lug width: 21mm. Case: 40mm.
 * https://watchbase.com/longines/x/l3-810-4-73-6
-* https://watchstrapsize.com/longines-spirit-40-strap-size/
 
 ## Mido Multifort Automatic (M005.430)
 Lug width: 22mm. Case: 42mm.
