@@ -1049,25 +1049,49 @@ function clearCatalogueBusy() {
   catalogueRetry.hidden = true;
 }
 
+function startSearchPrefetch() {
+  const fetchJsonQuick = (url, timeout = 15000) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    return fetch(url, { credentials: 'same-origin', signal: controller.signal }).then(async response => {
+      if (response.status === 404) return { missing: true };
+      if (!response.ok) throw Error('Catalogue request failed (' + response.status + ')');
+      return { data: await response.json() };
+    }).finally(() => clearTimeout(timer));
+  };
+  return {
+    searchIndex: fetchJsonQuick('/watch-search/data/search-index.json'),
+    nicknames: fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+      .then(r => r.ok ? r.json() : []).then(d => Array.isArray(d) ? d : []).catch(() => [])
+  };
+}
+
+let earlySearchPrefetch;
+function getSearchPrefetch() {
+  earlySearchPrefetch ??= startSearchPrefetch();
+  return earlySearchPrefetch;
+}
+
 async function loadSearchData() {
-  // Fast path: one compact search index, with brand shards fetched only when a watch is opened or added.
-  // If the new module itself cannot load (for example offline before it is cached), use the previous full loader.
+  // Reuse any boot-time prefetch (or start immediately in parallel with the module import)
+  // so slow-4G first search does not wait for a JS import waterfall before fetching the index.
+  const preloaded = getSearchPrefetch();
   let module;
   try { module = await import('./catalogue-search.mjs'); }
   catch { return import('../watch-search/search-box.js').then(search => search.searchCatalogue()); }
-  return module.loadSearchCatalogue();
+  return module.loadSearchCatalogue({ preloaded });
 }
 
-function preloadCatalogue() {
-  if (!catalogueRequest) showCatalogueLoading();
-  catalogueRequest ??= loadCatalogueTools().then(() => Promise.all([
+function preloadCatalogue({ silent = false } = {}) {
+  if (!catalogue && !silent) showCatalogueLoading();
+  catalogueRequest ??= Promise.all([
     loadSearchData(),
-    loadPhotos().catch(() => undefined),
+    loadCatalogueTools().then(() => loadPhotos().catch(() => undefined)),
     fetch('./observations.json', { credentials: 'omit' }).then(response => {
       if (!response.ok) throw Error('Prices unavailable');
       return response.json();
     }).catch(() => [])
-  ])).then(async ([data, images, observations]) => {
+  ]).then(async ([data, images, observations]) => {
     catalogue = data;
     photoData = images;
     observationsData = observations;
@@ -1088,7 +1112,7 @@ function preloadCatalogue() {
     clearCatalogueBusy();
     if (byId('search-status').contains(catalogueLoading)) message(byId('search-status'));
   })
-    .catch(error => { catalogueRequest = undefined; showCatalogueError(); throw error; });
+    .catch(error => { catalogueRequest = undefined; earlySearchPrefetch = undefined; if (!silent) showCatalogueError(); throw error; });
   return catalogueRequest;
 }
 
@@ -1812,3 +1836,14 @@ updateOnline();
 reloadCollection();
 
 window.addEventListener('vault-unlocked', () => { reloadCollection(); latestPhotos().catch(() => {}); });
+
+// Warm the compact catalogue search index right after initial load so first search on slow 4G stays fast
+// without competing with cold-startup rendering.
+function warmSearchIndex() {
+  if (!catalogue && !catalogueRequest) preloadCatalogue({ silent: true }).catch(() => {});
+}
+// Kick off the compact search-index fetch right after initial home render so it gets first claim
+// on slow-4G bandwidth without blocking initial paint; finish module warm-up right after load.
+setTimeout(() => { if (!catalogue && !catalogueRequest) getSearchPrefetch(); }, 0);
+if (document.readyState === 'complete') setTimeout(warmSearchIndex, 0);
+else window.addEventListener('load', () => setTimeout(warmSearchIndex, 0), { once: true });

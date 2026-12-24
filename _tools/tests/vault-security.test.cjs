@@ -230,7 +230,7 @@ function seededEnvironment() {
       'mrtictoctalk:collection:v1:lock': { gate: '1' },
       'mrtictoctalk:/collector-vault/:v2:lock': { gate: '1' }
     }),
-    caches: memoryCaches(['mrtictoctalk-vault-app-shell-34', 'mrtictoctalk-vault-app-photos-34']),
+    caches: memoryCaches(['mrtictoctalk-vault-app-shell-35', 'mrtictoctalk-vault-app-photos-35']),
     navigator: { serviceWorker: {
       getRegistrations: async () => [{ scope: 'https://mrtictoctalk.com/app/', active: { scriptURL: 'https://mrtictoctalk.com/app/sw.js' },
         unregister: async () => { unregistered++; return true; } }],

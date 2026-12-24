@@ -78,6 +78,7 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
   for (const url of ['/app/', '/app/app.js', '/app/install.js', '/app/app.css', '/app/values.mjs', '/app/prices.mjs', '/app/observations.json',
     '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/manifest.webmanifest', '/app/maskable-512.png',
     '/watch-search/data/index.json',
+    '/watch-search/data/search-index.json',
     '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json',
     '/watch-search/collection-store.js', '/assets/js/vault-photos.js', ...shards]) assert.ok(cached.includes(url), url);
   for (const url of cached.filter(url => url !== '/app/')) assert.ok(fs.existsSync(path.join(root, url.slice(1))), url);
@@ -283,7 +284,7 @@ test('Built Vault has one public canonical, matching structured data and one sit
 
 test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 34;/);
+  assert.match(source, /const VERSION = 35;/);
   const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
   const cache = new Map();
   const handlers = new Map();
