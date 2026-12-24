@@ -70,7 +70,12 @@ export function setupCardCompare({
       const control = make('button', [record.maker, record.model || record.collection, record.reference].filter(Boolean).join(' '),
         'secondary');
       control.type = 'button';
-      control.addEventListener('click', () => {
+      control.addEventListener('click', async () => {
+        const catalogueNow = loadCatalogue.catalogue();
+        if (record.compact && catalogueNow?.hydrate) {
+          try { record = await catalogueNow.hydrate(record); }
+          catch { note.textContent = 'Watch details could not be loaded. Try again.'; return; }
+        }
         chosen = [...chosen, record].slice(-2);
         input.value = '';
         results.replaceChildren();
