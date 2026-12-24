@@ -214,7 +214,10 @@ test('Vault and privacy pages disclose first-party GitHub Pages watch photos and
   assert.ok(appHtml.includes('This app does not load Google Analytics and sets no analytics cookies.'));
   assert.ok(!appHtml.includes('this page uses Google Analytics'));
   assert.ok(privacy.includes('directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN'));
-  assert.ok(privacy.includes('Google Analytics to count anonymous page views and outbound partner link clicks'));
+  // privacy.md must not claim /app/ uses Google Analytics either.
+  assert.ok(!privacy.includes("the Collector's Vault app uses Google Analytics"));
+  assert.ok(!privacy.includes('Like the rest of the site, the Collector'));
+  assert.ok(privacy.includes("The Collector's Vault app (/app/) does not load Google Analytics"));
 });
 
 test('Vault worker caches first-party GitHub Pages watch media WebPs in PHOTOS and never caches 403 or other errors', async () => {
