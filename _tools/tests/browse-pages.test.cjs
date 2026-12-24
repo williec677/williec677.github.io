@@ -10,9 +10,11 @@ const root = resolve(__dirname, '../..');
 const items = html => JSON.parse(html.match(/^items: (.+)$/m)?.[1] ?? '[]');
 const watchIds = html => items(html).map(item => item[0]);
 
+const retiredWatchPages = JSON.parse(require('node:fs').readFileSync(resolve(root, '_tools/retired-watch-pages.json'), 'utf8'));
 const redirects = new Map([
   ['rolex/cosmograph-daytona/page/6/index.html', '/watches/rolex/cosmograph-daytona/page/5/'],
-  ['rolex/datejust/page/7/index.html', '/watches/rolex/datejust/page/6/']
+  ['rolex/datejust/page/7/index.html', '/watches/rolex/datejust/page/6/'],
+  ...retiredWatchPages.map(({ path, target }) => [path.slice('watches/'.length), target])
 ]);
 
 test('the generated watch directory is current and stays within both byte budgets', async () => {

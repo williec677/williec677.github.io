@@ -21,6 +21,9 @@ const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 const current = fileURLToPath(import.meta.url);
 const photoManifest = 'watch-search/data/photos.json';
 // Preserve published pagination URLs when a family fits on fewer pages.
+// Published watch URLs retired when a brand's discontinued listings were replaced by its active official catalogue.
+// Each keeps its address and sends visitors on to the closest live page, so no published URL disappears.
+const retiredWatchPages = JSON.parse(await readFile(new URL('./retired-watch-pages.json', import.meta.url), 'utf8'));
 const retiredFamilyPages = new Map([
   ['/watches/rolex/cosmograph-daytona/', [6]],
   ['/watches/rolex/datejust/', [7]]
@@ -301,6 +304,15 @@ async function pagesWithPhotos(photos) {
       }
     }
   }
+  // Retired addresses stay published as noindex redirects to the closest live directory page.
+  for (const { path, title, target } of retiredWatchPages) {
+    const route = '/' + path.replace(/index\.html$/, '');
+    if (pages.has(path.slice('watches/'.length))) continue;
+    page(route, title, 'This discontinued listing now continues at ' + target + ' (' + route + ').',
+      '<p><a href="' + e(target) + '">Continue to the current watches</a></p>',
+      { robots: 'noindex,follow', sitemap: false, watch_redirect: target });
+  }
+
   return pages;
 }
 
