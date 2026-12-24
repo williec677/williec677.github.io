@@ -354,6 +354,7 @@
     "rado": "rado.json",
     "swatch": "swatch.json",
     "junghans": "junghans.json",
-    "frederique-constant": "frederique-constant.json"
+    "frederique-constant": "frederique-constant.json",
+    "certina": "certina.json"
   }
 }
