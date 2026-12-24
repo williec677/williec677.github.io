@@ -711,7 +711,8 @@ test('concurrent jsDelivr thumbnail fetches never exceed 6 in flight', async () 
 
 test('Vault captions preserve hyphens in names, product codes and dial descriptions', () => {
   const caption = new Function(read('app/app.js').match(/^const caption = .*$/m)[0] + ' return caption;')();
-  for (const value of ['Rolex Day-Date 36', 'M126200-0002', 'M128235-0009', 'M126067-0002', 'Rosé-colour', 'Day - Date']) {
+  for (const value of ['Rolex Day-Date 36', 'M126200-0002', 'M128235-0009', 'M126067-0002', 'Rosé-colour']) {
     assert.equal(caption(value), value);
   }
+  assert.equal(caption('Day - Date'), 'Day · Date');
 });
