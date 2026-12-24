@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out the PR (merge result)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7
         with:
           path: pr
           fetch-depth: 0
@@ -33,18 +33,18 @@ jobs:
           sha=$(git -C pr rev-parse --verify 'HEAD^1^{commit}')
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Check out the base branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.baseline.outputs.sha }}
           path: base
           persist-credentials: false
       - name: Build base
-        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+        uses: actions/jekyll-build-pages@v1
         with:
           source: ./base
           destination: ./base_site
       - name: Build PR
-        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+        uses: actions/jekyll-build-pages@v1
         with:
           source: ./pr
           destination: ./pr_site

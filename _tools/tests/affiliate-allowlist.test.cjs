@@ -53,7 +53,7 @@ function builtDirs() {
 }
 
 function decodeEntities(s) {
-  return s.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&quot;/g, '"');
+  return s.replace(/&(?:amp|#38|quot);/g, entity => (entity === '&quot;' ? '"' : '&'));
 }
 
 // Minimal YAML reader for the flat list format used by _data/partner_shops.yml.
