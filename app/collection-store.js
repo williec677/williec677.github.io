@@ -596,7 +596,7 @@ export async function enableEncryption(passphrase) {
   return status();
 }
 
-export async function unlock(passphrase) {
+export async function unlock(passphrase, { allowIncompletePhotoRecovery = false } = {}) {
   if (mode === 'locking') await writes.catch(() => {});
   if (mode !== 'locked') throw Error('The Vault is not locked.');
   const envelope = raw.get(SEALED_KEY);
@@ -605,24 +605,47 @@ export async function unlock(passphrase) {
   // Startup recovery. A committed rotation named by the envelope is finished now; shadow copies that no
   // committed envelope refers to are orphans from a rotation that stopped before its commit and are removed.
   const rotationId = pendingRotationOf(envelope);
+  let incompleteRecovery = false;
   pendingRotation = rotationId;
   pendingRotationPhotos = rotationId ? pendingRotationPhotosOf(envelope) : null;
   // A missing or undecryptable expected photo fails the unlock: the Vault stays locked and the marker stays armed.
   if (rotationId) {
     try { await finishPendingRotation(opened.key, { strict: true }); }
     catch (error) {
-      pendingRotation = null;
-      pendingRotationPhotos = null;
-      memory = new Map();
-      photoMemory.clear();
-      throw error;
+      if (!error?.photoRotationIncomplete || !allowIncompletePhotoRecovery) {
+        pendingRotation = null;
+        pendingRotationPhotos = null;
+        memory = new Map();
+        photoMemory.clear();
+        if (error?.photoRotationIncomplete) {
+          throw Object.assign(Error('One or more of your owner photos is missing or cannot be decrypted after a passphrase change, ' +
+            'for example because the browser cleared stored photos. Your watches are safe. You can try again, or choose Unlock anyway to open your watches and keep every photo that can still be read.'), {
+            code: 'PHOTO_RECOVERY_INCOMPLETE', cause: error });
+        }
+        throw error;
+      }
+      // Explicit opt-in only: open the watches, drop the unfinished photo check and every shadow copy,
+      // and keep only the photos that decrypt with the current key.
+      incompleteRecovery = true;
     }
   }
-  await deleteOrphanShadows(pendingRotation);
+  if (incompleteRecovery) {
+    await deleteOrphanShadows();
+    const envelopeNow = raw.get(SEALED_KEY);
+    if (envelopeNow !== null && pendingRotationOf(envelopeNow)) raw.set(SEALED_KEY, withPendingRotation(envelopeNow, null));
+    pendingRotation = null;
+    pendingRotationPhotos = null;
+  } else await deleteOrphanShadows(pendingRotation);
   const stored = await readRawPhotos();
-  const photos = await resolveLivePhotos(stored, opened.key, pendingRotation);
+  const photos = incompleteRecovery ? stored.filter(isLivePhotoRecord) : await resolveLivePhotos(stored, opened.key, pendingRotation);
   const decrypted = [];
-  for (const record of photos) decrypted.push(await decryptPhotoRecord(opened.key, record));
+  for (const record of photos) {
+    if (incompleteRecovery && !(await canDecryptPhoto(opened.key, record, record.id))) {
+      try { await deletePhotoRecord(record.id); } catch { /* unreadable copy stays unused */ }
+      continue;
+    }
+    decrypted.push(await decryptPhotoRecord(opened.key, record));
+  }
   memory = new Map(payload.entries);
   photoMemory.clear();
   for (const record of decrypted) photoMemory.set(record.id, record);
@@ -878,18 +901,33 @@ function lockScreen(onUnlocked) {
   input.autocomplete = 'current-password'; input.required = true;
   const button = make('button', 'Unlock', 'primary'); button.type = 'submit';
   const message = make('p', '', 'vault-lock-message'); message.setAttribute('role', 'alert');
-  form.append(title, make('p', 'Enter your passphrase to open your collection on this device.'), label, input, button, message,
+  const anyway = make('button', 'Unlock anyway (keep watches, clear unfinished photo check)', 'secondary');
+  anyway.type = 'button'; anyway.id = 'vault-unlock-anyway'; anyway.hidden = true;
+  form.append(title, make('p', 'Enter your passphrase to open your collection on this device.'), label, input, button, message, anyway,
     make('p', DISCLOSURES[0]));
+  const finishUnlock = () => { input.value = ''; screen.remove(); onUnlocked?.(); };
+  anyway.addEventListener('click', async () => {
+    anyway.disabled = true; button.disabled = true;
+    message.textContent = 'Unlocking…';
+    try { await unlock(input.value, { allowIncompletePhotoRecovery: true }); finishUnlock(); }
+    catch (error) {
+      message.textContent = error.message;
+      if (error?.code !== 'PHOTO_RECOVERY_INCOMPLETE') anyway.hidden = true;
+      input.select();
+    } finally { anyway.disabled = false; button.disabled = false; }
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     button.disabled = true;
     message.textContent = 'Unlocking…';
     try {
       await unlock(input.value);
-      input.value = '';
-      screen.remove();
-      onUnlocked?.();
-    } catch (error) { message.textContent = error.message; input.select(); }
+      finishUnlock();
+    } catch (error) {
+      message.textContent = error.message;
+      anyway.hidden = error?.code !== 'PHOTO_RECOVERY_INCOMPLETE';
+      input.select();
+    }
     finally { button.disabled = false; }
   });
   screen.append(form);

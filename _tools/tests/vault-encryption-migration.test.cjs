@@ -721,3 +721,92 @@ test('Path B: unlock rejects and stays locked when pendingPhotoRotation is set a
   assert.equal(store._debug.hasActiveKey(), false);
   assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker stays armed');
 });
+
+test('Perplexity (a): photo recovery fails once transiently and then succeeds on retry, clearing pendingPhotoRotation', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  store._debug.simulateCrash = 'phase2';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  store._debug.reset(storage);
+  store.install(storage);
+  idb.state.failWrites = 1; // transient IndexedDB failure during the first recovery attempt
+  await store.unlock('a brand new passphrase');
+  assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker kept after the transient failure');
+  await assertPhotosReadable(['w1', 'w2']);
+  await store.lock();
+  await store.unlock('a brand new passphrase'); // retry succeeds
+  assert.equal(store.status().mode, 'unlocked');
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined, 'pendingPhotoRotation cleared');
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotationPhotos, undefined);
+  assert.equal(shadowIds(idb).length, 0);
+  await assertPhotosReadable(['w1', 'w2']);
+  await store.verifyPersisted();
+});
+
+test('Perplexity (b): permanently missing expected photo fails default unlock with PHOTO_RECOVERY_INCOMPLETE; explicit Unlock anyway opens the watches and clears the marker', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.delete('w2'); // evicted by the browser, permanently gone
+  await assert.rejects(store.unlock('a brand new passphrase'), error => error.code === 'PHOTO_RECOVERY_INCOMPLETE');
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(store._debug.hasActiveKey(), false);
+  assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker stays armed');
+  await store.unlock('a brand new passphrase', { allowIncompletePhotoRecovery: true });
+  assert.equal(store.status().mode, 'unlocked');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET', 'watches and other records readable');
+  assert.equal(JSON.parse(storage.getItem('mrtictoctalk:collection:v1')).format, 'mrtictoctalk.collection');
+  await assertPhotosReadable(['w1']);
+  const sealed = JSON.parse(storage.m.get(store.SEALED_KEY));
+  assert.equal(sealed.pendingPhotoRotation, undefined);
+  assert.equal(sealed.pendingPhotoRotationPhotos, undefined);
+  assert.equal(shadowIds(idb).length, 0);
+  await store.verifyPersisted();
+  await store.lock();
+  await store.unlock('a brand new passphrase'); // normal unlock works afterwards
+  await assertPhotosReadable(['w1']);
+});
+
+test('Perplexity (b2): Unlock anyway keeps readable photos and drops an old-key photo that cannot be read', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const oldBlobs = new Map(liveRecords(idb).map(r => [r.id, structuredClone(r)]));
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.set('w2', oldBlobs.get('w2'));
+  await assert.rejects(store.unlock('a brand new passphrase'), error => error.code === 'PHOTO_RECOVERY_INCOMPLETE');
+  await store.unlock('a brand new passphrase', { allowIncompletePhotoRecovery: true });
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+  await assertPhotosReadable(['w1']);
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined);
+});
+
+test('Perplexity (c): wrong passphrase with pendingPhotoRotation set and a missing photo still throws the wrong-passphrase error', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.delete('w2');
+  for (const options of [undefined, { allowIncompletePhotoRecovery: true }]) {
+    await assert.rejects(store.unlock('not the right passphrase', options), error => /Wrong passphrase/.test(error.message) && error.code !== 'PHOTO_RECOVERY_INCOMPLETE');
+    assert.equal(store.status().mode, 'locked');
+    assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string');
+  }
+});
+
+test('lock screen shows Unlock anyway only after PHOTO_RECOVERY_INCOMPLETE, never for a wrong passphrase', () => {
+  const source = fs.readFileSync(path.join(root, 'app/collection-store.js'), 'utf8');
+  assert.match(source, /anyway\.hidden = error\?\.code !== 'PHOTO_RECOVERY_INCOMPLETE'/);
+  assert.match(source, /unlock\(input\.value, \{ allowIncompletePhotoRecovery: true \}\)/);
+  assert.match(source, /anyway\.hidden = true;/);
+});
