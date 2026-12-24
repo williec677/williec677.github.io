@@ -34,11 +34,18 @@ function identityWords(value) {
   return terms;
 }
 
+// Decimal sizes such as "41.2" are indexed whole, with "mm" and with their whole millimetres, but never as the bare
+// decimal digit, so a model-number query such as "GMT 2" does not pick up a 41.2 mm watch. A letter marker keeps the
+// decimal point inside one search term.
+const DECIMAL_POINT = 'q';
+const decimalSize = value => /^\d+\.\d+$/.test(value);
+const joinDecimal = value => value.replace(/(\d+)\.(\d+)/g, (_, a, b) => a + DECIMAL_POINT + b);
 function sizeWords(value) {
-  return String(value ?? '').split(' x ').filter(Boolean).flatMap(size => [
-    size, size + 'mm', ...words(size + ' mm')
-  ]);
+  return String(value ?? '').split(' x ').filter(Boolean).flatMap(size => decimalSize(size)
+    ? [size.replace('.', DECIMAL_POINT), size.replace('.', DECIMAL_POINT) + 'mm', size.split('.')[0]]
+    : [size, size + 'mm', ...words(size + ' mm')]);
 }
+const queryWords = text => words(joinDecimal(String(text ?? '')));
 
 export function materialOf(record) {
   const metal = normalize(record.metal);
@@ -188,7 +195,7 @@ export function createLookup(records, aliases = []) {
   function query(text, { autocorrect = true } = {}) {
     const pieces = normalize(text).trim().split(/\s+/).filter(Boolean);
     // A two-dimension case size can be typed with "x" ("35 x 43", "35x43"); records index each dimension, so read the "x" as a separator.
-    const originalTerms = words(String(text ?? '').replace(/(\d)\s*[x×]\s*(?=\d)/gi, (_, digit) => digit + ' '));
+    const originalTerms = queryWords(String(text ?? '').replace(/(\d)\s*[x×]\s*(?=\d)/gi, (_, digit) => digit + ' '));
     const result = { watches: [], brands: [], models: [], ignored: [], corrections: [], brandOnly: false, terms: originalTerms };
     if (!originalTerms.length) return result;
     const brandOnly = brands.find(({ maker }) => words(maker).join(' ') === originalTerms.join(' '));
