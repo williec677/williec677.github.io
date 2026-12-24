@@ -120,15 +120,26 @@ export async function loadBrandPhotos(brandOrMaker, { data } = {}) {
 
 // Loads every declared shard in a fixed alphabetical order, whatever watch is shown. Private Vault views use this so
 // a visitor's saved watches never decide which brand shards are requested. A shard that fails leaves the rest usable.
-export async function loadAllPhotoShards(data) {
-  data ??= await loadPhotos();
-  if (!object(data?.shards) || !validPhotos(data)) return data;
-  await Promise.all(Object.keys(data.shards).sort().map(brand => loadBrandPhotos(brand, { data }).catch(() => {})));
-  return data;
+const privateLoads = new WeakMap();
+function privateShardLoads(data) {
+  if (!object(data?.shards)) return;
+  if (privateLoads.has(data)) return privateLoads.get(data);
+  if (!Object.keys(data.shards).some(brand => shardPending(data, brand)) || !validPhotos(data)) return;
+  const loads = new Map();
+  for (const brand of Object.keys(data.shards).sort()) {
+    loads.set(brand, loadBrandPhotos(brand, { data }).catch(() => undefined));
+  }
+  privateLoads.set(data, loads);
+  // Share the batch across figures, but allow failed shards to retry on a later visit.
+  Promise.all(loads.values()).then(() => privateLoads.delete(data));
+  return loads;
 }
 
-function anyShardPending(data) {
-  return object(data?.shards) && Object.keys(data.shards).some(brand => !mergedShards.get(data)?.has(brand));
+export async function loadAllPhotoShards(data) {
+  data ??= await loadPhotos();
+  const loads = privateShardLoads(data);
+  if (loads) await Promise.all(loads.values());
+  return data;
 }
 
 function shardPending(data, brandOrMaker) {
@@ -275,7 +286,7 @@ export function photoFor(watch, data, context) {
 }
 
 const blobs = new Map();
-// At most 6 jsDelivr thumbnail fetches run at once, so a large saved collection never floods the browser.
+// At most 6 sharded media thumbnail fetches run at once, so a large saved collection never floods the browser.
 const CDN_FETCH_LIMIT = 6;
 let cdnActive = 0;
 const cdnWaiting = [];
@@ -293,7 +304,7 @@ async function withCdnSlot(task) {
 // One thumbnail download. Only an HTTP 200 image with bytes becomes a blob URL; HTTP 403, any other status, an empty
 // body (including the service worker's offline 204) and non-image bodies return null and are never kept.
 async function fetchThumbnail(path, remote) {
-  const response = await fetch(path, { mode: remote ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' });
+  const response = await fetch(path, { mode: remote ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
   if (response.status !== 200) return null;
   const blob = await response.blob();
   if (!blob || blob.size === 0 || !/^image\//i.test(blob.type)) return null;
@@ -312,9 +323,10 @@ async function loadThumbnail(path, remote) {
 }
 function thumbnailBlob(path) {
   if (!blobs.has(path)) {
-    const remote = cdnPath.test(path);
+    // Pages media is same-origin in production but requires CORS on alternate Vault hosts.
+    const remote = cdnPath.test(path) || (pagesPath.test(path) && new URL(path).origin !== globalThis.location?.origin);
     const load = () => loadThumbnail(path, remote);
-    blobs.set(path, (remote ? withCdnSlot(load) : load()).then(url => {
+    blobs.set(path, (remote || pagesPath.test(path) ? withCdnSlot(load) : load()).then(url => {
       // Failures are dropped from memory, so the next paint tries the photo again instead of reusing a failure.
       if (!url) blobs.delete(path);
       return url;
@@ -327,7 +339,7 @@ function thumbnailBlob(path) {
 }
 
 // Same-origin register thumbnails are requested together so a visitor's saved watches never select a same-origin
-// image request. Cross-origin jsDelivr thumbnails (thousands of sharded entries) are fetched on demand with
+// image request. Pages and jsDelivr thumbnails (thousands of sharded entries) are fetched on demand with
 // credentials: 'omit' and referrerPolicy: 'no-referrer' to prevent browser resource exhaustion.
 export function preparePhotos(data) {
   for (const [id, photo] of Object.entries(data.photos)) {
@@ -353,8 +365,7 @@ export function paintPhoto(img, photo, { large = false, privateView = false } = 
   } else apply(large ? photo.src : photo.thumb);
 }
 
-export function watchPhoto(watch, { size = 96, large = false, privateView = false, caption = false, badge = false, context, data } = {}) {
-  const frame = document.createElement('figure');
+export function watchPhoto(watch, { size = 96, large = false, privateView = false, caption = false, badge = false, context, data, frame = document.createElement('figure') } = {}) {
   frame.className = 'watch-photo';
   const img = document.createElement('img');
   img.width = img.height = size;
@@ -373,7 +384,7 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
     }
     paintPhoto(img, initial);
   });
-  frame.append(img);
+  frame.replaceChildren(img);
   const initial = fallback(watch, context?.styles);
   paintPhoto(img, initial);
   const render = (photos, lookups) => {
@@ -394,18 +405,13 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
   };
   const show = (photos, lookups) => {
     render(photos, lookups);
-    // Private views load every declared shard uniformly, so saved watches never decide which shard is requested.
-    if (privateView) {
-      if (photos && anyShardPending(photos)) loadAllPhotoShards(photos).then(merged => {
-        render(merged, lookups);
-      }).catch(() => {});
-      return;
-    }
-    // A sharded brand loads its own photo list on demand, then the figure is painted again.
+    // Start every private request in fixed order before selecting the promise for this figure.
+    const loads = privateView ? privateShardLoads(photos) : undefined;
     const maker = watch.maker ?? watch.brand ?? (lookups?.records ? exactRecord(watch, lookups)?.maker : undefined);
-    if (!photos || !shardPending(photos, maker)) return;
-    loadBrandPhotos(maker, { data: photos }).then(merged => {
-      render(merged, lookups);
+    if (!shardPending(photos, maker)) return;
+    const ready = privateView ? loads?.get(photoBrandSlug(maker)) : loadBrandPhotos(maker, { data: photos });
+    ready?.then(merged => {
+      if (merged) render(merged, lookups);
     }).catch(() => {});
   };
   if (data) show(data, context);
@@ -420,10 +426,8 @@ export function savedPhoto(watch, size, caption = false) {
   loadPhotoContext().then(async context => {
     if (!frame.isConnected) return;
     const data = await loadPhotos();
-    // Every declared shard loads, so the saved watch's brand never decides the requests.
-    await loadAllPhotoShards(data).catch(() => {});
     if (!frame.isConnected) return;
-    frame.replaceChildren(...watchPhoto(watch, { size, caption, privateView: true, context, data }).childNodes);
+    watchPhoto(watch, { size, caption, privateView: true, context, data, frame });
   }).catch(() => {});
   return frame;
 }
