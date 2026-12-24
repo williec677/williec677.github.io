@@ -645,3 +645,39 @@ details.surface[open] summary { margin-bottom: 12px; }
 .compare-pick input { width: 100%; }
 #compare-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 40vh; overflow-y: auto; }
 #compare-results button { width: 100%; text-align: left; }
+
+/* Header cross links to the MrTicTocTalk YouTube channel and the links page. */
+.app-header .brand { flex-wrap: wrap; }
+.app-header-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-inline-start: auto; font-size: .82rem; }
+.app-header-links a { color: var(--muted, #b8b2a6); text-decoration: underline; text-underline-offset: 3px; padding-block: 6px; }
+
+/* One Install control on the empty home: hide the empty state Install button while the install banner is shown. */
+#home:has(#install-banner:not([hidden])) #empty [data-install] { display: none; }
+
+/* Mobile Compare selection bar: count and actions on one row, the help text on its own row. */
+@media (max-width: 30rem) {
+  #selection-actions {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    max-width: 100%;
+  }
+  #selection-actions > * { min-width: 0; }
+  #selection-actions #compare-help { grid-column: 1 / -1; grid-row: 2; }
+  #selection-actions #move-selected { grid-column: 4; grid-row: 1; }
+  #selection-actions #delete-selected { grid-column: 5; grid-row: 1; }
+}
+
+.share-fallback { margin-top: 8px; }
+
+/* Subtle motion for Vault dialogs and tab changes. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: vault-dialog-in 180ms ease-out; }
+  dialog[open]::backdrop { animation: vault-fade-in 180ms ease-out; }
+  main > section:not([hidden]) { animation: vault-fade-in 160ms ease-out; }
+}
+@keyframes vault-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vault-dialog-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  dialog, dialog::backdrop, main > section, .app-header-links a { animation: none !important; transition: none !important; }
+}

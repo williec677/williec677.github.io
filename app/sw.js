@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 27;
+const VERSION = 28;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -26,6 +26,8 @@ const STATIC = [
 const brandFile = /^[a-z0-9]+(?:-[a-z0-9]+)*-[1-9]\d*\.json$/;
 const photoShardFile = /^[a-z0-9-]+\.json$/;
 const photoPath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.webp$/;
+// First-party official watch photos served by GitHub Pages from the media repository.
+const mediaPhotoPath = /^\/mrtictoctalk-watch-media\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 // Verified watch photos pinned to a commit of the media repository on jsDelivr only.
 // Only an immutable 40-character lowercase commit SHA is accepted; mutable @vN tags are not pinned.
 const cdnPhoto = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@[0-9a-f]{40}\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
@@ -138,7 +140,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(caches.open(SHELL).then(async cache => (await cache.match(home ? '/app/' : path)) ?? fetch(request)));
   } else if (path.startsWith('/watch-search/data/photos/') && photoShardFile.test(path.slice('/watch-search/data/photos/'.length))) {
     event.respondWith(cachedPhotoShard(path));
-  } else if (photoPath.test(path)) {
+  } else if (photoPath.test(path) || mediaPhotoPath.test(path)) {
     event.respondWith(cachedPhoto(path));
   }
 });

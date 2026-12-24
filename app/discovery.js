@@ -2,7 +2,7 @@ import { make } from '../watch-search/collection-actions.js';
 import { exactRecord } from '../watch-search/photos.js';
 
 // Keep catalogue identity and stored values intact. Only format display text.
-export const caption = value => String(value ?? '').replace(/\s*[-–—]+\s*/g, ' · ');
+export const caption = value => String(value ?? '').replace(/\s+[-–—]+\s+/g, ' · ');
 
 const materials = ['Steel', 'Gold', 'Titanium', 'Platinum', 'Ceramic', 'Bronze', 'Carbon', 'Silver', 'Aluminium', 'Brass'];
 const colours = ['Black', 'Blue', 'Green', 'White', 'Silver', 'Grey', 'Brown', 'Champagne', 'Pink', 'Red',

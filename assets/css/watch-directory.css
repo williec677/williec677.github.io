@@ -50,3 +50,13 @@
 .market-prices dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 .market-prices summary { cursor: pointer; padding-block: .6rem; }
 .market-prices a { color: #52401d; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Keep the compact gold Add button on one line on narrow phones (390px). */
+.watch-browse-page .directory-row .watch-add-actions > button {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.watch-browse-page .directory-row .watch-add-actions > button:first-child {
+  min-width: 4.25rem;
+}

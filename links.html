@@ -67,7 +67,7 @@ body_class: links
     </nav>
 
     <h3 class="links-group-title">Straps, parts and collector tools</h3>
-    <p class="links-group-note">Affiliate links: Suitisbest, Japan Watch Parts and Watchlog.</p>
+    <p class="links-group-note">Affiliate links: Suitisbest and Japan Watch Parts.</p>
     <nav class="links-nav" aria-label="Straps, parts and collector tools">
       {%- assign hard_coded_other = "blackland,tsar-bomba,nwstraps,styx" | split: "," -%}
       {%- for s in site.data.partner_shops -%}{%- unless hard_coded_other contains s.id -%}{%- if s.group != "watches" and s.active and s.url and s.url != "" %}

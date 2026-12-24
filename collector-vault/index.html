@@ -12,7 +12,7 @@ searchable: true
   <div><p class="desk-eyebrow">YOUR PERSONAL COLLECTOR SPACE</p>
     <h1>Every Watch. Every Story. <em>One Collection.</em></h1>
     <p>Organize your watches, track purchase prices, record service expenses and understand the ownership costs of your collection in one convenient place.</p>
-    <div class="desk-actions"><a class="button" href="#manage">Add Your First Watch</a><a href="{{ '/market-intelligence/' | relative_url }}" data-research="hero">Explore Market Intelligence</a></div>
+    <div class="desk-actions"><a class="button" href="{{ '/app/' | relative_url }}">Open the Collector's Vault app</a><a href="#manage">Add Your First Watch</a><a href="{{ '/market-intelligence/' | relative_url }}" data-research="hero">Explore Market Intelligence</a></div>
   </div>
   {% include vault-artwork.html asset="vault-watch-collection" sizes="(min-width: 82rem) 35rem, (min-width: 47.5rem) 43vw, 92vw" alt="A leather travel case with four illustrated watches on a desk" %}
 </header>
@@ -92,6 +92,7 @@ searchable: true
     <div id="share-result" hidden>
       <img id="share-preview" class="share-preview" alt="Your My Vault card" width="1080" height="1350">
       <div class="desk-actions"><button type="button" id="share-save">Save image</button></div>
+      <p class="share-fallback">In Instagram or in-app browsers, press and hold the image to save.</p>
     </div>
     <canvas id="share-canvas" hidden></canvas>
   </section>
