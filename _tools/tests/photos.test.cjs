@@ -716,3 +716,67 @@ test('Vault captions preserve hyphens in names, product codes and dial descripti
   }
   assert.equal(caption('Day - Date'), 'Day · Date');
 });
+
+test('public photo records carry no permission status: no kind field and no cleared, uncleared, confirmed or approved by Will claim', async () => {
+  const { readdirSync } = require('node:fs');
+  const { validPhotos, validPhotoShard, photoFor, eligiblePhoto } = await matcher;
+  const NEUTRAL = 'Reference image from the brand official product page';
+  const forbidden = /brand_cleared|brand_uncleared|approved by Will|\b(?:un)?confirmed\b|\buncleared\b|\bcleared\b/i;
+  const shardDir = 'watch-search/data/photos';
+  const shardFiles = readdirSync(join(root, shardDir)).filter(name => name.endsWith('.json')).sort();
+  assert.equal(shardFiles.length, 65, 'all 65 brand photo shards are published');
+  assert(validPhotos(photos), 'the published root photo manifest is valid without a kind field');
+  const files = [['watch-search/data/photos.json', photos]];
+  for (const file of shardFiles) {
+    const shard = json(shardDir + '/' + file);
+    assert(validPhotoShard(shard, shard.brand), 'invalid photo shard ' + file);
+    files.push([shardDir + '/' + file, shard]);
+  }
+  const merged = structuredClone(photos);
+  let total = 0, live = 0;
+  for (const [name, data] of files) {
+    assert(!forbidden.test(read(name)), name + ' still carries a public permission status claim');
+    for (const [id, photo] of Object.entries(data.photos)) {
+      total++;
+      assert(!Object.hasOwn(photo, 'kind'), id + ' must omit the permission status field');
+      assert.equal(photo.license, NEUTRAL, id + ' must carry the neutral reference image attribution');
+      assert.equal(photo.status, 'ok', id + ' must stay live (status ok)');
+      if (name !== 'watch-search/data/photos.json') merged.photos[id] = photo;
+    }
+  }
+  for (const id of Object.keys(merged.photos)) if (eligiblePhoto(merged, id)) live++;
+  assert.equal(total, 17316, 'all 17,316 published photo records are present');
+  assert.equal(Object.keys(merged.photos).length, 17316, 'shards merge without dropping or replacing photos');
+  assert.equal(live, 17316, 'all 17,316 published photos stay eligible to render');
+
+  // Every published photo still resolves to its exact live photo (full and thumb URLs) through the public matcher.
+  const ctx = await context;
+  const byCode = new Map(records.map(record => [record.maker + '\n' + record.product_code, record]));
+  // Index photos by product code so each lookup inspects only the candidates for that code.
+  const photosByCode = new Map();
+  for (const entry of Object.entries(merged.photos)) {
+    const key = entry[1].watch.product_code.trim().toLowerCase();
+    if (!photosByCode.has(key)) photosByCode.set(key, {});
+    photosByCode.get(key)[entry[0]] = entry[1];
+  }
+  let matched = 0;
+  for (const [id, photo] of Object.entries(merged.photos)) {
+    const record = byCode.get(photo.watch.maker + '\n' + photo.watch.product_code);
+    assert(record, id + ' has no catalogue record');
+    const candidates = { ...merged, photos: photosByCode.get(photo.watch.product_code.trim().toLowerCase()) ?? {} };
+    const found = photoFor({ ...record, brand: record.maker }, candidates, ctx);
+    assert.equal(found.matched, id, id + ' no longer renders its exact photo');
+    assert.equal(found.src, photo.file, id);
+    assert.equal(found.thumb, photo.thumb, id);
+    matched++;
+  }
+  assert.equal(matched, 17316, 'every published photo still matches its exact catalogue watch and renders live');
+
+  // Records without a kind stay valid, and an unknown kind is still rejected.
+  const withoutKind = structuredClone(photos);
+  for (const photo of Object.values(withoutKind.photos)) delete photo.kind;
+  assert(validPhotos(withoutKind));
+  const badKind = structuredClone(withoutKind);
+  Object.values(badKind.photos)[0].kind = 'something_else';
+  assert(!validPhotos(badKind), 'an unknown kind is still rejected');
+});
