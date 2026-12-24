@@ -32,7 +32,8 @@ function validEntries(photos) {
         ![photo.file, photo.thumb].every(path => imageUrl(path) && !files.has(path)) ||
         ![photo.width, photo.height].every(n => Number.isInteger(n) && n > 0 && n <= 3000) ||
         !['alt', 'credit', 'author', 'license', 'license_url', 'source_url'].every(key => nonempty(photo[key])) ||
-        !kinds.includes(photo.kind) || !['ok', 'hold'].includes(photo.status) ||
+        // The rights kind is optional: public photo records omit it, and display never depends on it.
+        !(photo.kind === undefined || kinds.includes(photo.kind)) || !['ok', 'hold'].includes(photo.status) ||
         photo.kind === 'brand_uncleared' && photo.status !== 'hold' ||
         !/^\d{4}-\d{2}-\d{2}$/.test(photo.checked_on)) return false;
     const code = label(photo.watch.product_code);
