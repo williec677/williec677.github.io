@@ -681,3 +681,20 @@ details.surface[open] summary { margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) {
   dialog, dialog::backdrop, main > section, .app-header-links a { animation: none !important; transition: none !important; }
 }
+
+/* Vault lock screen and masked backup passphrase dialog (classes only, no inline styles). */
+.vault-lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(20 20 22 / 96%);
+  padding: 1rem;
+  overflow: auto;
+}
+.vault-lock-screen form, .vault-passphrase-dialog form { display: grid; gap: 8px; width: min(28rem, 100%); }
+.vault-passphrase-dialog { max-width: min(30rem, calc(100% - 2rem)); }
+.vault-passphrase-error, .vault-save-error { color: #ffb4a8; }
+.migration-verdict.failed { font-weight: 700; }

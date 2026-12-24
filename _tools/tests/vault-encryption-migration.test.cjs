@@ -261,3 +261,220 @@ test('passphrase is never written to storage APIs by the encryption modules', ()
   assert.doesNotMatch(source, /sessionStorage\.setItem\([^)]*pass/i);
   assert.doesNotMatch(source, /setItem\([^)]*passphrase/i);
 });
+
+// ---------- data safety fixes for ChatGPT review blockers ----------
+// Minimal in-memory IndexedDB for the Vault photo store. One shared class, like a real browser, and each
+// opened database carries its own records so prototype patches stay consistent across tests.
+class FakePhotoStore {
+  constructor(db, tx) { this.name = 'photos'; this.transaction = tx; this.db = db; }
+  getAll() {
+    const request = {};
+    this.transaction.ops.push(() => { request.result = [...this.db.records.values()]; });
+    this.transaction.schedule();
+    return request;
+  }
+  put(record) { const db = this.db; this.transaction.ops.push(() => { db.records.set(record.id, record); }); this.transaction.schedule(); return {}; }
+  delete(id) { const db = this.db; this.transaction.ops.push(() => { db.records.delete(id); }); this.transaction.schedule(); return {}; }
+  clear() { const db = this.db; this.transaction.ops.push(() => { db.records.clear(); }); this.transaction.schedule(); return {}; }
+}
+class FakePhotoTx {
+  constructor(db, mode) { this.db = db; this.mode = mode; this.ops = []; this.scheduled = false; }
+  objectStore() { return new FakePhotoStore(this.db, this); }
+  schedule() {
+    if (this.scheduled) return;
+    this.scheduled = true;
+    setTimeout(() => {
+      const records = this.db.records;
+      const snapshot = new Map(records);
+      try {
+        if (this.mode === 'readwrite') {
+          this.db.state.writeCount++;
+          if (this.db.state.failWrites > 0) { this.db.state.failWrites--; this.error = new Error('QuotaExceededError'); throw this.error; }
+        }
+        for (const op of this.ops) op();
+        this.oncomplete?.();
+      } catch (error) {
+        records.clear(); for (const [k, v] of snapshot) records.set(k, v);
+        this.error = error;
+        this.onerror?.();
+        this.onabort?.();
+      }
+    }, 0);
+  }
+}
+function installFakeIndexedDB({ photos = [] } = {}) {
+  const records = new Map(photos.map(p => [p.id, p]));
+  const state = { failWrites: 0, writeCount: 0 };
+  const db = { name: 'mrtictoctalk-vault-photos', records, state,
+    transaction: (store, mode) => new FakePhotoTx(db, mode), close() {},
+    createObjectStore() { return new FakePhotoStore(db, new FakePhotoTx(db, 'readwrite')); } };
+  globalThis.IDBObjectStore = FakePhotoStore;
+  globalThis.indexedDB = {
+    open() {
+      const request = { result: db };
+      setTimeout(() => { request.onupgradeneeded?.(); request.onsuccess?.(); }, 0);
+      return request;
+    }
+  };
+  return { records, state };
+}
+
+const photo = id => ({ id, full: new Blob(['full-' + id]), thumb: new Blob(['thumb-' + id]), width: 4, height: 3, added: '2026-12-01' });
+
+test('changePassphrase re-encrypts collection and photos together; success lets only the new passphrase open both', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  assert.ok([...idb.records.values()].every(r => r.sealed), 'photos encrypted on enable');
+  await store.changePassphrase(PASS, 'a brand new passphrase');
+  await store.lock();
+  await assert.rejects(store.unlock(PASS), /Wrong passphrase/);
+  await store.unlock('a brand new passphrase');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+  assert.equal(store._debug.photoCount(), 2);
+});
+
+test('changePassphrase failure during photo re-encryption keeps the original key for both collection and photos', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const envelopeBefore = storage.m.get(store.SEALED_KEY);
+  const photosBefore = JSON.stringify([...idb.records.values()]);
+  idb.state.failWrites = 1; // the atomic photo replacement fails (quota error)
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /unchanged/);
+  assert.equal(storage.m.get(store.SEALED_KEY), envelopeBefore, 'collection envelope unchanged');
+  assert.equal(JSON.stringify([...idb.records.values()]), photosBefore, 'photo blobs unchanged');
+  assert.equal(store.status().mode, 'unlocked');
+  storage.setItem('mrtictoctalk:app-wishlist:v1', 'AFTER-FAILED-CHANGE');
+  await store.flush();
+  await store.lock();
+  await assert.rejects(store.unlock('a brand new passphrase'), /Wrong passphrase/);
+  await store.unlock(PASS);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'AFTER-FAILED-CHANGE');
+  assert.equal(store._debug.photoCount(), 2, 'original key still decrypts every photo');
+});
+
+test('changePassphrase failure while committing the new collection envelope rolls photos back to the old key', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const envelopeBefore = storage.m.get(store.SEALED_KEY);
+  const photosBefore = JSON.stringify([...idb.records.values()]);
+  storage.failOn = key => key === store.SEALED_KEY;
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /unchanged/);
+  storage.failOn = null;
+  assert.equal(storage.m.get(store.SEALED_KEY), envelopeBefore);
+  assert.equal(storage.m.has(store.STAGING_KEY), false);
+  assert.equal(JSON.stringify([...idb.records.values()]), photosBefore, 'photos rolled back to old-key blobs');
+  await store.lock();
+  await store.unlock(PASS);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+  assert.equal(store._debug.photoCount(), 1);
+});
+
+test('lock() when the encrypted save fails reports the error and keeps the session and unsaved data', async () => {
+  installFakeIndexedDB({ photos: [] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const committed = storage.m.get(store.SEALED_KEY);
+  storage.failOn = key => key === store.SEALED_KEY;
+  storage.setItem('mrtictoctalk:app-wishlist:v1', 'UNSAVED-CHANGE');
+  await assert.rejects(store.lock(), /NOT locked/);
+  assert.equal(store.status().mode, 'unlocked');
+  assert.equal(store.isLocked(), false);
+  assert.equal(store._debug.hasActiveKey(), true);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'UNSAVED-CHANGE', 'unsaved in-memory data kept');
+  assert.equal(storage.m.get(store.SEALED_KEY), committed);
+  assert.equal(store.hasUnsavedChanges(), true);
+  storage.failOn = null;
+  await store.lock();
+  assert.equal(store.isLocked(), true);
+  assert.equal(store._debug.hasActiveKey(), false);
+  await store.unlock(PASS);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'UNSAVED-CHANGE', 'change saved once storage works again');
+});
+
+test('pagehide and visibilitychange save without discarding data, beforeunload warns while a save is pending', () => {
+  const source = fs.readFileSync(path.join(root, 'app/collection-store.js'), 'utf8');
+  assert.doesNotMatch(source, /flush\(\)\.catch\(\(\) => \{\}\)/);
+  assert.match(source, /document\.visibilityState === 'hidden'/);
+  assert.match(source, /addEventListener\('beforeunload'/);
+  const lock = source.slice(source.indexOf('export async function lock()'), source.indexOf('// Turns protection off'));
+  assert.doesNotMatch(lock, /catch \{/);
+});
+
+test('importBundle when the encrypted save fails never produces a PASS migration report', async () => {
+  const source = await bundleFixture();
+  const bundle = JSON.parse(JSON.stringify(await source.backup.buildBundle({ db: source.db, latestPhotos: source.latestPhotos })));
+  const storage = new MemoryStorage();
+  globalThis.localStorage = storage;
+  const store = await load('app/collection-store.js');
+  store._debug.reset(storage);
+  store.install(storage);
+  const shared = await load('watch-search/collection-store.js');
+  const backup = await load('app/backup.js');
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const db = shared.openCollection(storage);
+  const latestPhotos = async () => ({ exportAll: async () => ({}), set: async () => {} });
+  storage.failOn = key => key === store.SEALED_KEY;
+  await assert.rejects(backup.importBundle(bundle, { db, latestPhotos }), /did NOT pass/);
+  const report = await backup.migrationReport(bundle.counts, () => backup.importBundle(bundle, { db, latestPhotos }));
+  assert.equal(report.status, 'FAILED');
+  assert.notEqual(report.status, 'PASS');
+  assert.match(report.error, /do not erase/i);
+  storage.failOn = null;
+});
+
+test('migration report still says PASS after a confirmed encrypted save and read back', async () => {
+  const source = await bundleFixture();
+  const bundle = JSON.parse(JSON.stringify(await source.backup.buildBundle({ db: source.db, latestPhotos: source.latestPhotos })));
+  const storage = new MemoryStorage();
+  globalThis.localStorage = storage;
+  const store = await load('app/collection-store.js');
+  store._debug.reset(storage);
+  store.install(storage);
+  const shared = await load('watch-search/collection-store.js');
+  const backup = await load('app/backup.js');
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const db = shared.openCollection(storage);
+  const latestPhotos = async () => ({ exportAll: async () => ({}), set: async () => {} });
+  const report = await backup.migrationReport(bundle.counts, () => backup.importBundle(bundle, { db, latestPhotos }));
+  assert.equal(report.status, 'PASS', JSON.stringify(report));
+  await store.verifyPersisted();
+});
+
+test('PBKDF2-SHA256 uses at least 600,000 iterations and envelopes store version, iterations, salt and IV', async () => {
+  const crypto = await load('app/crypto.mjs');
+  assert.ok(crypto.ITERATIONS >= 600000);
+  const box = JSON.parse(await crypto.encryptBackup('{"a":1}', PASS));
+  for (const field of ['version', 'iterations', 'salt', 'iv']) assert.ok(box[field] !== undefined, field);
+  assert.ok(box.iterations >= 600000);
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  const sealed = JSON.parse(storage.m.get(store.SEALED_KEY));
+  assert.equal(sealed.version, 1);
+  assert.ok(sealed.iterations >= 600000);
+  assert.equal(Buffer.from(sealed.salt, 'base64').length, 16);
+  assert.equal(Buffer.from(sealed.iv, 'base64').length, 12);
+});
+
+test('backup passphrases use a masked password dialog, never window.prompt, with no inline styles', () => {
+  const backup = fs.readFileSync(path.join(root, 'app/backup.js'), 'utf8');
+  assert.doesNotMatch(backup, /window\.prompt/);
+  assert.match(backup, /input\.type = 'password'/);
+  assert.match(backup, /vault-backup-passphrase-confirm/);
+  for (const file of ['app/backup.js', 'app/collection-store.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /\.style\.|cssText|<style|setAttribute\('style'/);
+  }
+});

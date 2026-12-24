@@ -2,7 +2,7 @@
 // The passphrase is never stored anywhere. Keys live only in memory while the Vault is unlocked.
 export const CIPHER = 'AES-256-GCM';
 export const KDF = 'PBKDF2-SHA256';
-export const ITERATIONS = 310000;
+export const ITERATIONS = 600000;
 export const MIN_ITERATIONS = 250000;
 export const SALT_BYTES = 16;
 export const IV_BYTES = 12;

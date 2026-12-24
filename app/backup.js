@@ -3,7 +3,7 @@ import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs
 
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
-import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus } from './collection-store.js';
+import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
 
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
@@ -318,8 +318,36 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist })
   if (typeof bundle.dismissed_ownership === 'string' && localStorage.getItem(DISMISSED_KEY) === null) {
     localStorage.setItem(DISMISSED_KEY, bundle.dismissed_ownership);
   }
-  await flushEncrypted().catch(() => {});
+  // Confirm the import is really saved before any migration report can say PASS.
+  try {
+    await flushEncrypted();
+    if (vaultStatus().enabled) await verifyPersisted();
+    else {
+      // Without passphrase protection, read the stored records back from this device.
+      for (const key of [WISHLIST_KEY, PREFS]) {
+        const value = localStorage.getItem(key);
+        if (value !== null && key === WISHLIST_KEY) JSON.parse(value);
+      }
+      const check = db.load();
+      if (check.error) throw Error(check.error);
+    }
+  } catch (error) {
+    const failure = Error('The imported data could not be saved and read back on this device: ' + (error?.message ?? error) +
+      ' The migration did NOT pass. Keep your original data and do not erase it.');
+    failure.migrationFailed = true;
+    throw failure;
+  }
   return countStored({ db, latestPhotos });
+}
+
+// Builds the side-by-side report. A failed save always produces FAILED, never PASS.
+export async function migrationReport(original, restore) {
+  let restored;
+  try { restored = await restore(); }
+  catch (error) {
+    return { status: 'FAILED', rows: [], error: error?.message ?? String(error) };
+  }
+  return compareCounts(original, restored);
 }
 
 const make = (tag, text, className) => {
@@ -334,8 +362,10 @@ export function renderReport(host, report, heading = 'Migration verification rep
   host.hidden = false;
   const verdict = make('p', report.status === 'PASS'
     ? 'PASS: every count matches the original bundle. Only erase the old copy after you have checked this report.'
-    : 'MISMATCH: some counts differ. Do not erase the original data. Import the bundle again or check the file.',
-  'migration-verdict ' + report.status.toLowerCase());
+    : report.status === 'FAILED'
+      ? 'FAILED: ' + (report.error ?? 'the imported data could not be saved.') + ' Do not erase the original data.'
+      : 'MISMATCH: some counts differ. Do not erase the original data. Import the bundle again or check the file.',
+  'migration-verdict ' + String(report.status).toLowerCase());
   verdict.setAttribute('role', 'status');
   const table = make('table', undefined, 'migration-report');
   const head = make('tr');
@@ -344,7 +374,7 @@ export function renderReport(host, report, heading = 'Migration verification rep
   }
   const thead = make('thead'); thead.append(head); table.append(thead);
   const body = make('tbody');
-  for (const row of report.rows) {
+  for (const row of report.rows ?? []) {
     const tr = make('tr');
     const th = make('th', row.label); th.scope = 'row';
     tr.append(th, make('td', String(row.original)), make('td', String(row.restored)), make('td', row.status));
@@ -354,11 +384,44 @@ export function renderReport(host, report, heading = 'Migration verification rep
   host.append(make('h3', heading), verdict, table);
 }
 
-function askPassphrase(message, confirmIt = false) {
-  const first = window.prompt(message);
-  if (first === null) return null;
-  if (confirmIt && window.prompt('Type the same passphrase again') !== first) throw Error('The passphrases did not match. Nothing was changed.');
-  return first;
+// Masked passphrase dialog built with DOM APIs only. Never uses the plain text prompt dialog, and no inline scripts or styles.
+export function askPassphrase(message, confirmIt = false) {
+  return new Promise(resolve => {
+    const dialog = make('dialog', undefined, 'vault-passphrase-dialog');
+    dialog.setAttribute('aria-labelledby', 'vault-passphrase-title');
+    const form = make('form');
+    form.noValidate = true;
+    const title = make('h3', 'Passphrase'); title.id = 'vault-passphrase-title';
+    const field = (id, text, autocomplete) => {
+      const label = make('label', text); label.htmlFor = id;
+      const input = make('input'); input.type = 'password'; input.id = id; input.autocomplete = autocomplete;
+      input.required = true;
+      return [label, input];
+    };
+    const [label, input] = field('vault-backup-passphrase', message, confirmIt ? 'new-password' : 'current-password');
+    const confirmField = confirmIt ? field('vault-backup-passphrase-confirm', 'Type the same passphrase again', 'new-password') : null;
+    const error = make('p', '', 'vault-passphrase-error'); error.setAttribute('role', 'alert');
+    const buttons = make('div', undefined, 'actions');
+    const ok = make('button', confirmIt ? 'Encrypt and download' : 'Open backup', 'primary'); ok.type = 'submit';
+    const cancel = make('button', 'Cancel', 'secondary'); cancel.type = 'button';
+    buttons.append(ok, cancel);
+    form.append(title, label, input, ...(confirmField ?? []), error, buttons);
+    dialog.append(form);
+    let result = null;
+    const finish = value => { result = value; input.value = ''; if (confirmField) confirmField[1].value = ''; dialog.close(); };
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!input.value) { error.textContent = 'Enter a passphrase.'; input.focus(); return; }
+      if (confirmField && confirmField[1].value !== input.value) { error.textContent = 'The passphrases did not match. Nothing was changed.'; confirmField[1].select(); return; }
+      finish(input.value);
+    });
+    cancel.addEventListener('click', () => finish(null));
+    dialog.addEventListener('cancel', () => { result = null; });
+    dialog.addEventListener('close', () => { dialog.remove(); resolve(result); });
+    document.body.append(dialog);
+    if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+    input.focus();
+  });
 }
 
 export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
@@ -394,7 +457,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
   }));
 
   exportEncrypted.addEventListener('click', () => guard(async () => {
-    const passphrase = askPassphrase('Choose a passphrase for this encrypted backup (at least 8 characters). If you lose it, the backup cannot be opened.', true);
+    const passphrase = await askPassphrase('Choose a passphrase for this encrypted backup (at least 8 characters). If you lose it, the backup cannot be opened.', true);
     if (passphrase === null) return 'Encrypted export cancelled.';
     const bundle = await buildBundle({ db, latestPhotos });
     download(await encryptBackup(JSON.stringify(bundle), passphrase), 'MrTicTocTalk-Full-Vault-Encrypted.json', 'application/json');
@@ -407,7 +470,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     if (chosen.size > maxBackupBytes) throw Error('Choose a file of 96 MB or less.');
     let raw = await chosen.text();
     if (isEncryptedBackup(raw)) {
-      const passphrase = askPassphrase('Enter the passphrase for this encrypted backup');
+      const passphrase = await askPassphrase('Enter the passphrase for this encrypted backup');
       if (passphrase === null) return 'Import cancelled.';
       raw = await decryptBackup(raw, passphrase);
     }
@@ -415,10 +478,10 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     if (!bundle) throw Error('Choose a Full Vault bundle. Use Import backup above for older backup files.');
     if (!window.confirm('Import this Full Vault bundle? Saved details are kept when records match.')) return 'Import cancelled.';
     const original = bundle.counts ?? countBundle(bundle);
-    const restored = await importBundle(bundle, { db, latestPhotos, reloadWishlist });
+    const result = await migrationReport(original, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }));
     reload?.();
-    const result = compareCounts(original, restored);
     renderReport(report, result);
+    if (result.status === 'FAILED') return result.error;
     file.value = '';
     return result.status === 'PASS'
       ? 'Bundle imported. All counts match.'
