@@ -19,7 +19,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText, publicRecord } from '../verified.mjs';
@@ -213,7 +214,14 @@ export async function checkProduction({ baseSite, previewSite, baseRef, head = '
     ].join('\n'))
     .replaceAll('github.event.pull_request.base.sha', 'steps.baseline.outputs.sha');
   const exactBaselineSwitch = baseWorkflow !== matchedBaselineWorkflow && headWorkflow === matchedBaselineWorkflow;
-  assert(exactBaselineSwitch || outsideNodeStep(headWorkflow) === outsideNodeStep(baseWorkflow),
+  // One-time exception approved by Will (Dec 24, 2026): permit only the exact SHA pinning of
+  // actions/checkout and actions/jekyll-build-pages in PR #183. Once that pinned workflow is on the
+  // base, baseWorkflow equals matchedPinnedWorkflow, so this is false for every later pull request.
+  const matchedPinnedWorkflow = baseWorkflow
+    .replaceAll('        uses: actions/checkout@v7\n', '        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n')
+    .replaceAll('        uses: actions/jekyll-build-pages@v1\n', '        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1\n');
+  const exactShaPinSwitch = baseWorkflow !== matchedPinnedWorkflow && headWorkflow === matchedPinnedWorkflow;
+  assert(exactBaselineSwitch || exactShaPinSwitch || outsideNodeStep(headWorkflow) === outsideNodeStep(baseWorkflow),
     'The pr-checks workflow may not change outside its catalogue step');
   if (collectionOnly && paths.includes(WORKFLOW)) {
     assert(exactBaselineSwitch, 'Unexpected branch change ' + WORKFLOW + ' in a collection integration');
@@ -428,7 +436,11 @@ async function checkPublicData({ previewSite, head, git, published }) {
       photoShards.set(shardPath, brand);
     }
   }
-  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys(), ...photoShards.keys()].sort();
+  // The compact search index is optional. When present it must be byte-identical to the deterministic
+  // builder output from the committed brand shards, so it can never carry unplanned or priced data.
+  const searchIndex = PUBLIC_DIR + '/data/search-index.json';
+  const searchIndexes = tracked.has(searchIndex) ? [searchIndex] : [];
+  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys(), ...photoShards.keys(), ...searchIndexes].sort();
   const strapImages = git('ls-tree', '--name-only', head, strapImagesSource).trim()
     ? JSON.parse(git('show', head + ':' + strapImagesSource)) : {};
   assert(strapImages && typeof strapImages === 'object' && !Array.isArray(strapImages), 'Invalid Strap Finder image map');
@@ -493,6 +505,17 @@ async function checkPublicData({ previewSite, head, git, published }) {
       const brand = photoShards.get(path);
       assert(validPhotoShard(object, brand), 'Invalid photo shard ' + path);
       for (const [id, photo] of Object.entries(object.photos)) await verifyPhotoEntry(id, photo);
+    } else if (path === searchIndex) {
+      const { buildSearchIndex, serialize } = await import('./build-search-index.mjs');
+      const source = await mkdtemp(join(tmpdir(), 'search-index-'));
+      try {
+        await mkdir(join(source, 'data'));
+        for (const name of git('ls-tree', '--name-only', head, PUBLIC_DIR + '/data/').split('\n').filter(name => name.endsWith('.json'))) {
+          await writeFile(join(source, 'data', name.split('/').pop()), git('show', head + ':' + name));
+        }
+        assert.equal(text, serialize(await buildSearchIndex(join(source, 'data'))),
+          path + ' differs from the index built from the committed brand shards; run node _catalogue_preview/tools/build-search-index.mjs');
+      } finally { await rm(source, { recursive: true, force: true }); }
     } else assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
   }
 }
