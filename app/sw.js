@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 26;
+const VERSION = 27;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;

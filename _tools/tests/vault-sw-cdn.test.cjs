@@ -61,8 +61,8 @@ function cdnWorker() {
   return { stores, dispatch, settle, fetched, webp, setOffline: v => { offline = v; } };
 }
 
-test('Vault service worker is version 26 and app.js is untouched by the CDN photo cache', () => {
-  assert.match(read('app/sw.js'), /const VERSION = 26;/);
+test('Vault service worker is version 27 and app.js is untouched by the CDN photo cache', () => {
+  assert.match(read('app/sw.js'), /const VERSION = 27;/);
   assert.doesNotMatch(read('app/app.js'), /jsdelivr/);
 });
 
@@ -75,9 +75,9 @@ test('Vault worker caches verified jsDelivr watch photos in PHOTOS for offline u
   await w.settle(); // background cache write
   assert.equal(w.fetched[0].mode, 'cors');
   assert.equal(w.fetched[0].credentials, 'omit');
-  const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
-  assert.ok(photos && photos.has(url), 'stored in the v26 PHOTOS cache');
-  assert.equal(w.stores.has('mrtictoctalk-vault-app-shell-26') && w.stores.get('mrtictoctalk-vault-app-shell-26').has(url), false);
+  const photos = w.stores.get('mrtictoctalk-vault-app-photos-27');
+  assert.ok(photos && photos.has(url), 'stored in the v27 PHOTOS cache');
+  assert.equal(w.stores.has('mrtictoctalk-vault-app-shell-27') && w.stores.get('mrtictoctalk-vault-app-shell-27').has(url), false);
   const thumb = cdn + sha + '/tudor/black-bay-thumb.webp';
   assert.equal((await w.dispatch(thumb)).status, 200);
   await w.settle();
@@ -93,7 +93,7 @@ test('Vault worker does not cache jsDelivr photo errors or non-image responses',
   assert.equal((await w.dispatch(cdn + sha + '/rolex/missing.webp')).status, 204); // same empty fallback as local photos
   assert.equal((await w.dispatch(cdn + sha + '/rolex/not-image.webp')).status, 200);
   await w.settle();
-  const photos = w.stores.get('mrtictoctalk-vault-app-photos-26') ?? new Map();
+  const photos = w.stores.get('mrtictoctalk-vault-app-photos-27') ?? new Map();
   assert.equal(photos.size, 0);
 });
 
@@ -139,7 +139,7 @@ test('Vault worker returns a visible jsDelivr image before its background cache 
   assert.notEqual(response, 'blocked');
   assert.equal(response.status, 200);
   await w.settle();
-  assert.ok(w.stores.get('mrtictoctalk-vault-app-photos-26').has(url));
+  assert.ok(w.stores.get('mrtictoctalk-vault-app-photos-27').has(url));
 });
 
 test('Vault worker caches both <img> and Vault thumbnailBlob() CORS fetches and ignores non-image destinations', async () => {
@@ -152,7 +152,7 @@ test('Vault worker caches both <img> and Vault thumbnailBlob() CORS fetches and 
   assert.equal((await w.dispatch(imgUrl, {}, 'image')).status, 200);
   assert.equal((await w.dispatch(fetchUrl, { mode: 'cors' }, '')).status, 200);
   await w.settle();
-  const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
+  const photos = w.stores.get('mrtictoctalk-vault-app-photos-27');
   assert.ok(photos.has(imgUrl), '<img> load cached');
   assert.ok(photos.has(fetchUrl), 'Vault thumbnailBlob() CORS fetch cached');
   w.setOffline(true);
@@ -174,7 +174,7 @@ test('3 saved-watch jsDelivr thumbnailBlob() CORS fetches cache in PHOTOS withou
   assert.notEqual(responses, 'blocked', 'saved-watch thumbnail fetches must not wait on cache writes');
   for (const response of responses) assert.equal(response.status, 200);
   await w.settle();
-  const photos = w.stores.get('mrtictoctalk-vault-app-photos-26');
+  const photos = w.stores.get('mrtictoctalk-vault-app-photos-27');
   assert.ok(photos, 'PHOTOS cache exists');
   assert.deepEqual([...photos.keys()].sort(), [...saved].sort(), 'the 3 saved-watch thumbnails are cached in PHOTOS');
   w.setOffline(true);
