@@ -5,11 +5,11 @@ Renders nothing unless the shop is active and has a url. Code shops show the cod
 {%- assign s = include.shop -%}
 {%- if s.active and s.url and s.url != "" -%}
 <li class="partner-card">
-  <a class="button partner-card-link" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }}</a>
+  <a class="button partner-card-link" href="{{ s.url }}" rel="sponsored nofollow noopener noreferrer" target="_blank">{{ s.name }}</a>
   <span class="partner-card-blurb">{{ s.blurb }}</span>
   <span class="partner-card-ad">Affiliate link</span>
-  {%- if s.kind == "code" and s.code and s.code != "" %}
+  {%- if s.code and s.code != "" -%}{%- unless s.blurb contains s.code %}
   <span class="partner-card-code">Code: <strong>{{ s.code }}</strong></span>
-  {%- endif %}
+  {%- endunless -%}{%- endif %}
 </li>
 {%- endif -%}
