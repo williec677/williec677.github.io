@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 28;
+const VERSION = 29;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -86,8 +86,8 @@ async function cachedPhoto(path, remote = false, event = null) {
         const keys = await cache.keys();
         for (const oldest of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(oldest);
       });
-      if (remote && event) {
-        // jsDelivr photos are shown immediately; the cache write and 80-photo cap trim finish in the background.
+      if (event) {
+        // Media photos are shown immediately; the cache write and 80-photo cap trim finish in the background.
         event.waitUntil(photoWrites.catch(() => {}));
       } else {
         await photoWrites.catch(() => {}); // A storage quota must not prevent displaying the photo.
@@ -141,6 +141,6 @@ self.addEventListener('fetch', event => {
   } else if (path.startsWith('/watch-search/data/photos/') && photoShardFile.test(path.slice('/watch-search/data/photos/'.length))) {
     event.respondWith(cachedPhotoShard(path));
   } else if (photoPath.test(path) || mediaPhotoPath.test(path)) {
-    event.respondWith(cachedPhoto(path));
+    event.respondWith(cachedPhoto(path, false, mediaPhotoPath.test(path) ? event : null));
   }
 });
