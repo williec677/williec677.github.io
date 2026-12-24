@@ -698,3 +698,15 @@ details.surface[open] summary { margin-bottom: 12px; }
 .vault-passphrase-dialog { max-width: min(30rem, calc(100% - 2rem)); }
 .vault-passphrase-error, .vault-save-error { color: #ffb4a8; }
 .migration-verdict.failed { font-weight: 700; }
+/* Catalogue loading state and Retry (Collector's Vault Add tab). */
+.catalogue-loading { display: inline-flex; align-items: center; gap: 8px; }
+.catalogue-spinner {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  border: 2px solid var(--muted, #8a939b); border-top-color: var(--gold, #c9a24d);
+  animation: vault-catalogue-spin .8s linear infinite;
+}
+@keyframes vault-catalogue-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .catalogue-spinner { animation-duration: 2.4s; } }
+.catalogue-retry { margin: 4px 0 12px; }
+.price-warning { color: var(--gold, #c9a24d); font-weight: 600; }
+.valuation-explanation { margin-top: 6px; }

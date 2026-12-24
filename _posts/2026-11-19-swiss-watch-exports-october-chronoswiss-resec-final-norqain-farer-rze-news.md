@@ -17,7 +17,7 @@ Big day for the business side of watches. The Federation of the Swiss Watch Indu
 
 ## Swiss watch exports rise 9.1% in October
 
-**Published:** November 19, 2026 ([FH press release, PDF](https://www.fhs.swiss/eng/statistics/pdf/comm_261010_a.pdf), [FH statistics](https://www.fhs.swiss/eng/statistics), [Rapaport](https://rapaport.com/news/swiss-watch-exports-continue-to-climb-in-october/), [WWD](https://wwd.com/accessories-news/watches/swiss-watch-exports-october-growth-streak-job-cuts-1239426981/))
+**Published:** November 19, 2026 (FH press release, PDF, [FH statistics](https://www.fhs.swiss/eng/statistics), [Rapaport](https://rapaport.com/news/swiss-watch-exports-continue-to-climb-in-october/), [WWD](https://wwd.com/accessories-news/watches/swiss-watch-exports-october-growth-streak-job-cuts-1239426981/))
 
 Here are the headline figures straight from the FH:
 

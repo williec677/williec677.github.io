@@ -23,7 +23,7 @@ function button(label, action, className) {
 const caption = value => String(value ?? '').replace(/\s+[-–—]+\s+/g, ' · ');
 const referenceKey = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 let completion, meter, setupFilters, itemOf, clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto,
-  priceIndex, pricePanel;
+  priceIndex, renderPricePanel, valueCategory;
 let toolsRequest;
 function loadCatalogueTools() {
   toolsRequest ??= Promise.all([
@@ -33,7 +33,7 @@ function loadCatalogueTools() {
     ({ completion, meter, setupFilters } = discovery);
     ({ itemOf } = actions);
     ({ clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } = photos);
-    ({ priceIndex, pricePanel } = pricesModule);
+    ({ priceIndex, renderPricePanel, valueCategory } = pricesModule);
   }).catch(error => { toolsRequest = undefined; throw error; });
   return toolsRequest;
 }
@@ -74,7 +74,7 @@ const tabs = ['home', 'collection', 'add', 'wishlist', 'more'];
 const pageSize = 12;
 let filters, progress;
 let shoppingRequest;
-let state, photos, catalogue, photoData, photoRefresh, catalogueRequest;
+let state, photos, catalogue, photoData, photoRefresh, catalogueRequest, observationsData;
 let tab = 'home', view, editing, duplicateRevision, savingWatch = false, photoBusy = false;
 let destination = 'collection', range = 90, points = [], onboardingStep = 0;
 const prefs = readLocal(PREFS, {});
@@ -82,7 +82,7 @@ let layout = prefs.layout === 'list' ? 'list' : 'grid';
 let onboarded = prefs.onboarded === true;
 let unvalued = false, selecting = false, binderOperation;
 const selection = new Set();
-const sourceLabel = label => ({ 'Personal estimate': 'Your estimate', 'Purchase price': 'Paid' })[label] ?? label;
+const sourceLabel = label => valueCategory ? valueCategory(label) : label;
 const chartElements = {
   chart: byId('value-chart'), line: byId('chart-line'), area: byId('chart-area'),
   marker: byId('chart-marker'), readout: byId('chart-readout'), change: byId('value-change')
@@ -485,7 +485,7 @@ function openCardCompare(watch) {
       itemName: record => watchName(itemOf(record, photoData)),
       priceText: record => {
         const price = prices?.forRecord(record)?.value;
-        return price?.cents > 0 ? formatValue(price.cents) + ' · ' + price.label : 'No verified price for this variant yet';
+        return price?.cents > 0 ? formatValue(price.cents) + ' · ' + sourceLabel(price.label) : 'No verified price for this variant yet';
       },
       formatValue, showDialog, status
     });
@@ -509,7 +509,7 @@ byId('compare').addEventListener('click', () => {
   line('Reference', records.map(record => record.reference));
   line('Verified price · USD', records.map(record => {
     const price = prices.forRecord(record)?.value;
-    return price?.cents > 0 ? formatValue(price.cents) + ' · ' + price.label : 'No verified price for this variant yet';
+    return price?.cents > 0 ? formatValue(price.cents) + ' · ' + sourceLabel(price.label) : 'No verified price for this variant yet';
   }));
   for (const key of Object.keys(specs[0])) {
     const values = specs.map(fields => fields[key]);
@@ -592,7 +592,8 @@ function renderHome(entries, totals) {
     gain += BigInt(cents) - BigInt(watch.purchase);
   }
   byId('paid-summary').hidden = !hasPaid;
-  byId('paid-summary').textContent = 'Paid ' + formatValue(paid) + ' · Gain/loss ' + signedValue(gain);
+  byId('paid-summary').textContent = 'Owner Purchase Price total ' + formatValue(paid) +
+    ' · Gain/loss ' + signedValue(gain) + ' (current value minus Owner Purchase Price, only for watches with both)';
   byId('paid-summary').dataset.trend = gain === 0n ? '' : gain > 0n ? 'up' : 'down';
   const leaders = entries.filter(entry => entry.cents != null).sort(compareValue).slice(0, 4);
   byId('leaders').hidden = !leaders.length;
@@ -931,12 +932,37 @@ deleteForm.addEventListener('submit', event => {
   commitWatch((watch, revision) => db.remove(watch.id, revision), true);
 });
 
-function appendResults() {
-  const rows = results.slice(shown, shown + pageSize).map(record => {
+async function appendResults() {
+  const page = results.slice(shown, shown + pageSize);
+  const pending = catalogue?.compact && page.some(record => record.compact);
+  const first = renderResultRows(page);
+  if (pending) {
+    // Show compact matches right away, then fill photos, maker codes and verified prices from only the shards on this page.
+    const request = searchRequest;
+    catalogue.hydrateRecords(page).then(() => {
+      if (request !== searchRequest || !page.every(record => byId('results').querySelector('[data-record="' + CSS.escape(record.id) + '"]'))) return;
+      prices = priceIndex(catalogue.records, observationsData ?? []);
+      const list = byId('results');
+      const fresh = renderResultRows(page, true);
+      const anchor = list.querySelector('[data-record="' + CSS.escape(page[0].id) + '"]');
+      const olds = page.map(record => list.querySelector('[data-record="' + CSS.escape(record.id) + '"]')).filter(Boolean);
+      if (anchor) anchor.before(...fresh);
+      olds.forEach(row => row.remove());
+      updateBadges();
+      refreshAddButtons();
+    }).catch(() => {});
+  }
+  shown += page.length;
+  byId('more-results').hidden = shown >= results.length;
+  return first;
+}
+
+function renderResultRows(page, rerender = false) {
+  const rows = page.map(record => catalogue?.byId?.get(record.id) ?? record).map(record => {
     const row = make('li', undefined, 'card search-card');
     const item = itemOf(record, photoData);
     const name = watchName(item);
-    const pick = button('', () => openPreview(record), 'tile-main');
+    const pick = button('', () => openPreviewHydrated(record), 'tile-main');
     const copy = make('span', undefined, 'tile-copy');
     copy.append(make('strong', name), make('span', caption(record.reference), 'reference'));
     const details = [record.case_size_mm && record.case_size_mm + ' mm', record.dial, record.metal, record.bracelet?.split(',')[0]].filter(Boolean).map(caption).join(' · ');
@@ -945,9 +971,9 @@ function appendResults() {
       copy.append(make('span', caption(record.product_code), 'reference'));
     }
     const price = prices.forRecord(record)?.value;
-    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + price.label, 'watch-value'));
+    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + sourceLabel(price.label), 'watch-value'));
     pick.append(photoOf(record, { owner: false, privateView: false }), copy);
-    const quick = button('Add', () => quickAdd(item, destination, quick), 'quick-add');
+    const quick = button('Add', () => quickAddHydrated(record, item, destination, quick), 'quick-add');
     quick.dataset.variant = record.id;
     quick.dataset.name = name + ' ' + record.product_code;
     row.dataset.record = record.id;
@@ -955,12 +981,10 @@ function appendResults() {
     row.append(pick, quick);
     return row;
   });
-  byId('results').append(...rows);
+  if (!rerender) byId('results').append(...rows);
   updateBadges();
   refreshAddButtons();
-  shown += rows.length;
-  byId('more-results').hidden = shown >= results.length;
-  return rows[0]?.querySelector('button');
+  return rerender ? rows : rows[0]?.querySelector('button');
 }
 
 function updateBadges() {
@@ -987,26 +1011,93 @@ function showBrandProgress() {
   if (filters.brand) root.append(brandMeter(filters.brand));
 }
 
+// Visible, accessible catalogue loading state with a Retry button, so a slow connection never shows a blank result list.
+const catalogueLoading = make('span', undefined, 'catalogue-loading');
+const catalogueSpinner = make('span', undefined, 'catalogue-spinner');
+catalogueSpinner.setAttribute('aria-hidden', 'true');
+catalogueLoading.append(catalogueSpinner, 'Loading watch catalogue…');
+const catalogueRetry = button('Retry', () => {
+  catalogueRetry.hidden = true;
+  preloadCatalogue().then(() => {
+    refreshBrowse();
+    if (query.value.trim() || filters?.active) search({ immediate: true });
+  }).catch(() => {});
+}, 'secondary catalogue-retry');
+catalogueRetry.hidden = true;
+byId('search-status').after(catalogueRetry);
+
+function showCatalogueLoading() {
+  const node = byId('search-status');
+  catalogueRetry.hidden = true;
+  node.replaceChildren(catalogueLoading);
+  node.hidden = false;
+  byId('results').setAttribute('aria-busy', 'true');
+}
+
+function showCatalogueError() {
+  const node = byId('search-status');
+  byId('results').setAttribute('aria-busy', 'false');
+  node.textContent = 'The watch catalogue could not be loaded. Check your connection and try again. You can still add a watch manually.';
+  node.hidden = false;
+  catalogueRetry.hidden = false;
+}
+
+function clearCatalogueBusy() {
+  byId('results').setAttribute('aria-busy', 'false');
+  catalogueRetry.hidden = true;
+}
+
+async function loadSearchData() {
+  // Fast path: one compact search index, with brand shards fetched only when a watch is opened or added.
+  // If the new module itself cannot load (for example offline before it is cached), use the previous full loader.
+  let module;
+  try { module = await import('./catalogue-search.mjs'); }
+  catch { return import('../watch-search/search-box.js').then(search => search.searchCatalogue()); }
+  return module.loadSearchCatalogue();
+}
+
 function preloadCatalogue() {
+  if (!catalogueRequest) showCatalogueLoading();
   catalogueRequest ??= loadCatalogueTools().then(() => Promise.all([
-    import('../watch-search/search-box.js').then(module => module.searchCatalogue()),
+    loadSearchData(),
     loadPhotos().catch(() => undefined),
     fetch('./observations.json', { credentials: 'omit' }).then(response => {
       if (!response.ok) throw Error('Prices unavailable');
       return response.json();
     }).catch(() => [])
-  ])).then(([data, images, observations]) => {
+  ])).then(async ([data, images, observations]) => {
     catalogue = data;
     photoData = images;
+    observationsData = observations;
+    // Saved collection watches are matched against full verified records, so load only the brands the owner has.
+    if (data.compact) {
+      const saved = [...(state?.watches ?? []), ...savedWishlistSafe()];
+      const ids = new Set(saved.map(watch => watch.catalogue_id).filter(Boolean));
+      const makers = new Set(saved.filter(watch => !watch.catalogue_id).map(watch => watch.brand ?? watch.maker).filter(Boolean));
+      const targets = data.records.filter(record => ids.has(record.id) || makers.has(record.maker));
+      if (targets.length) await data.hydrateRecords(targets).catch(() => {});
+    }
     prices = priceIndex(data.records, observations);
     progress = completion(data, state.watches);
     filters = setupFilters(byId('facets'), byId('reset-facets'), data.records, () => {
       showBrandProgress();
       search({ immediate: true });
     });
+    clearCatalogueBusy();
+    if (byId('search-status').contains(catalogueLoading)) message(byId('search-status'));
   })
-    .catch(error => { catalogueRequest = undefined; throw error; });
+    .catch(error => { catalogueRequest = undefined; showCatalogueError(); throw error; });
   return catalogueRequest;
+}
+
+function savedWishlistSafe() {
+  try { return typeof savedWishlist === 'function' ? savedWishlist() : []; } catch { return []; }
+}
+
+// Full verified record for a compact search result (single brand shard, cached in memory).
+async function fullRecord(record) {
+  if (!record?.compact || !catalogue?.hydrate) return record;
+  return catalogue.hydrate(record);
 }
 
 function refreshBrowse() {
@@ -1049,7 +1140,7 @@ function setAddDestination(target) {
 function startAdd(target) {
   navigateTab('add', target);
   preloadCatalogue().then(refreshBrowse).catch(() => {
-    if (!query.value.trim()) message(byId('search-status'), 'Search is unavailable. You can still add a watch manually.');
+    if (!query.value.trim()) showCatalogueError();
   });
 }
 
@@ -1142,9 +1233,10 @@ async function quickAdd(item, target, control, fromPreview = false) {
   }
 }
 
-function marketPanel(summary, watch) {
+function marketPanel(summary, watch = {}) {
   const panel = make('div', undefined, 'surface price-card');
-  panel.innerHTML = pricePanel(summary, "h2", watch);
+  // Safe DOM rendering only: every figure carries its valuation category, observation date and source.
+  panel.append(renderPricePanel(summary, 'h2', watch ?? {}));
   if (!summary) panel.append(make('p', 'We only show prices that match this exact variant. Similar watches may have different prices.', 'label'));
   return panel;
 }
@@ -1168,6 +1260,25 @@ function renderSpecs(root, record, watch) {
   if (list.childElementCount) root.append(make('h2', 'Specifications'), list);
 }
 
+async function openPreviewHydrated(record) {
+  try {
+    openPreview(await fullRecord(record));
+  } catch {
+    message(byId('search-status'), 'Watch details could not be loaded. Check your connection and try again.');
+    catalogueRetry.hidden = false;
+  }
+}
+
+async function quickAddHydrated(record, item, target, control, fromPreview = false) {
+  try {
+    const full = await fullRecord(record);
+    await quickAdd(full === record ? item : itemOf(full, photoData), target, control, fromPreview);
+  } catch {
+    message(byId('search-status'), 'Watch details could not be loaded. Check your connection and try again.');
+    catalogueRetry.hidden = false;
+  }
+}
+
 function openPreview(record) {
   const root = byId('preview-content');
   const item = itemOf(record, photoData);
@@ -1176,8 +1287,8 @@ function openPreview(record) {
   hero.classList.add('detail-photo');
   root.replaceChildren(hero, make('p', caption(item.reference), 'reference'));
   const actions = make('div', undefined, 'actions');
-  const add = button('Add to Collection', () => quickAdd(item, 'collection', add, true), 'primary');
-  const want = button('Add to Wishlist', () => quickAdd(item, 'wishlist', want, true), 'secondary');
+  const add = button('Add to Collection', () => quickAddHydrated(record, item, 'collection', add, true), 'primary');
+  const want = button('Add to Wishlist', () => quickAddHydrated(record, item, 'wishlist', want, true), 'secondary');
   actions.append(add, want);
   const error = make('p');
   error.id = 'preview-error';
@@ -1197,11 +1308,17 @@ function search({ immediate = false } = {}) {
   byId('more-results').hidden = true;
   message(byId('search-status'));
   refreshBrowse();
-  if (!text && !filters?.active) return;
+  if (!text && !filters?.active) {
+    if (!catalogue && catalogueRequest) showCatalogueLoading();
+    else if (!catalogue && catalogueRetry.isConnected && !catalogueRetry.hidden) showCatalogueError();
+    return;
+  }
+  if (!catalogue) showCatalogueLoading();
   searchTimer = setTimeout(async () => {
     try {
       if (!catalogue) await preloadCatalogue();
       if (request !== searchRequest) return;
+      clearCatalogueBusy();
       const match = text.length >= 2 ? catalogue.lookup.query(text) : {
         watches: catalogue.records, brandOnly: true
       };
@@ -1220,9 +1337,9 @@ function search({ immediate = false } = {}) {
       shown = 0;
       message(byId('search-status'), results.length ? results.length + (results.length === 1 ? ' match' : ' matches')
         : 'No matches. Try another search or add your watch manually.');
-      appendResults();
+      await appendResults();
     } catch {
-      if (request === searchRequest) message(byId('search-status'), 'Search is unavailable. You can still add a watch manually.');
+      if (request === searchRequest) showCatalogueError();
     }
   }, immediate ? 0 : 100);
 }
@@ -1237,7 +1354,7 @@ query.addEventListener('keydown', event => {
     else search({ immediate: true });
   }
 });
-byId('more-results').addEventListener('click', () => appendResults()?.focus());
+byId('more-results').addEventListener('click', async () => (await appendResults())?.focus());
 byId('manual').addEventListener('click', () => destination === 'wishlist' ? wishlist.open() : openAdd());
 // A tap that lands before the Wishlist view has loaded opens the same action once it is ready.
 byId('manual-wanted').addEventListener('click', () => { if (!wishlistView) wishlist.open(); });
@@ -1647,8 +1764,8 @@ function renderDetail(root, { watch, cents, label }) {
   const list = make('dl', undefined, 'facts');
   const difference = cents != null && watch.purchase != null ? BigInt(cents) - BigInt(watch.purchase) : null;
   addFacts(list, {
-    'Personal estimate': watch.estimate == null ? 'Add an estimate' : formatValue(watch.estimate),
-    'Purchase price': watch.purchase == null ? 'Not entered' : formatValue(watch.purchase),
+    'Personal Estimate': watch.estimate == null ? 'Add an estimate' : formatValue(watch.estimate),
+    'Owner Purchase Price': watch.purchase == null ? 'Not entered' : formatValue(watch.purchase),
     'Purchase date': watch.purchase_date ? longDate(watch.purchase_date) : '',
     'Gain/loss': difference == null ? '' : signedValue(difference)
   });

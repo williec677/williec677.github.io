@@ -98,3 +98,155 @@ export function targetHits(summary, target) {
       return [label + condition + ' · ' + formatValue(amount) + ' · ' + row.observed_date];
     }));
 }
+
+// Financial valuation clarity (Will's Executive Direction #5).
+// Every dollar figure is labeled with exactly one category, with its observation date and source where known.
+export const VALUATION_CATEGORIES = Object.freeze({
+  msrp: 'Official Retail (MSRP)',
+  purchase: 'Owner Purchase Price',
+  estimate: 'Personal Estimate',
+  listing: 'Dealer Asking Price',
+  sold: 'Verified Completed Sale',
+  market: 'Market Estimate'
+});
+export const STALE_DAYS = 90;
+
+const makeNode = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  if (className) node.className = className;
+  return node;
+};
+const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+export function ageInDays(date, now = new Date()) {
+  if (!validDate(date)) return null;
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.round((today - Date.parse(date)) / 86400000);
+}
+const httpsUrl = value => {
+  try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; }
+  catch { return null; }
+};
+function timeNode(date) {
+  if (!validDate(date)) return makeNode('span', 'Observation date not recorded');
+  const node = makeNode('time', dateFormat.format(new Date(date)));
+  node.dateTime = date;
+  return node;
+}
+function sourceNode(row) {
+  const name = typeof row.source_name === 'string' && row.source_name.trim() ? row.source_name.trim() : 'Source not recorded';
+  const href = httpsUrl(row.source_url);
+  if (!href) return makeNode('span', name);
+  const link = makeNode('a', name);
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+function warning(text) {
+  const node = makeNode('p', text, 'price-warning');
+  node.setAttribute('role', 'note');
+  return node;
+}
+
+// Warnings for one observation: stale (>90 days), non-USD currency, or a reference/variant mismatch.
+export function observationWarnings(row, watch = {}, now = new Date()) {
+  const notes = [];
+  const age = ageInDays(row.observed_date, now);
+  if (age !== null && age > STALE_DAYS) notes.push('Stale price: observed ' + age + ' days ago (more than ' + STALE_DAYS + ' days).');
+  if (Array.isArray(row.stale) && row.stale.length) notes.push('Stale sources: ' + row.stale.join(', ') + '.');
+  if (row.currency !== undefined && String(row.currency).toUpperCase() !== 'USD') {
+    notes.push('Currency mismatch: recorded in ' + String(row.currency) + ', not USD.');
+  }
+  const ref = watch.product_code || watch.reference;
+  if (ref && row.reference && String(row.reference).toLowerCase() !== String(ref).toLowerCase() &&
+      (!row.product_code || String(row.product_code).toLowerCase() !== String(ref).toLowerCase())) {
+    notes.push('Reference mismatch: this price is for ' + row.reference + ', not ' + ref + '.');
+  } else if (watch.catalogue_id && row.id && row.id !== watch.catalogue_id) {
+    notes.push('Reference mismatch: this price belongs to a different catalogue variant.');
+  }
+  return notes;
+}
+
+function ownerLine(list, label, cents, detail) {
+  const item = makeNode('div', undefined, 'valuation-row');
+  item.append(makeNode('dt', label), makeNode('dd', cents == null ? 'Not entered' : formatValue(cents)));
+  if (detail) item.append(makeNode('dd', detail, 'label'));
+  list.append(item);
+}
+
+// Builds the price panel with safe DOM APIs only (createElement/textContent), never innerHTML.
+export function renderPricePanel(summary, heading = 'h2', watch = {}, { now = new Date() } = {}) {
+  const groups = Array.isArray(summary?.groups) ? summary.groups : [];
+  const section = makeNode('section', undefined, 'market-prices');
+  section.append(makeNode(heading === 'h3' ? 'h3' : 'h2', 'Prices and values · USD'));
+
+  // Owner-entered values, always labeled by category.
+  if (watch && (watch.purchase != null || watch.estimate != null || watch.purchase_date)) {
+    const owner = makeNode('dl', undefined, 'valuation-owner');
+    if (watch.purchase != null) {
+      ownerLine(owner, VALUATION_CATEGORIES.purchase, watch.purchase,
+        watch.purchase_date && validDate(watch.purchase_date) ? 'Purchased ' + dateFormat.format(new Date(watch.purchase_date)) : 'Entered by you');
+    }
+    if (watch.estimate != null) ownerLine(owner, VALUATION_CATEGORIES.estimate, watch.estimate, 'Entered by you');
+    section.append(owner);
+  }
+
+  const cards = [
+    ['msrp', retail, 'The brand\'s official US retail price (MSRP) for this exact variant, as observed on the source date.'],
+    ['listing', row => row.price_type === 'listing', 'Median of dealer asking prices for this exact variant. An asking price is not a sale.'],
+    ['sold', row => row.price_type === 'sold', 'Median of verified completed sales for this exact variant.'],
+    ['market', row => row.price_type === 'market' || row.price_type === 'estimate', 'Market estimate for this exact variant from the listed sources.']
+  ];
+  if (!summary) section.append(makeNode('p', 'No verified prices yet', 'price-empty'));
+  const grid = makeNode('div', undefined, 'tier-grid');
+  for (const [category, match, explanation] of cards) {
+    const rows = groups.filter(match);
+    if (category === 'market' && !rows.length) continue;
+    const card = makeNode('div', undefined, 'tier-card');
+    card.dataset.category = category;
+    card.append(makeNode('strong', VALUATION_CATEGORIES[category]));
+    if (!rows.length) card.append(makeNode('p', 'None recorded yet'));
+    for (const row of rows) {
+      const count = Number(row.count) || 0;
+      const line = makeNode('p', undefined, 'valuation-observation');
+      const isRetail = retail(row);
+      if (isRetail && count) line.append(makeNode('strong', formatValue(Math.round(row.price_usd * 100))));
+      else if (!isRetail && count >= 3 && Number.isFinite(row.median)) {
+        line.append(makeNode('strong', 'Median ' + formatValue(row.median)),
+          makeNode('span', ' · Range ' + formatValue(row.low) + ' to ' + formatValue(row.high)));
+      }
+      const condition = typeof row.condition === 'string' ? row.condition.replace('_', ' ') + ' · ' : '';
+      line.append(makeNode('span', (line.childElementCount ? ' · ' : '') + condition + count + (count === 1 ? ' observation' : ' observations')));
+      line.append(makeNode('br'), 'Observed: ', timeNode(row.observed_date));
+      line.append(makeNode('br'), 'Source: ', sourceNode(row));
+      for (const extra of Array.isArray(row.sources) ? row.sources : []) {
+        line.append(makeNode('br'), 'Source: ', sourceNode(extra), ' · ', timeNode(extra.observed_date));
+      }
+      if (!isRetail && count > 0 && count < 3) line.append(makeNode('br'), 'Fewer than 3 observations, so no median is shown.');
+      if (row.buyer_premium) line.append(makeNode('br'), 'Buyer premium ' + String(row.buyer_premium));
+      if (row.alert) line.append(makeNode('br'), String(row.alert));
+      card.append(line);
+      for (const note of observationWarnings(row, watch, now)) card.append(warning(note));
+    }
+    card.append(makeNode('p', explanation, 'label valuation-explanation'));
+    grid.append(card);
+  }
+  section.append(grid);
+  const links = makeNode('p', undefined, 'label');
+  const methodology = makeNode('a', 'Methodology');
+  methodology.href = '/market-intelligence/methodology/';
+  const report = makeNode('a', 'Report a bad price');
+  report.href = 'https://www.facebook.com/MrTicTocTalk';
+  report.rel = 'noopener noreferrer';
+  links.append(methodology, ' · ', report);
+  section.append(links);
+  return section;
+}
+
+// Short category label for a collection value computed by collectionValue().
+export function valueCategory(label) {
+  return ({ 'Personal estimate': VALUATION_CATEGORIES.estimate, 'Purchase price': VALUATION_CATEGORIES.purchase,
+    'Official MSRP': VALUATION_CATEGORIES.msrp, Retail: VALUATION_CATEGORIES.msrp })[label] ?? label;
+}
