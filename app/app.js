@@ -2,6 +2,7 @@ import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, ne
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { collectionValue, formatValue } from './values.mjs';
 import { setupInstall, setupWorker } from './install.js';
+import { setupErase } from './erase.js';
 import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
   signedValue, snapshot } from './portfolio.mjs';
 
@@ -22,7 +23,7 @@ function button(label, action, className) {
 const caption = value => String(value ?? '').replace(/\s+[-–—]+\s+/g, ' · ');
 const referenceKey = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 let completion, meter, setupFilters, itemOf, clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto,
-  priceIndex, pricePanel;
+  priceIndex, pricePanelNode;
 let toolsRequest;
 function loadCatalogueTools() {
   toolsRequest ??= Promise.all([
@@ -32,7 +33,7 @@ function loadCatalogueTools() {
     ({ completion, meter, setupFilters } = discovery);
     ({ itemOf } = actions);
     ({ clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto } = photos);
-    ({ priceIndex, pricePanel } = pricesModule);
+    ({ priceIndex, pricePanelNode } = pricesModule);
   }).catch(error => { toolsRequest = undefined; throw error; });
   return toolsRequest;
 }
@@ -144,6 +145,7 @@ async function loadBackup() {
   }
 }
 
+setupErase({ status });
 setupInstall({ banner: byId('install-banner'), more: byId('install-more'), status, showSteps: steps => {
   byId('install-steps').replaceChildren(...steps.map(step => make('li', step)));
   showDialog(byId('install-dialog'));
@@ -1140,7 +1142,7 @@ async function quickAdd(item, target, control, fromPreview = false) {
 
 function marketPanel(summary, watch) {
   const panel = make('div', undefined, 'surface price-card');
-  panel.innerHTML = pricePanel(summary, "h2", watch);
+  panel.append(pricePanelNode(summary, "h2", watch));
   if (!summary) panel.append(make('p', 'We only show prices that match this exact variant. Similar watches may have different prices.', 'label'));
   return panel;
 }

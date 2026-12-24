@@ -222,6 +222,14 @@ description: Track your watch collection, compare verified prices with Wishlist 
       </form>
       <p id="backup-feedback" role="status" tabindex="-1"></p>
     </div>
+    <div class="surface erase-data">
+      <h2>Permanently Erase All Data</h2>
+      <p>Remove everything Collector's Vault keeps on this device: saved watches, owner photos, serial numbers, Wrist Check days, Wishlist, value history, binders, settings, recovery copies, conflicting and unreadable legacy records, and the app's offline caches.</p>
+      <p id="erase-downloads-note">Backup files you downloaded (for example Vault JSON or CSV exports) are saved outside the app, in your Downloads folder or cloud storage. The app cannot erase those files; delete them yourself if you no longer need them.</p>
+      <p id="erase-limits-note">The app wipes every record it can access in this browser's storage. It cannot control how the browser or your device's operating system later reclaims the underlying flash storage, so small remnants may remain until the browser overwrites them.</p>
+      <button type="button" id="erase-all" class="danger" aria-describedby="erase-downloads-note erase-limits-note">Permanently Erase All Data</button>
+      <p id="erase-feedback" role="status" tabindex="-1"></p>
+    </div>
     <div class="surface">
       <h2>Full Collector's Vault</h2>
       <p>Log Wrist Check days, make a share card, or create an insurance PDF.</p>
@@ -233,7 +241,7 @@ description: Track your watch collection, compare verified prices with Wishlist 
       <label>Collection layout <select id="layout-setting"><option value="grid">Grid</option><option value="list">List</option></select></label>
       <button type="button" id="clear-history" class="secondary">Clear value history</button>
     </div>
-    <div class="surface"><h2>About and privacy</h2><p>Your saved collection data, notes, and values stay on this device and are never sent to Google Analytics. Official watch photos load on demand directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN. Like the rest of the site, this page uses Google Analytics to count anonymous page views and outbound partner link clicks, which may set cookies.</p><a href="/privacy/">Privacy policy</a></div>
+    <div class="surface"><h2>About and privacy</h2><p>Your saved collection data, notes, and values stay on this device and are never sent to Google Analytics. Official watch photos load on demand directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN. This app does not load Google Analytics and sets no analytics cookies.</p><a href="/privacy/">Privacy policy</a></div>
     <div class="surface" id="partner-shops">
       <h2>Partner shops</h2>
       <p>#ad Some links here are affiliate links. If you buy through them or use a coupon code, MrTicTocTalk earns a commission at no extra cost to you. <a href="/affiliate-disclosure/">Details</a>.</p>
@@ -284,6 +292,26 @@ description: Track your watch collection, compare verified prices with Wishlist 
   </div>
 </nav>
 
+<dialog id="erase-dialog" aria-labelledby="erase-title" aria-describedby="erase-explain">
+  <h2 id="erase-title">Permanently Erase All Data?</h2>
+  <p id="erase-explain">This permanently wipes all local watches, owner photos, serial numbers, Wrist Check days, Wishlist entries, value history, binders, settings, backups and recovery copies kept by the app, conflicting or unreadable legacy records, and offline caches on this device. It cannot be undone.</p>
+  <p>Downloaded backup files outside the app cannot be erased automatically. The app wipes all accessible plaintext records, legacy keys, IndexedDB databases and caches; low-level browser or operating system flash storage reclamation is outside app control.</p>
+  <p>Export a backup first if you want to keep your collection.</p>
+  <p>Close other Collector's Vault tabs or windows first, so another open tab cannot save data again.</p>
+  <div id="erase-step-one" class="actions">
+    <button type="button" id="erase-continue" class="danger">Continue</button>
+    <button type="button" id="erase-cancel" class="secondary">Cancel</button>
+  </div>
+  <div id="erase-step-two" hidden>
+    <label for="erase-confirm-text">Type ERASE to confirm</label>
+    <input id="erase-confirm-text" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="actions">
+      <button type="button" id="erase-confirm" class="danger" disabled>Erase everything permanently</button>
+      <button type="button" id="erase-cancel-two" class="secondary">Cancel</button>
+    </div>
+  </div>
+  <p id="erase-dialog-feedback" role="status"></p>
+</dialog>
 <dialog id="comparison" aria-labelledby="compare-title">
   <div class="section-heading"><h2 id="compare-title">Watch Compare</h2><button type="button" class="secondary" id="close-compare">Close</button></div>
   <div id="variants"></div>
