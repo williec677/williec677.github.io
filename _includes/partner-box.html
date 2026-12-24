@@ -20,7 +20,7 @@ Prices are never shown here. The box links to the seller, and the seller's page 
     <p class="partner-name">{{ s.name }}</p>
     <p class="partner-blurb">{{ s.blurb }}</p>
     {%- if s.kind == "code" and s.code and s.code != "" %}<p class="partner-code">My code: <strong>{{ s.code }}</strong> (type it at checkout)</p>{%- endif %}
-    <a class="button partner-btn" href="{{ s.url }}" rel="sponsored nofollow noopener" target="_blank">Visit {{ s.name }}</a>
+    <a class="button partner-btn" href="{{ s.url }}" rel="sponsored nofollow noopener noreferrer" target="_blank">Visit {{ s.name }}</a>
   </li>
   {%- endif -%}
 {%- endfor -%}
