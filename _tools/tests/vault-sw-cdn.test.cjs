@@ -42,6 +42,8 @@ function cdnWorker() {
       const url = typeof request === 'string' ? request : request.url;
       fetched.push({ url, mode: request.mode, credentials: request.credentials });
       if (offline) throw Error('Offline');
+      if (url.endsWith('/capped.webp')) return new Response('Package size exceeded the configured limit of 50 MB', { status: 403, headers: { 'content-type': 'text/plain' } });
+      if (url.endsWith('/empty.webp')) return new Response(null, { status: 200, headers: { 'content-type': 'image/webp' } });
       if (url.endsWith('/not-image.webp')) return new Response('<html>error</html>', { status, headers: { 'content-type': 'text/html' } });
       if (url.endsWith('/missing.webp')) return new Response(null, { status: 404 });
       return new Response(webp, { status, headers: { 'content-type': 'image/webp' } });
@@ -219,8 +221,20 @@ test('Vault worker caches first-party GitHub Pages watch media WebPs in PHOTOS a
   assert.equal((await w.dispatch(capped)).status, 204);
   const html = 'https://mrtictoctalk.com/mrtictoctalk-watch-media/rado/not-image.webp';
   await w.dispatch(html);
+  const forbidden = 'https://mrtictoctalk.com/mrtictoctalk-watch-media/alpina/capped.webp';
+  assert.equal((await w.dispatch(forbidden)).status, 204, '403 responses fall back to the empty silhouette response');
+  const empty = 'https://mrtictoctalk.com/mrtictoctalk-watch-media/citizen/empty.webp';
+  assert.equal((await w.dispatch(empty)).status, 200);
+  const thumb = 'https://mrtictoctalk.com/mrtictoctalk-watch-media/omega/13110256002002-thumb.webp';
+  assert.equal((await w.dispatch(thumb, { mode: 'cors' }, '')).status, 200);
   await w.settle();
-  assert.equal(photos.has(new URL(capped).pathname) || photos.has(new URL(html).pathname), false, 'failed responses are never cached');
+  assert.ok(photos.has(new URL(thumb).pathname), 'thumbnailBlob() CORS fetch of a first-party thumb is cached');
+  for (const bad of [capped, html, forbidden, empty]) {
+    assert.equal(photos.has(new URL(bad).pathname), false, 'non-200, 403 and empty responses are never cached: ' + bad);
+  }
+  w.setOffline(true);
+  assert.equal((await w.dispatch(ok)).status, 200, 'first-party media photo serves offline');
+  assert.equal((await w.dispatch(forbidden)).status, 204, 'a 403 is never replayed from the cache offline');
   for (const url of [
     'https://mrtictoctalk.com/mrtictoctalk-watch-media/omega/13110256002002.webp?v=2',
     'https://mrtictoctalk.com/mrtictoctalk-watch-media/omega/../secret.webp',
