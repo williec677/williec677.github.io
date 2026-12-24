@@ -3487,6 +3487,28 @@
     "dial": "Blue",
     "bracelet": "Grey St. Steel Adjustable"
    }
+  },
+  "swatch-sutz408": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/swatch/sutz408.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/swatch/sutz408-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Swatch SWATCH SISTEM51 HODINKEE GENERATION 1990 SUTZ408",
+   "credit": "Swatch",
+   "author": "Swatch",
+   "license": "Swatch photos approved by Will",
+   "license_url": "https://www.swatch.com/en-us/terms-of-use",
+   "source_url": "https://www.swatch.com/en-us/swatch-sistem51-hodinkee-generation-1990-sutz408/SUTZ408.html",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Swatch",
+    "collection": "Originals",
+    "model": "SWATCH SISTEM51 HODINKEE GENERATION 1990",
+    "reference": "SUTZ408",
+    "product_code": "SUTZ408"
+   }
   }
  }
 }

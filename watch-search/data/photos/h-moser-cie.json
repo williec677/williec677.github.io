@@ -1850,6 +1850,28 @@
     "reference": "8809-1200",
     "product_code": "8809-1200"
    }
+  },
+  "h-moser-cie-6410-1200": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/h-moser-cie/6410-1200.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/h-moser-cie/6410-1200-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "H. Moser & Cie. Streamliner Two Hands 28mm 6410-1200",
+   "credit": "H. Moser & Cie.",
+   "author": "H. Moser & Cie.",
+   "license": "H. Moser & Cie. photos approved by Will",
+   "license_url": "https://h-moser.com/en/terms-and-conditions/",
+   "source_url": "https://h-moser.com/en/streamliner/streamliner-two-hands-6410-1200",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "H. Moser & Cie.",
+    "collection": "Streamliner",
+    "model": "Streamliner Two Hands 28mm",
+    "reference": "6410-1200",
+    "product_code": "6410-1200"
+   }
   }
  }
 }

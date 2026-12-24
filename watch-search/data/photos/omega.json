@@ -12852,6 +12852,31 @@
     "dial": "Silver",
     "bracelet": "Leather strap"
    }
+  },
+  "omega-22012412103009": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/omega/22012412103009.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/omega/22012412103009-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Omega Seamaster Aqua Terra 150M 220.12.41.21.03.009 in Steel with Blue dial and Rubber strap",
+   "credit": "Omega",
+   "author": "Omega",
+   "license": "Omega photos approved by Will",
+   "license_url": "https://www.omegawatches.com/en-us/terms-of-use",
+   "source_url": "https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22012412103009",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Omega",
+    "collection": "Seamaster",
+    "model": "Seamaster Aqua Terra 150M",
+    "reference": "220.12.41.21.03.009",
+    "product_code": "22012412103009",
+    "metal": "Steel",
+    "dial": "Blue",
+    "bracelet": "Rubber strap"
+   }
   }
  }
 }

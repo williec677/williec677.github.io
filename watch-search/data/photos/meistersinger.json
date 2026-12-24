@@ -3168,6 +3168,160 @@
     "metal": "Stainless steel",
     "bracelet": "Cowhide leather strap with croco print, brown"
    }
+  },
+  "meistersinger-ed-bho-bruckner": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-bho-bruckner.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-bho-bruckner-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger Edition Anton Bruckner ED-BHO-BRUCKNER",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/edition-anton-bruckner-en/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "Edition Anton Bruckner",
+    "reference": "ED-BHO-BRUCKNER",
+    "product_code": "ED-BHO-BRUCKNER"
+   }
+  },
+  "meistersinger-ed-ml26": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-ml26.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-ml26-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger Edition Ozephius ED-ML26",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/edition-ozephius/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "Edition Ozephius",
+    "reference": "ED-ML26",
+    "product_code": "ED-ML26"
+   }
+  },
+  "meistersinger-ed-nes-j-e": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-nes-j-e.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-nes-j-e-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger Edition Neo J.E ED-NES-J.E",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/edition-neo-j-e/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "Edition Neo J.E",
+    "reference": "ED-NES-J.E",
+    "product_code": "ED-NES-J.E"
+   }
+  },
+  "meistersinger-ed-nes-t1": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-nes-t1.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-nes-t1-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger Edition Neo T1 ED-NES-T1",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/edition-neo-t1/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "Edition Neo T1",
+    "reference": "ED-NES-T1",
+    "product_code": "ED-NES-T1"
+   }
+  },
+  "meistersinger-ed-nl25": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-nl25.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-nl25-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger NL Edition Aventurine ED-NL25",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/nl-edition-aventurine/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "NL Edition Aventurine",
+    "reference": "ED-NL25",
+    "product_code": "ED-NL25"
+   }
+  },
+  "meistersinger-ed-pmn-strauss": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-pmn-strauss.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-pmn-strauss-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger Edition Johann Strauss Pangaea ED-PMN-STRAUSS",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/edition-johann-strauss-pangaea/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "Edition Johann Strauss Pangaea",
+    "reference": "ED-PMN-STRAUSS",
+    "product_code": "ED-PMN-STRAUSS"
+   }
+  },
+  "meistersinger-ed-stbf902": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-stbf902.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/meistersinger/ed-stbf902-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "MeisterSinger Edition Best Friends ED-STBF902",
+   "credit": "MeisterSinger",
+   "author": "MeisterSinger",
+   "license": "MeisterSinger photos approved by Will",
+   "license_url": "https://meistersinger.com/en/impressum/",
+   "source_url": "https://meistersinger.com/en/product/edition-best-friends/",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "MeisterSinger",
+    "collection": "Editions",
+    "model": "Edition Best Friends",
+    "reference": "ED-STBF902",
+    "product_code": "ED-STBF902"
+   }
   }
  }
 }

@@ -1198,6 +1198,56 @@
     "bezel": "Monodirectional bezel, Enameled Steel insert",
     "bracelet": "Steel"
    }
+  },
+  "squale-1521full-ht": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/squale/1521full-ht.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/squale/1521full-ht-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Squale 1521 Full Luminous 1521FULL.HT in 316 L Steel with Rubber",
+   "credit": "Squale",
+   "author": "Squale",
+   "license": "Squale photos approved by Will",
+   "license_url": "https://www.squale.ch/en/terms-and-conditions",
+   "source_url": "https://www.squale.ch/en/1521-full-luminous",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Squale",
+    "collection": "1521",
+    "model": "1521 Full Luminous",
+    "reference": "1521FULL.HT",
+    "product_code": "1521FULL.HT",
+    "metal": "316 L Steel",
+    "bezel": "Monodirectional bezel, Aluminum insert",
+    "bracelet": "Rubber"
+   }
+  },
+  "squale-1521full-sq20b": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/squale/1521full-sq20b.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/squale/1521full-sq20b-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Squale 1521 Full Luminous Bracelet 1521FULL.SQ20B in 316 L Steel with Steel",
+   "credit": "Squale",
+   "author": "Squale",
+   "license": "Squale photos approved by Will",
+   "license_url": "https://www.squale.ch/en/terms-and-conditions",
+   "source_url": "https://www.squale.ch/en/1521-full-luminous-bracelet",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Squale",
+    "collection": "1521",
+    "model": "1521 Full Luminous Bracelet",
+    "reference": "1521FULL.SQ20B",
+    "product_code": "1521FULL.SQ20B",
+    "metal": "316 L Steel",
+    "bezel": "Monodirectional bezel, Aluminum insert",
+    "bracelet": "Steel"
+   }
   }
  }
 }

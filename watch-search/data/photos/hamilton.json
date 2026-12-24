@@ -6803,6 +6803,30 @@
     "metal": "Stainless steel",
     "dial": "Black"
    }
+  },
+  "hamilton-h89399930": {
+   "file": "https://mrtictoctalk.com/mrtictoctalk-watch-media/hamilton/h89399930.webp",
+   "thumb": "https://mrtictoctalk.com/mrtictoctalk-watch-media/hamilton/h89399930-thumb.webp",
+   "width": 640,
+   "height": 640,
+   "alt": "Hamilton Khaki Field Mechanical 250 H89399930 in Stainless steel with Black dial",
+   "credit": "Hamilton",
+   "author": "Hamilton",
+   "license": "Hamilton photos approved by Will",
+   "license_url": "https://www.hamiltonwatch.com/en-us/terms-of-use",
+   "source_url": "https://www.hamiltonwatch.com/en-us/h89399930-khaki-field-mechanical-36mm-america-250-anniversary-us-edition.html",
+   "kind": "brand_cleared",
+   "status": "ok",
+   "checked_on": "2026-12-24",
+   "watch": {
+    "maker": "Hamilton",
+    "collection": "Khaki Field",
+    "model": "Khaki Field Mechanical 250",
+    "reference": "H89399930",
+    "product_code": "H89399930",
+    "metal": "Stainless steel",
+    "dial": "Black"
+   }
   }
  }
 }

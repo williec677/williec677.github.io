@@ -8,8 +8,8 @@ import { collectShardUrls, liveCheck, pagesPhotoUrl, PAGES_BASE } from './tools/
 test('every sharded watch photo URL is a first-party GitHub Pages media URL and none use jsDelivr', async () => {
   const report = await collectShardUrls();
   assert.equal(report.shards, 65);
-  assert.equal(report.photos, 10128);
-  assert.equal(report.urls.length, 20256);
+  assert.equal(report.photos, 17305);
+  assert.equal(report.urls.length, 34610);
   assert.deepEqual(report.problems, []);
   assert(report.urls.every(url => pagesPhotoUrl.test(url)));
 });
