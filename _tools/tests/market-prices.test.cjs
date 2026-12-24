@@ -107,7 +107,14 @@ test('independent buckets, robust range, duplicate removal, confidence, swings a
   const html = pricePanel({groups});
   assert.match(html,/Low confidence/);
   assert.match(html,/No verified comps yet/);
-  assert.doesNotMatch(html.replace(/<[^>]*>/g,''),/[-–—]/);
+  let plainText = '';
+  for (let i = 0, inTag = false; i < html.length; i++) {
+    const ch = html[i];
+    if (ch === '<') inTag = true;
+    else if (ch === '>') inTag = false;
+    else if (!inTag) plainText += ch;
+  }
+  assert.doesNotMatch(plainText, /[-–—]/);
 });
 
 test('confidence thresholds, premium separation and stale observations use eligible comps only', async () => {

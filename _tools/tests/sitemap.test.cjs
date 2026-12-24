@@ -17,7 +17,12 @@ const validDay = value => {
 
 // Minimal well formedness check: one root element, balanced tags, no stray markup.
 function assertWellFormed(xml) {
-  const body = xml.replace(/^\uFEFF/, '').replace(/^<\?xml[^?]*\?>\s*/, '').replace(/<!--[\s\S]*?-->/g, '');
+  let body = xml.replace(/^\uFEFF/, '').replace(/^<\?xml[^?]*\?>\s*/, '');
+  for (let start = body.indexOf('<!--'); start !== -1; start = body.indexOf('<!--')) {
+    const end = body.indexOf('-->', start + 4);
+    assert.notEqual(end, -1, 'unclosed XML comment');
+    body = body.slice(0, start) + body.slice(end + 3);
+  }
   const stack = [];
   const tag = /<(\/?)([A-Za-z_][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/g;
   let cursor = 0;
