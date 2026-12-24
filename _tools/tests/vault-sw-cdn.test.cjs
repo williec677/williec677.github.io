@@ -204,10 +204,15 @@ test('Vault page viewport meta enables safe-area insets with viewport-fit=cover'
   }
 });
 
-test('Vault and privacy pages disclose on demand jsDelivr thumbnail requests for official watch photos', () => {
-  const disclosure = 'Displaying official watch photos in Collector\'s Vault requests verified watch thumbnail images on demand from the jsDelivr CDN with no cookies and no referrer header.';
-  assert.ok(read('app/index.html').includes('Your saved collection data, notes, and values stay on this device. ' + disclosure));
-  assert.ok(read('privacy.md').includes('Your saved collection data, notes, and values stay on your device. ' + disclosure));
+test('Vault and privacy pages disclose first-party GitHub Pages watch photos and Google Analytics', () => {
+  const appHtml = read('app/index.html');
+  const privacy = read('privacy.md');
+  assert.ok(!appHtml.includes('jsDelivr'), 'app/index.html no longer claims jsDelivr photo hosting');
+  assert.ok(!privacy.includes('jsDelivr'), 'privacy.md no longer claims jsDelivr photo hosting');
+  assert.ok(appHtml.includes('directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN'));
+  assert.ok(appHtml.includes('Google Analytics to count anonymous page views and outbound partner link clicks'));
+  assert.ok(privacy.includes('directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN'));
+  assert.ok(privacy.includes('Google Analytics to count anonymous page views and outbound partner link clicks'));
 });
 
 test('Vault worker caches first-party GitHub Pages watch media WebPs in PHOTOS and never caches 403 or other errors', async () => {
