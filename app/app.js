@@ -3,6 +3,7 @@ import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, ne
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { collectionValue, formatValue } from './values.mjs';
 import { setupInstall, setupWorker } from './install.js';
+import { setupErase } from './erase.js';
 import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
   signedValue, snapshot } from './portfolio.mjs';
 
@@ -148,6 +149,7 @@ async function loadBackup() {
   }
 }
 
+setupErase({ status });
 setupInstall({ banner: byId('install-banner'), more: byId('install-more'), status, showSteps: steps => {
   byId('install-steps').replaceChildren(...steps.map(step => make('li', step)));
   showDialog(byId('install-dialog'));

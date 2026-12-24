@@ -137,12 +137,28 @@ export function createPhotoStore(adapter) {
   };
 }
 
+// Every photo database connection this tab holds, so erase can close them before deleting the database.
+const openPhotoConnections = new Set();
+
+// Closes this tab's owner photo database connections. The next photo read or write reopens it.
+export function closePhotoDatabase() {
+  for (const db of openPhotoConnections) { try { db.close(); } catch { /* Already closed. */ } }
+  openPhotoConnections.clear();
+}
+
 function idbAdapter() {
   const open = () => new Promise((resolve, reject) => {
     if (!globalThis.indexedDB) { reject(Error(unavailable)); return; }
     const request = indexedDB.open('mrtictoctalk-vault-photos', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('photos', { keyPath: 'id' });
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      openPhotoConnections.add(db);
+      // Close when another context (such as Permanently Erase All Data) needs to delete or upgrade it.
+      db.onversionchange = () => { db.close(); openPhotoConnections.delete(db); opened = undefined; };
+      db.onclose = () => { openPhotoConnections.delete(db); opened = undefined; };
+      resolve(db);
+    };
     request.onerror = () => reject(request.error || Error(unavailable));
     request.onblocked = () => reject(Error(unavailable));
   });
