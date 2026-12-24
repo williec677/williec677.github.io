@@ -69,8 +69,9 @@ def validate(entry):
     if (set(watch) != fields or any(not isinstance(value, str) or not value.strip() for value in watch.values())
             or watch["maker"] != entry["maker"] or any(field in entry for field in ("matches", "family", "generic_brand"))):
         raise ValueError(f"An exact watch configuration is required for {entry['id']}")
-    kind, status = entry["kind"], entry["status"]
-    if kind not in KINDS or status not in {"ok", "hold"}:
+    # The rights kind is optional: public photo records omit it.
+    kind, status = entry.get("kind"), entry["status"]
+    if (kind is not None and kind not in KINDS) or status not in {"ok", "hold"}:
         raise ValueError(f"Unknown kind or status for {entry['id']}")
     if any(not entry.get(key) for key in ("license", "license_url", "author", "source_url", "checked_on")):
         raise ValueError(f"Incomplete photo credit for {entry['id']}")
@@ -163,7 +164,7 @@ def build():
         files.update((full, thumb))
         encode(image, thumb, 320, 20_000, 70)
         meta = {key: entry[key] for key in ("alt", "credit", "author", "license", "license_url", "source_url",
-                                           "kind", "status", "checked_on")}
+                                           "kind", "status", "checked_on") if key in entry}
         result["photos"][photo_id] = {
             "file": "/" + full.relative_to(ROOT).as_posix(), "thumb": "/" + thumb.relative_to(ROOT).as_posix(),
             "width": width, "height": height, **meta, "watch": entry["watch"],
