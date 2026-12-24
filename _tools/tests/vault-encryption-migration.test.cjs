@@ -594,3 +594,64 @@ test('a photo read that happens while a committed rotation is not yet promoted f
   await store.unlock('a brand new passphrase');
   await assertPhotosReadable(['w1']);
 });
+
+test('crash right after the IndexedDB promotion commits but before pendingPhotoRotation is cleared: unlock verifies every live photo and then clears the marker', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const liveBefore = JSON.stringify(liveRecords(idb));
+  store._debug.simulateCrash = 'phase3_after_promote';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  const committed = JSON.parse(storage.m.get(store.SEALED_KEY));
+  assert.equal(typeof committed.pendingPhotoRotation, 'string', 'marker still set after the promotion committed');
+  assert.equal(committed.pendingPhotoRotationPhotos.length, 2, 'expected photo list recorded');
+  assert.equal(shadowIds(idb).length, 0, 'shadow copies already promoted and deleted');
+  assert.notEqual(JSON.stringify(liveRecords(idb)), liveBefore, 'live photos already hold the new-key copies');
+
+  // Fresh restart with zero rollback.
+  store._debug.reset(storage);
+  store.install(storage);
+  await assert.rejects(store.unlock(PASS), /Wrong passphrase/);
+  await store.unlock('a brand new passphrase');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+  await assertPhotosReadable(['w1', 'w2']);
+  assert.equal(shadowIds(idb).length, 0);
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined, 'cleared after verification');
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotationPhotos, undefined);
+  assert.equal(store._debug.pendingRotation(), null);
+  await store.verifyPersisted();
+});
+
+async function crashAfterPromotion(idb, storage, store) {
+  store._debug.simulateCrash = 'phase3_after_promote';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  store._debug.reset(storage);
+  store.install(storage);
+}
+
+test('after a crash following promotion, a missing expected live photo keeps pendingPhotoRotation armed', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.delete('w2'); // an expected live photo is gone and no shadow copy remains
+  await store.unlock('a brand new passphrase').catch(() => {});
+  assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker NOT cleared');
+});
+
+test('after a crash following promotion, an expected live photo that cannot be decrypted under the new key keeps pendingPhotoRotation armed', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const oldBlobs = new Map(liveRecords(idb).map(r => [r.id, structuredClone(r)]));
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.set('w2', oldBlobs.get('w2')); // live copy reverted to the old key, no shadow copy remains
+  await store.unlock('a brand new passphrase').catch(() => {});
+  assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker NOT cleared');
+});

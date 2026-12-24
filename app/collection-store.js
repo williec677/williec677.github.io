@@ -232,6 +232,16 @@ function installPhotos() {
       // A pending shadow copy must not bring a deleted photo back during promotion.
       if (pendingRotation && globalThis.indexedDB) {
         await applyPhotoChanges([], [shadowPhotoId(pendingRotation, id)]);
+        if (pendingRotationPhotos) {
+          const digest = await rotationPhotoDigest(pendingRotation, id);
+          if (pendingRotationPhotos.includes(digest)) {
+            pendingRotationPhotos = pendingRotationPhotos.filter(value => value !== digest);
+            const envelope = raw.get(SEALED_KEY);
+            if (envelope !== null && pendingRotationOf(envelope) === pendingRotation) {
+              raw.set(SEALED_KEY, withPendingRotation(envelope, pendingRotation, pendingRotationPhotos));
+            }
+          }
+        }
         await finishPendingRotation();
       }
       await deletePhotoRecord(id);
@@ -248,6 +258,7 @@ function installPhotos() {
       await replaceRawPhotos([]);
       const envelope = raw.get(SEALED_KEY);
       if (envelope !== null && pendingRotationOf(envelope)) raw.set(SEALED_KEY, withPendingRotation(envelope, null));
+      pendingRotationPhotos = null;
     });
     return native.getAll.call(this);
   };
@@ -292,14 +303,32 @@ function pendingRotationOf(envelopeText) {
     return typeof value === 'string' && value ? value : null;
   } catch { return null; }
 }
-function withPendingRotation(envelopeText, rotationId) {
+function withPendingRotation(envelopeText, rotationId, photoIds = pendingRotationPhotos) {
   const box = JSON.parse(envelopeText);
-  if (rotationId) box.pendingPhotoRotation = rotationId;
-  else delete box.pendingPhotoRotation;
+  if (rotationId) {
+    box.pendingPhotoRotation = rotationId;
+    if (Array.isArray(photoIds)) box.pendingPhotoRotationPhotos = [...photoIds];
+  } else {
+    delete box.pendingPhotoRotation;
+    delete box.pendingPhotoRotationPhotos;
+  }
   return JSON.stringify(box);
+}
+// The owner photo ids that were rotated, kept as a keyed digest (never the plain ids) in the envelope so
+// recovery can tell whether every expected photo is still present after the shadow copies are gone.
+async function rotationPhotoDigest(rotationId, photoId) {
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(rotationId + ':' + photoId));
+  return Array.from(new Uint8Array(digest).slice(0, 12), b => b.toString(16).padStart(2, '0')).join('');
+}
+function pendingRotationPhotosOf(envelopeText) {
+  try {
+    const value = JSON.parse(envelopeText)?.pendingPhotoRotationPhotos;
+    return Array.isArray(value) ? value.filter(v => typeof v === 'string') : null;
+  } catch { return null; }
 }
 // The rotation whose new-key envelope is committed but whose photos may not be promoted yet.
 let pendingRotation = null;
+let pendingRotationPhotos = null;
 
 async function decryptPhotoAs(key, record, photoId) {
   const payload = JSON.parse(await openText(key, record, PHOTO_AAD + photoId));
@@ -350,9 +379,12 @@ async function deleteOrphanShadows(keep = null) {
 
 // Phase 3, idempotent. Promotes every "__rot__:<rotationId>:*" shadow copy to its live key in one
 // atomic IndexedDB transaction (keeping a live record that already decrypts with the new key, such as a
-// photo saved after the commit), deletes the shadow copies, then clears pendingPhotoRotation.
+// photo saved after the commit), deletes the shadow copies, verifies that every expected owner photo now
+// has a live copy that decrypts under the new key, and only then clears pendingPhotoRotation. If any
+// expected photo is missing or cannot be decrypted, the marker stays set so recovery remains armed.
 export async function finalizePendingPhotoRotation(rotationId, key = activeKey) {
   if (!rotationId) return;
+  if (!key) throw Error('The photo passphrase change cannot be finished while the Vault is locked.');
   if (globalThis.indexedDB) {
     const records = await readRawPhotos();
     const live = new Map(records.filter(isLivePhotoRecord).map(record => [record.id, record]));
@@ -363,14 +395,41 @@ export async function finalizePendingPhotoRotation(rotationId, key = activeKey) 
       if (!parts || parts.rotationId !== rotationId) continue;
       deletes.push(record.id);
       const current = live.get(parts.photoId);
-      if (current && key && (await canDecryptPhoto(key, current, parts.photoId))) continue;
+      if (current && (await canDecryptPhoto(key, current, parts.photoId))) continue;
       puts.push({ id: parts.photoId, sealed: true, iv: record.iv, data: record.data });
     }
     await applyPhotoChanges(puts, deletes);
+    if (_debug.simulateCrash === 'phase3_after_promote') throw simulatedCrash();
+
+    // Verify every expected photo has a decryptable live copy under the new key before clearing the marker.
+    const after = await readRawPhotos();
+    const liveAfter = new Map(after.filter(isLivePhotoRecord).map(record => [record.id, record]));
+    const problems = [];
+    for (const [id, record] of liveAfter) {
+      if (!(await canDecryptPhoto(key, record, id))) problems.push(id);
+    }
+    const envelopeNow = raw.get(SEALED_KEY);
+    const expected = pendingRotationPhotos ?? pendingRotationPhotosOf(envelopeNow);
+    if (expected) {
+      const present = new Set();
+      for (const id of liveAfter.keys()) present.add(await rotationPhotoDigest(rotationId, id));
+      for (const digest of expected) if (!present.has(digest)) problems.push(digest);
+    } else {
+      // Rotation committed by an earlier version without the expected list: every remaining shadow copy
+      // of this rotation must have become a live copy.
+      for (const record of after) {
+        const parts = shadowParts(record.id);
+        if (parts && parts.rotationId === rotationId && !liveAfter.has(parts.photoId)) problems.push(parts.photoId);
+      }
+    }
+    if (problems.length) {
+      throw Error('The photo passphrase change is not finished: ' + problems.length +
+        ' owner photo' + (problems.length === 1 ? ' is' : 's are') + ' missing or cannot be decrypted. It will be retried.');
+    }
   }
   const envelope = raw.get(SEALED_KEY);
   if (envelope !== null && pendingRotationOf(envelope) === rotationId) raw.set(SEALED_KEY, withPendingRotation(envelope, null));
-  if (pendingRotation === rotationId) pendingRotation = null;
+  if (pendingRotation === rotationId) { pendingRotation = null; pendingRotationPhotos = null; }
 }
 
 // Finishes a committed rotation that is still pending. Failures are left for the next start.
@@ -379,7 +438,10 @@ async function finishPendingRotation(key = activeKey) {
   if (!rotationId) return;
   pendingRotation = rotationId;
   try { await finalizePendingPhotoRotation(rotationId, key); }
-  catch { /* retried on the next save or start; reads fall back to the shadow copies */ }
+  catch (error) {
+    if (error?.simulatedCrash) throw error;
+    /* otherwise retried on the next save or start; reads fall back to the shadow copies */
+  }
 }
 
 // ---------- encrypted commit ----------
@@ -544,6 +606,7 @@ export async function unlock(passphrase) {
   // committed envelope refers to are orphans from a rotation that stopped before its commit and are removed.
   const rotationId = pendingRotationOf(envelope);
   pendingRotation = rotationId;
+  pendingRotationPhotos = rotationId ? pendingRotationPhotosOf(envelope) : null;
   if (rotationId) await finishPendingRotation(opened.key);
   await deleteOrphanShadows(pendingRotation);
   const stored = await readRawPhotos();
@@ -678,7 +741,9 @@ export async function changePassphrase(current, next) {
 
     // Phase 2: the single atomic commit point. One localStorage write stores the new-key envelope with
     // pendingPhotoRotation. Once it lands, the new passphrase is the active passphrase.
-    const committedEnvelope = shadows.length ? withPendingRotation(newEnvelope, rotationId) : newEnvelope;
+    const rotatedDigests = [];
+    for (const record of newPhotos) rotatedDigests.push(await rotationPhotoDigest(rotationId, record.id));
+    const committedEnvelope = shadows.length ? withPendingRotation(newEnvelope, rotationId, rotatedDigests) : newEnvelope;
     try {
       JSON.parse(await openAtRest(newKey, committedEnvelope));
       raw.set(SEALED_KEY, committedEnvelope);
@@ -693,7 +758,7 @@ export async function changePassphrase(current, next) {
     }
     activeKey = newKey; salt = newSalt; iterations = ITERATIONS;
     revision += 1;
-    if (shadows.length) pendingRotation = rotationId;
+    if (shadows.length) { pendingRotation = rotationId; pendingRotationPhotos = rotatedDigests; }
     if (_debug.simulateCrash === 'phase2') throw simulatedCrash();
 
     // Phase 3: promote the shadow copies. If this fails, the new passphrase is already active and
@@ -757,7 +822,7 @@ export const _debug = {
     if (installed && globalThis.IDBObjectStore && native.getAll) {
       for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = native[name];
     }
-    installed = false; mode = 'plain'; pendingRotation = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 
