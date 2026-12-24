@@ -681,3 +681,32 @@ details.surface[open] summary { margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) {
   dialog, dialog::backdrop, main > section, .app-header-links a { animation: none !important; transition: none !important; }
 }
+
+/* Vault lock screen and masked backup passphrase dialog (classes only, no inline styles). */
+.vault-lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(20 20 22 / 96%);
+  padding: 1rem;
+  overflow: auto;
+}
+.vault-lock-screen form, .vault-passphrase-dialog form { display: grid; gap: 8px; width: min(28rem, 100%); }
+.vault-passphrase-dialog { max-width: min(30rem, calc(100% - 2rem)); }
+.vault-passphrase-error, .vault-save-error { color: #ffb4a8; }
+.migration-verdict.failed { font-weight: 700; }
+/* Catalogue loading state and Retry (Collector's Vault Add tab). */
+.catalogue-loading { display: inline-flex; align-items: center; gap: 8px; }
+.catalogue-spinner {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  border: 2px solid var(--muted, #8a939b); border-top-color: var(--gold, #c9a24d);
+  animation: vault-catalogue-spin .8s linear infinite;
+}
+@keyframes vault-catalogue-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .catalogue-spinner { animation-duration: 2.4s; } }
+.catalogue-retry { margin: 4px 0 12px; }
+.price-warning { color: var(--gold, #c9a24d); font-weight: 600; }
+.valuation-explanation { margin-top: 6px; }

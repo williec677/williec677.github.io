@@ -69,7 +69,7 @@ test('price panel rendering uses safe DOM APIs with zero innerHTML sinks in /app
   for (const file of ['app/app.js', 'app/prices.mjs', 'app/backup.js', 'app/erase.js', 'assets/js/watch-directory.js']) {
     assert.doesNotMatch(read(file), /\.innerHTML|insertAdjacentHTML|outerHTML|document\.write/, file);
   }
-  assert.match(read('app/app.js'), /panel\.append\(pricePanelNode\(/);
+  assert.match(read('app/app.js'), /panel\.append\(renderPricePanel\(/); // merged with PR 184: renderPricePanel is the safe DOM valuation panel
   assert.match(read('assets/js/watch-directory.js'), /\.before\(\s*pricePanelNode\(/);
 });
 
@@ -230,7 +230,7 @@ function seededEnvironment() {
       'mrtictoctalk:collection:v1:lock': { gate: '1' },
       'mrtictoctalk:/collector-vault/:v2:lock': { gate: '1' }
     }),
-    caches: memoryCaches(['mrtictoctalk-vault-app-shell-32', 'mrtictoctalk-vault-app-photos-32']),
+    caches: memoryCaches(['mrtictoctalk-vault-app-shell-34', 'mrtictoctalk-vault-app-photos-34']),
     navigator: { serviceWorker: {
       getRegistrations: async () => [{ scope: 'https://mrtictoctalk.com/app/', active: { scriptURL: 'https://mrtictoctalk.com/app/sw.js' },
         unregister: async () => { unregistered++; return true; } }],
