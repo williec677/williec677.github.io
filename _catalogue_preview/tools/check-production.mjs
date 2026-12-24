@@ -19,7 +19,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertNoPrice, hasPriceText, publicRecord } from '../verified.mjs';
@@ -428,7 +429,11 @@ async function checkPublicData({ previewSite, head, git, published }) {
       photoShards.set(shardPath, brand);
     }
   }
-  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys(), ...photoShards.keys()].sort();
+  // The compact search index is optional. When present it must be byte-identical to the deterministic
+  // builder output from the committed brand shards, so it can never carry unplanned or priced data.
+  const searchIndex = PUBLIC_DIR + '/data/search-index.json';
+  const searchIndexes = tracked.has(searchIndex) ? [searchIndex] : [];
+  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys(), ...photoShards.keys(), ...searchIndexes].sort();
   const strapImages = git('ls-tree', '--name-only', head, strapImagesSource).trim()
     ? JSON.parse(git('show', head + ':' + strapImagesSource)) : {};
   assert(strapImages && typeof strapImages === 'object' && !Array.isArray(strapImages), 'Invalid Strap Finder image map');
@@ -493,6 +498,17 @@ async function checkPublicData({ previewSite, head, git, published }) {
       const brand = photoShards.get(path);
       assert(validPhotoShard(object, brand), 'Invalid photo shard ' + path);
       for (const [id, photo] of Object.entries(object.photos)) await verifyPhotoEntry(id, photo);
+    } else if (path === searchIndex) {
+      const { buildSearchIndex, serialize } = await import('./build-search-index.mjs');
+      const source = await mkdtemp(join(tmpdir(), 'search-index-'));
+      try {
+        await mkdir(join(source, 'data'));
+        for (const name of git('ls-tree', '--name-only', head, PUBLIC_DIR + '/data/').split('\n').filter(name => name.endsWith('.json'))) {
+          await writeFile(join(source, 'data', name.split('/').pop()), git('show', head + ':' + name));
+        }
+        assert.equal(text, serialize(await buildSearchIndex(join(source, 'data'))),
+          path + ' differs from the index built from the committed brand shards; run node _catalogue_preview/tools/build-search-index.mjs');
+      } finally { await rm(source, { recursive: true, force: true }); }
     } else assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
   }
 }
