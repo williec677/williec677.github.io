@@ -423,8 +423,8 @@ export async function finalizePendingPhotoRotation(rotationId, key = activeKey) 
       }
     }
     if (problems.length) {
-      throw Error('The photo passphrase change is not finished: ' + problems.length +
-        ' owner photo' + (problems.length === 1 ? ' is' : 's are') + ' missing or cannot be decrypted. It will be retried.');
+      throw Object.assign(Error('The photo passphrase change is not finished: ' + problems.length +
+        ' owner photo' + (problems.length === 1 ? ' is' : 's are') + ' missing or cannot be decrypted. It will be retried.'), { photoRotationIncomplete: true });
     }
   }
   const envelope = raw.get(SEALED_KEY);
@@ -433,13 +433,13 @@ export async function finalizePendingPhotoRotation(rotationId, key = activeKey) 
 }
 
 // Finishes a committed rotation that is still pending. Failures are left for the next start.
-async function finishPendingRotation(key = activeKey) {
+async function finishPendingRotation(key = activeKey, { strict = false } = {}) {
   const rotationId = pendingRotation ?? pendingRotationOf(raw.get(SEALED_KEY));
   if (!rotationId) return;
   pendingRotation = rotationId;
   try { await finalizePendingPhotoRotation(rotationId, key); }
   catch (error) {
-    if (error?.simulatedCrash) throw error;
+    if (error?.simulatedCrash || (strict && error?.photoRotationIncomplete)) throw error;
     /* otherwise retried on the next save or start; reads fall back to the shadow copies */
   }
 }
@@ -449,7 +449,7 @@ async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   const key = activeKey;
   const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
-  const envelope = await sealAtRest(key, salt, payload, iterations);
+  let envelope = await sealAtRest(key, salt, payload, iterations);
   // Verify the round trip before touching the committed copy.
   const check = JSON.parse(await openAtRest(key, envelope));
   if (check.revision !== revision + 1 || check.entries.length !== memory.size) throw Error('The encrypted save could not be verified.');
@@ -607,7 +607,17 @@ export async function unlock(passphrase) {
   const rotationId = pendingRotationOf(envelope);
   pendingRotation = rotationId;
   pendingRotationPhotos = rotationId ? pendingRotationPhotosOf(envelope) : null;
-  if (rotationId) await finishPendingRotation(opened.key);
+  // A missing or undecryptable expected photo fails the unlock: the Vault stays locked and the marker stays armed.
+  if (rotationId) {
+    try { await finishPendingRotation(opened.key, { strict: true }); }
+    catch (error) {
+      pendingRotation = null;
+      pendingRotationPhotos = null;
+      memory = new Map();
+      photoMemory.clear();
+      throw error;
+    }
+  }
   await deleteOrphanShadows(pendingRotation);
   const stored = await readRawPhotos();
   const photos = await resolveLivePhotos(stored, opened.key, pendingRotation);

@@ -655,3 +655,69 @@ test('after a crash following promotion, an expected live photo that cannot be d
   await store.unlock('a brand new passphrase').catch(() => {});
   assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker NOT cleared');
 });
+
+test('Path A: a normal save while pendingPhotoRotation is still pending succeeds and preserves the marker and expected photo list', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  store._debug.simulateCrash = 'phase2';
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  store._debug.reset(storage);
+  store.install(storage);
+  idb.state.failWrites = 1; // promotion cannot run on this start, shadow copies remain readable
+  await store.unlock('a brand new passphrase');
+  const before = JSON.parse(storage.m.get(store.SEALED_KEY));
+  assert.equal(typeof before.pendingPhotoRotation, 'string');
+  assert.equal(before.pendingPhotoRotationPhotos.length, 2);
+  idb.state.failWrites = 1; // promotion still cannot run during the save
+  storage.setItem('mrtictoctalk:app-wishlist:v1', 'SAVED-WHILE-PENDING');
+  await store.flush(); // must not throw TypeError from commitMemory
+  assert.equal(store.status().lastWriteError, null);
+  const after = JSON.parse(storage.m.get(store.SEALED_KEY));
+  assert.notEqual(storage.m.get(store.SEALED_KEY), JSON.stringify(before), 'a new envelope was committed');
+  assert.equal(after.pendingPhotoRotation, before.pendingPhotoRotation, 'pendingPhotoRotation preserved');
+  assert.deepEqual(after.pendingPhotoRotationPhotos, before.pendingPhotoRotationPhotos, 'pendingPhotoRotationPhotos preserved');
+  assert.equal(shadowIds(idb).length, 2);
+  await store.verifyPersisted();
+  // Once promotion can run, the next save finishes it.
+  await store.flush();
+  assert.equal(shadowIds(idb).length, 0);
+  assert.equal(JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, undefined);
+  await store.lock();
+  await store.unlock('a brand new passphrase');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'SAVED-WHILE-PENDING');
+  await assertPhotosReadable(['w1', 'w2']);
+});
+
+test('Path B: unlock rejects and stays locked when pendingPhotoRotation is set and an expected live photo is missing', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.delete('w2');
+  await assert.rejects(store.unlock('a brand new passphrase'), /missing or cannot be decrypted/);
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(store.isLocked(), true);
+  assert.equal(store._debug.hasActiveKey(), false, 'no key kept after the failed unlock');
+  assert.equal(store._debug.memorySize(), 0);
+  assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker stays armed');
+});
+
+test('Path B: unlock rejects and stays locked when pendingPhotoRotation is set and an expected live photo is still old-key', async () => {
+  const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
+  const { storage, store } = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const oldBlobs = new Map(liveRecords(idb).map(r => [r.id, structuredClone(r)]));
+  await crashAfterPromotion(idb, storage, store);
+  idb.records.set('w2', oldBlobs.get('w2'));
+  await assert.rejects(store.unlock('a brand new passphrase'), /missing or cannot be decrypted/);
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(store._debug.hasActiveKey(), false);
+  assert.equal(typeof JSON.parse(storage.m.get(store.SEALED_KEY)).pendingPhotoRotation, 'string', 'marker stays armed');
+});
