@@ -4,7 +4,11 @@ const imagePath = /^\/assets\/img\/(?:watches|models)\/(?:[a-z0-9-]+\/)*[a-z0-9-
 // Official brand photos may also be served from the dedicated media repository, pinned to one commit or tag on jsDelivr.
 // Only immutable refs are accepted: a full 40 character commit SHA or a version tag such as v1 or v1.0.0.
 const cdnPath = /^https:\/\/cdn\.jsdelivr\.net\/gh\/williec677\/mrtictoctalk-watch-media@(?:[0-9a-f]{40}|v\d+(?:\.\d+){0,2})\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
-const imageUrl = path => typeof path === 'string' && !path.includes('..') && (imagePath.test(path) || cdnPath.test(path));
+// Sharded official photos are served first party by GitHub Pages for the media repository, under the site's own domain.
+// Only the exact repository path is accepted: no query string, fragment, uppercase or nested folders.
+const pagesPath = /^https:\/\/mrtictoctalk\.com\/mrtictoctalk-watch-media\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
+const imageUrl = path => typeof path === 'string' && !path.includes('..') &&
+  (imagePath.test(path) || cdnPath.test(path) || pagesPath.test(path));
 const photoId = /^[a-z0-9-]+$/;
 const brandSlug = /^[a-z0-9-]+$/;
 const shardFile = /^[a-z0-9-]+\.json$/;
@@ -286,18 +290,32 @@ async function withCdnSlot(task) {
     else cdnActive--;
   }
 }
+// One thumbnail download. Only an HTTP 200 image with bytes becomes a blob URL; HTTP 403, any other status, an empty
+// body (including the service worker's offline 204) and non-image bodies return null and are never kept.
+async function fetchThumbnail(path, remote) {
+  const response = await fetch(path, { mode: remote ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (response.status !== 200) return null;
+  const blob = await response.blob();
+  if (!blob || blob.size === 0 || !/^image\//i.test(blob.type)) return null;
+  return URL.createObjectURL(blob);
+}
+// A failed download (network error, HTTP 403 or any other non-200 status, or an empty or non-image body) is retried
+// exactly once. Only a successful image is returned, so a failure can never be kept as a thumbnail.
+async function loadThumbnail(path, remote) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const url = await fetchThumbnail(path, remote);
+      if (url) return url;
+    } catch { /* network failure: fall through to the single retry */ }
+  }
+  return null;
+}
 function thumbnailBlob(path) {
   if (!blobs.has(path)) {
     const remote = cdnPath.test(path);
-    const load = async () => {
-      const response = await fetch(path, { mode: remote ? 'cors' : 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer' });
-      // The service worker answers an uncached offline photo with an empty 204, which response.ok accepts.
-      if (response.status !== 200) return null;
-      const blob = await response.blob();
-      if (!blob || blob.size === 0 || !/^image\//i.test(blob.type)) return null;
-      return URL.createObjectURL(blob);
-    };
+    const load = () => loadThumbnail(path, remote);
     blobs.set(path, (remote ? withCdnSlot(load) : load()).then(url => {
+      // Failures are dropped from memory, so the next paint tries the photo again instead of reusing a failure.
       if (!url) blobs.delete(path);
       return url;
     }).catch(() => {
@@ -342,8 +360,18 @@ export function watchPhoto(watch, { size = 96, large = false, privateView = fals
   img.width = img.height = size;
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
+  // A photo that fails to load is requested once more before the figure falls back to its silhouette.
+  const retried = new Set();
   img.addEventListener('error', () => {
-    if (img.getAttribute('src') !== initial.src) paintPhoto(img, initial);
+    const failed = img.getAttribute('src');
+    if (!failed || failed === initial.src) return;
+    if (!retried.has(failed) && (pagesPath.test(failed) || cdnPath.test(failed) || imagePath.test(failed))) {
+      retried.add(failed);
+      img.removeAttribute('src');
+      img.src = failed;
+      return;
+    }
+    paintPhoto(img, initial);
   });
   frame.append(img);
   const initial = fallback(watch, context?.styles);
