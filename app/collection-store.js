@@ -1,0 +1,634 @@
+// App-level at-rest encryption for Collector's Vault private data.
+// The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
+// IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are
+// kept decrypted only in memory, and every write is encrypted with AES-256-GCM and committed atomically.
+import {
+  AT_REST_FORMAT, ITERATIONS, deriveKey, isAtRestEnvelope, openAtRest, openText, randomBytes,
+  readAtRestHeader, SALT_BYTES, sealAtRest, sealText, unlockAtRest
+} from './crypto.mjs';
+
+export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
+export const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
+export const SETTINGS_KEY = 'mrtictoctalk:vault-lock-settings:v1';
+export const ANALYTICS_OPTOUT_KEY = 'mrtictoctalk:vault-analytics-optout';
+export const PHOTO_DB = 'mrtictoctalk-vault-photos';
+export const RECOVERY_KEY = 'mrtictoctalk:app-before-replace:v1';
+const PHOTO_AAD = 'vault-photo:';
+
+// Every private key. The analytics opt-out is deliberately not private and is preserved.
+export const PRIVATE_KEYS = [
+  'mrtictoctalk:collection:v1', 'mrtictoctalk:collection:v1:legacy-backup',
+  'mrtictoctalk:/collector-vault/:v2', 'mrtictoctalk:my-collection',
+  RECOVERY_KEY, 'mrtictoctalk:app-wishlist:v1', 'mrtictoctalk:app-prefs:v1',
+  'mrtictoctalk:app-value-history:v1', 'mrtictoctalk:app-binders:v1',
+  'mrtictoctalk:vault-extras:v1', 'mrtictoctalk:app-dismissed-ownership:v1'
+];
+const LEGACY_PREFIX = 'mrtictoctalk:/collector-vault/:v1:';
+export const isPrivateKey = key => typeof key === 'string' &&
+  (PRIVATE_KEYS.includes(key) || key.startsWith(LEGACY_PREFIX));
+
+const native = {};
+let installed = false;
+let storageRef = null;
+// plain | locked | unlocked
+let mode = 'plain';
+let activeKey = null;
+let salt = null;
+let iterations = ITERATIONS;
+let memory = new Map();
+let revision = 0;
+let writes = Promise.resolve();
+let lastWriteError = null;
+const photoMemory = new Map();
+const pendingPhotos = new Set();
+const listeners = new Set();
+
+const raw = {
+  get: key => native.getItem.call(storageRef, key),
+  set: (key, value) => native.setItem.call(storageRef, key, String(value)),
+  remove: key => native.removeItem.call(storageRef, key),
+  keys: () => Array.from({ length: native.length.call(storageRef) }, (_, i) => native.key.call(storageRef, i))
+};
+
+const lockedError = () => Error('Your Vault is locked. Enter your passphrase to unlock it.');
+const emit = () => { for (const fn of listeners) { try { fn(status()); } catch { /* listener errors never block storage */ } } };
+export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
+
+export function status() {
+  return { mode, enabled: mode !== 'plain', locked: mode === 'locked', autoLockMinutes: readSettings().autoLockMinutes,
+    pending: pendingCount(), lastWriteError };
+}
+let pendingCount = () => 0;
+
+function readSettings() {
+  try {
+    const value = JSON.parse(raw.get(SETTINGS_KEY) ?? '{}');
+    const minutes = Number.isInteger(value.autoLockMinutes) && value.autoLockMinutes >= 0 && value.autoLockMinutes <= 240
+      ? value.autoLockMinutes : 5;
+    return { autoLockMinutes: minutes };
+  } catch { return { autoLockMinutes: 5 }; }
+}
+
+export function setAutoLockMinutes(minutes) {
+  const value = Number(minutes);
+  if (!Number.isInteger(value) || value < 0 || value > 240) throw Error('Choose an auto-lock time between 0 and 240 minutes.');
+  raw.set(SETTINGS_KEY, JSON.stringify({ autoLockMinutes: value }));
+  emit();
+}
+
+function installStorage(storage) {
+  storageRef = storage;
+  const proto = Object.getPrototypeOf(storage);
+  for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) native[name] = proto[name];
+  native.length = Object.getOwnPropertyDescriptor(proto, 'length').get;
+  const isLocal = target => target === storageRef;
+  Object.defineProperties(proto, {
+    getItem: { configurable: true, writable: true, value: function (key) {
+      if (!isLocal(this) || !isPrivateKey(String(key))) return native.getItem.call(this, key);
+      if (mode === 'locked') throw lockedError();
+      if (mode === 'unlocked' || mode === 'locking') return memory.has(String(key)) ? memory.get(String(key)) : null;
+      return native.getItem.call(this, key);
+    } },
+    setItem: { configurable: true, writable: true, value: function (key, value) {
+      if (!isLocal(this) || !isPrivateKey(String(key))) return native.setItem.call(this, key, value);
+      if (mode === 'locked') throw lockedError();
+      if (mode === 'unlocked' || mode === 'locking') { memory.set(String(key), String(value)); scheduleCommit(); return; }
+      return native.setItem.call(this, key, value);
+    } },
+    removeItem: { configurable: true, writable: true, value: function (key) {
+      if (!isLocal(this) || !isPrivateKey(String(key))) return native.removeItem.call(this, key);
+      if (mode === 'locked') throw lockedError();
+      if (mode === 'unlocked' || mode === 'locking') { if (memory.delete(String(key))) scheduleCommit(); return; }
+      return native.removeItem.call(this, key);
+    } },
+    clear: { configurable: true, writable: true, value: function () {
+      if (!isLocal(this) || mode === 'plain') return native.clear.call(this);
+      if (mode === 'locked') throw lockedError();
+      memory.clear();
+      scheduleCommit();
+    } }
+  });
+}
+
+// ---------- photo IndexedDB encryption ----------
+const isPhotoStore = store => {
+  try { return store?.name === 'photos' && store.transaction?.db?.name === PHOTO_DB; } catch { return false; }
+};
+
+async function encryptPhotoRecord(record) {
+  const full = new Uint8Array(await record.full.arrayBuffer());
+  const thumb = new Uint8Array(await record.thumb.arrayBuffer());
+  const payload = JSON.stringify({ full: btoaBytes(full), thumb: btoaBytes(thumb), width: record.width,
+    height: record.height, added: record.added ?? '' });
+  const box = await sealText(activeKey, payload, PHOTO_AAD + record.id);
+  return { id: record.id, sealed: true, iv: box.iv, data: box.data };
+}
+
+function btoaBytes(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+function atobBytes(text) {
+  const binary = atob(text);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+async function decryptPhotoRecord(key, record) {
+  if (!record?.sealed) return record;
+  const payload = JSON.parse(await openText(key, record, PHOTO_AAD + record.id));
+  return { id: record.id, full: new Blob([atobBytes(payload.full)], { type: 'image/jpeg' }),
+    thumb: new Blob([atobBytes(payload.thumb)], { type: 'image/jpeg' }),
+    width: payload.width, height: payload.height, added: payload.added };
+}
+
+function openPhotoDb() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(PHOTO_DB, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('photos', { keyPath: 'id' });
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? Error('Photo storage unavailable.'));
+  });
+}
+
+async function readRawPhotos() {
+  if (!globalThis.indexedDB) return [];
+  const db = await openPhotoDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('photos', 'readonly');
+      const req = native.getAll.call(tx.objectStore('photos'));
+      tx.oncomplete = () => resolve(req.result ?? []);
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+    });
+  } finally { db.close(); }
+}
+
+// Replaces every stored photo record in one IndexedDB transaction (atomic).
+async function replaceRawPhotos(records) {
+  if (!globalThis.indexedDB) return;
+  const db = await openPhotoDb();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('photos', 'readwrite');
+      const store = tx.objectStore('photos');
+      native.clear.call(store);
+      for (const record of records) native.put.call(store, record);
+      tx.oncomplete = () => resolve();
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+    });
+  } finally { db.close(); }
+}
+
+function queuePhotoWrite(work) {
+  const task = writes.catch(() => {}).then(work);
+  pendingPhotos.add(task);
+  writes = task.catch(error => { lastWriteError = error.message; emit(); });
+  task.finally(() => pendingPhotos.delete(task)).catch(() => {});
+  return task;
+}
+
+function installPhotos() {
+  if (!globalThis.IDBObjectStore) return;
+  const proto = IDBObjectStore.prototype;
+  for (const name of ['getAll', 'put', 'delete', 'clear']) native[name] = proto[name];
+  proto.getAll = function (...args) {
+    if (!isPhotoStore(this) || mode === 'plain') return native.getAll.apply(this, args);
+    if (mode === 'locked') throw lockedError();
+    const request = native.getAll.apply(this, args);
+    const snapshot = [...photoMemory.values()];
+    return new Proxy(request, { get(target, prop) {
+      if (prop === 'result') return snapshot;
+      const value = Reflect.get(target, prop, target);
+      return typeof value === 'function' ? value.bind(target) : value;
+    } });
+  };
+  proto.put = function (record, ...rest) {
+    if (!isPhotoStore(this) || mode === 'plain' || record?.sealed) return native.put.call(this, record, ...rest);
+    if (mode === 'locked') throw lockedError();
+    photoMemory.set(record.id, record);
+    const key = activeKey;
+    queuePhotoWrite(async () => {
+      const sealed = await encryptPhotoRecord(record);
+      if (activeKey !== key) return;
+      await writePhotoRecord(sealed);
+    });
+    return native.getAll.call(this);
+  };
+  proto.delete = function (id) {
+    if (!isPhotoStore(this) || mode === 'plain') return native.delete.call(this, id);
+    if (mode === 'locked') throw lockedError();
+    photoMemory.delete(id);
+    queuePhotoWrite(() => deletePhotoRecord(id));
+    return native.getAll.call(this);
+  };
+  proto.clear = function () {
+    if (!isPhotoStore(this) || mode === 'plain') return native.clear.call(this);
+    if (mode === 'locked') throw lockedError();
+    photoMemory.clear();
+    queuePhotoWrite(() => replaceRawPhotos([]));
+    return native.getAll.call(this);
+  };
+}
+
+async function withPhotoStore(modeName, work) {
+  const db = await openPhotoDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('photos', modeName);
+      work(tx.objectStore('photos'));
+      tx.oncomplete = () => resolve();
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+    });
+  } finally { db.close(); }
+}
+const writePhotoRecord = record => withPhotoStore('readwrite', store => native.put.call(store, record));
+const deletePhotoRecord = id => withPhotoStore('readwrite', store => native.delete.call(store, id));
+
+// ---------- encrypted commit ----------
+async function commitMemory() {
+  if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
+  const key = activeKey;
+  const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
+  const envelope = await sealAtRest(key, salt, payload, iterations);
+  // Verify the round trip before touching the committed copy.
+  const check = JSON.parse(await openAtRest(key, envelope));
+  if (check.revision !== revision + 1 || check.entries.length !== memory.size) throw Error('The encrypted save could not be verified.');
+  raw.set(STAGING_KEY, envelope);
+  const staged = raw.get(STAGING_KEY);
+  JSON.parse(await openAtRest(key, staged));
+  raw.set(SEALED_KEY, staged);
+  raw.remove(STAGING_KEY);
+  revision += 1;
+  lastWriteError = null;
+}
+
+function scheduleCommit() {
+  writes = writes.catch(() => {}).then(commitMemory).catch(error => { lastWriteError = error.message; emit(); });
+  return writes;
+}
+
+export async function flush() {
+  let previous;
+  do { previous = writes; await previous.catch(() => {}); } while (previous !== writes);
+  if (lastWriteError) throw Error(lastWriteError);
+}
+pendingCount = () => pendingPhotos.size;
+
+function scrubPlaintext() {
+  for (const key of raw.keys()) {
+    if (isPrivateKey(key)) raw.remove(key);
+  }
+  try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* session storage may be unavailable */ }
+}
+
+function plaintextEntries() {
+  const entries = [];
+  for (const key of raw.keys()) {
+    if (isPrivateKey(key)) entries.push([key, raw.get(key)]);
+  }
+  return entries;
+}
+
+export function isEncrypted() {
+  if (!installed) return false;
+  const value = raw.get(SEALED_KEY);
+  return value !== null && isAtRestEnvelope(value);
+}
+
+export function install(storage = globalThis.localStorage) {
+  if (installed) return status();
+  installStorage(storage);
+  installPhotos();
+  installed = true;
+  // Finish an interrupted enable: a staging copy without a committed copy is discarded, plaintext stays.
+  try {
+    if (raw.get(SEALED_KEY) !== null && isAtRestEnvelope(raw.get(SEALED_KEY))) mode = 'locked';
+    if (mode === 'locked') {
+      raw.remove(STAGING_KEY);
+      // If plaintext survived a crash between commit and scrub, finish the scrub now.
+      scrubPlaintext();
+    } else raw.remove(STAGING_KEY);
+  } catch { /* storage unavailable; the app reports it */ }
+  return status();
+}
+
+export async function enableEncryption(passphrase) {
+  if (!installed) install();
+  if (mode !== 'plain') throw Error('Passphrase protection is already on.');
+  const newSalt = randomBytes(SALT_BYTES);
+  const key = await deriveKey(passphrase, newSalt, ITERATIONS);
+  const entries = plaintextEntries();
+  const photos = await readRawPhotos();
+  const previousKey = activeKey;
+  activeKey = key;
+  let sealedPhotos;
+  try { sealedPhotos = await Promise.all(photos.filter(p => !p.sealed).map(encryptPhotoRecord)); }
+  catch (error) { activeKey = previousKey; throw error; }
+  const payload = JSON.stringify({ revision: 1, entries });
+  const envelope = await sealAtRest(key, newSalt, payload, ITERATIONS);
+  // Verify: decrypt and compare with the originals before anything is replaced.
+  const decoded = JSON.parse(await openAtRest(key, envelope));
+  if (JSON.stringify(decoded.entries) !== JSON.stringify(entries)) { activeKey = previousKey; throw Error('Encryption could not be verified. Nothing was changed.'); }
+  for (let i = 0; i < sealedPhotos.length; i++) {
+    const back = await decryptPhotoRecord(key, sealedPhotos[i]);
+    const original = photos.filter(p => !p.sealed)[i];
+    if (back.full.size !== original.full.size || back.thumb.size !== original.thumb.size) {
+      activeKey = previousKey; throw Error('Photo encryption could not be verified. Nothing was changed.');
+    }
+  }
+  try {
+    raw.set(STAGING_KEY, envelope);
+    JSON.parse(await openAtRest(key, raw.get(STAGING_KEY)));
+  } catch (error) {
+    activeKey = previousKey;
+    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
+    throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
+  }
+  // Swap photos first; if this fails the committed plaintext is untouched and staging is removed.
+  const plainPhotos = photos;
+  try { if (sealedPhotos.length || photos.length) await replaceRawPhotos(sealedPhotos); }
+  catch (error) {
+    activeKey = previousKey;
+    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
+    throw Error('Could not encrypt your photos. Your data is unchanged. ' + error.message);
+  }
+  try {
+    raw.set(SEALED_KEY, raw.get(STAGING_KEY));
+  } catch (error) {
+    activeKey = previousKey;
+    try { await replaceRawPhotos(plainPhotos); raw.remove(STAGING_KEY); } catch { /* ignore */ }
+    throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
+  }
+  raw.remove(STAGING_KEY);
+  scrubPlaintext();
+  memory = new Map(entries);
+  photoMemory.clear();
+  for (const record of photos) photoMemory.set(record.id, record);
+  salt = newSalt;
+  iterations = ITERATIONS;
+  revision = 1;
+  mode = 'unlocked';
+  emit();
+  return status();
+}
+
+export async function unlock(passphrase) {
+  if (mode === 'locking') await writes.catch(() => {});
+  if (mode !== 'locked') throw Error('The Vault is not locked.');
+  const envelope = raw.get(SEALED_KEY);
+  const opened = await unlockAtRest(envelope, passphrase);
+  const payload = JSON.parse(opened.text);
+  const photos = await readRawPhotos();
+  const decrypted = [];
+  for (const record of photos) decrypted.push(await decryptPhotoRecord(opened.key, record));
+  memory = new Map(payload.entries);
+  photoMemory.clear();
+  for (const record of decrypted) photoMemory.set(record.id, record);
+  activeKey = opened.key;
+  salt = opened.salt;
+  iterations = opened.iterations;
+  revision = payload.revision ?? 0;
+  mode = 'unlocked';
+  scrubPlaintext();
+  emit();
+  return status();
+}
+
+export async function lock() {
+  if (mode !== 'unlocked') return status();
+  mode = 'locking';
+  try { await flush(); } catch { /* report through status */ }
+  const key = activeKey;
+  memory = new Map();
+  photoMemory.clear();
+  salt = null;
+  mode = 'locked';
+  await writes.catch(() => {});
+  if (mode === 'locked' && activeKey === key) activeKey = null;
+  emit();
+  return status();
+}
+
+// Turns protection off after checking the passphrase, restoring plaintext storage.
+export async function disableEncryption(passphrase) {
+  if (mode === 'locked') await unlock(passphrase);
+  if (mode !== 'unlocked') throw Error('Passphrase protection is not on.');
+  const header = readAtRestHeader(raw.get(SEALED_KEY));
+  const check = await deriveKey(passphrase, header.salt, header.iterations);
+  await openAtRest(check, raw.get(SEALED_KEY));
+  await flush();
+  const entries = [...memory.entries()];
+  const photos = [...photoMemory.values()];
+  for (const [key, value] of entries) raw.set(key, value);
+  await replaceRawPhotos(photos);
+  raw.remove(SEALED_KEY);
+  raw.remove(STAGING_KEY);
+  activeKey = null;
+  memory = new Map();
+  photoMemory.clear();
+  mode = 'plain';
+  emit();
+  return status();
+}
+
+export async function changePassphrase(current, next) {
+  if (mode !== 'unlocked') throw Error('Unlock the Vault first.');
+  const header = readAtRestHeader(raw.get(SEALED_KEY));
+  await openAtRest(await deriveKey(current, header.salt, header.iterations), raw.get(SEALED_KEY));
+  await flush();
+  const newSalt = randomBytes(SALT_BYTES);
+  const key = await deriveKey(next, newSalt, ITERATIONS);
+  const old = { activeKey, salt };
+  activeKey = key; salt = newSalt; iterations = ITERATIONS;
+  try {
+    await commitMemory();
+    const sealed = [];
+    for (const record of photoMemory.values()) sealed.push(await encryptPhotoRecord(record));
+    await replaceRawPhotos(sealed);
+  } catch (error) {
+    activeKey = old.activeKey; salt = old.salt;
+    throw error;
+  }
+  emit();
+  return status();
+}
+
+// Test hooks (no secrets are exposed).
+export const _debug = {
+  hasActiveKey: () => activeKey !== null,
+  memorySize: () => memory.size,
+  photoCount: () => photoMemory.size,
+  rawKeys: () => raw.keys(),
+  rawGet: key => raw.get(key),
+  reset: storage => {
+    if (installed && storage) {
+      const proto = Object.getPrototypeOf(storage);
+      for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) proto[name] = native[name];
+    }
+    installed = false; mode = 'plain'; lastWriteError = null; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+};
+export { AT_REST_FORMAT };
+
+// ---------- lock screen and settings UI (safe DOM APIs only) ----------
+const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+
+export const DISCLOSURES = [
+  'If you forget your passphrase it cannot be recovered. Your Vault stays only on this device and there is no server copy. Keep a Full Vault bundle or encrypted backup somewhere safe.',
+  'Encryption protects your saved data while the Vault is locked. It cannot protect an unlocked Vault from harmful scripts running on the same trusted site.',
+  'The app deletes its own stored copies, but the browser and device control low level storage, so erased data may remain in browser or device storage until it is overwritten.'
+];
+
+function lockScreen(onUnlocked) {
+  let screen = document.getElementById('vault-lock-screen');
+  if (mode !== 'locked') { screen?.remove(); return; }
+  if (screen) return;
+  screen = make('div', undefined, 'vault-lock-screen surface');
+  screen.id = 'vault-lock-screen';
+  screen.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(20,20,22,.96);padding:1rem;overflow:auto';
+  screen.setAttribute('role', 'dialog');
+  screen.setAttribute('aria-modal', 'true');
+  screen.setAttribute('aria-labelledby', 'vault-lock-title');
+  const form = make('form');
+  const title = make('h2', 'Your Vault is locked'); title.id = 'vault-lock-title';
+  const label = make('label', 'Passphrase'); label.htmlFor = 'vault-unlock-passphrase';
+  const input = make('input'); input.type = 'password'; input.id = 'vault-unlock-passphrase';
+  input.autocomplete = 'current-password'; input.required = true;
+  const button = make('button', 'Unlock', 'primary'); button.type = 'submit';
+  const message = make('p', '', 'vault-lock-message'); message.setAttribute('role', 'alert');
+  form.append(title, make('p', 'Enter your passphrase to open your collection on this device.'), label, input, button, message,
+    make('p', DISCLOSURES[0]));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    message.textContent = 'Unlocking…';
+    try {
+      await unlock(input.value);
+      input.value = '';
+      screen.remove();
+      onUnlocked?.();
+    } catch (error) { message.textContent = error.message; input.select(); }
+    finally { button.disabled = false; }
+  });
+  screen.append(form);
+  document.body.append(screen);
+  input.focus();
+}
+
+function settingsPanel() {
+  const settings = document.getElementById('clear-history')?.closest('.surface');
+  if (!settings || document.getElementById('vault-security')) return;
+  const box = make('div', undefined, 'vault-security'); box.id = 'vault-security';
+  const heading = make('h3', 'Vault lock and encryption');
+  const state = make('p'); state.id = 'vault-security-state'; state.setAttribute('role', 'status');
+  const field = (id, text) => {
+    const label = make('label', text); label.htmlFor = id;
+    const input = make('input'); input.type = 'password'; input.id = id; input.autocomplete = 'new-password';
+    return [label, input];
+  };
+  const [passLabel, pass] = field('vault-passphrase', 'Passphrase (at least 8 characters)');
+  const [confirmLabel, confirm] = field('vault-passphrase-confirm', 'Repeat passphrase');
+  const enable = make('button', 'Turn on passphrase protection', 'primary'); enable.type = 'button';
+  const disable = make('button', 'Turn off passphrase protection', 'secondary'); disable.type = 'button';
+  const lockNow = make('button', 'Lock Vault', 'secondary'); lockNow.type = 'button';
+  const autoLabel = make('label', 'Auto-lock after inactivity'); autoLabel.htmlFor = 'vault-autolock';
+  const auto = make('select'); auto.id = 'vault-autolock';
+  for (const [value, text] of [[1, '1 minute'], [5, '5 minutes'], [15, '15 minutes'], [30, '30 minutes'], [0, 'Never (lock only manually)']]) {
+    const option = make('option', text); option.value = String(value); auto.append(option);
+  }
+  const feedback = make('p'); feedback.setAttribute('role', 'status');
+  const notes = make('ul');
+  for (const text of DISCLOSURES) notes.append(make('li', text));
+  box.append(heading, state, passLabel, pass, confirmLabel, confirm, enable, lockNow, disable, autoLabel, auto, feedback, notes);
+  settings.append(box);
+
+  const refresh = () => {
+    const s = status();
+    state.textContent = s.mode === 'plain' ? 'Passphrase protection is off. Your Vault is stored without encryption on this device.'
+      : s.locked ? 'Your Vault is locked and encrypted.' : 'Passphrase protection is on. Your Vault is encrypted on this device.';
+    enable.hidden = s.mode !== 'plain';
+    confirmLabel.hidden = confirm.hidden = s.mode !== 'plain';
+    passLabel.hidden = pass.hidden = s.mode === 'locked';
+    disable.hidden = s.mode !== 'unlocked';
+    lockNow.hidden = s.mode !== 'unlocked';
+    auto.disabled = s.mode === 'plain';
+    auto.value = String(s.autoLockMinutes);
+    if (s.lastWriteError) feedback.textContent = 'A recent encrypted save failed: ' + s.lastWriteError;
+  };
+  subscribe(refresh);
+  refresh();
+
+  const run = async task => {
+    try { feedback.textContent = await task() ?? ''; }
+    catch (error) { feedback.textContent = error.message; }
+    finally { pass.value = ''; confirm.value = ''; refresh(); }
+  };
+  enable.addEventListener('click', () => run(async () => {
+    if (pass.value !== confirm.value) throw Error('The passphrases did not match. Nothing was changed.');
+    if (!window.confirm('Turn on passphrase protection? Your saved Vault data will be encrypted on this device and older unencrypted copies will be removed. If you forget the passphrase it cannot be recovered.')) return 'Cancelled. Nothing was changed.';
+    feedback.textContent = 'Encrypting your Vault…';
+    await enableEncryption(pass.value);
+    return 'Passphrase protection is on. Your Vault is encrypted and older unencrypted copies were removed.';
+  }));
+  disable.addEventListener('click', () => run(async () => {
+    if (!window.confirm('Turn off passphrase protection? Your Vault will be stored without encryption on this device.')) return 'Cancelled.';
+    await disableEncryption(pass.value);
+    return 'Passphrase protection is off.';
+  }));
+  lockNow.addEventListener('click', () => run(async () => {
+    await lock();
+    lockScreen(() => window.dispatchEvent(new CustomEvent('vault-unlocked')));
+    return '';
+  }));
+  auto.addEventListener('change', () => run(async () => { setAutoLockMinutes(Number(auto.value)); return 'Auto-lock setting saved.'; }));
+}
+
+let timer = null;
+function armAutoLock(onLocked) {
+  clearTimeout(timer);
+  if (mode !== 'unlocked') return;
+  const minutes = readSettings().autoLockMinutes;
+  if (!minutes) return;
+  timer = setTimeout(async () => { await lock(); onLocked(); }, minutes * 60000);
+}
+
+// Called by app.js before the app reads storage.
+export async function startVaultSecurity({ reload } = {}) {
+  install();
+  const showLock = () => lockScreen(() => {
+    window.dispatchEvent(new CustomEvent('vault-unlocked'));
+    reload?.();
+  });
+  if (typeof document !== 'undefined') {
+    const ready = () => { settingsPanel(); if (mode === 'locked') showLock(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+    const activity = () => armAutoLock(showLock);
+    for (const event of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(event, activity, { passive: true });
+    // Drop the key when the page is hidden, closed or frozen.
+    window.addEventListener('pagehide', () => {
+      if (mode !== 'unlocked') return;
+      mode = 'locking';
+      // Best effort: the last encrypted commit is queued; drop the key and decrypted copies from memory.
+      const key = activeKey;
+      flush().catch(() => {}).then(() => {
+        if (mode !== 'locking') return;
+        memory = new Map(); photoMemory.clear(); mode = 'locked';
+        if (activeKey === key) activeKey = null;
+      });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && mode === 'locked') showLock();
+    });
+    armAutoLock(showLock);
+  }
+  return status();
+}
+
+export const isLocked = () => mode === 'locked';

@@ -1,7 +1,9 @@
 import { backupText, collectionNotice, MAX_FILE, parseBackup, today, vaultCSV } from '../watch-search/collection-store.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
 
-import { backupPortfolio, restorePortfolio } from './portfolio.mjs';
+import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
+import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
+import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus } from './collection-store.js';
 
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
@@ -193,4 +195,233 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   });
 
   return { editing: () => busy || input.files.length > 0, busy: () => busy };
+}
+
+
+// ---------- Full Vault bundle (one file for moving to vault.mrtictoctalk.com) ----------
+export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
+const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
+const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
+
+const jsonOr = (raw, fallback) => { try { return raw == null ? fallback : JSON.parse(raw); } catch { return fallback; } };
+
+export async function buildBundle({ db, latestPhotos }) {
+  const current = db.load();
+  if (current.error) throw Error(current.error);
+  const { withPhotos } = await import('../assets/js/vault-photos.js');
+  const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
+  const records = backupText(current, today());
+  const data = JSON.stringify({ ...JSON.parse(records), ...backupPortfolio(current.watches) });
+  const collection = JSON.parse(withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll()));
+  const wishlist = jsonOr(localStorage.getItem(WISHLIST_KEY), []);
+  const bundle = {
+    format: BUNDLE_FORMAT, version: 1, exported_on: new Date().toISOString(),
+    collection,
+    wishlist: Array.isArray(wishlist) ? wishlist : [],
+    prefs: readLocal(PREFS, {}),
+    recovery_copy: localStorage.getItem(RECOVERY_KEY),
+    dismissed_ownership: localStorage.getItem(DISMISSED_KEY)
+  };
+  bundle.counts = countBundle(bundle);
+  return bundle;
+}
+
+// Counts used by the side-by-side migration verification report.
+export function countBundle(bundle) {
+  const c = bundle.collection ?? {};
+  const watches = Array.isArray(c.watches) ? c.watches : [];
+  const extras = c.vault_extras ?? {};
+  const wear = extras.wear ?? {};
+  const binders = c.binders ?? {};
+  const valued = watches.filter(w => w.purchase != null || w.estimate != null);
+  return {
+    watch_records: watches.length,
+    owner_photos: Object.keys(c.vault_photos?.photos ?? {}).length,
+    wishlist: Array.isArray(bundle.wishlist) ? bundle.wishlist.length : 0,
+    wrist_check_days: Object.keys(wear).length,
+    wrist_check_entries: Object.values(wear).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0),
+    serial_numbers: Object.keys(extras.serials ?? {}).length,
+    binders: Array.isArray(binders.binders) ? binders.binders.length : 0,
+    binder_assignments: Object.keys(binders.assign ?? {}).length,
+    valuations: valued.length,
+    valuation_total_cents: valued.reduce((sum, w) => sum + (w.estimate ?? 0), 0),
+    purchase_total_cents: valued.reduce((sum, w) => sum + (w.purchase ?? 0), 0),
+    service_records: watches.reduce((sum, w) => sum + (Array.isArray(w.vault?.services) ? w.vault.services.length : 0), 0),
+    value_history_points: Array.isArray(c.value_history) ? c.value_history.length : 0,
+    conflicts: Array.isArray(c.conflicts) ? c.conflicts.length : 0,
+    held_records: Array.isArray(c.held) ? c.held.length : 0,
+    preferences: Object.keys(bundle.prefs ?? {}).length,
+    recovery_copy: bundle.recovery_copy ? 1 : 0
+  };
+}
+
+export const COUNT_LABELS = {
+  watch_records: 'Watch records', owner_photos: 'Owner photos', wishlist: 'Wishlist entries',
+  wrist_check_days: 'Wrist Check days', wrist_check_entries: 'Wrist Check entries', serial_numbers: 'Serial numbers',
+  binders: 'Binders', binder_assignments: 'Binder assignments', valuations: 'Watches with a valuation or purchase price',
+  valuation_total_cents: 'Valuation total (cents)', purchase_total_cents: 'Purchase total (cents)',
+  service_records: 'Service records', value_history_points: 'Value history points', conflicts: 'Conflicting records',
+  held_records: 'Held unreadable records', preferences: 'Preferences', recovery_copy: 'Recovery copy'
+};
+
+export function compareCounts(original, restored) {
+  const rows = Object.keys(COUNT_LABELS).map(key => {
+    const a = Number(original?.[key] ?? 0), b = Number(restored?.[key] ?? 0);
+    return { key, label: COUNT_LABELS[key], original: a, restored: b, status: a === b ? 'PASS' : 'MISMATCH' };
+  });
+  return { rows, status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH' };
+}
+
+export function readBundle(raw) {
+  let data;
+  try { data = JSON.parse(raw); } catch { throw Error('This file is not a Full Vault bundle.'); }
+  if (!data || data.format !== BUNDLE_FORMAT) return null;
+  if (data.version !== 1 || !data.collection || typeof data.collection !== 'object') throw Error('This Full Vault bundle could not be read. Nothing was changed.');
+  return data;
+}
+
+export async function countStored({ db, latestPhotos }) {
+  return (await buildBundle({ db, latestPhotos })).counts;
+}
+
+// Restores a bundle by merging into this device. Saved details win on conflicts, matching the normal import.
+export async function importBundle(bundle, { db, latestPhotos, reloadWishlist }) {
+  const { jpegFromDataUrl, splitPhotos, thumbFromBlob } = await import('../assets/js/vault-photos.js');
+  const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
+  const apart = splitPhotos(JSON.stringify(bundle.collection));
+  const { main, extras, portfolio } = splitBackup(apart.rest);
+  const incoming = parseBackup(main);
+  const current = db.load();
+  const restored = await db.restore(incoming, current.error ? 'replace' : 'merge', current.revision);
+  const ids = new Set(db.load().watches.map(w => w.id));
+  if (apart.photos) {
+    const photoStore = await latestPhotos();
+    // Keep every owner photo in the bundle, including photos whose watch record is held or missing.
+    for (const [id, data] of Object.entries(apart.photos)) {
+      const full = jpegFromDataUrl(data);
+      if (!full) continue;
+      await photoStore.set(id, { full, ...await thumbFromBlob(full) });
+    }
+  }
+  if (extras) { const store = openExtras(); store.save(mergeExtras(store.load(), extras)); }
+  if (portfolio) restorePortfolio(portfolio, restored.watches);
+  if (Array.isArray(bundle.wishlist) && bundle.wishlist.length) {
+    await openWishlist().merge(bundle.wishlist);
+    reloadWishlist?.();
+  }
+  if (bundle.prefs && typeof bundle.prefs === 'object' && !Array.isArray(bundle.prefs)) {
+    localStorage.setItem(PREFS, JSON.stringify({ ...bundle.prefs, ...readLocal(PREFS, {}) }));
+  }
+  if (typeof bundle.recovery_copy === 'string' && localStorage.getItem(RECOVERY_KEY) === null) {
+    localStorage.setItem(RECOVERY_KEY, bundle.recovery_copy);
+  }
+  if (typeof bundle.dismissed_ownership === 'string' && localStorage.getItem(DISMISSED_KEY) === null) {
+    localStorage.setItem(DISMISSED_KEY, bundle.dismissed_ownership);
+  }
+  await flushEncrypted().catch(() => {});
+  return countStored({ db, latestPhotos });
+}
+
+const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+
+export function renderReport(host, report, heading = 'Migration verification report') {
+  host.replaceChildren();
+  host.hidden = false;
+  const verdict = make('p', report.status === 'PASS'
+    ? 'PASS: every count matches the original bundle. Only erase the old copy after you have checked this report.'
+    : 'MISMATCH: some counts differ. Do not erase the original data. Import the bundle again or check the file.',
+  'migration-verdict ' + report.status.toLowerCase());
+  verdict.setAttribute('role', 'status');
+  const table = make('table', undefined, 'migration-report');
+  const head = make('tr');
+  for (const label of ['Item', 'Original bundle', 'Restored here', 'Status']) {
+    const th = make('th', label); th.scope = 'col'; head.append(th);
+  }
+  const thead = make('thead'); thead.append(head); table.append(thead);
+  const body = make('tbody');
+  for (const row of report.rows) {
+    const tr = make('tr');
+    const th = make('th', row.label); th.scope = 'row';
+    tr.append(th, make('td', String(row.original)), make('td', String(row.restored)), make('td', row.status));
+    body.append(tr);
+  }
+  table.append(body);
+  host.append(make('h3', heading), verdict, table);
+}
+
+function askPassphrase(message, confirmIt = false) {
+  const first = window.prompt(message);
+  if (first === null) return null;
+  if (confirmIt && window.prompt('Type the same passphrase again') !== first) throw Error('The passphrases did not match. Nothing was changed.');
+  return first;
+}
+
+export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
+  const anchor = byId('backup-feedback');
+  if (!anchor || byId('bundle-tools')) return;
+  const section = make('div', undefined, 'bundle-tools');
+  section.id = 'bundle-tools';
+  section.append(make('h3', 'Move or back up everything in one file'),
+    make('p', 'The Full Vault bundle holds your watches, serial numbers, service records, valuations, value history, owner photos, Wrist Check, binders, Wishlist, preferences and recovery copy in one file. Use it to move to vault.mrtictoctalk.com.'));
+  const feedback = make('p', '', 'bundle-feedback'); feedback.setAttribute('role', 'status');
+  const report = make('div'); report.id = 'migration-report'; report.hidden = true;
+  const exportBundle = make('button', 'Export Full Vault Bundle', 'primary'); exportBundle.type = 'button';
+  const exportEncrypted = make('button', 'Export Encrypted Backup', 'secondary'); exportEncrypted.type = 'button';
+  const file = make('input'); file.type = 'file'; file.accept = '.json,application/json'; file.id = 'bundle-file';
+  const fileLabel = make('label', 'Import Full Vault Bundle or encrypted backup'); fileLabel.htmlFor = 'bundle-file';
+  const importButton = make('button', 'Import Full Vault Bundle', 'secondary'); importButton.type = 'button';
+  const actions = make('div', undefined, 'actions'); actions.append(exportBundle, exportEncrypted);
+  section.append(actions, fileLabel, file, importButton, feedback, report);
+  anchor.after(section);
+
+  const guard = async task => {
+    if (vaultStatus().locked) { feedback.textContent = 'Unlock your Vault first.'; return; }
+    [exportBundle, exportEncrypted, importButton].forEach(b => { b.disabled = true; });
+    try { feedback.textContent = await task() ?? ''; }
+    catch (error) { feedback.textContent = error.message; }
+    finally { [exportBundle, exportEncrypted, importButton].forEach(b => { b.disabled = false; }); }
+  };
+
+  exportBundle.addEventListener('click', () => guard(async () => {
+    const bundle = await buildBundle({ db, latestPhotos });
+    download(JSON.stringify(bundle, null, 2) + '\n', 'MrTicTocTalk-Full-Vault-Bundle.json', 'application/json');
+    return 'Your Full Vault bundle is ready to download. Keep it private.';
+  }));
+
+  exportEncrypted.addEventListener('click', () => guard(async () => {
+    const passphrase = askPassphrase('Choose a passphrase for this encrypted backup (at least 8 characters). If you lose it, the backup cannot be opened.', true);
+    if (passphrase === null) return 'Encrypted export cancelled.';
+    const bundle = await buildBundle({ db, latestPhotos });
+    download(await encryptBackup(JSON.stringify(bundle), passphrase), 'MrTicTocTalk-Full-Vault-Encrypted.json', 'application/json');
+    return 'Your encrypted backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.';
+  }));
+
+  importButton.addEventListener('click', () => guard(async () => {
+    const chosen = file.files[0];
+    if (!chosen) throw Error('Choose a Full Vault bundle or encrypted backup first.');
+    if (chosen.size > maxBackupBytes) throw Error('Choose a file of 96 MB or less.');
+    let raw = await chosen.text();
+    if (isEncryptedBackup(raw)) {
+      const passphrase = askPassphrase('Enter the passphrase for this encrypted backup');
+      if (passphrase === null) return 'Import cancelled.';
+      raw = await decryptBackup(raw, passphrase);
+    }
+    const bundle = readBundle(raw);
+    if (!bundle) throw Error('Choose a Full Vault bundle. Use Import backup above for older backup files.');
+    if (!window.confirm('Import this Full Vault bundle? Saved details are kept when records match.')) return 'Import cancelled.';
+    const original = bundle.counts ?? countBundle(bundle);
+    const restored = await importBundle(bundle, { db, latestPhotos, reloadWishlist });
+    reload?.();
+    const result = compareCounts(original, restored);
+    renderReport(report, result);
+    file.value = '';
+    return result.status === 'PASS'
+      ? 'Bundle imported. All counts match.'
+      : 'Bundle imported, but some counts do not match. Keep your original data and review the report.';
+  }));
 }

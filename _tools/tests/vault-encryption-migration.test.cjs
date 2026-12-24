@@ -1,0 +1,263 @@
+'use strict';
+// Security and failure scenario tests for Vault at-rest encryption, encrypted backups,
+// and the unified Full Vault bundle with its side-by-side migration verification report.
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const root = path.join(__dirname, '../..');
+const load = file => import(pathToFileURL(path.join(root, file)).href);
+
+class MemoryStorage {
+  constructor() { this.m = new Map(); this.failOn = null; }
+  get length() { return this.m.size; }
+  key(i) { return [...this.m.keys()][i] ?? null; }
+  getItem(k) { return this.m.has(String(k)) ? this.m.get(String(k)) : null; }
+  setItem(k, v) {
+    if (this.failOn && this.failOn(String(k))) throw new Error('QuotaExceededError');
+    this.m.set(String(k), String(v));
+  }
+  removeItem(k) { this.m.delete(String(k)); }
+  clear() { this.m.clear(); }
+  dump() { return JSON.stringify([...this.m.entries()]); }
+}
+
+const PASS = 'correct horse battery';
+const COLLECTION = 'mrtictoctalk:collection:v1';
+
+async function freshStore() {
+  const storage = new MemoryStorage();
+  globalThis.localStorage = storage;
+  const store = await load('app/collection-store.js');
+  store._debug.reset(storage);
+  store.install(storage);
+  return {storage, store};
+}
+
+function seedPrivate(storage) {
+  storage.m.set(COLLECTION, JSON.stringify({format: 'mrtictoctalk.collection', version: 1, revision: 'r1', watches: [], conflicts: [], held: []}));
+  storage.m.set('mrtictoctalk:my-collection', 'LEGACY-FIND-SECRET');
+  storage.m.set('mrtictoctalk:/collector-vault/:v2', 'LEGACY-VAULT-SECRET');
+  storage.m.set('mrtictoctalk:/collector-vault/:v1:old', 'LEGACY-V1-SECRET');
+  storage.m.set('mrtictoctalk:collection:v1:legacy-backup', '2026-12-01');
+  storage.m.set('mrtictoctalk:app-before-replace:v1', 'RECOVERY-SECRET');
+  storage.m.set('mrtictoctalk:app-wishlist:v1', 'WISHLIST-SECRET');
+  storage.m.set('mrtictoctalk:vault-extras:v1', 'EXTRAS-SECRET');
+  storage.m.set('mrtictoctalk:app-binders:v1', 'BINDERS-SECRET');
+  storage.m.set('mrtictoctalk:vault-analytics-optout', '1');
+}
+
+test('AES-256-GCM with PBKDF2-SHA256 round trip, 250,000+ iterations, fresh salt and IV per export', async () => {
+  const crypto = await load('app/crypto.mjs');
+  assert.ok(crypto.ITERATIONS >= 250000);
+  const text = JSON.stringify({format: 'mrtictoctalk-vault-bundle-v1', secret: 'SERIAL-XYZ'});
+  const a = JSON.parse(await crypto.encryptBackup(text, PASS));
+  const b = JSON.parse(await crypto.encryptBackup(text, PASS));
+  assert.equal(a.format, 'mrtictoctalk-vault-encrypted-v1');
+  assert.equal(a.cipher, 'AES-256-GCM');
+  assert.equal(a.kdf, 'PBKDF2-SHA256');
+  assert.equal(Buffer.from(a.salt, 'base64').length, 16);
+  assert.equal(Buffer.from(a.iv, 'base64').length, 12);
+  assert.notEqual(a.salt, b.salt, 'fresh salt per encryption');
+  assert.notEqual(a.iv, b.iv, 'fresh IV per encryption');
+  assert.ok(!JSON.stringify(a).includes('SERIAL-XYZ'));
+  assert.equal(await crypto.decryptBackup(JSON.stringify(a), PASS), text);
+  await assert.rejects(crypto.encryptBackup(text, 'short'), /at least 8/);
+});
+
+test('wrong passphrase and tampered ciphertext or auth tag are rejected cleanly', async () => {
+  const crypto = await load('app/crypto.mjs');
+  const raw = await crypto.encryptBackup('{"ok":true}', PASS);
+  await assert.rejects(crypto.decryptBackup(raw, 'wrong passphrase'), /Wrong passphrase/);
+  const box = JSON.parse(raw);
+  const bytes = Buffer.from(box.data, 'base64');
+  bytes[0] ^= 1;
+  await assert.rejects(crypto.decryptBackup(JSON.stringify({...box, data: bytes.toString('base64')}), PASS), /Wrong passphrase/);
+  const tag = Buffer.from(box.data, 'base64');
+  tag[tag.length - 1] ^= 1;
+  await assert.rejects(crypto.decryptBackup(JSON.stringify({...box, data: tag.toString('base64')}), PASS), /Wrong passphrase/);
+  const iv = Buffer.from(box.iv, 'base64');
+  iv[0] ^= 1;
+  await assert.rejects(crypto.decryptBackup(JSON.stringify({...box, iv: iv.toString('base64')}), PASS), /Wrong passphrase/);
+});
+
+test('enabling encryption scrubs plaintext, legacy and recovery copies, preserves analytics opt-out, never stores the passphrase', async () => {
+  const {storage, store} = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const keys = [...storage.m.keys()].sort();
+  assert.deepEqual(keys, ['mrtictoctalk:vault-analytics-optout', store.SEALED_KEY].sort());
+  const dump = storage.dump();
+  for (const secret of ['LEGACY-FIND-SECRET', 'LEGACY-VAULT-SECRET', 'LEGACY-V1-SECRET', 'RECOVERY-SECRET', 'WISHLIST-SECRET', 'EXTRAS-SECRET', 'BINDERS-SECRET', PASS]) {
+    assert.ok(!dump.includes(secret), secret + ' must not remain in plaintext');
+  }
+  assert.equal(storage.getItem('mrtictoctalk:vault-analytics-optout'), '1');
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET', 'decrypted transparently while unlocked');
+  assert.equal(store.status().mode, 'unlocked');
+});
+
+test('every encrypted write uses a new IV and keeps data readable', async () => {
+  const {storage, store} = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const ivs = new Set([JSON.parse(storage.m.get(store.SEALED_KEY)).iv]);
+  for (let i = 0; i < 4; i++) {
+    storage.setItem('mrtictoctalk:app-wishlist:v1', 'W' + i);
+    await store.flush();
+    ivs.add(JSON.parse(storage.m.get(store.SEALED_KEY)).iv);
+  }
+  assert.equal(ivs.size, 5);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'W3');
+});
+
+test('failed or interrupted encrypted write leaves the previous committed data intact', async () => {
+  const {storage, store} = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.flush();
+  const committed = storage.m.get(store.SEALED_KEY);
+  storage.failOn = key => key === store.SEALED_KEY;
+  storage.setItem('mrtictoctalk:app-wishlist:v1', 'NEVER-COMMITTED');
+  await assert.rejects(store.flush());
+  storage.failOn = null;
+  assert.equal(storage.m.get(store.SEALED_KEY), committed, 'committed envelope unchanged');
+  // Simulate a crash after staging but before commit: staging is discarded on next start, committed copy wins.
+  storage.m.set(store.STAGING_KEY, 'interrupted');
+  store._debug.reset(storage);
+  store.install(storage);
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(storage.m.has(store.STAGING_KEY), false);
+  await store.unlock(PASS);
+  assert.equal(storage.getItem('mrtictoctalk:app-wishlist:v1'), 'WISHLIST-SECRET');
+});
+
+test('enabling encryption that cannot write leaves plaintext data unchanged', async () => {
+  const {storage, store} = await freshStore();
+  seedPrivate(storage);
+  const before = storage.dump();
+  storage.failOn = key => key === store.STAGING_KEY;
+  await assert.rejects(store.enableEncryption(PASS), /unchanged/);
+  storage.failOn = null;
+  assert.equal(storage.dump(), before);
+  assert.equal(store.status().mode, 'plain');
+});
+
+test('lock drops the key and decrypted records from memory; wrong passphrase does not corrupt data', async () => {
+  const {storage, store} = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await store.lock();
+  assert.equal(store._debug.hasActiveKey(), false);
+  assert.equal(store._debug.memorySize(), 0);
+  assert.equal(store.isLocked(), true);
+  assert.throws(() => storage.getItem(COLLECTION), /locked/);
+  assert.throws(() => storage.setItem(COLLECTION, 'x'), /locked/);
+  const committed = storage.m.get(store.SEALED_KEY);
+  await assert.rejects(store.unlock('not the passphrase'), /Wrong passphrase/);
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(storage.m.get(store.SEALED_KEY), committed);
+  await store.unlock(PASS);
+  assert.equal(storage.getItem('mrtictoctalk:/collector-vault/:v1:old'), 'LEGACY-V1-SECRET');
+  assert.equal(store._debug.hasActiveKey(), true);
+});
+
+test('turning protection off restores plaintext only after the correct passphrase', async () => {
+  const {storage, store} = await freshStore();
+  seedPrivate(storage);
+  await store.enableEncryption(PASS);
+  await assert.rejects(store.disableEncryption('wrong passphrase!'));
+  assert.equal(store.status().mode, 'unlocked');
+  await store.disableEncryption(PASS);
+  assert.equal(store.status().mode, 'plain');
+  assert.equal(storage.getItem('mrtictoctalk:app-before-replace:v1'), 'RECOVERY-SECRET');
+  assert.equal(storage.m.has(store.SEALED_KEY), false);
+});
+
+// ---------- unified bundle ----------
+async function bundleFixture() {
+  const storage = new MemoryStorage();
+  globalThis.localStorage = storage;
+  const shared = await load('watch-search/collection-store.js');
+  const backup = await load('app/backup.js');
+  const db = shared.openCollection(storage);
+  let state = await db.add({brand: 'Rolex', model: 'Sea-Dweller', reference: '126600'}, db.load().revision);
+  const id = state.watches[0].id;
+  state = await db.update(shared.vaultEdit({valuation: 1400000, services: [{date: '2025-03-01', cost: 85000, description: 'Full service', nextDate: ''}]}, state.watches[0]), state.revision);
+  storage.m.set('mrtictoctalk:app-wishlist:v1', JSON.stringify([{id: 'wish1', brand: 'Omega', model: 'Speedmaster', reference: '', target: 500000}]));
+  storage.m.set('mrtictoctalk:vault-extras:v1', JSON.stringify({format: 'mrtictoctalk.vault-extras', version: 1, wear: {'2026-12-01': [id]}, serials: {[id]: 'SN12345'}}));
+  storage.m.set('mrtictoctalk:app-binders:v1', JSON.stringify({binders: [{id: 'b1', name: 'Divers', created: '2026-12-01'}], assign: {[id]: 'b1'}}));
+  storage.m.set('mrtictoctalk:app-prefs:v1', JSON.stringify({layout: 'list'}));
+  const photos = {'x': {}};
+  const latestPhotos = async () => ({
+    exportAll: async () => photos.out ?? {},
+    set: async (pid) => { photos.out = {...(photos.out ?? {}), [pid]: 'data'}; },
+  });
+  return {storage, db, backup, latestPhotos, id};
+}
+
+test('Full Vault bundle captures watches, serials, services, valuations, binders, Wishlist, Wrist Check, prefs in one file', async () => {
+  const {db, backup, latestPhotos} = await bundleFixture();
+  const bundle = await backup.buildBundle({db, latestPhotos});
+  assert.equal(bundle.format, 'mrtictoctalk-vault-bundle-v1');
+  assert.equal(bundle.counts.watch_records, 1);
+  assert.equal(bundle.counts.wishlist, 1);
+  assert.equal(bundle.counts.serial_numbers, 1);
+  assert.equal(bundle.counts.wrist_check_days, 1);
+  assert.equal(bundle.counts.binders, 1);
+  assert.equal(bundle.counts.binder_assignments, 1);
+  assert.equal(bundle.counts.service_records, 1);
+  assert.equal(bundle.counts.valuations, 1);
+  assert.equal(bundle.counts.preferences, 1);
+  assert.equal(backup.readBundle(JSON.stringify(bundle)).format, backup.BUNDLE_FORMAT);
+  assert.equal(backup.readBundle('{"format":"mrtictoctalk.collection"}'), null);
+});
+
+test('bundle import on a fresh device restores everything and the side-by-side report says PASS', async () => {
+  const source = await bundleFixture();
+  const bundle = JSON.parse(JSON.stringify(await source.backup.buildBundle({db: source.db, latestPhotos: source.latestPhotos})));
+  const target = await bundleFixture.call();
+  // wipe target to simulate the new vault.mrtictoctalk.com origin
+  target.storage.m.clear();
+  const restored = await target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos});
+  const report = target.backup.compareCounts(bundle.counts, restored);
+  assert.equal(report.status, 'PASS', JSON.stringify(report.rows.filter(r => r.status !== 'PASS')));
+  assert.equal(target.storage.getItem('mrtictoctalk:app-prefs:v1'), JSON.stringify({layout: 'list'}));
+});
+
+test('verification report detects mismatches', async () => {
+  const {backup} = await load('app/backup.js').then(m => ({backup: m}));
+  const original = {watch_records: 3, wishlist: 2, owner_photos: 1};
+  assert.equal(backup.compareCounts(original, {...original}).status, 'PASS');
+  const report = backup.compareCounts(original, {...original, wishlist: 0});
+  assert.equal(report.status, 'MISMATCH');
+  assert.equal(report.rows.find(r => r.key === 'wishlist').status, 'MISMATCH');
+  assert.equal(report.rows.find(r => r.key === 'watch_records').status, 'PASS');
+});
+
+test('encrypted bundle export and import round trip', async () => {
+  const crypto = await load('app/crypto.mjs');
+  const source = await bundleFixture();
+  const bundle = await source.backup.buildBundle({db: source.db, latestPhotos: source.latestPhotos});
+  const encrypted = await crypto.encryptBackup(JSON.stringify(bundle), PASS);
+  assert.ok(crypto.isEncryptedBackup(encrypted));
+  assert.ok(!encrypted.includes('SN12345'));
+  const opened = source.backup.readBundle(await crypto.decryptBackup(encrypted, PASS));
+  assert.deepEqual(opened.counts, bundle.counts);
+});
+
+test('new app code uses safe DOM APIs only', () => {
+  for (const file of ['app/crypto.mjs', 'app/collection-store.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
+  }
+  const backup = fs.readFileSync(path.join(root, 'app/backup.js'), 'utf8');
+  assert.doesNotMatch(backup, /innerHTML|outerHTML|insertAdjacentHTML/);
+});
+
+test('passphrase is never written to storage APIs by the encryption modules', () => {
+  const source = fs.readFileSync(path.join(root, 'app/collection-store.js'), 'utf8') + fs.readFileSync(path.join(root, 'app/crypto.mjs'), 'utf8');
+  assert.doesNotMatch(source, /sessionStorage\.setItem\([^)]*pass/i);
+  assert.doesNotMatch(source, /setItem\([^)]*passphrase/i);
+});
