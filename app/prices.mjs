@@ -19,11 +19,16 @@ export function priceIndex(records, rows) {
     list.push(row);
   }
   const cache = new WeakMap();
+  // Compact search-index records can be hydrated in place later (hydrateRecords / hydrateBrands mutate the same
+  // object and drop its compact flag), so a cached result is reused only while the record is still in the same
+  // hydration state. Records that never change state keep the fast cached path.
   function summarize(record) {
     if (!record) return null;
-    if (cache.has(record)) return cache.get(record);
+    const compact = record.compact === true;
+    const cached = cache.get(record);
+    if (cached && cached.compact === compact) return cached.entry;
     const list = rowsById.get(record.id);
-    if (!list) { cache.set(record, null); return null; }
+    if (!list) { cache.set(record, { compact, entry: null }); return null; }
     let entry = null;
     for (const row of list) {
       if (!matchesVariant(record, row)) continue;
@@ -34,7 +39,7 @@ export function priceIndex(records, rows) {
         cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
       };
     }
-    cache.set(record, entry);
+    cache.set(record, { compact, entry });
     return entry;
   }
   return {
