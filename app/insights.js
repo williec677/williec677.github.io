@@ -5,6 +5,16 @@
 
 import { formatValue } from './values.mjs';
 import { exactRecord } from '../watch-search/photos.js';
+function fastExactRecord(watch, catalogue) {
+  if (!catalogue?.records || !watch?.catalogue_id) return exactRecord(watch, catalogue);
+  const records = catalogue.records;
+  if (!records.__byId) {
+    Object.defineProperty(records, '__byId', { value: new Map(records.map(record => [record.id, record])), configurable: true });
+  }
+  const record = records.__byId.get(watch.catalogue_id);
+  return exactRecord(watch, { records: record ? [record] : [] });
+}
+
 
 const text = value => String(value ?? '').trim();
 const caption = value => text(value).replace(/\s+[-\u2013\u2014]+\s+/g, ' · ');
@@ -13,7 +23,7 @@ const caption = value => text(value).replace(/\s+[-\u2013\u2014]+\s+/g, ' · ');
 // that has an official MSRP row. Anything else stays unpriced.
 export function officialMsrp(watch, { catalogue, prices } = {}) {
   if (!catalogue?.records || !prices || !watch) return null;
-  const record = exactRecord(watch, catalogue);
+  const record = fastExactRecord(watch, catalogue);
   if (!record) return null;
   const summary = prices.forWatch(watch);
   if (!summary || !Array.isArray(summary.groups)) return null;
@@ -30,7 +40,7 @@ export function numericCaseSize(value) {
 }
 
 function caseSizeOf(watch, catalogue) {
-  const record = catalogue?.records && watch.matched_by !== 'none' ? exactRecord(watch, catalogue) : null;
+  const record = catalogue?.records && watch.matched_by !== 'none' ? fastExactRecord(watch, catalogue) : null;
   for (const value of [record?.case_size_mm, watch.case_size_mm, watch.specs?.size]) {
     const size = numericCaseSize(value);
     if (size != null) return size;
