@@ -310,3 +310,19 @@ test('decodes the catalogue compact search index schema (id_rule) to the exact c
     assert.equal(calls.length, before + 1);
   } finally { globalThis.fetch = original; }
 });
+
+test('large collections do not eager-fetch owned brand shards, and collection filters reuse cards', () => {
+  const app = read('app/app.js');
+  assert.doesNotMatch(app, /load only the brands the owner has/);
+  assert.doesNotMatch(app, /hydrateRecords\(targets\)/);
+  assert.match(app, /function syncCollectionCards/);
+  assert.match(app, /collectionCards/);
+  assert.match(app, /if \(immediate \|\| catalogue\) runSearch\(\)/);
+});
+
+test('service worker v36 precaches the compact search index and not legacy brand shards', async () => {
+  const source = read('app/sw.js');
+  assert.match(source, /const VERSION = 36;/);
+  assert.match(source, /search-index\.json/);
+  assert.doesNotMatch(source, /files\.map\(file => '\/watch-search\/data\/' \+ file\)/);
+});

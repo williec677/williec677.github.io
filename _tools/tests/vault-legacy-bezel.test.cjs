@@ -88,7 +88,7 @@ test('a bezel-less saved watch never guesses when several bezel variants share i
 
 test('Vault service worker is version 34, precaches no shard gate and drops older shell and photo caches', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 35;/);
+  assert.match(source, /const VERSION = 36;/);
   assert.doesNotMatch(source, /photo-shards/);
   assert.doesNotMatch(read('app/app.js'), /photo-shards|installPhotoShardGate|savedBrands/);
   assert.equal(fs.existsSync(path.join(root, 'app/photo-shards.mjs')), false);

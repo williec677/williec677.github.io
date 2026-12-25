@@ -1,5 +1,15 @@
 import { make } from '../watch-search/collection-actions.js';
 import { exactRecord } from '../watch-search/photos.js';
+function fastExactRecord(watch, catalogue) {
+  if (!catalogue?.records || !watch?.catalogue_id) return exactRecord(watch, catalogue);
+  const records = catalogue.records;
+  if (!records.__byId) {
+    Object.defineProperty(records, '__byId', { value: new Map(records.map(record => [record.id, record])), configurable: true });
+  }
+  const record = records.__byId.get(watch.catalogue_id);
+  return exactRecord(watch, { records: record ? [record] : [] });
+}
+
 
 // Keep catalogue identity and stored values intact. Only format display text.
 export const caption = value => String(value ?? '').replace(/\s+[-–—]+\s+/g, ' · ');
@@ -54,16 +64,21 @@ export function setupFilters(root, reset, records, change) {
   };
 }
 
+const completionCache = new WeakMap();
 export function completion(catalogue, watches) {
+  const cached = completionCache.get(catalogue);
+  if (cached && cached.watches === watches) return cached.value;
   const ids = new Set();
   const brands = new Map();
   for (const watch of watches) {
-    const record = exactRecord(watch, catalogue);
+    const record = fastExactRecord(watch, catalogue);
     if (!record || ids.has(record.id)) continue;
     ids.add(record.id);
     brands.set(record.maker, (brands.get(record.maker) || 0) + 1);
   }
-  return { ids, brands };
+  const value = { ids, brands };
+  completionCache.set(catalogue, { watches, value });
+  return value;
 }
 
 export function meter(label, owned, total) {

@@ -268,10 +268,24 @@ export function createFastLookup(records, aliases = []) {
     }
     return hits;
   }
-  const vocabularyHas = word => {
+  let vocabularyTerms = null, vocabularyPrefixes = null;
+  function prepareVocabulary() {
     buildWords();
-    if (digit.test(word)) return texts.some(text => text.includes(' ' + word + ' '));
-    return texts.some(text => text.includes(' ' + word));
+    if (vocabularyTerms) return;
+    vocabularyTerms = new Set();
+    vocabularyPrefixes = new Set();
+    for (let i = 0; i < n; i++) {
+      for (const term of terms[i]) {
+        if (vocabularyTerms.has(term)) continue;
+        vocabularyTerms.add(term);
+        if (digit.test(term)) continue;
+        for (let length = 1; length <= term.length; length++) vocabularyPrefixes.add(term.slice(0, length));
+      }
+    }
+  }
+  const vocabularyHas = word => {
+    prepareVocabulary();
+    return digit.test(word) ? vocabularyTerms.has(word) : vocabularyPrefixes.has(word);
   };
 
   let vocabulary;
@@ -355,9 +369,9 @@ export function createFastLookup(records, aliases = []) {
   });
 
   function correct(word) {
-    buildCorrections();
     const length = Array.from(word).length;
     if (length < 4 || digit.test(word)) return;
+    buildCorrections();
     let best = length >= 9 ? 2 : 1;
     let match;
     for (const candidate of corrections.keys()) {
@@ -486,7 +500,7 @@ export function createFastLookup(records, aliases = []) {
       addKey(punctuatedRefs, normalize(full.product_code), i);
     }
   }
-  return { query, brands, addProductCodes, buildWords, buildWordsChunked };
+  return { query, brands, addProductCodes, buildWords, buildWordsChunked, prepareVocabulary };
 }
 
 async function fetchJson(url, fetcher, timeout = 15000) {

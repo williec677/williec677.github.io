@@ -70,7 +70,7 @@ function worker() {
   return { handlers, cached, removed, opened, lifecycle, origin, index, old, version, prefix };
 }
 
-test('Vault worker preloads the shell and all indexed shards, then deletes only old app caches', async () => {
+test('Vault worker preloads the shell and compact search index, not legacy brand shards, then deletes only old app caches', async () => {
   const { handlers, cached, removed, opened, lifecycle, index, old, version, prefix } = worker();
   const run = name => new Promise((resolve, reject) => handlers.get(name)({ waitUntil: task => task.then(resolve, reject) }));
   await run('install');
@@ -80,7 +80,8 @@ test('Vault worker preloads the shell and all indexed shards, then deletes only 
     '/watch-search/data/index.json',
     '/watch-search/data/search-index.json',
     '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json',
-    '/watch-search/collection-store.js', '/assets/js/vault-photos.js', ...shards]) assert.ok(cached.includes(url), url);
+    '/watch-search/collection-store.js', '/assets/js/vault-photos.js']) assert.ok(cached.includes(url), url);
+  for (const url of shards) assert.equal(cached.includes(url), false, 'legacy brand shard precached: ' + url);
   for (const url of cached.filter(url => url !== '/app/')) assert.ok(fs.existsSync(path.join(root, url.slice(1))), url);
   assert.equal(cached.length, new Set(cached).size);
   assert.deepEqual(opened, [prefix + 'shell-' + version]);
@@ -284,7 +285,7 @@ test('Built Vault has one public canonical, matching structured data and one sit
 
 test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 35;/);
+  assert.match(source, /const VERSION = 36;/);
   const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
   const cache = new Map();
   const handlers = new Map();

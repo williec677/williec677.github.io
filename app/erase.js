@@ -299,6 +299,7 @@ export function setupErase({ status } = {}) {
       return;
     }
     try { sessionStorage.setItem(ERASED_FLAG, '1'); } catch { /* The reload still shows an empty Vault. */ }
+    window.dispatchEvent(new Event('vault-erased'));
     location.replace(location.pathname);
   });
 

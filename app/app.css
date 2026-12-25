@@ -710,3 +710,5 @@ details.surface[open] summary { margin-bottom: 12px; }
 .catalogue-retry { margin: 4px 0 12px; }
 .price-warning { color: var(--gold, #c9a24d); font-weight: 600; }
 .valuation-explanation { margin-top: 6px; }
+
+#watches > li { content-visibility: auto; contain-intrinsic-size: auto 220px; }

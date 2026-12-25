@@ -582,7 +582,7 @@ test('private Vault views load every declared photo shard uniformly, while publi
     assert.deepEqual(shardCalls(calls), [expectedShards('public')[2]]);
     calls = []; scenario++;
     const app = read('app/app.js');
-    const options = app.match(/pick\.append\(photoOf\(record, (\{[^}]+\})/)[1];
+    const options = app.match(/photoOf\(record, (\{ owner: false, privateView: false \})/)[1];
     const addPhoto = new Function('watchPhoto', 'photoData', 'catalogue',
       app.slice(app.indexOf('function photoOf('), app.indexOf('function shoppingLink(')) +
       'return watch => photoOf(watch, ' + options + ');')(watchPhoto, manifest('public'));

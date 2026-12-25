@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 35;
+const VERSION = 36;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -43,7 +43,8 @@ async function precache() {
   const files = brands.flatMap(brand => brand.files);
   if (!files.length || files.some(file => !brandFile.test(file))) throw Error('Invalid catalogue files');
   const cache = await caches.open(SHELL);
-  await cache.addAll([...STATIC, ...new Set(files.map(file => '/watch-search/data/' + file))].map(publicRequest));
+  // Precache the app shell and the compact search index. Legacy brand shards stay on demand.
+  await cache.addAll(STATIC.map(publicRequest));
   await cache.put(CATALOGUE, index);
 }
 
@@ -138,7 +139,17 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate' && !home || url.search && !home) return;
   if (home || STATIC.includes(path) || path === CATALOGUE ||
       path.startsWith('/watch-search/data/') && brandFile.test(path.slice('/watch-search/data/'.length))) {
-    event.respondWith(caches.open(SHELL).then(async cache => (await cache.match(home ? '/app/' : path)) ?? fetch(request)));
+    event.respondWith(caches.open(SHELL).then(async cache => {
+      const cached = await cache.match(home ? '/app/' : path);
+      if (cached) return cached;
+      const response = await fetch(request);
+      // Cache a brand shard only after the app asks for that one file.
+      if (response.ok && !home && path.startsWith('/watch-search/data/') &&
+          brandFile.test(path.slice('/watch-search/data/'.length))) {
+        cache.put(path, response.clone()).catch(() => {});
+      }
+      return response;
+    }));
   } else if (path.startsWith('/watch-search/data/photos/') && photoShardFile.test(path.slice('/watch-search/data/photos/'.length))) {
     event.respondWith(cachedPhotoShard(path));
   } else if (photoPath.test(path) || mediaPhotoPath.test(path)) {
