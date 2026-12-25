@@ -766,6 +766,10 @@ export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (
   let decoded;
   try { decoded = decodeSearchIndex(payload.data, index); } catch { return null; }
   const { records, shardOf } = decoded;
+  // Compact search-index brands only carry a name and slug. Brand progress meters need each brand's count.
+  const brandCounts = new Map();
+  for (const record of records) brandCounts.set(record.maker, (brandCounts.get(record.maker) || 0) + 1);
+  for (const brand of index.brands) brand.count = brandCounts.get(brand.name) || 0;
   const lookup = createFastLookup(records, resolvedNicknames ?? []);
   const byId = decoded.byId ?? new Map(records.map(record => [record.id, record]));
   Object.defineProperty(records, '__byId', { value: byId, configurable: true });

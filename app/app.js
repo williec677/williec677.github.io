@@ -1253,6 +1253,22 @@ async function loadSearchData() {
   return module.loadSearchCatalogue({ preloaded });
 }
 
+// Redraws the search results currently on screen so verified prices and catalogue photos appear once
+// observations.json and the photo data have loaded. Rows are matched by record id, so a newer query is untouched.
+function refreshVisibleResultPrices() {
+  const list = byId('results');
+  if (!catalogue || !list.childElementCount || !results.length) return;
+  const ids = [...list.children].map(row => row.dataset.record);
+  const page = ids.map(id => results.find(record => record.id === id) ?? catalogue.byId?.get(id)).filter(Boolean);
+  if (page.length !== ids.length) return;
+  const olds = [...list.children];
+  const fresh = renderResultRows(page, true);
+  olds[0].before(...fresh);
+  olds.forEach(row => row.remove());
+  updateBadges();
+  refreshAddButtons();
+}
+
 function preloadCatalogueExtras() {
   catalogueExtrasRequest ??= Promise.all([
     loadCatalogueTools().then(() => loadPhotos().catch(() => undefined)),
@@ -1285,9 +1301,29 @@ function preloadCatalogueExtras() {
           search({ immediate: true });
         });
       }
-      refreshBrowse();
-      updateBadges();
-      scheduleResultPhotos();
+      const redrawAfterExtras = () => {
+        if (!catalogue) return;
+        // Prices and catalogue photos arrive after preloadCatalogue() resolves, so redraw the saved collection,
+        // the Wishlist and any visible search results now. A locked or erased Vault never renders private data.
+        if (!privateDataHidden()) {
+          render();
+          wishlist.reload();
+          refreshVisibleResultPrices();
+        }
+        refreshBrowse();
+        updateBadges();
+        scheduleResultPhotos();
+      };
+      // Compact records cannot match a verified price until their brand shard is hydrated.
+      // Load only the shards for saved collection and Wishlist watches, then redraw.
+      const savedIds = [
+        ...state.watches.map(watch => watch.catalogue_id),
+        ...savedWishlistSafe().map(watch => watch.catalogue_id)
+      ].filter(Boolean);
+      const pending = savedIds.map(id => catalogue.byId?.get(id)).filter(record => record?.compact);
+      if (pending.length && catalogue.hydrateRecords) {
+        catalogue.hydrateRecords(pending).then(redrawAfterExtras, redrawAfterExtras);
+      } else redrawAfterExtras();
     }
   }).catch(error => { catalogueExtrasRequest = undefined; throw error; });
   return catalogueExtrasRequest;
