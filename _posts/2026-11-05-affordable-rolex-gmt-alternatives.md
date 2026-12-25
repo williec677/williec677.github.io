@@ -12,6 +12,10 @@ ig_caption: "The GMT Master II look for a fraction of the price. Seiko, Citizen,
 image: "/assets/img/watches/seiko-ssk001.webp"
 image_alt: "A Seiko 5 Sports SSK001 GMT with a green bezel and a black dial"
 image_credit: "Seiko"
+related_urls:
+  - /rolex-gmt-master-ii-16710-buyers-guide/
+  - /rolex-2027-us-steel-price-increase-rumor-daytona-news/
+  - /tissot-prx-powermatic-80-buyers-guide/
 ---
 Let's get one thing straight. I own a 1989 Rolex GMT Master II Coke, and it is the watch I grab when I get on a plane. I love it. I also know that most people who fall for that two color bezel are not about to drop five figures on a steel sports watch. Good news: you do not have to. An affordable Rolex GMT alternative can give you the 24 hour hand, the bezel, and the travel tool attitude for under $1,000, and a couple of these even copy the way the Rolex actually works.
 
@@ -19,7 +23,7 @@ One honest note before we go. Everything below comes from the makers' own spec p
 
 ## Why the GMT Master II costs what it does
 
-Rolex lists the steel GMT Master II 126710BLNR at $11,800 on rolex.com as of November 3, 2026. For that you get a 40mm Oystersteel case, a two color Cerachrom ceramic bezel insert, 100 meters of water resistance, the in house calibre 3285 with about 70 hours of power reserve, and Superlative Chronometer certification with a precision spec of minus 2 to plus 2 seconds a day ([Rolex](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003)).
+Rolex lists the steel GMT Master II 126710BLNR at $11,800 on rolex.com as of November 3, 2026. Heading into 2027, that gap could grow: an unconfirmed WatchPro report says [Rolex could raise US prices on steel watches by 10% to 15% on January 1, 2027](/rolex-2027-us-steel-price-increase-rumor-daytona-news/), which would make these affordable GMT watches even more appealing. For that you get a 40mm Oystersteel case, a two color Cerachrom ceramic bezel insert, 100 meters of water resistance, the in house calibre 3285 with about 70 hours of power reserve, and Superlative Chronometer certification with a precision spec of minus 2 to plus 2 seconds a day ([Rolex](https://www.rolex.com/en-us/watches/gmt-master-ii/m126710blnr-0003)).
 
 Then there is the Pepsi. Hodinkee reported on April 13, 2026 that Rolex officially discontinued the blue and red steel GMT Master II 126710BLRO along with the white gold 126719BLRO. At discontinuation the steel Pepsi retailed for $11,800 on the Oyster bracelet and $12,000 on the Jubilee, and Hodinkee noted the steel models were trading for at least twice retail on the secondary market ([Hodinkee](https://www.hodinkee.com/articles/breaking-rolex-pepsi-discontinued)). In steel, Rolex now offers blue and black, grey and black, and the left handed green and black. No red bezel at all. That is a big reason the red and blue look is hotter than ever, and a big reason people are shopping for it elsewhere.
 
