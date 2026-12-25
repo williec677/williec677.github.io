@@ -1,4 +1,4 @@
-import { isLocked, startVaultSecurity } from './collection-store.js';
+import { isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './collection-store.js';
 import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
   openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
 import { collectionValue, formatValue } from './values.mjs';
@@ -724,6 +724,13 @@ function refreshInsights() {
 // Detached cards stay cached, so a filter does not rebuild hundreds of photo cards.
 const collectionCards = new Map();
 
+function clearCollectionCardCache() {
+  for (const cached of collectionCards.values()) cached.li.remove();
+  collectionCards.clear();
+  collectionPhotoQueue.length = 0;
+  byId('watches')?.replaceChildren();
+}
+
 function collectionCardSignature(entry) {
   const { watch, cents, label } = entry;
   return [
@@ -1238,7 +1245,12 @@ function savedWishlistSafe() {
 // Full verified record for a compact search result (single brand shard, cached in memory).
 async function fullRecord(record) {
   if (!record?.compact || !catalogue?.hydrate) return record;
-  return catalogue.hydrate(record);
+  try {
+    return await catalogue.hydrate(record);
+  } catch {
+    // Offline, or the brand shard is not cached: keep the compact search-index record.
+    return record;
+  }
 }
 
 function refreshBrowse() {
@@ -1955,6 +1967,8 @@ updateOnline();
 reloadCollection();
 
 window.addEventListener('vault-unlocked', () => { reloadCollection(); latestPhotos().catch(() => {}); });
+subscribeVaultLock(lockState => { if (lockState?.locked) clearCollectionCardCache(); });
+window.addEventListener('vault-erased', () => clearCollectionCardCache());
 
 // Warm the compact catalogue search index right after initial load so first search on slow 4G stays fast
 // without competing with cold-startup rendering.
