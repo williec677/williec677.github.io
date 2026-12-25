@@ -1183,16 +1183,17 @@ deleteForm.addEventListener('submit', event => {
 
 async function appendResults() {
   const page = results.slice(shown, shown + pageSize);
-  const pending = catalogue?.compact && page.some(record => record.compact);
+  const source = resultsCatalogue();
+  const pending = source?.compact && page.some(record => record.compact);
   const first = renderResultRows(page);
   if (pending) {
     // Show compact matches right away and let them paint before hydrating brand shards for this page.
     const request = searchRequest;
     afterPaint(() => {
       if (request !== searchRequest) return;
-      catalogue.hydrateRecords(page).then(() => {
+      source.hydrateRecords(page).then(() => {
         if (request !== searchRequest || !page.every(record => byId('results').querySelector('[data-record="' + CSS.escape(record.id) + '"]'))) return;
-        if (!prices && priceIndex && observationsData) prices = priceIndex(catalogue.records, observationsData);
+        if (!prices && priceIndex && observationsData && catalogue) prices = priceIndex(catalogue.records, observationsData);
         const list = byId('results');
         const fresh = renderResultRows(page, true);
         const anchor = list.querySelector('[data-record="' + CSS.escape(page[0].id) + '"]');
@@ -1210,7 +1211,7 @@ async function appendResults() {
 }
 
 function renderResultRows(page, rerender = false) {
-  const rows = page.map(record => catalogue?.byId?.get(record.id) ?? record).map(record => {
+  const rows = page.map(record => resultsCatalogue()?.byId?.get(record.id) ?? record).map(record => {
     const row = make('li', undefined, 'card search-card');
     const item = itemOf ? itemOf(record, photoData) : {
       brand: record.maker, model: record.model, reference: record.reference, catalogue_id: record.id
@@ -1257,7 +1258,7 @@ function updateBadges() {
 }
 
 function familyProgress(record) {
-  const family = catalogue.records.filter(item =>
+  const family = (resultsCatalogue()?.records ?? []).filter(item =>
     item.maker === record.maker && item.collection === record.collection);
   const count = family.filter(item => progress.ids.has(item.id)).length;
   return meter(record.collection, count, family.length);
@@ -1330,6 +1331,26 @@ function startSearchPrefetch() {
   return prefetch;
 }
 
+// Split search index (router plus per-brand search shards) for a fast cold first search.
+// Only public Find a Watch queries use it. Saved Collection and Wishlist views keep loading the full
+// search-index.json through preloadCatalogue() and never request a search shard.
+let splitSearch, splitSearchModule, splitView, splitNicknames;
+function splitNicknamesPromise() {
+  splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    .then(response => response.ok ? response.json() : []).then(data => Array.isArray(data) ? data : []).catch(() => []);
+  return splitNicknames;
+}
+function getSplitSearch() {
+  splitSearchModule ??= import('./catalogue-search.mjs').then(module => {
+    splitSearch = module.createSplitSearch({ nicknamesPromise: splitNicknamesPromise() });
+    return splitSearch;
+  }).catch(() => { splitSearchModule = undefined; return null; });
+  return splitSearchModule;
+}
+// The catalogue that produced the search results on screen: the full catalogue once it is loaded,
+// otherwise the split shard view that answered the cold query.
+const resultsCatalogue = () => catalogue ?? splitView;
+
 let earlySearchPrefetch;
 function getSearchPrefetch() {
   earlySearchPrefetch ??= startSearchPrefetch();
@@ -1352,7 +1373,7 @@ function refreshVisibleResultPrices() {
   const list = byId('results');
   if (!catalogue || !list.childElementCount || !results.length) return;
   const ids = [...list.children].map(row => row.dataset.record);
-  const page = ids.map(id => results.find(record => record.id === id) ?? catalogue.byId?.get(id)).filter(Boolean);
+  const page = ids.map(id => results.find(record => record.id === id) ?? resultsCatalogue()?.byId?.get(id)).filter(Boolean);
   if (page.length !== ids.length) return;
   const olds = [...list.children];
   const fresh = renderResultRows(page, true);
@@ -1444,9 +1465,10 @@ function savedWishlistSafe() {
 
 // Full verified record for a compact search result (single brand shard, cached in memory).
 async function fullRecord(record) {
-  if (!record?.compact || !catalogue?.hydrate) return record;
+  const source = catalogue ?? (splitView?.byId?.has(record?.id) ? splitView : null);
+  if (!record?.compact || !source?.hydrate) return record;
   try {
-    return await catalogue.hydrate(record);
+    return await source.hydrate(record);
   } catch {
     // Offline, or the brand shard is not cached: keep the compact search-index record.
     return record;
@@ -1658,6 +1680,24 @@ function openPreview(record) {
   showDialog(byId('preview-dialog'), undefined, () => add.disabled || want.disabled);
 }
 
+function renderMatch(match, text) {
+  // A brand search starts with one result from each family.
+  const families = new Set();
+  const first = [], rest = [];
+  for (const watch of match.watches) {
+    if (text.length === 1 && ![watch.maker, watch.model, watch.reference].some(value =>
+      value?.toLowerCase().startsWith(text.toLowerCase()))) continue;
+    if (filters && !filters.matches(watch)) continue;
+    if (!match.brandOnly || !families.has(watch.collection)) first.push(watch);
+    else rest.push(watch);
+    families.add(watch.collection);
+  }
+  results = first.concat(rest);
+  shown = 0;
+  message(byId('search-status'), results.length ? results.length + (results.length === 1 ? ' match' : ' matches')
+    : 'No matches. Try another search or add your watch manually.');
+}
+
 function search({ immediate = false } = {}) {
   clearTimeout(searchTimer);
   const request = ++searchRequest;
@@ -1674,27 +1714,35 @@ function search({ immediate = false } = {}) {
   if (!catalogue) showCatalogueLoading();
   const runSearch = async () => {
     try {
+      if (!catalogue && text.length >= 2 && !filters?.active) {
+        // Cold first search: answer from the router and the few routed brand shards while the full index is not loaded.
+        const split = await getSplitSearch();
+        const nicknamesWerePending = split ? !split.nicknamesSettled() : false;
+        const answer = split && !catalogue ? await split.search(text).catch(() => ({ fallback: 'error' })) : null;
+        if (request !== searchRequest) return;
+        if (answer && !answer.fallback && !catalogue) {
+          splitView = answer.view;
+          clearCatalogueBusy();
+          renderMatch(answer.match, text);
+          await appendResults();
+          // Nicknames stay non-blocking. If they arrive after this cold split search ran (for example "Batman"),
+          // re-run the active search so nickname matches appear, only while the Vault is unlocked.
+          if (nicknamesWerePending) splitNicknamesPromise().then(list => {
+            if (!Array.isArray(list) || !list.length || catalogue || request !== searchRequest) return;
+            if (query.value.trim() && !privateDataHidden()) search({ immediate: true });
+          }).catch(() => {});
+          // Load the full index afterwards so later searches, filters and saved views use it directly.
+          afterPaint(() => { if (!catalogue) preloadCatalogue({ silent: true }).catch(() => {}); });
+          return;
+        }
+      }
       if (!catalogue) await preloadCatalogue();
       if (request !== searchRequest) return;
       clearCatalogueBusy();
       const match = text.length >= 2 ? catalogue.lookup.query(text) : {
         watches: catalogue.records, brandOnly: true
       };
-      // A brand search starts with one result from each family.
-      const families = new Set();
-      const first = [], rest = [];
-      for (const watch of match.watches) {
-        if (text.length === 1 && ![watch.maker, watch.model, watch.reference].some(value =>
-          value?.toLowerCase().startsWith(text.toLowerCase()))) continue;
-        if (filters && !filters.matches(watch)) continue;
-        if (!match.brandOnly || !families.has(watch.collection)) first.push(watch);
-        else rest.push(watch);
-        families.add(watch.collection);
-      }
-      results = first.concat(rest);
-      shown = 0;
-      message(byId('search-status'), results.length ? results.length + (results.length === 1 ? ' match' : ' matches')
-        : 'No matches. Try another search or add your watch manually.');
+      renderMatch(match, text);
       await appendResults();
     } catch {
       if (request === searchRequest) showCatalogueError();
@@ -2189,3 +2237,7 @@ function afterLoadAndIdle(task) {
 
 // Boot never fetches or parses search-index.json or observations.json automatically on cached reloads.
 // Opening Add, focusing search or typing starts preloadCatalogue() immediately.
+// The small split search router (about 26 KB gzip) is fetched after load, first paint and idle time so a cold
+// first search can route to brand shards. It never blocks startup paint, and saved views never use it.
+afterLoadAndIdle(() => { if (!catalogue) getSplitSearch().then(split => split?.preloadRouter().catch(() => {})); });
+
