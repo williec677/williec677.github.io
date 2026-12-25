@@ -535,7 +535,7 @@ export function createFastLookup(records, aliases = []) {
     if (correctionsBuilt) return;
     correctionsBuilt = true;
     for (const record of records) for (const field of [record.maker, record.collection, record.model]) addCorrection(field);
-    for (const alias of aliases) addCorrection(alias.nickname);
+    for (const alias of aliasList) addCorrection(alias.nickname);
   }
   for (let i = 0; i < n; i++) {
     const record = records[i];
@@ -566,7 +566,11 @@ export function createFastLookup(records, aliases = []) {
   const brands = [...brandBuckets].map(([maker, list]) => ({ maker, count: list.length, words: words(maker) }))
     .sort((a, b) => b.count - a.count);
 
-  const nicknames = aliases.map(alias => {
+  // Kept mutable so nicknames that arrive after the compact index can be attached without rebuilding the lookup.
+  let nicknames = [];
+  let aliasList = aliases;
+  function buildNicknames(list) {
+    return list.map(alias => {
     const bucket = brandBuckets.get(alias.maker) ?? [];
     const watches = [];
     for (let k = 0; k < bucket.length; k++) {
@@ -578,7 +582,18 @@ export function createFastLookup(records, aliases = []) {
     }
     return { ...alias, watches, available: alias.references.length > 0 &&
       alias.references.every(reference => watches.some(record => record.reference === reference)) };
-  });
+    });
+  }
+  nicknames = buildNicknames(aliasList);
+
+  // Attaches nicknames loaded after the lookup was created. Returns true when aliases were applied.
+  function setNicknames(list) {
+    if (!Array.isArray(list) || !list.length) return false;
+    aliasList = list;
+    nicknames = buildNicknames(list);
+    if (correctionsBuilt) for (const alias of list) addCorrection(alias.nickname);
+    return true;
+  }
 
   function correct(word) {
     const length = Array.from(word).length;
@@ -730,7 +745,7 @@ export function createFastLookup(records, aliases = []) {
     }
     if (added) prefixBuckets.clear();
   }
-  return { query, brands: brands.map(({ maker, count }) => ({ maker, count })), addProductCodes, buildWords, buildWordsChunked, prepareVocabulary, ensureFlat };
+  return { query, brands: brands.map(({ maker, count }) => ({ maker, count })), addProductCodes, buildWords, buildWordsChunked, prepareVocabulary, ensureFlat, setNicknames };
 }
 
 async function fetchJson(url, fetcher, timeout = 15000) {
@@ -758,10 +773,11 @@ export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (
         /failed/i.test(error?.message ?? '')) throw error;
     return { invalid: true }; // Not JSON (for example a 404 page): treat as not published.
   });
-  const [payload, resolvedNicknames] = await Promise.all([
-    payloadPromise,
-    nicknamesPromise ?? Promise.resolve(nicknames ?? [])
-  ]);
+  // nicknames.json is small but can stall on a slow CDN. Never wait for it: use nicknames that are already
+  // available synchronously, otherwise start with none and attach them when nicknamesPromise settles.
+  const payload = await payloadPromise;
+  const resolvedNicknames = Array.isArray(nicknames) ? nicknames : [];
+  const lateNicknames = nicknamesPromise && !Array.isArray(nicknames) ? Promise.resolve(nicknamesPromise) : null;
   if (payload.invalid || payload.missing) return null;
   let index = preloaded?.index ? await preloaded.index : indexFromSearchPayload(payload.data);
   if (!index) {
@@ -865,7 +881,18 @@ export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (
     return records;
   }
 
-  return { index, records, lookup, compact: true, hydrate, hydrateBrands, hydrateRecords, byId, shardOf };
+  const nicknamesReady = attachLateNicknames(lookup, lateNicknames);
+  return { index, records, lookup, compact: true, hydrate, hydrateBrands, hydrateRecords, byId, shardOf, nicknamesReady };
+}
+
+// Resolves with the late nickname list once it has been attached to the lookup (or [] when none arrived).
+function attachLateNicknames(lookup, lateNicknames) {
+  if (!lateNicknames) return Promise.resolve([]);
+  return lateNicknames.then(list => {
+    if (!Array.isArray(list) || !list.length) return [];
+    lookup.setNicknames(list);
+    return list;
+  }, () => []);
 }
 
 
@@ -880,7 +907,7 @@ export async function loadFullCatalogueFast({ fetcher = (...args) => fetch(...ar
   const hydrate = async record => record;
   const hydrateBrands = async () => records;
   const hydrateRecords = async () => records;
-  return { index, records, lookup, compact: false, hydrate, hydrateBrands, hydrateRecords };
+  return { index, records, lookup, compact: false, hydrate, hydrateBrands, hydrateRecords, nicknamesReady: Promise.resolve([]) };
 }
 
 // Loads nicknames (small, optional) and then the compact index, falling back to the full catalogue.
@@ -897,6 +924,8 @@ export async function loadSearchCatalogue({ base = import.meta.url, fetcher = (.
   });
   const compact = await loadCompactCatalogue({ base, fetcher, nicknamesPromise, preloaded });
   if (compact) return compact;
-  const nicknames = await nicknamesPromise;
-  return loadFullCatalogueFast({ fetcher, nicknames, fullLoader });
+  // The full fallback also starts without waiting for nicknames; they attach when they arrive.
+  const full = await loadFullCatalogueFast({ fetcher, nicknames: [], fullLoader });
+  full.nicknamesReady = attachLateNicknames(full.lookup, nicknamesPromise);
+  return full;
 }

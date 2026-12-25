@@ -322,7 +322,7 @@ test('large collections do not eager-fetch owned brand shards, and collection fi
 
 test('service worker v36 precaches the compact search index and not legacy brand shards', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 40;/);
+  assert.match(source, /const VERSION = 41;/);
   assert.match(source, /search-index\.json/);
   assert.doesNotMatch(source, /files\.map\(file => '\/watch-search\/data\/' \+ file\)/);
 });

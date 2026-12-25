@@ -1427,6 +1427,12 @@ function preloadCatalogue({ silent = false } = {}) {
     if (byId('search-status').contains(catalogueLoading)) message(byId('search-status'));
     // Load photos, verified prices and facet filters after the first search can input, render and paint.
     afterPaint(() => { window.setTimeout(() => { preloadCatalogueExtras().catch(() => {}); }, 180); });
+    // Nicknames load without blocking the catalogue. If they arrive after the user already searched a nickname
+    // (for example "Pepsi"), re-run that search so the nickname matches appear without a reload.
+    catalogue.nicknamesReady?.then(list => {
+      if (!Array.isArray(list) || !list.length || catalogue !== data) return;
+      if (query.value.trim() && !privateDataHidden()) search({ immediate: true });
+    }).catch(() => {});
   })
     .catch(error => { catalogueRequest = undefined; earlySearchPrefetch = undefined; if (!silent) showCatalogueError(); throw error; });
   return catalogueRequest;
