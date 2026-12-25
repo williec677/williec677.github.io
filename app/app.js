@@ -678,12 +678,14 @@ function fastExactRecord(watch, catalogue) {
 }
 function refreshMilestones() {
   const root = byId('milestones');
+  if (privateDataHidden()) { root.hidden = true; root.replaceChildren(); return; }
   if (!state || state.error) { root.hidden = true; return; }
   const wishlistItems = savedWishlist();
   if (!state.watches.length && !wishlistItems.length) { root.hidden = true; return; }
   milestonesRequest ??= import('./milestones.js').then(module => (milestonesModule = module))
     .catch(error => { milestonesRequest = undefined; throw error; });
   milestonesRequest.then(module => {
+    if (privateDataHidden()) { root.hidden = true; root.replaceChildren(); return; }
     if (state.error) { root.hidden = true; return; }
     const watches = state.watches;
     const wishes = savedWishlist();
@@ -702,6 +704,10 @@ function refreshMilestones() {
 // Collection Snapshot loads only when the collector owns a watch, never on an empty first visit.
 let insightsModule, insightsRequest;
 function refreshInsights() {
+  if (privateDataHidden()) {
+    for (const id of ['insights', 'collection-insights']) document.getElementById(id)?.replaceChildren();
+    return;
+  }
   const owned = state && !state.error ? state.watches : [];
   if (!owned.length) {
     insightsModule?.renderInsights([document.getElementById('insights'), document.getElementById('collection-insights')], []);
@@ -710,6 +716,7 @@ function refreshInsights() {
   insightsRequest ??= import('./insights.js').then(module => (insightsModule = module))
     .catch(error => { insightsRequest = undefined; throw error; });
   insightsRequest.then(module => {
+    if (privateDataHidden()) return;
     const watches = state.error ? [] : state.watches;
     module.renderInsights([
       watches.length ? module.insightsRoot('insights', byId('milestones')) : document.getElementById('insights'),
@@ -729,6 +736,36 @@ function clearCollectionCardCache() {
   collectionCards.clear();
   collectionPhotoQueue.length = 0;
   byId('watches')?.replaceChildren();
+}
+
+// While the Vault is locked (or after Permanent Erase) no saved watch name, count or value may stay in the DOM.
+let privateDomCleared = false;
+const privateDataHidden = () => privateDomCleared || isLocked();
+
+function clearPrivateVaultDom() {
+  privateDomCleared = true;
+  clearCollectionCardCache();
+  for (const id of ['most-valuable', 'wanted-watches', 'insights', 'collection-insights', 'milestones',
+    'home-binders', 'brand-values', 'collection-progress', 'brand-sets', 'recent-watches', 'view-content',
+    'chart-area', 'chart-line']) {
+    byId(id)?.replaceChildren();
+  }
+  for (const id of ['count', 'coverage', 'value-change', 'paid-summary', 'share-text', 'chart-readout',
+    'missing', 'pushed-title', 'value-watch']) {
+    const node = byId(id);
+    if (node) node.textContent = '';
+  }
+  byId('chart-area')?.removeAttribute('points');
+  byId('chart-line')?.removeAttribute('points');
+  const total = byId('total');
+  if (total) { total.textContent = 'No value yet'; total.classList.add('no-value'); }
+  for (const id of ['milestones', 'leaders', 'coverage', 'paid-summary', 'missing', 'collection-progress',
+    'brand-sets', 'share-card', 'breakdown']) {
+    const node = byId(id);
+    if (node) node.hidden = true;
+  }
+  for (const id of ['brand-filter', 'binder-chips']) byId(id)?.replaceChildren();
+  state = { watches: [] };
 }
 
 function collectionCardSignature(entry) {
@@ -815,6 +852,7 @@ function renderCollection(entries = ownedEntries()) {
 }
 
 function render() {
+  if (privateDataHidden()) return;
   const { watches } = state;
   if (watches.length && !wrist) loadWrist();
   wrist?.refreshWear();
@@ -873,8 +911,7 @@ function reloadCollection() {
   if (note) status(note);
   refreshOwnershipNotice(state.conflicts);
   if (state.watches.length || byId('wanted-watches').childElementCount || hasWishlist() || tab === 'add') {
-    if (window.requestIdleCallback) window.requestIdleCallback(warmCollection, { timeout: 500 });
-    else window.setTimeout(warmCollection, 0);
+    afterLoadAndIdle(warmCollection);
   }
 }
 
@@ -1171,11 +1208,14 @@ function startSearchPrefetch() {
       return { data: await response.json() };
     }).finally(() => clearTimeout(timer));
   };
-  return {
+  const prefetch = {
     searchIndex: fetchJsonQuick('/watch-search/data/search-index.json'),
     nicknames: fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
       .then(r => r.ok ? r.json() : []).then(d => Array.isArray(d) ? d : []).catch(() => [])
   };
+  // Mark a failed prefetch as handled so it never logs an unhandled rejection; loaders still see the failure.
+  prefetch.searchIndex.catch(() => {});
+  return prefetch;
 }
 
 let earlySearchPrefetch;
@@ -1866,6 +1906,7 @@ byId('view-options').addEventListener('click', () => {
 });
 
 function renderView() {
+  if (privateDataHidden()) return;
   const root = byId('view-content');
   if (view.type === 'watch') {
     const entry = ownedEntries().find(({ watch }) => watch.id === view.id);
@@ -1966,17 +2007,24 @@ showTab('home', { focus: false });
 updateOnline();
 reloadCollection();
 
-window.addEventListener('vault-unlocked', () => { reloadCollection(); latestPhotos().catch(() => {}); });
-subscribeVaultLock(lockState => { if (lockState?.locked) clearCollectionCardCache(); });
-window.addEventListener('vault-erased', () => clearCollectionCardCache());
+window.addEventListener('vault-unlocked', () => { privateDomCleared = false; reloadCollection(); latestPhotos().catch(() => {}); });
+subscribeVaultLock(lockState => { if (lockState?.locked) clearPrivateVaultDom(); });
+window.addEventListener('vault-erased', () => clearPrivateVaultDom());
 
-// Warm the compact catalogue search index right after initial load so first search on slow 4G stays fast
-// without competing with cold-startup rendering.
+// Boot never fetches or parses the compact search index before window load, first paint and idle time,
+// so cached reloads stay fast on throttled phones. Opening Add, focusing search or any catalogue picker
+// calls preloadCatalogue() directly, which starts the fetch immediately.
+function afterLoadAndIdle(task) {
+  const idle = () => {
+    if (window.requestIdleCallback) window.requestIdleCallback(() => task(), { timeout: 1500 });
+    else window.setTimeout(task, 1200);
+  };
+  const painted = () => requestAnimationFrame(() => requestAnimationFrame(idle));
+  if (document.readyState === 'complete') painted();
+  else window.addEventListener('load', painted, { once: true });
+}
+
 function warmSearchIndex() {
   if (!catalogue && !catalogueRequest) preloadCatalogue({ silent: true }).catch(() => {});
 }
-// Kick off the compact search-index fetch right after initial home render so it gets first claim
-// on slow-4G bandwidth without blocking initial paint; finish module warm-up right after load.
-setTimeout(() => { if (!catalogue && !catalogueRequest) getSearchPrefetch(); }, 0);
-if (document.readyState === 'complete') setTimeout(warmSearchIndex, 0);
-else window.addEventListener('load', () => setTimeout(warmSearchIndex, 0), { once: true });
+afterLoadAndIdle(warmSearchIndex);

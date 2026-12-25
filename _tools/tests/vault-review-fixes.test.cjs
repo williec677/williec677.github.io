@@ -95,8 +95,20 @@ test('vault lock and permanent erase clear cached collection cards and the watch
   const erase = read('app/erase.js');
   assert.match(app, /function clearCollectionCardCache\(\) \{[\s\S]*collectionCards\.clear\(\)/);
   assert.match(app, /function clearCollectionCardCache\(\) \{[\s\S]*byId\('watches'\)\?\.replaceChildren\(\)/);
-  assert.match(app, /subscribeVaultLock\(lockState => \{ if \(lockState\?\.locked\) clearCollectionCardCache\(\); \}\)/);
-  assert.match(app, /window\.addEventListener\('vault-erased', \(\) => clearCollectionCardCache\(\)\)/);
+  assert.match(app, /subscribeVaultLock\(lockState => \{ if \(lockState\?\.locked\) clearPrivateVaultDom\(\); \}\)/);
+  assert.match(app, /window\.addEventListener\('vault-erased', \(\) => clearPrivateVaultDom\(\)\)/);
+  assert.match(app, /function clearPrivateVaultDom\(\) \{[\s\S]*clearCollectionCardCache\(\)/);
+  for (const id of ['most-valuable', 'wanted-watches', 'insights', 'milestones', 'home-binders', 'brand-values', 'view-content']) {
+    assert.ok(app.slice(app.indexOf('function clearPrivateVaultDom'), app.indexOf('function collectionCardSignature')).includes("'" + id + "'"),
+      'lock cleanup clears #' + id);
+  }
+  for (const id of ['count', 'coverage', 'paid-summary', 'share-text', 'value-change']) {
+    assert.ok(app.slice(app.indexOf('function clearPrivateVaultDom'), app.indexOf('function collectionCardSignature')).includes("'" + id + "'"),
+      'lock cleanup resets #' + id);
+  }
+  assert.match(app, /function render\(\) \{\n  if \(privateDataHidden\(\)\) return;/);
+  assert.match(app, /function refreshMilestones\(\) \{\n  const root = byId\('milestones'\);\n  if \(privateDataHidden\(\)\)/);
+  assert.match(app, /vault-unlocked', \(\) => \{ privateDomCleared = false;/);
   assert.match(erase, /window\.dispatchEvent\(new Event\('vault-erased'\)\)/);
   const eraseDispatch = erase.indexOf("vault-erased");
   const reload = erase.indexOf('location.replace(location.pathname)');
@@ -108,4 +120,61 @@ test('older in-flight search and hydration cannot overwrite a newer query', () =
   assert.match(app, /const request = \+\+searchRequest;/);
   assert.match(app, /if \(request !== searchRequest\) return;/);
   assert.match(app, /const request = searchRequest;[\s\S]*if \(request !== searchRequest \|\|/);
+});
+
+test('vault lock and permanent erase leave no saved watch names, counts or values in the DOM', () => {
+  const app = read('app/app.js');
+  const start = app.indexOf('function clearPrivateVaultDom');
+  const end = app.indexOf('function collectionCardSignature');
+  assert.ok(start >= 0 && end > start);
+  const body = app.slice(start, end);
+  const nodes = new Map();
+  const node = id => {
+    if (!nodes.has(id)) nodes.set(id, {
+      id, textContent: 'Rolex Submariner 126610LN $14,000 550 watches', hidden: false, points: '0,0 1,1',
+      classList: { add() {}, remove() {}, toggle() {} },
+      replaceChildren() { this.cleared = true; this.textContent = ''; },
+      removeAttribute(name) { if (name === 'points') this.points = ''; },
+      cleared: false
+    });
+    return nodes.get(id);
+  };
+  const cards = new Map([['a', { li: { remove() {} } }]]);
+  const context = {
+    byId: node, document: { getElementById: node }, collectionCards: cards, collectionPhotoQueue: [1],
+    state: { watches: [{ brand: 'Rolex' }] }, privateDomCleared: false
+  };
+  vm.createContext(context);
+  const stub = 'function clearCollectionCardCache() { for (const c of collectionCards.values()) c.li.remove(); collectionCards.clear(); collectionPhotoQueue.length = 0; byId("watches").replaceChildren(); }\n';
+  vm.runInContext(stub + body + '\nclearPrivateVaultDom();\nthis.clearedFlag = privateDomCleared; this.stateAfter = state;', context);
+  assert.equal(context.clearedFlag, true);
+  assert.equal(cards.size, 0);
+  assert.equal(context.stateAfter.watches.length, 0);
+  for (const id of ['watches', 'most-valuable', 'wanted-watches', 'insights', 'milestones', 'home-binders', 'brand-values', 'view-content']) {
+    assert.equal(node(id).cleared, true, '#' + id + ' is emptied');
+  }
+  for (const id of ['count', 'coverage', 'paid-summary', 'share-text', 'value-change', 'chart-readout']) {
+    assert.equal(node(id).textContent, '', '#' + id + ' is reset');
+  }
+  assert.equal(node('total').textContent, 'No value yet');
+  assert.equal(node('chart-line').points, '');
+  for (const id of ['milestones', 'leaders', 'paid-summary', 'share-card']) assert.equal(node(id).hidden, true, '#' + id + ' is hidden');
+  assert.match(app, /subscribeVaultLock\(lockState => \{ if \(lockState\?\.locked\) clearPrivateVaultDom\(\); \}\)/);
+  assert.match(app, /window\.addEventListener\('vault-erased', \(\) => clearPrivateVaultDom\(\)\)/);
+});
+
+test('boot defers the compact search index until after load and idle, and on-demand catalogue loads stay immediate', () => {
+  const app = read('app/app.js');
+  const layout = read('_layouts/vault-app.html');
+  assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
+  assert.doesNotMatch(app, /getSearchPrefetch\(\); \}, 0\)/);
+  assert.match(app, /function afterLoadAndIdle\(task\) \{[\s\S]*requestIdleCallback\(\(\) => task\(\), \{ timeout: 1500 \}\)[\s\S]*setTimeout\(task, 1200\)/);
+  assert.match(app, /window\.addEventListener\('load', painted, \{ once: true \}\)/);
+  assert.match(app, /requestAnimationFrame\(\(\) => requestAnimationFrame\(idle\)\)/);
+  assert.match(app, /afterLoadAndIdle\(warmSearchIndex\);/);
+  assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadCatalogue\(\)/);
+  assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadCatalogue\(\)/);
+  assert.match(app, /prefetch\.searchIndex\.catch\(\(\) => \{\}\);/);
+  assert.match(read('app/sw.js'), /const VERSION = 37;/);
+  assert.match(read('app/sw.js'), /\/watch-search\/data\/search-index\.json/);
 });
