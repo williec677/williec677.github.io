@@ -909,7 +909,7 @@ test('every Omega reference matches exactly with or without dots, in any case or
 });
 
 test('manufacturer identification rejects unsupported domains, look-alikes and unsupported makers', () => {
-  const path = '/en-us/watch-omega-' + OMEGA_SLUG.replace('speedmaster-', 'speedmaster-') + '-31030425004001';
+  const path = '/en-us/watch-omega-' + OMEGA_SLUG + '-31030425004001';
   const unsupported = [
     'https://omegawatches.com' + path, 'https://shop.omegawatches.com' + path, 'https://www.omegawatches.com.evil.example' + path, 'https://www.omegawatches.co' + path,
     'https://www.omega.com' + path, 'https://www.omegawatches.com@evil.example' + path, 'https://evil.example/www.omegawatches.com' + path,

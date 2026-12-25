@@ -70,7 +70,7 @@ export function findWatches(index, brand, query, options = {}) {
   const prefixed = /\d/.test(key) ? scope.filter(record => !record.reference_only &&
     [record.reference_number, ...(record.search_variants ?? [])].some(value => identifierPrefix(compact(value), compact(key)))) : [];
   if (prefixed.length) return finish(prefixed, 'browse');
-  if (/^(?:[a-z]{1,3} )?\d{3,}(?: ?[a-z0-9]+)*$/.test(key)) return finish([], 'none');
+  if (/^(?:[a-z]{1,3} )?\d{3,}(?:[a-z][a-z0-9]*)?(?: [a-z0-9]+)*$/.test(key)) return finish([], 'none');
 
   const terms = key.split(' ');
   const text = record => normalize(titleFor(record));
