@@ -163,18 +163,18 @@ test('vault lock and permanent erase leave no saved watch names, counts or value
   assert.match(app, /window\.addEventListener\('vault-erased', \(\) => clearPrivateVaultDom\(\)\)/);
 });
 
-test('boot defers the compact search index until after load and idle, and on-demand catalogue loads stay immediate', () => {
+test('boot avoids cached-load index parse stalls and decouples first search from observations.json and MiniSearch', () => {
   const app = read('app/app.js');
   const layout = read('_layouts/vault-app.html');
-  assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
-  assert.doesNotMatch(app, /getSearchPrefetch\(\); \}, 0\)/);
-  assert.match(app, /function afterLoadAndIdle\(task\) \{[\s\S]*requestIdleCallback\(\(\) => task\(\), \{ timeout: 1500 \}\)[\s\S]*setTimeout\(task, 1200\)/);
-  assert.match(app, /window\.addEventListener\('load', painted, \{ once: true \}\)/);
-  assert.match(app, /requestAnimationFrame\(\(\) => requestAnimationFrame\(idle\)\)/);
-  assert.match(app, /afterLoadAndIdle\(warmSearchIndex\);/);
+  assert.match(layout, /rel="modulepreload"[^>]*app\.js/);
+  assert.match(layout, /rel="preload"[^>]*search-index\.json/);
+  assert.doesNotMatch(app, /afterLoadAndIdle\(warmSearchIndex\)/);
+  assert.doesNotMatch(app, /prepareVocabulary\(\)/);
+  assert.match(app, /function preloadCatalogueExtras\(\) \{[\s\S]*observations\.json/);
+  assert.match(app, /function preloadCatalogue\([\s\S]*loadSearchData\(\)/);
   assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadCatalogue\(\)/);
   assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadCatalogue\(\)/);
   assert.match(app, /prefetch\.searchIndex\.catch\(\(\) => \{\}\);/);
-  assert.match(read('app/sw.js'), /const VERSION = 37;/);
+  assert.match(read('app/sw.js'), /const VERSION = 39;/);
   assert.match(read('app/sw.js'), /\/watch-search\/data\/search-index\.json/);
 });

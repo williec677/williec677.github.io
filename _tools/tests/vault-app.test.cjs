@@ -285,7 +285,7 @@ test('Built Vault has one public canonical, matching structured data and one sit
 
 test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 37;/);
+  assert.match(source, /const VERSION = 39;/);
   const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
   const cache = new Map();
   const handlers = new Map();
