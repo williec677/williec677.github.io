@@ -202,9 +202,11 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
     const searchStart = app.indexOf('function search({ immediate = false } = {})');
     const searchEnd = app.indexOf("query.addEventListener('focus'", searchStart);
     const bootStart = app.indexOf('afterLoadAndIdle(() => { if (!catalogue) getSplitSearch()');
+    const routerOnlyStart = app.indexOf('function preloadSearchRouter()');
+    const routerOnlyEnd = app.indexOf('let coldWarmTimer');
     assert.ok(bootStart > 0, 'router preload runs after load and idle');
     for (const index of splitUses) {
-      assert.ok((index >= searchStart && index <= searchEnd) || index >= bootStart,
+      assert.ok((index >= searchStart && index <= searchEnd) || index >= bootStart || (index >= routerOnlyStart && index < routerOnlyEnd),
         'split search is only used by the public search handler or the idle router preload, at ' + index);
     }
     const warm = app.slice(app.indexOf('function warmCollection()'), app.indexOf('function reloadCollection()'));
@@ -213,7 +215,9 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
     assert.doesNotMatch(reload, /Split|split/);
     const extras = app.slice(app.indexOf('function preloadCatalogueExtras()'), app.indexOf('function preloadCatalogue('));
     assert.doesNotMatch(extras, /Split|split/);
-    assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadCatalogue\(\)/);
+    assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadSearchRouter\(\);/);
+    assert.doesNotMatch(app.slice(app.indexOf('function startAdd(target)'), app.indexOf('const pendingAdds')), /preloadCatalogue\(/);
+    assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadSearchRouter\(\); \}\);/);
     assert.doesNotMatch(read('app/wishlist-view.js'), /search-shards|search-router|SplitSearch/);
     assert.doesNotMatch(read('app/catalogue-search.mjs').slice(0, read('app/catalogue-search.mjs').indexOf('// Split search index for a fast cold')), /search-shards|search-router/);
     assert.doesNotMatch(read('app/catalogue-search.mjs'), /_catalogue_preview/);
@@ -276,4 +280,151 @@ test('service worker v42 precaches the router, keeps the full index, and caches 
   assert.equal(second.status, 200);
   assert.equal(network, before, 'repeat shard request is served from the SW cache');
   assert.ok([...shell.keys()].some(key => key.endsWith('/watch-search/data/search-shards/rolex.json')), 'search shard stored in the shell cache');
+});
+
+test('layout preloads the split search router and never the full search-index.json', () => {
+  const layout = read('_layouts/vault-app.html');
+  assert.match(layout, /<link rel="preload" href="\/watch-search\/data\/search-router\.json" as="fetch" crossorigin>/);
+  assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
+  const app = read('app/app.js');
+  const routerOnly = app.slice(app.indexOf('function preloadSearchRouter()'), app.indexOf('let coldWarmTimer'));
+  assert.match(routerOnly, /preloadRouter\(\)/);
+  assert.doesNotMatch(routerOnly, /preloadCatalogue|search-index/);
+});
+
+function playwrightPath() {
+  const candidates = [
+    '/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs',
+    path.join(root, 'node_modules/playwright/index.mjs')
+  ];
+  return candidates.find(file => fs.existsSync(file));
+}
+
+async function startVaultServer() {
+  const http = require('node:http');
+  const layout = read('_layouts/vault-app.html');
+  const body = read('app/index.html').replace(/^---[\s\S]*?---\s*/, '');
+  const html = layout.replace(/\{\{(?! content)[^}]*\}\}/g, '').replace('{{ content }}', body);
+  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
+  const server = http.createServer((req, res) => {
+    const pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const send = (buf, type) => { res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }); res.end(buf); };
+    if (pathname === '/app/' || pathname === '/app' || pathname === '/app/index.html') return send(html, 'text/html');
+    if (pathname === '/app/observations.json') return send(fs.readFileSync(path.join(root, '_data/market/prices.json')), 'application/json');
+    let file = path.join(root, pathname.slice(1));
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    send(fs.readFileSync(file), mime[path.extname(file)] || 'application/octet-stream');
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  return { server, origin: 'http://127.0.0.1:' + server.address().port };
+}
+
+async function launchChrome(t) {
+  const modulePath = playwrightPath();
+  const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(file => fs.existsSync(file));
+  if (!modulePath || !chrome) { t.skip('Playwright and Chrome are required for the cold split search browser check.'); return null; }
+  const { chromium } = await import(pathToFileURL(modulePath).href);
+  return chromium.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox'] });
+}
+
+// ChatGPT PR #196 review: a cold visit that opens Add / Find a Watch and focuses search must not download the
+// 251.8 KB search-index.json before the first split search results paint. Typed character by character, like a phone.
+for (const serviceWorkers of ['block', 'allow']) {
+  test('browser: cold Add and typed search never request search-index.json before the first results paint (service workers ' + serviceWorkers + ')', async t => {
+    const browser = await launchChrome(t);
+    if (!browser) return;
+    const { server, origin } = await startVaultServer();
+    const full = await fullCatalogue(localFetcher([]));
+    try {
+      for (const query of ['126610LN', 'Rolex Submariner', 'SBGM221']) {
+        const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers });
+        const page = await context.newPage();
+        const requests = [];
+        page.on('request', request => requests.push(new URL(request.url()).pathname));
+        await page.goto(origin + '/app/', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        await page.click('.tab-bar [data-open="add"]');
+        await page.focus('#query');
+        await page.waitForTimeout(300);
+        const openedAdd = requests.filter(p => p.endsWith('/watch-search/data/search-index.json'));
+        assert.deepEqual(openedAdd, [], query + ': opening Add and focusing search must not request search-index.json');
+        await page.evaluate(() => {
+          window.__firstResultsAt = null;
+          const list = document.getElementById('results');
+          new MutationObserver(() => {
+            if (window.__firstResultsAt === null && list.querySelector('li')) window.__firstResultsAt = performance.now();
+          }).observe(list, { childList: true, subtree: true });
+        });
+        await page.type('#query', query, { delay: 70 });
+        await page.waitForFunction(() => window.__firstResultsAt !== null, null, { timeout: 20000 });
+        // Let any request that was already in flight when results painted reach the request listener.
+        await page.waitForTimeout(50);
+        const paintedAt = await page.evaluate(() => window.__firstResultsAt);
+        const beforePaint = [];
+        // Requests are logged in order; find those issued before the first results painted using resource timing.
+        const timed = await page.evaluate(() => performance.getEntriesByType('resource')
+          .map(entry => ({ path: new URL(entry.name).pathname, start: entry.startTime })));
+        for (const entry of timed) if (entry.start < paintedAt) beforePaint.push(entry.path);
+        assert.equal(beforePaint.some(p => p.endsWith('/watch-search/data/search-index.json')), false,
+          query + ': search-index.json requested before first results painted: ' + beforePaint.join(' '));
+        assert.equal(requests.includes('/watch-search/data/search-index.json') && beforePaint.some(p => p.endsWith('/watch-search/data/search-index.json')), false);
+        assert.ok(beforePaint.includes('/watch-search/data/search-router.json'), query + ': router answered the cold search');
+        const shards = beforePaint.filter(p => p.startsWith('/watch-search/data/search-shards/'));
+        assert.ok(shards.length >= 1 && shards.length <= 2, query + ': 1 or 2 shards answered, got ' + shards.join(' '));
+        const ids = await page.$$eval('#results li', rows => rows.map(row => row.dataset.record));
+        const expected = full.lookup.query(query).watches.map(record => record.id);
+        assert.ok(ids.length >= 1, query + ' shows results');
+        assert.deepEqual(ids, expected.slice(0, ids.length), query + ': split results match the full index order');
+        await context.close();
+      }
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  });
+}
+
+test('browser: saved Collection and Wishlist reloads make zero search shard requests', async t => {
+  const browser = await launchChrome(t);
+  if (!browser) return;
+  const { server, origin } = await startVaultServer();
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(origin + '/app/', { waitUntil: 'load' });
+    await page.evaluate(async () => {
+      localStorage.setItem('mrtictoctalk:app-prefs:v1', JSON.stringify({ onboarded: true }));
+      const { openCollection } = await import('/watch-search/collection-store.js');
+      const { itemOf } = await import('/watch-search/collection-actions.js');
+      const idx = await (await fetch('/watch-search/data/index.json')).json();
+      let rec;
+      for (const brand of idx.brands) for (const file of brand.files) {
+        const rows = await (await fetch('/watch-search/data/' + file)).json();
+        rec ??= rows.find(row => row.id === 'grand-seiko-sbgm221');
+      }
+      const db = openCollection();
+      if (!db.load().watches.length) await db.add(itemOf(rec), db.load().revision);
+      localStorage.setItem('mrtictoctalk:app-wishlist:v1', JSON.stringify([
+        { id: 'wish-rolex', brand: 'Rolex', model: 'Submariner Date', reference: '126610LN', target: 1000000, catalogue_id: 'rolex-m126610ln-0001' }
+      ]));
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(1500);
+    for (const tab of ['collection', 'wishlist']) {
+      const log = [];
+      const listener = request => log.push(new URL(request.url()).pathname);
+      page.on('request', listener);
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(1200);
+      await page.click('.tab-bar [data-open="' + tab + '"]');
+      await page.waitForTimeout(2500);
+      page.off('request', listener);
+      assert.deepEqual(log.filter(p => p.includes('/search-shards/')), [], tab + ' reload makes 0 search shard requests');
+    }
+    await context.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
 });

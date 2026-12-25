@@ -167,13 +167,14 @@ test('boot avoids cached-load index parse stalls and decouples first search from
   const app = read('app/app.js');
   const layout = read('_layouts/vault-app.html');
   assert.match(layout, /rel="modulepreload"[^>]*app\.js/);
-  assert.match(layout, /rel="preload"[^>]*search-index\.json/);
+  assert.match(layout, /rel="preload"[^>]*search-router\.json/);
+  assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
   assert.doesNotMatch(app, /afterLoadAndIdle\(warmSearchIndex\)/);
   assert.doesNotMatch(app, /prepareVocabulary\(\)/);
   assert.match(app, /function preloadCatalogueExtras\(\) \{[\s\S]*observations\.json/);
   assert.match(app, /function preloadCatalogue\([\s\S]*loadSearchData\(\)/);
-  assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadCatalogue\(\)/);
-  assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadCatalogue\(\)/);
+  assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadSearchRouter\(\);/);
+  assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadSearchRouter\(\);/);
   assert.match(app, /prefetch\.searchIndex\.catch\(\(\) => \{\}\);/);
   assert.match(read('app/sw.js'), /const VERSION = 42;/);
   assert.match(read('app/sw.js'), /\/watch-search\/data\/search-index\.json/);
