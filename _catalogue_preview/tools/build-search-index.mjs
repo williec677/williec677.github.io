@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds the compact single-file catalogue search index from the published brand shards.
 //
-//   node _catalogue_preview/tools/build-search-index.mjs            write watch-search/data/search-index.json
+//   node _catalogue_preview/tools/build-search-index.mjs            write watch-search/data/search-index.json, the split
+//                                                                   search router and the per-brand search shards
 //   node _catalogue_preview/tools/build-search-index.mjs --check    fail if the committed index is stale
 //
 // The output is deterministic: shards and records are sorted, and no timestamps are written.
@@ -98,6 +99,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   } else {
     await writeFile(target, text);
   }
+  // The split search index (router plus per-brand search shards) is derived from the same catalogue, so regenerate or check it too.
+  const { spawnSync } = await import('node:child_process');
+  const split = spawnSync(process.execPath, [fileURLToPath(new URL('./build-split-search-index.mjs', import.meta.url)), ...(process.argv.includes('--check') ? ['--check'] : [])], { stdio: 'inherit', cwd: root });
+  if (split.status !== 0) process.exit(split.status ?? 1);
   const parsed = JSON.parse(text);
   console.log(parsed.count + ' watches, ' + parsed.brands.length + ' brands, ' + parsed.shards.length +
     ' shards, ' + Buffer.byteLength(text) + ' bytes raw, ' + gzipSync(text, { level: 9 }).length + ' bytes gzip');
