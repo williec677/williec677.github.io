@@ -9,6 +9,7 @@ cluster: news
 tags: [news, rolex, rolex price increase, rolex daytona, 126500LN, steel rolex, watch industry news, luxury watches, rumor]
 affiliate: true
 related_urls:
+  - /affordable-rolex-gmt-alternatives/
   - /chrono24-year-in-watches-2026-vacheron-constantin-rolex-dress-watches-news/
   - /rolex-service-prices-official-price-list/
   - /rolex-sea-dweller-vs-submariner/
@@ -59,7 +60,7 @@ Look at that gap. Even if the rumored **$19,100 USD** US retail tag becomes real
 
 ## What This Means for Collectors Before January 1
 
-1. **Expect zero slowdown on steel waitlists, at least for the icons.** A 10% to 15% jump hurts on entry level steel models like the Oyster Perpetual, Explorer, or [Submariner (compare the Submariner and Sea Dweller here)](https://mrtictoctalk.com/rolex-sea-dweller-vs-submariner/), where retail and secondary prices sit closer together. On a Daytona 126500LN, buyers who get the call will still sprint to the boutique.
+1. **Expect zero slowdown on steel waitlists, at least for the icons.** A 10% to 15% jump hurts on entry level steel models like the Oyster Perpetual, Explorer, or [Submariner (compare the Submariner and Sea Dweller here)](https://mrtictoctalk.com/rolex-sea-dweller-vs-submariner/), where retail and secondary prices sit closer together. If a higher steel retail price pushes a new Rolex out of reach, our guide to [affordable Rolex GMT alternatives under $1,000 USD](/affordable-rolex-gmt-alternatives/) shows how to get the travel watch look for far less. On a Daytona 126500LN, buyers who get the call will still sprint to the boutique.
 2. **Ownership costs are climbing across the board.** Between rising retail tags and [Rolex's newly published official US service prices](https://mrtictoctalk.com/rolex-service-prices-official-price-list/), buying and maintaining a modern steel Rolex in 2027 could cost noticeably more than it did just two years ago.
 3. **Already own a steel Daytona and want a fresh look for 2027?** Swapping the Oyster bracelet for a fitted rubber or leather strap is an easy, reversible way to change the vibe. Check our [Rolex Cosmograph Daytona (steel) Strap Finder page](https://mrtictoctalk.com/strap-finder/rolex-daytona/) for exact 20mm lug width specs and fit notes.
 
