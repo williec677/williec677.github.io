@@ -11,22 +11,36 @@ export function matchesVariant(record, row) {
 
 const retail = row => ['retail','msrp'].includes(row.price_type);
 export function priceIndex(records, rows) {
-  const byId = new Map(records.map(r=>[r.id,r]));
-  const summaries = new Map();
+  const byId = records?.__byId || new Map(records.map(r=>[r.id,r]));
+  const rowsById = new Map();
   for (const row of rows) {
-    if (!matchesVariant(byId.get(row.id),row)) continue;
-    if (!summaries.has(row.id)) summaries.set(row.id,{groups:[]});
-    const entry = summaries.get(row.id);
-    entry.groups.push(row);
-    // Vault uses only the official quote. Never substitute a market median.
-    if (retail(row) && row.count) entry.value = {
-      cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
-    };
+    let list = rowsById.get(row.id);
+    if (!list) rowsById.set(row.id, list = []);
+    list.push(row);
+  }
+  const cache = new WeakMap();
+  function summarize(record) {
+    if (!record) return null;
+    if (cache.has(record)) return cache.get(record);
+    const list = rowsById.get(record.id);
+    if (!list) { cache.set(record, null); return null; }
+    let entry = null;
+    for (const row of list) {
+      if (!matchesVariant(record, row)) continue;
+      entry ??= { groups: [] };
+      entry.groups.push(row);
+      // Vault uses only the official quote. Never substitute a market median.
+      if (retail(row) && row.count) entry.value = {
+        cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
+      };
+    }
+    cache.set(record, entry);
+    return entry;
   }
   return {
     forRecord(record) {
-      const entry = summaries.get(record?.id);
-      return entry && matchesVariant(record,entry.groups[0]) ? entry : null;
+      const entry = summarize(record);
+      return entry && matchesVariant(record, entry.groups[0]) ? entry : null;
     },
     forWatch(watch) {
       const record = byId.get(watch.catalogue_id);
@@ -36,7 +50,7 @@ export function priceIndex(records, rows) {
           (watch.specs?.bracelet ?? watch.bracelet) !== record.bracelet ||
           (watch.specs?.size ?? watch.case_size_mm)?.toString().replace(/ mm$/,'') !== String(record.case_size_mm) ||
           !exactRecord(watch,{records:[record]})) return null;
-      return summaries.get(record.id) || null;
+      return summarize(record);
     }
   };
 }

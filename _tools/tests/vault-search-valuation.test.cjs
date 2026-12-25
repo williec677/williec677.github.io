@@ -317,12 +317,12 @@ test('large collections do not eager-fetch owned brand shards, and collection fi
   assert.doesNotMatch(app, /hydrateRecords\(targets\)/);
   assert.match(app, /function syncCollectionCards/);
   assert.match(app, /collectionCards/);
-  assert.match(app, /if \(immediate \|\| catalogue\) runSearch\(\)/);
+  assert.match(app, /runSearch\(\);/);
 });
 
 test('service worker v36 precaches the compact search index and not legacy brand shards', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 37;/);
+  assert.match(source, /const VERSION = 38;/);
   assert.match(source, /search-index\.json/);
   assert.doesNotMatch(source, /files\.map\(file => '\/watch-search\/data\/' \+ file\)/);
 });

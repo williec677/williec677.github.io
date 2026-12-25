@@ -79,6 +79,7 @@ function scheduleResultPhotos() {
   if (resultPhotoTimer) return;
   resultPhotoTimer = setTimeout(() => {
     resultPhotoTimer = 0;
+    if (!watchPhoto) return;
     const batch = pendingResultPhotos.splice(0);
     for (const { slot, record } of batch) {
       if (!slot.isConnected) continue;
@@ -86,9 +87,9 @@ function scheduleResultPhotos() {
     }
   }, 0);
 }
-let filters, progress;
+let filters, progress = { ids: new Set(), brands: new Map() };
 let shoppingRequest;
-let state, photos, catalogue, photoData, photoRefresh, catalogueRequest, observationsData;
+let state, photos, catalogue, photoData, photoRefresh, catalogueRequest, catalogueExtrasRequest, observationsData;
 let tab = 'home', view, editing, duplicateRevision, savingWatch = false, photoBusy = false;
 let destination = 'collection', range = 90, points = [], onboardingStep = 0;
 const prefs = readLocal(PREFS, {});
@@ -169,10 +170,26 @@ setupInstall({ banner: byId('install-banner'), more: byId('install-more'), statu
 } });
 byId('close-install').addEventListener('click', requestClose);
 byId('close-preview').addEventListener('click', requestClose);
-setupWorker({
+const registerVaultWorker = () => setupWorker({
   notice: byId('update'), reload: byId('reload'), status,
   editing: () => backup?.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
 });
+const scheduleVaultWorker = () => {
+  if (navigator.serviceWorker?.controller) {
+    registerVaultWorker();
+    return;
+  }
+  const run = () => {
+    const start = () => {
+      if (catalogueRequest && !catalogue) catalogueRequest.catch(() => {}).finally(() => setTimeout(registerVaultWorker, 0));
+      else registerVaultWorker();
+    };
+    setTimeout(start, 150);
+  };
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
+};
+scheduleVaultWorker();
 
 const formSnapshot = form => JSON.stringify([...new FormData(form)]
   .filter(([, value]) => !(value instanceof File) || value.name)
@@ -553,7 +570,7 @@ byId('compare').addEventListener('click', () => {
   line('Watch', records.map(record => watchName(itemOf(record, photoData))));
   line('Reference', records.map(record => record.reference));
   line('Verified price · USD', records.map(record => {
-    const price = prices.forRecord(record)?.value;
+    const price = prices?.forRecord?.(record)?.value;
     return price?.cents > 0 ? formatValue(price.cents) + ' · ' + sourceLabel(price.label) : 'No verified price for this variant yet';
   }));
   for (const key of Object.keys(specs[0])) {
@@ -1084,7 +1101,7 @@ async function appendResults() {
     const request = searchRequest;
     catalogue.hydrateRecords(page).then(() => {
       if (request !== searchRequest || !page.every(record => byId('results').querySelector('[data-record="' + CSS.escape(record.id) + '"]'))) return;
-      prices = priceIndex(catalogue.records, observationsData ?? []);
+      if (!prices && priceIndex && observationsData) prices = priceIndex(catalogue.records, observationsData);
       const list = byId('results');
       const fresh = renderResultRows(page, true);
       const anchor = list.querySelector('[data-record="' + CSS.escape(page[0].id) + '"]');
@@ -1103,7 +1120,9 @@ async function appendResults() {
 function renderResultRows(page, rerender = false) {
   const rows = page.map(record => catalogue?.byId?.get(record.id) ?? record).map(record => {
     const row = make('li', undefined, 'card search-card');
-    const item = itemOf(record, photoData);
+    const item = itemOf ? itemOf(record, photoData) : {
+      brand: record.maker, model: record.model, reference: record.reference, catalogue_id: record.id
+    };
     const name = watchName(item);
     const pick = button('', () => openPreviewHydrated(record), 'tile-main');
     const copy = make('span', undefined, 'tile-copy');
@@ -1113,7 +1132,7 @@ function renderResultRows(page, rerender = false) {
     if (referenceKey(record.product_code) !== referenceKey(record.reference)) {
       copy.append(make('span', caption(record.product_code), 'reference'));
     }
-    const price = prices.forRecord(record)?.value;
+    const price = prices?.forRecord?.(record)?.value;
     if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + sourceLabel(price.label), 'watch-value'));
     const photoSlot = make('figure', undefined, 'watch-photo');
     const photoImg = make('img');
@@ -1234,17 +1253,14 @@ async function loadSearchData() {
   return module.loadSearchCatalogue({ preloaded });
 }
 
-function preloadCatalogue({ silent = false } = {}) {
-  if (!catalogue && !silent) showCatalogueLoading();
-  catalogueRequest ??= Promise.all([
-    loadSearchData(),
+function preloadCatalogueExtras() {
+  catalogueExtrasRequest ??= Promise.all([
     loadCatalogueTools().then(() => loadPhotos().catch(() => undefined)),
     fetch('./observations.json', { credentials: 'omit' }).then(response => {
       if (!response.ok) throw Error('Prices unavailable');
       return response.json();
     }).catch(() => [])
-  ]).then(async ([data, images, observations]) => {
-    catalogue = data;
+  ]).then(([images, observations]) => {
     photoData = images;
     if (images && loadAllPhotoShards) {
       const startPhotoShards = () => {
@@ -1258,21 +1274,33 @@ function preloadCatalogue({ silent = false } = {}) {
       }, true);
     } else allPhotoShardsReady = true;
     observationsData = observations;
-    // Collection cards use the saved watch record and the compact search index.
-    // Full brand shards load only when a watch detail or full specs are opened.
-    prices = priceIndex(data.records, observations);
-    progress = completion(data, state.watches);
-    const warmVocabulary = () => {
-      try { data.lookup?.prepareVocabulary?.(); } catch { /* Search still builds this on demand. */ }
-    };
-    if (window.requestIdleCallback) window.requestIdleCallback(warmVocabulary, { timeout: 1200 });
-    else window.setTimeout(warmVocabulary, 0);
-    filters = setupFilters(byId('facets'), byId('reset-facets'), data.records, () => {
-      showBrandProgress();
-      search({ immediate: true });
-    });
+    if (catalogue) {
+      // Collection cards use the saved watch record and the compact search index.
+      // Full brand shards load only when a watch detail or full specs are opened.
+      prices = priceIndex(catalogue.records, observations);
+      progress = completion(catalogue, state.watches);
+      if (!filters) {
+        filters = setupFilters(byId('facets'), byId('reset-facets'), catalogue.records, () => {
+          showBrandProgress();
+          search({ immediate: true });
+        });
+      }
+      refreshBrowse();
+      updateBadges();
+      scheduleResultPhotos();
+    }
+  }).catch(error => { catalogueExtrasRequest = undefined; throw error; });
+  return catalogueExtrasRequest;
+}
+
+function preloadCatalogue({ silent = false } = {}) {
+  if (!catalogue && !silent) showCatalogueLoading();
+  catalogueRequest ??= loadSearchData().then(data => {
+    catalogue = data;
     clearCatalogueBusy();
     if (byId('search-status').contains(catalogueLoading)) message(byId('search-status'));
+    // Load photos, verified prices and facet filters after search results can render so first search never blocks on observations.json or MiniSearch.
+    window.setTimeout(() => { preloadCatalogueExtras().catch(() => {}); }, 0);
   })
     .catch(error => { catalogueRequest = undefined; earlySearchPrefetch = undefined; if (!silent) showCatalogueError(); throw error; });
   return catalogueRequest;
@@ -1295,9 +1323,9 @@ async function fullRecord(record) {
 
 function refreshBrowse() {
   const browse = byId('browse');
-  browse.hidden = Boolean(query.value.trim()) || !catalogue || filters.active;
+  browse.hidden = Boolean(query.value.trim()) || !catalogue || Boolean(filters?.active);
   if (browse.hidden) return;
-  if (!byId('brand-tiles').childElementCount) {
+  if (!byId('brand-tiles').childElementCount && filters) {
     byId('brand-tiles').replaceChildren(...catalogue.index.brands.map(({ name }) => {
       const tile = button('', () => { filters.chooseBrand(name); query.focus(); }, 'brand-tile');
       tile.dataset.brand = name;
@@ -1455,7 +1483,10 @@ function renderSpecs(root, record, watch) {
 
 async function openPreviewHydrated(record) {
   try {
-    openPreview(await fullRecord(record));
+    const extras = preloadCatalogueExtras().catch(() => {});
+    const full = await fullRecord(record);
+    await extras;
+    openPreview(full);
   } catch {
     message(byId('search-status'), 'Watch details could not be loaded. Check your connection and try again.');
     catalogueRetry.hidden = false;
@@ -1464,8 +1495,10 @@ async function openPreviewHydrated(record) {
 
 async function quickAddHydrated(record, item, target, control, fromPreview = false) {
   try {
+    const extras = preloadCatalogueExtras().catch(() => {});
     const full = await fullRecord(record);
-    await quickAdd(full === record ? item : itemOf(full, photoData), target, control, fromPreview);
+    await extras;
+    await quickAdd(itemOf ? itemOf(full, photoData) : item, target, control, fromPreview);
   } catch {
     message(byId('search-status'), 'Watch details could not be loaded. Check your connection and try again.');
     catalogueRetry.hidden = false;
@@ -1487,7 +1520,7 @@ function openPreview(record) {
   error.id = 'preview-error';
   error.setAttribute('role', 'alert');
   error.hidden = true;
-  root.append(actions, error, marketPanel(prices.forRecord(record), record), shoppingLink(item));
+  root.append(actions, error, marketPanel(prices?.forRecord?.(record), record), shoppingLink(item));
   root.append(familyProgress(record));
   renderSpecs(root, record);
   showDialog(byId('preview-dialog'), undefined, () => add.disabled || want.disabled);
@@ -1521,7 +1554,7 @@ function search({ immediate = false } = {}) {
       for (const watch of match.watches) {
         if (text.length === 1 && ![watch.maker, watch.model, watch.reference].some(value =>
           value?.toLowerCase().startsWith(text.toLowerCase()))) continue;
-        if (!filters.matches(watch)) continue;
+        if (filters && !filters.matches(watch)) continue;
         if (!match.brandOnly || !families.has(watch.collection)) first.push(watch);
         else rest.push(watch);
         families.add(watch.collection);
@@ -1535,10 +1568,8 @@ function search({ immediate = false } = {}) {
       if (request === searchRequest) showCatalogueError();
     }
   };
-  // Once the compact index is in memory, search on the input event itself.
-  // Keep the short debounce only while the catalogue still has to be fetched.
-  if (immediate || catalogue) runSearch();
-  else searchTimer = setTimeout(runSearch, 100);
+  // Start catalogue loading and run search immediately without an artificial debounce stall.
+  runSearch();
 }
 
 query.addEventListener('focus', () => { if (!catalogue) preloadCatalogue().catch(() => {}); });
@@ -2024,7 +2055,5 @@ function afterLoadAndIdle(task) {
   else window.addEventListener('load', painted, { once: true });
 }
 
-function warmSearchIndex() {
-  if (!catalogue && !catalogueRequest) preloadCatalogue({ silent: true }).catch(() => {});
-}
-afterLoadAndIdle(warmSearchIndex);
+// Boot never fetches or parses search-index.json or observations.json automatically on cached reloads.
+// Opening Add, focusing search or typing starts preloadCatalogue() immediately.
