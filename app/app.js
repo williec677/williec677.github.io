@@ -45,11 +45,12 @@ startVaultSecurity({ reload: () => { reloadCollection(); latestPhotos().catch(()
 const db = openCollection();
 const preparePhoto = async file => (await import('../assets/js/vault-photos.js')).preparePhoto(file);
 let prices, wrist;
-let wristRequest;
+let wristRequest, wristRevision = 0;
 function loadWrist() {
   wristRequest ??= import('./wrist.js').then(module => {
     wrist = module;
-    module.setupWrist({ rerender: () => render(), catalogue: () => catalogue, browse: browseBrand });
+    wristRevision++;
+    module.setupWrist({ rerender: () => { wristRevision++; render(); }, catalogue: () => catalogue, browse: browseBrand });
     render();
   }).catch(() => { wristRequest = undefined; });
 }
@@ -75,17 +76,24 @@ const tabs = ['home', 'collection', 'add', 'wishlist', 'more'];
 const pageSize = 12;
 const pendingResultPhotos = [];
 let resultPhotoTimer = 0;
+function afterPaint(fn) {
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(fn, 0)));
+}
 function scheduleResultPhotos() {
   if (resultPhotoTimer) return;
-  resultPhotoTimer = setTimeout(() => {
+  resultPhotoTimer = 1;
+  afterPaint(() => {
     resultPhotoTimer = 0;
     if (!watchPhoto) return;
     const batch = pendingResultPhotos.splice(0);
     for (const { slot, record } of batch) {
       if (!slot.isConnected) continue;
-      slot.replaceWith(photoOf(record, { owner: false, privateView: false }));
+      const fig = photoOf(record, { owner: false, privateView: false });
+      const img = fig.querySelector?.('img');
+      if (img) img.decoding = 'async';
+      slot.replaceWith(fig);
     }
-  }, 0);
+  });
 }
 let filters, progress = { ids: new Set(), brands: new Map() };
 let shoppingRequest;
@@ -97,7 +105,8 @@ let layout = prefs.layout === 'list' ? 'list' : 'grid';
 let onboarded = prefs.onboarded === true;
 let unvalued = false, selecting = false, binderOperation;
 const selection = new Set();
-const sourceLabel = label => valueCategory ? valueCategory(label) : label;
+const FALLBACK_LABELS = { 'Personal estimate': 'Personal Estimate', 'Purchase price': 'Owner Purchase Price', 'Official MSRP': 'Official Retail (MSRP)', Retail: 'Official Retail (MSRP)' };
+const sourceLabel = label => valueCategory ? valueCategory(label) : (FALLBACK_LABELS[label] ?? label);
 const chartElements = {
   chart: byId('value-chart'), line: byId('chart-line'), area: byId('chart-area'),
   marker: byId('chart-marker'), readout: byId('chart-readout'), change: byId('value-change')
@@ -256,7 +265,7 @@ function showTab(next, { focus = true, focusSearch = true } = {}) {
     wishlist.load();
   }
   if ((next === 'wishlist' || next === 'collection') && !toolsReady()) {
-    loadCatalogueTools().then(() => { reloadCollection(); if (next === 'wishlist') wishlist.load(); }).catch(() => {});
+    loadCatalogueTools().then(() => { if (next === 'wishlist') wishlist.load(); }).catch(() => {});
   }
   view = history.state?.vaultView;
   if (next === 'add') setAddDestination(history.state?.vaultAddDestination ?? 'collection');
@@ -424,25 +433,42 @@ const collectionPhotoQueue = [];
 let collectionPhotoPump = 0;
 let allPhotoShardsReady = false;
 let photoShardLoadStarted = false;
+let isScrolling = false;
+let scrollIdleTimer = 0;
+window.addEventListener('scroll', () => {
+  isScrolling = true;
+  clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = setTimeout(() => {
+    isScrolling = false;
+    if (collectionPhotoQueue.length && !collectionPhotoPump && allPhotoShardsReady) {
+      collectionPhotoPump = setTimeout(pumpCollectionPhotos, 0);
+    }
+  }, 160);
+}, { passive: true });
+function kickCollectionPhotos() {
+  if (collectionPhotoQueue.length && !collectionPhotoPump && allPhotoShardsReady && !isScrolling) {
+    collectionPhotoPump = setTimeout(pumpCollectionPhotos, 0);
+  }
+}
 function queueCollectionPhoto(slot, watch) {
   collectionPhotoQueue.push({ slot, watch });
-  if (!collectionPhotoPump) collectionPhotoPump = setTimeout(pumpCollectionPhotos, 0);
+  kickCollectionPhotos();
 }
 function pumpCollectionPhotos() {
   collectionPhotoPump = 0;
+  if (!allPhotoShardsReady || isScrolling) return;
   const started = performance.now();
-  let pumped = 0
-  while (collectionPhotoQueue.length && pumped < 1 && performance.now() - started < 8) {
-    pumped++;
+  let pumped = 0;
+  while (collectionPhotoQueue.length && pumped < 2 && performance.now() - started < 6) {
     const next = collectionPhotoQueue.shift();
-    if (!allPhotoShardsReady) {
-      collectionPhotoQueue.unshift(next);
-      collectionPhotoPump = setTimeout(pumpCollectionPhotos, 40);
-      return;
-    }
-    next.slot.replaceChildren(photoOf(next.watch, { privateView: false }));
+    if (!next.slot.isConnected) continue;
+    pumped++;
+    const fig = photoOf(next.watch, { privateView: false });
+    const img = fig.querySelector?.('img');
+    if (img) img.decoding = 'async';
+    next.slot.replaceChildren(fig);
   }
-  if (collectionPhotoQueue.length) collectionPhotoPump = setTimeout(pumpCollectionPhotos, 0);
+  if (collectionPhotoQueue.length && !isScrolling) collectionPhotoPump = setTimeout(pumpCollectionPhotos, 16);
 }
 
 function ownedCard({ watch, cents, label }, { selectable = false, deferPhoto = false } = {}) {
@@ -752,6 +778,7 @@ function clearCollectionCardCache() {
   for (const cached of collectionCards.values()) cached.li.remove();
   collectionCards.clear();
   collectionPhotoQueue.length = 0;
+  pendingWristCards.length = 0;
   byId('watches')?.replaceChildren();
 }
 
@@ -791,7 +818,7 @@ function collectionCardSignature(entry) {
     watch.brand ?? '', watch.model ?? '', watch.reference ?? '',
     cents ?? '', label ?? '',
     selecting ? '1' : '0', selection.has(watch.id) ? '1' : '0',
-    photos?.thumb(watch.id) || '', photoData ? '1' : '0', wrist ? '1' : '0'
+    photos?.thumb(watch.id) || ''
   ].join('\u0001');
 }
 
@@ -802,6 +829,31 @@ function refreshCollectionWrist(li, watch) {
   wrist.decorateCard(li, watch);
 }
 
+function sameNodeOrder(list, nodes) {
+  if (list.childElementCount !== nodes.length) return false;
+  const children = list.children;
+  for (let i = 0; i < nodes.length; i++) if (children[i] !== nodes[i]) return false;
+  return true;
+}
+
+const pendingWristCards = [];
+let wristPump = 0;
+function pumpWristCards() {
+  wristPump = 0;
+  if (!wrist || privateDataHidden()) { pendingWristCards.length = 0; return; }
+  if (isScrolling) { wristPump = setTimeout(pumpWristCards, 80); return; }
+  const started = performance.now();
+  let count = 0;
+  while (pendingWristCards.length && (count < 8 || performance.now() - started < 5)) {
+    const item = pendingWristCards.shift();
+    if (item.cached.wristRev === wristRevision || !collectionCards.has(item.watch.id)) continue;
+    refreshCollectionWrist(item.cached.li, item.watch);
+    item.cached.wristRev = wristRevision;
+    count++;
+  }
+  if (pendingWristCards.length) wristPump = setTimeout(pumpWristCards, 0);
+}
+
 function syncCollectionCards(list, visible) {
   const owned = new Set(state.watches.map(watch => watch.id));
   for (const [id, cached] of collectionCards) {
@@ -810,18 +862,27 @@ function syncCollectionCards(list, visible) {
       collectionCards.delete(id);
     }
   }
+  pendingWristCards.length = 0;
+  let wristImmediate = 0;
   const nodes = visible.map(entry => {
     const signature = collectionCardSignature(entry);
     let cached = collectionCards.get(entry.watch.id);
     if (!cached || cached.signature !== signature) {
-      cached = { signature, li: ownedCard(entry, { selectable: true, deferPhoto: true }) };
+      cached = { signature, wristRev: wrist ? wristRevision : -1, li: ownedCard(entry, { selectable: true, deferPhoto: true }) };
       collectionCards.set(entry.watch.id, cached);
-    } else {
-      refreshCollectionWrist(cached.li, entry.watch);
+    } else if (wrist && cached.wristRev !== wristRevision) {
+      if (visible.length <= 40 || wristImmediate < 16) {
+        refreshCollectionWrist(cached.li, entry.watch);
+        cached.wristRev = wristRevision;
+        wristImmediate++;
+      } else {
+        pendingWristCards.push({ cached, watch: entry.watch });
+      }
     }
     return cached.li;
   });
-  list.replaceChildren(...nodes);
+  if (!sameNodeOrder(list, nodes)) list.replaceChildren(...nodes);
+  if (pendingWristCards.length && !wristPump) wristPump = setTimeout(pumpWristCards, 0);
 }
 
 function renderCollection(entries = ownedEntries()) {
@@ -871,7 +932,7 @@ function renderCollection(entries = ownedEntries()) {
 function render() {
   if (privateDataHidden()) return;
   const { watches } = state;
-  if (watches.length && !wrist) loadWrist();
+  if (watches.length && !wrist) { if (watches.length > 40) afterPaint(loadWrist); else loadWrist(); }
   wrist?.refreshWear();
   const totals = collectionValue(watches, prices);
   const entries = ownedEntries(totals);
@@ -1097,20 +1158,23 @@ async function appendResults() {
   const pending = catalogue?.compact && page.some(record => record.compact);
   const first = renderResultRows(page);
   if (pending) {
-    // Show compact matches right away, then fill photos, maker codes and verified prices from only the shards on this page.
+    // Show compact matches right away and let them paint before hydrating brand shards for this page.
     const request = searchRequest;
-    catalogue.hydrateRecords(page).then(() => {
-      if (request !== searchRequest || !page.every(record => byId('results').querySelector('[data-record="' + CSS.escape(record.id) + '"]'))) return;
-      if (!prices && priceIndex && observationsData) prices = priceIndex(catalogue.records, observationsData);
-      const list = byId('results');
-      const fresh = renderResultRows(page, true);
-      const anchor = list.querySelector('[data-record="' + CSS.escape(page[0].id) + '"]');
-      const olds = page.map(record => list.querySelector('[data-record="' + CSS.escape(record.id) + '"]')).filter(Boolean);
-      if (anchor) anchor.before(...fresh);
-      olds.forEach(row => row.remove());
-      updateBadges();
-      refreshAddButtons();
-    }).catch(() => {});
+    afterPaint(() => {
+      if (request !== searchRequest) return;
+      catalogue.hydrateRecords(page).then(() => {
+        if (request !== searchRequest || !page.every(record => byId('results').querySelector('[data-record="' + CSS.escape(record.id) + '"]'))) return;
+        if (!prices && priceIndex && observationsData) prices = priceIndex(catalogue.records, observationsData);
+        const list = byId('results');
+        const fresh = renderResultRows(page, true);
+        const anchor = list.querySelector('[data-record="' + CSS.escape(page[0].id) + '"]');
+        const olds = page.map(record => list.querySelector('[data-record="' + CSS.escape(record.id) + '"]')).filter(Boolean);
+        if (anchor) anchor.before(...fresh);
+        olds.forEach(row => row.remove());
+        updateBadges();
+        refreshAddButtons();
+      }).catch(() => {});
+    });
   }
   shown += page.length;
   byId('more-results').hidden = shown >= results.length;
@@ -1138,6 +1202,7 @@ function renderResultRows(page, rerender = false) {
     const photoImg = make('img');
     photoImg.width = photoImg.height = 160;
     photoImg.loading = 'lazy';
+    photoImg.decoding = 'async';
     photoImg.alt = '';
     photoSlot.append(photoImg);
     pick.append(photoSlot, copy);
@@ -1282,13 +1347,13 @@ function preloadCatalogueExtras() {
       const startPhotoShards = () => {
         if (photoShardLoadStarted) return;
         photoShardLoadStarted = true;
-        loadAllPhotoShards(images).then(() => { allPhotoShardsReady = true; }).catch(() => { allPhotoShardsReady = true; });
+        loadAllPhotoShards(images).then(() => { allPhotoShardsReady = true; if (typeof kickCollectionPhotos === 'function') kickCollectionPhotos(); }).catch(() => { allPhotoShardsReady = true; if (typeof kickCollectionPhotos === 'function') kickCollectionPhotos(); });
       };
       window.setTimeout(startPhotoShards, 120000);
       window.addEventListener('click', event => {
         if (event.target.closest?.('[data-open="collection"], #watches')) startPhotoShards();
       }, true);
-    } else allPhotoShardsReady = true;
+    } else { allPhotoShardsReady = true; if (typeof kickCollectionPhotos === 'function') kickCollectionPhotos(); }
     observationsData = observations;
     if (catalogue) {
       // Collection cards use the saved watch record and the compact search index.
@@ -1317,6 +1382,10 @@ function preloadCatalogueExtras() {
       // Saved collection and Wishlist prices come from the saved watch fields and the compact index.
       // Do not fetch brand shards here: that would reveal which brands the collector owns.
       redrawAfterExtras();
+      // Warm flat model/brand text index in idle time so the first model-only query (e.g. "Submariner") stays <50ms.
+      const warmFlat = () => { try { catalogue?.lookup?.ensureFlat?.(); } catch {} };
+      if (window.requestIdleCallback) window.requestIdleCallback(warmFlat, { timeout: 1500 });
+      else window.setTimeout(warmFlat, 100);
     }
   }).catch(error => { catalogueExtrasRequest = undefined; throw error; });
   return catalogueExtrasRequest;
@@ -1328,8 +1397,8 @@ function preloadCatalogue({ silent = false } = {}) {
     catalogue = data;
     clearCatalogueBusy();
     if (byId('search-status').contains(catalogueLoading)) message(byId('search-status'));
-    // Load photos, verified prices and facet filters after search results can render so first search never blocks on observations.json or MiniSearch.
-    window.setTimeout(() => { preloadCatalogueExtras().catch(() => {}); }, 0);
+    // Load photos, verified prices and facet filters after the first search can input, render and paint.
+    afterPaint(() => { window.setTimeout(() => { preloadCatalogueExtras().catch(() => {}); }, 180); });
   })
     .catch(error => { catalogueRequest = undefined; earlySearchPrefetch = undefined; if (!silent) showCatalogueError(); throw error; });
   return catalogueRequest;

@@ -710,20 +710,25 @@ export function createFastLookup(records, aliases = []) {
   }
 
   // Adds maker codes from a hydrated shard so exact maker-code searches keep working after that brand is opened.
+  let idToIndex = null;
   function addProductCodes(fullRecords) {
-    const byId = new Map(records.map((record, i) => [record.id, i]));
+    if (!idToIndex) {
+      idToIndex = new Map();
+      for (let i = 0; i < n; i++) idToIndex.set(records[i].id, i);
+    }
+    let added = false;
     for (const full of fullRecords) {
-      const i = byId.get(full.id);
+      const i = idToIndex.get(full.id);
       if (i === undefined || !full.product_code || full.product_code === full.reference) continue;
       const product = referenceKey(full.product_code);
       for (const key of unique([product, product.replace(/^m/, '')])) {
         if (!key) continue;
         addKey(refTable, key, i);
-        
+        added = true;
       }
-      prefixBuckets.clear();
       addKey(punctuatedRefs, normalize(full.product_code), i);
     }
+    if (added) prefixBuckets.clear();
   }
   return { query, brands: brands.map(({ maker, count }) => ({ maker, count })), addProductCodes, buildWords, buildWordsChunked, prepareVocabulary, ensureFlat };
 }
@@ -811,15 +816,25 @@ export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (
   async function hydrateBrands(makers) {
     const wanted = new Set(makers);
     const files = index.brands.filter(brand => wanted.has(brand.name)).flatMap(brand => brand.files);
-    await Promise.all(files.map(loadShard));
-    applyFull();
+    const loaded = await Promise.all(files.map(loadShard));
+    for (const shard of loaded) applyFull(shard);
     return records;
   }
 
-  function applyFull() {
-    for (const record of records) {
-      const complete = full.get(record.id);
-      if (complete && record.compact) {
+  function applyFull(shardRecords) {
+    if (shardRecords) {
+      for (const complete of shardRecords) {
+        const record = byId.get(complete.id);
+        if (record && record.compact) {
+          for (const key of Object.keys(record)) if (!(key in complete)) delete record[key];
+          Object.assign(record, complete);
+        }
+      }
+      return;
+    }
+    for (const [id, complete] of full) {
+      const record = byId.get(id);
+      if (record && record.compact) {
         for (const key of Object.keys(record)) if (!(key in complete)) delete record[key];
         Object.assign(record, complete);
       }
@@ -835,8 +850,18 @@ export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (
       if (shard) files.add(shard);
       else for (const file of index.brands.find(brand => brand.name === record.maker)?.files ?? []) files.add(file);
     }
-    await Promise.all([...files].map(loadShard));
-    applyFull();
+    const loaded = await Promise.all([...files].map(loadShard));
+    for (const shard of loaded) applyFull(shard);
+    if (!loaded.length) {
+      for (const item of list) {
+        const complete = full.get(item.id);
+        const record = byId.get(item.id);
+        if (complete && record && record.compact) {
+          for (const key of Object.keys(record)) if (!(key in complete)) delete record[key];
+          Object.assign(record, complete);
+        }
+      }
+    }
     return records;
   }
 

@@ -712,3 +712,4 @@ details.surface[open] summary { margin-bottom: 12px; }
 .valuation-explanation { margin-top: 6px; }
 
 #watches > li { content-visibility: auto; contain-intrinsic-size: auto 220px; }
+#results > li { contain: layout style paint; }
