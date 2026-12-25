@@ -9,6 +9,15 @@ export function matchesVariant(record, row) {
     record.bezel === row.bezel;
 }
 
+function matchesCompactVariant(record, row) {
+  return record?.maker && record.maker === row.brand &&
+    record.id === row.id &&
+    record.case_size_mm > 0 && record.case_size_mm === row.case_size_mm &&
+    ['reference','metal','dial','bracelet'].every(key =>
+      typeof record[key] === 'string' && record[key].trim() && record[key] === row[key]) &&
+    record.bezel === row.bezel;
+}
+
 const retail = row => ['retail','msrp'].includes(row.price_type);
 export function priceIndex(records, rows) {
   const byId = records?.__byId || new Map(records.map(r=>[r.id,r]));
@@ -42,10 +51,61 @@ export function priceIndex(records, rows) {
     cache.set(record, { compact, entry });
     return entry;
   }
+
+  const savedWatchCache = new WeakMap();
+  function summarizeSavedWatch(watch, record) {
+    const cached = savedWatchCache.get(watch);
+    if (cached && cached.record === record && cached.compact === (record.compact === true)) return cached.entry;
+    const list = rowsById.get(record.id);
+    let entry = null;
+    if (list) {
+      const metal = watch.specs?.metal ?? watch.metal;
+      const dial = watch.specs?.dial ?? watch.dial;
+      const bracelet = watch.specs?.bracelet ?? watch.bracelet;
+      const size = (watch.specs?.size ?? watch.case_size_mm)?.toString().replace(/ mm$/, '');
+      const bezel = watch.specs?.bezel ?? watch.bezel;
+      for (const row of list) {
+        if (row.id !== watch.catalogue_id || row.brand !== watch.brand || row.reference !== watch.reference) continue;
+        if (String(row.case_size_mm) !== String(size) || row.metal !== metal || row.dial !== dial || row.bracelet !== bracelet) continue;
+        if (bezel != null && bezel !== '' && row.bezel !== bezel) continue;
+        if (typeof watch.product_code === 'string' && watch.product_code.trim() && row.product_code !== watch.product_code) continue;
+        if (record.bezel !== undefined && record.bezel !== row.bezel) continue;
+        entry ??= { groups: [] };
+        entry.groups.push(row);
+        if (retail(row) && row.count) entry.value = {
+          cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
+        };
+      }
+    }
+    savedWatchCache.set(watch, { record, compact: record.compact === true, entry });
+    return entry;
+  }
+
   return {
     forRecord(record) {
       const entry = summarize(record);
       return entry && matchesVariant(record, entry.groups[0]) ? entry : null;
+    },
+    // Wishlist items store catalogue id, brand and reference, but not variant specs.
+    // A compact exact record still carries dial, metal, bracelet, size and bezel, so match those to the price row.
+    forExactRecord(record) {
+      if (!record) return null;
+      if (record.compact !== true) {
+        const entry = summarize(record);
+        return entry && matchesVariant(record, entry.groups[0]) ? entry : null;
+      }
+      const list = rowsById.get(record.id);
+      if (!list) return null;
+      let entry = null;
+      for (const row of list) {
+        if (!matchesCompactVariant(record, row)) continue;
+        entry ??= { groups: [] };
+        entry.groups.push(row);
+        if (retail(row) && row.count) entry.value = {
+          cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
+        };
+      }
+      return entry;
     },
     forWatch(watch) {
       const record = byId.get(watch.catalogue_id);
@@ -55,6 +115,9 @@ export function priceIndex(records, rows) {
           (watch.specs?.bracelet ?? watch.bracelet) !== record.bracelet ||
           (watch.specs?.size ?? watch.case_size_mm)?.toString().replace(/ mm$/,'') !== String(record.case_size_mm) ||
           !exactRecord(watch,{records:[record]})) return null;
+      // Compact search-index records omit product_code, so they cannot use matchesVariant.
+      // Price the saved watch from its own stored variant fields. Never fetch a brand shard for this.
+      if (record.compact === true) return summarizeSavedWatch(watch, record);
       return summarize(record);
     }
   };

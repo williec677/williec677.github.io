@@ -118,7 +118,7 @@ const status = (text = '') => { byId('status').textContent = text; };
 let wishlistView, wishlistViewRequest;
 function loadWishlistView() {
   wishlistViewRequest ??= loadCatalogueTools().then(() => import('./wishlist-view.js')).then(({ setupWishlist }) => {
-    wishlistView = setupWishlist({ priceFor: watch => prices?.forRecord(exactRecord(watch, catalogue)),
+    wishlistView = setupWishlist({ priceFor: watch => { const record = exactRecord(watch, catalogue); return prices?.forRecord(record) ?? prices?.forExactRecord?.(record) ?? null; },
       status, showDialog, closeDialog, requestClose,
       photoOf: watch => photoOf(watch, { owner: false }), shoppingLink, startSearch: () => startAdd('wishlist'),
       compare: watch => openCardCompare(watch) });
@@ -1314,16 +1314,9 @@ function preloadCatalogueExtras() {
         updateBadges();
         scheduleResultPhotos();
       };
-      // Compact records cannot match a verified price until their brand shard is hydrated.
-      // Load only the shards for saved collection and Wishlist watches, then redraw.
-      const savedIds = [
-        ...state.watches.map(watch => watch.catalogue_id),
-        ...savedWishlistSafe().map(watch => watch.catalogue_id)
-      ].filter(Boolean);
-      const pending = savedIds.map(id => catalogue.byId?.get(id)).filter(record => record?.compact);
-      if (pending.length && catalogue.hydrateRecords) {
-        catalogue.hydrateRecords(pending).then(redrawAfterExtras, redrawAfterExtras);
-      } else redrawAfterExtras();
+      // Saved collection and Wishlist prices come from the saved watch fields and the compact index.
+      // Do not fetch brand shards here: that would reveal which brands the collector owns.
+      redrawAfterExtras();
     }
   }).catch(error => { catalogueExtrasRequest = undefined; throw error; });
   return catalogueExtrasRequest;

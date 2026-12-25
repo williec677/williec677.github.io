@@ -83,7 +83,7 @@ test('delayed observations redraw Home and Wishlist after prices arrive', async 
   await pending;
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.ok(context.prices, 'prices are set when observations.json resolves');
-  assert.ok(context.calls.includes('hydrate'), 'saved compact watches are hydrated before the redraw');
+  assert.equal(context.calls.includes('hydrate'), false, 'saved watches are priced without fetching brand shards');
   assert.ok(context.calls.includes('render'), 'Home totals are redrawn once observations.json resolves');
   assert.ok(context.calls.includes('wishlist'), 'Wishlist is reloaded once observations.json resolves');
   assert.ok(context.calls.includes('results'), 'visible search price badges are refreshed once prices arrive');
@@ -171,6 +171,13 @@ test('browser: delayed observations update Home and Wishlist, and never reveal a
     const page = await context.newPage();
     await page.goto(origin + '/app/');
     await seed(page);
+    const shardFiles = new Set(JSON.parse(read('watch-search/data/search-index.json')).shards);
+    const shardRequests = [];
+    page.on('request', request => {
+      const pathname = new URL(request.url()).pathname;
+      const file = pathname.split('/').pop();
+      if (pathname.includes('/watch-search/data/brands/') || shardFiles.has(file)) shardRequests.push(pathname);
+    });
     delayObs = 4000;
     await page.reload();
     await page.waitForTimeout(900);
@@ -179,6 +186,8 @@ test('browser: delayed observations update Home and Wishlist, and never reveal a
     assert.match(await page.locator('#coverage').textContent(), /\$5,450 from verified prices/);
     await page.click('.tab-bar [data-open="wishlist"]');
     await page.waitForFunction(() => document.getElementById('wanted-watches').textContent.includes('At or below target'), null, { timeout: 8000 });
+    assert.deepEqual(shardRequests, [], 'reload and delayed observations must not fetch brand shards');
+    assert.equal(shardRequests.filter(url => url.includes('/watch-search/data/brands/')).length, 0);
     await context.close();
 
     const locked = await browser.newContext({ serviceWorkers: 'block' });
