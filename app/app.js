@@ -430,6 +430,8 @@ function ownedEntries({ values } = collectionValue(state.watches, prices)) {
 
 
 const collectionPhotoQueue = [];
+const collectionPhotoQueued = new WeakSet();
+const collectionPhotoHydrated = new WeakSet();
 let collectionPhotoPump = 0;
 let allPhotoShardsReady = false;
 let photoShardLoadStarted = false;
@@ -440,35 +442,48 @@ window.addEventListener('scroll', () => {
   clearTimeout(scrollIdleTimer);
   scrollIdleTimer = setTimeout(() => {
     isScrolling = false;
-    if (collectionPhotoQueue.length && !collectionPhotoPump && allPhotoShardsReady) {
-      collectionPhotoPump = setTimeout(pumpCollectionPhotos, 0);
-    }
+    kickCollectionPhotos();
   }, 160);
 }, { passive: true });
 function kickCollectionPhotos() {
+  if (privateDataHidden()) {
+    collectionPhotoQueue.length = 0;
+    return;
+  }
   if (collectionPhotoQueue.length && !collectionPhotoPump && allPhotoShardsReady && !isScrolling) {
     collectionPhotoPump = setTimeout(pumpCollectionPhotos, 0);
   }
 }
 function queueCollectionPhoto(slot, watch) {
+  if (!slot || privateDataHidden() || collectionPhotoHydrated.has(slot) || collectionPhotoQueued.has(slot)) return;
+  collectionPhotoQueued.add(slot);
   collectionPhotoQueue.push({ slot, watch });
   kickCollectionPhotos();
 }
 function pumpCollectionPhotos() {
   collectionPhotoPump = 0;
+  if (privateDataHidden()) {
+    for (const item of collectionPhotoQueue) collectionPhotoQueued.delete(item.slot);
+    collectionPhotoQueue.length = 0;
+    return;
+  }
   if (!allPhotoShardsReady || isScrolling) return;
   const started = performance.now();
   let pumped = 0;
   while (collectionPhotoQueue.length && pumped < 2 && performance.now() - started < 6) {
     const next = collectionPhotoQueue.shift();
-    if (!next.slot.isConnected) continue;
+    collectionPhotoQueued.delete(next.slot);
+    if (!next.slot.isConnected || collectionPhotoHydrated.has(next.slot)) continue;
     pumped++;
     const fig = photoOf(next.watch, { privateView: false });
     const img = fig.querySelector?.('img');
     if (img) img.decoding = 'async';
     next.slot.replaceChildren(fig);
+    collectionPhotoHydrated.add(next.slot);
   }
-  if (collectionPhotoQueue.length && !isScrolling) collectionPhotoPump = setTimeout(pumpCollectionPhotos, 16);
+  if (collectionPhotoQueue.length && !isScrolling && !privateDataHidden()) {
+    collectionPhotoPump = setTimeout(pumpCollectionPhotos, 16);
+  }
 }
 
 function ownedCard({ watch, cents, label }, { selectable = false, deferPhoto = false } = {}) {
@@ -777,8 +792,13 @@ const collectionCards = new Map();
 function clearCollectionCardCache() {
   for (const cached of collectionCards.values()) cached.li.remove();
   collectionCards.clear();
+  for (const item of collectionPhotoQueue) collectionPhotoQueued.delete(item.slot);
   collectionPhotoQueue.length = 0;
+  clearTimeout(collectionPhotoPump);
+  collectionPhotoPump = 0;
   pendingWristCards.length = 0;
+  clearTimeout(wristPump);
+  wristPump = 0;
   byId('watches')?.replaceChildren();
 }
 
@@ -864,24 +884,32 @@ function syncCollectionCards(list, visible) {
   }
   pendingWristCards.length = 0;
   let wristImmediate = 0;
+  const reattachPhotos = [];
   const nodes = visible.map(entry => {
     const signature = collectionCardSignature(entry);
     let cached = collectionCards.get(entry.watch.id);
     if (!cached || cached.signature !== signature) {
-      cached = { signature, wristRev: wrist ? wristRevision : -1, li: ownedCard(entry, { selectable: true, deferPhoto: true }) };
+      const li = ownedCard(entry, { selectable: true, deferPhoto: true });
+      cached = { signature, wristRev: wrist ? wristRevision : -1, li, photoSlot: li.querySelector('.watch-photo') };
       collectionCards.set(entry.watch.id, cached);
-    } else if (wrist && cached.wristRev !== wristRevision) {
-      if (visible.length <= 40 || wristImmediate < 16) {
-        refreshCollectionWrist(cached.li, entry.watch);
-        cached.wristRev = wristRevision;
-        wristImmediate++;
-      } else {
-        pendingWristCards.push({ cached, watch: entry.watch });
+    } else {
+      if (cached.photoSlot && !collectionPhotoHydrated.has(cached.photoSlot)) {
+        reattachPhotos.push({ slot: cached.photoSlot, watch: entry.watch });
+      }
+      if (wrist && cached.wristRev !== wristRevision) {
+        if (visible.length <= 40 || wristImmediate < 16) {
+          refreshCollectionWrist(cached.li, entry.watch);
+          cached.wristRev = wristRevision;
+          wristImmediate++;
+        } else {
+          pendingWristCards.push({ cached, watch: entry.watch });
+        }
       }
     }
     return cached.li;
   });
   if (!sameNodeOrder(list, nodes)) list.replaceChildren(...nodes);
+  for (const item of reattachPhotos) queueCollectionPhoto(item.slot, item.watch);
   if (pendingWristCards.length && !wristPump) wristPump = setTimeout(pumpWristCards, 0);
 }
 
