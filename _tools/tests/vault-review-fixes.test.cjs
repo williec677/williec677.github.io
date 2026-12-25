@@ -175,6 +175,6 @@ test('boot avoids cached-load index parse stalls and decouples first search from
   assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadCatalogue\(\)/);
   assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadCatalogue\(\)/);
   assert.match(app, /prefetch\.searchIndex\.catch\(\(\) => \{\}\);/);
-  assert.match(read('app/sw.js'), /const VERSION = 40;/);
+  assert.match(read('app/sw.js'), /const VERSION = 41;/);
   assert.match(read('app/sw.js'), /\/watch-search\/data\/search-index\.json/);
 });
