@@ -240,7 +240,18 @@ test('the committed /watch-search/ folder is exactly a fresh build of verified r
     assert.equal(await readFile(join(PUBLIC_DIR, 'data', 'search-index.json'), 'utf8'), serialize(await buildSearchIndex(join(PUBLIC_DIR, 'data'))),
       'data/search-index.json is stale; run node _catalogue_preview/tools/build-search-index.mjs');
   }
-  assert.deepEqual(committed.filter(name => name !== 'data/search-index.json'), (await walk(fresh)).map(path => path.slice(fresh.length + 1)).sort());
+  // The optional split search index is not written by public-build.mjs either; every split file must equal its deterministic builder output.
+  const isSplit = name => name === 'data/search-router.json' || name.startsWith('data/search-shards/');
+  if (committed.some(isSplit)) {
+    const { splitOutputs } = await import('./tools/build-split-search-index.mjs');
+    const expectedSplit = await splitOutputs(join(PUBLIC_DIR, 'data'));
+    assert.deepEqual(committed.filter(isSplit), [...expectedSplit.keys()].sort(), 'split search index files differ from the builder output');
+    for (const [name, text] of expectedSplit) {
+      assert.equal(await readFile(join(PUBLIC_DIR, name), 'utf8'), text,
+        name + ' is stale; run node _catalogue_preview/tools/build-search-index.mjs');
+    }
+  }
+  assert.deepEqual(committed.filter(name => name !== 'data/search-index.json' && !isSplit(name)), (await walk(fresh)).map(path => path.slice(fresh.length + 1)).sort());
   const ids = new Set(verified.map(record => record.id));
   const index = JSON.parse(await readFile(join(PUBLIC_DIR, 'data', 'index.json'), 'utf8'));
   let count = 0;

@@ -440,7 +440,11 @@ async function checkPublicData({ previewSite, head, git, published }) {
   // builder output from the committed brand shards, so it can never carry unplanned or priced data.
   const searchIndex = PUBLIC_DIR + '/data/search-index.json';
   const searchIndexes = tracked.has(searchIndex) ? [searchIndex] : [];
-  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys(), ...photoShards.keys(), ...searchIndexes].sort();
+  // The optional split search index (a routing manifest plus one compact shard per brand) is verified the same way.
+  const splitRouter = PUBLIC_DIR + '/data/search-router.json';
+  const splitShardDir = PUBLIC_DIR + '/data/search-shards/';
+  const splitFiles = [...tracked].filter(path => path === splitRouter || path.startsWith(splitShardDir)).sort();
+  const expected = [...new Set([...PUBLIC_STATIC, ...support].map(name => PUBLIC_DIR + '/' + name)), ...planned.keys(), ...photoShards.keys(), ...searchIndexes, ...splitFiles].sort();
   const strapImages = git('ls-tree', '--name-only', head, strapImagesSource).trim()
     ? JSON.parse(git('show', head + ':' + strapImagesSource)) : {};
   assert(strapImages && typeof strapImages === 'object' && !Array.isArray(strapImages), 'Invalid Strap Finder image map');
@@ -515,6 +519,22 @@ async function checkPublicData({ previewSite, head, git, published }) {
         }
         assert.equal(text, serialize(await buildSearchIndex(join(source, 'data'))),
           path + ' differs from the index built from the committed brand shards; run node _catalogue_preview/tools/build-search-index.mjs');
+      } finally { await rm(source, { recursive: true, force: true }); }
+    } else if (splitFiles.includes(path)) {
+      const { splitOutputs } = await import('./build-split-search-index.mjs');
+      const source = await mkdtemp(join(tmpdir(), 'split-search-index-'));
+      try {
+        await mkdir(join(source, 'data'));
+        await mkdir(join(source, 'lookup'));
+        for (const name of git('ls-tree', '--name-only', head, PUBLIC_DIR + '/data/').split('\n').filter(name => name.endsWith('.json'))) {
+          await writeFile(join(source, 'data', name.split('/').pop()), git('show', head + ':' + name));
+        }
+        const nicknames = PUBLIC_DIR + '/lookup/nicknames.json';
+        if (git('ls-tree', '--name-only', head, nicknames).trim()) await writeFile(join(source, 'lookup', 'nicknames.json'), git('show', head + ':' + nicknames));
+        const expectedSplit = await splitOutputs(join(source, 'data'));
+        const relative = path.slice(PUBLIC_DIR.length + 1);
+        assert.equal(text, expectedSplit.get(relative),
+          path + ' differs from the split index built from the committed brand shards; run node _catalogue_preview/tools/build-search-index.mjs');
       } finally { await rm(source, { recursive: true, force: true }); }
     } else assert.deepEqual(object, planned.get(path), path + ' differs from the verified source');
   }
