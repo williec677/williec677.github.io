@@ -929,3 +929,342 @@ export async function loadSearchCatalogue({ base = import.meta.url, fetcher = (.
   full.nicknamesReady = attachLateNicknames(full.lookup, nicknamesPromise);
   return full;
 }
+
+// Split search index for a fast cold first search on a phone.
+//
+// watch-search/data/search-router.json (about 26 KB gzip) maps reference prefixes and model, brand and nickname
+// words to brand shards. watch-search/data/search-shards/<brand-slug>.json holds one brand in the same columnar
+// layout as search-index.json. A cold query that routes to a few brands can be answered from the router plus those
+// shards instead of waiting for the full 252 KB gzip search-index.json. The routing and decoding rules below match
+// the catalogue split index builder; nothing from the catalogue build tools is imported at runtime.
+export const SEARCH_ROUTER = 'search-router.json';
+export const SEARCH_ROUTER_FORMAT = 'mrtictoctalk.catalogue-search-router';
+export const SEARCH_SHARD_FORMAT = 'mrtictoctalk.catalogue-search-shard';
+export const SEARCH_SHARD_DIR = 'search-shards';
+// Use shards only while the router plus the routed shards stay well under the full index transfer.
+export const SPLIT_MAX_SHARDS = 6;
+const splitSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function decodeFrontCodedEntries(text) {
+  const entries = [];
+  let previous = '';
+  for (const item of String(text ?? '').split(',').filter(Boolean)) {
+    const colon = item.indexOf(':');
+    const shared = parseInt(item[0], 36);
+    const key = previous.slice(0, shared) + item.slice(1, colon);
+    previous = key;
+    entries.push([key, item.slice(colon + 1).split('.').map(code => parseInt(code, 36))]);
+  }
+  return entries;
+}
+function decodePlainEntries(text) {
+  return String(text ?? '').split(',').filter(Boolean).map(item => {
+    const colon = item.indexOf(':');
+    return [item.slice(0, colon), item.slice(colon + 1).split('.').map(code => parseInt(code, 36))];
+  });
+}
+function decodeFrontCodedList(list) {
+  const out = [];
+  let previous = '';
+  for (const item of list) {
+    const shared = parseInt(item[0], 36);
+    previous = previous.slice(0, shared) + item.slice(1);
+    out.push(previous);
+  }
+  return out;
+}
+
+// Returns { route, brands } or throws when the router is not the published format.
+export function createSearchRouter(router) {
+  if (!router || typeof router !== 'object' || router.format !== SEARCH_ROUTER_FORMAT || router.version !== 1 ||
+      !Array.isArray(router.brands) || !router.brands.length || !Number.isSafeInteger(router.prefix_length) ||
+      router.prefix_length < 1 || typeof router.prefixes !== 'string' || typeof router.tokens !== 'string') {
+    throw Error('Invalid search router');
+  }
+  const brands = router.brands;
+  for (const brand of brands) {
+    if (!brand || typeof brand.name !== 'string' || typeof brand.slug !== 'string' || !splitSlug.test(brand.slug) ||
+        brand.shard !== SEARCH_SHARD_DIR + '/' + brand.slug + '.json') throw Error('Invalid search router brand');
+  }
+  const L = router.prefix_length;
+  const prefixes = decodePlainEntries(router.prefixes);
+  const tokens = router.token_coding === 'front' ? decodeFrontCodedEntries(router.tokens) : decodePlainEntries(router.tokens);
+  const valid = list => list.every(b => Number.isInteger(b) && b >= 0 && b < brands.length);
+  if (!prefixes.every(([, list]) => valid(list)) || !tokens.every(([, list]) => valid(list))) throw Error('Invalid search router brands');
+  const details = [];
+  {
+    let previous = '';
+    for (const item of String(router.detail_words ?? '').split(' ').filter(Boolean)) {
+      previous = previous.slice(0, parseInt(item[0], 36)) + item.slice(1);
+      details.push(previous);
+    }
+    details.sort();
+  }
+  const lowerBound = (list, word) => {
+    let lo = 0, hi = list.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (list[mid] < word) lo = mid + 1; else hi = mid; }
+    return lo;
+  };
+  const startsDetail = word => { const i = lowerBound(details, word); return i < details.length && details[i].startsWith(word); };
+  const startsIdentity = word => { const i = lowerBound(tokenKeys, word); return i < tokenKeys.length && tokenKeys[i].startsWith(word); };
+  const startsReference = word => {
+    for (const [prefix] of prefixes) if (prefix.startsWith(word) || (word.length >= prefix.length && word.startsWith(prefix))) return true;
+    return false;
+  };
+  const tokenKeys = tokens.map(([key]) => key);
+  const all = () => new Set(brands.map((_, b) => b));
+  const prefixBrands = key => {
+    const out = new Set();
+    if (key.length >= L) {
+      const head = key.slice(0, L);
+      for (const [prefix, list] of prefixes) if (prefix === head) for (const b of list) out.add(b);
+    } else {
+      for (const [prefix, list] of prefixes) if (prefix.startsWith(key)) for (const b of list) out.add(b);
+    }
+    return out;
+  };
+  const wordBrands = word => {
+    const out = new Set();
+    if (/\p{N}/u.test(word)) {
+      let start = 0, end = tokenKeys.length;
+      while (start < end) { const mid = (start + end) >> 1; if (tokenKeys[mid] < word) start = mid + 1; else end = mid; }
+      for (let i = start; i < tokenKeys.length && tokenKeys[i].startsWith(word); i++) for (const b of tokens[i][1]) out.add(b);
+      for (const b of prefixBrands(word)) out.add(b);
+      return out;
+    }
+    let lo = 0, hi = tokenKeys.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (tokenKeys[mid] < word) lo = mid + 1; else hi = mid; }
+    for (let i = lo; i < tokenKeys.length && tokenKeys[i].startsWith(word); i++) for (const b of tokens[i][1]) out.add(b);
+    return out;
+  };
+  // Brand indexes whose shards can contain results for the query. Conservative: never drops a brand that matches.
+  function route(query) {
+    const text = normalize(query);
+    const list = rawWords(query);
+    if (!list.length) return all();
+    if (/\d\.\d/.test(text) && (referenceKey(text).length < 5 || /\d\s*[x×]\s*\d/.test(text))) return all();
+    if (list.length === 1 && /^\d{1,4}$/.test(list[0])) return all();
+    const pieces = text.trim().split(/\s+/).filter(Boolean);
+    const windows = new Set();
+    for (let start = 0; start < pieces.length; start++) {
+      for (let end = start + 1; end <= Math.min(start + 8, pieces.length); end++) {
+        const key = referenceKey(pieces.slice(start, end).join(' '));
+        if (key.length >= 3 && /\p{N}/u.test(key) && (end === start + 1 || /^\p{N}/u.test(key))) windows.add(key);
+      }
+    }
+    const referenceBrands = new Set();
+    for (const key of windows) for (const b of prefixBrands(key)) referenceBrands.add(b);
+    if (!referenceBrands.size && list.some(word => !startsIdentity(word) && !startsReference(word))) return all();
+    let intersection = all();
+    for (const word of list) {
+      const selected = wordBrands(word);
+      if (!selected.size) continue;
+      intersection = new Set([...intersection].filter(b => selected.has(b)));
+    }
+    for (const b of referenceBrands) intersection.add(b);
+    return intersection.size ? intersection : all();
+  }
+  return { route, brands };
+}
+
+// Decodes one brand shard into compact records shaped exactly like decodeSearchIndex() records.
+export function decodeSearchShard(shard, brand) {
+  if (!shard || typeof shard !== 'object' || shard.format !== SEARCH_SHARD_FORMAT || shard.version !== 1 ||
+      !Number.isSafeInteger(shard.count) || shard.count < 1 || !shard.brand || shard.brand.slug !== brand.slug ||
+      shard.brand.name !== brand.name || !shard.columns || typeof shard.columns !== 'object' || !Array.isArray(shard.shards)) {
+    throw Error('Invalid search shard');
+  }
+  const files = shard.shards;
+  if (!files.length || files.some(file => typeof file !== 'string' || !shardName.test(file) || shardName.exec(file)[1] !== brand.slug)) {
+    throw Error('Invalid search shard files');
+  }
+  const count = shard.count;
+  const cols = {};
+  for (const [name, value] of Object.entries(shard.columns)) {
+    cols[name] = value && !Array.isArray(value) && Array.isArray(value.q) ? decodeFrontCodedList(value.q) : value;
+  }
+  const column = (name, required = false) => {
+    const value = cols[name];
+    if (value === undefined) {
+      if (required) throw Error('Invalid search shard column ' + name);
+      return null;
+    }
+    return prepareColumn(value, count, name);
+  };
+  const idCol = column('id', true), refCol = column('reference', true), fCol = column('f');
+  const modelCol = column('model'), collCol = column('collection'), dialCol = column('dial'), bezelCol = column('bezel');
+  const metalCol = column('metal'), braceCol = column('bracelet'), sizeCol = column('case_size_mm');
+  const useIdRule = typeof shard.id_rule === 'string';
+  const records = new Array(count);
+  const shardOf = new Map();
+  const seen = new Set();
+  for (let i = 0; i < count; i++) {
+    const reference = String(readCol(refCol, i) ?? '');
+    const rawId = readCol(idCol, i);
+    const suffix = rawId === 0 || rawId === '0' || rawId === undefined || rawId === '' || rawId === null ? slugifyRef(reference) : String(rawId);
+    const id = useIdRule ? brand.slug + '-' + suffix : rawId;
+    if (!isValidId(id) || seen.has(id)) throw Error('Invalid search shard id');
+    seen.add(id);
+    let file = fCol ? readCol(fCol, i) : undefined;
+    if (file === '' || file === null) file = undefined;
+    if (file !== undefined) {
+      if (!files.includes(file)) throw Error('Invalid search shard file');
+    } else file = files.length === 1 ? files[0] : null;
+    shardOf.set(id, file);
+    const record = { id, maker: brand.name, reference, compact: true };
+    const model = readCol(modelCol, i);
+    if (typeof model === 'string' && model !== '') record.model = model;
+    const coll = readCol(collCol, i);
+    if (typeof coll === 'string' && coll !== '') record.collection = coll;
+    else record.collection = record.model ?? '';
+    for (const [name, col] of [['dial', dialCol], ['bezel', bezelCol], ['metal', metalCol], ['bracelet', braceCol]]) {
+      const value = readCol(col, i);
+      if (typeof value === 'string' && value !== '') record[name] = value;
+    }
+    if (sizeCol) {
+      const raw = readCol(sizeCol, i);
+      if (raw !== undefined && raw !== null && raw !== '') {
+        const number = Number(raw);
+        record.case_size_mm = Number.isFinite(number) && String(raw).trim() !== '' && !String(raw).includes('x') ? number : String(raw);
+      }
+    }
+    records[i] = record;
+  }
+  return { records, shardOf, files };
+}
+
+// Loads the router and brand shards on demand for public Find a Watch queries only.
+// search(text) resolves to { match, view, shards } when the routed shards answer the query with at least one match,
+// or { fallback: reason } when the caller should use the full search-index.json instead.
+export function createSplitSearch({ base = import.meta.url, fetcher = (...args) => fetch(...args), nicknamesPromise,
+  maxShards = SPLIT_MAX_SHARDS } = {}) {
+  let routerPromise = null;
+  let routerFailed = false;
+  const shards = new Map();
+  const lookups = new Map();
+  let nicknames = [];
+  let nicknamesSettled = false;
+  const lateNicknames = nicknamesPromise ? Promise.resolve(nicknamesPromise) : null;
+  if (lateNicknames) {
+    lateNicknames.then(list => {
+      nicknamesSettled = true;
+      if (!Array.isArray(list) || !list.length) return;
+      nicknames = list;
+      for (const entry of lookups.values()) entry.lookup.setNicknames(list);
+    }, () => { nicknamesSettled = true; });
+  } else nicknamesSettled = true;
+
+  function preloadRouter() {
+    if (!routerPromise) {
+      routerPromise = fetchJson(dataUrl(SEARCH_ROUTER, base), fetcher).then(({ data, missing }) => {
+        if (missing) throw Error('Search router not published');
+        return createSearchRouter(data);
+      }).catch(error => { routerFailed = true; throw error; });
+      routerPromise.catch(() => {});
+    }
+    return routerPromise;
+  }
+
+  function loadShard(router, b) {
+    const brand = router.brands[b];
+    if (!shards.has(b)) {
+      shards.set(b, fetchJson(dataUrl(brand.shard, base), fetcher).then(({ data, missing }) => {
+        if (missing) throw Error('Search shard not published');
+        const decoded = decodeSearchShard(data, brand);
+        if (Number.isSafeInteger(brand.count) && decoded.records.length !== brand.count) throw Error('Search shard count mismatch');
+        return decoded;
+      }).catch(error => { shards.delete(b); throw error; }));
+    }
+    return shards.get(b);
+  }
+
+  function lookupFor(selected, decoded) {
+    const key = selected.join('.');
+    let entry = lookups.get(key);
+    if (!entry) {
+      const records = decoded.flatMap(item => item.records);
+      const shardOf = new Map();
+      for (const item of decoded) for (const [id, file] of item.shardOf) shardOf.set(id, file);
+      const lookup = createFastLookup(records, nicknames);
+      const byId = new Map(records.map(record => [record.id, record]));
+      entry = { records, shardOf, lookup, byId, files: new Map(decoded.map((item, i) => [selected[i], item.files])) };
+      lookups.set(key, entry);
+    }
+    return entry;
+  }
+
+  // Catalogue-shaped view over the loaded shards, so result rows, hydration and preview work before the full index loads.
+  function viewFor(router, selected, entry) {
+    const brands = router.brands.map((brand, b) => ({ name: brand.name, slug: brand.slug, count: brand.count, files: entry.files.get(b) ?? [] }));
+    const index = { brands, count: router.count ?? brands.reduce((sum, brand) => sum + (brand.count || 0), 0) };
+    const full = new Map();
+    const detail = new Map();
+    let validRecordPromise;
+    const getValidRecord = () => (validRecordPromise ??= import('../watch-search/catalogue.js')).then(m => m.validRecord);
+    function loadDetail(file) {
+      if (!detail.has(file)) {
+        detail.set(file, Promise.all([fetchJson(dataUrl(file, base), fetcher), getValidRecord()]).then(([{ data, missing }, validRecord]) => {
+          const brand = brands.find(item => item.files.includes(file));
+          if (missing || !Array.isArray(data) || !brand || !data.every(record => validRecord(record, brand.name))) {
+            throw Error('Catalogue details could not be loaded');
+          }
+          for (const record of data) full.set(record.id, record);
+          entry.lookup.addProductCodes(data);
+          return data;
+        }).catch(error => { detail.delete(file); throw error; }));
+      }
+      return detail.get(file);
+    }
+    async function hydrate(record) {
+      if (!record?.compact) return record;
+      if (full.has(record.id)) return full.get(record.id);
+      const shard = entry.shardOf.get(record.id);
+      const files = shard ? [shard] : brands.find(brand => brand.name === record.maker)?.files ?? [];
+      for (const file of files) {
+        await loadDetail(file);
+        if (full.has(record.id)) return full.get(record.id);
+      }
+      throw Error('Catalogue details could not be loaded');
+    }
+    async function hydrateRecords(list) {
+      const files = new Set();
+      for (const record of list) {
+        if (!record?.compact || full.has(record.id)) continue;
+        const shard = entry.shardOf.get(record.id);
+        if (shard) files.add(shard);
+      }
+      await Promise.all([...files].map(loadDetail));
+      for (const [id, complete] of full) {
+        const record = entry.byId.get(id);
+        if (record && record.compact) {
+          for (const key of Object.keys(record)) if (!(key in complete)) delete record[key];
+          Object.assign(record, complete);
+        }
+      }
+      return entry.records;
+    }
+    return { index, records: entry.records, lookup: entry.lookup, compact: true, split: true, hydrate, hydrateRecords,
+      hydrateBrands: async () => entry.records, byId: entry.byId, shardOf: entry.shardOf };
+  }
+
+  async function search(text) {
+    let router;
+    try { router = await preloadRouter(); } catch { return { fallback: 'router' }; }
+    let selected;
+    try { selected = [...router.route(text)].sort((a, b) => a - b); } catch { return { fallback: 'route' }; }
+    if (!selected.length || selected.length >= router.brands.length || selected.length > maxShards) {
+      return { fallback: 'too-many-shards', shards: selected.length };
+    }
+    let decoded;
+    try { decoded = await Promise.all(selected.map(b => loadShard(router, b))); } catch { return { fallback: 'shard' }; }
+    try {
+      const entry = lookupFor(selected, decoded);
+      const match = entry.lookup.query(text);
+      // Zero shard matches can be a routing gap (for example a pasted dial description), so confirm with the full index.
+      if (!match.watches.length) return { fallback: 'zero-results', shards: selected.length };
+      return { match, view: viewFor(router, selected, entry), shards: selected.map(b => router.brands[b].slug) };
+    } catch { return { fallback: 'decode' }; }
+  }
+
+  return { preloadRouter, search, routerFailed: () => routerFailed, nicknamesSettled: () => nicknamesSettled };
+}
