@@ -6,7 +6,15 @@
 // builds lightweight indexes from it, and fetches a single brand shard only when a watch is opened or added.
 // When search-index.json is not published yet (404) or is invalid, it falls back to the existing full loader.
 import { loadIndex, validRecord } from '../watch-search/catalogue.js';
-import { normalize, referenceKey } from '../watch-search/lookup.js';
+const nonAscii = /[^\x00-\x7f]/;
+const normalize = value => {
+  const s = String(value ?? '');
+  return nonAscii.test(s) ? s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase() : s.toLowerCase();
+};
+const referenceKey = value => {
+  const s = normalize(value);
+  return nonAscii.test(s) ? s.replace(/[^\p{L}\p{N}]/gu, '') : s.replace(/[^a-z0-9]/g, '');
+};
 
 export const SEARCH_INDEX = 'search-index.json';
 export const SEARCH_INDEX_FORMAT = 'mrtictoctalk.catalogue-search-index';
@@ -19,7 +27,10 @@ const numerals = new Map([
 ]);
 const digit = /\p{N}/u;
 const canonical = word => numerals.get(word) ?? word;
-const rawWords = value => normalize(value).match(/[\p{L}\p{N}]+/gu) ?? [];
+const rawWords = value => {
+  const s = normalize(value);
+  return (nonAscii.test(s) ? s.match(/[\p{L}\p{N}]+/gu) : s.match(/[a-z0-9]+/g)) ?? [];
+};
 const words = value => rawWords(value).map(canonical);
 const unique = values => [...new Set(values)];
 
@@ -177,7 +188,12 @@ export function createFastLookup(records, aliases = []) {
       const list = recordWords(records[i]);
       terms[i] = new Set(list);
       texts[i] = ' ' + list.join(' ') + ' ';
-      heads[i] = ' ' + unique(list.map(term => term[0])).join(' ') + ' ';
+      let h = ' ';
+      for (let j = 0; j < list.length; j++) {
+        const c = list[j][0];
+        if (!h.includes(' ' + c + ' ')) h += c + ' ';
+      }
+      heads[i] = h;
     }
   }
   async function buildWordsChunked() {
@@ -189,19 +205,66 @@ export function createFastLookup(records, aliases = []) {
       const list = recordWords(records[i]);
       terms[i] = new Set(list);
       texts[i] = ' ' + list.join(' ') + ' ';
-      heads[i] = ' ' + unique(list.map(term => term[0])).join(' ') + ' ';
+      let h = ' ';
+      for (let j = 0; j < list.length; j++) {
+        const c = list[j][0];
+        if (!h.includes(' ' + c + ' ')) h += c + ' ';
+      }
+      heads[i] = h;
       if (i % 2500 === 2499) await yieldToBrowser();
     }
   }
   const hasTerm = (i, word) => digit.test(word) ? texts[i].includes(' ' + word + ' ') : texts[i].includes(' ' + word);
+  const numeralValues = new Set(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+  let flat, flatAscii;
+  function ensureFlat() {
+    if (flat) return;
+    flat = new Array(n);
+    flatAscii = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const r = records[i];
+      const raw = (r.maker + ' ' + (r.collection ?? '') + ' ' + (r.model ?? '') + ' ' +
+        (r.dial ?? '') + ' ' + (r.bezel ?? '') + ' ' + (r.bracelet ?? '') + ' ' +
+        (r.metal ?? '') + ' ' + (r.case_size_mm ?? '')).toLowerCase();
+      flat[i] = raw;
+      flatAscii[i] = nonAscii.test(raw) ? 0 : 1;
+    }
+  }
+  function recordMatchesDirect(i, queryTerms, simpleTerms) {
+    if (simpleTerms && flatAscii[i]) {
+      const raw = flat[i];
+      for (let k = 0; k < queryTerms.length; k++) {
+        const w = queryTerms[k];
+        if (!raw.includes(w)) {
+          if (w.length < 4 || !raw.includes(w.slice(0, 3))) return false;
+        }
+      }
+    }
+    const list = recordWords(records[i]);
+    const text = ' ' + list.join(' ') + ' ';
+    for (let k = 0; k < queryTerms.length; k++) {
+      const w = queryTerms[k];
+      if (digit.test(w) ? !text.includes(' ' + w + ' ') : !text.includes(' ' + w)) return false;
+    }
+    terms[i] ??= new Set(list);
+    return true;
+  }
   function wordResults(queryTerms) {
     if (!queryTerms.length) return [];
-    buildWords();
-    const letters = firstLetters(queryTerms);
+    if (texts) {
+      const letters = firstLetters(queryTerms);
+      const hits = [];
+      for (let i = 0; i < n; i++) {
+        if (!letters.every(letter => heads[i].includes(' ' + letter + ' '))) continue;
+        if (queryTerms.every(word => hasTerm(i, word))) hits.push(i);
+      }
+      return hits;
+    }
+    const simpleTerms = queryTerms.every(w => !nonAscii.test(w) && !numeralValues.has(w));
+    if (simpleTerms) ensureFlat();
     const hits = [];
     for (let i = 0; i < n; i++) {
-      if (!letters.every(letter => heads[i].includes(' ' + letter + ' '))) continue;
-      if (queryTerms.every(word => hasTerm(i, word))) hits.push(i);
+      if (recordMatchesDirect(i, queryTerms, simpleTerms)) hits.push(i);
     }
     return hits;
   }
@@ -261,13 +324,24 @@ export function createFastLookup(records, aliases = []) {
   for (let i = 0; i < n; i++) {
     const record = records[i];
     brandCounts.set(record.maker, (brandCounts.get(record.maker) ?? 0) + 1);
-    const product = referenceKey(record.product_code);
-    for (const key of unique([referenceKey(record.reference), product, product.replace(/^m/, '')])) {
-      if (!key) continue;
-      addKey(refTable, key, i);
-      refKeys.add(key);
+    const ref = record.reference;
+    if (ref) {
+      const normRef = normalize(ref);
+      addKey(punctuatedRefs, normRef, i);
+      const refK = nonAscii.test(normRef) ? normRef.replace(/[^\p{L}\p{N}]/gu, '') : normRef.replace(/[^a-z0-9]/g, '');
+      if (refK) { addKey(refTable, refK, i); refKeys.add(refK); }
     }
-    for (const value of [record.reference, record.product_code]) if (value) addKey(punctuatedRefs, normalize(value), i);
+    const pc = record.product_code;
+    if (pc) {
+      const normPc = normalize(pc);
+      addKey(punctuatedRefs, normPc, i);
+      const product = nonAscii.test(normPc) ? normPc.replace(/[^\p{L}\p{N}]/gu, '') : normPc.replace(/[^a-z0-9]/g, '');
+      if (product) {
+        addKey(refTable, product, i); refKeys.add(product);
+        const stripped = product.replace(/^m/, '');
+        if (stripped && stripped !== product) { addKey(refTable, stripped, i); refKeys.add(stripped); }
+      }
+    }
   }
   // product_code is not in the compact index. Maker codes that differ from the reference (Omega digits-only codes,
   // Rolex "M...-...." codes) are indexed once their brand shard has been hydrated.
@@ -433,26 +507,25 @@ const yieldToBrowser = () => new Promise(resolve => setTimeout(resolve, 0));
 
 // Loads the compact search index first. Resolves to a catalogue object shaped like searchCatalogue()'s result,
 // or null when the compact index is unavailable so the caller can use the full loader.
-export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (...args) => fetch(...args), nicknames } = {}) {
-  const index = await loadIndex();
-  let payload;
-  try {
-    payload = await fetchJson(dataUrl(SEARCH_INDEX, base), fetcher);
-  } catch (error) {
+export async function loadCompactCatalogue({ base = import.meta.url, fetcher = (...args) => fetch(...args), nicknames, nicknamesPromise, preloaded } = {}) {
+  const indexPromise = preloaded?.index ?? loadIndex();
+  const payloadPromise = (preloaded?.searchIndex ?? fetchJson(dataUrl(SEARCH_INDEX, base), fetcher)).catch(error => {
     // Network failures and timeouts propagate so the app shows Retry; only unreadable content falls back.
     if (error?.name === 'AbortError' || error?.name === 'TimeoutError' || error instanceof TypeError ||
         /failed/i.test(error?.message ?? '')) throw error;
-    return null; // Not JSON (for example a 404 page): treat as not published.
-  }
+    return { invalid: true }; // Not JSON (for example a 404 page): treat as not published.
+  });
+  const [index, payload, resolvedNicknames] = await Promise.all([
+    indexPromise,
+    payloadPromise,
+    nicknamesPromise ?? Promise.resolve(nicknames ?? [])
+  ]);
+  if (payload.invalid) return null;
   if (payload.missing) return null;
   let decoded;
   try { decoded = decodeSearchIndex(payload.data, index); } catch { return null; }
   const { records, shardOf } = decoded;
-  await yieldToBrowser();
-  const lookup = createFastLookup(records, nicknames ?? []);
-  // Prepare word search now, while the loading state is visible, so the first brand or model search is a plain scan.
-  await lookup.buildWordsChunked();
-  await yieldToBrowser();
+  const lookup = createFastLookup(records, resolvedNicknames ?? []);
   const byId = new Map(records.map(record => [record.id, record]));
   const shards = new Map();
   const full = new Map();
@@ -538,16 +611,19 @@ export async function loadFullCatalogueFast({ fetcher = (...args) => fetch(...ar
 }
 
 // Loads nicknames (small, optional) and then the compact index, falling back to the full catalogue.
-export async function loadSearchCatalogue({ base = import.meta.url, fetcher = (...args) => fetch(...args), fullLoader } = {}) {
-  let nicknames = [];
-  try {
-    const response = await fetcher(new URL('../watch-search/lookup/nicknames.json', base).href, { credentials: 'omit' });
-    if (response.ok) {
-      const data = await response.json();
-      if (Array.isArray(data)) nicknames = data;
-    }
-  } catch { /* Nicknames are optional; search still works without them. */ }
-  const compact = await loadCompactCatalogue({ base, fetcher, nicknames });
+export async function loadSearchCatalogue({ base = import.meta.url, fetcher = (...args) => fetch(...args), fullLoader, preloaded } = {}) {
+  const nicknamesPromise = preloaded?.nicknames ?? Promise.resolve().then(async () => {
+    try {
+      const response = await fetcher(new URL('../watch-search/lookup/nicknames.json', base).href, { credentials: 'omit' });
+      if (response.ok) {
+        const data = await response.json();
+        if (Array.isArray(data)) return data;
+      }
+    } catch { /* Nicknames are optional; search still works without them. */ }
+    return [];
+  });
+  const compact = await loadCompactCatalogue({ base, fetcher, nicknamesPromise, preloaded });
   if (compact) return compact;
+  const nicknames = await nicknamesPromise;
   return loadFullCatalogueFast({ fetcher, nicknames, fullLoader });
 }

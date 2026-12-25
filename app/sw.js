@@ -1,5 +1,5 @@
 // Bump VERSION when the app shell or one of its shared static dependencies changes.
-const VERSION = 34;
+const VERSION = 35;
 const PREFIX = 'mrtictoctalk-vault-app-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const PHOTOS = PREFIX + 'photos-' + VERSION;
@@ -22,7 +22,7 @@ const STATIC = [
   '/watch-search/catalogue.js', '/watch-search/search-box.js', '/watch-search/lookup.js',
   '/watch-search/collection-store.js', '/watch-search/collection-actions.js', '/watch-search/photos.js',
   '/watch-search/collection.js', '/watch-search/model.js',
-  '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json'
+  '/watch-search/data/search-index.json', '/watch-search/data/photos.json', '/watch-search/lookup/nicknames.json', '/watch-search/lookup/styles.json'
 ];
 const brandFile = /^[a-z0-9]+(?:-[a-z0-9]+)*-[1-9]\d*\.json$/;
 const photoShardFile = /^[a-z0-9-]+\.json$/;
