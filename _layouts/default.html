@@ -72,6 +72,7 @@
   {% endif %}
   {% if page.product_review %}{% include product-review-jsonld.html %}{% endif %}
   {% if page.url contains "/watches/" or page.url == "/market-intelligence/" %}<link rel="stylesheet" href="/assets/css/market-tiers.css">{% endif %}
+  {% if page.url == "/" %}<meta name="mitgo-verification" content="e10d641c-e8bd-4770-b03c-dad9f5eb43f5" />{% endif %}
 </head>
 <body class="page-{{ body_class }}" data-watch-directory{% if page.private_tool %} data-private-tool{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
