@@ -58,6 +58,12 @@
   {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% elsif page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% if page.watch_redirect %}<meta http-equiv="refresh" content="0; url={{ page.watch_redirect | relative_url | escape }}">{% endif %}
   {% feed_meta %}
+  {% if page.url == "/" %}
+    {% include home-featured.html %}
+    {% if featured and featured.image %}
+    <link rel="preload" as="image" href="{{ hero_preload | relative_url }}" fetchpriority="high"{% if hero_srcset != "" %} imagesrcset="{{ hero_srcset }}" imagesizes="{{ hero_sizes }}"{% endif %}>
+    {% endif %}
+  {% endif %}
   {{ site_chrome[0] }}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/watch-search/search-box.css' | relative_url }}">
@@ -88,6 +94,7 @@
   </main>
   {{ site_chrome[2] }}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% if site_tracking %}<script src="{{ '/assets/js/public-funnel.js' | relative_url }}" defer></script>{% endif %}
   {% if page.private_tool %}{% include collector-metrics.html %}{% endif %}
   {% if page.body_class == "market" or page.body_class == "vault" %}
     <script defer src="{{ '/assets/js/collector-charts.js' | relative_url }}"></script>

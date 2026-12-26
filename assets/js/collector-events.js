@@ -12,14 +12,16 @@
     page_type:['collector_vault'], feature_location:['watch_form','watch_register','service_form'],
     chart_type:['brand_allocation','purchase_vs_estimate','service_by_year','gain_by_watch'],
     export_format:['csv','json'], import_status:['merge','replace'],
-    source_page:['collector_vault'], placement:['hero','ownership','watch_details','research','newsletter','navigation','watch'],
-    form_id:['10249343']
+    source_page:['collector_vault','watch_search'], placement:['hero','ownership','watch_details','research','newsletter','navigation','watch','article','footer','links_page'],
+    form_id:['10249343'], destination:['/app/','/collector-vault/'], action:['view']
   };
   const privateKeys = {
     collector_vault_view:['page_type'], vault_watch_add:['feature_location'], vault_watch_edit:['feature_location'],
     vault_watch_delete:['feature_location'], vault_service_add:['feature_location'], vault_chart_view:['chart_type'],
     vault_export:['export_format'], vault_import:['import_status'], vault_market_research_click:['placement'],
     ownership_calculator_click:['source_page','placement'], newsletter_signup:['source_page','form_id','placement'],
+    vault_cta_click:['source_page','placement','destination'],
+    watch_search_use:['source_page','action'],
     // Aggregate counts only. These carry no watch details and no user identifiers.
     wrist_check_logged:[], share_card_created:[], insurance_pdf_created:[]
   };
@@ -79,6 +81,9 @@
     frame = template.content.firstElementChild.cloneNode(true);
     document.body.append(frame);
   }
+  if (privatePage && location.pathname.indexOf('/watch-search') === 0) {
+    window.collectorEvent('watch_search_use', {source_page:'watch_search', action:'view'});
+  }
   document.addEventListener('ckjs:submission:complete', e => {
     if (!privatePage && e.target.matches?.('form[data-sv-form="10249343"]') && e.detail?.uid === 'ec0751750b') signup(e.target);
   });
@@ -90,6 +95,21 @@
       window.collectorEvent(kind + '_click', {source_page:page, placement:el.dataset.placement});
     } else if (isVault && el.dataset.research) {
       window.collectorEvent('vault_market_research_click', {placement:el.dataset.research});
+    }
+    if (privatePage && location.pathname.indexOf('/app') !== 0) {
+      let dest = '';
+      try {
+        const url = new URL(el.href, location.href);
+        const p = url.pathname;
+        if (url.hostname.replace(/^www\./, '') === 'mrtictoctalk.com' || url.origin === location.origin) {
+          if (p === '/app' || p === '/app/' || p.indexOf('/app/') === 0) dest = '/app/';
+          else if (p === '/collector-vault' || p === '/collector-vault/') dest = '/collector-vault/';
+        }
+      } catch { dest = ''; }
+      if (dest) {
+        const placement = el.closest('.desk-hero') ? 'hero' : el.closest('nav, .site-header') ? 'navigation' : el.closest('footer') ? 'footer' : 'article';
+        window.collectorEvent('vault_cta_click', {source_page: isVault ? 'collector_vault' : 'watch_search', placement, destination: dest});
+      }
     }
   });
 })();

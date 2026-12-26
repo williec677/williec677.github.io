@@ -5,20 +5,7 @@ title: "MrTicTocTalk Journal: Vintage Watch Buying Guides and Sold Price Researc
 seo_title: "MrTicTocTalk Journal: Rolex and Vintage Watch Guides"
 description: "Vintage watch buying guides, reference histories, and sold price research from the collector behind MrTicTocTalk."
 ---
-{%- assign discovery = site.data.journal_discovery -%}
-{%- assign evergreen_labels = discovery.guide_labels | concat: discovery.review_labels -%}
-{%- assign default_img = "/assets/img/brand/logo-full.png" -%}
-{%- assign featured = nil -%}
-{%- for post in site.posts -%}
-  {%- if post.image and post.image != "" and post.image != default_img and post.image != "/assets/img/og-default.png" -%}
-    {%- if post.featured == true -%}
-      {%- assign featured = post -%}
-      {%- break -%}
-    {%- elsif featured == nil and evergreen_labels contains post.category_label -%}
-      {%- assign featured = post -%}
-    {%- endif -%}
-  {%- endif -%}
-{%- endfor -%}
+{% include home-featured.html %}
 <section class="cover" aria-labelledby="cover-title">
   <div class="cover-inner">
     <div class="cover-copy">
@@ -30,7 +17,7 @@ description: "Vintage watch buying guides, reference histories, and sold price r
     {% if featured %}
     <a class="cover-story" href="{{ featured.url | relative_url }}">
       <figure>
-        <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: featured.title | escape }}" width="960" height="600" fetchpriority="high">
+        <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: featured.title | escape }}" width="960" height="600" fetchpriority="high"{% if hero_srcset != "" %} srcset="{{ hero_srcset }}" sizes="{{ hero_sizes }}"{% endif %}>
         <figcaption>
           <span class="cover-caption"><span class="kicker">Featured story</span>
             <span class="cover-headline">{{ featured.seo_title | default: featured.title }}</span>

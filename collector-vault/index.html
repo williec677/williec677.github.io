@@ -2,23 +2,57 @@
 layout: default
 body_class: vault
 private_tool: true
-title: Free Watch Collection Tracker
-description: Organize your watch collection, record purchases, track service expenses and manage personal value estimates with the free MrTicTocTalk Collector Vault.
+title: "Collector's Vault: Free Watch Collection Tracker"
+description: "Open Collector's Vault to organize your watch collection on this device, keep a Wishlist, and back up your records. No account is required."
 permalink: /collector-vault/
 searchable: true
 ---
 <link rel="stylesheet" href="{{ '/assets/css/vault-collection.css' | relative_url }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Where is my collection stored?","acceptedAnswer":{"@type":"Answer","text":"On this device, in this browser. It does not sync to an account. Export a backup before clearing browser data or changing devices."}},
+  {"@type":"Question","name":"Does Collector's Vault send my collection to Google Analytics?","acceptedAnswer":{"@type":"Answer","text":"No. The app does not load Google Analytics and sets no analytics cookies. This guide page can count a few anonymous actions, such as opening the app, and those counts never include watch details, names or prices."}},
+  {"@type":"Question","name":"Which backup should I keep?","acceptedAnswer":{"@type":"Answer","text":"Use the encrypted Full Vault backup in the app. It opens only with your passphrase. JSON, spreadsheet and Wishlist exports are not encrypted, so keep those files private."}}
+]}
+</script>
+
 <header class="desk-hero">
   <div><p class="desk-eyebrow">YOUR PERSONAL COLLECTOR SPACE</p>
     <h1>Every Watch. Every Story. <em>One Collection.</em></h1>
     <p>Organize your watches, track purchase prices, record service expenses and understand the ownership costs of your collection in one convenient place.</p>
-    <div class="desk-actions"><a class="button" href="{{ '/app/' | relative_url }}">Open the Collector's Vault app</a><a href="#manage">Add Your First Watch</a><a href="{{ '/market-intelligence/' | relative_url }}" data-research="hero">Explore Market Intelligence</a></div>
+    <div class="desk-actions"><a class="button" href="{{ '/app/' | relative_url }}">Open Collector's Vault</a><a href="#manage">Add Your First Watch</a><a href="{{ '/market-intelligence/' | relative_url }}" data-research="hero">Explore Market Intelligence</a></div>
   </div>
   {% include vault-artwork.html asset="vault-watch-collection" sizes="(min-width: 82rem) 35rem, (min-width: 47.5rem) 43vw, 92vw" alt="A leather travel case with four illustrated watches on a desk" %}
 </header>
-<p class="product-note"><a class="button" href="{{ '/app/' | relative_url }}">Get the Collector's Vault app</a></p>
+<p class="product-note"><a class="button" href="{{ '/app/' | relative_url }}">Open Collector's Vault</a></p>
 <p class="product-note">Your collection is saved in this browser. No account is required. Export a backup to keep your records safe.</p>
 <noscript><p>Enable JavaScript for the local register, charts and backup controls. You can still explore the Journal and research tools below.</p></noscript>
+
+<section class="product-section" id="about-collectors-vault" aria-labelledby="about-vault-title">
+  <h2 id="about-vault-title">About Collector's Vault</h2>
+  <p>Collector's Vault is the MrTicTocTalk app for a private watch collection. It keeps saved watches, Wishlist entries and backups on this device. No account is required. The app does not load Google Analytics.</p>
+  <p>This page is the guide to that app, and it also keeps a local register in this browser. Use Open Collector's Vault to manage the collection in the app.</p>
+  <h3>What you can do</h3>
+  <ul>
+    <li>Save watches you own and keep a separate Wishlist.</li>
+    <li>Record purchase details, service dates and your own value estimates.</li>
+    <li>Export an encrypted Full Vault backup, which opens only with your passphrase.</li>
+    <li>Install the app on a phone or computer from the browser menu.</li>
+  </ul>
+  <h3>Install Collector's Vault</h3>
+  <p>Open Collector's Vault, then use the browser install option.</p>
+  <ul>
+    <li>On iPhone or iPad, in Safari, tap Share, then Add to Home Screen, then Add.</li>
+    <li>On Android, open the browser menu, tap Add to Home screen or Install app, then confirm.</li>
+    <li>On a computer, open the browser menu and choose Install app or Add to Home screen.</li>
+  </ul>
+  <h3>Questions</h3>
+  <details><summary>Where is my collection stored?</summary><p>On this device, in this browser. It does not sync to an account. Export a backup before clearing browser data or changing devices.</p></details>
+  <details><summary>Does Collector's Vault send my collection to Google Analytics?</summary><p>No. The app does not load Google Analytics and sets no analytics cookies. This guide page can count a few anonymous actions, such as opening the app, and those counts never include watch details, names or prices.</p></details>
+  <details><summary>Which backup should I keep?</summary><p>Use the encrypted Full Vault backup in the app. It opens only with your passphrase. JSON, spreadsheet and Wishlist exports are not encrypted, so keep those files private.</p></details>
+  <p><a class="button" href="{{ '/app/' | relative_url }}">Open Collector's Vault</a></p>
+</section>
+
 <div id="vault" data-base="{{ site.baseurl }}" data-calculator="{{ '/tools/ownership-calculator/' | relative_url }}">
   <p role="status" id="vault-status" tabindex="-1"></p>
   <input type="file" id="owner-photo-input" accept="image/*" hidden>
