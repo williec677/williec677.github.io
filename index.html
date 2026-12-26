@@ -17,7 +17,10 @@ description: "Vintage watch buying guides, reference histories, and sold price r
     {% if featured %}
     <a class="cover-story" href="{{ featured.url | relative_url }}">
       <figure>
-        <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: featured.title | escape }}" width="960" height="600" fetchpriority="high"{% if hero_srcset != "" %} srcset="{{ hero_srcset }}" sizes="{{ hero_sizes }}"{% endif %}>
+        {% if hero_mobile_srcset != "" %}<picture>
+          <source media="{{ hero_mobile_media }}" type="image/webp" srcset="{% assign hero_mobile_parts = hero_mobile_srcset | split: ', ' %}{% for part in hero_mobile_parts %}{% assign bits = part | split: ' ' %}{{ bits[0] | relative_url }} {{ bits[1] }}{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="{{ hero_sizes }}">
+        {% endif %}<img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: featured.title | escape }}" width="960" height="600" fetchpriority="high"{% if hero_srcset != "" and hero_mobile_srcset == "" %} srcset="{{ hero_srcset }}" sizes="{{ hero_sizes }}"{% endif %}>{% if hero_mobile_srcset != "" %}
+        </picture>{% endif %}
         <figcaption>
           <span class="cover-caption"><span class="kicker">Featured story</span>
             <span class="cover-headline">{{ featured.seo_title | default: featured.title }}</span>

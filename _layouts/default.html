@@ -61,7 +61,9 @@
   {% if page.url == "/" %}
     {% include home-featured.html %}
     {% if featured and featured.image %}
-    <link rel="preload" as="image" href="{{ hero_preload | relative_url }}" fetchpriority="high"{% if hero_srcset != "" %} imagesrcset="{{ hero_srcset }}" imagesizes="{{ hero_sizes }}"{% endif %}>
+    {% if hero_mobile_srcset != "" %}<link rel="preload" as="image" type="image/webp" media="{{ hero_mobile_media }}" imagesrcset="{% assign hero_mobile_parts = hero_mobile_srcset | split: ', ' %}{% for part in hero_mobile_parts %}{% assign bits = part | split: ' ' %}{{ bits[0] | relative_url }} {{ bits[1] }}{% unless forloop.last %}, {% endunless %}{% endfor %}" imagesizes="{{ hero_sizes }}" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" media="{{ hero_desktop_media }}" href="{{ featured.image | relative_url }}" fetchpriority="high">
+    {% else %}<link rel="preload" as="image" href="{{ hero_preload | relative_url }}" fetchpriority="high"{% if hero_srcset != "" %} imagesrcset="{{ hero_srcset }}" imagesizes="{{ hero_sizes }}"{% endif %}>{% endif %}
     {% endif %}
   {% endif %}
   {{ site_chrome[0] }}

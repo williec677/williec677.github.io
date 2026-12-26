@@ -54,8 +54,13 @@ test('homepage LCP hero uses responsive sources, dimensions and high fetch prior
   const featured = read('_includes/home-featured.html');
   assert.match(index, /fetchpriority="high"/);
   assert.match(index, /width="960" height="600"/);
-  assert.match(index, /srcset="\{\{ hero_srcset \}\}"/);
+  assert.match(index, /<picture>/);
+  assert.match(index, /<source media="\{\{ hero_mobile_media \}\}" type="image\/webp" srcset=/);
   assert.match(index, /sizes="\{\{ hero_sizes \}\}"/);
+  assert.match(featured, /hero_mobile_media = "\(max-width: 767px\)"/);
+  assert.match(featured, /hero_sizes = "100vw"/);
+  assert.match(layout, /media="\{\{ hero_mobile_media \}\}"/);
+  assert.match(layout, /media="\{\{ hero_desktop_media \}\}"/);
   assert.match(featured, /-480w\.webp/);
   assert.match(featured, /-768w\.webp/);
   assert.match(layout, /rel="preload" as="image"/);
