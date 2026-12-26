@@ -7,6 +7,9 @@ date: 2026-12-26 09:00:00 -0500
 category_label: Buying Guide
 cluster: affordable
 affiliate: true
+image: "/assets/img/watches/hamilton-khaki-field-mechanical.webp"
+image_alt: "Official Hamilton product photo of the Khaki Field Mechanical 38mm H69439931 with a black dial on a green textile strap"
+image_credit: "Hamilton"
 tags: [straps, watch-straps, hamilton, khaki-field, nato, canvas, leather, rubber, affordable]
 related_urls:
   - /hamilton-khaki-field-buyers-guide/

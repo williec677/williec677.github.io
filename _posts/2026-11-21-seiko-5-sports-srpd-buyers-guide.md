@@ -96,7 +96,7 @@ At Seiko's own US store, the core steel models carry an MSRP of $350 USD. On the
 * **Market value:** WatchCharts estimates a private sale price of about $214 USD for the SRPD55 as of November 12, 2026, and about $269 USD from a pre owned dealer ([WatchCharts](https://watchcharts.com/watch_model/1657-seiko-5-sports-srpd55/overview)). That is a model estimate, not a single sold price.
 * **Used:** Check the {% include aff.html network="ebay" url="https://www.ebay.com/sch/i.html?_nkw=seiko+5+sports+srpd55&LH_Sold=1&LH_Complete=1" text="eBay sold filter for the SRPD55" %} before making an offer. Use the WatchCharts estimate as a sanity check, and compare condition and box and papers carefully. My [sold prices guide](/how-to-find-real-sold-prices-for-vintage-watches/) explains how to filter out the noise.
 
-You can also browse my page of [Seiko watches you can buy now](/available-now/seiko/).
+You can also browse my page of [Seiko watches you can buy now](/available-now/seiko/). Spending holiday cash on a first automatic? The SRPD55 leads my list of the [best watches to buy with holiday cash under $500 and $1,000 USD](/best-watches-holiday-cash-under-500-and-1000-2027/).
 
 {% include ebay-shop.html q="seiko+5+sports+srpd55" label="Seiko 5 Sports SRPD55" q2="seiko+5+sports+srpd63" label2="Seiko 5 Sports SRPD63" %}
 
