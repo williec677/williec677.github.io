@@ -397,7 +397,10 @@ async function clearJournal() {
   if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) {
     throw Error('The import recovery journal could not be cleared.');
   }
-  try { await flushEncrypted(); } catch { /* Retried on next save. */ }
+  // With passphrase protection on, removeItem only clears the journal from memory. The removal is persisted
+  // only when flushEncrypted() succeeds, so its failure must stop cleanup: otherwise encrypted storage could
+  // still hold the journal while the IndexedDB photo recovery copy is already gone.
+  await flushEncrypted();
   try { await clearPhotoCopies(); } catch { /* Orphaned photo copies are removed on the next cleanup. */ }
 }
 

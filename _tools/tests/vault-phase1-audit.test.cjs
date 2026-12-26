@@ -492,7 +492,9 @@ function installJournalIndexedDB() {
 }
 
 class QuotaStorage extends MemoryStorage {
+  get length() { return this.m.size; }
   setItem(k, v) {
+    if (this.failOn && this.failOn(String(k), String(v))) throw new Error('QuotaExceededError');
     const next = new Map(this.m); next.set(String(k), String(v));
     let size = 0;
     for (const [key, value] of next) size += (key.length + value.length) * 2;
@@ -685,4 +687,39 @@ test('recovery fails explicitly and keeps the journal when the expected IndexedD
   await assert.rejects(ctx.backup.recoverInterruptedImport(ctx.latestPhotos), /photo recovery copy.*missing or unreadable/);
   assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
   delete globalThis.indexedDB;
+});
+
+test('with passphrase protection, a failed encrypted flush while clearing the journal keeps the IndexedDB photo copies', async () => {
+  const {ctx, databases} = await bigPhotoFixture();
+  const journalIndexedDB = globalThis.indexedDB;
+  const store = await load('app/collection-store.js');
+  store._debug.reset(ctx.storage);
+  store.install(ctx.storage);
+  try {
+    // Turn on passphrase protection without the photo database, then restore the journal IndexedDB mock.
+    delete globalThis.indexedDB;
+    await store.enableEncryption('correct horse battery staple');
+    await store.flush();
+    globalThis.indexedDB = journalIndexedDB;
+    assert.equal(store.status().mode, 'unlocked');
+    const order = traceCleanup(ctx, databases);
+    let failedFlush = false;
+    await assert.rejects(ctx.backup.stagedImport(ctx.latestPhotos, async () => {
+      // The import itself commits, then persisting the journal removal to encrypted storage fails.
+      ctx.storage.failOn = key => key === store.SEALED_KEY || key === store.STAGING_KEY;
+      failedFlush = true;
+      return 'committed';
+    }));
+    assert.equal(failedFlush, true);
+    // The journal left memory, but its removal was not persisted, so the photo copies must stay.
+    assert.equal(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+    assert.ok(order.includes('remove-journal'));
+    assert.ok(!order.slice(order.indexOf('remove-journal')).includes('delete-photo-copies'), order.join(','));
+    assert.equal(journalCopies(databases), 1);
+    ctx.storage.failOn = null;
+  } finally {
+    ctx.storage.failOn = null;
+    store._debug.reset(ctx.storage);
+    delete globalThis.indexedDB;
+  }
 });
