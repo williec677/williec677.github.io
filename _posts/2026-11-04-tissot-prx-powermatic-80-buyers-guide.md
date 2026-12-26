@@ -140,6 +140,8 @@ The PRX is one of the few integrated bracelet watches that rewards a strap swap.
 * **A link removal tool.** Sizing the bracelet yourself saves a trip to a jeweler. A basic {% include aff.html network="amazon" url="https://www.amazon.com/s?k=watch+link+removal+tool" text="watch link removal tool" %} does the job if you go slowly.
 * **Skip the winder.** With 80 hours of reserve, most people who rotate two or three watches will never need one. Spend that money on the strap.
 
+Still deciding where your holiday cash should go? The PRX Powermatic 80 is one of my top picks in the [best watches to buy with holiday cash under $500 and $1,000 USD](/best-watches-holiday-cash-under-500-and-1000-2027/).
+
 ## FAQ
 
 ### Is the Tissot PRX Powermatic 80 worth it?
