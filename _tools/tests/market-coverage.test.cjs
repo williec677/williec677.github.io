@@ -45,7 +45,17 @@ test('built market coverage matches the published dataset exactly', t => {
   const value = key => {
     const match = html.match(new RegExp('data-coverage="' + key + '">([\\s\\S]*?)</td>'));
     assert.ok(match, 'missing coverage value ' + key);
-    return match[1].replace(/<[^>]+>/g, '').trim();
+    const cell = match[1].trim();
+    // Read the visible text without rewriting markup. A date cell is one <time> element, so take the
+    // text between its tags by position. Any other cell must be plain text with no markup at all.
+    if (cell.startsWith('<time ') && cell.endsWith('</time>')) {
+      const openEnd = cell.indexOf('>');
+      const text = openEnd < 0 ? '' : cell.slice(openEnd + 1, cell.length - '</time>'.length);
+      assert.ok(openEnd > 0 && !/[<>]/.test(text), 'unexpected markup in coverage value ' + key + ': ' + cell);
+      return text.trim();
+    }
+    assert.ok(!/[<>]/.test(cell), 'unexpected markup in coverage value ' + key + ': ' + cell);
+    return cell;
   };
   const dates = prices.map(row => row.observed_date).sort();
   assert.equal(value('variants'), String(prices.length));
