@@ -12,6 +12,7 @@ image_alt: "Official Hamilton product photo of the Khaki Field Mechanical 38mm H
 image_credit: "Hamilton"
 related_urls:
   - /best-affordable-watch-straps/
+  - /best-watch-straps-hamilton-khaki-field-38mm-20mm/
   - /how-to-find-real-sold-prices-for-vintage-watches/
 ---
 Every collection needs a watch you never have to think about. Something you can throw on for a hike, a flight, or a Saturday in the yard, that still looks right with a jacket on Monday. For a lot of us, that watch is a Hamilton Khaki Field. And honestly? It earns that spot. Swiss made, sapphire crystal, an 80 hour movement, and real military roots, all for well under four figures.
@@ -88,7 +89,7 @@ Here is the simplest way I can put it.
 
 ## Straps: the cheapest upgrade in watches
 
-The Khaki Field is the ultimate strap monster. A canvas, NATO, or suede strap changes the whole personality of the watch. Check fit first: the Mechanical and both 38mm Autos take 20mm, while the Auto 42 takes 22mm. My Strap Finder pages for the [Khaki Field Mechanical](/strap-finder/hamilton-khaki-field-mechanical/), the [Khaki Field Auto 38](/strap-finder/hamilton-khaki-field-auto-38/), and the [Khaki Field Auto 42](/strap-finder/hamilton-khaki-field-auto-42/) have style ideas, and the [lug width chart](/watch-lug-width-chart/) covers other popular watches. For strap styles and prices, see my guide to the [best affordable watch straps](/best-affordable-watch-straps/).
+The Khaki Field is the ultimate strap monster. A canvas, NATO, or suede strap changes the whole personality of the watch. Check fit first: the Mechanical and both 38mm Autos take 20mm, while the Auto 42 takes 22mm. My Strap Finder pages for the [Khaki Field Mechanical](/strap-finder/hamilton-khaki-field-mechanical/), the [Khaki Field Auto 38](/strap-finder/hamilton-khaki-field-auto-38/), and the [Khaki Field Auto 42](/strap-finder/hamilton-khaki-field-auto-42/) have style ideas, and the [lug width chart](/watch-lug-width-chart/) covers other popular watches. For strap styles and prices, see my guide to the [best affordable watch straps](/best-affordable-watch-straps/). For specific 20mm picks, see my guide to the [best watch straps for the Hamilton Khaki Field 38mm](/best-watch-straps-hamilton-khaki-field-38mm-20mm/).
 
 For a quick swap, a {% include aff.html network="amazon" url="https://www.amazon.com/s?k=20mm+nato+watch+strap" text="20mm NATO strap" %} or a {% include aff.html network="amazon" url="https://www.amazon.com/s?k=spring+bar+tool" text="spring bar tool" %} is all you need.
 
