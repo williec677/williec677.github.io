@@ -476,7 +476,7 @@ function shoppingLink(watch) {
   const root = make('div', undefined, 'shopping');
   shoppingRequest ??= Promise.all([
     import('./price-search.mjs'),
-    fetch('../watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    fetch('../watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
       .then(response => response.ok ? response.json() : [])
       .catch(() => [])
   ]);
@@ -734,17 +734,27 @@ function renderSummary(watches) {
     ? formatValue(amounts.reduce((sum, amount) => sum + BigInt(amount), 0n)) + ' (' + countLabel(amounts.length) + ')'
     : 'Unavailable';
   includePaid.disabled = !purchases.length;
+  // Money amounts are optional for every share and stay off until the owner turns them on.
+  const includeValues = byId('include-values');
+  const showValues = Boolean(includeValues?.checked);
+  includePaid.disabled = !purchases.length || !showValues;
   byId('share-text').textContent = [
     "Collector's Vault · " + countLabel(watches.length),
     ...[...brands].sort((a, b) => b[1] - a[1]).map(([brand, count]) => brand + ' · ' + count),
     catalogue ? progress.ids.size + ' of ' + catalogue.index.count + ' unique variants' : 'Catalogue unavailable',
-    'Verified value · ' + total(verified),
-    // Purchase totals stay private unless the owner opts in.
-    ...(includePaid.checked && purchases.length ? ['Purchase total · ' + total(purchases)] : [])
+    ...(showValues ? ['Verified value · ' + total(verified)] : []),
+    // Purchase totals stay private unless the owner opts in, and only together with collection values.
+    ...(showValues && includePaid.checked && purchases.length ? ['Purchase total · ' + total(purchases)] : [])
   ].join('\n');
+  const fields = byId('share-fields');
+  if (fields) fields.textContent = 'Included fields: watch count, brands, and catalogue progress' +
+    (showValues ? ', collection value' : '') +
+    (showValues && includePaid.checked && purchases.length ? ', purchase price total' : '') +
+    '. Serial numbers are never included.';
 }
 
 includePaid.addEventListener('change', () => renderSummary(state.watches));
+byId('include-values')?.addEventListener('change', () => renderSummary(state.watches));
 
 byId('share-summary').addEventListener('click', async () => {
   const text = byId('share-text').textContent;
@@ -1377,7 +1387,8 @@ function brandMeter(name) {
 function showBrandProgress() {
   const root = byId('brand-progress');
   root.replaceChildren();
-  if (filters.brand) root.append(brandMeter(filters.brand));
+  // Facet filters load after the saved collection can render, so filters may still be undefined here.
+  if (filters?.brand) root.append(brandMeter(filters.brand));
 }
 
 // Visible, accessible catalogue loading state with a Retry button, so a slow connection never shows a blank result list.
@@ -1428,7 +1439,7 @@ function startSearchPrefetch() {
   };
   const prefetch = {
     searchIndex: fetchJsonQuick('/watch-search/data/search-index.json'),
-    nicknames: fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    nicknames: fetch('/watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
       .then(r => r.ok ? r.json() : []).then(d => Array.isArray(d) ? d : []).catch(() => [])
   };
   // Mark a failed prefetch as handled so it never logs an unhandled rejection; loaders still see the failure.
@@ -1441,7 +1452,7 @@ function startSearchPrefetch() {
 // search-index.json through preloadCatalogue() and never request a search shard.
 let splitSearch, splitSearchModule, splitView, splitNicknames;
 function splitNicknamesPromise() {
-  splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+  splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
     .then(response => response.ok ? response.json() : []).then(data => Array.isArray(data) ? data : []).catch(() => []);
   return splitNicknames;
 }
@@ -2419,6 +2430,25 @@ if (handedOff && initialTab === 'add' && query.value.trim()) {
 }
 
 window.addEventListener('vault-unlocked', () => { privateDomCleared = false; reloadCollection(); latestPhotos().catch(() => {}); });
+
+// If an import was interrupted (browser closed, tab killed, storage failure), put back the records and photos
+// saved before that import. Only loads the backup module when an unfinished import journal exists.
+async function recoverInterruptedImportIfNeeded() {
+  try {
+    if (isLocked()) return;
+    if (localStorage.getItem('mrtictoctalk:vault-sealed:v1')) await ensureVaultSecurity();
+    if (!localStorage.getItem('mrtictoctalk:app-import-journal:v1')) return;
+    const { recoverInterruptedImport } = await import('./backup.js');
+    if (await recoverInterruptedImport(latestPhotos)) {
+      reloadCollection();
+      latestPhotos().catch(() => {});
+      byId('status').textContent = 'An earlier import did not finish. Your records and photos from before that import were restored.';
+    }
+  } catch { /* Locked or unavailable storage: try again after unlock. */ }
+}
+recoverInterruptedImportIfNeeded();
+window.addEventListener('vault-unlocked', () => { recoverInterruptedImportIfNeeded(); });
+
 subscribeVaultLock(lockState => { if (lockState?.locked) clearPrivateVaultDom(); });
 window.addEventListener('vault-erased', () => clearPrivateVaultDom());
 

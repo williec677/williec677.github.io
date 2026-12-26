@@ -29,12 +29,22 @@ description: Track your watch collection, compare verified prices with Wishlist 
     </div>
     <details class="surface" id="share-card" hidden>
       <summary>Share Summary</summary>
-      <p id="share-text"></p>
-      <label class="share-option"><input type="checkbox" id="include-paid" autocomplete="off"> Include purchase price total</label>
-      <p class="label">Includes values in USD. Review before sharing.</p>
-      <button type="button" class="secondary" id="share-summary">Share summary</button>
-      <p role="status" id="share-status"></p>
-      <p class="label share-fallback">In Instagram or in-app browsers, press and hold the image to save.</p>
+      <section id="share-text-section" aria-labelledby="share-text-title">
+        <h3 id="share-text-title">Share collection text</h3>
+        <p class="label">This shares or copies text only. It never includes serial numbers. Money amounts stay off unless you turn them on.</p>
+        <label class="share-option"><input type="checkbox" id="include-values" autocomplete="off"> Include collection value</label>
+        <label class="share-option"><input type="checkbox" id="include-paid" autocomplete="off"> Include purchase price total</label>
+        <p class="label" id="share-preview-label">Preview of the exact text that will be shared:</p>
+        <p id="share-text" aria-labelledby="share-preview-label"></p>
+        <p class="label" id="share-fields">Included fields: watch count, brands, and catalogue progress.</p>
+        <button type="button" class="secondary" id="share-summary">Share collection text</button>
+        <p role="status" id="share-status"></p>
+      </section>
+      <section id="share-image-section" aria-labelledby="share-image-title">
+        <h3 id="share-image-title">Create collection image</h3>
+        <p class="label share-fallback">Share cards are images made in the full Vault. Open the full Vault, choose a share card, and check its preview before you save or share it. In Instagram or in-app browsers, press and hold the image to save. Share cards never show serial numbers, and they show money amounts only if you turn that on.</p>
+        <a class="secondary" href="/collector-vault/" data-full-vault id="create-share-image">Create collection image in the full Vault</a>
+      </section>
     </details>
     <div id="collection-progress" hidden></div>
     <div class="value-summary">
@@ -93,7 +103,8 @@ description: Track your watch collection, compare verified prices with Wishlist 
       <summary>About Collector's Vault and FAQs</summary>
       <p>Build a private watch inventory by searching the catalogue or entering a watch manually. Record purchases, track unique variants and compare your collection with dated price observations.</p>
       <h3>Where are my watches saved?</h3>
-      <p>This browser stores your collection on this device. Before clearing browser data or changing devices, export both JSON backups from More. Import each file in your new browser.</p>
+      <p>This browser stores your collection on this device. To move your entire collection to another device, export an encrypted Full Vault backup. Import that file on your new device and verify your restored collection before removing the original.</p>
+      <p>Individual JSON and CSV exports stay available under More as advanced options. They are not encrypted, so keep them private.</p>
       <h3>How do Wishlist targets work?</h3>
       <p>Edit a watch to set a USD target. For an exact match, the Vault flags each qualifying price tier separately. Official Retail (MSRP) uses the brand's official price. Dealer Asking and Completed Sold each use the latest dated median based on at least 3 comparable prices in that category. An asking price does not guarantee a sale.</p>
     </details>
@@ -197,14 +208,17 @@ description: Track your watch collection, compare verified prices with Wishlist 
     <div id="install-more" class="surface install" hidden></div>
     <div class="surface">
       <h2>Backups</h2>
-      <p>Collection and Wishlist backups are separate.</p>
+      <p>Recommended: use Export Encrypted Full Vault Backup below to back up or move your entire collection in one file that only opens with your passphrase.</p>
+      <p>Advanced options: the JSON, spreadsheet (CSV), Wishlist and standard Full Vault Bundle exports are not encrypted. Before any of them downloads, you will see a privacy warning. They may contain serial numbers, purchase information, photos and collection values, and downloaded files sit outside the app, so the app cannot encrypt or delete them.</p>
+      <p>Collection and Wishlist backups are separate. Exporting only a Wishlist or a spreadsheet does not reset the backup reminder.</p>
       <p id="backup-reminder" hidden>Your collection is due for a backup.</p>
+      <p id="unencrypted-export-warning" class="privacy-warning" role="note">Privacy warning: the JSON backup, spreadsheet (CSV) and Wishlist exports below are not encrypted. They may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private, or use the encrypted Full Vault backup instead.</p>
       <div class="actions">
-        <button id="export-json" type="button" class="primary">Export backup (JSON)</button>
-        <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV)</button>
-        <button id="export-wishlist" type="button" class="secondary">Export Wishlist (JSON)</button>
+        <button id="export-json" type="button" class="secondary">Export backup (JSON, unencrypted)</button>
+        <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV, unencrypted)</button>
+        <button id="export-wishlist" type="button" class="secondary">Export Wishlist (JSON, unencrypted)</button>
       </div>
-      <button type="button" class="secondary" id="recovery" hidden>Download collection before last replacement</button>
+      <button type="button" class="secondary" id="recovery" hidden aria-describedby="unencrypted-export-warning">Download collection before last replacement (unencrypted)</button>
       <form id="backup-import">
         <label>Collection import
           <select id="restore-mode">

@@ -21,7 +21,8 @@ export const PRIVATE_KEYS = [
   'mrtictoctalk:/collector-vault/:v2', 'mrtictoctalk:my-collection',
   RECOVERY_KEY, 'mrtictoctalk:app-wishlist:v1', 'mrtictoctalk:app-prefs:v1',
   'mrtictoctalk:app-value-history:v1', 'mrtictoctalk:app-binders:v1',
-  'mrtictoctalk:vault-extras:v1', 'mrtictoctalk:app-dismissed-ownership:v1'
+  'mrtictoctalk:vault-extras:v1', 'mrtictoctalk:app-dismissed-ownership:v1',
+  'mrtictoctalk:app-import-journal:v1'
 ];
 const LEGACY_PREFIX = 'mrtictoctalk:/collector-vault/:v1:';
 export const isPrivateKey = key => typeof key === 'string' &&

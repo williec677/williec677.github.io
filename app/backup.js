@@ -74,7 +74,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       content = withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll());
     } else content = vaultCSV(current);
     download(content, 'MrTicTocTalk-Vault.' + format, json ? 'application/json' : 'text/csv;charset=utf-8');
-    if (!json) return 'Your export is ready to download.';
+    // A spreadsheet is not a complete backup, so it never resets the backup reminder.
+    if (!json || !resetsBackupReminder('json')) return 'Your export is ready to download. It is not encrypted.';
     try { await db.markBackedUp(current.revision); }
     catch { return 'Your export is ready to download. The backup reminder could not be updated.'; }
     finally { reload(); }
@@ -138,15 +139,20 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       catch { skipped++; }
     }
 
-    const restored = await restoreRecords(incoming, action, current);
+    let restored;
     try {
-      for (const [id, photo] of prepared) await photoStore.set(id, photo);
-      if (extras) {
-        const store = openExtras();
-        store.save(mergeExtras(store.load(), extras));
-      }
-      if (portfolio) restorePortfolio(portfolio, restored.watches);
-    } catch {
+      ({ result: restored } = await stagedImport(latestPhotos, async () => {
+        const done = await restoreRecords(incoming, action, current);
+        for (const [id, photo] of prepared) await photoStore.set(id, photo);
+        if (extras) {
+          const store = openExtras();
+          store.save(mergeExtras(store.load(), extras));
+        }
+        if (portfolio) restorePortfolio(portfolio, restored.watches);
+        return done;
+      }));
+    } catch (error) {
+      if (error.rolledBack) throw error;
       throw Error('Watches were restored, but some photos, Wrist Check data or portfolio data could not be saved. Free up browser space and try this backup again.');
     } finally {
       reload();
@@ -161,7 +167,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   byId('export-csv').addEventListener('click', () => operation(() => exportCollection('csv')));
   byId('export-wishlist').addEventListener('click', () => operation(() => {
     download(wishlistBackup(wishlist.load()), 'MrTicTocTalk-Wishlist.json', 'application/json');
-    return 'Your Wishlist backup is ready to download.';
+    return 'Your Wishlist export is ready to download. It is not encrypted, and it does not reset the collection backup reminder.';
   }));
 
   const showClear = () => { clear.hidden = !input.files.length; };
@@ -185,7 +191,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         if (!window.confirm('Merge ' + wanted.length + ' Wishlist entries? Saved matches will be kept.')) {
           return 'Restore cancelled.';
         }
-        await wishlist.merge(wanted);
+        await stagedImport(latestPhotos, () => wishlist.merge(wanted));
         reloadWishlist();
         note = 'Wishlist backup imported. For matching IDs, the saved Wishlist entry was kept.';
       } else note = await importCollection(raw);
@@ -202,6 +208,400 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
+
+// ---------- Phase 1 audit (Dec 26, 2026): backup privacy, per-record verification, interrupted import recovery ----------
+
+export const IMPORT_JOURNAL_KEY = 'mrtictoctalk:app-import-journal:v1';
+const HISTORY_KEY = 'mrtictoctalk:app-value-history:v1';
+const BINDERS_KEY = 'mrtictoctalk:app-binders:v1';
+const EXTRAS_KEY = 'mrtictoctalk:vault-extras:v1';
+const SNAPSHOT_KEYS = [
+  'mrtictoctalk:collection:v1', 'mrtictoctalk:collection:v1:legacy-backup', 'mrtictoctalk:/collector-vault/:v2',
+  'mrtictoctalk:my-collection', RECOVERY_KEY, WISHLIST_KEY, PREFS, HISTORY_KEY, BINDERS_KEY, EXTRAS_KEY, DISMISSED_KEY
+];
+const LEGACY_VAULT_PREFIX = 'mrtictoctalk:/collector-vault/:v1:';
+
+// Only a complete backup resets the backup reminder. A Wishlist file or a spreadsheet never does.
+export const COMPLETE_BACKUP_KINDS = Object.freeze(['json', 'bundle', 'encrypted']);
+export const resetsBackupReminder = kind => COMPLETE_BACKUP_KINDS.includes(kind);
+
+export const UNENCRYPTED_EXPORT_WARNING =
+  'This file is NOT encrypted. Anyone who opens it can read what it contains, which may include serial numbers, ' +
+  'purchase information, photos and collection values. Once downloaded, it sits outside this app, so the app cannot ' +
+  'encrypt it or delete it for you. Keep it private. For a backup only you can open, use Export Encrypted Full Vault Backup.';
+
+async function markCompleteBackup(db, reload) {
+  const current = db.load();
+  if (current.error) return false;
+  try { await db.markBackedUp(current.revision); return true; }
+  catch { return false; }
+  finally { reload?.(); }
+}
+
+function snapshotKeys() {
+  const keys = new Set(SNAPSHOT_KEYS);
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(LEGACY_VAULT_PREFIX)) keys.add(key);
+    }
+  } catch { /* Storage unavailable; the import itself will report it. */ }
+  return [...keys];
+}
+
+async function photoRecords(store) {
+  if (!store) return null;
+  if (typeof store.exportAll === 'function') return { ...(await store.exportAll()) };
+  return null;
+}
+
+// Photo rollback copies live in their own IndexedDB database, never in localStorage, so large photo
+// collections cannot overflow the small localStorage quota. Copies are AES-256-GCM encrypted with a random
+// key kept inside the localStorage journal, which is itself encrypted at rest when passphrase protection is on.
+export const PHOTO_JOURNAL_DB = 'mrtictoctalk-vault-import-photos';
+const PHOTO_JOURNAL_STORE = 'copies';
+// Same-session fallback when IndexedDB is unavailable (for example in tests).
+let memoryPhotoCopies = null;
+
+function openPhotoJournalDb() {
+  return new Promise((resolve, reject) => {
+    if (!globalThis.indexedDB) { reject(Error('IndexedDB unavailable')); return; }
+    const request = indexedDB.open(PHOTO_JOURNAL_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(PHOTO_JOURNAL_STORE)) request.result.createObjectStore(PHOTO_JOURNAL_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? Error('Photo recovery storage unavailable.'));
+  });
+}
+
+async function photoJournalTx(mode, work) {
+  const db = await openPhotoJournalDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(PHOTO_JOURNAL_STORE, mode);
+      const result = work(tx.objectStore(PHOTO_JOURNAL_STORE));
+      tx.oncomplete = () => resolve(result?.result);
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo recovery storage unavailable.'));
+    });
+  } finally { db.close(); }
+}
+
+const bytesToBase64 = bytes => {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+};
+const base64ToBytes = text => Uint8Array.from(atob(text), char => char.charCodeAt(0));
+
+async function savePhotoCopies(photos) {
+  if (!photos) return { photoIds: null, photoKey: null, photoStore: 'none' };
+  const photoIds = Object.keys(photos);
+  if (!globalThis.indexedDB) {
+    memoryPhotoCopies = { ...photos };
+    return { photoIds, photoKey: null, photoStore: 'memory' };
+  }
+  const subtle = globalThis.crypto.subtle;
+  const key = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+  const plain = new TextEncoder().encode(JSON.stringify(photos));
+  const data = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+  const rawKey = new Uint8Array(await subtle.exportKey('raw', key));
+  await photoJournalTx('readwrite', store => store.put({ iv: bytesToBase64(iv), data: bytesToBase64(data) }, 'current'));
+  return { photoIds, photoKey: bytesToBase64(rawKey), photoStore: 'indexeddb' };
+}
+
+async function loadPhotoCopies(journal) {
+  if (!journal.photoIds) return null;
+  if (journal.photoStore === 'memory') return memoryPhotoCopies ? { ...memoryPhotoCopies } : null;
+  if (journal.photoStore !== 'indexeddb' || !globalThis.indexedDB) return null;
+  const record = await photoJournalTx('readonly', store => store.get('current'));
+  if (!record) return null;
+  const subtle = globalThis.crypto.subtle;
+  const key = await subtle.importKey('raw', base64ToBytes(journal.photoKey), { name: 'AES-GCM' }, false, ['decrypt']);
+  const plain = await subtle.decrypt({ name: 'AES-GCM', iv: base64ToBytes(record.iv) }, key, base64ToBytes(record.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function clearPhotoCopies() {
+  memoryPhotoCopies = null;
+  if (!globalThis.indexedDB) return;
+  try { await photoJournalTx('readwrite', store => store.delete('current')); } catch { /* Nothing to clean. */ }
+}
+
+// Captures every record before an import writes anything. The localStorage journal holds only record keys,
+// photo IDs and the photo copy key; the photo copies themselves go to IndexedDB.
+export async function captureVaultSnapshot(latestPhotos) {
+  const keys = {};
+  for (const key of snapshotKeys()) keys[key] = localStorage.getItem(key);
+  let photos = null;
+  if (latestPhotos) {
+    const store = await latestPhotos();
+    photos = await photoRecords(store);
+  }
+  const saved = await savePhotoCopies(photos);
+  return { format: 'mrtictoctalk-vault-import-journal-v2', started: new Date().toISOString(), keys, ...saved };
+}
+
+async function restoreVaultSnapshot(snapshot, latestPhotos) {
+  for (const [key, value] of Object.entries(snapshot.keys ?? {})) {
+    if (key === IMPORT_JOURNAL_KEY) continue;
+    if (value === null || value === undefined) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  }
+  // Keys created by the interrupted import (for example a legacy key) are removed.
+  for (const key of snapshotKeys()) {
+    if (!(key in (snapshot.keys ?? {}))) localStorage.removeItem(key);
+  }
+  // Older v1 journals kept photo data inline.
+  let photos = snapshot.photos ?? null;
+  if (!photos && expectsPhotoCopies(snapshot)) {
+    // A journal that expects a photo recovery copy must never report success without it.
+    try { photos = await loadPhotoCopies(snapshot); }
+    catch { throw missingPhotoCopies(); }
+    if (!photos || typeof photos !== 'object') throw missingPhotoCopies();
+  } else if (!photos && !snapshot.photos) {
+    photos = await loadPhotoCopies(snapshot);
+  }
+  if (photos && latestPhotos) {
+    const { jpegFromDataUrl, thumbFromBlob } = await import('../assets/js/vault-photos.js');
+    const store = await latestPhotos();
+    const now = (await photoRecords(store)) ?? {};
+    for (const id of Object.keys(now)) {
+      if (!(id in photos) && typeof store.remove === 'function') await store.remove(id);
+    }
+    for (const [id, data] of Object.entries(photos)) {
+      if (now[id] === data) continue;
+      const full = jpegFromDataUrl(data);
+      if (full) await store.set(id, { full, ...await thumbFromBlob(full) });
+    }
+  }
+  try { await flushEncrypted(); } catch { /* Reported by the caller if records cannot be read back. */ }
+}
+
+function readJournal() {
+  try {
+    const raw = localStorage.getItem(IMPORT_JOURNAL_KEY);
+    if (!raw) return null;
+    const journal = JSON.parse(raw);
+    return ['mrtictoctalk-vault-import-journal-v1', 'mrtictoctalk-vault-import-journal-v2'].includes(journal?.format) ? journal : null;
+  } catch { return null; }
+}
+
+async function clearJournal() {
+  // Remove the localStorage journal first and confirm it is gone. Only then may the IndexedDB photo
+  // recovery copy be deleted, so an interrupted cleanup never leaves an active journal that points to a
+  // deleted photo snapshot. Once the journal is confirmed gone, photo cleanup is best effort: a cleanup
+  // hiccup after a committed import must never turn that import into a failure or a rollback.
+  localStorage.removeItem(IMPORT_JOURNAL_KEY);
+  if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) {
+    throw Error('The import recovery journal could not be cleared.');
+  }
+  // With passphrase protection on, removeItem only clears the journal from memory. The removal is persisted
+  // only when flushEncrypted() succeeds, so its failure must stop cleanup: otherwise encrypted storage could
+  // still hold the journal while the IndexedDB photo recovery copy is already gone.
+  await flushEncrypted();
+  try { await clearPhotoCopies(); } catch { /* Orphaned photo copies are removed on the next cleanup. */ }
+}
+
+// True when the journal says a photo recovery copy was saved outside localStorage.
+const expectsPhotoCopies = journal => Array.isArray(journal?.photoIds) && ['indexeddb', 'memory'].includes(journal?.photoStore);
+
+const missingPhotoCopies = () => Error('The photo recovery copy for the unfinished import is missing or unreadable. Your original records were put back, and the recovery copy is kept so the photos can be restored later.');
+
+// Runs at startup and before every import. If an earlier import never finished (browser closed, tab killed,
+// storage failure), the records and photos saved before that import are put back.
+export async function recoverInterruptedImport(latestPhotos) {
+  const journal = readJournal();
+  if (!journal) {
+    await clearPhotoCopies();
+    return false;
+  }
+  await restoreVaultSnapshot(journal, latestPhotos);
+  await clearJournal();
+  return true;
+}
+
+const verificationFailed = check => check === false || (check && typeof check === 'object' && ['MISMATCH', 'FAILED'].includes(check.status));
+
+// Stages an import: snapshot first, run the import, verify it, and only then clear the recovery journal.
+// If the import or its verification fails or throws, every record and photo is rolled back to the snapshot.
+export async function stagedImport(latestPhotos, work, verify) {
+  await recoverInterruptedImport(latestPhotos);
+  let snapshot;
+  try { snapshot = await captureVaultSnapshot(latestPhotos); }
+  catch { throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.'); }
+  try { localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(snapshot)); }
+  catch {
+    await clearPhotoCopies();
+    throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.');
+  }
+  try { await flushEncrypted(); } catch { /* Journal is retried with the next commit. */ }
+  const rollback = async () => {
+    await restoreVaultSnapshot(snapshot, latestPhotos);
+    await clearJournal();
+  };
+  const fail = async message => {
+    try { await rollback(); }
+    catch { throw Error('The import failed and the original records could not be restored yet. They are kept in a recovery copy and will be restored the next time the app opens.'); }
+    const failure = Error(message + ' Your original records and photos were restored unchanged.');
+    failure.rolledBack = true;
+    throw failure;
+  };
+  let result, check = null;
+  try {
+    result = await work();
+    if (verify) check = await verify(result, snapshot);
+  } catch (error) {
+    await fail(error?.message ?? String(error));
+  }
+  if (verificationFailed(check)) {
+    await fail('The imported records did not match the backup.');
+  }
+  await clearJournal();
+  return { result, check, rolledBack: false };
+}
+
+const stable = value => {
+  if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
+  if (value && typeof value === 'object') {
+    return '{' + Object.keys(value).sort().filter(k => value[k] !== undefined).map(k => JSON.stringify(k) + ':' + stable(value[k])).join(',') + '}';
+  }
+  return JSON.stringify(value ?? null);
+};
+const same = (a, b) => stable(a) === stable(b);
+const list = value => (Array.isArray(value) ? value : []);
+const obj = value => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
+
+export function vaultIsEmpty(bundle) {
+  const c = obj(bundle?.collection);
+  return !list(c.watches).length && !list(c.conflicts).length && !list(c.held).length &&
+    !Object.keys(obj(c.vault_photos?.photos)).length && !list(bundle?.wishlist).length &&
+    !Object.keys(obj(c.vault_extras?.serials)).length && !Object.keys(obj(c.vault_extras?.wear)).length &&
+    !list(c.binders?.binders).length && !list(c.value_history).length;
+}
+
+const RECORD_CHECKS = {
+  record_ids: 'Watch record IDs',
+  record_content: 'Watch record content',
+  photo_associations: 'Photo associations',
+  serial_numbers: 'Serial number associations',
+  service_history: 'Service history entries',
+  purchase_estimates: 'Purchase amounts and estimates',
+  wishlist_targets: 'Wishlist entries and targets',
+  binders: 'Binder names and assignments',
+  value_history: 'Historical valuations',
+  preferences: 'Preferences',
+  conflicts: 'Ownership conflicts'
+};
+
+// Compares the bundle with what is stored now, record by record, not just by totals.
+// mode 'empty': the Vault was empty, so every restored record must equal the bundle.
+// mode 'merge': the Vault already had records. Saved details win, so each restored record must equal the
+// saved record where one existed (with missing details filled from the bundle) and the bundle record otherwise.
+export function verifyRecords({ bundle, before, after, mode }) {
+  const empty = mode === 'empty';
+  const bc = obj(bundle.collection), fc = obj(before?.collection), ac = obj(after.collection);
+  const byIdMap = watches => new Map(list(watches).map(w => [w.id, w]));
+  const bundleWatches = byIdMap(bc.watches), beforeWatches = byIdMap(fc.watches), afterWatches = byIdMap(ac.watches);
+  const problems = Object.fromEntries(Object.keys(RECORD_CHECKS).map(key => [key, []]));
+  const expectedIds = new Set([...bundleWatches.keys(), ...(empty ? [] : beforeWatches.keys())]);
+  for (const id of expectedIds) if (!afterWatches.has(id)) problems.record_ids.push(id + ' is missing');
+  for (const id of afterWatches.keys()) if (!expectedIds.has(id)) problems.record_ids.push(id + ' was not expected');
+
+  const missing = value => value == null || value === '' || (Array.isArray(value) && !value.length);
+  for (const id of expectedIds) {
+    const restored = afterWatches.get(id);
+    if (!restored) continue;
+    const incoming = bundleWatches.get(id), saved = empty ? undefined : beforeWatches.get(id);
+    if (saved && incoming) {
+      // Saved details take priority; details missing on the saved record may be filled from the bundle.
+      for (const [field, value] of Object.entries(saved)) {
+        if (field === 'vault' || !missing(value)) {
+          if (field !== 'vault' && !same(restored[field], value)) problems.record_content.push(id + ' ' + field + ' changed');
+        } else if (!missing(incoming[field]) && !same(restored[field], incoming[field])) {
+          problems.record_content.push(id + ' ' + field + ' was not filled from the bundle');
+        }
+      }
+      const savedServices = list(saved.vault?.services), inServices = list(incoming.vault?.services);
+      const wantServices = savedServices.length ? savedServices : inServices;
+      if (!same(list(restored.vault?.services), wantServices)) problems.service_history.push(id);
+      if (saved.purchase != null && restored.purchase !== saved.purchase) problems.purchase_estimates.push(id + ' purchase');
+      if (saved.estimate != null && restored.estimate !== saved.estimate) problems.purchase_estimates.push(id + ' estimate');
+    } else {
+      const source = saved ?? incoming;
+      if (!same(restored, source)) problems.record_content.push(id);
+      if (!same(list(restored.vault?.services), list(source.vault?.services))) problems.service_history.push(id);
+      if (restored.purchase !== source.purchase || restored.estimate !== source.estimate) problems.purchase_estimates.push(id);
+    }
+  }
+
+  // Photos: count and linkage. In merge mode a photo already on this device is kept.
+  const bundlePhotos = obj(bc.vault_photos?.photos), beforePhotos = obj(fc.vault_photos?.photos), afterPhotos = obj(ac.vault_photos?.photos);
+  const expectedPhotos = empty ? { ...bundlePhotos } : { ...beforePhotos, ...bundlePhotos };
+  if (Object.keys(expectedPhotos).length !== Object.keys(afterPhotos).length) {
+    problems.photo_associations.push('expected ' + Object.keys(expectedPhotos).length + ' photos, found ' + Object.keys(afterPhotos).length);
+  }
+  for (const [id, data] of Object.entries(expectedPhotos)) {
+    if (!(id in afterPhotos)) problems.photo_associations.push('photo for ' + id + ' is missing');
+    else if (String(data).startsWith('data:') && String(afterPhotos[id]).startsWith('data:') && afterPhotos[id] !== data) problems.photo_associations.push('photo for ' + id + ' does not match');
+  }
+
+  const serialsOf = c => obj(c.vault_extras?.serials);
+  const expectedSerials = empty ? serialsOf(bc) : { ...serialsOf(bc), ...serialsOf(fc) };
+  const afterSerials = serialsOf(ac);
+  for (const [id, serial] of Object.entries(expectedSerials)) if (afterSerials[id] !== serial) problems.serial_numbers.push(id);
+  for (const id of Object.keys(afterSerials)) if (!(id in expectedSerials)) problems.serial_numbers.push(id + ' unexpected');
+
+  const wishMap = entries => new Map(list(entries).map(w => [w.id, w]));
+  const bw = wishMap(bundle.wishlist), fw = wishMap(before?.wishlist), aw = wishMap(after.wishlist);
+  const wishIds = new Set([...bw.keys(), ...(empty ? [] : fw.keys())]);
+  for (const id of wishIds) {
+    const want = !empty && fw.has(id) ? fw.get(id) : bw.get(id);
+    const got = aw.get(id);
+    if (!got) problems.wishlist_targets.push(id + ' is missing');
+    else if ((got.target ?? null) !== (want.target ?? null) || got.model !== want.model || got.brand !== want.brand) problems.wishlist_targets.push(id);
+  }
+  for (const id of aw.keys()) if (!wishIds.has(id)) problems.wishlist_targets.push(id + ' unexpected');
+
+  const bindersOf = c => ({ binders: list(c.binders?.binders), assign: obj(c.binders?.assign) });
+  const bb = bindersOf(bc), fb = bindersOf(fc), ab = bindersOf(ac);
+  const wantBinders = new Map((empty ? bb.binders : [...fb.binders, ...bb.binders]).map(b => [b.id, b]));
+  const gotBinders = new Map(ab.binders.map(b => [b.id, b]));
+  for (const [id, binder] of wantBinders) {
+    if (!gotBinders.has(id)) problems.binders.push('binder ' + (binder.name ?? id) + ' is missing');
+    else if (gotBinders.get(id).name !== binder.name) problems.binders.push('binder ' + id + ' name changed');
+  }
+  const wantAssign = empty ? bb.assign : { ...bb.assign, ...fb.assign };
+  const known = new Set([...afterWatches.keys()]);
+  for (const [id, binder] of Object.entries(wantAssign)) {
+    if (!known.has(id) || !gotBinders.has(binder)) continue;
+    if (ab.assign[id] !== binder) problems.binders.push('assignment for ' + id);
+  }
+
+  const historyOf = c => new Map(list(c.value_history).map(p => [p.date, p]));
+  const bh = historyOf(bc), fh = historyOf(fc), ah = historyOf(ac);
+  const wantHistory = empty ? bh : new Map([...bh, ...fh]);
+  for (const [date, point] of wantHistory) {
+    const got = ah.get(date);
+    if (!got || !same({ ...got, date: undefined }, { ...point, date: undefined })) problems.value_history.push(date);
+  }
+
+  const bp = obj(bundle.prefs), fp = obj(before?.prefs), ap = obj(after.prefs);
+  const wantPrefs = empty ? bp : { ...bp, ...fp };
+  for (const [key, value] of Object.entries(wantPrefs)) if (!same(ap[key], value)) problems.preferences.push(key);
+
+  const conflictKey = pair => list(pair).map(w => w?.id).join('|') + ':' + stable(pair);
+  const wantConflicts = new Set([...(empty ? [] : list(fc.conflicts)), ...list(bc.conflicts)].map(conflictKey));
+  const gotConflicts = new Set(list(ac.conflicts).map(conflictKey));
+  for (const key of wantConflicts) if (!gotConflicts.has(key)) problems.conflicts.push(key.split(':')[0]);
+
+  const rows = Object.entries(RECORD_CHECKS).map(([key, label]) => ({
+    key, label, issues: problems[key].length, status: problems[key].length ? 'MISMATCH' : 'PASS',
+    detail: problems[key].slice(0, 5).join(', ')
+  }));
+  return { mode: empty ? 'empty' : 'merge', rows, status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH' };
+}
 
 const jsonOr = (raw, fallback) => { try { return raw == null ? fallback : JSON.parse(raw); } catch { return fallback; } };
 
@@ -272,9 +672,27 @@ export function compareCounts(original, restored) {
   return { rows, status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH' };
 }
 
+export const ENCRYPTED_DAMAGED_MESSAGE =
+  'This encrypted backup file is damaged or incomplete (it may have been cut off during download or copying). Nothing was changed. Try the original encrypted backup file again.';
+
+// A truncated .cvault file is no longer valid JSON, so it cannot be recognised by its format field.
+// Encrypted backups always start with the envelope, so look for its format marker in the text.
+export function looksLikeEncryptedBackup(raw, name = '') {
+  if (typeof raw !== 'string') return false;
+  if (isEncryptedBackup(raw)) return true;
+  const head = raw.slice(0, 4096);
+  if (/"format"\s*:\s*"mrtictoctalk-vault-encrypted-v1"/.test(head)) return true;
+  return /\.cvault$/i.test(String(name)) && /^\s*\{/.test(head);
+}
+
 export function readBundle(raw) {
   let data;
-  try { data = JSON.parse(raw); } catch { throw Error('This file is not a Full Vault bundle.'); }
+  try { data = JSON.parse(raw); }
+  catch {
+    if (looksLikeEncryptedBackup(raw)) throw Error(ENCRYPTED_DAMAGED_MESSAGE);
+    throw Error('This file is not a Full Vault bundle.');
+  }
+  if (data && typeof data === 'object' && data.format === 'mrtictoctalk-vault-encrypted-v1') throw Error(ENCRYPTED_DAMAGED_MESSAGE);
   if (!data || data.format !== BUNDLE_FORMAT) return null;
   if (data.version !== 1 || !data.collection || typeof data.collection !== 'object') throw Error('This Full Vault bundle could not be read. Nothing was changed.');
   return data;
@@ -291,15 +709,23 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist })
   const apart = splitPhotos(JSON.stringify(bundle.collection));
   const { main, extras, portfolio } = splitBackup(apart.rest);
   const incoming = parseBackup(main);
+  // Validate every photo in the bundle before anything is written.
+  const bundlePhotos = [];
+  if (apart.photos) {
+    for (const [id, data] of Object.entries(apart.photos)) {
+      const full = jpegFromDataUrl(data);
+      if (!full) throw Error('A photo in this Full Vault bundle could not be read. Nothing was changed.');
+      bundlePhotos.push([id, full]);
+    }
+  }
+  if (apart.skipped) throw Error('This Full Vault bundle contains photos that could not be read. Nothing was changed.');
   const current = db.load();
   const restored = await db.restore(incoming, current.error ? 'replace' : 'merge', current.revision);
   const ids = new Set(db.load().watches.map(w => w.id));
   if (apart.photos) {
     const photoStore = await latestPhotos();
     // Keep every owner photo in the bundle, including photos whose watch record is held or missing.
-    for (const [id, data] of Object.entries(apart.photos)) {
-      const full = jpegFromDataUrl(data);
-      if (!full) continue;
+    for (const [id, full] of bundlePhotos) {
       await photoStore.set(id, { full, ...await thumbFromBlob(full) });
     }
   }
@@ -360,8 +786,13 @@ const make = (tag, text, className) => {
 export function renderReport(host, report, heading = 'Migration verification report') {
   host.replaceChildren();
   host.hidden = false;
+  const modeNote = report.mode === 'empty'
+    ? 'Mode: import into an empty Vault. Every restored record should match the bundle exactly.'
+    : report.mode === 'merge'
+      ? 'Mode: merge into a Vault that already had records. Saved details win when records match, so restored records are checked against your saved records first.'
+      : '';
   const verdict = make('p', report.status === 'PASS'
-    ? 'PASS: every count matches the original bundle. Only erase the old copy after you have checked this report.'
+    ? 'PASS: every count and every individual record matches. Only erase the old copy after you have checked this report and your collection yourself.'
     : report.status === 'FAILED'
       ? 'FAILED: ' + (report.error ?? 'the imported data could not be saved.') + ' Do not erase the original data.'
       : 'MISMATCH: some counts differ. Do not erase the original data. Import the bundle again or check the file.',
@@ -381,7 +812,26 @@ export function renderReport(host, report, heading = 'Migration verification rep
     body.append(tr);
   }
   table.append(body);
-  host.append(make('h3', heading), verdict, table);
+  host.append(make('h3', heading));
+  if (modeNote) host.append(make('p', modeNote, 'migration-mode'));
+  host.append(verdict, table);
+  if (report.records) {
+    const detail = make('table', undefined, 'migration-report migration-records');
+    const dhead = make('tr');
+    for (const label of ['Record check', 'Issues', 'Status']) {
+      const th = make('th', label); th.scope = 'col'; dhead.append(th);
+    }
+    const dthead = make('thead'); dthead.append(dhead); detail.append(dthead);
+    const dbody = make('tbody');
+    for (const row of report.records.rows) {
+      const tr = make('tr');
+      const th = make('th', row.label); th.scope = 'row';
+      tr.append(th, make('td', row.issues ? row.issues + (row.detail ? ' (' + row.detail + ')' : '') : '0'), make('td', row.status));
+      dbody.append(tr);
+    }
+    detail.append(dbody);
+    host.append(make('h3', 'Record by record checks'), detail);
+  }
 }
 
 // Masked passphrase dialog built with DOM APIs only. Never uses the plain text prompt dialog, and no inline scripts or styles.
@@ -430,16 +880,20 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
   const section = make('div', undefined, 'bundle-tools');
   section.id = 'bundle-tools';
   section.append(make('h3', 'Move or back up everything in one file'),
-    make('p', 'The Full Vault bundle holds your watches, serial numbers, service records, valuations, value history, owner photos, Wrist Check, binders, Wishlist, preferences and recovery copy in one file. Use it to move to vault.mrtictoctalk.com.'));
+    make('p', 'Recommended: export an encrypted Full Vault backup. It holds your watches, serial numbers, service records, valuations, value history, owner photos, Wrist Check, binders, Wishlist, preferences and recovery copy in one file that only opens with your passphrase.'));
   const feedback = make('p', '', 'bundle-feedback'); feedback.setAttribute('role', 'status');
+  const bundleWarning = make('p', 'Privacy warning: the standard Full Vault Bundle is not encrypted. It may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, so the app cannot encrypt or delete them. Keep it private, or choose the encrypted Full Vault backup.', 'privacy-warning');
+  bundleWarning.id = 'unencrypted-bundle-warning';
+  bundleWarning.setAttribute('role', 'note');
   const report = make('div'); report.id = 'migration-report'; report.hidden = true;
-  const exportBundle = make('button', 'Export Full Vault Bundle', 'primary'); exportBundle.type = 'button';
-  const exportEncrypted = make('button', 'Export Encrypted Backup', 'secondary'); exportEncrypted.type = 'button';
-  const file = make('input'); file.type = 'file'; file.accept = '.json,application/json'; file.id = 'bundle-file';
+  const exportEncrypted = make('button', 'Export Encrypted Full Vault Backup (recommended)', 'primary'); exportEncrypted.type = 'button';
+  const exportBundle = make('button', 'Export Full Vault Bundle (unencrypted)', 'secondary'); exportBundle.type = 'button';
+  const file = make('input'); file.type = 'file'; file.accept = '.json,.cvault,application/json'; file.id = 'bundle-file';
   const fileLabel = make('label', 'Import Full Vault Bundle or encrypted backup'); fileLabel.htmlFor = 'bundle-file';
   const importButton = make('button', 'Import Full Vault Bundle', 'secondary'); importButton.type = 'button';
-  const actions = make('div', undefined, 'actions'); actions.append(exportBundle, exportEncrypted);
-  section.append(actions, fileLabel, file, importButton, feedback, report);
+  const actions = make('div', undefined, 'actions'); actions.append(exportEncrypted, exportBundle);
+  section.append(bundleWarning, actions, fileLabel, file, importButton, feedback, report);
+  exportBundle.setAttribute('aria-describedby', 'unencrypted-bundle-warning');
   anchor.after(section);
 
   const guard = async task => {
@@ -453,15 +907,17 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
   exportBundle.addEventListener('click', () => guard(async () => {
     const bundle = await buildBundle({ db, latestPhotos });
     download(JSON.stringify(bundle, null, 2) + '\n', 'MrTicTocTalk-Full-Vault-Bundle.json', 'application/json');
-    return 'Your Full Vault bundle is ready to download. Keep it private.';
+    if (resetsBackupReminder('bundle')) await markCompleteBackup(db, reload);
+    return 'Your unencrypted Full Vault bundle is ready to download. Keep it private.';
   }));
 
   exportEncrypted.addEventListener('click', () => guard(async () => {
     const passphrase = await askPassphrase('Choose a passphrase for this encrypted backup (at least 8 characters). If you lose it, the backup cannot be opened.', true);
     if (passphrase === null) return 'Encrypted export cancelled.';
     const bundle = await buildBundle({ db, latestPhotos });
-    download(await encryptBackup(JSON.stringify(bundle), passphrase), 'MrTicTocTalk-Full-Vault-Encrypted.json', 'application/json');
-    return 'Your encrypted backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.';
+    download(await encryptBackup(JSON.stringify(bundle), passphrase), 'MrTicTocTalk-Full-Vault-Encrypted.cvault', 'application/json');
+    if (resetsBackupReminder('encrypted')) await markCompleteBackup(db, reload);
+    return 'Your encrypted Full Vault backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.';
   }));
 
   importButton.addEventListener('click', () => guard(async () => {
@@ -469,6 +925,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     if (!chosen) throw Error('Choose a Full Vault bundle or encrypted backup first.');
     if (chosen.size > maxBackupBytes) throw Error('Choose a file of 96 MB or less.');
     let raw = await chosen.text();
+    if (!isEncryptedBackup(raw) && looksLikeEncryptedBackup(raw, chosen.name)) throw Error(ENCRYPTED_DAMAGED_MESSAGE);
     if (isEncryptedBackup(raw)) {
       const passphrase = await askPassphrase('Enter the passphrase for this encrypted backup');
       if (passphrase === null) return 'Import cancelled.';
@@ -476,15 +933,42 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     }
     const bundle = readBundle(raw);
     if (!bundle) throw Error('Choose a Full Vault bundle. Use Import backup above for older backup files.');
-    if (!window.confirm('Import this Full Vault bundle? Saved details are kept when records match.')) return 'Import cancelled.';
+    const before = await buildBundle({ db, latestPhotos });
+    const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
+    const question = mode === 'empty'
+      ? 'Import this Full Vault bundle into your empty Vault?'
+      : 'Merge this Full Vault bundle into your existing Vault? Saved details are kept when records match.';
+    if (!window.confirm(question)) return 'Import cancelled.';
     const original = bundle.counts ?? countBundle(bundle);
-    const result = await migrationReport(original, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }));
+    let staged;
+    let verified = null;
+    try {
+      // Verification runs inside the staged import, before the recovery journal is cleared, so a mismatch rolls back.
+      staged = await stagedImport(latestPhotos, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }), async restoredCounts => {
+        const counts = compareCounts(original, restoredCounts);
+        const after = await buildBundle({ db, latestPhotos });
+        const records = verifyRecords({ bundle, before, after, mode });
+        verified = {
+          ...counts,
+          mode,
+          records,
+          status: counts.status === 'PASS' && records.status === 'PASS' ? 'PASS' : 'MISMATCH'
+        };
+        return verified;
+      });
+    } catch (error) {
+      reload?.();
+      const result = { status: 'FAILED', rows: [], error: error?.message ?? String(error) };
+      renderReport(report, result);
+      return result.error;
+    }
+    const result = verified ?? { status: 'FAILED', rows: [], error: 'The import could not be verified.' };
     reload?.();
     renderReport(report, result);
-    if (result.status === 'FAILED') return result.error;
     file.value = '';
+    const where = mode === 'empty' ? 'Imported into an empty Vault.' : 'Merged into your existing Vault.';
     return result.status === 'PASS'
-      ? 'Bundle imported. All counts match.'
-      : 'Bundle imported, but some counts do not match. Keep your original data and review the report.';
+      ? where + ' Every count and every individual record matches.'
+      : where + ' Some records do not match. Keep your original data and review the report.';
   }));
 }

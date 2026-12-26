@@ -350,7 +350,12 @@ def main_flow(browser, origin, width, height, output):
     page.locator('#share-card summary').click()
     page.evaluate("() => { navigator.share = async ({text}) => { window.shared = text; }; }")
     include_paid = page.locator('#include-paid')
+    include_values = page.locator('#include-values')
+    expect(include_values).not_to_be_checked()
     expect(include_paid).not_to_be_checked()
+    expect(page.locator('#share-summary')).to_have_text('Share collection text')
+    # Purchase totals are shared only when collection values are also turned on.
+    include_values.check()
     for show in [False, True, False]:
         include_paid.set_checked(show)
         page.locator('#share-summary').click()
@@ -358,6 +363,12 @@ def main_flow(browser, origin, width, height, output):
         assert shared == page.locator('#share-text').inner_text()
         assert ('Purchase total' in shared) == show
         assert ('$500' in shared) == show
+    include_paid.check()
+    include_values.uncheck()
+    page.locator('#share-summary').click()
+    shared = page.evaluate('window.shared')
+    assert 'Purchase total' not in shared and '$500' not in shared and 'Verified value' not in shared, shared
+    include_paid.uncheck()
     page.evaluate("delete navigator.share")
     page.locator('#share-card summary').click()
     tab(page, 'More')
@@ -655,11 +666,17 @@ def summary_and_targets(browser, origin):
         tab(page, 'Home')
         page.locator('#share-card summary').click()
         summary = page.locator('#share-text')
-        for expected in ['Rolex · 2', '1 of ', 'unique variants', '$23,600']:
+        for expected in ['Rolex · 2', '1 of ', 'unique variants']:
             expect(summary).to_contain_text(expected)
+        # Money amounts stay off until the owner turns them on.
+        expect(page.locator('#include-values')).not_to_be_checked()
+        expect(summary).not_to_contain_text('Verified value')
+        expect(summary).not_to_contain_text('$23,600')
         expect(page.locator('#include-paid')).not_to_be_checked()
         expect(summary).not_to_contain_text('Purchase total')
         expect(summary).not_to_contain_text('$2,500.99')
+        page.locator('#include-values').check()
+        expect(summary).to_contain_text('$23,600')
         page.locator('#include-paid').check()
         expect(summary).to_contain_text('$2,500.99')
         page.locator('#include-paid').uncheck()
