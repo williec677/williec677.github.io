@@ -20,7 +20,7 @@ export const PRICE_TEXT = new RegExp(
   String.raw`(?:(?:^|[^A-Za-z])${CURRENCY}\s*(?:of\s+)?${MONEY}\b|\b${MONEY}\s*${CURRENCY}\b|\b${LABEL}\b(?:[^\dA-Za-z]+(?:at|of|is|was|from|to|in))?,?[^\dA-Za-z]*${MONEY})`,
   'i');
 export const hasPriceText = value => typeof value === 'string' && PRICE_TEXT.test(value);
-export const MAKER_HOSTS = { Omega: ['www.omegawatches.com'], Rolex: ['www.rolex.com', 'www.watches-of-switzerland.co.uk'], 'Audemars Piguet': ['www.audemarspiguet.com'],
+export const MAKER_HOSTS = { Omega: ['www.omegawatches.com'], Rolex: ['www.rolex.com'], 'Audemars Piguet': ['www.audemarspiguet.com'],
   'Patek Philippe': ['www.patek.com'], 'Grand Seiko': ['www.grand-seiko.com'], Seiko: ['www.seikowatches.com'], Breitling: ['www.breitling.com'],
   Hamilton: ['www.hamiltonwatch.com'], Longines: ['www.longines.com'], Tissot: ['www.tissotwatches.com'], Mido: ['www.midowatches.com'],
   Rado: ['www.rado.com'], Breguet: ['www.breguet.com'], 'Glashütte Original': ['www.glashuette-original.com'], 'Ulysse Nardin': ['www.ulysse-nardin.com'],
@@ -45,11 +45,24 @@ export function assertNoPrice(value, where = 'value') {
   } else if (typeof value === 'string' && (/[$€£¥]\s?\d/.test(value) || hasPriceText(value))) fail(where, 'text', 'Price text is never public');
 }
 
-export function makerAddress(id, maker, url, allowFixture = false) {
+// Official Rolex Certified Pre-Owned listings on Watches of Switzerland UK, approved only for discontinued Rolex references.
+// The retailer host is never a maker host: only a listing whose path names Rolex Certified Pre-Owned qualifies, and only on a
+// Rolex record marked discontinued. Listing paths look like /Rolex-Certified-Pre+Owned-Submariner-14060/p/406106051490,
+// sometimes with an extra /0/ segment before /p/.
+export const ROLEX_CPO_HOST = 'www.watches-of-switzerland.co.uk';
+const ROLEX_CPO_PATH = /^\/Rolex-Certified-Pre\+Owned-[A-Za-z0-9+-]+(?:\/0)?\/p\/\d+$/;
+export function rolexCpoListing(maker, productionStatus, address) {
+  return maker === 'Rolex' && productionStatus === 'discontinued' && address.hostname === ROLEX_CPO_HOST &&
+    ROLEX_CPO_PATH.test(address.pathname);
+}
+
+export function makerAddress(id, maker, url, allowFixture = false, productionStatus) {
   let address;
   try { address = new URL(url); } catch { fail(id, 'source_url', 'Expected an HTTPS maker address'); }
   if (address.protocol !== 'https:' || address.username || address.password || address.port || address.search || address.hash ||
-      !(MAKER_HOSTS[maker] ?? []).includes(address.hostname)) fail(id, 'source_url', 'Address is not an official maker page');
+      !((MAKER_HOSTS[maker] ?? []).includes(address.hostname) || rolexCpoListing(maker, productionStatus, address))) {
+    fail(id, 'source_url', 'Address is not an official maker page');
+  }
   if (!allowFixture && /fixture/i.test(address.pathname)) fail(id, 'source_url', 'Fixture data is never public');
   return address;
 }
@@ -90,7 +103,7 @@ export function assertVerified(record, { allowFixture = false } = {}) {
     if (!text(r.source_file, 120) || !r.source_file) fail(id, 'human_review.source_file', 'Expected the review file name');
     if (!calendar(r.reviewed_on)) fail(id, 'human_review.reviewed_on', 'Expected a calendar date');
   }
-  makerAddress(id, record.maker, v.source_url, allowFixture);
+  makerAddress(id, record.maker, v.source_url, allowFixture, record.production_status);
   for (const field of ['extracted_on', 'checked_on']) if (!calendar(v[field])) fail(id, 'verification.' + field, 'Expected a calendar date');
   if (v.checked_on < v.extracted_on) fail(id, 'verification.checked_on', 'Checked before it was read');
   if (!text(v.checker) || !v.checker) fail(id, 'verification.checker', 'Expected who checked it');
