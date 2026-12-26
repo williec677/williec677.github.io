@@ -206,6 +206,8 @@ function start() {
 
   loadIndex().then(index => {
     const rows = [...index.brands].sort((a, b) => b.count - a.count);
+    byId('catalogue-coverage').textContent = 'This catalogue lists ' + index.count.toLocaleString('en-US') +
+      ' watch versions from ' + index.brands.length + ' brands, checked against each maker website.';
     brands = rows.map(row => row.name);
     byId('brands').append(...rows.map(({ name, count }) => link(name + ', ' + watchCount(count),
       directoryPath({ brandPath }, name), 'watch-tile')));

@@ -1,0 +1,32 @@
+{
+  "format": "mrtictoctalk.verified-catalogue",
+  "version": 1,
+  "maker": "Rolex",
+  "records": [
+    {
+      "id": "rolex-16610lv",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "16610LV",
+      "product_code": "16610LV",
+      "dial": "Black lacquer",
+      "bezel": "Green anodized aluminium bezel insert",
+      "metal": "904L steel",
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.rolex.com/watches/submariner/from-tool-watch-to-icon",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex official Submariner history page read"
+      }
+    }
+  ]
+}

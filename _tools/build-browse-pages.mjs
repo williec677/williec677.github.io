@@ -212,8 +212,9 @@ async function pagesWithPhotos(photos) {
   const alphabetical = [...makers].sort((a, b) => byName(a.name, b.name));
   page('/watches/', 'Watch Brands', 'Browse ' + watchCount(manifest.count) + ' from ' +
     new Intl.ListFormat('en').format(alphabetical.map(entry => entry.name)) + ', checked against maker websites.',
-  '<h1>Watch Brands</h1>\n{% include market-tiers.html src="/app/observations.json" %}\n' + tileSection('Popular brands', byCount.map(brandTile)) +
-  tileSection('A to Z', alphabetical.map(brandTile)) + stylesSection(all, styles));
+  '<h1>Watch Brands</h1>\n{% include market-tiers.html src="/app/observations.json" %}\n' + coverageLine(all) +
+  tileSection('Popular brands', byCount.map(brandTile)) +
+  tileSection('A to Z', alphabetical.map(brandTile)) + stylesSection(all, styles) + missingWatchNote);
 
   for (const { name: maker, records } of alphabetical) {
     assert(slug(maker), 'Empty brand slug');
@@ -298,7 +299,7 @@ async function pagesWithPhotos(photos) {
         const byCode = [...variants].sort((a, b) => byName(a.product_code, b.product_code));
         const numberOfVariants = byCode.length + (byCode.length === 1 ? ' version' : ' versions');
         page(route, title, 'See ' + numberOfVariants + ' of the ' + title + ' with specifications and links to the maker website.',
-          '', { ...meta, items: byCode.map(record => referenceSpec(record, prices.forRecord(record))),
+          productionStatusLine(byCode), { ...meta, items: byCode.map(record => referenceSpec(record, prices.forRecord(record))),
             watch_reference: reference,
             robots: 'noindex,follow', sitemap: false });
       }
@@ -335,6 +336,22 @@ async function batches(items, run) {
     results.push(...await Promise.all(items.slice(i, i + 128).map(run)));
   }
   return results;
+}
+
+// Catalogue coverage, counted from the live dataset so the published count can never go stale.
+const referenceCount = records => new Set(records.map(record => record.maker + '\n' + record.reference)).size;
+const grouped = count => count.toLocaleString('en-US');
+function coverageLine(records) {
+  const references = referenceCount(records);
+  return '<p class="directory-coverage">This catalogue lists ' + grouped(records.length) + ' watch versions of ' +
+    grouped(references) + ' references. A version is one dial, bezel, bracelet and material combination of a reference.</p>\n';
+}
+const missingWatchNote = '<p class="directory-missing-watch">Can\'t find your watch? <a href="https://github.com/williec677/williec677.github.io/issues/new?title=Missing%20watch%20request" target="_blank" rel="noopener noreferrer">Request a missing watch</a>. ' +
+  'This opens a public GitHub issue form. Please include only the brand, model and reference, never serial numbers, prices, photos or other private details.</p>';
+const STATUS_LABELS = { current: 'Current', discontinued: 'Discontinued', vintage: 'Vintage', limited: 'Limited edition' };
+function productionStatusLine(records) {
+  const labels = [...new Set(records.map(record => STATUS_LABELS[record.production_status ?? 'current'] ?? 'Current'))];
+  return '<p class="directory-production-status">Production status: ' + e(labels.join(', ')) + '</p>';
 }
 
 export async function readPages(directory) {

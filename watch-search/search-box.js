@@ -58,6 +58,19 @@ export function directoryPath(api, maker, family) {
 
 export const allBrandsPath = () => document.body.hasAttribute('data-watch-directory') ? '/watches/' : '/watch-search/';
 
+// Missing watch request: a public GitHub issue form, prefilled with the search text only. Nothing is sent by this site.
+export const MISSING_WATCH_PRIVACY = 'Requesting a missing watch opens a public GitHub issue form. Please include only the brand, model and reference. Do not include serial numbers, prices, photos or other private details.';
+export function missingWatchLink(api, text) {
+  const query = String(text ?? '').trim().slice(0, 120);
+  const title = 'Missing watch request' + (query ? ': ' + query : '');
+  const body = 'Brand:\nModel:\nReference: ' + query + '\n\nPlease include only the brand, model and reference. Do not include serial numbers, prices, photos or other private details.';
+  const href = 'https://github.com/williec677/williec677.github.io/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  const node = api.link('Request a missing watch', href);
+  node.rel = 'noopener noreferrer';
+  node.target = '_blank';
+  return node;
+}
+
 export function searchNotes(api, result, text, brands, { correct, manual, empty = true } = {}) {
   const notes = document.createDocumentFragment();
   if (result.corrections.length && result.watches.length) {
@@ -75,8 +88,8 @@ export function searchNotes(api, result, text, brands, { correct, manual, empty 
     const note = api.make('p', result.nickname ? api.nicknameMessage(result.nickname) : api.noMatch(brands), 'watch-note');
     const actions = api.make('div', undefined, 'watch-empty-actions');
     const add = manual ? api.button('Add it yourself', () => manual(text)) : api.link('Add it yourself', '/collector-vault/#manage');
-    actions.append(add, api.link('See all brands', allBrandsPath()));
-    notes.append(note, actions);
+    actions.append(add, api.link('See all brands', allBrandsPath()), missingWatchLink(api, text));
+    notes.append(note, actions, api.make('p', MISSING_WATCH_PRIVACY, 'watch-note hint'));
   }
   return notes;
 }
