@@ -349,3 +349,143 @@ Lug width: 22mm. Case: 42mm.
 ## Tudor Ranger (M79950)
 Lug width: 20mm. Case: 39mm.
 * https://watchbase.com/tudor/x/m79950-0001
+
+## Hamilton Intra-Matic Auto Chrono (H38416111)
+Lug width: 20mm. Case: 40mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h38416111-american-classic-intra-matic-auto-chrono.html
+
+## Hamilton Jazzmaster Auto 40mm (H32435130)
+Lug width: 20mm. Case: 40mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h32435130-jazzmaster-auto.html
+
+## Hamilton Khaki Aviation Pilot Day Date Auto (H64615135)
+Lug width: 20mm. Case: 42mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h64615135-khaki-aviation-pilot-day-date-auto.html
+
+## Hamilton Khaki Field Expedition 37mm (H70225110)
+Lug width: 20mm. Case: 37mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h70225110-khaki-field-expedition-auto.html
+
+## Hamilton Khaki Field Expedition 41mm (H70315110)
+Lug width: 20mm. Case: 41mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h70315110-khaki-field-expedition-auto.html
+
+## Hamilton Khaki Field King Day-Date 40mm (H64475131)
+Lug width: 20mm. Case: 40mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h64475131-khaki-field-king-day-date-auto.html
+
+## Hamilton Khaki Field Mechanical 36mm (H69399930)
+Lug width: 18mm. Case: 36mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h69399930-khaki-field-mechanical-36mm.html
+
+## Hamilton Khaki Field Murph 38mm (H70405130)
+Lug width: 20mm. Case: 38mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h70405130-khaki-field-murph-auto.html
+
+## Hamilton Khaki Field Murph 42mm (H70605731)
+Lug width: 22mm. Case: 42mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h70605731-khaki-field-murph-auto.html
+
+## Hamilton Khaki Field Titanium Auto 38mm (H70205140)
+Lug width: 20mm. Case: 38mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h70205140-khaki-field-titanium-auto.html
+
+## Hamilton Khaki Navy Scuba 40mm (H82315131)
+Lug width: 20mm. Case: 40mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h82315131-khaki-navy-scuba-auto.html
+
+## Hamilton Khaki Navy Scuba 43mm (H82505140)
+Lug width: 22mm. Case: 43mm. Official source checked 2026-12-26.
+* https://www.hamiltonwatch.com/en-us/h82505140-khaki-navy-scuba-auto.html
+
+## Omega De Ville Prestige 40mm (434.10.40.20.01.001)
+Lug width: 19mm. Case: 40mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-de-ville-prestige-co-axial-master-chronometer-40-mm-43410402001001
+
+## Omega Seamaster Aqua Terra 150M 43mm (220.10.43.22.03.001)
+Lug width: 21mm. Case: 43mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22010432203001
+
+## Omega Seamaster Diver 300M Chronograph 44mm (210.20.44.51.01.001)
+Lug width: 21mm. Case: 44mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-chronograph-44-mm-21020445101001
+
+## Omega Seamaster Planet Ocean 6000M (215.30.46.21.03.001)
+Lug width: 22mm. Case: 45.5mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-6000m-co-axial-master-chronometer-45-5-mm-21530462103001
+
+## Omega Seamaster Planet Ocean 600M 42mm (217.30.42.21.01.001)
+Lug width: 21mm. Case: 42mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-42-mm-21730422101001
+
+## Omega Seamaster Ploprof 1200M (227.32.55.21.03.001)
+Lug width: 24mm. Case: 55 x 45mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-seamaster-ploprof-1200m-co-axial-master-chronometer-55-x-45-mm-22732552103001
+
+## Omega Seamaster Railmaster 38mm (235.10.38.20.06.001)
+Lug width: 19mm. Case: 38mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-seamaster-railmaster-co-axial-master-chronometer-38-mm-23510382006001
+
+## Omega Speedmaster '57 (332.10.41.51.01.001)
+Lug width: 20mm. Case: 40.5mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-speedmaster-57-co-axial-master-chronometer-chronograph-40-5-mm-33210415101001
+
+## Omega Speedmaster 38 (324.15.38.50.03.001)
+Lug width: 18mm. Case: 38mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32415385003001
+
+## Omega Speedmaster Chronoscope (329.30.43.51.02.001)
+Lug width: 21mm. Case: 43mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-speedmaster-chronoscope-co-axial-master-chronometer-chronograph-43-mm-32930435102001
+
+## Omega Speedmaster Dark Side of the Moon (310.92.44.50.01.001)
+Lug width: 21mm. Case: 44.25mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-speedmaster-dark-side-of-the-moon-co-axial-master-chronometer-chronograph-44-25-mm-31092445001001
+
+## Omega Speedmaster Racing (329.30.44.51.01.001)
+Lug width: 21mm. Case: 44.25mm. Official source checked 2026-12-26.
+* https://www.omegawatches.com/en-us/watch-omega-speedmaster-racing-co-axial-master-chronometer-chronograph-44-25-mm-32930445101001
+
+## Tudor Black Bay 58 925 (M79010SG)
+Lug width: 20mm. Case: 39mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/black-bay-58/m79010sg-0001
+
+## Tudor Black Bay 58 Bronze (M79012M)
+Lug width: 20mm. Case: 39mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/black-bay-58/m79012m-0001
+
+## Tudor Black Bay 58 GMT (M7939G1A0NRU)
+Lug width: 20mm. Case: 39mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/black-bay-58/m7939g1a0nru-0001
+
+## Tudor Black Bay 68 (M7943A1A0NU)
+Lug width: 22mm. Case: 43mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/black-bay-68/m7943a1a0nu-0001
+
+## Tudor Black Bay Ceramic (M79210CNU)
+Lug width: 22mm. Case: 41mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/black-bay/m79210cnu-0001
+
+## Tudor Black Bay Chrono 41 (M79360B)
+Lug width: 22mm. Case: 41mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/black-bay-chrono/m79360b-0002
+
+## Tudor Pelagos FXD (M25717N)
+Lug width: proprietary (official lug width 22mm). Case: 42mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/pelagos-fxd/m25717n-0001
+
+## Tudor Pelagos FXD Chrono (M25827KN)
+Lug width: proprietary (official lug width 22mm). Case: 43mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/pelagos-fxd/m25827kn-0001
+
+## Tudor Pelagos LHD (M25610TNL)
+Lug width: 22mm. Case: 42mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/pelagos/m25610tnl-0001
+
+## Tudor Pelagos Ultra (M2543C1A7NU)
+Lug width: 22mm. Case: 43mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/pelagos/m2543c1a7nu-0001
+
+## Tudor Ranger 36 (M79930)
+Lug width: 19mm. Case: 36mm. Official source checked 2026-12-26.
+* https://www.tudorwatch.com/en/watches/ranger/m79930-0001

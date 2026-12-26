@@ -22,6 +22,7 @@ layout: default
   </figure>
   {%- endif -%}
   <p class="strap-answer">{% if m.fit == "standard" %}<strong>{{ m.lug }}mm</strong> lug width.{% elsif m.fit == "integrated" %}<strong>Integrated bracelet.</strong>{% else %}<strong>Proprietary fit.</strong>{% endif %} {{ m.line }}</p>
+  <p class="sf-fit">{% if m.fit == "standard" %}<strong>Fit type:</strong> standard spring bar straps. A universal {{ m.lug }}mm strap fits between the lugs.{% elsif m.fit == "integrated" %}<strong>Fit type:</strong> integrated bracelet. This is model specific, so universal spring bar straps do not fit.{% else %}<strong>Fit type:</strong> proprietary attachment. This is model specific, so universal spring bar straps do not fit.{% endif %}{% if m.restriction %} {{ m.restriction | escape }}{% endif %}</p>
   {%- if pick -%}
   <section class="sf-best sf-best-feature">
     {%- if pstyle and pstyle.image -%}
@@ -46,7 +47,10 @@ layout: default
     <tr><th scope="row">Model</th><td>{{ m.model }}</td></tr>
     <tr><th scope="row">References</th><td>{{ m.refs | join: ", " }}</td></tr>
     {% if m.case %}<tr><th scope="row">Case size</th><td>{{ m.case }}</td></tr>{% endif %}
-    <tr><th scope="row">Lug width</th><td>{% if m.lug %}{{ m.lug }}mm{% else %}{% if m.fit == "integrated" %}Integrated bracelet{% else %}Proprietary fit{% endif %}{% endif %}</td></tr>
+    <tr><th scope="row">Lug width</th><td>{% if m.lug %}{{ m.lug }}mm{% elsif m.official_lug_mm %}{{ m.official_lug_mm }}mm, {% if m.fit == "integrated" %}integrated bracelet{% else %}proprietary fit{% endif %}{% else %}{% if m.fit == "integrated" %}Integrated bracelet{% else %}Proprietary fit{% endif %}{% endif %}</td></tr>
+    <tr><th scope="row">Fit type</th><td>{% if m.fit == "standard" %}Standard spring bar strap{% elsif m.fit == "integrated" %}Integrated bracelet, model specific strap{% else %}Proprietary attachment, model specific strap{% endif %}</td></tr>
+    {% if m.restriction %}<tr><th scope="row">Compatibility restriction</th><td>{{ m.restriction | escape }}</td></tr>{% endif %}
+    {% if m.verified_on %}<tr><th scope="row">Official source checked</th><td><time datetime="{{ m.verified_on }}">{{ m.verified_on | date: "%B %-d, %Y" }}</time></td></tr>{% endif %}
     <tr><th scope="row">Stock bracelet or strap</th><td>{{ m.stock }}</td></tr>
     <tr><th scope="row">Strap styles that work</th><td>{{ m.styles | join: ", " }}</td></tr>
   </table>
