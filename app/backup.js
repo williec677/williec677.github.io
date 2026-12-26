@@ -148,7 +148,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
           const store = openExtras();
           store.save(mergeExtras(store.load(), extras));
         }
-        if (portfolio) restorePortfolio(portfolio, restored.watches);
+        if (portfolio) restorePortfolio(portfolio, done.watches);
         return done;
       }));
     } catch (error) {
@@ -708,6 +708,57 @@ export function countBundle(bundle) {
   };
 }
 
+// Expected counts after merging a bundle into the Vault that was here before the import.
+// Saved records win when IDs match; incoming records and entries are added when they are new.
+export function expectedMergedCounts(before, bundle) {
+  const fc = obj(before?.collection), bc = obj(bundle?.collection);
+  const saved = list(fc.watches), incoming = list(bc.watches);
+  const savedById = new Map(saved.map(w => [w.id, w]));
+  const incomingById = new Map(incoming.map(w => [w.id, w]));
+  const missing = value => value == null || value === '' || (Array.isArray(value) && !value.length);
+  const merged = [];
+  for (const id of new Set([...savedById.keys(), ...incomingById.keys()])) {
+    const prior = savedById.get(id), next = incomingById.get(id);
+    if (!prior) { merged.push(next); continue; }
+    if (!next) { merged.push(prior); continue; }
+    const combined = { ...prior };
+    for (const field of ['purchase', 'estimate']) if (missing(prior[field]) && !missing(next[field])) combined[field] = next[field];
+    const priorServices = list(prior.vault?.services), nextServices = list(next.vault?.services);
+    combined.vault = { ...(prior.vault ?? next.vault ?? {}), services: priorServices.length ? priorServices : nextServices };
+    merged.push(combined);
+  }
+  const unionKeys = (a, b) => new Set([...Object.keys(obj(a)), ...Object.keys(obj(b))]).size;
+  const wearDays = new Set([...Object.keys(obj(fc.vault_extras?.wear)), ...Object.keys(obj(bc.vault_extras?.wear))]);
+  const wearEntries = [...wearDays].reduce((sum, day) => {
+    const a = list(fc.vault_extras?.wear?.[day]), b = list(bc.vault_extras?.wear?.[day]);
+    return sum + Math.max(a.length, b.length);
+  }, 0);
+  const binderIds = new Set([...list(fc.binders?.binders), ...list(bc.binders?.binders)].map(b => b.id));
+  const historyDates = new Set([...list(fc.value_history), ...list(bc.value_history)].map(p => p.date));
+  const conflictKeys = new Set([...list(fc.conflicts), ...list(bc.conflicts)].map(pair => stable(pair)));
+  const heldKeys = new Set([...list(fc.held), ...list(bc.held)].map(item => stable(item)));
+  const valued = merged.filter(w => w.purchase != null || w.estimate != null);
+  return {
+    watch_records: merged.length,
+    owner_photos: unionKeys(fc.vault_photos?.photos, bc.vault_photos?.photos),
+    wishlist: new Set([...list(before?.wishlist), ...list(bundle?.wishlist)].map(w => w.id)).size,
+    wrist_check_days: wearDays.size,
+    wrist_check_entries: wearEntries,
+    serial_numbers: unionKeys(fc.vault_extras?.serials, bc.vault_extras?.serials),
+    binders: binderIds.size,
+    binder_assignments: new Set([...Object.keys(obj(bc.binders?.assign)), ...Object.keys(obj(fc.binders?.assign))]).size,
+    valuations: valued.length,
+    valuation_total_cents: valued.reduce((sum, w) => sum + (w.estimate ?? 0), 0),
+    purchase_total_cents: valued.reduce((sum, w) => sum + (w.purchase ?? 0), 0),
+    service_records: merged.reduce((sum, w) => sum + list(w.vault?.services).length, 0),
+    value_history_points: historyDates.size,
+    conflicts: conflictKeys.size,
+    held_records: heldKeys.size,
+    preferences: new Set([...Object.keys(obj(bundle?.prefs)), ...Object.keys(obj(before?.prefs))]).size,
+    recovery_copy: (typeof before?.recovery_copy === 'string' || typeof bundle?.recovery_copy === 'string') ? 1 : 0
+  };
+}
+
 export const COUNT_LABELS = {
   watch_records: 'Watch records', owner_photos: 'Owner photos', wishlist: 'Wishlist entries',
   wrist_check_days: 'Wrist Check days', wrist_check_entries: 'Wrist Check entries', serial_numbers: 'Serial numbers',
@@ -998,8 +1049,12 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     try {
       // Verification runs inside the staged import, before the recovery journal is cleared, so a mismatch rolls back.
       staged = await stagedImport(latestPhotos, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }), async restoredCounts => {
-        const counts = compareCounts(original, restoredCounts);
         const after = await buildBundle({ db, latestPhotos });
+        // Merge mode: the Vault keeps records that were already here, so totals are compared with the
+        // expected post-merge state (saved records plus incoming records), not with the backup alone.
+        // Empty mode: the restored Vault must match the backup exactly.
+        const expectedCounts = mode === 'merge' ? expectedMergedCounts(before, bundle) : original;
+        const counts = compareCounts(expectedCounts, restoredCounts);
         const records = verifyRecords({ bundle, before, after, mode });
         verified = {
           ...counts,

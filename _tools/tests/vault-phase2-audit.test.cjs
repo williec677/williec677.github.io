@@ -397,3 +397,146 @@ test('Phase 2 app files add no analytics or third-party requests and no personal
     assert.doesNotMatch(source, /Camacho/i);
   }
 });
+
+// ---------- SW v46 hotfix: standard JSON import crash and merge verification ----------
+
+const portfolioBackup = watches => JSON.stringify({
+  format: 'mrtictoctalk.collection', version: 1, exported_on: '2026-12-20', watches, conflicts: [], held: [],
+  binders: {binders: [{id: 'b1', name: 'Divers', created: '2026-12-01'}], assign: {}},
+  value_history: [{date: '2026-12-01', total_cents: 100000, count: 1}]
+});
+
+// Mirrors importCollection() in app/backup.js: the same staged import work, including portfolio restore.
+async function standardJsonImport(ctx, raw, action) {
+  const {splitBackup} = await load('assets/js/vault-wear-log.js');
+  const {restorePortfolio} = await load('app/portfolio.mjs');
+  const {main, extras, portfolio} = splitBackup(raw);
+  const incoming = ctx.shared.parseBackup(main);
+  const current = ctx.db.load();
+  const {result} = await ctx.backup.stagedImport(ctx.latestPhotos, async () => {
+    const done = await ctx.db.restore(incoming, action, current.revision);
+    if (portfolio) restorePortfolio(portfolio, done.watches);
+    return done;
+  });
+  return result;
+}
+
+test('standard JSON import restores the portfolio from the restored state, not an unassigned outer variable', () => {
+  const source = read('app/backup.js');
+  assert.match(source, /if \(portfolio\) restorePortfolio\(portfolio, done\.watches\);/);
+  assert.doesNotMatch(source, /restorePortfolio\(portfolio, restored\.watches\);[\s\S]{0,80}return done;/);
+});
+
+for (const [label, seed, action] of [
+  ['clean device', [], 'merge'],
+  ['replace', ['Seiko'], 'replace'],
+  ['merge identical watches', ['Rolex'], 'merge'],
+  ['merge into different existing watches', ['Seiko'], 'merge'],
+  ['conflicting merge', ['Rolex'], 'merge']
+]) {
+  test('standard JSON backup import succeeds: ' + label, async () => {
+    const ctx = await fixture();
+    const rolex = (await addWatch(ctx, {brand: 'Rolex', model: 'Sea-Dweller', reference: '126600'}, label === 'conflicting merge' ? {notes: 'backup note'} : undefined));
+    const omega = await addWatch(ctx, {brand: 'Omega', model: 'Speedmaster', reference: '310.30'});
+    const file = portfolioBackup(ctx.db.load().watches.map(w => ({...w})));
+    const target = await fixture();
+    for (const brand of seed) {
+      const saved = await addWatch(target, {brand, model: brand === 'Rolex' ? 'Sea-Dweller' : '5 Sports', reference: brand === 'Rolex' ? '126600' : 'SRPD55'});
+      if (label === 'conflicting merge') {
+        // Same ID as the backup record, different notes: saved details must win.
+        const state = target.db.load();
+        await target.db.restore({watches: [{...rolex, notes: 'saved note'}], conflicts: [], held: []}, 'replace', state.revision);
+      }
+      void saved;
+    }
+    const beforeIds = target.db.load().watches.map(w => w.id);
+    await standardJsonImport(target, file, action);
+    const after = target.db.load();
+    assert.equal(after.error, undefined);
+    const ids = new Set(after.watches.map(w => w.id));
+    if (action === 'replace' || !seed.length) {
+      assert.deepEqual([...ids].sort(), [rolex.id, omega.id].sort());
+    } else {
+      for (const id of [rolex.id, omega.id]) assert.ok(ids.has(id), 'incoming watch restored');
+      if (seed[0] === 'Seiko') for (const id of beforeIds) assert.ok(ids.has(id), 'existing different watch kept');
+    }
+    if (label === 'conflicting merge') assert.equal(after.watches.find(w => w.id === rolex.id).notes, 'saved note');
+    assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
+  });
+}
+
+async function bundleImportVerified(ctx, bundle) {
+  const before = await ctx.backup.buildBundle({db: ctx.db, latestPhotos: ctx.latestPhotos});
+  const mode = ctx.backup.vaultIsEmpty(before) ? 'empty' : 'merge';
+  let verified;
+  const staged = await ctx.backup.stagedImport(ctx.latestPhotos, () => ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos}), async restoredCounts => {
+    const after = await ctx.backup.buildBundle({db: ctx.db, latestPhotos: ctx.latestPhotos});
+    const expected = mode === 'merge' ? ctx.backup.expectedMergedCounts(before, bundle) : (bundle.counts ?? ctx.backup.countBundle(bundle));
+    const counts = ctx.backup.compareCounts(expected, restoredCounts);
+    const records = ctx.backup.verifyRecords({bundle, before, after, mode});
+    verified = {mode, counts: counts.status, records: records.status, bad: counts.rows.filter(r => r.status !== 'PASS').map(r => r.key)};
+    return {status: counts.status === 'PASS' && records.status === 'PASS' ? 'PASS' : 'MISMATCH'};
+  });
+  return {verified, staged};
+}
+
+async function encryptedSource() {
+  const src = await fixture();
+  await addWatch(src, {brand: 'Rolex', model: 'Sea-Dweller', reference: '126600'}, {purchase: 1200000});
+  await addWatch(src, {brand: 'Omega', model: 'Speedmaster', reference: '310.30'});
+  src.storage.setItem(WISHLIST, JSON.stringify([{id: 'wish1', brand: 'Tudor', model: 'Black Bay', reference: '', target: 350000}]));
+  const bundle = JSON.parse(JSON.stringify(await src.backup.buildBundle({db: src.db, latestPhotos: src.latestPhotos})));
+  const crypto = await load('app/crypto.mjs');
+  const encrypted = await crypto.encryptBackup(JSON.stringify(bundle), 'backup passphrase');
+  return {bundle, decrypted: JSON.parse(await crypto.decryptBackup(encrypted, 'backup passphrase')), watches: src.db.load().watches};
+}
+
+for (const [label, seed] of [
+  ['clean device', 'none'],
+  ['merge identical watches', 'identical'],
+  ['merge into different existing watches', 'different'],
+  ['non-empty wishlist in encrypted backup', 'wishlist']
+]) {
+  test('encrypted backup import verifies and keeps records: ' + label, async () => {
+    const {bundle, decrypted, watches} = await encryptedSource();
+    assert.equal(decrypted.wishlist.length, 1, 'encrypted backup carries the Wishlist');
+    const ctx = await fixture();
+    if (seed === 'identical') await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
+    if (seed === 'different' || seed === 'wishlist') await addWatch(ctx, {brand: 'Seiko', model: '5 Sports', reference: 'SRPD55'});
+    if (seed === 'wishlist') ctx.storage.setItem(WISHLIST, JSON.stringify([{id: 'wish-local', brand: 'Seiko', model: 'Alpinist', reference: '', target: null}]));
+    const {verified} = await bundleImportVerified(ctx, decrypted);
+    assert.equal(verified.records, 'PASS');
+    assert.equal(verified.counts, 'PASS', 'counts ' + verified.bad.join(','));
+    const ids = new Set(ctx.db.load().watches.map(w => w.id));
+    for (const w of watches) assert.ok(ids.has(w.id));
+    if (seed === 'different' || seed === 'wishlist') assert.equal(ids.size, 3);
+    const wishes = JSON.parse(ctx.storage.getItem(WISHLIST) ?? '[]').map(w => w.id).sort();
+    assert.deepEqual(wishes, seed === 'wishlist' ? ['wish-local', 'wish1'] : ['wish1']);
+  });
+}
+
+test('encrypted backup replace into a clean Vault matches the backup exactly, and a real mismatch still fails verification', async () => {
+  const {decrypted, watches} = await encryptedSource();
+  const ctx = await fixture();
+  const {verified} = await bundleImportVerified(ctx, decrypted);
+  assert.equal(verified.mode, 'empty');
+  assert.equal(verified.counts, 'PASS');
+  assert.equal(ctx.db.load().watches.length, watches.length);
+  // Losing an imported record is still caught.
+  const after = await ctx.backup.buildBundle({db: ctx.db, latestPhotos: ctx.latestPhotos});
+  after.collection.watches = after.collection.watches.slice(1);
+  const records = ctx.backup.verifyRecords({bundle: decrypted, before: {collection: {watches: []}}, after, mode: 'empty'});
+  assert.equal(records.status, 'MISMATCH');
+  assert.match(read('app/backup.js'), /mode === 'merge' \? expectedMergedCounts\(before, bundle\) : original/);
+});
+
+test('standard JSON backups are verified against the expected merged state in merge mode and the backup in replace mode', async () => {
+  const {expectedMergedCounts, countBundle} = await (async () => ({...(await load('app/backup.js'))}))();
+  const before = {collection: {watches: [{id: 'local1', brand: 'Seiko', model: '5 Sports'}]}, wishlist: []};
+  const bundle = {collection: {watches: [{id: 'in1', brand: 'Rolex', model: 'Sea-Dweller'}, {id: 'in2', brand: 'Omega', model: 'Speedmaster'}]}, wishlist: [{id: 'wish1'}]};
+  assert.equal(expectedMergedCounts(before, bundle).watch_records, 3);
+  assert.equal(expectedMergedCounts(before, bundle).wishlist, 1);
+  assert.equal(countBundle(bundle).watch_records, 2);
+  const same = {collection: {watches: [{id: 'in1'}, {id: 'in2'}]}, wishlist: []};
+  assert.equal(expectedMergedCounts(same, bundle).watch_records, 2);
+});
