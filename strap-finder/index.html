@@ -143,6 +143,22 @@ permalink: /strap-finder/
     </ul>
   </section>
 
+  <section class="sf-buy" aria-labelledby="sf-buy-title">
+    <h2 id="sf-buy-title">Shop straps by lug width on Amazon</h2>
+    <p>Pick the lug width from your watch's strap page, then shop straps in that exact size. Watches with an Integrated or Proprietary badge need a strap made for that model, so open the model page instead of buying a universal strap.</p>
+    {%- for s in site.data.strap_sizes.sizes %}
+    <p class="sf-actions sf-buy-straps"><span class="shop-lead"><strong>{{ s.mm }}mm:</strong></span>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ s.mm }}mm+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ s.mm }}mm watch straps</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ s.mm }}mm+nato+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ s.mm }}mm NATO</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ s.mm }}mm+leather+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ s.mm }}mm leather</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ s.mm }}mm+fkm+rubber+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ s.mm }}mm FKM rubber</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ s.mm }}mm+sailcloth+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ s.mm }}mm sailcloth</a>
+    </p>
+    {%- endfor %}
+    <h3>Shop a watch on eBay</h3>
+    <p>Each model page has a "Shop this watch on eBay (Authenticity Guarantee)" button that searches eBay for that exact brand, model and reference.</p>
+    <p class="sf-actions sf-buy-watch"><a class="button button-secondary sf-shop-btn" href="https://www.ebay.com/sch/i.html?_nkw=watch&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339239000&amp;toolid=10001&amp;mkevt=1&amp;customid={{ fid }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="ebay">Shop watches on eBay (Authenticity Guarantee)</a></p>
+  </section>
   <h2 id="measure">How to measure lug width</h2>
   <p>Grab a caliper or a ruler marked in millimeters. Measure the gap on the inside of the lugs, right where the strap goes in. Round to the nearest whole millimeter. Most watches land on an even number like 18, 20 or 22, but plenty of modern watches use odd sizes like 19 or 21, so do not assume.</p>
 
