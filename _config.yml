@@ -41,6 +41,9 @@ defaults:
   - scope: { path: "google13bdca9921e07c3d.html" }
     values:
       sitemap: false
+  - scope: { path: "fo-verify.html" }
+    values:
+      sitemap: false
 
 permalink: /:title/
 future: false          # posts dated in the future are NOT built; the daily workflow publishes them on their date

@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/collector-charts.css' | relative_url }}">
 {% if page.body_class == "market" %}<link rel="stylesheet" href="{{ '/assets/css/market-explorer.css' | relative_url }}">{% endif %}
 {%- assign product_url = page.url | absolute_url -%}
-{%- if page.body_class == "vault" -%}{%- assign product_name = "Collector Vault" -%}{%- else -%}{%- assign product_name = "Market Intelligence" -%}{%- endif -%}
+{%- if page.body_class == "vault" -%}{%- assign product_name = "Collector's Vault" -%}{%- else -%}{%- assign product_name = "Market Intelligence" -%}{%- endif -%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ '/' | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ product_name | jsonify }},"item":{{ product_url | jsonify }}}]},

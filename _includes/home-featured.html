@@ -1,0 +1,37 @@
+{%- comment -%}
+  Homepage featured story, shared by the cover image and the LCP preload.
+  Responsive variants are used only when the matching -480w and -768w files exist,
+  so a later featured image without variants still loads the original file.
+{%- endcomment -%}
+{%- assign discovery = site.data.journal_discovery -%}
+{%- assign evergreen_labels = discovery.guide_labels | concat: discovery.review_labels -%}
+{%- assign default_img = "/assets/img/brand/logo-full.png" -%}
+{%- assign featured = nil -%}
+{%- for post in site.posts -%}
+  {%- if post.image and post.image != "" and post.image != default_img and post.image != "/assets/img/og-default.png" -%}
+    {%- if post.featured == true -%}
+      {%- assign featured = post -%}
+      {%- break -%}
+    {%- elsif featured == nil and evergreen_labels contains post.category_label -%}
+      {%- assign featured = post -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign hero_srcset = "" -%}
+{%- assign hero_sizes = "(max-width: 749px) 100vw, 55vw" -%}
+{%- assign hero_preload = featured.image -%}
+{%- if featured and featured.image -%}
+  {%- assign hero_base = featured.image | replace: '.webp', '' | replace: '.jpg', '' | replace: '.jpeg', '' | replace: '.png', '' -%}
+  {%- assign hero_480 = hero_base | append: '-480w.webp' -%}
+  {%- assign hero_768 = hero_base | append: '-768w.webp' -%}
+  {%- assign has_480 = false -%}
+  {%- assign has_768 = false -%}
+  {%- for f in site.static_files -%}
+    {%- if f.path == hero_480 -%}{%- assign has_480 = true -%}{%- endif -%}
+    {%- if f.path == hero_768 -%}{%- assign has_768 = true -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if has_480 and has_768 -%}
+    {%- assign hero_srcset = hero_480 | append: ' 480w, ' | append: hero_768 | append: ' 768w, ' | append: featured.image | append: ' 1200w' -%}
+    {%- assign hero_preload = hero_768 -%}
+  {%- endif -%}
+{%- endif -%}

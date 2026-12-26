@@ -56,3 +56,9 @@
 .find .find-card { min-width: 0; background-color: #F4EEE3; }
 .find .find-card a { color: #171C20; }
 .find .find-card h3 { margin: 0; }
+
+/* Reserve browse space so late hydration cannot collapse these blocks. Initial cards are in the HTML. */
+.find #brands { min-height: 12rem; }
+.find #styles { min-height: 4.5rem; }
+.find #catalogue-coverage { min-height: 1.65em; }
+.find #results:empty, .find #watch-notes:empty, .find #watch-filters[hidden] { min-height: 0; }
