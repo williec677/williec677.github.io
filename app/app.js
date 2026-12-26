@@ -1,14 +1,68 @@
-import { isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './collection-store.js';
-import { collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId,
-  openCollection, ownsKey, today, vaultEdit } from '../watch-search/collection-store.js';
+import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
 import { collectionValue, formatValue } from './values.mjs';
-import { setupInstall, setupWorker } from './install.js';
-import { setupErase } from './erase.js';
-import { BINDERS, HISTORY, PREFS, normalizeBinders, readLocal, renderChart, savePreference,
-  signedValue, snapshot } from './portfolio.mjs';
+
+const BINDERS = 'mrtictoctalk:app-binders:v1';
+const HISTORY = 'mrtictoctalk:app-value-history:v1';
+const PREFS = 'mrtictoctalk:app-prefs:v1';
+function readLocal(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+function savePreference(key, value) {
+  try {
+    const current = readLocal(PREFS, {});
+    current[key] = value;
+    localStorage.setItem(PREFS, JSON.stringify(current));
+  } catch { /* Preferences remain in memory if storage is full. */ }
+}
+
+const COLLECTION_KEYS = ['mrtictoctalk:collection:v1', 'mrtictoctalk:/collector-vault/:v2', 'mrtictoctalk:my-collection'];
+const LEGACY_COLLECTION_PREFIX = 'mrtictoctalk:/collector-vault/:v1:';
+function hasStoredCollection() {
+  try {
+    for (const key of COLLECTION_KEYS) if (localStorage.getItem(key)) return true;
+    for (let i = 0; i < localStorage.length; i++) {
+      if (localStorage.key(i)?.startsWith(LEGACY_COLLECTION_PREFIX)) return true;
+    }
+  } catch { /* Storage unavailable. */ }
+  return false;
+}
+function ownsKey(key) {
+  return typeof key === 'string' && (COLLECTION_KEYS.includes(key) || key.startsWith(LEGACY_COLLECTION_PREFIX));
+}
+const fallbackNewId = () => (globalThis.crypto?.randomUUID?.() ?? (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)));
+const fallbackToday = () => new Date().toISOString().slice(0, 10);
+
+let collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId = fallbackNewId,
+  openCollection, today = fallbackToday, vaultEdit, db;
+let storeRequest;
+const storeReady = () => Boolean(db);
+function ensureStore() {
+  if (db) return Promise.resolve(db);
+  storeRequest ??= import('../watch-search/collection-store.js').then(mod => {
+    ({ collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId, openCollection, today, vaultEdit } = mod);
+    db = openCollection();
+    return db;
+  }).catch(err => { storeRequest = undefined; throw err; });
+  return storeRequest;
+}
+
+let normalizeBinders, renderChart, signedValue, snapshot;
+let portfolioRequest;
+const portfolioReady = () => Boolean(renderChart);
+function ensurePortfolio() {
+  if (renderChart) return Promise.resolve();
+  portfolioRequest ??= import('./portfolio.mjs').then(mod => {
+    ({ normalizeBinders, renderChart, signedValue, snapshot } = mod);
+  }).catch(err => { portfolioRequest = undefined; throw err; });
+  return portfolioRequest;
+}
 
 // Catalogue, photo, discovery, price and Wishlist view modules load on demand (see loadCatalogueTools),
 // so an empty first visit does not download the lookup and search library before the first screen.
+if (!document.querySelector('link[href="/app/vault-secondary.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/app/vault-secondary.css'; document.head.append(l); }
 const make = (tag, text, className) => {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -26,7 +80,15 @@ const referenceKey = value => String(value ?? '').normalize('NFKD').replace(/\p{
 let completion, meter, setupFilters, itemOf, clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto, loadAllPhotoShards,
   priceIndex, renderPricePanel, valueCategory;
 let toolsRequest;
+function loadMarketTiersCss() {
+  if (document.querySelector('link[href="/assets/css/market-tiers.css"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/assets/css/market-tiers.css';
+  document.head.append(link);
+}
 function loadCatalogueTools() {
+  loadMarketTiersCss();
   toolsRequest ??= Promise.all([
     import('./discovery.js'), import('../watch-search/collection-actions.js'),
     import('../watch-search/photos.js'), import('./prices.mjs')
@@ -42,7 +104,6 @@ const toolsReady = () => Boolean(watchPhoto);
 
 const byId = id => document.getElementById(id);
 startVaultSecurity({ reload: () => { reloadCollection(); latestPhotos().catch(() => {}); } });
-const db = openCollection();
 const preparePhoto = async file => (await import('../assets/js/vault-photos.js')).preparePhoto(file);
 let prices, wrist;
 let wristRequest, wristRevision = 0;
@@ -156,13 +217,16 @@ async function loadBackup() {
   if (backup || loadingBackup) return;
   loadingBackup = true;
   try {
+    // More can open before the collection store module has finished loading. Backup and bundle tools
+    // must receive the real database handle, never undefined.
+    const database = await ensureStore();
     const { setupBackup } = await import('./backup.js');
     backup = setupBackup({
-      db, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
+      db: database, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
       reloadWishlist: () => { wishlist.load(); warmCollection(); }
     });
     const { setupBundleTools } = await import('./backup.js');
-    setupBundleTools({ db, latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
+    setupBundleTools({ db: database, latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
     byId('backup-feedback').textContent = '';
     refreshBackupControls();
   } catch {
@@ -172,17 +236,39 @@ async function loadBackup() {
   }
 }
 
-setupErase({ status });
-setupInstall({ banner: byId('install-banner'), more: byId('install-more'), status, showSteps: steps => {
-  byId('install-steps').replaceChildren(...steps.map(step => make('li', step)));
-  showDialog(byId('install-dialog'));
-} });
+let eraseRequest, installRequest, workerRequested = false;
+let coldSplitSearchBusy = false;
+let deferredWorkerAfterSearch = false;
+function ensureErase() {
+  eraseRequest ??= import('./erase.js').then(mod => mod.setupErase({ status })).catch(() => { eraseRequest = undefined; });
+  return eraseRequest;
+}
+function ensureInstall() {
+  installRequest ??= import('./install.js').then(mod => {
+    mod.setupInstall({ banner: byId('install-banner'), more: byId('install-more'), status, showSteps: steps => {
+      byId('install-steps').replaceChildren(...steps.map(step => make('li', step)));
+      showDialog(byId('install-dialog'));
+    } });
+    return mod;
+  }).catch(() => { installRequest = undefined; });
+  return installRequest;
+}
+window.addEventListener('beforeinstallprompt', () => { ensureInstall(); }, { once: true });
 byId('close-install').addEventListener('click', requestClose);
 byId('close-preview').addEventListener('click', requestClose);
-const registerVaultWorker = () => setupWorker({
-  notice: byId('update'), reload: byId('reload'), status,
-  editing: () => backup?.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
-});
+function loadInstallWorker(opts) {
+  if (workerRequested) return;
+  workerRequested = true;
+  import('./install.js').then(mod => mod.setupWorker(opts)).catch(() => { workerRequested = false; });
+}
+const registerVaultWorker = () => {
+  const opts = {
+    notice: byId('update'), reload: byId('reload'), status,
+    editing: () => backup?.editing() || Boolean(activeDialog) || photoBusy || !addForm.hidden || tab === 'add' && query.value.length > 0
+  };
+  if (typeof setupWorker === 'function') return setupWorker(opts);
+  return loadInstallWorker(opts);
+};
 const scheduleVaultWorker = () => {
   if (navigator.serviceWorker?.controller) {
     registerVaultWorker();
@@ -190,10 +276,14 @@ const scheduleVaultWorker = () => {
   }
   const run = () => {
     const start = () => {
+      if ((typeof coldSplitSearchBusy !== 'undefined' && coldSplitSearchBusy) || (typeof tab !== 'undefined' && tab === 'add')) {
+        deferredWorkerAfterSearch = true;
+        return;
+      }
       if (catalogueRequest && !catalogue) catalogueRequest.catch(() => {}).finally(() => setTimeout(registerVaultWorker, 0));
       else registerVaultWorker();
     };
-    setTimeout(start, 150);
+    setTimeout(start, 800);
   };
   if (document.readyState === 'complete') run();
   else window.addEventListener('load', run, { once: true });
@@ -256,7 +346,8 @@ for (const dialog of document.querySelectorAll('dialog')) {
 
 function showTab(next, { focus = true, focusSearch = true } = {}) {
   tab = next;
-  if (next === 'more') loadBackup();
+  if (next === 'more') { ensureVaultSecurity(); ensureErase(); ensureInstall(); ensureStore(); loadBackup(); }
+  if (next === 'collection') { ensureStore(); ensurePortfolio(); }
   if (next === 'wishlist') {
     if (!wishlistView && !savedWishlist().length) {
       byId('add-wanted').hidden = byId('manual-wanted').hidden = false;
@@ -268,7 +359,7 @@ function showTab(next, { focus = true, focusSearch = true } = {}) {
     loadCatalogueTools().then(() => { if (next === 'wishlist') wishlist.load(); }).catch(() => {});
   }
   view = history.state?.vaultView;
-  if (next === 'add') setAddDestination(history.state?.vaultAddDestination ?? 'collection');
+  if (next === 'add') { setAddDestination(history.state?.vaultAddDestination ?? 'collection'); if (!catalogue) preloadSearchRouter(); }
   for (const name of tabs) {
     byId(name).hidden = Boolean(view) || name !== next;
     const control = document.querySelector('.tab-bar [data-open="' + name + '"]');
@@ -416,6 +507,7 @@ function renderShoppingLink(root, watch, { priceSearch, priceSearchUrl }, nickna
 }
 
 function binderData() {
+  if (!normalizeBinders) return { binders: [], assign: {} };
   return normalizeBinders(readLocal(BINDERS, {}), new Set(state.watches.map(watch => watch.id)));
 }
 
@@ -696,7 +788,7 @@ function renderHome(entries, totals) {
   }
   byId('paid-summary').hidden = !hasPaid;
   byId('paid-summary').textContent = 'Owner Purchase Price total ' + formatValue(paid) +
-    ' · Gain/loss ' + signedValue(gain) + ' (current value minus Owner Purchase Price, only for watches with both)';
+    ' · Gain/loss ' + (signedValue ? signedValue(gain) : '') + ' (current value minus Owner Purchase Price, only for watches with both)';
   byId('paid-summary').dataset.trend = gain === 0n ? '' : gain > 0n ? 'up' : 'down';
   const leaders = entries.filter(entry => entry.cents != null).sort(compareValue).slice(0, 4);
   byId('leaders').hidden = !leaders.length;
@@ -711,7 +803,7 @@ function renderHome(entries, totals) {
     return control;
   }));
   // Do not write a temporary purchase only total while the catalogue is loading.
-  if (!error && (prices || !watches.some(watch => watch.catalogue_id))) points = snapshot(total, watches.length);
+  if (snapshot && !error && (prices || !watches.some(watch => watch.catalogue_id))) points = snapshot(total, watches.length);
   byId('value-chart').parentElement.hidden = byId('ranges').hidden = points.length < 2;
   refreshChart();
   renderOnboarding();
@@ -983,7 +1075,7 @@ function render() {
   refreshInsights();
   if (view && !photoBusy) renderView();
   if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
-  byId('backup-reminder').hidden = !needsBackup(state);
+  byId('backup-reminder').hidden = !(needsBackup && needsBackup(state));
   refreshBackupControls();
 }
 
@@ -999,11 +1091,24 @@ function warmCollection() {
 }
 
 function reloadCollection() {
-  if (!toolsReady()) {
+  if (!storeReady()) {
+    if (!hasStoredCollection() && !isLocked()) {
+      state = { watches: [], conflicts: [], error: null };
+      render();
+      if (hasWishlist() || tab === 'wishlist') {
+        loadCatalogueTools().then(() => wishlist.load()).catch(() => {});
+      }
+      return;
+    }
+    Promise.all([ensureStore(), ensurePortfolio()]).then(() => reloadCollection())
+      .catch(() => status('Some vault tools could not be loaded. Reload to try again.'));
+    return;
+  }
+  if (!toolsReady() || !portfolioReady()) {
     try { state = db.load(); } catch (error) { state = { error: error.message, watches: [] }; }
     if (!state.watches.length) render();
     if (state.watches.length || state.error || hasWishlist() || tab === 'add' || tab === 'wishlist') {
-      loadCatalogueTools().then(() => {
+      Promise.all([loadCatalogueTools(), ensurePortfolio()]).then(() => {
         if (hasWishlist() || tab === 'wishlist') wishlist.load();
         reloadCollection();
       }).catch(() => status('Some vault tools could not be loaded. Reload to try again.'));
@@ -1341,7 +1446,12 @@ function splitNicknamesPromise() {
   return splitNicknames;
 }
 function getSplitSearch() {
-  splitSearchModule ??= import('./catalogue-search.mjs').then(module => {
+  if (!splitSearchModule && window.__vaultBoot?.splitSearch) {
+    splitSearch = window.__vaultBoot.splitSearch;
+    splitSearchModule = Promise.resolve(splitSearch);
+    return splitSearchModule;
+  }
+  splitSearchModule ??= import('./split-search.mjs').then(module => {
     splitSearch = module.createSplitSearch({ nicknamesPromise: splitNicknamesPromise() });
     return splitSearch;
   }).catch(() => { splitSearchModule = undefined; return null; });
@@ -1611,6 +1721,7 @@ async function quickAdd(item, target, control, fromPreview = false) {
     if (target === 'wishlist') {
       watch = await wishlist.quickAdd(item);
     } else {
+      await Promise.all([ensureStore(), ensurePortfolio()]);
       const current = db.load();
       if (current.error) throw Error(current.error);
       const reference = referenceKey(item.reference);
@@ -1779,6 +1890,7 @@ function search({ immediate = false } = {}) {
       }
       if (!catalogue && text.length >= 2 && !filters?.active) {
         // Cold first search: answer from the router and the few routed brand shards while the full index is not loaded.
+        coldSplitSearchBusy = true;
         const split = await getSplitSearch();
         const nicknamesWerePending = split ? !split.nicknamesSettled() : false;
         const answer = split && !catalogue ? await split.search(text).catch(() => ({ fallback: 'error' })) : null;
@@ -1787,6 +1899,7 @@ function search({ immediate = false } = {}) {
           // A partly typed query (for example "12" or "SB") can route to too many shards. Do not start the full
           // search-index.json download while the collector is still typing. If the query stays unchanged briefly,
           // or the field loses focus, load the full index so the fallback results still appear.
+          coldSplitSearchBusy = false;
           deferColdFullIndex(request);
           return;
         }
@@ -1803,7 +1916,11 @@ function search({ immediate = false } = {}) {
           }).catch(() => {});
           // Load the full index afterwards so later searches, filters and saved views use it directly.
           // Warm the full index only after typing pauses, so it never competes with the shards of the next keystroke.
-          afterPaint(() => scheduleFullIndexWarm());
+          afterPaint(() => {
+            coldSplitSearchBusy = false;
+            if (deferredWorkerAfterSearch) { deferredWorkerAfterSearch = false; registerVaultWorker(); }
+            scheduleFullIndexWarm();
+          });
           return;
         }
       }
@@ -1872,6 +1989,7 @@ addForm.addEventListener('submit', async event => {
   if (submit.disabled) return;
   submit.disabled = byId('cancel-add').disabled = true;
   try {
+    await Promise.all([ensureStore(), ensurePortfolio()]);
     const current = db.load();
     if (current.error) throw Error(current.error);
     const fields = addForm.elements;
@@ -1943,7 +2061,7 @@ function refreshChart() {
   for (const chip of byId('ranges').querySelectorAll('button')) {
     chip.setAttribute('aria-pressed', String(Number(chip.dataset.days) === range));
   }
-  renderChart(points, range, chartElements);
+  if (renderChart) renderChart(points, range, chartElements);
 }
 
 byId('ranges').addEventListener('click', event => {
@@ -2247,7 +2365,7 @@ function renderDetail(root, { watch, cents, label }) {
     'Personal Estimate': watch.estimate == null ? 'Add an estimate' : formatValue(watch.estimate),
     'Owner Purchase Price': watch.purchase == null ? 'Not entered' : formatValue(watch.purchase),
     'Purchase date': watch.purchase_date ? longDate(watch.purchase_date) : '',
-    'Gain/loss': difference == null ? '' : signedValue(difference)
+    'Gain/loss': difference == null || !signedValue ? '' : signedValue(difference)
   });
   if (difference) list.lastElementChild.dataset.trend = difference > 0n ? 'up' : 'down';
   values.append(make('h2', 'Value'), list);
@@ -2284,10 +2402,21 @@ async function updatePhoto(watch, file) {
   finally { photoBusy = false; render(); }
 }
 
-history.replaceState({ vaultTab: 'home', vaultIndex: 0 }, '');
-showTab('home', { focus: false });
+const handedOff = window.__vaultBoot;
+if (handedOff) {
+  handedOff.abort();
+  if (handedOff.splitView) splitView = handedOff.splitView;
+  if (handedOff.nicknamesPromise) splitNicknames = handedOff.nicknamesPromise;
+  if (handedOff.swRegistered) workerRequested = true;
+}
+const initialTab = handedOff?.tab || 'home';
+history.replaceState({ vaultTab: initialTab, vaultIndex: 0 }, '');
+showTab(initialTab, { focus: false });
 updateOnline();
 reloadCollection();
+if (handedOff && initialTab === 'add' && query.value.trim()) {
+  search({ immediate: true });
+}
 
 window.addEventListener('vault-unlocked', () => { privateDomCleared = false; reloadCollection(); latestPhotos().catch(() => {}); });
 subscribeVaultLock(lockState => { if (lockState?.locked) clearPrivateVaultDom(); });
@@ -2311,4 +2440,5 @@ function afterLoadAndIdle(task) {
 // The small split search router (about 26 KB gzip) is fetched after load, first paint and idle time so a cold
 // first search can route to brand shards. It never blocks startup paint, and saved views never use it.
 afterLoadAndIdle(() => { if (!catalogue) getSplitSearch().then(split => split?.preloadRouter().catch(() => {})); });
+afterLoadAndIdle(() => { if (tab !== 'add') { ensureInstall(); ensureErase(); } });
 

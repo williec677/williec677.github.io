@@ -41,19 +41,11 @@
   <link rel="manifest" href="/app/manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/brand/apple-touch-icon.png">
   <link rel="icon" href="/assets/img/brand/favicon-32x32.png">
-  <link rel="stylesheet" href="/app/app.css">
-  <link rel="stylesheet" href="/assets/css/market-tiers.css">
-  <link rel="preload" href="/watch-search/data/search-router.json" as="fetch" crossorigin>
-  <link rel="modulepreload" href="/app/app.js">
-  <link rel="modulepreload" href="/app/collection-store.js">
-  <link rel="modulepreload" href="/watch-search/collection-store.js">
-  <link rel="modulepreload" href="/app/values.mjs">
-  <link rel="modulepreload" href="/app/install.js">
-  <link rel="modulepreload" href="/app/erase.js">
-  <link rel="modulepreload" href="/app/portfolio.mjs">
-  <link rel="modulepreload" href="/app/crypto.mjs">
-  <link rel="modulepreload" href="/assets/js/vault-store.js">
-  <script type="module" src="/app/app.js"></script>
+  <link rel="stylesheet" href="/app/app.css" fetchpriority="high">
+  <link rel="modulepreload" href="/app/boot-app.js" fetchpriority="high">
+  <link rel="preload" href="/watch-search/data/search-router.json" as="fetch" crossorigin fetchpriority="low">
+  <link rel="preload" href="/watch-search/lookup/nicknames.json" as="fetch" crossorigin fetchpriority="low">
+  <script type="module" src="/app/boot-app.js"></script>
 </head>
 <body>
   <header class="app-header">
