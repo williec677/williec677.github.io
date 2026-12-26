@@ -104,7 +104,6 @@ button:disabled { cursor: wait; opacity: 0.65; }
 }
 .primary { background: var(--gold); color: #201a10; border-color: var(--gold); }
 .secondary { background: #2d3840; color: var(--text); }
-.danger { background: #4b2d2b; color: #ffd0c6; border-color: #a16d65; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
 .value-summary {
@@ -188,7 +187,6 @@ dialog {
   border: 1px solid var(--border);
   border-radius: 14px;
 }
-dialog::backdrop { background: rgb(0 0 0 / 70%); }
 [role="alert"] { color: #ffbeb0; margin-bottom: 8px; }
 .install.outside-collection { display: none; }
 
@@ -281,11 +279,7 @@ h2 { font-size: 1.28rem; }
 .value-change, .paid-summary { color: #e2dbcd; font-size: .85rem; }
 [data-trend=up] { color: var(--up); }
 [data-trend=down] { color: var(--down); }
-.chart-wrap { position: relative; margin: 4px 0 0; }
 #value-chart { display: block; width: 100%; max-height: 150px; touch-action: pan-y; }
-.chart-grid { fill: none; stroke: #ffffff1c; stroke-dasharray: 3 5; }
-.chart-line { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.chart-readout { position: absolute; top: 0; right: 4px; margin: 0; pointer-events: none; font-size: .75rem; color: var(--gold); background: #242421; border-radius: 5px; padding-inline: 5px; }
 .paid-summary { margin-top: 9px; padding-top: 10px; border-top: 1px solid #ffffff18; }
 .total.no-value { font-size: 1.7rem; }
 #coverage { color: #e4dccc; font-size: .88rem; }
@@ -318,8 +312,6 @@ h2 { font-size: 1.28rem; }
 .chips [aria-pressed="true"] { border-color: var(--gold); background: #3e3322; color: var(--gold); }
 .range-chips { flex-wrap: nowrap; gap: 4px; }
 .range-chips button { flex: 1; padding-inline: 2px; min-width: 0; min-height: 42px; }
-.binder-strip, .scroll-chips { display: flex; overflow-x: auto; gap: 8px; padding: 4px 3px 9px; flex-wrap: nowrap; }
-.binder-strip button, .scroll-chips button { flex: 0 0 auto; }
 .binder-card, .brand-tile {
   display: grid;
   text-align: left;
@@ -329,7 +321,6 @@ h2 { font-size: 1.28rem; }
   border-radius: 13px;
   background: var(--surface);
 }
-.binder-card { width: min(43vw, 180px); align-content: start; }
 .install-heading { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
 .install-heading img, .onboarding img { border-radius: 10px; }
 .install h2 { font-size: 1.15rem; }
@@ -438,7 +429,6 @@ select {
 .pushed-heading { justify-content: start; margin-bottom: 12px; }
 .pushed-heading h1 { flex: 1; }
 #view-menu { margin: 0 0 12px; }
-.binder-total { margin-bottom: 12px; color: var(--muted); }
 .detail-photo img {
   width: 100%;
   height: auto;
@@ -448,15 +438,8 @@ select {
   background: radial-gradient(ellipse, #394650, #29343c 72%, #2a343b);
   border-radius: 17px;
 }
-.detail-overview { margin: 16px 0; }
-.detail-overview h2 { font-size: 1.55rem; }
-.detail-value { color: var(--gold); font-size: 1.85rem; font-weight: 700; }
 .photo-credit { margin: 3px 0 0; font-size: .75rem; }
 .photo-credit a { color: var(--muted); }
-.facts { display: grid; gap: 6px; margin: 8px 0 12px; }
-.facts > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px; border-bottom: 1px solid var(--edge); padding-bottom: 5px; }
-.facts dt { color: var(--muted); font-size: .89rem; }
-.facts dd { margin: 0; text-align: right; white-space: pre-wrap; }
 #preview-dialog .section-heading { margin-bottom: 8px; }
 #preview-content .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #preview-content .actions button { width: 100%; padding-inline: 5px; }
@@ -520,132 +503,6 @@ select {
   .tab-bar .app-frame { padding-inline: 16px; }
 }
 
-/* Catalogue discovery */
-.no-watches :is(.value-summary, .value-method, .home-group),
-.welcome :is(#empty, #install-banner) { display: none; }
-.onboarding { padding: 22px; }
-#tour-copy { margin: 10px 0 18px; color: var(--muted); }
-#onboarding-add { order: -1; width: 100%; }
-.destination, #facets {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.destination { padding: 4px; border-radius: 16px; background: var(--surface); margin-bottom: 14px; }
-.destination button, #facets select {
-  min-width: 0;
-  min-height: 44px;
-  padding: 6px 10px;
-  border-radius: 13px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--muted);
-  font-weight: 650;
-}
-.destination [aria-pressed=true] { color: var(--base); background: var(--gold); }
-#facets { margin: 10px 0; }
-#facets select { border-radius: 24px; border-color: var(--border); text-overflow: ellipsis; margin: 0; }
-#facets .chosen { border-color: var(--gold); color: var(--gold); background: #332e25; }
-#facets option { background: var(--surface); color: var(--text); }
-#collection-progress, #brand-progress:not(:empty) {
-  padding: 14px;
-  background: var(--surface);
-  border-radius: 14px;
-  margin-bottom: 12px;
-}
-.brand-tile { align-content: end; grid-template-columns: minmax(0, 1fr); }
-.completion { display: grid; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
-.completion progress {
-  appearance: none;
-  border: 0;
-  width: 100%;
-  height: 7px;
-  background: var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.completion progress::-webkit-progress-bar { background: var(--border); }
-.completion progress::-webkit-progress-value { background: var(--gold); }
-.completion progress:not([value="0"])::-webkit-progress-value { min-width: 3px; }
-.completion progress::-moz-progress-bar { background: var(--gold); }
-.tally { color: var(--muted); font-size: .8rem; font-weight: 500; }
-.owned-badge { background: var(--up); color: var(--base); border-radius: 18px; padding: 3px 9px; font-size: .78rem; width: fit-content; }
-@media (min-width: 390px) {
-  #facets:not(:has(.chosen)) { grid-template-columns: 1fr 1fr .9fr 1.24fr; }
-  #facets select { font-size: .88rem; padding-inline: 6px; }
-}
-
-.tool-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0; }
-.tool-links a { display: flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border: 1px solid currentColor; border-radius: .6rem; overflow-wrap: anywhere; font-size: .9rem; }
-@media (max-width: 480px) {
-  .tool-links a { flex: 1 1 9rem; justify-content: center; text-align: center; }
-}
-@media print { .tool-links { display: none; } }
-
-#comparison { width: min(760px, calc(100% - 16px)); padding: 12px; }
-#comparison .section-heading { position: sticky; top: -12px; background: var(--surface); padding-block: 8px; }
-.compare-row { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 6px; padding: 10px 0; font-size: clamp(.78rem, 3vw, 1rem); }
-.compare-row strong { grid-column: 1 / -1; color: var(--gold); }
-.compare-row span { grid-row: 2; }
-.compare-row + .compare-row, #brand-values section { border-top: 1px solid var(--border); }
-#brand-values section { padding-block: 10px; }
-#brand-values strong { color: var(--gold); }
-
-details.surface summary { cursor: pointer; color: var(--gold); font-weight: 600; }
-details.surface[open] summary { margin-bottom: 12px; }
-#share-card { background: linear-gradient(135deg, #29363b, var(--surface)); }
-#share-text { margin-bottom: 14px; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.7; font-variant-numeric: tabular-nums; }
-.target-hit { display: block; color: #82e2b7; overflow-wrap: anywhere; font-size: .875rem; }
-#restore-mode { width: 100%; }
-
-.share-option { display: flex; align-items: center; gap: 10px; min-height: 48px; }
-.share-option input { width: 22px; min-height: 22px; margin: 0; }
-.worn-toggle { width: calc(100% - 16px); margin: 0 8px 8px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--text); font-size: .8rem; text-align: center !important; display: block !important; }
-.worn-toggle[aria-pressed="true"] { border-color: var(--gold); background: #332e25; color: var(--gold); font-weight: 650; }
-.wear-badge { color: var(--muted); font-size: .76rem; }
-.wear-badge.none { opacity: .75; }
-.detail-wrist { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
-.detail-wrist .worn-toggle { width: auto; margin: 0; min-width: 140px; }
-.brand-progress h2 { margin: 0 0 4px; font-size: 1.05rem; }
-.wear-stat { margin: 0 0 10px; color: var(--muted); font-size: .85rem; }
-.brand-sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.brand-set { display: grid; gap: 5px; width: 100%; padding: 6px 2px; border: 0; background: transparent; color: var(--text); text-align: left; min-height: 44px; }
-.brand-set-label { font-weight: 600; font-size: .9rem; overflow-wrap: anywhere; }
-.brand-set progress { appearance: none; border: 0; width: 100%; height: 7px; background: var(--border); border-radius: 6px; overflow: hidden; pointer-events: none; }
-.brand-set progress::-webkit-progress-bar { background: var(--border); }
-.brand-set progress::-webkit-progress-value { background: var(--gold); }
-.brand-set progress::-moz-progress-bar { background: var(--gold); }
-@media (min-width: 900px) { .brand-sets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; } }
-.worn-toggle, .brand-set { scroll-margin-bottom: 110px; scroll-margin-top: 80px; }
-
-/* Collector Badges and card Compare shortcuts */
-.milestones { margin: 14px 0; }
-.milestone-strip {
-  display: flex; gap: 8px; list-style: none; margin: 0; padding: 2px 2px 8px;
-  overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
-}
-.milestone {
-  flex: 0 0 auto; scroll-snap-align: start; min-width: 132px; max-width: 170px;
-  display: grid; gap: 3px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 12px;
-  background: var(--surface); color: var(--muted); font-size: .82rem;
-}
-.milestone strong { color: var(--text); font-size: .9rem; line-height: 1.25; }
-.milestone-star { color: var(--muted); font-size: 1.1rem; line-height: 1; }
-.milestone[data-unlocked="true"] { border-color: var(--gold); }
-.milestone[data-unlocked="true"] .milestone-star { color: var(--gold); }
-.milestone progress { width: 100%; height: 6px; accent-color: var(--gold); }
-.card:has(> .card-compare), .wanted-card:has(> .card-compare) { display: flex; flex-direction: column; }
-.card:has(> .card-compare) > .tile-main, .wanted-card:has(> .card-compare) > button[data-wanted] { height: auto; flex: 1 0 auto; }
-.card-compare {
-  display: block !important; width: calc(100% - 16px); margin: 0 8px 8px; padding: 4px 12px; min-height: 36px;
-  border: 1px solid var(--border) !important; border-radius: 10px !important; text-align: center !important; font-size: .85rem;
-}
-.card > .card-compare + .worn-toggle { margin-top: 0; }
-.compare-pick { display: grid; gap: 8px; margin-top: 12px; }
-.compare-pick input { width: 100%; }
-#compare-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 40vh; overflow-y: auto; }
-#compare-results button { width: 100%; text-align: left; }
-
 /* Header cross links to the MrTicTocTalk YouTube channel and the links page. */
 .app-header .brand { flex-wrap: wrap; }
 .app-header-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-inline-start: auto; font-size: .82rem; }
@@ -654,50 +511,6 @@ details.surface[open] summary { margin-bottom: 12px; }
 /* One Install control on the empty home: hide the empty state Install button while the install banner is shown. */
 #home:has(#install-banner:not([hidden])) #empty [data-install] { display: none; }
 
-/* Mobile Compare selection bar: count and actions on one row, the help text on its own row. */
-@media (max-width: 30rem) {
-  #selection-actions {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
-    align-items: center;
-    max-width: 100%;
-  }
-  #selection-actions > * { min-width: 0; }
-  #selection-actions #compare-help { grid-column: 1 / -1; grid-row: 2; }
-  #selection-actions #move-selected { grid-column: 4; grid-row: 1; }
-  #selection-actions #delete-selected { grid-column: 5; grid-row: 1; }
-}
-
-.share-fallback { margin-top: 8px; }
-
-/* Subtle motion for Vault dialogs and tab changes. */
-@media (prefers-reduced-motion: no-preference) {
-  dialog[open] { animation: vault-dialog-in 180ms ease-out; }
-  dialog[open]::backdrop { animation: vault-fade-in 180ms ease-out; }
-  main > section:not([hidden]) { animation: vault-fade-in 160ms ease-out; }
-}
-@keyframes vault-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes vault-dialog-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  dialog, dialog::backdrop, main > section, .app-header-links a { animation: none !important; transition: none !important; }
-}
-
-/* Vault lock screen and masked backup passphrase dialog (classes only, no inline styles). */
-.vault-lock-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgb(20 20 22 / 96%);
-  padding: 1rem;
-  overflow: auto;
-}
-.vault-lock-screen form, .vault-passphrase-dialog form { display: grid; gap: 8px; width: min(28rem, 100%); }
-.vault-passphrase-dialog { max-width: min(30rem, calc(100% - 2rem)); }
-.vault-passphrase-error, .vault-save-error { color: #ffb4a8; }
-.migration-verdict.failed { font-weight: 700; }
 /* Catalogue loading state and Retry (Collector's Vault Add tab). */
 .catalogue-loading { display: inline-flex; align-items: center; gap: 8px; }
 .catalogue-spinner {

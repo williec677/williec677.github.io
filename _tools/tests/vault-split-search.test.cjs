@@ -223,9 +223,9 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
     assert.doesNotMatch(read('app/catalogue-search.mjs'), /_catalogue_preview/);
   });
 
-test('service worker v42 precaches the router, keeps the full index, and caches search shards on demand', async () => {
+test('service worker v43 precaches the router, keeps the full index, and caches search shards on demand', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 42;/);
+  assert.match(source, /const VERSION = 43;/);
   const handlers = new Map();
   const stores = new Map();
   const open = async name => {
@@ -259,7 +259,7 @@ test('service worker v42 precaches the router, keeps the full index, and caches 
     }
   });
   await new Promise((resolve, reject) => handlers.get('install')({ waitUntil: task => task.then(resolve, reject) }));
-  const shell = stores.get('mrtictoctalk-vault-app-shell-42');
+  const shell = stores.get('mrtictoctalk-vault-app-shell-43');
   for (const file of ['/watch-search/data/search-router.json', '/watch-search/data/search-index.json', '/watch-search/lookup/nicknames.json']) {
     assert.ok([...shell.keys()].some(key => key.endsWith(file)), file + ' precached');
   }
@@ -284,7 +284,7 @@ test('service worker v42 precaches the router, keeps the full index, and caches 
 
 test('layout preloads the split search router and never the full search-index.json', () => {
   const layout = read('_layouts/vault-app.html');
-  assert.match(layout, /<link rel="preload" href="\/watch-search\/data\/search-router\.json" as="fetch" crossorigin>/);
+  assert.match(layout, /<link rel="preload" href="\/watch-search\/data\/search-router\.json" as="fetch" crossorigin[^>]*>/);
   assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
   const app = read('app/app.js');
   const routerOnly = app.slice(app.indexOf('function preloadSearchRouter()'), app.indexOf('let coldWarmTimer'));
@@ -427,4 +427,21 @@ test('browser: saved Collection and Wishlist reloads make zero search shard requ
     await browser.close();
     server.close();
   }
+});
+
+test('SW v43 cold-boot modules are precached and layout keeps cold startup lean', () => {
+  const sw = read('app/sw.js');
+  assert.match(sw, /const VERSION = 43;/);
+  for (const asset of ['/app/boot-app.js', '/app/split-search.mjs', '/app/vault-security-gate.js', '/app/vault-secondary.css']) {
+    assert.ok(sw.includes("'" + asset + "'"), asset + ' must be in sw.js STATIC precache list');
+  }
+  const layout = read('_layouts/vault-app.html');
+  assert.match(layout, /<script type="module" src="\/app\/boot-app\.js"><\/script>/);
+  assert.match(layout, /rel="modulepreload"[^>]*boot-app\.js/);
+  assert.match(layout, /rel="preload"[^>]*search-router\.json/);
+  assert.match(layout, /rel="preload"[^>]*nicknames\.json/);
+  assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
+  assert.doesNotMatch(layout, /rel="modulepreload"[^>]*erase\.js/);
+  assert.doesNotMatch(layout, /rel="modulepreload"[^>]*crypto\.mjs/);
+  assert.doesNotMatch(layout, /rel="modulepreload"[^>]*portfolio\.mjs/);
 });
