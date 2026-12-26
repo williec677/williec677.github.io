@@ -8,7 +8,7 @@ function hasSealedVault() {
   try {
     return Boolean(localStorage.getItem(SEALED_KEY) || localStorage.getItem(STAGING_KEY));
   } catch {
-    return false;
+    return true;
   }
 }
 

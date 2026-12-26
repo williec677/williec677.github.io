@@ -166,7 +166,9 @@ test('vault lock and permanent erase leave no saved watch names, counts or value
 test('boot avoids cached-load index parse stalls and decouples first search from observations.json and MiniSearch', () => {
   const app = read('app/app.js');
   const layout = read('_layouts/vault-app.html');
-  assert.match(layout, /rel="modulepreload"[^>]*app\.js/);
+  // v44: the cold-boot shell is inlined (hash-allowed by the meta CSP) instead of modulepreloaded.
+  assert.match(layout, /<script type="module">\/\/ Lightweight cold-boot shell/);
+  assert.doesNotMatch(layout, /rel="modulepreload"/);
   assert.match(layout, /rel="preload"[^>]*search-router\.json/);
   assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
   assert.doesNotMatch(app, /afterLoadAndIdle\(warmSearchIndex\)/);
@@ -176,6 +178,6 @@ test('boot avoids cached-load index parse stalls and decouples first search from
   assert.match(app, /query\.addEventListener\('focus', \(\) => \{ if \(!catalogue\) preloadSearchRouter\(\);/);
   assert.match(app, /function startAdd\(target\) \{[\s\S]*preloadSearchRouter\(\);/);
   assert.match(app, /prefetch\.searchIndex\.catch\(\(\) => \{\}\);/);
-  assert.match(read('app/sw.js'), /const VERSION = 43;/);
+  assert.match(read('app/sw.js'), /const VERSION = 44;/);
   assert.match(read('app/sw.js'), /\/watch-search\/data\/search-index\.json/);
 });
