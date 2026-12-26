@@ -22,7 +22,7 @@ function anchors(html) {
   return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(m => {
     const attrs = m[1];
     const get = name => { const a = attrs.match(new RegExp('\\b' + name + '\\s*=\\s*"([^"]*)"', 'i')); return a ? decode(a[1]) : null; };
-    return { href: get('href'), rel: get('rel') || '', target: get('target'), text: m[2].replace(/<[^>]+>/g, '').trim() };
+    return { href: get('href'), rel: get('rel') || '', target: get('target'), text: m[2].replace(/[<>]/g, '').replace(/\s+/g, ' ').trim() };
   });
 }
 const section = (html, cls) => { const i = html.indexOf('<section class="' + cls + '"'); if (i < 0) return ''; return html.slice(i, html.indexOf('</section>', i)); };
