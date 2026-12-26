@@ -564,7 +564,10 @@ async function fetchJson(url, fetcher, timeout = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const response = await fetcher(url, { credentials: 'omit', signal: controller.signal });
+    // search-router.json is preloaded with <link rel="preload" as="fetch" crossorigin>, which uses credentials
+    // 'same-origin'. Requesting it with 'omit' would miss that preload and the HTTP cache entry, downloading it twice.
+    const credentials = String(url).split('?')[0].endsWith('/' + SEARCH_ROUTER) ? 'same-origin' : 'omit';
+    const response = await fetcher(url, { credentials, signal: controller.signal });
     if (response.status === 404) return { missing: true };
     if (!response.ok) throw Error('Catalogue request failed (' + response.status + ')');
     return { data: await response.json() };

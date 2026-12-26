@@ -95,13 +95,13 @@ if (hasExistingVaultState()) {
   }
 
   function nicknamesPromise() {
-    splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
       .then(r => r.ok ? r.json() : []).then(d => Array.isArray(d) ? d : []).catch(() => []);
     return splitNicknames;
   }
 
   function fetchRouterJson() {
-    routerJsonPromise ??= fetch('/watch-search/data/search-router.json', { credentials: 'omit' })
+    routerJsonPromise ??= fetch('/watch-search/data/search-router.json', { credentials: 'same-origin' })
       .then(r => r.ok ? r.json() : null).catch(() => null);
     return routerJsonPromise;
   }
