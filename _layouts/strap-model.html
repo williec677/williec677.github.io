@@ -23,6 +23,13 @@ layout: default
   {%- endif -%}
   <p class="strap-answer">{% if m.fit == "standard" %}<strong>{{ m.lug }}mm</strong> lug width.{% elsif m.fit == "integrated" %}<strong>Integrated bracelet.</strong>{% else %}<strong>Proprietary fit.</strong>{% endif %} {{ m.line }}</p>
   <p class="sf-fit">{% if m.fit == "standard" %}<strong>Fit type:</strong> standard spring bar straps. A universal {{ m.lug }}mm strap fits between the lugs.{% elsif m.fit == "integrated" %}<strong>Fit type:</strong> integrated bracelet. This is model specific, so universal spring bar straps do not fit.{% else %}<strong>Fit type:</strong> proprietary attachment. This is model specific, so universal spring bar straps do not fit.{% endif %}{% if m.restriction %} {{ m.restriction | escape }}{% endif %}</p>
+  {%- if m.guide_url and m.guide_url != "" -%}
+  <aside class="sf-guide" aria-labelledby="sf-guide-title" style="margin:1.2rem 0;padding:1rem 1.1rem;background:var(--charcoal);color:var(--ivory);border-left:4px solid var(--gold);border-radius:6px">
+    <h2 id="sf-guide-title" style="margin:0 0 .4rem;color:var(--ivory)">Read the Full Strap Guide</h2>
+    {%- if m.guide_title and m.guide_title != "" %}<p style="margin:0 0 .8rem;color:var(--ivory)">{{ m.guide_title | escape }}</p>{%- endif %}
+    <p class="sf-actions" style="margin:0"><a class="button" href="{{ m.guide_url | relative_url }}" style="background:var(--gold);color:var(--charcoal);border-color:var(--gold)">Read the Full Strap Guide</a></p>
+  </aside>
+  {%- endif -%}
   {%- if pick -%}
   <section class="sf-best sf-best-feature">
     {%- if pstyle and pstyle.image -%}
@@ -56,6 +63,10 @@ layout: default
   </table>
   <h2>Fit notes</h2>
   <p>{{ m.notes }}</p>
+  {%- assign sf_editorial = content | strip -%}
+  {%- if sf_editorial != "" -%}
+  <div class="sf-editorial">{{ content }}</div>
+  {%- endif -%}
   <h2>Shop straps that fit</h2>
   <p class="meta">The photos are official product shots from strap makers, shown as examples. Each shop link is a search, not a link to that exact strap.</p>
   <ul class="strap-shop">
@@ -68,6 +79,31 @@ layout: default
     {%- capture t -%}Shop {{ m.model | split: " (" | first }} straps on eBay{%- endcapture %}
     <li class="strap-shop-item"><div class="strap-shot strap-shot-ph" aria-hidden="true"></div><div class="strap-shop-copy">{% include aff.html network="ebay" url=u text=t class="button button-secondary" customid=fid %}</div></li>
   </ul>
+  <section class="sf-buy" aria-labelledby="sf-buy-title">
+    <h2 id="sf-buy-title">Buy straps or the watch</h2>
+    {%- if m.fit == "standard" -%}
+    <p>Shop {{ m.lug }}mm straps for the {{ m.brand }} {{ m.model }} on Amazon. These are searches in the right lug width, so check the listing says {{ m.lug }}mm before you buy.</p>
+    <p class="sf-actions sf-buy-straps">
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ m.lug }}mm+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">Shop {{ m.lug }}mm watch straps on Amazon</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ m.lug }}mm+nato+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ m.lug }}mm NATO straps</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ m.lug }}mm+leather+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ m.lug }}mm leather straps</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ m.lug }}mm+fkm+rubber+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ m.lug }}mm FKM rubber straps</a>
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ m.lug }}mm+sailcloth+watch+strap&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">{{ m.lug }}mm sailcloth straps</a>
+    </p>
+    {%- else -%}
+    <p>The {{ m.brand }} {{ m.model }} needs a strap or adapter made for this exact model. Standard universal spring bar straps do not fit, so the Amazon search below looks for {{ m.brand }} {{ m.model }} compatible straps only.</p>
+    <p class="sf-actions sf-buy-straps">
+      {%- for s in m.shop -%}
+      <a class="button sf-shop-btn" href="https://www.amazon.com/s?k={{ s.q }}&amp;tag={{ site.affiliates.amazon_tag }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="amazon">Shop {{ s.t }} on Amazon</a>
+      {%- endfor %}
+    </p>
+    {%- endif -%}
+    {%- assign watch_q = m.brand | append: " " | append: m.model | append: " " | append: m.refs[0] | replace: " ", "+" -%}
+    <p class="sf-actions sf-buy-watch">
+      <a class="button button-secondary sf-shop-btn" href="https://www.ebay.com/sch/i.html?_nkw={{ watch_q }}&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339239000&amp;toolid=10001&amp;mkevt=1&amp;customid={{ fid }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="ebay">Shop this watch on eBay (Authenticity Guarantee)</a>
+    </p>
+    <p class="meta">Shopping for the {{ m.brand }} {{ m.model }} ({{ m.refs[0] }}) itself? eBay Authenticity Guarantee covers eligible watches. Check the listing for the exact reference, dial and bracelet.</p>
+  </section>
   {% if m.fit == "standard" %}<p>Want more options? See every <a href="{{ '/strap-finder/' | relative_url }}#size-{{ m.lug }}">{{ m.lug }}mm watch</a> in the finder, or the <a href="{{ '/lug-width/' | append: m.lug | append: 'mm/' | relative_url }}">{{ m.lug }}mm size guide</a>.</p>{% else %}<p>See all <a href="{{ '/strap-finder/' | relative_url }}#special-fits">special fit watches</a> in the finder.</p>{% endif %}
   <p>More {{ m.brand | replace: "Omega x Swatch", "Omega" }} sizes: <a href="{{ '/lug-width/' | append: brand_slug | append: '/' | relative_url }}">{{ m.brand | replace: "Omega x Swatch", "Omega" }} lug widths</a>.</p>
   {%- if m.fit == "standard" and m.lug -%}
