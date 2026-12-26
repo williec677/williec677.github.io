@@ -27,6 +27,407 @@
         "checked_on": "2026-12-26",
         "checker": "Rolex official Submariner history page read"
       }
+    },
+    {
+      "id": "rolex-16710",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "16710",
+      "product_code": "16710",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, 24-hour",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-GMT+Master-II-16710/p/406106308490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-16700",
+      "maker": "Rolex",
+      "collection": "GMT-Master",
+      "model": "GMT-Master",
+      "reference": "16700",
+      "product_code": "16700",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 24-hour",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-GMT+Master-16700/p/406103624490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-1675",
+      "maker": "Rolex",
+      "collection": "GMT-Master",
+      "model": "GMT-Master",
+      "reference": "1675",
+      "product_code": "1675",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, 24-hour",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-GMT+Master-1675/0/p/406105484490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-16750",
+      "maker": "Rolex",
+      "collection": "GMT-Master",
+      "model": "GMT-Master",
+      "reference": "16750",
+      "product_code": "16750",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, 24-hour",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-GMT+Master-16750/p/406106789490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-16760",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "16760",
+      "product_code": "16760",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, 24-hour",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-GMT+Master-II-16760/p/406105422490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-16610",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "16610",
+      "product_code": "16610",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-Date-16610/p/406104827490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-14060",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner",
+      "reference": "14060",
+      "product_code": "14060",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-14060/p/406106051490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-14060m",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner",
+      "reference": "14060M",
+      "product_code": "14060M",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-14060M/p/406104994490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-5513",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner",
+      "reference": "5513",
+      "product_code": "5513",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-5513/p/40617921",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-1680",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "1680",
+      "product_code": "1680",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-Date-1680/p/406106659490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-16570",
+      "maker": "Rolex",
+      "collection": "Explorer II",
+      "model": "Explorer II",
+      "reference": "16570",
+      "product_code": "16570",
+      "bezel": "Bezel fixed, 24-hour",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Explorer-II-16570/p/406102729490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-116610ln",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "116610LN",
+      "product_code": "116610LN",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, BLACK, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-Date-116610LN/p/406103724490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-116610lv",
+      "maker": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "116610LV",
+      "product_code": "116610LV",
+      "dial": "Green",
+      "bezel": "Bezel rotatable, GREEN, 60 minutes",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Submariner-Date-116610LV/p/406103536490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-116710blnr",
+      "maker": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "116710BLNR",
+      "product_code": "116710BLNR",
+      "dial": "Black",
+      "bezel": "Bezel rotatable, 24-hour",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "case_size_mm": 40,
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-GMT+Master-II-116710BLNR/p/406102691490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
+    },
+    {
+      "id": "rolex-116500ln",
+      "maker": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "116500LN",
+      "product_code": "116500LN",
+      "dial": "Black",
+      "bezel": "Bezel fixed, BLACK",
+      "bracelet": "Oyster",
+      "metal": "Oystersteel",
+      "production_status": "discontinued",
+      "human_review": {
+        "status": "reviewed",
+        "verdict": "PASS",
+        "source_file": "phase3a_rolex_history_review.md",
+        "reviewed_on": "2026-12-26"
+      },
+      "verification": {
+        "status": "verified",
+        "source_url": "https://www.watches-of-switzerland.co.uk/Rolex-Certified-Pre+Owned-Cosmograph-Daytona-116500LN/p/406104129490",
+        "extracted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "checker": "Rolex Certified Pre-Owned retailer page read"
+      }
     }
   ]
 }

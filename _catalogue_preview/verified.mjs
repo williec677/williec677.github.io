@@ -20,7 +20,7 @@ export const PRICE_TEXT = new RegExp(
   String.raw`(?:(?:^|[^A-Za-z])${CURRENCY}\s*(?:of\s+)?${MONEY}\b|\b${MONEY}\s*${CURRENCY}\b|\b${LABEL}\b(?:[^\dA-Za-z]+(?:at|of|is|was|from|to|in))?,?[^\dA-Za-z]*${MONEY})`,
   'i');
 export const hasPriceText = value => typeof value === 'string' && PRICE_TEXT.test(value);
-export const MAKER_HOSTS = { Omega: ['www.omegawatches.com'], Rolex: ['www.rolex.com'], 'Audemars Piguet': ['www.audemarspiguet.com'],
+export const MAKER_HOSTS = { Omega: ['www.omegawatches.com'], Rolex: ['www.rolex.com', 'www.watches-of-switzerland.co.uk'], 'Audemars Piguet': ['www.audemarspiguet.com'],
   'Patek Philippe': ['www.patek.com'], 'Grand Seiko': ['www.grand-seiko.com'], Seiko: ['www.seikowatches.com'], Breitling: ['www.breitling.com'],
   Hamilton: ['www.hamiltonwatch.com'], Longines: ['www.longines.com'], Tissot: ['www.tissotwatches.com'], Mido: ['www.midowatches.com'],
   Rado: ['www.rado.com'], Breguet: ['www.breguet.com'], 'Glashütte Original': ['www.glashuette-original.com'], 'Ulysse Nardin': ['www.ulysse-nardin.com'],
