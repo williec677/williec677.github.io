@@ -9,7 +9,7 @@
   frame-ancestors 'none' cannot be set in a <meta> policy and will be enforced with X-Frame-Options /
   frame-ancestors through Cloudflare HTTP response headers.
   {%- endcomment -%}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-X5+CgLZ1mNN9zjScafYipI0xJH/rVoJTvI1TIkiSjPw='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171c20">
@@ -570,7 +570,7 @@ select {
 #watches > li { content-visibility: auto; contain-intrinsic-size: auto 220px; }
 #results > li { contain: layout style paint; }
 </style>
-  <link rel="preload" href="/watch-search/data/search-router.json" as="fetch" crossorigin fetchpriority="low">
+  <link rel="preload" href="/watch-search/data/search-router.json" as="fetch" crossorigin fetchpriority="high">
   <link rel="preload" href="/watch-search/lookup/nicknames.json" as="fetch" crossorigin fetchpriority="low">
   <script type="module">// Lightweight cold-boot shell for Collector's Vault.
 // Returning, populated, wishlist, or passphrase-protected visits immediately load ./app.js.
@@ -669,13 +669,13 @@ if (hasExistingVaultState()) {
   }
 
   function nicknamesPromise() {
-    splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
       .then(r => r.ok ? r.json() : []).then(d => Array.isArray(d) ? d : []).catch(() => []);
     return splitNicknames;
   }
 
   function fetchRouterJson() {
-    routerJsonPromise ??= fetch('/watch-search/data/search-router.json', { credentials: 'omit' })
+    routerJsonPromise ??= fetch('/watch-search/data/search-router.json', { credentials: 'same-origin' })
       .then(r => r.ok ? r.json() : null).catch(() => null);
     return routerJsonPromise;
   }

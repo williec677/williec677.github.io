@@ -225,7 +225,7 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
 
 test('service worker v43 precaches the router, keeps the full index, and caches search shards on demand', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 44;/);
+  assert.match(source, /const VERSION = 45;/);
   const handlers = new Map();
   const stores = new Map();
   const open = async name => {
@@ -259,7 +259,7 @@ test('service worker v43 precaches the router, keeps the full index, and caches 
     }
   });
   await new Promise((resolve, reject) => handlers.get('install')({ waitUntil: task => task.then(resolve, reject) }));
-  const shell = stores.get('mrtictoctalk-vault-app-shell-44');
+  const shell = stores.get('mrtictoctalk-vault-app-shell-45');
   for (const file of ['/watch-search/data/search-router.json', '/watch-search/data/search-index.json', '/watch-search/lookup/nicknames.json']) {
     assert.ok([...shell.keys()].some(key => key.endsWith(file)), file + ' precached');
   }
@@ -431,7 +431,7 @@ test('browser: saved Collection and Wishlist reloads make zero search shard requ
 
 test('SW v43 cold-boot modules are precached and layout keeps cold startup lean', () => {
   const sw = read('app/sw.js');
-  assert.match(sw, /const VERSION = 44;/);
+  assert.match(sw, /const VERSION = 45;/);
   for (const asset of ['/app/boot-app.js', '/app/split-search.mjs', '/app/vault-security-gate.js', '/app/vault-secondary.css']) {
     assert.ok(sw.includes("'" + asset + "'"), asset + ' must be in sw.js STATIC precache list');
   }
@@ -531,4 +531,29 @@ test('browser: cold-boot Manual Add and cold search Add hand off to the full app
     await browser.close();
     server.close();
   }
+});
+
+test('SW v45 preload credentials match the cold-boot fetches and the router preload is high priority', () => {
+  const sw = read('app/sw.js');
+  assert.match(sw, /const VERSION = 45;/);
+  const boot = read('app/boot-app.js');
+  const layout = read('_layouts/vault-app.html');
+  // <link rel="preload" as="fetch" crossorigin> uses CORS mode with credentials 'same-origin'.
+  // A fetch with credentials 'omit' cannot reuse that preload, so Chrome warns and downloads the file twice.
+  for (const file of ['/watch-search/data/search-router.json', '/watch-search/lookup/nicknames.json']) {
+    const call = "fetch('" + file + "', { credentials: '";
+    assert.ok(boot.includes(call + "same-origin' })"), 'boot-app.js must fetch ' + file + " with credentials 'same-origin'");
+    assert.ok(!boot.includes(call + "omit' })"), 'boot-app.js must not fetch ' + file + " with credentials 'omit'");
+  }
+  assert.ok(layout.includes('<script type="module">' + boot + '</script>'), 'inline boot module must equal app/boot-app.js byte for byte');
+  const split = read('app/split-search.mjs');
+  assert.ok(split.includes("? 'same-origin' : 'omit';"), 'split-search.mjs must reload search-router.json with credentials same-origin so the cached preload response is reused');
+  assert.match(layout, /<link rel="preload" href="\/watch-search\/data\/search-router\.json" as="fetch" crossorigin fetchpriority="high">/);
+  assert.match(layout, /<link rel="preload" href="\/watch-search\/lookup\/nicknames\.json" as="fetch" crossorigin fetchpriority="low">/);
+  const inlineBoot = /<script type="module">([\s\S]*?)<\/script>/.exec(layout);
+  const bootHash = require('node:crypto').createHash('sha256').update(inlineBoot[1]).digest('base64');
+  assert.equal(bootHash, require('node:crypto').createHash('sha256').update(boot).digest('base64'));
+  const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(layout);
+  assert.ok(csp[1].includes("script-src 'self' 'sha256-" + bootHash + "'"), 'meta CSP script-src must carry the inline boot module hash');
+  assert.ok(!/unsafe-inline/.test(csp[1]));
 });
