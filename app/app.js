@@ -217,13 +217,16 @@ async function loadBackup() {
   if (backup || loadingBackup) return;
   loadingBackup = true;
   try {
+    // More can open before the collection store module has finished loading. Backup and bundle tools
+    // must receive the real database handle, never undefined.
+    const database = await ensureStore();
     const { setupBackup } = await import('./backup.js');
     backup = setupBackup({
-      db, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
+      db: database, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
       reloadWishlist: () => { wishlist.load(); warmCollection(); }
     });
     const { setupBundleTools } = await import('./backup.js');
-    setupBundleTools({ db, latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
+    setupBundleTools({ db: database, latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
     byId('backup-feedback').textContent = '';
     refreshBackupControls();
   } catch {

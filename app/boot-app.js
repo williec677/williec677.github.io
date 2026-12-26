@@ -8,11 +8,18 @@ const COLLECTION_KEYS = ['mrtictoctalk:collection:v1', 'mrtictoctalk:/collector-
 const LEGACY_PREFIX = 'mrtictoctalk:/collector-vault/:v1:';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const PREFS_KEY = 'mrtictoctalk:app-prefs:v1';
+// Binders, value history, wear log, recovery copies and lock settings also mean this device already has Vault data.
+const OTHER_STATE_KEYS = [
+  'mrtictoctalk:app-binders:v1', 'mrtictoctalk:app-value-history:v1', 'mrtictoctalk:vault-extras:v1',
+  'mrtictoctalk:app-before-replace:v1', 'mrtictoctalk:collection:v1:legacy-backup',
+  'mrtictoctalk:vault-lock-settings:v1', 'mrtictoctalk:app-dismissed-ownership:v1'
+];
 
 function hasExistingVaultState() {
   try {
     for (const k of SEALED_KEYS) if (localStorage.getItem(k)) return true;
     for (const k of COLLECTION_KEYS) if (localStorage.getItem(k)) return true;
+    for (const k of OTHER_STATE_KEYS) if (localStorage.getItem(k)) return true;
     for (let i = 0; i < localStorage.length; i++) {
       if (localStorage.key(i)?.startsWith(LEGACY_PREFIX)) return true;
     }
@@ -73,6 +80,18 @@ if (hasExistingVaultState()) {
     fullAppPromise ??= import('./app.js');
     if (action) fullAppPromise.then(() => action()).catch(() => {});
     return fullAppPromise;
+  }
+
+  // The full app re-runs the cold search after handoff and rebuilds the result rows, so a replayed
+  // Add or preview click waits until the replacement row is on screen.
+  function replayResultClick(recordId, selector) {
+    const deadline = Date.now() + 8000;
+    const attempt = () => {
+      const target = byId('results')?.querySelector('[data-record="' + recordId + '"] ' + selector);
+      if (target) { target.click(); return; }
+      if (Date.now() < deadline) setTimeout(attempt, 40);
+    };
+    attempt();
   }
 
   function nicknamesPromise() {
@@ -275,7 +294,7 @@ if (hasExistingVaultState()) {
   byId('onboarding-skip')?.addEventListener('click', () => { onboarded = true; savePref('onboarded', true); renderOnboarding(); byId('home-title')?.focus(); }, { signal });
   byId('onboarding-add')?.addEventListener('click', () => { onboarded = true; savePref('onboarded', true); renderOnboarding(); showTab('add'); }, { signal });
   byId('start-add')?.addEventListener('click', () => showTab('add'), { signal });
-  byId('add-manual')?.addEventListener('click', () => loadFullApp(() => byId('add-manual')?.click()), { signal });
+  byId('manual')?.addEventListener('click', () => loadFullApp(() => byId('manual')?.click()), { signal });
 
   const query = byId('query');
   query.addEventListener('focus', () => preloadRouter(), { signal });
@@ -292,7 +311,7 @@ if (hasExistingVaultState()) {
       const pick = make('button', '', 'tile-main');
       pick.type = 'button';
       pick.addEventListener('click', () => loadFullApp(() => {
-        byId('results').querySelector('[data-record="' + record.id + '"] .tile-main')?.click();
+        replayResultClick(record.id, '.tile-main');
       }), { signal });
       const copy = make('span', undefined, 'tile-copy');
       copy.append(make('strong', name), make('span', caption(record.reference), 'reference'));
@@ -314,7 +333,7 @@ if (hasExistingVaultState()) {
       quick.dataset.variant = record.id;
       quick.dataset.name = name + ' ' + record.product_code;
       quick.addEventListener('click', () => loadFullApp(() => {
-        byId('results').querySelector('[data-record="' + record.id + '"] .quick-add')?.click();
+        replayResultClick(record.id, '.quick-add');
       }), { signal });
       row.dataset.record = record.id;
       const owned = make('span', 'Owned', 'owned-badge');

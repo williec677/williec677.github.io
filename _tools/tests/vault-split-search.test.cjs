@@ -445,3 +445,86 @@ test('SW v43 cold-boot modules are precached and layout keeps cold startup lean'
   assert.doesNotMatch(layout, /rel="modulepreload"[^>]*crypto\.mjs/);
   assert.doesNotMatch(layout, /rel="modulepreload"[^>]*portfolio\.mjs/);
 });
+
+test('cold-boot Manual Add uses the published #manual button and every boot-app id exists in the page', () => {
+  const boot = read('app/boot-app.js');
+  const html = read('app/index.html');
+  assert.match(html, /id="manual"/);
+  assert.match(boot, /byId\('manual'\)/);
+  assert.doesNotMatch(boot, /add-manual/);
+  const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+  for (const match of boot.matchAll(/byId\('([^']+)'\)/g)) {
+    if (match[1] === 'start-add') continue; // optional chaining; no such control is published
+    assert.ok(ids.has(match[1]), 'boot-app.js references missing id #' + match[1]);
+  }
+  for (const key of ['mrtictoctalk:app-binders:v1', 'mrtictoctalk:app-value-history:v1', 'mrtictoctalk:vault-extras:v1']) {
+    assert.ok(boot.includes("'" + key + "'"), key + ' marks a visit as non-empty');
+  }
+});
+
+test('loadBackup awaits ensureStore before backup tools receive the database', () => {
+  const app = read('app/app.js');
+  const start = app.indexOf('async function loadBackup()');
+  const end = app.indexOf('let eraseRequest', start);
+  const fn = app.slice(start, end);
+  const awaitAt = fn.indexOf('await ensureStore()');
+  const setupAt = fn.indexOf('setupBackup(');
+  const bundleAt = fn.indexOf('setupBundleTools(');
+  assert.ok(awaitAt >= 0, 'loadBackup awaits ensureStore');
+  assert.ok(awaitAt < setupAt && awaitAt < bundleAt, 'ensureStore resolves before backup tools are set up');
+  assert.match(fn, /db: database/);
+  assert.doesNotMatch(fn, /setupBackup\(\{\s*db,/);
+  assert.doesNotMatch(fn, /setupBundleTools\(\{\s*db,/);
+});
+
+test('browser: cold-boot Manual Add and cold search Add hand off to the full app', async t => {
+  const browser = await launchChrome(t);
+  if (!browser) return;
+  const { server, origin } = await startVaultServer();
+  try {
+    const manual = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    const page = await manual.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(String(error)));
+    await page.goto(origin + '/app/', { waitUntil: 'load' });
+    await page.click('.tab-bar [data-open="add"]');
+    await page.click('#manual');
+    await page.waitForFunction(() => {
+      const form = document.getElementById('add-form');
+      return form && !form.hidden;
+    }, null, { timeout: 15000 });
+    assert.equal(await page.locator('#add-form').isVisible(), true);
+    assert.deepEqual(errors, []);
+    await manual.close();
+
+    const add = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    const addPage = await add.newPage();
+    const addErrors = [];
+    addPage.on('pageerror', error => addErrors.push(String(error)));
+    await addPage.goto(origin + '/app/', { waitUntil: 'load' });
+    await addPage.click('.tab-bar [data-open="add"]');
+    await addPage.fill('#query', '126610LN');
+    await addPage.waitForFunction(() => document.querySelectorAll('#results li').length > 0, null, { timeout: 15000 });
+    await addPage.click('#results li .quick-add');
+    await addPage.waitForFunction(() => {
+      const saved = localStorage.getItem('mrtictoctalk:collection:v1');
+      return Boolean(saved && saved.includes('126610LN'));
+    }, null, { timeout: 15000 });
+    assert.deepEqual(addErrors, []);
+    await add.close();
+
+    const more = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const morePage = await more.newPage();
+    const moreErrors = [];
+    morePage.on('pageerror', error => moreErrors.push(String(error)));
+    morePage.on('console', msg => { if (msg.type() === 'error' && !msg.text().includes('delivered via a <meta> element outside')) moreErrors.push(msg.text()); });
+    await morePage.goto(origin + '/app/', { waitUntil: 'load' });
+    await morePage.click('.tab-bar [data-open="more"]');
+    await morePage.waitForFunction(() => !document.getElementById('export-json').disabled, null, { timeout: 15000 });
+    assert.deepEqual(moreErrors, []);
+    await more.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
