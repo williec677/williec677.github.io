@@ -347,3 +347,47 @@ test('every service worker precache path exists', () => {
   }
   assert.ok(fs.existsSync(path.join(root, 'app/index.html')));
 });
+
+// ---------- Follow-up: Analytics live bugs on SW v45 ----------
+test('brand progress never throws when facet filters are not loaded yet', () => {
+  const app = read('app/app.js');
+  const fn = app.slice(app.indexOf('function showBrandProgress'), app.indexOf('function showBrandProgress') + 260);
+  assert.match(fn, /if \(filters\?\.brand\)/);
+  assert.doesNotMatch(fn, /if \(filters\.brand\)/);
+  // Run the real function body with filters undefined, as during an owner photo upload before facets load.
+  const body = /function showBrandProgress\(\) \{([\s\S]*?)\n\}/.exec(app)[1];
+  const root = {children: [], replaceChildren() { this.children = []; }, append(x) { this.children.push(x); }};
+  const run = new Function('byId', 'filters', 'brandMeter', body);
+  assert.doesNotThrow(() => run(() => root, undefined, name => 'meter:' + name));
+  run(() => root, {brand: 'Rolex'}, name => 'meter:' + name);
+  assert.deepEqual(root.children, ['meter:Rolex']);
+});
+
+test('truncated or corrupted encrypted backups report an encrypted file error', async () => {
+  const backup = await load('app/backup.js');
+  const crypt = await load('app/crypto.mjs');
+  const encrypted = await crypt.encryptBackup(JSON.stringify({format: backup.BUNDLE_FORMAT, version: 1, collection: {watches: []}}), 'correct horse battery', 600000);
+  const truncated = encrypted.slice(0, Math.floor(encrypted.length / 2));
+  assert.equal(crypt.isEncryptedBackup(truncated), false);
+  assert.throws(() => backup.readBundle(truncated), /encrypted backup file is damaged or incomplete/);
+  assert.equal(backup.looksLikeEncryptedBackup(truncated, 'MrTicTocTalk-Full-Vault-Encrypted.cvault'), true);
+  assert.equal(backup.looksLikeEncryptedBackup('{ "form', 'backup.cvault'), true);
+  assert.throws(() => backup.readBundle('{"format":"mrtictoctalk-vault-encrypted-v1","version":1'), /encrypted backup file is damaged or incomplete/);
+  assert.throws(() => backup.readBundle('not json at all'), /not a Full Vault bundle/);
+  assert.equal(backup.readBundle(await crypt.decryptBackup(encrypted, 'correct horse battery')).format, backup.BUNDLE_FORMAT);
+  assert.match(read('app/backup.js'), /looksLikeEncryptedBackup\(raw, chosen\.name\)/);
+});
+
+test('nicknames.json fetches use the same credentials as its preload', () => {
+  const app = read('app/app.js');
+  const calls = [...app.matchAll(/fetch\([^)]*nicknames\.json[^)]*\)/g)].map(m => m[0]);
+  assert.ok(calls.length >= 3);
+  for (const call of calls) assert.match(call, /credentials: 'same-origin'/);
+  assert.match(read('_layouts/vault-app.html'), /<link rel="preload" href="\/watch-search\/lookup\/nicknames\.json" as="fetch" crossorigin/);
+});
+
+test('full Vault share cards keep collection value off by default', () => {
+  const page = read('collector-vault/index.html');
+  assert.match(page, /<input type="checkbox" id="share-values">/);
+  assert.doesNotMatch(page, /id="share-values"[^>]*checked/);
+});

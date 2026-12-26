@@ -476,7 +476,7 @@ function shoppingLink(watch) {
   const root = make('div', undefined, 'shopping');
   shoppingRequest ??= Promise.all([
     import('./price-search.mjs'),
-    fetch('../watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    fetch('../watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
       .then(response => response.ok ? response.json() : [])
       .catch(() => [])
   ]);
@@ -1387,7 +1387,8 @@ function brandMeter(name) {
 function showBrandProgress() {
   const root = byId('brand-progress');
   root.replaceChildren();
-  if (filters.brand) root.append(brandMeter(filters.brand));
+  // Facet filters load after the saved collection can render, so filters may still be undefined here.
+  if (filters?.brand) root.append(brandMeter(filters.brand));
 }
 
 // Visible, accessible catalogue loading state with a Retry button, so a slow connection never shows a blank result list.
@@ -1438,7 +1439,7 @@ function startSearchPrefetch() {
   };
   const prefetch = {
     searchIndex: fetchJsonQuick('/watch-search/data/search-index.json'),
-    nicknames: fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+    nicknames: fetch('/watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
       .then(r => r.ok ? r.json() : []).then(d => Array.isArray(d) ? d : []).catch(() => [])
   };
   // Mark a failed prefetch as handled so it never logs an unhandled rejection; loaders still see the failure.
@@ -1451,7 +1452,7 @@ function startSearchPrefetch() {
 // search-index.json through preloadCatalogue() and never request a search shard.
 let splitSearch, splitSearchModule, splitView, splitNicknames;
 function splitNicknamesPromise() {
-  splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'omit' })
+  splitNicknames ??= fetch('/watch-search/lookup/nicknames.json', { credentials: 'same-origin' })
     .then(response => response.ok ? response.json() : []).then(data => Array.isArray(data) ? data : []).catch(() => []);
   return splitNicknames;
 }

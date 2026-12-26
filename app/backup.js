@@ -549,9 +549,27 @@ export function compareCounts(original, restored) {
   return { rows, status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH' };
 }
 
+export const ENCRYPTED_DAMAGED_MESSAGE =
+  'This encrypted backup file is damaged or incomplete (it may have been cut off during download or copying). Nothing was changed. Try the original encrypted backup file again.';
+
+// A truncated .cvault file is no longer valid JSON, so it cannot be recognised by its format field.
+// Encrypted backups always start with the envelope, so look for its format marker in the text.
+export function looksLikeEncryptedBackup(raw, name = '') {
+  if (typeof raw !== 'string') return false;
+  if (isEncryptedBackup(raw)) return true;
+  const head = raw.slice(0, 4096);
+  if (/"format"\s*:\s*"mrtictoctalk-vault-encrypted-v1"/.test(head)) return true;
+  return /\.cvault$/i.test(String(name)) && /^\s*\{/.test(head);
+}
+
 export function readBundle(raw) {
   let data;
-  try { data = JSON.parse(raw); } catch { throw Error('This file is not a Full Vault bundle.'); }
+  try { data = JSON.parse(raw); }
+  catch {
+    if (looksLikeEncryptedBackup(raw)) throw Error(ENCRYPTED_DAMAGED_MESSAGE);
+    throw Error('This file is not a Full Vault bundle.');
+  }
+  if (data && typeof data === 'object' && data.format === 'mrtictoctalk-vault-encrypted-v1') throw Error(ENCRYPTED_DAMAGED_MESSAGE);
   if (!data || data.format !== BUNDLE_FORMAT) return null;
   if (data.version !== 1 || !data.collection || typeof data.collection !== 'object') throw Error('This Full Vault bundle could not be read. Nothing was changed.');
   return data;
@@ -784,6 +802,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     if (!chosen) throw Error('Choose a Full Vault bundle or encrypted backup first.');
     if (chosen.size > maxBackupBytes) throw Error('Choose a file of 96 MB or less.');
     let raw = await chosen.text();
+    if (!isEncryptedBackup(raw) && looksLikeEncryptedBackup(raw, chosen.name)) throw Error(ENCRYPTED_DAMAGED_MESSAGE);
     if (isEncryptedBackup(raw)) {
       const passphrase = await askPassphrase('Enter the passphrase for this encrypted backup');
       if (passphrase === null) return 'Import cancelled.';
