@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /privacy/
 description: "Privacy policy for the MrTicTocTalk Journal."
 ---
-_Last updated: December 24, 2026_
+_Last updated: December 26, 2026_
 
 This policy explains what happens to information when you visit the MrTicTocTalk Journal (mrtictoctalk.com).
 
@@ -22,7 +22,7 @@ This site uses Google Analytics to count visits, see which pages are read, and s
 
 ## Collector Vault
 
-The Collector Vault keeps your watches, Wrist Check days, serial numbers and owner photos in your own browser. They are not sent to us. Your saved collection data, notes, and values stay on your device. Displaying official watch photos in Collector's Vault loads verified watch thumbnail images on demand directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN. The main mrtictoctalk.com website uses Google Analytics to count visits and partner link clicks, unless you opt out. The Collector's Vault app (/app/) does not load Google Analytics or any third party analytics tracking, and sets no analytics cookies. Your saved watches, notes, prices, serial numbers, and owner photos are never sent to analytics. Photos you add are shrunk on your device and stored in your browser, never uploaded. A JSON backup you export contains all of that, including serial numbers, purchase prices, notes and photos, so keep it private. The insurance PDF and the share cards are made on your device. Share cards never show serial numbers, and show a collection value only if you tick the box.
+The Collector Vault keeps your watches, Wrist Check days, serial numbers and owner photos in your own browser. They are not sent to us. Your saved collection data, notes, and values stay on your device. Displaying official watch photos in Collector's Vault loads verified watch thumbnail images on demand directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN. The main mrtictoctalk.com website uses Google Analytics to count visits and partner link clicks, unless you opt out. The Collector's Vault app (/app/) does not load Google Analytics or any third party analytics tracking, and sets no analytics cookies. Your saved watches, notes, prices, serial numbers, and owner photos are never sent to analytics. Photos you add are shrunk on your device and stored in your browser, never uploaded. The recommended backup is the encrypted Full Vault backup, which only opens with its passphrase. The other exports are not encrypted: the JSON backup, the spreadsheet (CSV), the Wishlist export and the standard Full Vault Bundle. They can contain serial numbers, purchase information, notes, photos and collection values, and the app shows a privacy warning before they download. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private. The insurance PDF, the share cards and the Share Summary text are made on your device. Share Summary shares text only, and share cards are images. Both leave out money amounts unless you choose to include them, and neither ever includes serial numbers.
 
 The full Vault page (/collector-vault/) counts a few anonymous actions, such as a Wrist Check being logged, a share card being made or an insurance PDF being made. These counts carry no watch details, names or user IDs, and run in a separate frame from your records. You can turn them off with the checkbox at the bottom of that page. The choice is saved in your browser. The Collector's Vault app (/app/) does not count these actions.
 
