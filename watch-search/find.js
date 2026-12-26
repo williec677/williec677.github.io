@@ -209,11 +209,35 @@ function start() {
     byId('catalogue-coverage').textContent = 'This catalogue lists ' + index.count.toLocaleString('en-US') +
       ' watch versions from ' + index.brands.length + ' brands, checked against each maker website.';
     brands = rows.map(row => row.name);
-    byId('brands').append(...rows.map(({ name, count }) => link(name + ', ' + watchCount(count),
+    const brandGrid = byId('brands');
+    if (!brandGrid.children.length) brandGrid.append(...rows.map(({ name, count }) => link(name + ', ' + watchCount(count),
       directoryPath({ brandPath }, name), 'watch-tile')));
+    else {
+      const byName = new Map(rows.map(row => [row.name, row]));
+      for (const tile of brandGrid.children) {
+        const name = tile.textContent.replace(/, \d[\d,]* watches?$/, '');
+        const row = byName.get(name);
+        if (!row) continue;
+        const text = row.name + ', ' + watchCount(row.count);
+        if (tile.textContent !== text) tile.textContent = text;
+        const href = directoryPath({ brandPath }, row.name);
+        if (tile.getAttribute('href') !== href) tile.setAttribute('href', href);
+      }
+    }
   }).catch(() => { status.textContent = 'Search could not load. Try again.'; });
-  styleNames().then(styles => byId('styles').append(...styles.map(style =>
-    link(style, '#style=' + encodeURIComponent(style), 'watch-tile')))).catch(() => {});
+  styleNames().then(styles => {
+    const styleGrid = byId('styles');
+    if (!styleGrid.children.length) styleGrid.append(...styles.map(style =>
+      link(style, '#style=' + encodeURIComponent(style), 'watch-tile')));
+    else {
+      for (const tile of styleGrid.children) {
+        const style = tile.textContent;
+        if (!styles.includes(style)) continue;
+        const href = '#style=' + encodeURIComponent(style);
+        if (tile.getAttribute('href') !== href) tile.setAttribute('href', href);
+      }
+    }
+  }).catch(() => {});
 
   byId('mine').onclick = () => use('showCollection', undefined, brands);
   byId('by-hand').onclick = () => manual('');
