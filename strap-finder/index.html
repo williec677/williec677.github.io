@@ -11,7 +11,8 @@ permalink: /strap-finder/
   <p class="kicker">Tool</p>
   <h1>Watch Strap Finder</h1>
   <p class="disclosure">This page contains affiliate links. I earn a commission if you buy through them, at no extra cost to you. <a href="{{ '/affiliate-disclosure/' | relative_url }}">Details</a>.{% if site.affiliates.amazon_tag != "" %} As an Amazon Associate I earn from qualifying purchases.{% endif %}{% if site.affiliates.ebay_campid != "" %} As an eBay Partner, I may be compensated if you make a purchase through eBay links.{% endif %}</p>
-  <p>Buying a strap is way more fun when it actually fits. Look up your watch below to get its lug width, a best match strap pick, and shop buttons in the right size. Every lug width here was checked against the brand or a trusted watch database, and each model page lists its sources. {{ straps.size }} watches so far, from Rolex and Omega down to Casio and Seiko.</p>
+  <p>Buying a strap is way more fun when it actually fits. Look up your watch below to get its lug width, a best match strap pick, and shop buttons in the right size. Every lug width here was checked against the brand or a trusted watch database, and each model page lists its sources. {{ straps.size }} watches so far, from Rolex and Omega down to Casio and Seiko.{% assign official_added = straps | where: 'lug_source', 'official' %}{% assign standard_fits = straps | where: 'fit', 'standard' %}{% assign special_fits = straps | where_exp: 'm', "m.fit != 'standard'" %} {{ official_added.size }} of them were added from the brand's own official product page.</p>
+  <p class="sf-fit-key"><strong>How to read the fit labels:</strong> a millimeter badge, such as 20mm, means the watch takes standard spring bar straps of that width ({{ standard_fits.size }} watches). An <strong>Integrated</strong> or <strong>Proprietary</strong> badge means standard spring bar straps do not fit, and you need a strap or adapter made for that model ({{ special_fits.size }} watches). See <a href="#special-fits">integrated and proprietary fits</a>.</p>
 
   <div class="sf-controls" hidden>
     <div class="sf-search-wrap">
@@ -84,6 +85,7 @@ permalink: /strap-finder/
         {%- endif -%}
         <div class="sf-item-copy">
           <h3><a href="{{ '/strap-finder/' | append: m.id | append: '/' | relative_url }}">{{ m.brand }} {{ m.model }}</a> <span class="sf-badge">{% if m.fit == "standard" %}{{ m.lug }}mm{% elsif m.fit == "integrated" %}Integrated{% else %}Proprietary{% endif %}</span></h3>
+          <p class="meta sf-fit">{% if m.fit == "standard" %}Standard spring bar straps, {{ m.lug }}mm.{% elsif m.fit == "integrated" %}Integrated bracelet. Standard spring bar straps do not fit.{% else %}Proprietary attachment. Standard spring bar straps do not fit.{% endif %}{% if m.restriction %} {{ m.restriction | escape }}{% endif %}{% if m.official_lug_mm %} Official lug width {{ m.official_lug_mm }}mm.{% endif %}</p>
           <p>{{ m.line }}</p>
           <p class="meta">Stock: {{ m.stock }}. Try: {{ m.styles | join: ", " }}.</p>
           {%- if pick -%}

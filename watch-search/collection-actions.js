@@ -120,6 +120,13 @@ if (typeof document !== 'undefined') {
   window.addEventListener('storage', event => { if (ownsKey(event.key)) updateAll(); });
 }
 
+// Records checked on the maker's current product pages carry no status and are current. Discontinued and vintage
+// records carry their documented status.
+export function productionLabel(record) {
+  const status = record.production_status ?? 'current';
+  return { current: 'Current', discontinued: 'Discontinued', vintage: 'Vintage', limited: 'Limited edition' }[status] ?? 'Current';
+}
+
 export function watchCard(record, options = {}) {
   const card = make('li', undefined, 'find-card');
   const heading = make('div', undefined, 'watch-card-photo');
@@ -129,7 +136,8 @@ export function watchCard(record, options = {}) {
   const facts = make('dl');
   for (const [label, value] of [['Collection', record.collection], ['Model', record.model], ['Reference number', record.reference],
     ['Maker code', record.product_code], ['Dial', record.dial], ['Bezel', record.bezel], ['Bracelet', record.bracelet],
-    ['Case size', record.case_size_mm && record.case_size_mm + ' mm'], ['Case material', record.metal]]) {
+    ['Case size', record.case_size_mm && record.case_size_mm + ' mm'], ['Case material', record.metal],
+    ['Production status', productionLabel(record)]]) {
     if (value) facts.append(make('dt', label), make('dd', display(value)));
   }
   const source = make('p', 'Checked against the ' + record.maker + ' website on ' + longDate(record.checked_on) + '. ', 'hint');

@@ -3,6 +3,8 @@
   {
    "mm": 18,
    "ids": [
+    "hamilton-khaki-field-mechanical-36",
+    "omega-speedmaster-38",
     "seiko-5-snk809"
    ]
   },
@@ -11,9 +13,12 @@
    "ids": [
     "cartier-tank-must-large",
     "grand-seiko-sbgm221",
+    "omega-de-ville-prestige-40",
     "omega-aqua-terra-38",
+    "omega-railmaster-38",
     "rolex-explorer-36",
-    "tudor-black-bay-36"
+    "tudor-black-bay-36",
+    "tudor-ranger-36"
    ]
   },
   {
@@ -22,13 +27,23 @@
     "christopher-ward-c60-trident-pro-300",
     "citizen-promaster-bn0150",
     "citizen-promaster-fugu",
+    "hamilton-intra-matic-auto-chrono",
+    "hamilton-jazzmaster-auto-40",
+    "hamilton-khaki-aviation-pilot-day-date",
     "hamilton-khaki-field-auto-38",
+    "hamilton-khaki-field-expedition-37",
+    "hamilton-khaki-field-expedition-41",
+    "hamilton-khaki-field-king",
     "hamilton-khaki-field-mechanical",
+    "hamilton-khaki-field-murph-38",
+    "hamilton-khaki-field-titanium-38",
+    "hamilton-khaki-navy-scuba-40",
     "iwc-pilot-mark-xviii",
     "iwc-pilot-mark-xx",
     "omega-seamaster-300m-2531-80",
     "omega-aqua-terra-41",
     "omega-seamaster-300m",
+    "omega-speedmaster-57",
     "omega-speedmaster-professional",
     "omega-swatch-moonswatch",
     "orient-bambino-38",
@@ -52,6 +67,9 @@
     "tag-heuer-carrera-39",
     "tudor-black-bay-54",
     "tudor-black-bay-58",
+    "tudor-black-bay-58-925",
+    "tudor-black-bay-58-bronze",
+    "tudor-black-bay-58-gmt",
     "tudor-ranger"
    ]
   },
@@ -61,7 +79,13 @@
     "longines-hydroconquest-41",
     "longines-spirit-40",
     "omega-seamaster-300-heritage",
+    "omega-aqua-terra-43",
+    "omega-seamaster-300m-chronograph-44",
     "omega-planet-ocean-43-5",
+    "omega-planet-ocean-42",
+    "omega-speedmaster-chronoscope",
+    "omega-speedmaster-dark-side-of-the-moon",
+    "omega-speedmaster-racing",
     "rolex-datejust-41",
     "rolex-deepsea-136660",
     "rolex-explorer-40",
@@ -80,7 +104,10 @@
     "breitling-navitimer-43",
     "casio-duro-mdv106",
     "hamilton-khaki-field-auto-42",
+    "hamilton-khaki-field-murph-42",
+    "hamilton-khaki-navy-scuba-43",
     "mido-multifort",
+    "omega-planet-ocean-6000m",
     "orient-kamasu",
     "rolex-sea-dweller-126600",
     "seiko-5-sports-srpd",
@@ -88,15 +115,21 @@
     "seiko-skx007",
     "tudor-black-bay-41-master-chronometer",
     "tudor-black-bay-41",
+    "tudor-black-bay-68",
+    "tudor-black-bay-ceramic",
+    "tudor-black-bay-chrono-41",
     "tudor-black-bay-gmt",
     "tudor-black-bay-pro",
-    "tudor-pelagos-42"
+    "tudor-pelagos-42",
+    "tudor-pelagos-lhd",
+    "tudor-pelagos-ultra"
    ]
   },
   {
    "mm": 24,
    "ids": [
     "bulova-precisionist-96b131",
+    "omega-ploprof-1200m",
     "panerai-luminor-44"
    ]
   }
@@ -107,6 +140,8 @@
   "casio-g-shock-ga-2100",
   "citizen-tsuyosa",
   "tissot-prx-powermatic-80",
-  "tissot-prx-quartz"
+  "tissot-prx-quartz",
+  "tudor-pelagos-fxd",
+  "tudor-pelagos-fxd-chrono"
  ]
 }

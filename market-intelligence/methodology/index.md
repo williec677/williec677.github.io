@@ -10,7 +10,7 @@ permalink: /market-intelligence/methodology/
 
 **Asking** is what a dealer wants for the watch. We use public listings from Bob's Watches, The 1916 Company, Bezel and Jomashop.
 
-**Sold** is what a completed auction recorded at Phillips, Sotheby's, Christie's or Heritage. We show whether the amount includes the buyer premium, the fee paid to the auction house. We keep results with different fee terms separate.
+**Sold** is what a completed auction recorded at Phillips, Sotheby's, Christie's or Heritage.{% if site.data.market.auctions.size == 0 %} No completed auction sales are published yet.{% endif %} We show whether the amount includes the buyer premium, the fee paid to the auction house. We keep results with different fee terms separate.
 
 All amounts are in US dollars. We never combine these three prices. We exclude WatchCharts, Chrono24 and eBay averages.
 

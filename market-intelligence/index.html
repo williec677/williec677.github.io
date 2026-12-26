@@ -3,7 +3,7 @@ layout: default
 body_class: market
 title: Watch Market Intelligence
 seo_title: "Watch Market Intelligence | MrTicTocTalk"
-description: "Explore verified watch MSRP in USD, documented auction results, collector research and ownership costs across affordable and luxury watch brands."
+description: "Explore verified manufacturer US retail prices for watches, with coverage counts, source dates and collector research. Auction results appear only when verified."
 permalink: /market-intelligence/
 searchable: true
 ---
@@ -13,7 +13,7 @@ searchable: true
   <div class="market-hero-copy">
     <p class="desk-eyebrow">THE MRTICTOCTALK MARKET DESK</p>
     <h1>Know the Watch. <em>Understand the Value.</em></h1>
-    <p>Explore verified retail prices, documented auction results and independent collector insights. Understand what watches cost, what they have sold for and what ownership really means before making your next purchase.</p>
+    <p>Explore verified manufacturer retail prices and independent collector insights. See exactly how many watches have verified retail prices, asking prices and completed sales today, and when each price was observed, before making your next purchase.</p>
     <div class="desk-actions">
       <a class="button" href="#research">Explore Market Data</a>
       <a class="button button-secondary" href="{{ '/tools/ownership-calculator/' | relative_url }}" data-collector-link="ownership_calculator" data-placement="hero">Calculate Ownership Costs</a>
@@ -23,6 +23,7 @@ searchable: true
   {% include vault-artwork.html asset="vault-research-desk" class="market-hero-photo" sizes="(min-width: 82rem) 35rem, (min-width: 56rem) 43vw, 92vw" alt="An illustrated diver style watch on a cushion beside a loupe and a notebook of charts" %}
 </header>
 {% include market-tiers.html src="/app/observations.json" %}
+{% include market-coverage.html %}
 
 <section class="product-section" id="research" aria-labelledby="research-title">
   <h2 id="research-title">Explore the Watch Market</h2>
@@ -81,8 +82,8 @@ searchable: true
   </section>
 
   <section class="market-group" aria-labelledby="auction-heading" data-market-group="auction">
-    <h3 id="auction-heading">What Watches Have Actually Sold For</h3>
-    <p>Explore documented transactions from public auction results. These historical sales provide useful context for understanding individual watches, collector demand and realized prices.</p>
+    <h3 id="auction-heading">Completed Auction Sales</h3>
+    {% if market.auctions.size > 0 %}<p>Documented transactions from public auction results. These historical sales provide context for individual watches, collector demand and realized prices.</p>{% else %}<p>No completed auction sales are published here yet. A sale is added only when it has a verified public USD result and confirmed reuse permission.</p>{% endif %}
     <div class="record-grid market-records">
       {% for record in market.auctions %}
         <details class="data-record" id="{{ record.id | escape }}" data-record-id="{{ record.id | escape }}" data-type="auction" data-year="{{ record.date | date: '%Y' }}">
@@ -127,7 +128,7 @@ searchable: true
 
 <section class="product-section" aria-labelledby="history-heading">
   <h2 id="history-heading">Explore Historical Transactions</h2>
-  <div id="market-history"><p>Compare observations for the same reference. Each retail price is a separate manufacturer observation. Each auction price represents an individual watch.</p></div>
+  <div id="market-history"><p>Compare observations for the same reference. Each retail price is a separate manufacturer observation, shown with its own date.{% if market.auctions.size > 0 %} Each auction price represents an individual watch.{% endif %}</p></div>
 </section>
 
 <section class="product-section" id="methodology" aria-labelledby="methodology-heading">

@@ -1,0 +1,48 @@
+{%- comment -%}
+  Market coverage summary. Every figure is counted from the published market data at build time,
+  so the numbers on the page always match the dataset and are never typed in by hand.
+{%- endcomment -%}
+{%- assign mc_prices = site.data.market.prices -%}
+{%- assign mc_variants = mc_prices.size -%}
+{%- assign mc_brands = mc_prices | map: 'brand' | uniq | sort -%}
+{%- assign mc_refs = mc_prices | map: 'reference' | uniq | size -%}
+{%- assign mc_retail_obs = mc_prices | where: 'price_type', 'msrp' | size -%}
+{%- assign mc_listed_obs = mc_prices | where: 'price_type', 'retail' | size -%}
+{%- assign mc_asking = mc_prices | where: 'price_type', 'asking' | size -%}
+{%- assign mc_sold_obs = mc_prices | where: 'price_type', 'sold' | size -%}
+{%- assign mc_dates = mc_prices | map: 'observed_date' | sort -%}
+{%- assign mc_newest = mc_dates.last -%}
+{%- assign mc_oldest = mc_dates.first -%}
+{%- assign mc_latest_rows = mc_prices | where: 'observed_date', mc_newest | size -%}
+{%- assign mc_retail_cards = site.data.market.retail | where_exp: 'item', 'item.historical != true' -%}
+{%- assign mc_retail_history = site.data.market.retail | where: 'historical', true -%}
+{%- assign mc_auctions = site.data.market.auctions | size -%}
+{%- assign mc_sources = mc_prices | map: 'source_name' | uniq | sort -%}
+<section class="product-section market-coverage" id="market-coverage" aria-labelledby="coverage-heading">
+  <h2 id="coverage-heading">Current Market Coverage</h2>
+  <p>These counts are calculated from the market data published on this site. They describe what is available today, not what is planned.</p>
+  <table class="strap-specs market-coverage-table">
+    <tbody>
+      <tr><th scope="row">Watch variants with a verified manufacturer US retail price</th><td data-coverage="variants">{{ mc_variants }}</td></tr>
+      <tr><th scope="row">Distinct references among those variants</th><td data-coverage="references">{{ mc_refs }}</td></tr>
+      <tr><th scope="row">Brands covered by those variant prices</th><td data-coverage="brands">{{ mc_brands.size }}</td></tr>
+      <tr><th scope="row">Official MSRP observations</th><td data-coverage="msrp">{{ mc_retail_obs }}</td></tr>
+      <tr><th scope="row">Listed manufacturer US price observations (not labeled MSRP)</th><td data-coverage="listed">{{ mc_listed_obs }}</td></tr>
+      <tr><th scope="row">Current records in the Official Retail Prices directory</th><td data-coverage="retail-directory">{{ mc_retail_cards.size }}</td></tr>
+      <tr><th scope="row">Historical retail observations in that directory</th><td data-coverage="retail-historical">{{ mc_retail_history.size }}</td></tr>
+      <tr><th scope="row">Watches with verified dealer asking price observations</th><td data-coverage="asking">{{ mc_asking }}</td></tr>
+      <tr><th scope="row">Documented completed auction sales</th><td data-coverage="sold">{{ mc_auctions }}</td></tr>
+      <tr><th scope="row">Most recent price observation date</th><td data-coverage="newest"><time datetime="{{ mc_newest }}">{{ mc_newest | date: "%B %-d, %Y" }}</time></td></tr>
+      <tr><th scope="row">Oldest price observation date still published</th><td data-coverage="oldest"><time datetime="{{ mc_oldest }}">{{ mc_oldest | date: "%B %-d, %Y" }}</time></td></tr>
+      <tr><th scope="row">Variant prices observed on the most recent date</th><td data-coverage="latest-rows">{{ mc_latest_rows }} of {{ mc_variants }}</td></tr>
+    </tbody>
+  </table>
+  <p class="product-note">Scope: manufacturer US retail prices only. A retail price is not a resale value, and a dealer asking price is not a completed sale. {% if mc_asking == 0 %}No dealer asking price observations are published yet.{% endif %} {% if mc_auctions == 0 %}No completed auction sales are published yet, because none currently meet both the verified USD result and reuse permission requirements.{% endif %} Missing prices are left blank and are never estimated.</p>
+  <p class="product-note">Freshness: variant prices carry the date each manufacturer price was observed. Prices observed before <time datetime="{{ mc_newest }}">{{ mc_newest | date: "%B %-d, %Y" }}</time> are older observations and are shown with their own dates. The retail directory keeps historical observations separate from current ones.</p>
+  <details class="market-coverage-sources">
+    <summary>Sources for the variant prices ({{ mc_sources.size }} manufacturer sites)</summary>
+    <ul>{% for s in mc_sources %}{% assign n = mc_prices | where: 'source_name', s | size %}<li>{{ s | escape }}: {{ n }} variants</li>{% endfor %}</ul>
+    <p>Each variant links to its manufacturer source in the price comparison above. Retail directory records link to the manufacturer page used for each price.</p>
+  </details>
+  <p><a class="method-link" href="/market-intelligence/methodology/">How we source market information</a></p>
+</section>
