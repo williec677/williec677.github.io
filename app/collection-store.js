@@ -952,6 +952,23 @@ function settingsPanel() {
   const enable = make('button', 'Turn on passphrase protection', 'primary'); enable.type = 'button';
   const disable = make('button', 'Turn off passphrase protection', 'secondary'); disable.type = 'button';
   const lockNow = make('button', 'Lock Vault', 'secondary'); lockNow.type = 'button';
+  // Phase 2: change passphrase without turning protection off.
+  const changeBox = make('details', undefined, 'vault-change-passphrase'); changeBox.id = 'vault-change-passphrase';
+  const changeSummary = make('summary', 'Change passphrase');
+  const changeForm = make('form'); changeForm.id = 'vault-change-passphrase-form'; changeForm.autocomplete = 'off';
+  const changeField = (id, text, autocomplete) => {
+    const label = make('label', text); label.htmlFor = id;
+    const input = make('input'); input.type = 'password'; input.id = id; input.autocomplete = autocomplete;
+    return [label, input];
+  };
+  const [curLabel, curPass] = changeField('vault-current-passphrase', 'Current passphrase', 'current-password');
+  const [newLabel, newPass] = changeField('vault-new-passphrase', 'New passphrase (at least 8 characters)', 'new-password');
+  const [againLabel, againPass] = changeField('vault-new-passphrase-confirm', 'Repeat new passphrase', 'new-password');
+  const changeButton = make('button', 'Change passphrase', 'secondary'); changeButton.type = 'submit';
+  const changeNote = make('p', 'Your Vault, photos and records are re-encrypted with the new passphrase. If anything fails, your current passphrase and all of your data stay unchanged. A lost passphrase cannot be recovered.');
+  changeNote.id = 'vault-change-passphrase-note';
+  changeForm.append(changeNote, curLabel, curPass, newLabel, newPass, againLabel, againPass, changeButton);
+  changeBox.append(changeSummary, changeForm);
   const autoLabel = make('label', 'Auto-lock after inactivity'); autoLabel.htmlFor = 'vault-autolock';
   const auto = make('select'); auto.id = 'vault-autolock';
   for (const [value, text] of [[1, '1 minute'], [5, '5 minutes'], [15, '15 minutes'], [30, '30 minutes'], [0, 'Never (lock only manually)']]) {
@@ -960,7 +977,7 @@ function settingsPanel() {
   const feedback = make('p'); feedback.setAttribute('role', 'status');
   const notes = make('ul');
   for (const text of DISCLOSURES) notes.append(make('li', text));
-  box.append(heading, state, passLabel, pass, confirmLabel, confirm, enable, lockNow, disable, autoLabel, auto, feedback, notes);
+  box.append(heading, state, passLabel, pass, confirmLabel, confirm, enable, lockNow, disable, changeBox, autoLabel, auto, feedback, notes);
   settings.append(box);
 
   const refresh = () => {
@@ -972,6 +989,7 @@ function settingsPanel() {
     passLabel.hidden = pass.hidden = s.mode === 'locked';
     disable.hidden = s.mode !== 'unlocked';
     lockNow.hidden = s.mode !== 'unlocked';
+    changeBox.hidden = s.mode !== 'unlocked';
     auto.disabled = s.mode === 'plain';
     auto.value = String(s.autoLockMinutes);
     if (s.lastWriteError) feedback.textContent = 'A recent encrypted save failed: ' + s.lastWriteError;
@@ -996,6 +1014,28 @@ function settingsPanel() {
     await disableEncryption(pass.value);
     return 'Passphrase protection is off.';
   }));
+  changeForm.addEventListener('submit', event => {
+    event.preventDefault();
+    run(async () => {
+      try {
+        if (!curPass.value) throw Error('Enter your current passphrase. Nothing was changed.');
+        if (newPass.value.length < 8) throw Error('Use a new passphrase of at least 8 characters. Nothing was changed.');
+        if (newPass.value !== againPass.value) throw Error('The new passphrases did not match. Nothing was changed.');
+        if (newPass.value === curPass.value) throw Error('Choose a new passphrase that is different from your current one. Nothing was changed.');
+        feedback.textContent = 'Changing your passphrase and re-encrypting your Vault…';
+        changeButton.disabled = true;
+        try { await changePassphrase(curPass.value, newPass.value); }
+        catch (error) {
+          if (/Wrong passphrase/.test(error?.message ?? '')) throw Error('Your current passphrase is not correct. Nothing was changed.');
+          throw error;
+        } finally { changeButton.disabled = false; }
+        changeBox.open = false;
+        return 'Your passphrase was changed. Your Vault and photos are now encrypted with the new passphrase, and all of your data is unchanged. Use the new passphrase from now on, including for unlocking.';
+      } finally {
+        curPass.value = ''; newPass.value = ''; againPass.value = '';
+      }
+    });
+  });
   lockNow.addEventListener('click', () => run(async () => {
     await lock();
     lockScreen(() => window.dispatchEvent(new CustomEvent('vault-unlocked')));

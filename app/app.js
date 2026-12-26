@@ -1,5 +1,9 @@
 import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
 import { collectionValue, formatValue } from './values.mjs';
+import {
+  readArchive, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
+  valueCategories, backupStatusText, storageText
+} from './vault-organize.mjs';
 
 const BINDERS = 'mrtictoctalk:app-binders:v1';
 const HISTORY = 'mrtictoctalk:app-value-history:v1';
@@ -191,7 +195,8 @@ function loadWishlistView() {
     wishlistView = setupWishlist({ priceFor: watch => { const record = exactRecord(watch, catalogue); return prices?.forRecord(record) ?? prices?.forExactRecord?.(record) ?? null; },
       status, showDialog, closeDialog, requestClose,
       photoOf: watch => photoOf(watch, { owner: false }), shoppingLink, startSearch: () => startAdd('wishlist'),
-      compare: watch => openCardCompare(watch) });
+      compare: watch => openCardCompare(watch),
+      moveToCollection: (watch, control) => moveWantedToCollection(watch, control) });
     return wishlistView;
   }).catch(error => { wishlistViewRequest = undefined; throw error; });
   return wishlistViewRequest;
@@ -515,8 +520,33 @@ function saveBinders(data) {
   localStorage.setItem(BINDERS, JSON.stringify(data));
 }
 
-function ownedEntries({ values } = collectionValue(state.watches, prices)) {
-  const { watches } = state;
+// Phase 2 archive: archived watches stay saved but are left out of active counts, values and lists.
+let showArchived = false;
+let storageEstimate = null;
+let storageEstimateAt = 0;
+function archiveMap() {
+  try { return readArchive(readLocal(PREFS, {})); } catch { return {}; }
+}
+function activeWatches() {
+  return splitArchive(state?.watches ?? [], archiveMap()).active;
+}
+function archivedWatches() {
+  return splitArchive(state?.watches ?? [], archiveMap()).archived;
+}
+function saveArchive(next) {
+  const current = readLocal(PREFS, {});
+  current.archived = next;
+  localStorage.setItem(PREFS, JSON.stringify(current));
+}
+
+function ownedEntries({ values } = collectionValue(activeWatches(), prices)) {
+  const watches = activeWatches();
+  return watches.map((watch, index) => ({ watch, ...values[index] })).reverse();
+}
+
+function archivedEntries() {
+  const watches = archivedWatches();
+  const { values } = collectionValue(watches, prices);
   return watches.map((watch, index) => ({ watch, ...values[index] })).reverse();
 }
 
@@ -772,9 +802,10 @@ byId('share-summary').addEventListener('click', async () => {
 });
 
 function renderHome(entries, totals) {
-  renderBreakdown(state.watches);
+  renderBreakdown(activeWatches());
   const { total, missing } = totals;
-  const { watches, error } = state;
+  const { error } = state;
+  const watches = activeWatches();
   byId('total').textContent = total == null ? 'No value yet' : formatValue(total);
   byId('total').classList.toggle('no-value', total == null);
   const tracked = entries.filter(entry => entry.tracked);
@@ -841,13 +872,13 @@ function refreshMilestones() {
   if (privateDataHidden()) { root.hidden = true; root.replaceChildren(); return; }
   if (!state || state.error) { root.hidden = true; return; }
   const wishlistItems = savedWishlist();
-  if (!state.watches.length && !wishlistItems.length) { root.hidden = true; return; }
+  if (!activeWatches().length && !wishlistItems.length) { root.hidden = true; return; }
   milestonesRequest ??= import('./milestones.js').then(module => (milestonesModule = module))
     .catch(error => { milestonesRequest = undefined; throw error; });
   milestonesRequest.then(module => {
     if (privateDataHidden()) { root.hidden = true; root.replaceChildren(); return; }
     if (state.error) { root.hidden = true; return; }
-    const watches = state.watches;
+    const watches = activeWatches();
     const wishes = savedWishlist();
     if (!watches.length && !wishes.length) { root.hidden = true; return; }
     const matchedBrands = catalogue ? watches.map(watch => fastExactRecord(watch, catalogue)?.maker).filter(Boolean)
@@ -868,7 +899,7 @@ function refreshInsights() {
     for (const id of ['insights', 'collection-insights']) document.getElementById(id)?.replaceChildren();
     return;
   }
-  const owned = state && !state.error ? state.watches : [];
+  const owned = state && !state.error ? activeWatches() : [];
   if (!owned.length) {
     insightsModule?.renderInsights([document.getElementById('insights'), document.getElementById('collection-insights')], []);
     return;
@@ -877,7 +908,7 @@ function refreshInsights() {
     .catch(error => { insightsRequest = undefined; throw error; });
   insightsRequest.then(module => {
     if (privateDataHidden()) return;
-    const watches = state.error ? [] : state.watches;
+    const watches = state.error ? [] : activeWatches();
     module.renderInsights([
       watches.length ? module.insightsRoot('insights', byId('milestones')) : document.getElementById('insights'),
       watches.length ? module.insightsRoot('collection-insights', byId('collection').querySelector('.collection-controls'), 'afterend')
@@ -1033,6 +1064,15 @@ function renderCollection(entries = ownedEntries()) {
     brand: (a, b) => watchName(a.watch).localeCompare(watchName(b.watch)),
     date: (a, b) => b.watch.purchase_date.localeCompare(a.watch.purchase_date)
   };
+  const archivedChip = byId('show-archived');
+  if (archivedChip) {
+    const archivedCount = archivedWatches().length;
+    if (!archivedCount) showArchived = false;
+    archivedChip.hidden = !archivedCount && !showArchived;
+    archivedChip.textContent = 'Archived (' + archivedCount + ')';
+    archivedChip.setAttribute('aria-pressed', String(showArchived));
+  }
+  if (showArchived) entries = archivedEntries();
   const visible = entries.filter(({ watch, cents }) =>
     (!brand.value || watch.brand === brand.value) && (!unvalued || cents == null) &&
     [watch.brand, watch.model, watch.reference].join(' ').toLocaleLowerCase().includes(search));
@@ -1045,7 +1085,8 @@ function renderCollection(entries = ownedEntries()) {
   syncCollectionCards(list, visible);
   if (focusId) list.querySelector('[data-watch="' + focusId + '"]')?.focus({ preventScroll: true });
   message(byId('collection-empty'), !state.error && !visible.length
-    ? state.watches.length ? 'No watches match these filters.' : 'Your collection starts here.' : '');
+    ? showArchived ? (archivedWatches().length ? 'No archived watches match these filters.' : 'No archived watches. Archive a sold, traded or gifted watch from its details to keep its record here.')
+    : state.watches.length ? (activeWatches().length ? 'No watches match these filters.' : 'Every saved watch is archived. Open Archived to see them.') : 'Your collection starts here.' : '');
   byId('unvalued').setAttribute('aria-pressed', String(unvalued));
   byId('select-watches').setAttribute('aria-pressed', String(selecting));
   byId('select-watches').textContent = selecting ? 'Done' : 'Select';
@@ -1061,8 +1102,8 @@ function renderCollection(entries = ownedEntries()) {
 
 function render() {
   if (privateDataHidden()) return;
-  const { watches } = state;
-  if (watches.length && !wrist) { if (watches.length > 40) afterPaint(loadWrist); else loadWrist(); }
+  const watches = activeWatches();
+  if (state.watches.length && !wrist) { if (watches.length > 40) afterPaint(loadWrist); else loadWrist(); }
   wrist?.refreshWear();
   const totals = collectionValue(watches, prices);
   const entries = ownedEntries(totals);
@@ -1080,6 +1121,8 @@ function render() {
   }
   renderSummary(watches);
   renderHome(entries, totals);
+  renderVaultStatus(watches);
+  renderValueCategories(watches);
   refreshAddButtons();
   renderCollection(entries);
   refreshInsights();
@@ -2098,7 +2141,7 @@ function renderOnboarding() {
   byId('tour-copy').textContent = [
     'Find your first watch and tap Add to save it as Owned or add it to your Wishlist.',
     'Filter by brand, metal, dial or size. Each unique watch you own counts once.',
-    'Export a backup from More before changing phones.'
+    'Your collection is saved only in this browser on this device. Before changing phones, export an encrypted Full Vault backup from More. For sensitive details such as serial numbers, turn on passphrase protection under More, Settings. If you forget the passphrase it cannot be recovered.'
   ][onboardingStep];
   const last = onboardingStep === onboardingCards.length - 1;
   byId('onboarding-title').textContent = onboardingCards[onboardingStep];
@@ -2320,7 +2363,8 @@ function renderView() {
   if (privateDataHidden()) return;
   const root = byId('view-content');
   if (view.type === 'watch') {
-    const entry = ownedEntries().find(({ watch }) => watch.id === view.id);
+    const entry = ownedEntries().find(({ watch }) => watch.id === view.id) ??
+      archivedEntries().find(({ watch }) => watch.id === view.id);
     if (entry) { renderDetail(root, entry); return; }
   } else {
     const { binders, assign } = binderData();
@@ -2346,8 +2390,14 @@ function renderView() {
 function renderDetail(root, { watch, cents, label }) {
   byId('pushed-title').textContent = 'Watch details';
   const details = button('Edit', () => openValue(watch), 'secondary');
+  const archived = Boolean(archiveMap()[watch.id]);
+  const archiveButton = archived
+    ? button('Unarchive', () => setWatchArchived(watch, false), 'secondary')
+    : button('Archive', () => openArchiveDialog(watch), 'secondary');
+  archiveButton.id = 'archive-watch';
   setViewMenu(button('Edit', () => openValue(watch), 'secondary'),
     button('Move to binder', () => openBinderEditor({ action: 'move', ids: [watch.id] }), 'secondary'),
+    archiveButton,
     button('Delete', () => { openValue(watch); confirmWatchDeletion(true); byId('keep-watch').focus(); }, 'danger'));
   const photo = photoOf(watch, { large: true, credit: true });
   photo.classList.add('detail-photo');
@@ -2365,7 +2415,15 @@ function renderDetail(root, { watch, cents, label }) {
     if (window.confirm('Remove your photo from this watch?')) updatePhoto(watch);
   }, 'secondary'));
   const overview = make('div', undefined, 'detail-overview');
-  overview.append(make('h2', watchName(watch)), make('p', caption(watch.reference), 'reference'),
+  overview.append(make('h2', watchName(watch)), make('p', caption(watch.reference), 'reference'));
+  if (archived) {
+    const info = archiveMap()[watch.id];
+    const note = make('p', reasonLabel(info.reason) + (info.archived_on ? ' · archived ' + longDate(info.archived_on) : '') +
+      ' · not counted in your active collection', 'notice archived-note');
+    note.setAttribute('role', 'note');
+    overview.append(note);
+  }
+  overview.append(
     make('p', cents == null ? 'Add value' : formatValue(cents), 'detail-value'));
   if (wrist) overview.append(wrist.detailWrist(watch));
   if (cents != null) overview.append(make('p', sourceLabel(label), 'label'));
@@ -2431,20 +2489,236 @@ if (handedOff && initialTab === 'add' && query.value.trim()) {
 
 window.addEventListener('vault-unlocked', () => { privateDomCleared = false; reloadCollection(); latestPhotos().catch(() => {}); });
 
+// ---------- Phase 2 (Dec 26, 2026): archive, Wishlist move, status indicators, recovery escape hatch ----------
+
+function setWatchArchived(watch, archive, reason = 'other') {
+  try {
+    const map = archiveMap();
+    saveArchive(archive ? archiveWatch(map, watch.id, { reason, archived_on: today() }) : unarchiveWatch(map, watch.id));
+  } catch (error) {
+    status('This watch could not be ' + (archive ? 'archived' : 'unarchived') + '. Nothing was changed. ' + (error?.message ?? ''));
+    return;
+  }
+  render();
+  status(archive
+    ? watchName(watch) + ' was archived. It stays saved under Archived and is left out of active collection counts and values.'
+    : watchName(watch) + ' is back in your active collection.');
+  byId('pushed-title')?.focus?.();
+}
+
+function openArchiveDialog(watch) {
+  let dialog = byId('archive-dialog');
+  if (!dialog) {
+    dialog = make('dialog', undefined, 'sheet');
+    dialog.id = 'archive-dialog';
+    dialog.setAttribute('aria-labelledby', 'archive-title');
+    const title = make('h2', 'Archive this watch?'); title.id = 'archive-title';
+    const name = make('p'); name.id = 'archive-watch-name';
+    const copy = make('p', 'Archived watches stay saved with their photos, notes and details, but are left out of active collection counts and values. You can unarchive them at any time.');
+    const label = make('label', 'Reason');
+    const select = make('select'); select.id = 'archive-reason';
+    for (const [value, text] of [['sold', 'Sold'], ['traded', 'Traded'], ['gifted', 'Gifted'], ['other', 'Other']]) {
+      const option = make('option', text); option.value = value; select.append(option);
+    }
+    label.htmlFor = 'archive-reason';
+    label.append(select);
+    const actions = make('div', undefined, 'actions');
+    const confirm = button('Archive watch', () => {
+      const target = dialog.watch;
+      dialog.close();
+      if (target) setWatchArchived(target, true, select.value);
+    }, 'primary');
+    const cancel = button('Cancel', () => dialog.close(), 'secondary');
+    actions.append(confirm, cancel);
+    dialog.append(title, name, copy, label, actions);
+    document.body.append(dialog);
+  }
+  dialog.watch = watch;
+  byId('archive-watch-name').textContent = watchName(watch) + (watch.reference ? ' · ' + watch.reference : '');
+  byId('archive-reason').value = 'sold';
+  if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+  byId('archive-reason').focus();
+}
+
+byId('show-archived')?.addEventListener('click', () => {
+  showArchived = !showArchived;
+  selection.clear();
+  renderCollection();
+});
+
+let movingWanted = false;
+async function moveWantedToCollection(wish, control) {
+  if (movingWanted) return;
+  movingWanted = true;
+  if (control) control.disabled = true;
+  try {
+    await Promise.all([ensureStore(), ensurePortfolio()]);
+    const { openWishlist } = await import('./wishlist.mjs');
+    const result = await moveWishlistToCollection({
+      wish, db, wishlist: openWishlist(),
+      confirmDuplicate: () => window.confirm('This watch is already in your collection. Move it anyway and add another copy?')
+    });
+    if (result.cancelled) { status('Move cancelled. Your Wishlist is unchanged.'); return; }
+    state = db.load();
+    render();
+    wishlist.load();
+    const saved = state.watches.find(entry => entry.id === result.watch.id);
+    status(watchName(result.watch) + ' was moved to your collection. Add the purchase price and date if you want.');
+    if (saved) {
+      openView('watch', saved.id, 'collection');
+      openValue(saved, true);
+    }
+  } catch (error) {
+    status(error?.message ?? 'This watch could not be moved. Nothing was changed.');
+  } finally {
+    movingWanted = false;
+    if (control) control.disabled = false;
+  }
+}
+
+function ensurePanel(id, anchorId, where = 'afterend') {
+  let panel = byId(id);
+  if (panel) return panel;
+  const anchor = byId(anchorId);
+  if (!anchor) return null;
+  panel = make('section', undefined, 'surface vault-phase2-panel');
+  panel.id = id;
+  anchor.insertAdjacentElement(where, panel);
+  return panel;
+}
+
+function renderValueCategories(watches) {
+  const panel = ensurePanel('value-categories', 'value-method');
+  if (!panel) return;
+  if (state.error || !watches.length) { panel.hidden = true; return; }
+  panel.hidden = false;
+  const data = valueCategories(watches, prices);
+  const heading = make('h2', 'Value breakdown');
+  heading.id = 'value-categories-title';
+  panel.setAttribute('aria-labelledby', heading.id);
+  const list = make('dl', undefined, 'facts');
+  const rows = [
+    ['Total purchase cost', data.purchase, 'watches with a purchase price'],
+    ['Personal estimated value', data.estimate, 'watches with your estimate'],
+    ['Verified price total', data.retail, 'watches with a verified price'],
+    ['Recorded service expenses', data.service, 'service records with a cost']
+  ];
+  for (const [label, item, noun] of rows) {
+    list.append(make('dt', label), make('dd', (item.cents == null ? 'Not recorded' : formatValue(item.cents)) +
+      ' · ' + item.count + ' ' + (item.count === 1 ? noun.replace('watches', 'watch').replace('records', 'record') : noun)));
+  }
+  if (data.gain.count) {
+    list.append(make('dt', 'Estimated gain or loss'), make('dd', (signedValue ? signedValue(data.gain.cents) : formatValue(data.gain.cents)) +
+      ' · ' + data.gain.count + (data.gain.count === 1 ? ' watch' : ' watches') + ' with a purchase price and a current value'));
+  }
+  const note = make('p', 'These figures measure different things. A retail or verified price is not a resale value, and a purchase price is not a current market value. Archived watches are not included.', 'label');
+  panel.replaceChildren(heading, list, note);
+}
+
+function renderVaultStatus(watches) {
+  const panel = ensurePanel('vault-status', 'collection-progress');
+  if (!panel) return;
+  panel.hidden = false;
+  panel.setAttribute('aria-labelledby', 'vault-status-title');
+  const heading = make('h2', 'Vault status');
+  heading.id = 'vault-status-title';
+  let sealed = false;
+  try { sealed = Boolean(localStorage.getItem('mrtictoctalk:vault-sealed:v1')); } catch { /* Storage unavailable. */ }
+  const encryption = make('p', sealed
+    ? 'Encryption: on. Your Vault is encrypted on this device with your passphrase.'
+    : 'Encryption: off. Your Vault is stored without encryption on this device. You can turn on passphrase protection under More, Settings.');
+  encryption.id = 'vault-encryption-status';
+  const backup = make('p', backupStatusText(state.backed_up_on, watches.length));
+  backup.id = 'vault-backup-status';
+  const storage = make('p', storageText(storageEstimate));
+  storage.id = 'vault-storage-status';
+  const local = make('p', 'Your collection is saved only in this browser on this device. Nothing is uploaded, and clearing browser data removes it, so keep a backup.', 'label');
+  panel.replaceChildren(heading, encryption, backup, storage, local);
+  if (navigator.storage?.estimate && Date.now() - storageEstimateAt > 30000) {
+    storageEstimateAt = Date.now();
+    navigator.storage.estimate().then(estimate => {
+      storageEstimate = estimate;
+      const node = byId('vault-storage-status');
+      if (node) node.textContent = storageText(estimate);
+    }).catch(() => {});
+  }
+}
+
+function downloadText(text, name) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function showRecoveryProblem(messageText) {
+  let box = byId('recovery-problem');
+  if (!box) {
+    box = make('div', undefined, 'notice recovery-problem');
+    box.id = 'recovery-problem';
+    box.setAttribute('role', 'alert');
+    byId('status').after(box);
+  }
+  const text = make('p', messageText);
+  const feedback = make('p');
+  feedback.setAttribute('role', 'status');
+  const actions = make('div', undefined, 'actions');
+  const exportButton = button('Export current Vault data (unencrypted)', async () => {
+    try {
+      const database = await ensureStore();
+      const backupModule = await import('./backup.js');
+      if (!window.confirm(backupModule.UNENCRYPTED_EXPORT_WARNING + '\n\nDownload this unencrypted copy now?')) return;
+      const bundle = await backupModule.buildBundle({ db: database, latestPhotos });
+      downloadText(JSON.stringify(bundle, null, 2) + '\n', 'MrTicTocTalk-Full-Vault-Bundle.json');
+      feedback.textContent = 'Your current Vault data was exported. Keep the file private.';
+    } catch (error) {
+      feedback.textContent = 'The export could not be created: ' + (error?.message ?? error);
+    }
+  }, 'secondary');
+  const discard = button('Discard broken recovery record', async () => {
+    if (!window.confirm('Discard the broken recovery record? Your current Vault records and photos stay exactly as they are now. Only the unfinished import recovery record is removed.')) return;
+    try {
+      const backupModule = await import('./backup.js');
+      await backupModule.discardImportJournal();
+      box.remove();
+      reloadCollection();
+      status('The broken recovery record was discarded. Your current Vault records were kept.');
+    } catch (error) {
+      feedback.textContent = error?.message ?? 'The recovery record could not be discarded.';
+    }
+  }, 'danger');
+  actions.append(exportButton, discard);
+  box.replaceChildren(text, actions, feedback);
+}
+
 // If an import was interrupted (browser closed, tab killed, storage failure), put back the records and photos
 // saved before that import. Only loads the backup module when an unfinished import journal exists.
 async function recoverInterruptedImportIfNeeded() {
   try {
     if (isLocked()) return;
     if (localStorage.getItem('mrtictoctalk:vault-sealed:v1')) await ensureVaultSecurity();
-    if (!localStorage.getItem('mrtictoctalk:app-import-journal:v1')) return;
+    if (!localStorage.getItem('mrtictoctalk:app-import-journal:v1')) {
+      // Clean startup: remove photo recovery copies left behind when no import journal exists.
+      const { cleanupOrphanPhotoCopies } = await import('./backup.js');
+      await cleanupOrphanPhotoCopies().catch(() => {});
+      return;
+    }
     const { recoverInterruptedImport } = await import('./backup.js');
     if (await recoverInterruptedImport(latestPhotos)) {
       reloadCollection();
       latestPhotos().catch(() => {});
       byId('status').textContent = 'An earlier import did not finish. Your records and photos from before that import were restored.';
     }
-  } catch { /* Locked or unavailable storage: try again after unlock. */ }
+    byId('recovery-problem')?.remove();
+  } catch (error) {
+    if (isLocked()) return;
+    showRecoveryProblem('An earlier import did not finish, and its recovery could not be completed: ' +
+      (error?.message ?? error) + ' Your current records were not deleted. Choose an option below.');
+  }
 }
 recoverInterruptedImportIfNeeded();
 window.addEventListener('vault-unlocked', () => { recoverInterruptedImportIfNeeded(); });

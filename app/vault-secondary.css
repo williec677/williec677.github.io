@@ -186,3 +186,14 @@ dialog::backdrop { background: rgb(0 0 0 / 70%); }
 .facts > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px; border-bottom: 1px solid var(--edge); padding-bottom: 5px; }
 .facts dt { color: var(--muted); font-size: .89rem; }
 .facts dd { margin: 0; text-align: right; white-space: pre-wrap; }
+
+/* Phase 2: archive, Wishlist move, status and recovery panels */
+.card-move { margin-top: 6px; }
+.vault-phase2-panel h2 { margin-top: 0; font-size: 1.05rem; }
+.vault-phase2-panel p { margin: 6px 0; }
+.recovery-problem .actions { margin-top: 8px; }
+.archived-note { margin: 6px 0; }
+#archive-dialog label { display: grid; gap: 6px; margin: 8px 0; }
+.vault-change-passphrase { margin: 10px 0; }
+.vault-change-passphrase label { display: block; margin-top: 8px; }
+.vault-change-passphrase input { display: block; width: 100%; }

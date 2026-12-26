@@ -225,7 +225,7 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
 
 test('service worker v43 precaches the router, keeps the full index, and caches search shards on demand', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 46;/);
+  assert.match(source, /const VERSION = 47;/);
   const handlers = new Map();
   const stores = new Map();
   const open = async name => {
@@ -259,7 +259,7 @@ test('service worker v43 precaches the router, keeps the full index, and caches 
     }
   });
   await new Promise((resolve, reject) => handlers.get('install')({ waitUntil: task => task.then(resolve, reject) }));
-  const shell = stores.get('mrtictoctalk-vault-app-shell-46');
+  const shell = stores.get('mrtictoctalk-vault-app-shell-47');
   for (const file of ['/watch-search/data/search-router.json', '/watch-search/data/search-index.json', '/watch-search/lookup/nicknames.json']) {
     assert.ok([...shell.keys()].some(key => key.endsWith(file)), file + ' precached');
   }
@@ -431,7 +431,7 @@ test('browser: saved Collection and Wishlist reloads make zero search shard requ
 
 test('SW v43 cold-boot modules are precached and layout keeps cold startup lean', () => {
   const sw = read('app/sw.js');
-  assert.match(sw, /const VERSION = 46;/);
+  assert.match(sw, /const VERSION = 47;/);
   for (const asset of ['/app/boot-app.js', '/app/split-search.mjs', '/app/vault-security-gate.js', '/app/vault-secondary.css']) {
     assert.ok(sw.includes("'" + asset + "'"), asset + ' must be in sw.js STATIC precache list');
   }
@@ -535,7 +535,7 @@ test('browser: cold-boot Manual Add and cold search Add hand off to the full app
 
 test('SW v45 preload credentials match the cold-boot fetches and the router preload is high priority', () => {
   const sw = read('app/sw.js');
-  assert.match(sw, /const VERSION = 46;/);
+  assert.match(sw, /const VERSION = 47;/);
   const boot = read('app/boot-app.js');
   const layout = read('_layouts/vault-app.html');
   // <link rel="preload" as="fetch" crossorigin> uses CORS mode with credentials 'same-origin'.

@@ -8,7 +8,7 @@ import { openWishlist, WISHLIST_KEY } from './wishlist.mjs';
 const byId = id => document.getElementById(id);
 const nameOf = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
 
-export function setupWishlist({ priceFor, status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch, compare }) {
+export function setupWishlist({ priceFor, status, showDialog, closeDialog, requestClose, photoOf, shoppingLink, startSearch, compare, moveToCollection }) {
   const store = openWishlist();
   const list = byId('wanted-watches');
   const add = byId('add-wanted');
@@ -46,6 +46,11 @@ export function setupWishlist({ priceFor, status, showDialog, closeDialog, reque
         }
       }
       row.append(edit, shoppingLink(watch));
+      if (moveToCollection) {
+        const move = button('Move to Collection', () => moveToCollection(watch, move), 'secondary card-move');
+        move.setAttribute('aria-label', 'Move ' + nameOf(watch) + (watch.reference ? ' ' + watch.reference : '') + ' to Collection');
+        row.append(move);
+      }
       if (compare) {
         const shortcut = button('Compare', () => compare(watch), 'secondary card-compare');
         shortcut.setAttribute('aria-label', 'Compare ' + nameOf(watch) + (watch.reference ? ' ' + watch.reference : ''));
@@ -88,6 +93,8 @@ export function setupWishlist({ priceFor, status, showDialog, closeDialog, reque
     for (const field of ['brand', 'model', 'reference']) form.elements[field].value = watch?.[field] ?? '';
     form.elements.target.value = moneyInput(watch?.target);
     remove.hidden = !watch;
+    const moveInDialog = byId('move-wanted');
+    if (moveInDialog) moveInDialog.hidden = !watch || !moveToCollection;
     setConfirm(false);
     status('');
     showDialog(dialog, form, () => busy);
@@ -114,6 +121,12 @@ export function setupWishlist({ priceFor, status, showDialog, closeDialog, reque
     }
   }
 
+  byId('move-wanted')?.addEventListener('click', () => {
+    if (!original || !moveToCollection || busy) return;
+    const watch = original;
+    closeDialog();
+    moveToCollection(watch);
+  });
   add.addEventListener('click', startSearch);
   manual.addEventListener('click', () => open());
   byId('cancel-wanted').addEventListener('click', requestClose);

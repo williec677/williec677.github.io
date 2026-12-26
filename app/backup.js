@@ -379,6 +379,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
   try { await flushEncrypted(); } catch { /* Reported by the caller if records cannot be read back. */ }
 }
 
+function rawJournal() {
+  try { return localStorage.getItem(IMPORT_JOURNAL_KEY); } catch { return null; }
+}
+
 function readJournal() {
   try {
     const raw = localStorage.getItem(IMPORT_JOURNAL_KEY);
@@ -386,6 +390,45 @@ function readJournal() {
     const journal = JSON.parse(raw);
     return ['mrtictoctalk-vault-import-journal-v1', 'mrtictoctalk-vault-import-journal-v2'].includes(journal?.format) ? journal : null;
   } catch { return null; }
+}
+
+// 'none' when no journal exists, 'active' when it can be read, 'corrupt' when a journal exists but cannot be read.
+export function importJournalState() {
+  const raw = rawJournal();
+  if (raw === null) return 'none';
+  return readJournal() ? 'active' : 'corrupt';
+}
+
+export const CORRUPT_JOURNAL_MESSAGE =
+  'The recovery record for an unfinished import is damaged and cannot be read. Your current Vault records were left as they are. ' +
+  'Export your current Vault data to keep a copy, or discard the damaged recovery record after confirming.';
+
+// Removes leftover photo recovery copies when no import journal exists (for example after an interrupted cleanup).
+export async function cleanupOrphanPhotoCopies() {
+  if (rawJournal() !== null) return false;
+  if (!globalThis.indexedDB) { memoryPhotoCopies = null; return false; }
+  try {
+    const record = await photoJournalTx('readonly', store => store.get('current'));
+    if (!record) return false;
+    await photoJournalTx('readwrite', store => store.delete('current'));
+    return true;
+  } catch { return false; }
+}
+
+// Safe way out when startup recovery cannot finish: drops the unfinished journal and its photo recovery copy
+// without changing any current Vault record. Only called after the owner explicitly confirms.
+export async function discardImportJournal() {
+  const before = rawJournal();
+  localStorage.removeItem(IMPORT_JOURNAL_KEY);
+  if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) throw Error('The recovery record could not be discarded. Nothing was changed.');
+  try { await flushEncrypted(); }
+  catch (error) {
+    // Keep the recovery record so the escape options stay available on the next reload.
+    try { if (before !== null) localStorage.setItem(IMPORT_JOURNAL_KEY, before); } catch { /* Reported below. */ }
+    throw Error('The recovery record could not be discarded because storage could not be saved. Nothing was changed. ' + (error?.message ?? ''));
+  }
+  try { await clearPhotoCopies(); } catch { /* Removed on the next clean startup. */ }
+  return true;
 }
 
 async function clearJournal() {
@@ -414,6 +457,8 @@ const missingPhotoCopies = () => Error('The photo recovery copy for the unfinish
 export async function recoverInterruptedImport(latestPhotos) {
   const journal = readJournal();
   if (!journal) {
+    // A damaged journal is reported, never silently ignored, and its photo recovery copy is kept.
+    if (rawJournal() !== null) throw Error(CORRUPT_JOURNAL_MESSAGE);
     await clearPhotoCopies();
     return false;
   }
@@ -436,7 +481,15 @@ export async function stagedImport(latestPhotos, work, verify) {
     await clearPhotoCopies();
     throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.');
   }
-  try { await flushEncrypted(); } catch { /* Journal is retried with the next commit. */ }
+  // With passphrase protection on, the journal only reaches encrypted storage when this save succeeds.
+  // If it fails, stop before the import writes anything, so an interruption can never lose the recovery point.
+  try { await flushEncrypted(); }
+  catch {
+    try { localStorage.removeItem(IMPORT_JOURNAL_KEY); } catch { /* Nothing was imported yet. */ }
+    try { await flushEncrypted(); } catch { /* The journal removal is retried with the next save. */ }
+    try { await clearPhotoCopies(); } catch { /* Removed on the next clean startup. */ }
+    throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.');
+  }
   const rollback = async () => {
     await restoreVaultSnapshot(snapshot, latestPhotos);
     await clearJournal();
