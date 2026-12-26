@@ -255,7 +255,82 @@ async function photoRecords(store) {
   return null;
 }
 
-// Captures every record and photo reference before an import writes anything.
+// Photo rollback copies live in their own IndexedDB database, never in localStorage, so large photo
+// collections cannot overflow the small localStorage quota. Copies are AES-256-GCM encrypted with a random
+// key kept inside the localStorage journal, which is itself encrypted at rest when passphrase protection is on.
+export const PHOTO_JOURNAL_DB = 'mrtictoctalk-vault-import-photos';
+const PHOTO_JOURNAL_STORE = 'copies';
+// Same-session fallback when IndexedDB is unavailable (for example in tests).
+let memoryPhotoCopies = null;
+
+function openPhotoJournalDb() {
+  return new Promise((resolve, reject) => {
+    if (!globalThis.indexedDB) { reject(Error('IndexedDB unavailable')); return; }
+    const request = indexedDB.open(PHOTO_JOURNAL_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(PHOTO_JOURNAL_STORE)) request.result.createObjectStore(PHOTO_JOURNAL_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? Error('Photo recovery storage unavailable.'));
+  });
+}
+
+async function photoJournalTx(mode, work) {
+  const db = await openPhotoJournalDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(PHOTO_JOURNAL_STORE, mode);
+      const result = work(tx.objectStore(PHOTO_JOURNAL_STORE));
+      tx.oncomplete = () => resolve(result?.result);
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo recovery storage unavailable.'));
+    });
+  } finally { db.close(); }
+}
+
+const bytesToBase64 = bytes => {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+};
+const base64ToBytes = text => Uint8Array.from(atob(text), char => char.charCodeAt(0));
+
+async function savePhotoCopies(photos) {
+  if (!photos) return { photoIds: null, photoKey: null, photoStore: 'none' };
+  const photoIds = Object.keys(photos);
+  if (!globalThis.indexedDB) {
+    memoryPhotoCopies = { ...photos };
+    return { photoIds, photoKey: null, photoStore: 'memory' };
+  }
+  const subtle = globalThis.crypto.subtle;
+  const key = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+  const plain = new TextEncoder().encode(JSON.stringify(photos));
+  const data = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+  const rawKey = new Uint8Array(await subtle.exportKey('raw', key));
+  await photoJournalTx('readwrite', store => store.put({ iv: bytesToBase64(iv), data: bytesToBase64(data) }, 'current'));
+  return { photoIds, photoKey: bytesToBase64(rawKey), photoStore: 'indexeddb' };
+}
+
+async function loadPhotoCopies(journal) {
+  if (!journal.photoIds) return null;
+  if (journal.photoStore === 'memory') return memoryPhotoCopies ? { ...memoryPhotoCopies } : null;
+  if (journal.photoStore !== 'indexeddb' || !globalThis.indexedDB) return null;
+  const record = await photoJournalTx('readonly', store => store.get('current'));
+  if (!record) return null;
+  const subtle = globalThis.crypto.subtle;
+  const key = await subtle.importKey('raw', base64ToBytes(journal.photoKey), { name: 'AES-GCM' }, false, ['decrypt']);
+  const plain = await subtle.decrypt({ name: 'AES-GCM', iv: base64ToBytes(record.iv) }, key, base64ToBytes(record.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function clearPhotoCopies() {
+  memoryPhotoCopies = null;
+  if (!globalThis.indexedDB) return;
+  try { await photoJournalTx('readwrite', store => store.delete('current')); } catch { /* Nothing to clean. */ }
+}
+
+// Captures every record before an import writes anything. The localStorage journal holds only record keys,
+// photo IDs and the photo copy key; the photo copies themselves go to IndexedDB.
 export async function captureVaultSnapshot(latestPhotos) {
   const keys = {};
   for (const key of snapshotKeys()) keys[key] = localStorage.getItem(key);
@@ -264,11 +339,13 @@ export async function captureVaultSnapshot(latestPhotos) {
     const store = await latestPhotos();
     photos = await photoRecords(store);
   }
-  return { format: 'mrtictoctalk-vault-import-journal-v1', started: new Date().toISOString(), keys, photos };
+  const saved = await savePhotoCopies(photos);
+  return { format: 'mrtictoctalk-vault-import-journal-v2', started: new Date().toISOString(), keys, ...saved };
 }
 
 async function restoreVaultSnapshot(snapshot, latestPhotos) {
   for (const [key, value] of Object.entries(snapshot.keys ?? {})) {
+    if (key === IMPORT_JOURNAL_KEY) continue;
     if (value === null || value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
   }
@@ -276,14 +353,16 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
   for (const key of snapshotKeys()) {
     if (!(key in (snapshot.keys ?? {}))) localStorage.removeItem(key);
   }
-  if (snapshot.photos && latestPhotos) {
+  // Older v1 journals kept photo data inline.
+  const photos = snapshot.photos ?? await loadPhotoCopies(snapshot);
+  if (photos && latestPhotos) {
     const { jpegFromDataUrl, thumbFromBlob } = await import('../assets/js/vault-photos.js');
     const store = await latestPhotos();
     const now = (await photoRecords(store)) ?? {};
     for (const id of Object.keys(now)) {
-      if (!(id in snapshot.photos) && typeof store.remove === 'function') await store.remove(id);
+      if (!(id in photos) && typeof store.remove === 'function') await store.remove(id);
     }
-    for (const [id, data] of Object.entries(snapshot.photos)) {
+    for (const [id, data] of Object.entries(photos)) {
       if (now[id] === data) continue;
       const full = jpegFromDataUrl(data);
       if (full) await store.set(id, { full, ...await thumbFromBlob(full) });
@@ -297,45 +376,66 @@ function readJournal() {
     const raw = localStorage.getItem(IMPORT_JOURNAL_KEY);
     if (!raw) return null;
     const journal = JSON.parse(raw);
-    return journal?.format === 'mrtictoctalk-vault-import-journal-v1' ? journal : null;
+    return ['mrtictoctalk-vault-import-journal-v1', 'mrtictoctalk-vault-import-journal-v2'].includes(journal?.format) ? journal : null;
   } catch { return null; }
+}
+
+async function clearJournal() {
+  localStorage.removeItem(IMPORT_JOURNAL_KEY);
+  await clearPhotoCopies();
+  try { await flushEncrypted(); } catch { /* Retried on next save. */ }
 }
 
 // Runs at startup and before every import. If an earlier import never finished (browser closed, tab killed,
 // storage failure), the records and photos saved before that import are put back.
 export async function recoverInterruptedImport(latestPhotos) {
   const journal = readJournal();
-  if (!journal) return false;
+  if (!journal) {
+    await clearPhotoCopies();
+    return false;
+  }
   await restoreVaultSnapshot(journal, latestPhotos);
-  localStorage.removeItem(IMPORT_JOURNAL_KEY);
-  try { await flushEncrypted(); } catch { /* The restored records stay in memory and are retried on the next save. */ }
+  await clearJournal();
   return true;
 }
 
-// Stages an import: snapshot first, run the import, and roll back completely if it throws or fails verification.
+const verificationFailed = check => check === false || (check && typeof check === 'object' && ['MISMATCH', 'FAILED'].includes(check.status));
+
+// Stages an import: snapshot first, run the import, verify it, and only then clear the recovery journal.
+// If the import or its verification fails or throws, every record and photo is rolled back to the snapshot.
 export async function stagedImport(latestPhotos, work, verify) {
   await recoverInterruptedImport(latestPhotos);
-  const snapshot = await captureVaultSnapshot(latestPhotos);
-  try { localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(snapshot)); }
+  let snapshot;
+  try { snapshot = await captureVaultSnapshot(latestPhotos); }
   catch { throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.'); }
+  try { localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(snapshot)); }
+  catch {
+    await clearPhotoCopies();
+    throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.');
+  }
   try { await flushEncrypted(); } catch { /* Journal is retried with the next commit. */ }
   const rollback = async () => {
     await restoreVaultSnapshot(snapshot, latestPhotos);
-    localStorage.removeItem(IMPORT_JOURNAL_KEY);
-    try { await flushEncrypted(); } catch { /* Retried on next save. */ }
+    await clearJournal();
   };
-  let result;
-  try { result = await work(); }
-  catch (error) {
+  const fail = async message => {
     try { await rollback(); }
     catch { throw Error('The import failed and the original records could not be restored yet. They are kept in a recovery copy and will be restored the next time the app opens.'); }
-    const failure = Error((error?.message ?? String(error)) + ' Your original records and photos were restored unchanged.');
+    const failure = Error(message + ' Your original records and photos were restored unchanged.');
     failure.rolledBack = true;
     throw failure;
+  };
+  let result, check = null;
+  try {
+    result = await work();
+    if (verify) check = await verify(result, snapshot);
+  } catch (error) {
+    await fail(error?.message ?? String(error));
   }
-  const check = verify ? await verify(result, snapshot) : null;
-  localStorage.removeItem(IMPORT_JOURNAL_KEY);
-  try { await flushEncrypted(); } catch { /* Retried on next save. */ }
+  if (verificationFailed(check)) {
+    await fail('The imported records did not match the backup.');
+  }
+  await clearJournal();
   return { result, check, rolledBack: false };
 }
 
@@ -818,24 +918,28 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     if (!window.confirm(question)) return 'Import cancelled.';
     const original = bundle.counts ?? countBundle(bundle);
     let staged;
+    let verified = null;
     try {
-      staged = await stagedImport(latestPhotos, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }));
+      // Verification runs inside the staged import, before the recovery journal is cleared, so a mismatch rolls back.
+      staged = await stagedImport(latestPhotos, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }), async restoredCounts => {
+        const counts = compareCounts(original, restoredCounts);
+        const after = await buildBundle({ db, latestPhotos });
+        const records = verifyRecords({ bundle, before, after, mode });
+        verified = {
+          ...counts,
+          mode,
+          records,
+          status: counts.status === 'PASS' && records.status === 'PASS' ? 'PASS' : 'MISMATCH'
+        };
+        return verified;
+      });
     } catch (error) {
       reload?.();
       const result = { status: 'FAILED', rows: [], error: error?.message ?? String(error) };
       renderReport(report, result);
       return result.error;
     }
-    const restoredCounts = staged.result;
-    const counts = compareCounts(original, restoredCounts);
-    const after = await buildBundle({ db, latestPhotos });
-    const records = verifyRecords({ bundle, before, after, mode });
-    const result = {
-      ...counts,
-      mode,
-      records,
-      status: counts.status === 'PASS' && records.status === 'PASS' ? 'PASS' : 'MISMATCH'
-    };
+    const result = verified ?? { status: 'FAILED', rows: [], error: 'The import could not be verified.' };
     reload?.();
     renderReport(report, result);
     file.value = '';

@@ -45,7 +45,12 @@ async function fixture(seed) {
   const photos = {out: {}};
   const latestPhotos = async () => ({
     exportAll: async () => ({...photos.out}),
-    set: async id => { photos.out[id] = 'photo-' + id; },
+    set: async (id, rec) => {
+      if (rec?.full && typeof rec.full.arrayBuffer === 'function') {
+        const bytes = new Uint8Array(await rec.full.arrayBuffer());
+        photos.out[id] = 'data:image/jpeg;base64,' + Buffer.from(bytes).toString('base64');
+      } else photos.out[id] = 'photo-' + id;
+    },
     remove: async id => { delete photos.out[id]; }
   });
   const ctx = {storage, db, backup, shared, latestPhotos, photos};
@@ -390,4 +395,203 @@ test('full Vault share cards keep collection value off by default', () => {
   const page = read('collector-vault/index.html');
   assert.match(page, /<input type="checkbox" id="share-values">/);
   assert.doesNotMatch(page, /id="share-values"[^>]*checked/);
+});
+
+// ---------- P1 blockers from the ChatGPT and Claude review of PR #202 ----------
+const JPEG_HEAD = 'data:image/jpeg;base64,/9j/';
+
+async function populatedTarget() {
+  return fixture(async ctx => {
+    const id = await addWatch(ctx, {brand: 'Seiko', model: '5 Sports', reference: 'SRPD'}, {purchase: 30000});
+    ctx.storage.m.set(WISHLIST, JSON.stringify([{id: 'mine', brand: 'Casio', model: 'F-91W', reference: '', target: 2000}]));
+    ctx.storage.m.set(EXTRAS, JSON.stringify({format: 'mrtictoctalk.vault-extras', version: 1, wear: {}, serials: {[id]: 'MINE'}}));
+    ctx.photos.out[id] = JPEG_HEAD + 'bXktcGhvdG8=';
+  });
+}
+
+function recordState(ctx) {
+  const entries = [...ctx.storage.m.entries()].filter(([key]) => key !== ctx.backup.IMPORT_JOURNAL_KEY).sort();
+  return JSON.stringify({entries, photos: Object.entries(ctx.photos.out).sort()});
+}
+
+test('a verification mismatch rolls back every mutated record and photo to the pre-import state', async () => {
+  const {bundle} = await sourceBundle();
+  const target = await populatedTarget();
+  const before = recordState(target);
+  await assert.rejects(target.backup.stagedImport(
+    target.latestPhotos,
+    () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
+    async () => ({status: 'MISMATCH'})
+  ), /did not match the backup.*restored unchanged/);
+  assert.equal(recordState(target), before);
+  assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
+  assert.equal(target.db.load().watches.length, 1);
+});
+
+test('a verification callback that throws rolls back every mutated record and photo', async () => {
+  const {bundle} = await sourceBundle();
+  const target = await populatedTarget();
+  const before = recordState(target);
+  await assert.rejects(target.backup.stagedImport(
+    target.latestPhotos,
+    () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
+    async () => { throw Error('verification crashed'); }
+  ), /verification crashed.*restored unchanged/);
+  assert.equal(recordState(target), before);
+  assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
+});
+
+test('a real per-record mismatch inside the staged Full Vault import rolls back the import', async () => {
+  const {bundle} = await sourceBundle();
+  const target = await fixture();
+  const beforeBundle = await build(target);
+  const staged = await target.backup.stagedImport(target.latestPhotos,
+    () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
+    async () => {
+      const after = JSON.parse(JSON.stringify(await build(target)));
+      after.collection.watches[0].model = 'Changed';
+      return target.backup.verifyRecords({bundle, before: beforeBundle, after, mode: 'empty'});
+    }).then(() => null, error => error);
+  assert.ok(staged && staged.rolledBack);
+  assert.equal(target.db.load().watches.length, 0);
+});
+
+// Minimal IndexedDB for the photo recovery copies, with separate databases per name.
+function installJournalIndexedDB() {
+  const databases = new Map();
+  globalThis.indexedDB = {
+    open(name) {
+      const request = {};
+      setTimeout(() => {
+        let db = databases.get(name);
+        const fresh = !db;
+        if (!db) { db = {stores: new Map()}; databases.set(name, db); }
+        request.result = {
+          objectStoreNames: {contains: n => db.stores.has(n)},
+          createObjectStore(n) { db.stores.set(n, new Map()); },
+          close() {},
+          transaction(n) {
+            const map = db.stores.get(n);
+            const tx = {};
+            tx.objectStore = () => ({
+              put(value, key) { map.set(key, value); },
+              get(key) { return {result: map.get(key)}; },
+              delete(key) { map.delete(key); }
+            });
+            setTimeout(() => tx.oncomplete?.(), 1);
+            return tx;
+          }
+        };
+        if (fresh) request.onupgradeneeded?.();
+        request.onsuccess?.();
+      }, 0);
+      return request;
+    }
+  };
+  return databases;
+}
+
+class QuotaStorage extends MemoryStorage {
+  setItem(k, v) {
+    const next = new Map(this.m); next.set(String(k), String(v));
+    let size = 0;
+    for (const [key, value] of next) size += (key.length + value.length) * 2;
+    if (size > 5 * 1024 * 1024) { const e = new Error('QuotaExceededError'); e.name = 'QuotaExceededError'; throw e; }
+    this.m.set(String(k), String(v));
+  }
+}
+
+async function bigPhotoFixture() {
+  const databases = installJournalIndexedDB();
+  const ctx = await fixture();
+  const storage = new QuotaStorage();
+  for (const [k, v] of ctx.storage.m) storage.m.set(k, v);
+  globalThis.localStorage = storage;
+  ctx.storage = storage;
+  ctx.db = ctx.shared.openCollection(storage);
+  const ids = [];
+  for (let i = 0; i < 40; i++) {
+    const id = await addWatch(ctx, {brand: 'Brand' + i, model: 'Model ' + i, reference: 'R' + i});
+    ids.push(id);
+    ctx.photos.out[id] = JPEG_HEAD + 'A'.repeat(200 * 1024);
+  }
+  return {ctx, ids, databases};
+}
+
+const journalCopies = databases => databases.get('mrtictoctalk-vault-import-photos')?.stores.get('copies')?.size ?? 0;
+
+test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and imports commit or roll back cleanly', async () => {
+  const {bundle} = await sourceBundle();
+  const {ctx, databases} = await bigPhotoFixture();
+  const before = recordState(ctx);
+  const originalPhotos = {...ctx.photos.out};
+
+  // 1. Saving the recovery journal succeeds and stays tiny.
+  const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
+  assert.equal(snapshot.photoStore, 'indexeddb');
+  assert.equal(snapshot.photoIds.length, 40);
+  assert.ok(!JSON.stringify(snapshot).includes('A'.repeat(1000)), 'photo data is not stored in the localStorage journal');
+  assert.ok(JSON.stringify(snapshot).length < 200 * 1024, 'journal stays small');
+  assert.equal(journalCopies(databases), 1);
+  await ctx.backup.recoverInterruptedImport(ctx.latestPhotos);
+
+  // 2. A successful import commits and cleans up the photo copies.
+  const ok = await ctx.backup.stagedImport(ctx.latestPhotos, () => ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos}));
+  assert.equal(ok.rolledBack, false);
+  assert.equal(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+  assert.equal(journalCopies(databases), 0, 'backup photo copies cleaned up after commit');
+
+  // 3a. Photo-save failure rolls back all 40 original photos and records.
+  const {ctx: c2, databases: d2} = await bigPhotoFixture();
+  const before2 = recordState(c2);
+  const photos2 = {...c2.photos.out};
+  const realSet = (await c2.latestPhotos()).set;
+  let writes = 0;
+  const failingPhotos = async () => {
+    const store = await c2.latestPhotos();
+    return {...store, set: async (id, rec) => { if (++writes === 1) throw Error('photo save failed'); return realSet(id, rec); }};
+  };
+  await assert.rejects(c2.backup.stagedImport(failingPhotos, async () => {
+    await c2.backup.importBundle(bundle, {db: c2.db, latestPhotos: c2.latestPhotos});
+    await (await failingPhotos()).set('new-photo', {});
+  }), /photo save failed/);
+  assert.deepEqual(c2.photos.out, photos2);
+  assert.equal(Object.keys(c2.photos.out).length, 40);
+  assert.equal(recordState(c2), before2);
+  assert.equal(c2.storage.getItem(c2.backup.IMPORT_JOURNAL_KEY), null);
+  assert.equal(journalCopies(d2), 0);
+
+  // 3b. Verification failure rolls back all 40 original photos and records.
+  const {ctx: c3, databases: d3} = await bigPhotoFixture();
+  const before3 = recordState(c3);
+  const photos3 = {...c3.photos.out};
+  await assert.rejects(c3.backup.stagedImport(c3.latestPhotos,
+    () => c3.backup.importBundle(bundle, {db: c3.db, latestPhotos: c3.latestPhotos}),
+    async () => ({status: 'MISMATCH'})), /restored unchanged/);
+  assert.deepEqual(c3.photos.out, photos3);
+  assert.equal(recordState(c3), before3);
+  assert.equal(journalCopies(d3), 0);
+
+  // Wishlist imports also succeed with a large photo collection.
+  const {ctx: c4} = await bigPhotoFixture();
+  const wish = await c4.backup.stagedImport(c4.latestPhotos, async () => 'wishlist');
+  assert.equal(wish.result, 'wishlist');
+  delete globalThis.indexedDB;
+});
+
+test('crash recovery after reload restores photos from the IndexedDB copies', async () => {
+  const {bundle} = await sourceBundle();
+  const {ctx, databases} = await bigPhotoFixture();
+  const before = recordState(ctx);
+  const photos = {...ctx.photos.out};
+  const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
+  ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
+  await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
+  const firstId = Object.keys(photos)[0];
+  delete ctx.photos.out[firstId];
+  assert.equal(await ctx.backup.recoverInterruptedImport(ctx.latestPhotos), true);
+  assert.deepEqual(ctx.photos.out, photos);
+  assert.equal(recordState(ctx), before);
+  assert.equal(journalCopies(databases), 0);
+  delete globalThis.indexedDB;
 });
