@@ -13,6 +13,7 @@ image_alt: "Four Barton Watch Bands product photos: a navy nylon NATO style stra
 image_credit: "Barton Watch Bands"
 related_urls:
   - /hamilton-khaki-field-buyers-guide/
+  - /best-watch-straps-hamilton-khaki-field-38mm-20mm/
   - /watch-lug-width-chart/
 ---
 Here is the truth nobody in this hobby likes to admit. Most of the time, you do not need a new watch. You need a new strap. Put a field watch on canvas and it looks like it belongs on a trail. Put the same watch on brown leather and it is ready for dinner. For the price of a takeout order, the whole personality changes.
@@ -61,7 +62,7 @@ Shop: {% include aff.html network="amazon" url="https://www.amazon.com/s?k=barto
 
 ## Canvas: the field watch partner
 
-Canvas is the strap that makes a Hamilton Khaki Field or a Seiko 5 look like it belongs outdoors. If you are choosing the watch itself, my [Hamilton Khaki Field buyer's guide](/hamilton-khaki-field-buyers-guide/) compares the Mechanical 38, the Auto 38, the Auto 42, and the Murph. It breaks in, it softens, and it gets better with wear. Barton lists its canvas quick release straps at $32.99 USD. Keep it away from long swims, because wet canvas takes a while to dry.
+Canvas is the strap that makes a Hamilton Khaki Field or a Seiko 5 look like it belongs outdoors. If you are choosing the watch itself, my [Hamilton Khaki Field buyer's guide](/hamilton-khaki-field-buyers-guide/) compares the Mechanical 38, the Auto 38, the Auto 42, and the Murph. It breaks in, it softens, and it gets better with wear. Barton lists its canvas quick release straps at $32.99 USD. Keep it away from long swims, because wet canvas takes a while to dry. Own a Khaki Field? Here are the [best watch straps for the Hamilton Khaki Field 38mm](/best-watch-straps-hamilton-khaki-field-38mm-20mm/).
 
 Shop: {% include aff.html network="amazon" url="https://www.amazon.com/s?k=barton+canvas+quick+release+watch+band" text="Barton canvas straps on Amazon" %}
 
