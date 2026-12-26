@@ -2569,6 +2569,10 @@ async function moveWantedToCollection(wish, control) {
       openValue(saved, true);
     }
   } catch (error) {
+    if (error?.rollbackFailed) {
+      // The added collection record is still saved. Refresh so the collector can see and review both copies.
+      try { state = db.load(); render(); wishlist.load(); } catch { /* The message below still explains what happened. */ }
+    }
     status(error?.message ?? 'This watch could not be moved. Nothing was changed.');
   } finally {
     movingWanted = false;

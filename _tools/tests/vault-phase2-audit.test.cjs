@@ -374,7 +374,7 @@ test('Phase 1 sharing and export privacy defaults are unchanged', () => {
   assert.match(html, /Export Encrypted Full Vault Backup|encrypted Full Vault backup/);
 });
 
-test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v47 and precaches the Phase 2 module', () => {
+test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v48 and precaches the Phase 2 module', () => {
   const layout = read('_layouts/vault-app.html');
   assert.ok(layout.includes('<script type="module">' + read('app/boot-app.js') + '<\/script>'));
   assert.ok(layout.includes('<style>' + read('app/app.css') + '</style>'));
@@ -386,7 +386,7 @@ test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v47 an
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.equal(hash(boot), 'aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 47;/);
+  assert.match(read('app/sw.js'), /const VERSION = 48;/);
   assert.match(read('app/sw.js'), /'\/app\/vault-organize\.mjs'/);
 });
 
@@ -539,4 +539,59 @@ test('standard JSON backups are verified against the expected merged state in me
   assert.equal(countBundle(bundle).watch_records, 2);
   const same = {collection: {watches: [{id: 'in1'}, {id: 'in2'}]}, wishlist: []};
   assert.equal(expectedMergedCounts(same, bundle).watch_records, 2);
+});
+
+// ---------- ChatGPT P1: Wishlist move rollback failure must be reported ----------
+
+test('Wishlist move reports success of rollback with Nothing was changed when only the Wishlist removal fails', async () => {
+  const ctx = await fixture();
+  const {moveWishlistToCollection} = await load('app/vault-organize.mjs');
+  const wish = {id: 'wish1', brand: 'Omega', model: 'Speedmaster', reference: '', target: null};
+  await assert.rejects(moveWishlistToCollection({wish, db: ctx.db, wishlist: {remove: async () => { throw Error('Wishlist write failed'); }}}), error => {
+    assert.match(error.message, /Nothing was changed/);
+    assert.notEqual(error.rollbackFailed, true);
+    return true;
+  });
+  assert.equal(ctx.db.load().watches.length, 0);
+});
+
+for (const [label, breakRollback] of [
+  ['rollback delete throws', db => ({...db, remove: async () => { throw Error('Collection write failed'); }})],
+  ['rollback delete silently leaves the record', db => ({...db, remove: async () => db.load()})],
+  ['collection cannot be read during rollback', db => {
+    let reads = 0;
+    return {...db, load: () => { reads++; return reads > 1 ? {error: 'Collection unreadable', watches: []} : db.load(); }, remove: async () => { throw Error('Collection write failed'); }};
+  }]
+]) {
+  test('Wishlist move reports rollback failure explicitly when Wishlist removal and rollback both fail: ' + label, async () => {
+    const ctx = await fixture();
+    const {moveWishlistToCollection} = await load('app/vault-organize.mjs');
+    const wish = {id: 'wish1', brand: 'Tudor', model: 'Black Bay 58', reference: 'M79030N', target: null};
+    let caught;
+    try {
+      await moveWishlistToCollection({wish, db: breakRollback(ctx.db), wishlist: {remove: async () => { throw Error('Wishlist write failed'); }}});
+    } catch (error) { caught = error; }
+    assert.ok(caught, 'the move fails');
+    assert.equal(caught.rollbackFailed, true, 'rollback failure is detected');
+    assert.doesNotMatch(caught.message, /Nothing was changed/);
+    assert.match(caught.message, /added to your Collection/);
+    assert.match(caught.message, /could not be rolled back/);
+    assert.equal(caught.wishlistError, 'Wishlist write failed');
+    assert.ok(caught.rollbackError);
+    assert.ok(caught.addedId, 'added record id preserved for recovery');
+    assert.equal(caught.addedWatch.id, caught.addedId);
+    assert.equal(caught.addedWatch.model, 'Black Bay 58');
+    assert.ok(ctx.db.load().watches.some(w => w.id === caught.addedId), 'the added record is still recoverable in the collection');
+  });
+}
+
+test('the Wishlist move caller refreshes the view when rollback failed', () => {
+  assert.match(read('app/app.js'), /if \(error\?\.rollbackFailed\)/);
+});
+
+test('Permanent Erase clears archive state because it is stored in app preferences, which erase removes', async () => {
+  const erase = await load('app/erase.js');
+  assert.ok(erase.KNOWN_KEYS.includes('mrtictoctalk:app-prefs:v1'));
+  assert.equal(erase.isVaultKey('mrtictoctalk:app-prefs:v1'), true);
+  assert.match(read('app/app.js'), /current\.archived = next/);
 });

@@ -84,10 +84,35 @@ export async function moveWishlistToCollection({ wish, db, wishlist, confirmDupl
   try {
     await wishlist.remove(wish);
   } catch (error) {
+    // Roll back the collection record that was just added. The rollback result is checked, never assumed:
+    // a failed rollback must not be reported as "Nothing was changed".
+    let rollbackError = null;
     try {
       const current = db.load();
-      await db.remove(watch.id, current.revision);
-    } catch { /* Report the original failure below. */ }
+      if (current.error) throw Error(current.error);
+      if (current.watches.some(entry => entry.id === watch.id)) await db.remove(watch.id, current.revision);
+    } catch (failure) {
+      rollbackError = failure;
+    }
+    let stillAdded = true;
+    try {
+      const after = db.load();
+      stillAdded = Boolean(after.error) || after.watches.some(entry => entry.id === watch.id);
+    } catch (failure) {
+      rollbackError ??= failure;
+    }
+    if (rollbackError || stillAdded) {
+      const message = 'This watch was added to your Collection, but it could not be removed from your Wishlist, ' +
+        'and the Collection copy could not be rolled back. The watch is now in both places. ' +
+        'Open your Collection and remove the extra copy, or remove it from your Wishlist.';
+      const failure = Error(message);
+      failure.rollbackFailed = true;
+      failure.addedWatch = watch;
+      failure.addedId = watch.id;
+      failure.wishlistError = error?.message ?? String(error);
+      failure.rollbackError = rollbackError ? (rollbackError.message ?? String(rollbackError)) : 'The added watch is still in the collection after rollback.';
+      throw failure;
+    }
     throw Error('This watch could not be moved because the Wishlist could not be updated. Nothing was changed. ' + (error?.message ?? ''));
   }
   return { cancelled: false, watch, state: db.load() };
