@@ -209,15 +209,11 @@ function start() {
     byId('catalogue-coverage').textContent = 'This catalogue lists ' + index.count.toLocaleString('en-US') +
       ' watch versions from ' + index.brands.length + ' brands, checked against each maker website.';
     brands = rows.map(row => row.name);
-    const brandGrid = byId('brands');
-    if (!brandGrid.children.length) brandGrid.append(...rows.map(({ name, count }) => link(name + ', ' + watchCount(count),
+    byId('brands').append(...rows.map(({ name, count }) => link(name + ', ' + watchCount(count),
       directoryPath({ brandPath }, name), 'watch-tile')));
   }).catch(() => { status.textContent = 'Search could not load. Try again.'; });
-  styleNames().then(styles => {
-    const styleGrid = byId('styles');
-    if (!styleGrid.children.length) styleGrid.append(...styles.map(style =>
-      link(style, '#style=' + encodeURIComponent(style), 'watch-tile')));
-  }).catch(() => {});
+  styleNames().then(styles => byId('styles').append(...styles.map(style =>
+    link(style, '#style=' + encodeURIComponent(style), 'watch-tile')))).catch(() => {});
 
   byId('mine').onclick = () => use('showCollection', undefined, brands);
   byId('by-hand').onclick = () => manual('');

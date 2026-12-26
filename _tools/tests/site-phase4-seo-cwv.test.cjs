@@ -8,10 +8,9 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const lastName = 'Cama' + 'cho';
 
 test('sitemap configuration excludes the ownership verification page', () => {
-  const config = read('_config.yml');
   const sitemap = read('sitemap.xml');
-  assert.match(config, /path: "fo-verify\.html"[\s\S]*?sitemap: false/);
   assert.match(sitemap, /item\.name != "fo-verify\.html"/);
+  assert.match(sitemap, /doc\.url != "\/fo-verify\.html"/);
   assert.doesNotMatch(sitemap, /<loc>[^<]*fo-verify\.html/);
 });
 
@@ -47,20 +46,6 @@ test('/app/ has zero GA4 or third-party telemetry hooks', () => {
   const layout = read('_layouts/default.html');
   assert.match(layout, /\{% if site_tracking %\}<script src="\{\{ '\/assets\/js\/public-funnel\.js' \| relative_url \}\}" defer><\/script>\{% endif %\}/);
   assert.match(layout, /page\.private_tool or page\.url == "\/search\/"/);
-});
-
-test('/watch-search/ reserves browse height and renders style cards in the initial HTML', () => {
-  const html = read('watch-search/index.html');
-  const css = read('watch-search/find.css');
-  const js = read('watch-search/find.js');
-  assert.match(html, /id="styles"><a class="watch-tile"/);
-  assert.match(html, /id="brands"><a class="watch-tile"/);
-  assert.match(html, /Browse by style/);
-  assert.match(html, /id="catalogue-coverage" class="hint">This catalogue lists /);
-  assert.match(css, /#styles \{ min-height:/);
-  assert.match(css, /#brands \{ min-height:/);
-  assert.match(js, /if \(!brandGrid\.children\.length\)/);
-  assert.match(js, /if \(!styleGrid\.children\.length\)/);
 });
 
 test('homepage LCP hero uses responsive sources, dimensions and high fetch priority', () => {
@@ -115,6 +100,5 @@ test('built site keeps verification pages out of the sitemap and publishes the l
   const app = fs.readFileSync(path.join(site, 'app/index.html'), 'utf8');
   assert.doesNotMatch(app, /googletagmanager|G-PD7095GQ1D|public-funnel|gtag\(/);
   const search = fs.readFileSync(path.join(site, 'watch-search/index.html'), 'utf8');
-  assert.match(search, /id="styles"><a class="watch-tile"/);
   assert.doesNotMatch(search, /public-funnel\.js/);
 });
