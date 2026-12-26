@@ -7,6 +7,9 @@ date: 2026-12-26 08:30:00 -0500
 category_label: Buying Guide
 cluster: affordable
 affiliate: true
+image: "/assets/img/watches/seiko-5-sports-srpd-lineup.webp"
+image_alt: "Official Seiko product photos of four Seiko 5 Sports SRPD models: the black SRPD55, blue SRPD51, green SRPD63, and blue and red SRPD53"
+image_credit: "Seiko"
 tags: [buying-guide, affordable, holiday, gift-guide, seiko, citizen, hamilton, tissot, microbrand, 2027]
 related_urls:
   - /hamilton-khaki-field-buyers-guide/

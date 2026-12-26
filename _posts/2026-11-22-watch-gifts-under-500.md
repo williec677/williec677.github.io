@@ -110,6 +110,8 @@ If the person on your list already owns a luxury watch, [STYX Watch Protection](
 
 For a first watch, the Seiko 5 Sports SRPD55. It is tough, it takes every strap, and at MSRP $350 USD it leaves room in the budget for a NATO strap and a spring bar tool. For someone who dresses up, the Orient Bambino at $295 USD is the classiest watch on this list.
 
+Spending holiday cash on yourself instead? My guide to the [best watches to buy with holiday cash under $500 and $1,000 USD](/best-watches-holiday-cash-under-500-and-1000-2027/) adds picks from $500 to $1,000 USD, including the Hamilton Khaki Field and the Tissot PRX Powermatic 80.
+
 <div class="takeaways" markdown="1">
 ## Quick takeaways
 
