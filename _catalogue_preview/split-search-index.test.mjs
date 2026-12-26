@@ -40,7 +40,7 @@ test('the committed split search index is exactly the deterministic builder outp
 test('schema: router and shards name their formats, brands and counts', () => {
   assert.equal(router.format, ROUTER_FORMAT);
   assert.equal(router.version, 1);
-  assert.equal(router.count, 17565);
+  assert.equal(router.count, 17580);
   assert.equal(router.prefix_length, 3);
   assert.equal(router.brands.length, 65);
   assert.equal(router.token_coding, 'front');
@@ -54,7 +54,7 @@ test('schema: router and shards name their formats, brands and counts', () => {
     assert.equal(shard.count, brand.count);
     assert.deepEqual(shard.fields, index.fields);
   }
-  assert.equal(router.brands.reduce((sum, brand) => sum + brand.count, 0), 17565);
+  assert.equal(router.brands.reduce((sum, brand) => sum + brand.count, 0), 17580);
   const decoded = decodeFrontCoded(router.tokens);
   assert.ok(decoded.length > 1000 && decoded.every(([key]) => key.length));
 });
@@ -72,7 +72,7 @@ test('every watch is in exactly one brand shard, with the same fields as search-
       assert.deepEqual(fields, expected, record.id);
     }
   }
-  assert.equal(seen.size, 17565);
+  assert.equal(seen.size, 17580);
   for (const id of full.keys()) assert.ok(seen.has(id), 'missing id ' + id);
 });
 

@@ -140,6 +140,26 @@ export function buildSplitSearchIndex(index, nicknames = []) {
     const b = brandByName.get(alias.maker);
     if (b !== undefined) for (const word of rawWords(alias.nickname)) addToken(word, b);
   }
+  // A nickname can share its word with another brand's model name (Citizen "Hulk" and the Rolex Submariner 116610LV).
+  // A query that names that other brand plus the nickname, such as "Citizen Hulk", is answered by the nickname, so the
+  // nickname maker's shard must stay routed. Adding the nickname maker to the other brand's name tokens keeps it, while a
+  // further model word of that brand still narrows the route back to that brand.
+  const nicknameWords = new Map();
+  for (const alias of Array.isArray(nicknames) ? nicknames : []) {
+    const b = brandByName.get(alias.maker);
+    if (b === undefined) continue;
+    for (const word of rawWords(alias.nickname)) {
+      if (!nicknameWords.has(word)) nicknameWords.set(word, new Set());
+      nicknameWords.get(word).add(b);
+    }
+  }
+  brands.forEach((brand, other) => {
+    for (const [word, makers] of nicknameWords) {
+      const owners = tokens.get(word);
+      if (!owners || !owners.has(other) || makers.has(other)) continue;
+      for (const maker of makers) for (const name of rawWords(brand.name)) addToken(name, maker);
+    }
+  });
   const sortedEntries = map => [...map].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
     .map(([key, set]) => key + ':' + packBrands(set)).join(',');
   // Front coding: each key is <shared prefix length in base 36><rest of key>, relative to the key before it.

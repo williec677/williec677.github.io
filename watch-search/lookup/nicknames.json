@@ -5,7 +5,7 @@
   {"nickname":"Starbucks","maker":"Rolex","family":"Submariner","references":["126610LV"],"listed":true},
   {"nickname":"Panda","maker":"Rolex","family":"Cosmograph Daytona","references":["126500LN"],"dialPrefix":"White","listed":true},
   {"nickname":"Pepsi","maker":"Rolex","family":"GMT-Master II","references":["126710BLRO"],"listed":false},
-  {"nickname":"Hulk","maker":"Rolex","family":"Submariner","references":["116610LV"],"listed":false},
+  {"nickname":"Hulk","maker":"Rolex","family":"Submariner","references":["116610LV"],"listed":true},
   {"nickname":"Coke","maker":"Rolex","family":"GMT-Master II","references":["16710","1675"],"listed":false},
   {"nickname":"Snoopy","maker":"Omega","family":"Speedmaster","references":[],"listed":false}
 ]

@@ -280,7 +280,7 @@ test('decimal collection names and decimal sizes with a spaced mm keep the resul
 
 test('"GMT 2" returns only the Rolex GMT-Master II, with no Certina DS-X GMT watch matched through its 41.2 mm case', async () => {
   const expected = fromFamily('Rolex', 'GMT-Master II').map(record => record.id).sort();
-  assert.equal(expected.length, 13);
+  assert.equal(expected.length, 16);
   const watches = (await run('GMT 2')).watches;
   assert.deepEqual(watches.map(record => record.id).sort(), expected);
   assert.ok(!watches.some(watch => watch.maker === 'Certina'));
