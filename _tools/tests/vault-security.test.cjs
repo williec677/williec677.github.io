@@ -53,7 +53,16 @@ test('/app/ loads no Google Analytics and carries a strict interim meta CSP', ()
   const directives = Object.fromEntries(meta[1].split(';').map(part => part.trim()).filter(Boolean)
     .map(part => { const [name, ...values] = part.split(/\s+/); return [name, values]; }));
   assert.deepEqual(directives['default-src'], ["'none'"]);
-  assert.deepEqual(directives['script-src'], ["'self'"]);
+  // script-src stays 'self' plus only the sha256 of the inlined cold-boot module (no unsafe-inline).
+  const inlineBoot = /<script type="module">([\s\S]*?)<\/script>/.exec(layout);
+  assert.ok(inlineBoot, 'inline boot module present');
+  const bootHash = "'sha256-" + require('node:crypto').createHash('sha256').update(inlineBoot[1]).digest('base64') + "'";
+  assert.deepEqual(directives['script-src'], ["'self'", bootHash]);
+  const inlineCss = /<style>([\s\S]*?)<\/style>/.exec(layout);
+  assert.ok(inlineCss, 'inline critical CSS present');
+  const cssHash = "'sha256-" + require('node:crypto').createHash('sha256').update(inlineCss[1]).digest('base64') + "'";
+  assert.ok(directives['style-src'].includes(cssHash), 'style-src must allow the inlined critical CSS by hash');
+  assert.ok(!directives['style-src'].some(v => /unsafe-inline/.test(v)), 'style-src must not allow unsafe-inline');
   assert.deepEqual(directives['object-src'], ["'none'"]);
   assert.deepEqual(directives['base-uri'], ["'none'"]);
   for (const name of ['script-src', 'default-src']) {

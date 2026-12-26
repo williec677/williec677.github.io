@@ -125,6 +125,6 @@ test('the app re-runs an active search after late nicknames arrive, only while t
   const start = app.indexOf('function preloadCatalogue(');
   const body = app.slice(start, app.indexOf('function savedWishlistSafe', start));
   assert.match(body, /catalogue\.nicknamesReady\?\.then\(list => \{[\s\S]*query\.value\.trim\(\) && !privateDataHidden\(\)\) search\(\{ immediate: true \}\)/);
-  assert.match(read('app/sw.js'), /const VERSION = 43;/);
+  assert.match(read('app/sw.js'), /const VERSION = 44;/);
   assert.match(read('app/sw.js'), /'\/watch-search\/lookup\/nicknames\.json'/);
 });

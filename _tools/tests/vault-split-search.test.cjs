@@ -225,7 +225,7 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
 
 test('service worker v43 precaches the router, keeps the full index, and caches search shards on demand', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 43;/);
+  assert.match(source, /const VERSION = 44;/);
   const handlers = new Map();
   const stores = new Map();
   const open = async name => {
@@ -259,7 +259,7 @@ test('service worker v43 precaches the router, keeps the full index, and caches 
     }
   });
   await new Promise((resolve, reject) => handlers.get('install')({ waitUntil: task => task.then(resolve, reject) }));
-  const shell = stores.get('mrtictoctalk-vault-app-shell-43');
+  const shell = stores.get('mrtictoctalk-vault-app-shell-44');
   for (const file of ['/watch-search/data/search-router.json', '/watch-search/data/search-index.json', '/watch-search/lookup/nicknames.json']) {
     assert.ok([...shell.keys()].some(key => key.endsWith(file)), file + ' precached');
   }
@@ -431,13 +431,17 @@ test('browser: saved Collection and Wishlist reloads make zero search shard requ
 
 test('SW v43 cold-boot modules are precached and layout keeps cold startup lean', () => {
   const sw = read('app/sw.js');
-  assert.match(sw, /const VERSION = 43;/);
+  assert.match(sw, /const VERSION = 44;/);
   for (const asset of ['/app/boot-app.js', '/app/split-search.mjs', '/app/vault-security-gate.js', '/app/vault-secondary.css']) {
     assert.ok(sw.includes("'" + asset + "'"), asset + ' must be in sw.js STATIC precache list');
   }
   const layout = read('_layouts/vault-app.html');
-  assert.match(layout, /<script type="module" src="\/app\/boot-app\.js"><\/script>/);
-  assert.match(layout, /rel="modulepreload"[^>]*boot-app\.js/);
+  // v44: the cold-boot shell and critical CSS are inlined so constrained mobile skips two render/boot round trips.
+  assert.doesNotMatch(layout, /<script type="module" src="\/app\/boot-app\.js"><\/script>/);
+  assert.doesNotMatch(layout, /rel="modulepreload"[^>]*boot-app\.js/);
+  assert.doesNotMatch(layout, /rel="stylesheet"[^>]*app\.css/);
+  assert.ok(layout.includes('<script type="module">' + read('app/boot-app.js') + '</script>'), 'inline boot module must equal app/boot-app.js');
+  assert.ok(layout.includes('<style>' + read('app/app.css') + '</style>'), 'inline critical CSS must equal app/app.css');
   assert.match(layout, /rel="preload"[^>]*search-router\.json/);
   assert.match(layout, /rel="preload"[^>]*nicknames\.json/);
   assert.doesNotMatch(layout, /rel="preload"[^>]*search-index\.json/);
