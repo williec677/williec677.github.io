@@ -595,3 +595,94 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   assert.equal(journalCopies(databases), 0);
   delete globalThis.indexedDB;
 });
+
+// Records the order of journal removal and IndexedDB photo copy deletion.
+function traceCleanup(ctx, databases, {failRemove = false} = {}) {
+  const order = [];
+  const storage = ctx.storage;
+  const removeItem = storage.removeItem.bind(storage);
+  storage.removeItem = k => {
+    if (String(k) === ctx.backup.IMPORT_JOURNAL_KEY) {
+      order.push('remove-journal');
+      if (failRemove) throw new Error('storage unavailable');
+    }
+    removeItem(k);
+  };
+  // The copies store is created lazily, so trace Map deletion for that store wherever it appears.
+  const proto = Map.prototype;
+  if (!databases.traced) {
+    databases.traced = true;
+    const del = proto.delete;
+    proto.delete = function (k) {
+      const copies = databases.get('mrtictoctalk-vault-import-photos')?.stores.get('copies');
+      if (copies === this && databases.order) databases.order.push('delete-photo-copies');
+      return del.call(this, k);
+    };
+  }
+  databases.order = order;
+  return order;
+}
+
+test('clearJournal removes the localStorage journal before deleting the IndexedDB photo copies', async () => {
+  const {ctx, databases} = await bigPhotoFixture();
+  const order = traceCleanup(ctx, databases);
+  const staged = await ctx.backup.stagedImport(ctx.latestPhotos, async () => 'done');
+  assert.equal(staged.result, 'done');
+  // stagedImport first clears orphaned photo copies left when no journal exists, then removes this
+  // import's journal, and only afterwards deletes this import's photo copies.
+  assert.deepEqual(order, ['delete-photo-copies', 'remove-journal', 'delete-photo-copies']);
+  assert.equal(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+  assert.equal(journalCopies(databases), 0);
+
+  // If removing the journal throws, the photo recovery copy must stay.
+  const order2 = traceCleanup(ctx, databases, {failRemove: true});
+  await assert.rejects(ctx.backup.stagedImport(ctx.latestPhotos, async () => 'committed'), /storage unavailable|could not be cleared/);
+  // The only photo copy deletion is the orphan cleanup before the new journal exists.
+  assert.deepEqual(order2, ['delete-photo-copies', 'remove-journal']);
+  assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+  assert.equal(journalCopies(databases), 1);
+  delete globalThis.indexedDB;
+});
+
+test('clearJournal keeps the IndexedDB photo copies when the journal removal silently fails', async () => {
+  const {ctx, databases} = await bigPhotoFixture();
+  const order = traceCleanup(ctx, databases);
+  const removeItem = ctx.storage.removeItem;
+  ctx.storage.removeItem = k => { if (String(k) === ctx.backup.IMPORT_JOURNAL_KEY) { order.push('remove-journal'); return; } removeItem(k); };
+  await assert.rejects(ctx.backup.stagedImport(ctx.latestPhotos, async () => 'committed'), /could not be cleared/);
+  assert.deepEqual(order, ['delete-photo-copies', 'remove-journal']);
+  assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+  assert.equal(journalCopies(databases), 1);
+  delete globalThis.indexedDB;
+});
+
+test('a cleanup failure in IndexedDB after the journal is removed does not fail a committed import', async () => {
+  const {ctx, databases} = await bigPhotoFixture();
+  const staged = await ctx.backup.stagedImport(ctx.latestPhotos, async () => {
+    // From here on, deleting the photo recovery copies fails.
+    const stores = databases.get('mrtictoctalk-vault-import-photos').stores.get('copies');
+    stores.delete = () => { throw new Error('IndexedDB cleanup failed'); };
+    return 'committed';
+  });
+  assert.equal(staged.result, 'committed');
+  assert.equal(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+  delete globalThis.indexedDB;
+});
+
+test('recovery fails explicitly and keeps the journal when the expected IndexedDB photo copy is missing', async () => {
+  const {bundle} = await sourceBundle();
+  const {ctx, databases} = await bigPhotoFixture();
+  const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
+  assert.equal(snapshot.photoStore, 'indexeddb');
+  ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
+  await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
+  databases.get('mrtictoctalk-vault-import-photos').stores.get('copies').clear();
+  await assert.rejects(ctx.backup.recoverInterruptedImport(ctx.latestPhotos), /photo recovery copy.*missing or unreadable/);
+  assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+
+  // An unreadable copy is also a recovery failure, and the journal stays.
+  databases.get('mrtictoctalk-vault-import-photos').stores.get('copies').set('current', {iv: 'AAAA', data: 'AAAA'});
+  await assert.rejects(ctx.backup.recoverInterruptedImport(ctx.latestPhotos), /photo recovery copy.*missing or unreadable/);
+  assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
+  delete globalThis.indexedDB;
+});

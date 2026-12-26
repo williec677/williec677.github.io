@@ -354,7 +354,15 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
     if (!(key in (snapshot.keys ?? {}))) localStorage.removeItem(key);
   }
   // Older v1 journals kept photo data inline.
-  const photos = snapshot.photos ?? await loadPhotoCopies(snapshot);
+  let photos = snapshot.photos ?? null;
+  if (!photos && expectsPhotoCopies(snapshot)) {
+    // A journal that expects a photo recovery copy must never report success without it.
+    try { photos = await loadPhotoCopies(snapshot); }
+    catch { throw missingPhotoCopies(); }
+    if (!photos || typeof photos !== 'object') throw missingPhotoCopies();
+  } else if (!photos && !snapshot.photos) {
+    photos = await loadPhotoCopies(snapshot);
+  }
   if (photos && latestPhotos) {
     const { jpegFromDataUrl, thumbFromBlob } = await import('../assets/js/vault-photos.js');
     const store = await latestPhotos();
@@ -381,10 +389,22 @@ function readJournal() {
 }
 
 async function clearJournal() {
+  // Remove the localStorage journal first and confirm it is gone. Only then may the IndexedDB photo
+  // recovery copy be deleted, so an interrupted cleanup never leaves an active journal that points to a
+  // deleted photo snapshot. Once the journal is confirmed gone, photo cleanup is best effort: a cleanup
+  // hiccup after a committed import must never turn that import into a failure or a rollback.
   localStorage.removeItem(IMPORT_JOURNAL_KEY);
-  await clearPhotoCopies();
+  if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) {
+    throw Error('The import recovery journal could not be cleared.');
+  }
   try { await flushEncrypted(); } catch { /* Retried on next save. */ }
+  try { await clearPhotoCopies(); } catch { /* Orphaned photo copies are removed on the next cleanup. */ }
 }
+
+// True when the journal says a photo recovery copy was saved outside localStorage.
+const expectsPhotoCopies = journal => Array.isArray(journal?.photoIds) && ['indexeddb', 'memory'].includes(journal?.photoStore);
+
+const missingPhotoCopies = () => Error('The photo recovery copy for the unfinished import is missing or unreadable. Your original records were put back, and the recovery copy is kept so the photos can be restored later.');
 
 // Runs at startup and before every import. If an earlier import never finished (browser closed, tab killed,
 // storage failure), the records and photos saved before that import are put back.
