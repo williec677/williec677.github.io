@@ -24,6 +24,8 @@ export const KNOWN_KEYS = Object.freeze([
 const VAULT_PREFIXES = ['mrtictoctalk:', 'mrtictoctalk.', 'mrtictoctalk-', 'mtt:'];
 const PHOTO_DB = 'mrtictoctalk-vault-photos';
 const KNOWN_LOCK_DBS = ['mrtictoctalk:collection:v1:lock', 'mrtictoctalk:/collector-vault/:v2:lock'];
+// Photo recovery copies kept while an import is staged (Phase 1 journal).
+const PHOTO_JOURNAL_DB = 'mrtictoctalk-vault-import-photos';
 const ERASED_FLAG = 'vaultErased';
 
 export const isVaultKey = key => typeof key === 'string' && key !== OPT_OUT_KEY &&
@@ -150,7 +152,7 @@ export function countRecords(idb, name) {
 
 async function wipeIndexedDB(idb, env) {
   if (!idb) return [];
-  const names = new Set([PHOTO_DB, ...KNOWN_LOCK_DBS]);
+  const names = new Set([PHOTO_DB, PHOTO_JOURNAL_DB, ...KNOWN_LOCK_DBS]);
   if (typeof idb.databases === 'function') {
     try {
       for (const { name } of await idb.databases()) {
