@@ -3,7 +3,7 @@
 export const FORMAT = 'mrtictoctalk.verified-catalogue';
 export const VERSION = 1;
 export const PUBLIC_FIELDS = ['id', 'maker', 'collection', 'model', 'reference', 'product_code', 'dial', 'bezel', 'bracelet',
-  'case_size_mm', 'metal', 'source_url', 'checked_on'];
+  'case_size_mm', 'metal', 'source_url', 'checked_on', 'production_status'];
 const SOURCE_FIELDS = [...PUBLIC_FIELDS.filter(field => !['source_url', 'checked_on'].includes(field)), 'strap_text', 'verification', 'human_review'];
 const VERIFICATION_FIELDS = ['status', 'source_url', 'extracted_on', 'checked_on', 'checker'];
 // A documented human review: who-readable file name and calendar date of the page-by-page read. PASS, or UNSURE only for the
@@ -65,6 +65,9 @@ export function officialCaseSize(value) {
   return false;
 }
 
+// Production status, only when documented. Records read from the maker's current product pages carry none and are shown as current.
+export const PRODUCTION_STATUSES = ['current', 'discontinued', 'vintage', 'limited'];
+
 export function assertVerified(record, { allowFixture = false } = {}) {
   const id = typeof record?.id === 'string' ? record.id : 'Missing ID';
   if (!record || typeof record !== 'object' || Array.isArray(record)) fail(id, 'record', 'Expected an object');
@@ -94,6 +97,9 @@ export function assertVerified(record, { allowFixture = false } = {}) {
   for (const field of ['maker', 'collection', 'reference', 'product_code']) if (!text(record[field]) || !record[field]) fail(id, field, 'Required');
   for (const field of ['model', 'dial', 'bezel', 'bracelet', 'metal', 'strap_text']) if (record[field] !== undefined && !text(record[field], 300)) fail(id, field, 'Expected plain text');
   if (record.case_size_mm !== undefined && !officialCaseSize(record.case_size_mm)) fail(id, 'case_size_mm', 'Expected a size in millimetres');
+  if (record.production_status !== undefined && !PRODUCTION_STATUSES.includes(record.production_status)) {
+    fail(id, 'production_status', 'Expected current, discontinued, vintage or limited');
+  }
   return record;
 }
 
