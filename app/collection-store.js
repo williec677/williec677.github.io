@@ -85,6 +85,7 @@ async function checkSnapshot() {
 const photoMemory = new Map();
 const pendingPhotos = new Set();
 const failedPhotos = new Set();
+let clearBaseline;
 const listeners = new Set();
 
 const raw = {
@@ -304,11 +305,14 @@ function installPhotos() {
     if (isPhotoStore(this) && (committingChange || (mode === 'plain' && raw.get(SEALED_KEY)))) throw Error(changedElsewhere);
     if (!isPhotoStore(this) || mode === 'plain') return native.clearPhotos.call(this);
     if (mode === 'locked') throw lockedError();
+    const before = new Map(photoMemory);
     photoMemory.clear();
     unsaved = true;
     queuePhotoWrite(null, async () => {
       if (pendingRotation && globalThis.indexedDB) { pendingRotation = null; }
+      clearBaseline ??= before;
       await replaceRawPhotos([]);
+      clearBaseline = null;
       const envelope = raw.get(SEALED_KEY);
       if (envelope !== null && pendingRotationOf(envelope)) saveEnvelope(withPendingRotation(envelope, null));
       pendingRotationPhotos = null;
@@ -611,8 +615,23 @@ export async function flush() {
           if (photoMemory.has(id)) sealed.push(await encryptPhotoRecord(photoMemory.get(id)));
           else deleted.push(id);
         }
-        if (clear) await replaceRawPhotos(sealed);
-        else await applyPhotoChanges(sealed, deleted);
+        if (clear) {
+          // A sibling photo write can outlive a failed envelope commit. Check
+          // each live row inside the transaction before retrying the clear.
+          const applied = await updatePhotosIfCurrent(async rows => {
+            for (const row of rows.filter(isLivePhotoRecord)) {
+              const live = await decryptPhotoRecord(activeKey, row);
+              if (!await samePhoto(live, clearBaseline?.get(row.id)) &&
+                  !await samePhoto(live, photoMemory.get(row.id))) return null;
+            }
+            return { puts: sealed, deletes: rows.filter(row => !photoMemory.has(row.id)).map(row => row.id) };
+          });
+          if (!applied) {
+            photoError = changedElsewhere;
+            throw Error(changedElsewhere);
+          }
+          clearBaseline = null;
+        } else await applyPhotoChanges(sealed, deleted);
         await verifyPhotos();
         failedPhotos.clear();
         photoError = null;
@@ -949,12 +968,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   const setup = raw.get(SETUP_KEY);
   const disabling = raw.get(DISABLE_KEY);
   if (disabling) {
-    // Only discard exact copies written by the interrupted disable.
-    const { nonce, copies } = JSON.parse(disabling);
-    for (const [name, text] of plaintextEntries()) {
-      if (copies.includes(await rotationPhotoDigest(nonce, JSON.stringify([name, text]))) &&
-          raw.get(name) === text) raw.remove(name);
-    }
+    await discardDisableCopies(disabling);
     const plain = (await readRawPhotos()).filter(row => isLivePhotoRecord(row) && !row.sealed);
     if (plain.length) await applyPhotoChanges(await Promise.all(plain.map(row => encryptPhotoRecord(row, opened.key))), []);
   }
@@ -1060,6 +1074,15 @@ export async function disableEncryption(passphrase) {
   });
 }
 
+async function discardDisableCopies(disabling) {
+  // Only discard exact copies written by the interrupted disable.
+  const { nonce, copies } = JSON.parse(disabling);
+  for (const [name, text] of plaintextEntries()) {
+    if (copies.includes(await rotationPhotoDigest(nonce, JSON.stringify([name, text]))) &&
+        raw.get(name) === text) raw.remove(name);
+  }
+}
+
 async function disableUnderLock() {
   checkSession();
   await finishPendingRotation();
@@ -1068,6 +1091,8 @@ async function disableUnderLock() {
   committingChange = true;
   const entries = [...memory.entries()];
   const photos = [...photoMemory.values()];
+  const previous = raw.get(DISABLE_KEY);
+  if (previous) await discardDisableCopies(previous);
   const nonce = crypto.randomUUID();
   const copies = await Promise.all(entries.map(entry => rotationPhotoDigest(nonce, JSON.stringify(entry))));
   raw.set(DISABLE_KEY, JSON.stringify({ nonce, copies }));
@@ -1217,14 +1242,25 @@ export async function verifyPersisted() {
   return true;
 }
 
-async function verifyPhotos() {
+export async function verifyExportPhotos(snapshot) {
+  if (mode === 'plain') return;
+  if (mode !== 'unlocked') throw lockedError();
+  if (!globalThis.indexedDB && (native.getAll || photoMemory.size || Object.keys(snapshot).length)) {
+    throw Error('Photo storage unavailable.');
+  }
+  await verifyPhotos(snapshot);
+}
+
+async function verifyPhotos(snapshot) {
   if (globalThis.indexedDB) {
     const photos = await resolveLivePhotos(await readRawPhotos(), activeKey, pendingRotation);
-    if (photos.length !== photoMemory.size) throw Error('The saved photos do not match your current photos.');
+    if (photos.length !== photoMemory.size || (snapshot && Object.keys(snapshot).length !== photos.length)) throw Error('The saved photos do not match your current photos.');
     for (const record of photos) {
       if (!photoMemory.has(record.id)) throw Error('The saved photos do not match your current photos.');
       if (!record.sealed) throw Error('A saved photo is not encrypted.');
-      if (!await samePhoto(photoMemory.get(record.id), await decryptPhotoRecord(activeKey, record))) {
+      const live = await decryptPhotoRecord(activeKey, record);
+      if (!await samePhoto(photoMemory.get(record.id), live) ||
+          (snapshot && snapshot[record.id] !== 'data:image/jpeg;base64,' + btoaBytes(new Uint8Array(await live.full.arrayBuffer())))) {
         throw Error('The saved photos do not match your current photos.');
       }
     }
@@ -1254,8 +1290,9 @@ export const _debug = {
       IDBObjectStore.prototype.clear = native.clearPhotos;
       for (const name of ['getAll', 'put', 'delete']) IDBObjectStore.prototype[name] = native[name];
     }
+    delete native.getAll;
     loadedEnvelope = null; pendingCommits = 0;
-    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; failedPhotos.clear(); photoError = null; lastWriteError = null; unsaved = false; keyChangeInProgress = committingChange = cancelChange = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; failedPhotos.clear(); clearBaseline = null; photoError = null; lastWriteError = null; unsaved = false; keyChangeInProgress = committingChange = cancelChange = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 

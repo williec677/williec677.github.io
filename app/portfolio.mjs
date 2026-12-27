@@ -1,5 +1,5 @@
 import { supportLock } from './vault-security-gate.js';
-import { today } from '../watch-search/collection-store.js';
+import { openCollection, today } from '../watch-search/collection-store.js';
 import { formatValue } from './values.mjs';
 
 export const PREFS = 'mrtictoctalk:app-prefs:v1';
@@ -81,7 +81,11 @@ export function restorePortfolio({ value_history, binders }, watches, storage = 
     storage.setItem(HISTORY, JSON.stringify(points));
   }
   if (binders !== undefined) {
-    const watchIds = new Set(watches.map(watch => watch.id));
+    // The caller holds the supporting data lock. Photo preparation may
+    // have allowed another tab to add a watch and assign it to a binder.
+    const live = openCollection(storage).load();
+    if (live.error) throw Error(live.error);
+    const watchIds = new Set([...watches, ...live.watches].map(watch => watch.id));
     const saved = normalizeBinders(readLocal(BINDERS, {}), watchIds);
     const incoming = normalizeBinders(binders, watchIds);
     const merged = normalizeBinders({

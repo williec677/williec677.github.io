@@ -1539,3 +1539,250 @@ test('R5 M1 JSON export refuses a mixed portfolio and photo snapshot', async t =
   assert.equal(c.files.length,0);
   assert.equal(c.storage.getItem(STATUS),null);
 });
+
+// Round 6. The shipped v2 format had photo copies but no ownership fields.
+for (const version of [1,2]) test('R6-1 upgrade recovers v' + version + ' journal originals', async t => {
+  const c = await fixture(t);
+  mockPhotos(t);
+  c.photos[c.id] = originalPhoto;
+  const {keys,started,photoIds,photoKey,photoStore} = await c.backup.captureVaultSnapshot(c.latestPhotos);
+  const journal = {format:'mrtictoctalk-vault-import-journal-v'+version,started,keys,
+    ...version === 1 ? {photos:{...c.photos}} : {photoIds,photoKey,photoStore}};
+  c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
+  c.photos[c.id] = incomingPhoto;
+  c.photos.extra = newerPhoto;
+  await c.db.clear(c.db.load().revision);
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+  assert.deepEqual(c.photos,{[c.id]:originalPhoto});
+  assert.deepEqual(c.db.load().watches,[c.watch]);
+  assert.equal(c.backup.importJournalState(),'none');
+});
+
+async function photoTabs(t) {
+  const c = await fixture(t);
+  const idb = installFakeIndexedDB();
+  const a = await load('app/collection-store.js');
+  const b = await import(pathToFileURL(path.join(root,'app/collection-store.js')).href+'?photoSibling');
+  class Sibling extends MemoryStorage { get length() { return this.m.size; } }
+  const other = new Sibling();
+  other.m = c.storage.m;
+  const proto = IDBObjectStore.prototype;
+  const native = Object.getOwnPropertyDescriptors(proto);
+  a.install(c.storage);
+  t.after(() => {
+    b._debug.reset(other); a._debug.reset(c.storage);
+    delete globalThis.indexedDB; delete globalThis.IDBObjectStore;
+  });
+  await a.enableEncryption(PASS);
+  Object.defineProperties(proto,native);
+  b.install(other);
+  await b.unlock(PASS);
+  const save = async () => {
+    await b.refreshEncrypted();
+    other.failOn = k => k === b.SEALED_KEY;
+    await assert.rejects(b.conditionalPhotoWrite('late',undefined,photo('late')), /Quota/);
+    other.failOn = null;
+    assert.ok(idb.records.get('late').sealed);
+  };
+  return {c,a,b,idb,save};
+}
+
+for (const kind of ['bundle','encrypted']) for (const late of [false,true]) {
+  test('R6-2 stale encrypted photos refuse ' + kind + ' receipt, late=' + late, async t => {
+    const {c,a,save} = await photoTabs(t);
+    if (late) c.onRead = async () => {
+      if (!c.db.load().backed_up_on) return;
+      c.onRead = null;
+      await save();
+    };
+    else await save();
+    const feedback = await c.run(kind);
+    assert.match(feedback,/another backup/);
+    assert.equal(c.storage.getItem('mrtictoctalk:app-receipts:v1'),null);
+    due(c);
+    await a.lock();
+    await a.unlock(PASS);
+    assert.equal(a._debug.photoCount(),1);
+  });
+}
+
+test('R6-3 Replace rollback restores notes alongside another valuation', async t => {
+  const c = await fixture(t);
+  const other = c.shared.openCollection(c.storage);
+  await other.update({...c.watch,notes:'Original',estimate:100},other.load().revision);
+  const source = (await c.backup.buildBundle(c)).collection;
+  Object.assign(source.watches[0],{notes:'Imported',estimate:200});
+  c.onRead = async () => {
+    const state = other.load();
+    if (state.watches[0].notes !== 'Imported') return;
+    c.onRead = null;
+    await other.update({...state.watches[0],estimate:300},state.revision);
+    throw Error('Interrupted Replace');
+  };
+  await importRecords(c,source,'replace',kept);
+  const [watch] = c.db.load().watches;
+  assert.equal(watch.notes,'Original');
+  assert.equal(watch.estimate,300);
+});
+
+const historyKey = 'mrtictoctalk:app-value-history:v1';
+const bindersKey = 'mrtictoctalk:app-binders:v1';
+const binder = {id:'mine',name:'Saved',created:'2025-01-01'};
+test('R6-4 rollback removes imported archive and portfolio entries but keeps sibling edits', async t => {
+  const c = await fixture(t);
+  const bundle = await c.backup.buildBundle(c);
+  bundle.prefs.archived = {[c.id]:sold};
+  const point = {date:'2024-01-01',count:1,total_cents:100};
+  const later = {...point,date:'2025-01-01'};
+  bundle.collection.value_history = [point];
+  bundle.collection.binders = {binders:[{...binder,id:'imported'}],assign:{[c.id]:'imported'}};
+  await assert.rejects(c.backup.stagedImport(c.latestPhotos,journal =>
+    c.backup.importBundle(bundle,{...c,journal}),async () => {
+    assert.deepEqual(getArchive(c)[c.id],sold);
+    const watch = await addWatch(c,{...item,model:'New'});
+    for (const [key,change] of [
+      [PREFS,p => p.layout = 'grid'],[historyKey,h => h.push(later)],
+      [bindersKey,b => { b.binders.push(binder); b.assign[watch.id] = binder.id; }]
+    ]) {
+      const value = JSON.parse(c.storage.getItem(key));
+      change(value);
+      c.storage.setItem(key,JSON.stringify(value));
+    }
+    return false;
+  }),kept);
+  const watches = c.db.load().watches;
+  assert.equal(watches.length,2);
+  assert.equal(getArchive(c)[c.id],undefined);
+  assert.equal(JSON.parse(c.storage.getItem(PREFS)).layout,'grid');
+  assert.deepEqual(JSON.parse(c.storage.getItem(historyKey)),[later]);
+  assert.deepEqual(JSON.parse(c.storage.getItem(bindersKey)),{binders:[binder],assign:{[watches[1].id]:binder.id}});
+});
+
+test('R6-5 retry disable removes only exact previous plaintext copies', async t => {
+  const {c,vault,idb} = await setupPhotos(t);
+  c.storage.setItem(historyKey,'[{"count":1}]');
+  await vault.enableEncryption(PASS);
+  idb.state.failWrites = 1;
+  await assert.rejects(vault.disableEncryption(PASS));
+  assert.ok(c.storage.m.has(historyKey));
+  c.storage.removeItem(historyKey);
+  await vault.flush();
+  idb.state.failWrites = 1;
+  await assert.rejects(vault.disableEncryption(PASS));
+  await vault.lock();
+  await vault.unlock(PASS);
+  await vault.disableEncryption(PASS);
+  assert.equal(c.storage.getItem(historyKey),null);
+});
+
+test('R6-6 restart during verification undoes an inherited same value date', async t => {
+  const c = await fixture(t);
+  let crashed;
+  c.onRead = async () => {
+    if (!c.db.load().backed_up_on) return;
+    c.onRead = null;
+    const other = c.shared.openCollection(c.storage);
+    await other.update(c.watch,other.load().revision);
+    crashed = new Map(c.storage.m);
+    throw Error('Interrupted');
+  };
+  await c.run('bundle');
+  assert.ok(crashed);
+  c.storage.m = crashed;
+  await c.backup.cleanupOrphanPhotoCopies();
+  assert.equal(c.db.load().backed_up_on,'');
+  assert.ok(c.shared.needsBackup(c.db.load()));
+});
+
+test('R6-7 failed import state update never strands a journal without photos', async t => {
+  const c = await fixture(t);
+  c.photos[c.id] = originalPhoto;
+  const key = c.backup.IMPORT_JOURNAL_KEY;
+  c.storage.failOn = k => k === 'mrtictoctalk:app-import-state:v1' && !!c.storage.getItem(key);
+  await assert.rejects(c.backup.stagedImport(c.latestPhotos,async () => assert.fail()),/recovery copy/);
+  c.storage.failOn = null;
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+  assert.equal(c.backup.importJournalState(),'none');
+  assert.equal(c.photos[c.id],originalPhoto);
+});
+
+for (const lock of [false,true]) test('R6-7 encrypted cleanup quota failure restores Replace, lock=' + lock, async t => {
+  const c = await fixture(t);
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches = [{...c.watch,id:'replacement'}];
+  const {a} = await encryptedTabs(t,c);
+  let failed = false;
+  c.storage.failOn = key => {
+    if (key === a.SEALED_KEY && !c.storage.getItem(c.backup.IMPORT_JOURNAL_KEY) &&
+        c.db.load().watches[0].id === 'replacement') return failed = true;
+    return false;
+  };
+  await importRecords(c,source,'replace',/Quota|recovery copy/);
+  assert.ok(failed);
+  c.storage.failOn = null;
+  if (lock) await a.lock();
+  a._debug.reset(c.storage);
+  a.install(c.storage);
+  await a.unlock(PASS);
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+  assert.deepEqual(c.db.load().watches,[c.watch]);
+  assert.equal(c.backup.importJournalState(),'none');
+  assert.equal(c.get('backup-feedback').textContent.includes('restored unchanged'),true);
+});
+
+for (const format of ['bundle','records']) test('R6-8 ' + format + ' keeps a binder assigned during photo work', async t => {
+  const c = await fixture(t);
+  mockPhotos(t);
+  const bundle = await c.backup.buildBundle(c);
+  bundle.collection.watches.push({...c.watch,id:'incoming'});
+  bundle.collection.vault_photos = {version:1,photos:{incoming:incomingPhoto}};
+  const other = c.shared.openCollection(c.storage);
+  let added;
+  c.onRead = async () => {
+    if (added || !other.load().watches.some(w => w.id === 'incoming')) return;
+    const saved = await other.add({...item,model:'Concurrent'},other.load().revision);
+    added = saved.watches.at(-1).id;
+    c.storage.setItem(bindersKey,JSON.stringify({binders:[binder],assign:{[added]:binder.id}}));
+  };
+  if (format === 'records') await importRecords(c,bundle.collection,'merge');
+  else await c.backup.stagedImport(c.latestPhotos,journal => c.backup.importBundle(bundle,{...c,journal}));
+  assert.ok(added);
+  assert.equal(JSON.parse(c.storage.getItem(bindersKey)).assign[added],binder.id);
+});
+
+for (const late of [false,true]) test('R6-9 JSON waits for import, late=' + late, async t => {
+  const c = await fixture(t);
+  const start = () => c.storage.setItem('mrtictoctalk:app-import-state:v1',JSON.stringify({active:'other',preparing:true,generation:1}));
+  if (late) c.mutate = start; else start();
+  await c.run('json');
+  assert.match(c.get('backup-feedback').textContent,/Wait for the import/);
+  assert.equal(c.files.length,0);
+  assert.equal(c.storage.getItem(STATUS),null);
+});
+
+for (const kind of ['json','emergency']) test('R6-9 ' + kind + ' applies restore limit with guidance', async t => {
+  const c = await fixture(t);
+  for (let i=0;i<501;i++) c.photos['p'+i] = originalPhoto;
+  const message = /Remove photos from some watches until 500 or fewer remain/;
+  if (kind === 'json') {
+    await c.run('json');
+    assert.match(c.get('backup-feedback').textContent,message);
+    assert.equal(c.files.length,0);
+    assert.equal(c.storage.getItem(STATUS),null);
+  } else await assert.rejects(c.backup.buildBundle(c),message);
+});
+
+test('R6-10 failed clear retry refuses to erase another tab’s photo', async t => {
+  const {a,b,c,idb} = await photoTabs(t);
+  idb.state.failWrites = 5;
+  indexedDB.open().result.transaction('photos','readwrite').objectStore().clear();
+  await assert.rejects(b.flush());
+  idb.state.failWrites = 0;
+  c.storage.failOn = key => key === a.SEALED_KEY;
+  await assert.rejects(a.conditionalPhotoWrite('late',undefined,photo('late')),/Quota/);
+  c.storage.failOn = null;
+  const saved = idb.records.get('late');
+  assert.ok(saved.sealed);
+  await assert.rejects(b.flush(),/changed in another tab/);
+  assert.deepEqual(idb.records.get('late'),saved);
+});
