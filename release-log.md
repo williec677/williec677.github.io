@@ -2176,3 +2176,14 @@ Window checked: ~2026-12-26 8:15 AM ET through ~2026-12-26 12:15 PM ET. Publishe
 | 2026-12-26 | Hodinkee Year In Review #10 (Philippe Dufour workshop visit, 1:00 PM ET); WatchAdvice Breguet Classique 7155 Chinese New Year 2027 Year of the Goat feature (3:01 PM ET, already covered Dec 9; headline cites 28 timepieces, piece count not yet confirmed on breguet.com, follow up stays open); WatchAdvice hands on TAG Heuer Aquaracer Professional 500 Date (existing model review); X trending collector chatter and Tissot PRX holiday campaign in Thailand; no new brand launches, official price lists, or Rolex data breach updates. | RSS, web fetch, web search, X | Skipped: year end recap, already covered model, hands on review of existing model, social chatter with no new confirmed news |
 
 Window checked: ~2026-12-26 12:15 PM ET through ~2026-12-26 6:25 PM ET. Published: none.
+
+## Check run 2026-12-27 ~8:20 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-27 | CHECK RUN: ~8:20 AM ET. Window ~2026-12-26 6:25 PM ET through ~2026-12-27 8:20 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice RSS; WatchPro (403); web search; X (searchNews). | RSS, web search, X | 1 post published |
+| 2026-12-27 | Rolex 2027 Germany price list leak (LEAD, follow up to Dec 24 US rumor): independent dealer Watchvice 43 page list, 1,503 variants, effective Jan 1 2027 (unconfirmed by Rolex); Daytona 126500LN €16,200 to €18,300 (+13.0%), Datejust 36 126200 +14.9% (max), Batman 126710BLNR +12.1%, Sub 124060 +10.8%, Sub Date +9.1%, Sea Dweller 126600 +3.6%; Day Date, 1908 and yellow gold pieces unchanged. 2026 column matched rolex.com DE for 25 watches per Uhren Nerd via WatchRanker; Daytona €16,200 spot checked on rolex.com/de-de. USD conversions at ECB 1.0695 (Dec 24). | Watchvice PDF, Uhren Nerd (Dec 23), Uhrenkosmos (Dec 25), WatchRanker (Dec 27), rolex.com DE | Covered: rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news |
+| 2026-12-27 | aBlogtoWatch Top Brands Of 2026; Fratello Sunday Morning Showdown look back & IWC/Leica Dolomites photo feature; Monochrome Best Dive Watches of 2026; WatchRanker recaps (Rado Captain Cook Discover covered Dec 4, Swiss exports Nov covered Dec 17, W&W 2027 dates, Longines Conquest Chrono Ski Edition); X holiday wrist shot chatter. | RSS, web search, X | Skipped: year end recaps, features, already covered, aggregator recaps of older news |
+| 2026-12-27 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists (confirm or refute WatchPro and Watchvice). | n/a | Open |
+
+Window checked: ~2026-12-26 6:25 PM ET through ~2026-12-27 8:20 AM ET. Published: rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news (8:30 AM ET).
