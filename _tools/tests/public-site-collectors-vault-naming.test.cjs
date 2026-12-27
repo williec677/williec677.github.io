@@ -14,11 +14,11 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 // an apostrophe that would still read correctly are NOT matched; only the missing one.
 const missingApostrophe = /Collector(?:\s|&nbsp;|&#32;|\u00a0)+Vault/i;
 
-// Directories owned by other workstreams (app, catalogue, Find a Watch, Strap Finder,
-// Market Intelligence) and build or tooling output are not scanned here.
+// The app and catalogue preview sources, plus build and tooling output, are not scanned here.
+// Market Intelligence, Strap Finder, Find a Watch and the watch directory pages are scanned.
 const skipDirs = new Set([
-  'app', 'watch-search', '_catalogue_preview', 'watches', 'strap-finder', 'market-intelligence',
-  '_site', '.git', 'node_modules', '.jekyll-cache', '.sass-cache', 'assets', '_tools',
+  'app', '_catalogue_preview',
+  '_site', '.git', 'node_modules', '.jekyll-cache', '.sass-cache', '_tools',
 ]);
 const pageExt = /\.(html|md|markdown)$/;
 
@@ -63,6 +63,8 @@ test('no public site page, layout, include, title or meta description says "Coll
     fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f)));
   assert.ok(files.includes('index.html') && files.includes('privacy.md'));
   assert.ok(files.includes('collector-vault/index.html') && files.includes('tools/index.html'));
+  assert.ok(files.includes('market-intelligence/index.html'), 'Market Intelligence is scanned');
+  assert.ok(files.some(f => f.startsWith('strap-finder/')) && files.some(f => f.startsWith('watches/')), 'Strap Finder and watch directory pages are scanned');
   const bad = files.filter(f => missingApostrophe.test(read(f)));
   assert.deepEqual(bad, [], 'pages still using "Collector Vault": ' + bad.join(', '));
 });
@@ -124,4 +126,10 @@ test('new public disclosures do not include the owner last name', () => {
   for (const f of ['privacy.md', 'collector-vault/index.html', 'index.html', '_includes/site-chrome.html']) {
     assert.ok(!read(f).includes(lastName), f);
   }
+});
+
+test('Market Intelligence ownership resources link says "Open Collector\'s Vault"', () => {
+  const market = read('market-intelligence/index.html');
+  assert.doesNotMatch(market, missingApostrophe);
+  assert.match(market, /href="\{\{ '\/collector-vault\/' \| relative_url \}\}" data-collector-link="collector_vault" data-placement="ownership">Open Collector's Vault<\/a>/);
 });

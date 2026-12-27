@@ -291,7 +291,7 @@ def check_market(browser, build):
     resources.get_by_role('link', name='Find a Watch').click()
     expect(page).to_have_url(ORIGIN + '/watch-search/')
     page.go_back()
-    resources.get_by_role('link', name='Open Collector Vault').click()
+    resources.get_by_role('link', name="Open Collector's Vault").click()
     expect(page).to_have_url(VAULT)
     print('PASS market search, charts, attribution, failed images, and resource links', flush=True)
     context.close()
