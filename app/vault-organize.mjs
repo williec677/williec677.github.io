@@ -51,6 +51,71 @@ export function splitArchive(watches, archive) {
 
 export const reasonLabel = reason => ({ sold: 'Sold', traded: 'Traded', gifted: 'Gifted', other: 'Archived' })[reason] ?? 'Archived';
 
+// Merges existing and incoming archive maps individually by watch identity so neither map can wipe the other.
+// Conflict resolution (merge mode, same watch ID with differing reason or archived_on):
+// the newer archived_on date wins; if dates are equal or both missing, the incoming record wins.
+// Every conflict is recorded in archiveConflicts so nothing is silently lost.
+export function mergeArchiveMaps(existingArchive, incomingArchive, { mode = 'merge' } = {}) {
+  const cur = readArchive({ archived: existingArchive });
+  const inc = readArchive({ archived: incomingArchive });
+  if (mode === 'replace' || mode === 'empty') {
+    const merged = { ...inc };
+    const total = Object.keys(merged).length;
+    return { merged, archivedImported: total, archivedPreserved: 0, archivedTotal: total, archiveConflicts: [] };
+  }
+  const merged = {};
+  const archiveConflicts = [];
+  let archivedImported = 0;
+  let archivedPreserved = 0;
+  const ids = new Set([...Object.keys(cur), ...Object.keys(inc)]);
+  for (const id of ids) {
+    const a = cur[id];
+    const b = inc[id];
+    if (a && !b) {
+      merged[id] = { ...a };
+      archivedPreserved++;
+      continue;
+    }
+    if (!a && b) {
+      merged[id] = { ...b };
+      archivedImported++;
+      continue;
+    }
+    if (a.reason === b.reason && a.archived_on === b.archived_on) {
+      merged[id] = { ...a };
+      archivedPreserved++;
+      continue;
+    }
+    // Conflict: pick newer archived_on (YYYY-MM-DD lexicographical == chronological); ties/missing favour incoming.
+    const existingNewer = Boolean(a.archived_on) && (!b.archived_on || a.archived_on > b.archived_on);
+    const resolution = existingNewer ? 'existing' : 'incoming';
+    const resolved = existingNewer ? { ...a } : { ...b };
+    merged[id] = resolved;
+    if (resolution === 'incoming') archivedImported++;
+    else archivedPreserved++;
+    archiveConflicts.push({ id, existing: { ...a }, incoming: { ...b }, resolved, resolution });
+  }
+  return {
+    merged,
+    archivedImported,
+    archivedPreserved,
+    archivedTotal: Object.keys(merged).length,
+    archiveConflicts
+  };
+}
+
+// Merges app preferences without letting a shallow spread wipe individual archive entries.
+export function mergePreferences(existingPrefs, incomingPrefs, { mode = 'merge' } = {}) {
+  const cur = plain(existingPrefs) ? existingPrefs : {};
+  const inc = plain(incomingPrefs) ? incomingPrefs : {};
+  const archive = mergeArchiveMaps(cur.archived, inc.archived, { mode });
+  const base = mode === 'replace' || mode === 'empty' ? { ...inc } : { ...inc, ...cur };
+  const hasArchived = Object.keys(archive.merged).length > 0 || plain(cur.archived) || plain(inc.archived);
+  if (hasArchived) base.archived = archive.merged;
+  else delete base.archived;
+  return { prefs: base, archive };
+}
+
 // Builds the collection record for a Wishlist watch, keeping its identity details and catalogue link.
 export function collectionItemFromWishlist(wish) {
   if (!wish || typeof wish.model !== 'string' || !wish.model.trim()) throw Error('This Wishlist watch could not be read.');

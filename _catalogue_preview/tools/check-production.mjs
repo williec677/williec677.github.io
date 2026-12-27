@@ -72,7 +72,7 @@ const browseUiPaths = new Set([
   'assets/js/watch-directory.js', 'assets/css/watch-directory.css', 'watch-search/find.js',
   'watch-search/index.html', 'watch-search/search-box.js', 'watch-search/search-box.css'
 ]);
-const directoryToolPaths = new Set(['_tools/build-browse-pages.mjs', '_tools/tests/browse-pages.test.cjs', '_tools/tests/search-lookup.test.cjs', '_tools/tests/photos.test.cjs']);
+const directoryToolPaths = new Set(['_includes/watch-source.html', '_tools/build-browse-pages.mjs', '_tools/tests/browse-pages.test.cjs', '_tools/tests/search-lookup.test.cjs', '_tools/tests/photos.test.cjs']);
 const isDirectoryPage = path => /^watches\/(?:(?:[\p{L}\p{N}-]+\/){0,3}|[\p{L}\p{N}-]+\/[\p{L}\p{N}-]+\/page\/\d+\/)index\.html$/u.test(path);
 const isBrowseUi = path => browseUiPaths.has(path) || isDirectoryPage(path);
 const takedownSource = '_data/photo_takedown.json';

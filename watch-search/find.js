@@ -1,4 +1,4 @@
-import { brandPath, createLookup, display, families, indexMarket, materialOf, stylesOf, titleOf, watchCount, words } from './lookup.js';
+import { brandPath, catalogueAttribution, createLookup, display, families, indexMarket, materialOf, stylesOf, titleOf, watchCount, words } from './lookup.js';
 import { loadIndex } from './catalogue.js';
 import { button, link, make, watchCard } from './collection-actions.js';
 import { watchPhoto } from './photos.js';
@@ -206,8 +206,7 @@ function start() {
 
   loadIndex().then(index => {
     const rows = [...index.brands].sort((a, b) => b.count - a.count);
-    byId('catalogue-coverage').textContent = 'This catalogue lists ' + index.count.toLocaleString('en-US') +
-      ' watch versions from ' + index.brands.length + ' brands, checked against each maker website.';
+    byId('catalogue-coverage').textContent = catalogueAttribution(index.count, index.brands.length);
     brands = rows.map(row => row.name);
     const brandGrid = byId('brands');
     if (!brandGrid.children.length) brandGrid.append(...rows.map(({ name, count }) => link(name + ', ' + watchCount(count),

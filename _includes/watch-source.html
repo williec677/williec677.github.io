@@ -1,1 +1,20 @@
-<p>Checked <time>{{ watch[2] }}</time></p><a href="{{ watch[3] | escape }}">See it on the {{ page.watch_maker | escape }} website</a>
+{%- assign src_url = watch[3] | default: '' -%}
+{%- assign src_down = src_url | downcase -%}
+{%- assign source_class = 'Manufacturer' -%}
+{%- assign source_link = 'See it on the ' | append: page.watch_maker | append: ' website' -%}
+{%- if src_url == '' -%}
+  {%- assign source_class = 'Unverified information' -%}
+  {%- assign source_link = 'View source' -%}
+{%- elsif src_down contains 'watches-of-switzerland.co.uk' or src_down contains 'watchesofswitzerland.com' or src_down contains 'tourneau.com' or src_down contains 'bucherer.com' or src_down contains 'mayors.com' or src_down contains 'goldsmiths.co.uk' or src_down contains 'mappinandwebb.com' -%}
+  {%- if src_down contains 'certified-pre' or src_down contains 'pre-owned' or src_down contains 'pre+owned' or src_down contains '/cpo' -%}
+    {%- assign source_class = 'Certified Pre-Owned listing' -%}
+    {%- assign source_link = 'View Certified Pre-Owned listing' -%}
+  {%- else -%}
+    {%- assign source_class = 'Authorized retailer' -%}
+    {%- assign source_link = 'View authorized retailer listing' -%}
+  {%- endif -%}
+{%- elsif src_down contains '/press-archive' or src_down contains '/historical-archive' or src_down contains '/heritage-archive' or src_down contains '/museum' or src_down contains '/archive/' -%}
+  {%- assign source_class = 'Historical documentation' -%}
+  {%- assign source_link = 'View historical documentation' -%}
+{%- endif -%}
+<p>Checked <time>{{ watch[2] }}</time> · Source: <span class="source-classification">{{ source_class }}</span></p>{% if src_url != '' %}<a href="{{ src_url | escape }}">{{ source_link | escape }}</a>{% endif %}

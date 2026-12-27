@@ -1908,8 +1908,11 @@ function renderMatch(match, text) {
   }
   results = first.concat(rest);
   shown = 0;
-  message(byId('search-status'), results.length ? results.length + (results.length === 1 ? ' match' : ' matches')
-    : 'No matches. Try another search or add your watch manually.');
+  const statusText = match.nickname?.statusText && (!filters?.active || !results.length)
+    ? match.nickname.statusText
+    : results.length ? results.length + (results.length === 1 ? ' match' : ' matches')
+    : 'No matches. Try another search or add your watch manually.';
+  message(byId('search-status'), statusText);
 }
 
 function search({ immediate = false } = {}) {

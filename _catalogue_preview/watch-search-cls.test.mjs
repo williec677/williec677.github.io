@@ -32,8 +32,8 @@ test('prerendered brand tiles link to the brand directory pages from directoryPa
 });
 
 test('prerendered brand counts and coverage line match watch-search/data/index.json', () => {
-  const coverage = 'This catalogue lists ' + index.count.toLocaleString('en-US') +
-    ' watch versions from ' + index.brands.length + ' brands, checked against each maker website.';
+  const coverage = 'Our catalogue currently includes ' + index.count.toLocaleString('en-US') +
+    ' watch versions across ' + index.brands.length + ' brands. Specifications are checked against manufacturer information, authorized retailer listings and documented historical sources where available.';
   assert.match(html, new RegExp('<p id="catalogue-coverage" class="hint">' + coverage.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</p>'));
   const tiles = grid('brands');
   const rows = [...index.brands].sort((a, b) => b.count - a.count);
