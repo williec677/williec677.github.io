@@ -172,22 +172,29 @@ export function createLookup(records, aliases = []) {
     }
   }
   const brands = [...brandCounts].map(([maker, count]) => ({ maker, count })).sort((a, b) => b.count - a.count);
-  function matchesBezel(alias, record) {
-    if (!alias.bezelExclude?.length) return true;
-    const bezel = normalize(record.bezel);
-    if (!bezel) return true;
-    if (bezel.includes('black') && bezel.includes('red') && !bezel.includes('blue')) return true;
-    return !alias.bezelExclude.some(term => bezel.includes(normalize(term)));
+  function cokeStatus(record) {
+    if (record.reference === '16760') return 'confirmed';
+    if (record.reference !== '16710') return 'excluded';
+    const detail = normalize([record.bezel, record.model].join(' '));
+    if (/\b(blue|pepsi)\b/.test(detail)) return 'excluded';
+    if (/\bcoke\b/.test(detail) || (/\bred\b/.test(detail) && /\bblack\b/.test(detail))) return 'confirmed';
+    return /\b(black|red|green|brown|grey|gray|white|orange|yellow|purple|pink|silver|gold)\b/.test(detail)
+      ? 'excluded' : 'related';
   }
 
   const nicknames = aliases.map(alias => {
     addCorrection(alias.nickname);
-    const watches = records.filter(record => record.maker === alias.maker && record.collection === alias.family &&
+    const related = [];
+    const candidates = records.filter(record => record.maker === alias.maker && record.collection === alias.family &&
       alias.references.includes(record.reference) &&
       (!alias.dialPrefix || normalize(record.dial).startsWith(normalize(alias.dialPrefix))) &&
-      (!alias.braceletPrefix || normalize(record.bracelet).startsWith(normalize(alias.braceletPrefix))) &&
-      matchesBezel(alias, record));
-    return { ...alias, watches, available: watches.length > 0 };
+      (!alias.braceletPrefix || normalize(record.bracelet).startsWith(normalize(alias.braceletPrefix))));
+    const watches = alias.nickname !== 'Coke' ? candidates : candidates.filter(record => {
+      const status = cokeStatus(record);
+      if (status === 'related') related.push(record);
+      return status === 'confirmed';
+    });
+    return { ...alias, watches, related, available: watches.length > 0 };
   });
 
   function correct(word) {
@@ -258,6 +265,7 @@ export function createLookup(records, aliases = []) {
     const nickname = aliasFor(originalTerms);
     if (nickname && !originalTerms.some(word => digit.test(word))) {
       result.nickname = nickname;
+      result.related = nickname.related;
       result.watches = nickname.available ? nickname.watches : [];
       return result;
     }
@@ -289,6 +297,7 @@ export function createLookup(records, aliases = []) {
     const correctedAlias = aliasFor(queryTerms);
     if (correctedAlias && !queryTerms.some(word => digit.test(word))) {
       result.nickname = correctedAlias;
+      result.related = correctedAlias.related;
       result.watches = correctedAlias.available ? correctedAlias.watches : [];
     } else {
       const hits = found.length ? found : wordResults(engine, queryTerms);
@@ -380,6 +389,13 @@ export function catalogueAttribution(count, brandCount) {
 }
 
 export function nicknameMessage(alias) {
+  if (alias.nickname === 'Coke' && (alias.available || alias.related?.length)) {
+    const summary = 'Coke applies to Rolex GMT-Master II 16760 and documented black-and-red 16710 configurations. ' +
+      watchCount(alias.watches.length) + ' listed in the catalogue.';
+    return summary + (alias.related?.length
+      ? ' Rolex GMT-Master II 16710: related reference. The Coke nickname applies only to the black-and-red bezel, which is not documented for this listing. Confirm the bezel before treating it as a Coke.'
+      : '');
+  }
   const refs = Array.isArray(alias.references) ? alias.references : [];
   const subject = refs.length
     ? 'is the fan name for ' + [alias.maker, alias.family, refs.join(' and ')].join(' ')
