@@ -372,7 +372,7 @@ def main_flow(browser, origin, width, height, output):
     page.evaluate("delete navigator.share")
     page.locator('#share-card summary').click()
     tab(page, 'More')
-    backup = save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+    backup = save_download(page, page.get_by_role('button', name='Export Collection Records Only'))
     csv = save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
     wanted = save_download(page, page.get_by_role('button', name='Export Wishlist (JSON)'))
     data = json.loads(backup)
@@ -1041,7 +1041,7 @@ def milestones_and_compare(chromium, origin, width, height):
 
         # Backup export unlocks Vault Backed Up; lazy Backup, Discovery and Wishlist modules still work.
         tab(page, 'More')
-        save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+        save_download(page, page.get_by_role('button', name='Export Collection Records Only'))
         assert '/app/backup.js' in loaded
         tab(page, 'Home')
         expect(badge('backed-up')).to_have_attribute('data-unlocked', 'true')

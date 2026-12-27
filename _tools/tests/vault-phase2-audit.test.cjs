@@ -348,7 +348,7 @@ test('a failed encrypted save right after writing the import journal stops the i
 
 test('Vault status shows encryption, backup date and storage use, and onboarding explains local storage and encryption', async () => {
   const {backupStatusText, storageText} = await load('app/vault-organize.mjs');
-  assert.match(backupStatusText('2026-12-20', 3), /Last complete backup: 2026-12-20/);
+  assert.match(backupStatusText('2026-12-20', 3), /Last complete Vault backup: 2026-12-20/);
   assert.match(backupStatusText('', 3), /No complete backup recorded yet/);
   assert.match(storageText({usage: 2.5 * 1024 * 1024, quota: 100 * 1024 * 1024}), /2\.5 MB of about 100 MB/);
   assert.match(storageText(null), /not available/);
@@ -374,7 +374,7 @@ test('Phase 1 sharing and export privacy defaults are unchanged', () => {
   assert.match(html, /Export Encrypted Full Vault Backup|encrypted Full Vault backup/);
 });
 
-test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v52 and precaches the Phase 2 module', () => {
+test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v53 and precaches the Phase 2 module', () => {
   const layout = read('_layouts/vault-app.html');
   assert.ok(layout.includes('<script type="module">' + read('app/boot-app.js') + '<\/script>'));
   assert.ok(layout.includes('<style>' + read('app/app.css') + '</style>'));
@@ -386,7 +386,7 @@ test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v52 an
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.equal(hash(boot), 'aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 52;/);
+  assert.match(read('app/sw.js'), /const VERSION = 53;/);
   assert.match(read('app/sw.js'), /'\/app\/vault-organize\.mjs'/);
 });
 

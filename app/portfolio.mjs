@@ -64,10 +64,10 @@ export function normalizeBinders(value, watchIds) {
   return { binders, assign };
 }
 
-export function backupPortfolio(watches) {
+export function backupPortfolio(watches, read = readLocal) {
   return {
-    value_history: normalizeHistory(readLocal(HISTORY, [])),
-    binders: normalizeBinders(readLocal(BINDERS, {}), new Set(watches.map(watch => watch.id)))
+    value_history: normalizeHistory(read(HISTORY, [])),
+    binders: normalizeBinders(read(BINDERS, {}), new Set(watches.map(watch => watch.id)))
   };
 }
 

@@ -76,12 +76,9 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       content = withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll());
     } else content = vaultCSV(current);
     download(content, 'MrTicTocTalk-Vault.' + format, json ? 'application/json' : 'text/csv;charset=utf-8');
-    // A spreadsheet is not a complete backup, so it never resets the backup reminder.
-    if (!json || !resetsBackupReminder('json')) return 'Backup generated: your export is ready to download. It is not encrypted.';
-    try { await db.markBackedUp(current.revision); }
-    catch { return 'Backup generated: your export is ready to download. The backup reminder could not be updated.'; }
-    finally { reload(); }
-    return 'Backup generated: your export is ready to download.';
+    recordExport(format);
+    return json ? 'Collection records exported. This file is not encrypted.' :
+      'Backup generated: your export is ready to download. It is not encrypted.';
   }
 
   async function restoreRecords(incoming, action, current) {
@@ -169,6 +166,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   byId('export-csv').addEventListener('click', () => operation(() => exportCollection('csv')));
   byId('export-wishlist').addEventListener('click', () => operation(() => {
     download(wishlistBackup(wishlist.load()), 'MrTicTocTalk-Wishlist.json', 'application/json');
+    recordExport('wishlist');
     return 'Backup generated: your Wishlist export is ready to download. It is not encrypted, and it does not reset the collection backup reminder.';
   }));
 
@@ -208,7 +206,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
 // ---------- Full Vault bundle (one file for moving to vault.mrtictoctalk.com) ----------
 const FORMAT_VERSION = 2;
-const APP_VERSION = 'vault-sw-52';
+const APP_VERSION = 'vault-sw-53';
 export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
@@ -226,7 +224,7 @@ const SNAPSHOT_KEYS = [
 const LEGACY_VAULT_PREFIX = 'mrtictoctalk:/collector-vault/:v1:';
 
 // Only a complete backup resets the backup reminder. A Wishlist file or a spreadsheet never does.
-export const COMPLETE_BACKUP_KINDS = Object.freeze(['json', 'bundle', 'encrypted']);
+export const COMPLETE_BACKUP_KINDS = Object.freeze(['bundle', 'encrypted']);
 export const resetsBackupReminder = kind => COMPLETE_BACKUP_KINDS.includes(kind);
 
 export const UNENCRYPTED_EXPORT_WARNING =
@@ -234,12 +232,53 @@ export const UNENCRYPTED_EXPORT_WARNING =
   'purchase information, photos and collection values. Once downloaded, it sits outside this app, so the app cannot ' +
   'encrypt it or delete it for you. Keep it private. For a backup only you can open, use Export Encrypted Full Vault Backup.';
 
-async function markCompleteBackup(db, reload) {
+const EXPORT_STATUS = 'mrtictoctalk:app-export-status:v1';
+const partialLabels = { json: 'collection records', wishlist: 'Wishlist', csv: 'spreadsheet' };
+
+function recordExport(kind) {
+  try {
+    localStorage.setItem(EXPORT_STATUS, JSON.stringify({ ...readLocal(EXPORT_STATUS, {}), [kind]: today() }));
+  } catch { throw Error('File generated. The export date could not be saved.'); }
+}
+
+const changedMessage = 'Your backup was generated successfully. Your collection changed while the backup was being created. Generate another backup to include the latest changes.';
+
+// The collection revision is the entire serialized payload. Compare its data separately
+// so a receipt written by another export can advance the revision without invalidating it.
+function captureLocal(db) {
   const current = db.load();
-  if (current.error) return false;
-  try { await db.markBackedUp(current.revision); return true; }
+  if (current.error) throw Error(current.error);
+  const { watches, conflicts, held } = current;
+  const values = new Map();
+  for (const key of snapshotKeys().sort()) {
+    if (key === 'mrtictoctalk:collection:v1' || key === 'mrtictoctalk:collection:v1:legacy-backup') continue;
+    values.set(key, localStorage.getItem(key));
+  }
+  return {
+    current, getItem: key => values.get(key),
+    read: (key, fallback) => jsonOr(values.get(key), fallback) ?? fallback,
+    fingerprint: JSON.stringify([watches, conflicts, held, [...values]])
+  };
+}
+
+async function matchingRevision(db, latestPhotos, start) {
+  try {
+    const photos = await (await latestPhotos()).exportAll();
+    const live = captureLocal(db);
+    const ids = Object.keys(photos);
+    if (live.fingerprint !== start.fingerprint || ids.length !== Object.keys(start.photos).length ||
+        ids.some(id => photos[id] !== start.photos[id])) return null;
+    return live.current.revision === start.current.revision ? start.current.revision : live.current.revision;
+  } catch { return null; }
+}
+
+async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = true) {
+  const revision = await matchingRevision(db, latestPhotos, start);
+  if (!unchanged || revision === null || vaultStatus().locked) return false;
+  try { await db.markBackedUp(revision); }
   catch { return false; }
-  finally { reload?.(); }
+  reload?.();
+  return true;
 }
 
 function snapshotKeys() {
@@ -718,23 +757,30 @@ export function verifyRecords({ bundle, before, after, mode }) {
 
 const jsonOr = (raw, fallback) => { try { return raw == null ? fallback : JSON.parse(raw); } catch { return fallback; } };
 
-export async function buildBundle({ db, latestPhotos }) {
-  const current = db.load();
-  if (current.error) throw Error(current.error);
+async function captureBundle(db, latestPhotos) {
+  const snapshot = captureLocal(db);
+  snapshot.portfolio = backupPortfolio(snapshot.current.watches, snapshot.read);
+  snapshot.photos = await (await latestPhotos()).exportAll();
+  return snapshot;
+}
+
+export async function buildBundle({ db, latestPhotos, snapshot }) {
+  const source = snapshot ?? await captureBundle(db, latestPhotos);
+  const { current } = source;
   const { withPhotos } = await import('../assets/js/vault-photos.js');
   const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
   const records = backupText(current, today());
-  const data = JSON.stringify({ ...JSON.parse(records), ...backupPortfolio(current.watches) });
-  const collection = JSON.parse(withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll()));
-  const wishlist = jsonOr(localStorage.getItem(WISHLIST_KEY), []);
+  const data = JSON.stringify({ ...JSON.parse(records), ...source.portfolio });
+  const collection = JSON.parse(withPhotos(withExtras(data, openExtras(source).load()), source.photos));
+  const wishlist = source.read(WISHLIST_KEY, []);
   const bundle = {
     format: BUNDLE_FORMAT, version: 1, backup_format_version: FORMAT_VERSION, app_version: APP_VERSION,
     exported_on: new Date().toISOString(),
     collection,
     wishlist: Array.isArray(wishlist) ? wishlist : [],
-    prefs: readLocal(PREFS, {}),
-    recovery_copy: localStorage.getItem(RECOVERY_KEY),
-    dismissed_ownership: localStorage.getItem(DISMISSED_KEY)
+    prefs: source.read(PREFS, {}),
+    recovery_copy: source.getItem(RECOVERY_KEY),
+    dismissed_ownership: source.getItem(DISMISSED_KEY)
   };
   bundle.counts = countBundle(bundle);
   return bundle;
@@ -1153,6 +1199,11 @@ export function askPassphrase(message, confirmIt = false) {
 function refreshBackupStatus(db, host = byId('bundle-backup-status')) {
   if (!host) return;
   const current = db?.load();
+  const dates = readLocal(EXPORT_STATUS, {});
+  for (const [kind, label] of Object.entries(partialLabels)) {
+    const line = byId('export-status-' + kind);
+    if (line) line.textContent = 'Last ' + label + ' export: ' + (dates[kind] || 'not recorded yet') + '.';
+  }
   host.textContent = backupStatusText(current?.backed_up_on, current?.watches?.length);
 }
 
@@ -1180,14 +1231,20 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
   const actions = make('div', undefined, 'actions'); actions.append(exportEncrypted, exportBundle);
   const status = make('p');
   status.id = 'bundle-backup-status';
-  refreshBackupStatus(db, status);
-  section.append(status, make('p', 'Backup format version ' + FORMAT_VERSION + ' · App version ' + APP_VERSION));
+  section.append(status);
+  for (const kind of Object.keys(partialLabels)) {
+    const line = make('p');
+    line.id = 'export-status-' + kind;
+    section.append(line);
+  }
+  section.append(make('p', 'Backup format version ' + FORMAT_VERSION + ' · App version ' + APP_VERSION));
   section.append(actions, bundleWarning, fileLabel, file, importButton, feedback, report);
   exportBundle.setAttribute('aria-describedby', 'unencrypted-bundle-warning');
   if (topSlot) topSlot.replaceWith(section);
   else if (unencryptedWarning) unencryptedWarning.before(section);
   else anchor.after(section);
 
+  refreshBackupStatus(db, status);
   const guard = async task => {
     if (vaultStatus().locked) { feedback.textContent = 'Unlock your Vault first.'; return; }
     [exportBundle, exportEncrypted, importButton].forEach(b => { b.disabled = true; });
@@ -1197,18 +1254,22 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
   };
 
   exportBundle.addEventListener('click', () => guard(async () => {
-    const bundle = await buildBundle({ db, latestPhotos });
+    const snapshot = await captureBundle(db, latestPhotos);
+    const bundle = await buildBundle({ snapshot });
     download(JSON.stringify(bundle, null, 2) + '\n', 'MrTicTocTalk-Full-Vault-Bundle.json', 'application/json');
-    if (resetsBackupReminder('bundle')) await markCompleteBackup(db, reload);
+    if (resetsBackupReminder('bundle') && !await markCompleteBackup(db, reload, latestPhotos, snapshot)) return changedMessage;
     return 'Backup generated: your unencrypted Full Vault bundle is ready to download. Keep it private.';
   }));
 
   exportEncrypted.addEventListener('click', () => guard(async () => {
     const passphrase = await askPassphrase('Choose a passphrase for this encrypted backup (at least 8 characters). If you lose it, the backup cannot be opened.', true);
     if (passphrase === null) return 'Encrypted export cancelled.';
-    const bundle = await buildBundle({ db, latestPhotos });
-    download(await encryptBackup(JSON.stringify(bundle), passphrase), 'MrTicTocTalk-Full-Vault-Encrypted.cvault', 'application/json');
-    if (resetsBackupReminder('encrypted')) await markCompleteBackup(db, reload);
+    const snapshot = await captureBundle(db, latestPhotos);
+    const bundle = await buildBundle({ snapshot });
+    const encrypted = await encryptBackup(JSON.stringify(bundle), passphrase);
+    const unchanged = await matchingRevision(db, latestPhotos, snapshot) !== null;
+    download(encrypted, 'MrTicTocTalk-Full-Vault-Encrypted.cvault', 'application/json');
+    if (resetsBackupReminder('encrypted') && !await markCompleteBackup(db, reload, latestPhotos, snapshot, unchanged)) return changedMessage;
     return 'Backup generated: your encrypted Full Vault backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.';
   }));
 

@@ -88,20 +88,21 @@ const failed = report => report.rows.filter(r => r.status !== 'PASS').map(r => r
 // ---------- P0.02, Findings 01 and 02 ----------
 test('backup reminder resets only for complete backups, never for Wishlist or CSV exports', async () => {
   const {backup} = await fixture();
-  assert.equal(backup.resetsBackupReminder('json'), true);
+  assert.equal(backup.resetsBackupReminder('json'), false);
   assert.equal(backup.resetsBackupReminder('bundle'), true);
   assert.equal(backup.resetsBackupReminder('encrypted'), true);
   assert.equal(backup.resetsBackupReminder('csv'), false);
   assert.equal(backup.resetsBackupReminder('wishlist'), false);
   const source = read('app/backup.js');
   const csvBranch = source.slice(source.indexOf('async function exportCollection'), source.indexOf('async function restoreRecords'));
-  assert.match(csvBranch, /if \(!json \|\| !resetsBackupReminder\('json'\)\) return/);
+  assert.doesNotMatch(csvBranch, /markBackedUp|markCompleteBackup/);
+  assert.match(csvBranch, /recordExport\(format\)/);
   const wishlistHandler = source.slice(source.indexOf("byId('export-wishlist')"), source.indexOf('const showClear'));
   assert.doesNotMatch(wishlistHandler, /markBackedUp|markCompleteBackup/);
   const bundleHandler = source.slice(source.indexOf("exportBundle.addEventListener"), source.indexOf("exportEncrypted.addEventListener"));
-  assert.match(bundleHandler, /markCompleteBackup\(db, reload\)/);
+  assert.match(bundleHandler, /markCompleteBackup\(db, reload, latestPhotos, snapshot/);
   const encryptedHandler = source.slice(source.indexOf("exportEncrypted.addEventListener"), source.indexOf("importButton.addEventListener"));
-  assert.match(encryptedHandler, /markCompleteBackup\(db, reload\)/);
+  assert.match(encryptedHandler, /markCompleteBackup\(db, reload, latestPhotos, snapshot/);
   assert.match(encryptedHandler, /\.cvault'/);
 });
 
@@ -113,7 +114,8 @@ test('every unencrypted export is labelled and has a privacy warning before down
     assert.ok(warning[1].includes(phrase), phrase);
   }
   assert.ok(html.indexOf('id="unencrypted-export-warning"') < html.indexOf('id="export-json"'), 'warning appears before the export buttons');
-  for (const id of ['export-json', 'export-csv', 'export-wishlist']) {
+  assert.match(html, /id="export-json"[^>]*aria-describedby="collection-records-export-warning unencrypted-export-warning">Export Collection Records Only/);
+  for (const id of ['export-csv', 'export-wishlist']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*>[^<]*unencrypted'), id + ' labelled unencrypted');
   }
   assert.match(html, /id="recovery"[^>]*aria-describedby="unencrypted-export-warning"/);
@@ -337,7 +339,7 @@ test('inline CSS and boot JS stay byte identical and CSP hashes match, SW is v46
   assert.doesNotMatch(csp, /unsafe-inline/);
   assert.equal(hash(boot), 'aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 52;/);
+  assert.match(read('app/sw.js'), /const VERSION = 53;/);
 });
 
 test('every service worker precache path exists', () => {
