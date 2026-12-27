@@ -172,12 +172,20 @@ export function createLookup(records, aliases = []) {
     }
   }
   const brands = [...brandCounts].map(([maker, count]) => ({ maker, count })).sort((a, b) => b.count - a.count);
+  function matchesBezel(alias, record) {
+    if (!alias.bezelExclude?.length) return true;
+    const bezel = normalize(record.bezel);
+    if (!bezel) return true;
+    if (bezel.includes('black') && bezel.includes('red')) return true;
+    return !alias.bezelExclude.some(term => bezel.includes(normalize(term)));
+  }
+
   const nicknames = aliases.map(alias => {
     addCorrection(alias.nickname);
     const watches = records.filter(record => record.maker === alias.maker && record.collection === alias.family &&
-      alias.references.includes(record.reference) && (!alias.dialPrefix || record.dial?.startsWith(alias.dialPrefix)));
-    return { ...alias, watches, available: alias.references.length > 0 &&
-      alias.references.every(reference => watches.some(record => record.reference === reference)) };
+      alias.references.includes(record.reference) && (!alias.dialPrefix || record.dial?.startsWith(alias.dialPrefix)) &&
+      matchesBezel(alias, record));
+    return { ...alias, watches, available: watches.length > 0 };
   });
 
   function correct(word) {
@@ -304,10 +312,80 @@ export function createLookup(records, aliases = []) {
   return { query, brands };
 }
 
+export const SOURCE_CLASSIFICATIONS = Object.freeze({
+  manufacturer: 'Manufacturer',
+  authorized_retailer: 'Authorized retailer',
+  cpo: 'Certified Pre-Owned listing',
+  historical: 'Historical documentation',
+  independent: 'Independent reference source',
+  unverified: 'Unverified information'
+});
+
+const AUTHORIZED_RETAILERS = new Set([
+  'watches-of-switzerland.co.uk', 'watchesofswitzerland.com', 'tourneau.com',
+  'bucherer.com', 'mayors.com', 'goldsmiths.co.uk', 'mappinandwebb.com'
+]);
+
+const OFFICIAL_MAKER_HOSTS = new Set([
+  'alpinawatches.com', 'archimede-watches.com', 'audemarspiguet.com', 'bellross.com', 'breguet.com',
+  'breitling.com', 'bremont.com', 'bulova.com', 'cartier.com', 'certina.com', 'chopard.com',
+  'christopherward.com', 'circulawatches.com', 'citizenwatch.com', 'davosa.com', 'doxawatches.com',
+  'epos.ch', 'favreleuba.com', 'formexwatch.com', 'fortis-swiss.com', 'frederiqueconstant.com',
+  'girard-perregaux.com', 'glashuette-original.com', 'glycinewatches.com', 'grand-seiko.com',
+  'h-moser.com', 'hamiltonwatch.com', 'hanhart.com', 'herbelin.com', 'junghans.de', 'junkers.de',
+  'laco-watches.com', 'longines.com', 'lorierwatches.com', 'luminox.com', 'marathonwatch.com',
+  'mauricelacroix.com', 'meistersinger.com', 'midowatches.com', 'mondaine.com', 'movado.com',
+  'muehle-glashuette.de', 'nomos-glashuette.com', 'omegawatches.com', 'orientwatchusa.com',
+  'oris.ch', 'patek.com', 'piaget.com', 'rado.com', 'raymond-weil.com', 'rolex.com',
+  'seikowatches.com', 'serica-watches.com', 'shinola.com', 'squale.ch', 'steinhartwatches.de',
+  'sternglas.de', 'swatch.com', 'timex.com', 'tissotwatches.com', 'tudorwatch.com', 'tutima.com',
+  'ulysse-nardin.com', 'venezianico.com', 'yema.com'
+]);
+
+export function classifySource(record) {
+  if (!record || typeof record !== 'object') return SOURCE_CLASSIFICATIONS.unverified;
+  if (record.source_type && SOURCE_CLASSIFICATIONS[record.source_type]) return SOURCE_CLASSIFICATIONS[record.source_type];
+  const raw = String(record.source_url ?? '').trim();
+  if (!raw) return SOURCE_CLASSIFICATIONS.unverified;
+  let parsed;
+  try { parsed = new URL(raw); } catch { return SOURCE_CLASSIFICATIONS.unverified; }
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+  const full = (parsed.pathname + ' ' + parsed.search).toLowerCase();
+  if (AUTHORIZED_RETAILERS.has(host)) {
+    if (/certified[-_+\s]?pre|pre[-_+\s]?owned|\bcpo\b/.test(full)) return SOURCE_CLASSIFICATIONS.cpo;
+    return SOURCE_CLASSIFICATIONS.authorized_retailer;
+  }
+  if (/\/(?:press-archive|historical-archive|heritage-archive|museum|archive)\b/.test(full)) {
+    return SOURCE_CLASSIFICATIONS.historical;
+  }
+  if (OFFICIAL_MAKER_HOSTS.has(host)) return SOURCE_CLASSIFICATIONS.manufacturer;
+  return SOURCE_CLASSIFICATIONS.independent;
+}
+
+export function sourceLinkLabel(record) {
+  const kind = classifySource(record);
+  if (kind === SOURCE_CLASSIFICATIONS.manufacturer) return 'See it on the ' + record.maker + ' website';
+  if (kind === SOURCE_CLASSIFICATIONS.cpo) return 'View Certified Pre-Owned listing';
+  if (kind === SOURCE_CLASSIFICATIONS.authorized_retailer) return 'View authorized retailer listing';
+  if (kind === SOURCE_CLASSIFICATIONS.historical) return 'View historical documentation';
+  if (kind === SOURCE_CLASSIFICATIONS.independent) return 'View independent reference source';
+  return 'View source';
+}
+
+export function catalogueAttribution(count, brandCount) {
+  return 'Our catalogue currently includes ' + Number(count).toLocaleString('en-US') + ' watch versions across ' +
+    brandCount + ' brands. Specifications are checked against manufacturer information, authorized retailer listings and documented historical sources where available.';
+}
+
 export function nicknameMessage(alias) {
-  const subject = alias.references.length
-    ? 'is the fan name for ' + [alias.maker, alias.family, alias.references.join(' and ')].join(' ')
+  const refs = Array.isArray(alias.references) ? alias.references : [];
+  const subject = refs.length
+    ? 'is the fan name for ' + [alias.maker, alias.family, refs.join(' and ')].join(' ')
     : 'is a fan name for an ' + alias.maker + ' ' + alias.family;
+  if (alias.available && Array.isArray(alias.watches) && alias.watches.length) {
+    return alias.nickname + ' ' + subject + '. ' + watchCount(alias.watches.length) + ' listed in the catalogue.' +
+      (alias.note ? ' ' + alias.note : '');
+  }
   return alias.nickname + ' ' + subject + ". We don't list that one yet.";
 }
 
@@ -318,5 +396,5 @@ export function correctionMessage(label, original) {
 export function noMatch(brands) {
   const ordered = [...brands].sort((a, b) => a.count - b.count);
   const names = new Intl.ListFormat('en').format(ordered.map(brand => brand.maker ?? brand.name));
-  return "We don't have that watch yet. Right now we list " + names + ", checked against each brand's website.";
+  return "We don't have that watch yet. Right now we list " + names + ", checked against manufacturer information, authorized retailer listings and documented historical sources where available.";
 }

@@ -1,5 +1,5 @@
 import { has, longDate, openCollection, ownsKey } from './collection-store.js';
-import { display, titleOf } from './lookup.js';
+import { classifySource, display, sourceLinkLabel, titleOf } from './lookup.js';
 import { catalogueSpecs, loadPhotos, photoFor, watchPhoto } from './photos.js';
 
 export const make = (tag, text, className) => {
@@ -132,16 +132,21 @@ export function watchCard(record, options = {}) {
   const heading = make('div', undefined, 'watch-card-photo');
   heading.append(watchPhoto(record, { size: 96, badge: true }), make('h3', titleOf(record)));
   card.append(heading);
-  if (options.nickname) card.append(make('p', options.nickname.nickname + '. Fan nickname, not an official name.', 'watch-nickname'));
+  if (options.nickname) {
+    const nickText = options.nickname.nickname + '. Fan nickname, not an official name.' +
+      (options.nickname.note ? ' ' + options.nickname.note : '');
+    card.append(make('p', nickText, 'watch-nickname'));
+  }
+  const sourceClass = classifySource(record);
   const facts = make('dl');
   for (const [label, value] of [['Collection', record.collection], ['Model', record.model], ['Reference number', record.reference],
     ['Maker code', record.product_code], ['Dial', record.dial], ['Bezel', record.bezel], ['Bracelet', record.bracelet],
     ['Case size', record.case_size_mm && record.case_size_mm + ' mm'], ['Case material', record.metal],
-    ['Production status', productionLabel(record)]]) {
+    ['Production status', productionLabel(record)], ['Source classification', sourceClass]]) {
     if (value) facts.append(make('dt', label), make('dd', display(value)));
   }
-  const source = make('p', 'Checked against the ' + record.maker + ' website on ' + longDate(record.checked_on) + '. ', 'hint');
-  source.append(link('See it on the ' + record.maker + ' website', record.source_url));
+  const source = make('p', 'Checked ' + longDate(record.checked_on) + ' · Source: ' + sourceClass + '. ', 'hint');
+  if (record.source_url) source.append(link(sourceLinkLabel(record), record.source_url));
   card.append(facts, source, collectionActions(card, record, options), link('Report an Error', '/privacy/#changes-and-contact'));
   return card;
 }

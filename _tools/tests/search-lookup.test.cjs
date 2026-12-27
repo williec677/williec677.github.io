@@ -75,8 +75,8 @@ test('word corrections use Damerau distance, valid prefixes are preserved and un
   const ignored = await run('Submariner zzzz');
   assert.deepEqual(ignored.ignored, ['zzzz']);
   assert.deepEqual(ids(ignored), ids(await run('Submariner')));
-  assert.deepEqual(ids(await run('Kermit')), []);
-  assert.match(noMatch(manifest.brands), /checked against each brand's website\.$/);
+  assert.deepEqual(ids(await run('Kermit')), ['rolex-16610lv']);
+  assert.match(noMatch(manifest.brands), /checked against manufacturer information, authorized retailer listings and documented historical sources where available\.$/);
 });
 
 test('nicknames resolve to their listed references and do not admit the black Panda dial', async () => {
@@ -85,7 +85,7 @@ test('nicknames resolve to their listed references and do not admit the black Pa
   assert.deepEqual(ids(pepsi), []);
   assert.equal(nicknameMessage(pepsi.nickname), "Pepsi is the fan name for Rolex GMT-Master II 126710BLRO. We don't list that one yet.");
   assert.equal(nicknameMessage((await run('Snoopy')).nickname), "Snoopy is a fan name for an Omega Speedmaster. We don't list that one yet.");
-  assert.deepEqual((await run('Batman')).watches.map(record => record.reference), ['126710BLNR', '126710BLNR']);
+  assert.deepEqual((await run('Batman')).watches.map(record => record.reference).sort(), ['116710BLNR', '126710BLNR', '126710BLNR']);
   assert.deepEqual(ids(await run('Panda')), ['rolex-m126500ln-0001']);
   assert.deepEqual((await run('Starbucks')).watches.map(record => record.reference), ['126610LV']);
   for (const nickname of nicknames) {

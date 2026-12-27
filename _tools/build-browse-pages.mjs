@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validIndex, validRecord } from '../watch-search/catalogue.js';
-import { brandPath, display, families, familyPath, slug, stylesOf, watchCount } from '../watch-search/lookup.js';
+import { brandPath, catalogueAttribution, display, families, familyPath, slug, stylesOf, watchCount } from '../watch-search/lookup.js';
 
 import { priceIndex, pricePanel } from '../app/prices.mjs';
 import { checkIndex } from './refresh-prices.mjs';
@@ -210,9 +210,8 @@ async function pagesWithPhotos(photos) {
   const brandTile = ({ name, count }) => tile(brandPath(name), name, count);
   const byCount = [...makers].sort((a, b) => b.count - a.count || byName(a.name, b.name));
   const alphabetical = [...makers].sort((a, b) => byName(a.name, b.name));
-  page('/watches/', 'Watch Brands', 'Browse ' + watchCount(manifest.count) + ' from ' +
-    new Intl.ListFormat('en').format(alphabetical.map(entry => entry.name)) + ', checked against maker websites.',
-  '<h1>Watch Brands</h1>\n{% include market-tiers.html src="/app/observations.json" %}\n' + coverageLine(all) +
+  page('/watches/', 'Watch Brands', catalogueAttribution(manifest.count, makers.length),
+  '<h1>Watch Brands</h1>\n{% include market-tiers.html src="/app/observations.json" %}\n' + coverageLine(all, makers.length) +
   tileSection('Popular brands', byCount.map(brandTile)) +
   tileSection('A to Z', alphabetical.map(brandTile)) + stylesSection(all, styles) + missingWatchNote);
 
@@ -224,7 +223,7 @@ async function pagesWithPhotos(photos) {
     // budget. Only then, split the family tiles over /watches/<brand>/page/N/ pages; every other brand
     // page is unchanged.
     const familyTiles = modelFamilies.map(({ family, count }) => tile(familyPath(maker, family), family, count, photo({ maker, collection: family })));
-    const brandHead = maker => '<h1>' + e(maker) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>';
+    const brandHead = maker => '<h1>' + e(maker) + '</h1><p>Browse model families checked against manufacturer information, authorized retailer listings and documented historical sources where available.</p>';
     const brandDescription = 'Explore ' + watchCount(records.length) + ' across ' + modelFamilies.length + ' model families from ' + maker + '.';
     const singleBrandPage = breadcrumbs([['Brands', '/watches/']]) + brandHead(maker) +
       tileSection('Model families', familyTiles) + stylesSection(records, styles, maker);
@@ -245,7 +244,7 @@ async function pagesWithPhotos(photos) {
         const suffix = index ? ' Page ' + (index + 1) : '';
         page(route, maker + ' Watches' + suffix, index ? brandDescription.replace(/\.$/, ' Page ' + (index + 1) + '.') : brandDescription,
           breadcrumbs(index ? [['Brands', '/watches/'], [maker, brand]] : [['Brands', '/watches/']]) +
-          '<h1>' + e(maker + suffix) + '</h1><p>Browse model families checked against the ' + e(maker) + ' website.</p>' +
+          '<h1>' + e(maker + suffix) + '</h1><p>Browse model families checked against manufacturer information, authorized retailer listings and documented historical sources where available.</p>' +
           tileSection('Model families', tiles) + pagination(brand, index, chunks.length) +
           (index ? '' : stylesSection(records, styles, maker)), index ? { robots: 'noindex,follow', sitemap: false } : {});
       });
@@ -341,10 +340,8 @@ async function batches(items, run) {
 // Catalogue coverage, counted from the live dataset so the published count can never go stale.
 const referenceCount = records => new Set(records.map(record => record.maker + '\n' + record.reference)).size;
 const grouped = count => count.toLocaleString('en-US');
-function coverageLine(records) {
-  const references = referenceCount(records);
-  return '<p class="directory-coverage">This catalogue lists ' + grouped(records.length) + ' watch versions of ' +
-    grouped(references) + ' references. A version is one dial, bezel, bracelet and material combination of a reference.</p>\n';
+function coverageLine(records, brandCount) {
+  return '<p class="directory-coverage">' + e(catalogueAttribution(records.length, brandCount)) + '</p>\n';
 }
 const missingWatchNote = '<p class="directory-missing-watch">Can\'t find your watch? <a href="https://github.com/williec677/williec677.github.io/issues/new?title=Missing%20watch%20request" target="_blank" rel="noopener noreferrer">Request a missing watch</a>. ' +
   'This opens a public GitHub issue form. Please include only the brand, model and reference, never serial numbers, prices, photos or other private details.</p>';
