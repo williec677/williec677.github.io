@@ -69,7 +69,7 @@ async function fixture(t) {
   const shared = await load('watch-search/collection-store.js');
   const backup = await load('app/backup.js');
   const organize = await load('app/vault-organize.mjs');
-  const db = shared.openCollection(storage);
+  const db = backup.openBackupCollection();
   const dom = mockDOM();
   for (const id of ['backup-file','backup-feedback','clear-backup-file','export-json','export-csv',
     'export-wishlist','import-backup','restore-mode','recovery','backup-import','recommended-backup-anchor']) {
@@ -326,7 +326,7 @@ async function encryptedTabs(t, c) {
     await second.add({...item, model:'Second tab'}, second.load().revision);
     await b.verifyPersisted();
   }
-  return { a, b, second, saveOther };
+  return { a, b, second, other, saveOther };
 }
 
 for (const kind of ['bundle', 'encrypted']) {
@@ -747,6 +747,8 @@ test('failed bundle keeps a later photo and preferences at the same keys', async
 });
 
 test('a receipt rejected before writing does not claim the winning export', async t => {
+  const request = navigator.locks.request.bind(navigator.locks);
+  t.mock.method(navigator.locks, 'request', (name, callback) => request(name, async () => callback()));
   const c = await fixture(t);
   const mark = c.db.markBackedUp;
   let winner;
@@ -757,3 +759,274 @@ test('a receipt rejected before writing does not claim the winning export', asyn
   assert.equal(await c.run('bundle'), changed);
   assert.equal(c.db.load().revision, winner.revision);
 });
+
+// Round 3. The first photo read occurs before the journal exists.
+for (const protectedVault of [false, true]) for (const startup of [false, true]) {
+  for (const kind of ['merge', 'replace', 'bundle', 'wishlist']) for (const remove of [false, true]) {
+    test(`photo copy ${kind} delete=${remove} protected=${protectedVault} startup=${startup}`, async t => {
+      const c = await fixture(t);
+      const foreign = {...wanted, id:'other'};
+      if (remove) c.storage.setItem(WISH, JSON.stringify([foreign]));
+      await c.db.markBackedUp(c.db.load().revision);
+      const source = await c.backup.buildBundle(c);
+      source.collection.watches = [{...source.collection.watches[0], id:'incoming'}];
+      source.wishlist = [wanted];
+      const before = await c.backup.buildBundle(c);
+      const tabs = protectedVault ? await encryptedTabs(t, c) : null;
+      const other = tabs?.second ?? c.shared.openCollection(c.storage);
+      const storage = tabs?.other ?? c.storage;
+      const key = c.backup.IMPORT_JOURNAL_KEY;
+      let copied = false, failed = false;
+      c.onRead = async () => {
+        if (!copied) {
+          copied = true;
+          assert.equal(c.storage.getItem(key), null);
+          if (remove) await other.remove(c.id, other.load().revision);
+          else await other.add({...item, model:'Foreign'}, other.load().revision);
+          storage.setItem(WISH, JSON.stringify(remove ? [] : [foreign]));
+          await tabs?.b.verifyPersisted();
+          assert.equal(other.load().watches.length, remove ? 0 : 2);
+          return;
+        }
+        const journal = JSON.parse(c.storage.getItem(key));
+        const target = ['bundle','wishlist'].includes(kind) ? WISH : COLLECTION;
+        if (!journal?.writes.keys[target]) return;
+        c.onRead = null;
+        failed = true;
+        if (startup) {
+          await tabs?.a.flush();
+          const set = c.storage.setItem.bind(c.storage);
+          c.storage.setItem = (k, v) => {
+            if (k === target) throw Error('Interrupted rollback');
+            set(k, v);
+          };
+        }
+        throw Error('Stop after writing');
+      };
+      const message = startup ? /recovery copy|could not be saved/ : kept;
+      if (kind === 'bundle') await assert.rejects(c.backup.restoreVerifiedBundle(source, before, c), message);
+      else await importRecords(c, kind === 'wishlist' ? wishFile() : source.collection, kind, message);
+      assert.ok(copied && failed);
+      if (startup) {
+        delete c.storage.setItem;
+        assert.ok(c.storage.getItem(key));
+        if (tabs) { await tabs.a.lock(); await tabs.a.unlock(PASS); }
+        await c.backup.recoverInterruptedImport(c.latestPhotos);
+      }
+      if (tabs) { await tabs.a.lock(); await tabs.a.unlock(PASS); }
+      assert.deepEqual(c.db.load().watches.map(w => w.model), remove ? [] : ['Digital','Foreign']);
+      assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), remove ? [] : [foreign]);
+      assert.equal(c.storage.getItem(key), null);
+      assert.ok(!JSON.parse(c.storage.getItem('mrtictoctalk:app-import-state:v1')).active);
+    });
+  }
+}
+
+for (const kind of ['bundle','encrypted']) {
+  test(kind + ' preserves a complete export finished between capture and marking', async t => {
+    const c = await fixture(t);
+    const mark = c.db.markBackedUp;
+    let calls = 0;
+    c.db.markBackedUp = async revision => {
+      const receipt = await mark(revision);
+      if (++calls === 2) setArchive(c, {[c.id]:sold});
+      return receipt;
+    };
+    c.mutate = async () => assert.match(await c.run('bundle'), /^Backup generated/);
+    assert.equal(await c.run(kind), changed);
+    assert.equal(calls, 2);
+    assert.equal(c.db.load().backed_up_on, c.shared.today());
+    assert.equal(c.shared.needsBackup(c.db.load()), false);
+  });
+
+  test(kind + ' cannot adopt a different handle’s same day receipt after rejection', async t => {
+    const c = await fixture(t);
+    const other = c.shared.openCollection(c.storage);
+    let winner;
+    c.db.markBackedUp = async revision => {
+      winner = await other.markBackedUp(revision);
+      throw Error('Rejected before write');
+    };
+    assert.equal(await c.run(kind), changed);
+    assert.equal(c.db.load().revision, winner.revision);
+    assert.equal(c.shared.needsBackup(c.db.load()), false);
+  });
+
+  for (const when of ['snapshot','preparation','after records']) {
+    test(kind + ' refuses a receipt during import ' + when, async t => {
+      const c = await fixture(t);
+      mockPhotos(t);
+      const source = await c.backup.buildBundle(c);
+      source.collection.vault_photos = {version:1,photos:{[c.id]:'data:image/jpeg;base64,/9j/2Q=='}};
+      source.wishlist = [wanted];
+      const mark = t.mock.method(c.db, 'markBackedUp');
+      let checked = false;
+      const overlap = async () => {
+        if (checked) return;
+        checked = true;
+        assert.ok(JSON.parse(c.storage.getItem('mrtictoctalk:app-import-state:v1')).active);
+        assert.equal(await c.run(kind), changed);
+      };
+      if (when === 'preparation') {
+        const bitmap = globalThis.createImageBitmap;
+        globalThis.createImageBitmap = async (...args) => { await overlap(); return bitmap(...args); };
+        await importRecords(c, source.collection, 'merge');
+      } else {
+        c.onRead = async () => {
+          const journal = JSON.parse(c.storage.getItem(c.backup.IMPORT_JOURNAL_KEY));
+          if (when === 'snapshot' ? !journal : journal?.writes.keys[COLLECTION]) await overlap();
+        };
+        await c.backup.stagedImport(c.latestPhotos, journal => c.backup.importBundle(source, {...c,journal}));
+        assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), [wanted]);
+      }
+      assert.ok(checked && c.photos[c.id]);
+      assert.equal(mark.mock.callCount(), 0);
+      due(c);
+    });
+  }
+}
+
+async function setupPhotos(t) {
+  const c = await fixture(t);
+  const vault = await load('app/collection-store.js');
+  const idb = installFakeIndexedDB({photos:[photo('first'), photo('second')]});
+  function reopen() {
+    vault._debug.reset(c.storage);
+    vault.install(c.storage);
+  }
+  vault.install(c.storage);
+  t.after(() => {
+    vault._debug.reset(c.storage);
+    delete globalThis.IDBObjectStore;
+    delete globalThis.indexedDB;
+  });
+  return {c, vault, idb, reopen};
+}
+
+for (const change of ['watch','wishlist','photo']) {
+  test('final setup scrub adopts a late ' + change, async t => {
+    const {c, vault, idb, reopen} = await setupPhotos(t);
+    const sibling = new MemoryStorage();
+    sibling.m = c.storage.m;
+    const db = c.shared.openCollection(sibling);
+    const saved = await db.add({...item, model:'Late'}, db.load().revision);
+    const original = JSON.parse(saved.revision);
+    original.watches.pop();
+    sibling.setItem(COLLECTION, JSON.stringify(original));
+    const remove = sibling.m.delete.bind(sibling.m);
+    let landed = false;
+    t.mock.method(sibling.m, 'delete', key => {
+      const result = remove(key);
+      if (!landed && key === COLLECTION) {
+        landed = true;
+        if (change === 'watch') sibling.setItem(COLLECTION, saved.revision);
+        if (change === 'wishlist') sibling.setItem(WISH, JSON.stringify([wanted]));
+        if (change === 'photo') idb.records.set('late', photo('late'));
+      }
+      return result;
+    });
+    await vault.enableEncryption(PASS);
+    assert.ok(landed);
+    for (const reload of [false,true]) {
+      await vault.lock();
+      if (reload) reopen();
+      await vault.unlock(PASS);
+      if (change === 'watch') assert.equal(c.db.load().watches.at(-1).model, 'Late');
+      if (change === 'wishlist') assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), [wanted]);
+      if (change === 'photo') assert.equal(vault._debug.photoCount(), 3);
+      assert.ok([...idb.records.values()].every(record => record.sealed));
+      assert.ok(!sibling.m.has(COLLECTION) && !sibling.m.has(WISH));
+      await vault.verifyPersisted();
+    }
+  });
+}
+
+for (const phase of ['setup_shadow','setup_commit','setup_promote','phase3_after_promote']) {
+  test('setup interruption at ' + phase + ' preserves all photos', async t => {
+    const {c, vault, idb, reopen} = await setupPhotos(t);
+    vault._debug.simulateCrash = phase;
+    await assert.rejects(vault.enableEncryption(PASS), /Simulated crash/);
+    const committed = phase !== 'setup_shadow';
+    assert.equal(c.storage.m.has(vault.SEALED_KEY), committed);
+    if (!committed) {
+      assert.equal(idb.records.size, 4);
+      for (const id of ['first','second']) assert.equal(await idb.records.get(id).full.text(), 'full-' + id);
+    }
+    reopen();
+    if (committed) await vault.unlock(PASS);
+    else await vault.enableEncryption(PASS);
+    assert.equal(idb.records.size, 2);
+    assert.equal(vault._debug.photoCount(), 2);
+    await vault.verifyPersisted();
+    assert.equal(c.storage.m.has('mrtictoctalk:vault-setup:v1'), false);
+    await vault.disableEncryption(PASS);
+    for (const id of ['first','second']) assert.equal(await idb.records.get(id).full.text(), 'full-' + id);
+  });
+}
+
+test('legacy interrupted setup retains unreadable copies until the staging key opens', async t => {
+  const {c, vault, idb, reopen} = await setupPhotos(t);
+  const records = c.storage.getItem(COLLECTION);
+  await vault.enableEncryption(PASS);
+  c.storage.m.set(vault.STAGING_KEY, c.storage.m.get(vault.SEALED_KEY));
+  c.storage.m.delete(vault.SEALED_KEY);
+  c.storage.m.set(COLLECTION, records);
+  reopen();
+  const encrypted = [...idb.records.values()];
+  await assert.rejects(vault.enableEncryption('wrong passphrase'));
+  assert.deepEqual([...idb.records.values()], encrypted);
+  assert.ok(c.storage.m.has(vault.STAGING_KEY));
+  await vault.enableEncryption(PASS);
+  await vault.verifyPersisted();
+  assert.equal(vault._debug.photoCount(), 2);
+});
+
+test('installing photo protection preserves session storage clear', async t => {
+  const {c} = await setupPhotos(t);
+  const session = new MemoryStorage();
+  session.setItem('mtt:calculator:collector-vault', 'test');
+  session.clear();
+  assert.equal(session.length, 0);
+  assert.equal(c.db.load().watches.length, 1);
+});
+
+test('startup skips unowned values after a crash between base and write', async t => {
+  const c = await fixture(t);
+  const snapshot = await c.backup.captureVaultSnapshot(c.latestPhotos);
+  snapshot.base.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+  c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
+  c.storage.setItem('mrtictoctalk:app-import-state:v1', JSON.stringify({generation:4,active:'lost'}));
+  await addWatch(c, {...item,model:'After base'});
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+  assert.equal(c.db.load().watches.at(-1).model, 'After base');
+  assert.deepEqual(JSON.parse(c.storage.getItem('mrtictoctalk:app-import-state:v1')), {generation:4});
+});
+
+test('rollback uses the photo and preference saved during the original photo copy', async t => {
+  const c = await fixture(t);
+  mockPhotos(t);
+  const bundle = await c.backup.buildBundle(c);
+  bundle.collection.vault_photos = {version:1,photos:{[c.id]:'data:image/jpeg;base64,/9j/2Q=='}};
+  bundle.prefs.archived = {[c.id]:sold};
+  const other = 'data:image/jpeg;base64,/9j/AA==';
+  c.onRead = () => {
+    c.onRead = null;
+    c.photos[c.id] = other;
+    c.storage.setItem(PREFS, JSON.stringify({currency:'EUR'}));
+  };
+  await assert.rejects(c.backup.stagedImport(c.latestPhotos, journal =>
+    c.backup.importBundle(bundle, {...c,journal}), () => false), kept);
+  assert.equal(c.photos[c.id], other);
+  assert.deepEqual(JSON.parse(c.storage.getItem(PREFS)), {currency:'EUR'});
+});
+
+for (const kind of ['bundle','encrypted']) {
+  test(kind + ' refuses an unchanged snapshot across an entire import generation', async t => {
+    const c = await fixture(t);
+    c.mutate = () => c.backup.stagedImport(c.latestPhotos, async () => {});
+    const mark = t.mock.method(c.db, 'markBackedUp');
+    assert.equal(await c.run(kind), changed);
+    assert.equal(mark.mock.callCount(), 0);
+    due(c);
+  });
+}

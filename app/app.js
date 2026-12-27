@@ -230,8 +230,8 @@ async function loadBackup() {
       db: database, latestPhotos, reload: reloadCollection, refreshControls: refreshBackupControls,
       reloadWishlist: () => { wishlist.load(); warmCollection(); }
     });
-    const { setupBundleTools } = await import('./backup.js');
-    setupBundleTools({ db: database, latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
+    const { setupBundleTools, openBackupCollection } = await import('./backup.js');
+    setupBundleTools({ db: openBackupCollection(), latestPhotos, reload: reloadCollection, reloadWishlist: () => { wishlist.load(); warmCollection(); } });
     byId('backup-feedback').textContent = '';
     refreshBackupControls();
   } catch {

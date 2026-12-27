@@ -4,7 +4,7 @@ import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs
 
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
-import { RECOVERY_KEY, flush as flushEncrypted, refreshEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
+import { vaultLock, RECOVERY_KEY, flush as flushEncrypted, refreshEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
 import { backupStatusText, mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
 
 const byId = id => document.getElementById(id);
@@ -85,18 +85,18 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   async function restoreRecords(incoming, action, current, journal) {
     // Recovery from corrupt storage already retains the raw records in the shared store.
     if (action !== 'replace' || current.error || !(current.watches.length || current.conflicts.length)) {
-      return db.restore(incoming, action, current.revision);
+      return importStore(db, journal).restore(incoming, action, current.revision);
     }
     const copy = JSON.stringify({ ...JSON.parse(backupText(current)), ...backupPortfolio(current.watches) });
     parseBackup(copy);
     if (db.load().revision !== current.revision) throw Error('Collection changed. Review it and try again.');
-    const previous = localStorage.getItem(recoveryKey);
+    const previous = rememberBase(journal, recoveryKey);
     try { localStorage.setItem(recoveryKey, copy); }
     catch { throw Error('Cannot save a recovery copy. Your collection is unchanged.'); }
     recordWrites(journal, { [recoveryKey]: copy });
     recovery.hidden = false;
     try {
-      return await db.restore(incoming, action, current.revision);
+      return await importStore(db, journal).restore(incoming, action, current.revision);
     } catch (error) {
       // A failed write must not discard a previous recovery point or a newer tab's copy.
       if (localStorage.getItem(recoveryKey) === copy && db.load().revision === current.revision) {
@@ -126,36 +126,37 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         : 'Merge ' + count + ' watches into your collection? Saved details take priority. Conflicts stay in your backup.';
     if (!window.confirm(question)) return null;
 
-    // Prepare photos before writing any watch records. A retry merges over any
-    // records already restored if a browser storage write fails later.
-    const photoStore = apart.photos ? await latestPhotos() : null;
-    const allowed = new Set([...current.watches, ...incoming.watches].map(watch => watch.id));
-    let skipped = apart.skipped;
-    const prepared = [];
-    for (const [id, data] of Object.entries(apart.photos ?? {})) {
-      if (!allowed.has(id)) { skipped++; continue; }
-      if (photoStore.has(id)) continue;
-      const full = jpegFromDataUrl(data);
-      try { prepared.push([id, { full, ...await thumbFromBlob(full) }]); }
-      catch { skipped++; }
-    }
-
+    let skipped = apart.skipped, photoStore;
     let restored;
     try {
       ({ result: restored } = await stagedImport(latestPhotos, async journal => {
+        // Prepare photos before writing any watch records. A retry merges over any
+        // records already restored if a browser storage write fails later.
+        photoStore = apart.photos ? await latestPhotos() : null;
+        const allowed = new Set([...current.watches, ...incoming.watches].map(watch => watch.id));
+        const prepared = [];
+        for (const [id, data] of Object.entries(apart.photos ?? {})) {
+          if (!allowed.has(id)) { skipped++; continue; }
+          if (photoStore.has(id)) continue;
+          const full = jpegFromDataUrl(data);
+          try { prepared.push([id, { full, ...await thumbFromBlob(full) }]); }
+          catch { skipped++; }
+        }
+
         const before = current.error ? null : await importState(db, latestPhotos);
-        const done = await restoreRecords(incoming, action, current, journal);
+        const done = await restoreRecords(incoming, action, db.load(), journal);
         recordWrites(journal, { [COLLECTION_KEY]: done.revision });
         for (const [id, photo] of prepared) {
+          await rememberPhoto(journal, latestPhotos, id);
           await photoStore.set(id, photo);
           await recordPhoto(journal, id, apart.photos[id]);
         }
-        writeSupportingData(journal, () => {
+        writeSupportingData(journal, storage => {
           if (extras) {
-            const store = openExtras();
+            const store = openExtras(storage);
             store.save(mergeExtras(store.load(), extras));
           }
-          if (portfolio) restorePortfolio(portfolio, done.watches);
+          if (portfolio) restorePortfolio(portfolio, done.watches, storage);
         });
         await reconcileImportDate(db, before, latestPhotos, journal);
         return done;
@@ -203,7 +204,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         }
         await stagedImport(latestPhotos, async journal => {
           const before = await importState(db, latestPhotos);
-          const merged = await wishlist.merge(wanted);
+          const merged = await wishlist.merge(wanted, () => rememberBase(journal, WISHLIST_KEY));
           recordWrites(journal, { [WISHLIST_KEY]: JSON.stringify(merged) });
           await reconcileImportDate(db, before, latestPhotos, journal);
         });
@@ -300,6 +301,43 @@ async function matchingRevision(db, latestPhotos, start) {
 }
 
 const COLLECTION_KEY = 'mrtictoctalk:collection:v1';
+const LEDGER = 'mrtictoctalk:app-receipts:v1';
+const IMPORT_STATE = 'mrtictoctalk:app-import-state:v1';
+const importStateNow = () => readLocal(IMPORT_STATE, { generation: 0 });
+const ledger = () => readLocal(LEDGER, { sequence: 0 });
+const receiptLock = work => vaultLock(LEDGER, work);
+const receiptToken = state => jsonOr(state.revision, null)?.revision ?? 'legacy';
+const attempts = new WeakMap();
+
+// The shared collection store invokes setItem inside its own collection lock.
+// Scope the observer to this one handle so a different tab cannot claim the attempt.
+function observedStorage(write) {
+  return {
+    get length() { return localStorage.length; },
+    key: index => localStorage.key(index),
+    getItem: key => localStorage.getItem(key),
+    setItem: write
+  };
+}
+
+export function openBackupCollection() {
+  const db = openCollection(observedStorage((key, value) => {
+    const attempt = attempts.get(db);
+    localStorage.setItem(key, value);
+    if (!attempt || attempt.written) return;
+    attempt.written = db.load();
+    localStorage.setItem(LEDGER, JSON.stringify({ ...attempt.entry,
+      token: receiptToken(attempt.written), date: attempt.written.backed_up_on }));
+  }));
+  return db;
+}
+
+function ownsReceipt(owner) {
+  const live = ledger();
+  return !owner.exportId || (live.id === owner.exportId && live.token === receiptToken(owner) &&
+    live.date === owner.backed_up_on);
+}
+
 const RECEIPT_CLEANUP = 'mrtictoctalk:app-receipt-cleanup:v1';
 const sameReceipt = (current, owner) => current.revision === owner.revision &&
   current.backed_up_on === owner.backed_up_on;
@@ -309,7 +347,7 @@ async function restoreDate(db, previous, owner) {
   for (let attempt = 0; ; attempt++) {
     const latest = db.load();
     if (latest.error) throw Error(latest.error);
-    if (!sameReceipt(latest, owner)) return null;
+    if (!ownsReceipt(owner) || !sameReceipt(latest, owner)) return null;
     if (latest.backed_up_on === previous) return latest;
     const { watches, conflicts, held } = latest;
     try {
@@ -340,6 +378,11 @@ function showUnconfirmed(current) {
 }
 
 async function retryReceiptCleanup() {
+  if (!localStorage.getItem(RECEIPT_CLEANUP)) return;
+  return receiptLock(cleanPendingReceipt);
+}
+
+async function cleanPendingReceipt() {
   const pending = localStorage.getItem(RECEIPT_CLEANUP);
   if (!pending || vaultStatus().locked) return;
   try {
@@ -347,8 +390,10 @@ async function retryReceiptCleanup() {
     const db = openCollection();
     const current = db.load();
     if (current.error) throw Error(current.error);
-    if (await receiptId(current) === pending) {
-      await restoreDate(db, '', current);
+    const cleanup = jsonOr(pending, null);
+    const owner = { ...current, exportId: cleanup?.id };
+    if (cleanup?.id && ownsReceipt(owner) && await receiptId(current) === cleanup.hash) {
+      await restoreDate(db, '', owner);
       await flushEncrypted();
       if (typeof window !== 'undefined') window.dispatchEvent(new StorageEvent('storage', { key: COLLECTION_KEY }));
     }
@@ -375,7 +420,7 @@ async function rollbackReceipt(db, owner, previous) {
       }
       return true;
     } catch {
-      try { localStorage.setItem(RECEIPT_CLEANUP, await receiptId(owner)); }
+      try { localStorage.setItem(RECEIPT_CLEANUP, JSON.stringify({ id: owner.exportId, hash: await receiptId(owner) })); }
       catch { /* Storage may be completely unavailable. Keep the reminder visible. */ }
       return false;
     }
@@ -383,32 +428,53 @@ async function rollbackReceipt(db, owner, previous) {
 }
 
 async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = true) {
-  const revision = await matchingRevision(db, latestPhotos, start);
-  const before = db.load();
-  if (!unchanged || revision === null || vaultStatus().locked || before.revision !== revision ||
-      (start.current.backed_up_on && !before.backed_up_on)) return false;
-  let receipt, failed = false;
-  const date = today();
-  try { receipt = await db.markBackedUp(revision); }
-  catch (error) {
-    // The shared store rejects stale revisions before it attempts a write.
-    if (error?.message?.startsWith('The collection changed in another tab.')) return false;
-    failed = true;
-  }
-  // A storage adapter may reject after its write. Only infer a receipt when
-  // the date advanced and the collection still has the exact original records.
-  const after = db.load();
-  if (!receipt && after.backed_up_on === date && before.backed_up_on !== date &&
-      ['watches', 'conflicts', 'held'].every(key => same(before[key], after[key]))) receipt = after;
-  if (!failed && receipt && await matchingRevision(db, latestPhotos, start) !== null &&
-      sameReceipt(db.load(), receipt)) {
+  const eligible = () => !start.import.active && !importStateNow().active &&
+    start.import.generation === importStateNow().generation;
+  if (!eligible()) return false;
+  return receiptLock(async () => {
+    const revision = await matchingRevision(db, latestPhotos, start);
+    const before = db.load();
+    if (!unchanged || revision === null || vaultStatus().locked || before.revision !== revision ||
+        (start.current.backed_up_on && !before.backed_up_on) || !eligible()) return false;
+    const prior = ledger();
+    const entry = { id: newId(), sequence: prior.sequence + 1, generation: start.import.generation };
+    const attempt = { entry };
+    localStorage.setItem(LEDGER, JSON.stringify({ ...prior, pending: entry.id }));
+    attempts.set(db, attempt);
+    let receipt, failed = false;
+    try {
+      if (eligible()) receipt = await db.markBackedUp(revision);
+    } catch (error) {
+      // A stale revision is rejected before the shared store performs any write.
+      if (error?.message?.startsWith('The collection changed in another tab.')) return false;
+      failed = true;
+    }
+    finally { attempts.delete(db); }
+    const overlap = !eligible();
+    const after = db.load();
+    // A rejected call can only own a write observed on this specific handle.
+    receipt ??= attempt.written;
+    if (!receipt) {
+      if (ledger().pending === entry.id) localStorage.setItem(LEDGER, JSON.stringify(prior));
+      if (!sameReceipt(after, before) && ledger().token !== receiptToken(after)) showUnconfirmed();
+      return false;
+    }
+    if (!attempt.written && sameReceipt(after, receipt)) {
+      localStorage.setItem(LEDGER, JSON.stringify({ ...entry, token: receiptToken(receipt), date: receipt.backed_up_on }));
+    }
+    const owner = { ...receipt, exportId: entry.id };
+    if (!failed && !overlap && await matchingRevision(db, latestPhotos, start) !== null &&
+        eligible() && sameReceipt(db.load(), owner) && ownsReceipt(owner)) {
+      reload?.();
+      return true;
+    }
+    // A preexisting successful same day receipt must survive even a failed rollback.
+    const confirmed = before.backed_up_on === receipt.backed_up_on ||
+      await rollbackReceipt(db, owner, before.backed_up_on);
     reload?.();
-    return true;
-  }
-  const confirmed = !receipt || await rollbackReceipt(db, receipt, start.current.backed_up_on);
-  reload?.();
-  if (!confirmed) showUnconfirmed();
-  return false;
+    if (!confirmed) showUnconfirmed();
+    return false;
+  });
 }
 
 function snapshotKeys() {
@@ -467,7 +533,7 @@ const bytesToBase64 = bytes => {
 };
 const base64ToBytes = text => Uint8Array.from(atob(text), char => char.charCodeAt(0));
 
-async function savePhotoCopies(photos) {
+async function savePhotoCopies(photos, existingKey) {
   if (!photos) return { photoIds: null, photoKey: null, photoStore: 'none' };
   const photoIds = Object.keys(photos);
   if (!globalThis.indexedDB) {
@@ -475,7 +541,7 @@ async function savePhotoCopies(photos) {
     return { photoIds, photoKey: null, photoStore: 'memory' };
   }
   const subtle = globalThis.crypto.subtle;
-  const key = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  const key = existingKey ? await subtle.importKey('raw', base64ToBytes(existingKey), 'AES-GCM', true, ['encrypt']) : await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
   const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
   const plain = new TextEncoder().encode(JSON.stringify(photos));
   const data = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
@@ -513,7 +579,51 @@ export async function captureVaultSnapshot(latestPhotos) {
     photos = await photoRecords(store);
   }
   const saved = await savePhotoCopies(photos);
-  return { format: 'mrtictoctalk-vault-import-journal-v2', started: new Date().toISOString(), keys, writes: { keys: {}, photos: {} }, ...saved };
+  return { format: 'mrtictoctalk-vault-import-journal-v2', started: new Date().toISOString(), keys, base: { keys: {}, photos: {} }, writes: { keys: {}, photos: {} }, ...saved };
+}
+
+// The shared store calls this adapter synchronously under its collection lock.
+function importStore(db, journal) {
+  if (!journal?.base) return db;
+  return openCollection(observedStorage((key, value) => {
+    rememberBase(journal, key);
+    localStorage.setItem(key, value);
+  }));
+}
+
+function rememberBase(journal, key) {
+  const current = localStorage.getItem(key);
+  if (journal?.base && (!Object.hasOwn(journal.base.keys, key) || current !== journal.writes.keys[key])) {
+    journal.base.keys[key] = current;
+    if (current !== journal.keys[key]) journal.kept = true;
+    delete journal.writes.keys[key];
+    recordWrites(journal, {});
+  }
+  return current;
+}
+
+const photoBases = new WeakMap();
+
+// Keep image bytes in the encrypted photo journal. Only a digest goes in localStorage.
+async function rememberPhoto(journal, latestPhotos, id) {
+  if (!journal?.base) return;
+  const copies = photoBases.get(journal) ?? await loadPhotoCopies(journal);
+  if (copies) photoBases.set(journal, copies);
+  if (!copies) throw missingPhotoCopies();
+  for (let retry = 0; retry < 3; retry++) {
+    const live = (await photoRecords(await latestPhotos()))?.[id];
+    if (copies[id] !== live) {
+      journal.kept = true;
+      if (live == null) delete copies[id];
+      else copies[id] = live;
+      Object.assign(journal, await savePhotoCopies(copies, journal.photoKey));
+    }
+    journal.base.photos[id] = live == null ? null : await digest(live);
+    recordWrites(journal, {});
+    await flushEncrypted();
+    if ((await photoRecords(await latestPhotos()))?.[id] === live) return;
+  }
+  throw Error('Your photos changed in another tab. Try importing again.');
 }
 
 // Persist the import's own results, not a second snapshot of whatever another
@@ -532,32 +642,27 @@ async function recordPhoto(journal, id, value) {
 }
 
 function writeSupportingData(journal, work) {
-  const keys = [EXTRAS_KEY, HISTORY_KEY, BINDERS_KEY, PREFS, RECOVERY_KEY, DISMISSED_KEY];
-  const before = keys.map(key => localStorage.getItem(key));
-  try { work(); }
-  finally {
-    const changed = {};
-    keys.forEach((key, i) => {
-      const value = localStorage.getItem(key);
-      if (value !== before[i]) changed[key] = value;
-    });
-    if (Object.keys(changed).length) recordWrites(journal, changed);
-  }
+  work(observedStorage((key, value) => {
+    rememberBase(journal, key);
+    localStorage.setItem(key, value);
+    recordWrites(journal, { [key]: value });
+  }));
 }
 
 async function importState(db, latestPhotos) {
   const local = captureLocal(db, true);
-  return { ...local, photos: latestPhotos ? await photoRecords(await latestPhotos()) : null };
+  return { ...local, sequence: ledger().sequence, photos: latestPhotos ? await photoRecords(await latestPhotos()) : null };
 }
 
 async function reconcileImportDate(db, before, latestPhotos, journal, revision) {
-  if (!before?.current.backed_up_on) return;
+  if (!before) return;
   const after = await importState(db, latestPhotos);
-  if (after.current.backed_up_on !== before.current.backed_up_on ||
+  const overlapping = ledger().sequence > before.sequence || journal?.sequence < ledger().sequence;
+  if (!after.current.backed_up_on || (!overlapping && after.current.backed_up_on !== before.current.backed_up_on) ||
       (before.fingerprint === after.fingerprint && same(before.photos, after.photos))) return;
   const expected = revision ?? journal?.writes?.keys[COLLECTION_KEY] ?? before.current.revision;
-  if (after.current.revision !== expected) return;
-  const cleared = await restoreDate(db, '', after.current);
+  if (!overlapping && after.current.revision !== expected) return;
+  const cleared = await restoreDate(importStore(db, journal), '', after.current);
   if (cleared && !cleared.backed_up_on) recordWrites(journal, { [COLLECTION_KEY]: cleared.revision });
 }
 
@@ -600,15 +705,20 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
   await refreshEncrypted();
   // Pre-tracking journals cannot prove ownership of divergent values.
   const writes = snapshot.writes ?? { keys: {}, photos: {} };
-  let kept = false;
-  for (const [key, original] of Object.entries(snapshot.keys ?? {})) {
+  let kept = Boolean(snapshot.kept);
+  for (const key of new Set([...Object.keys(snapshot.keys ?? {}), ...Object.keys(snapshot.base?.keys ?? {})])) {
+    const original = snapshot.base ? snapshot.base.keys[key] : snapshot.keys[key];
     if (key === IMPORT_JOURNAL_KEY) continue;
     const restore = () => {
       const current = localStorage.getItem(key);
+      if (!Object.hasOwn(writes.keys, key) || (snapshot.base && !Object.hasOwn(snapshot.base.keys, key))) {
+        if (current !== snapshot.keys[key]) kept = true;
+        return;
+      }
       if (current === original) return;
       if (current !== writes.keys[key]) {
         kept = true;
-        undoSharedRecords(key, original, writes.keys[key], current);
+        if (snapshot.base) undoSharedRecords(key, original, writes.keys[key], current);
         return;
       }
       if (original == null) localStorage.removeItem(key);
@@ -630,7 +740,7 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
     for (const id of new Set([...Object.keys(now), ...Object.keys(photos)])) {
       if (now[id] === photos[id]) continue;
       const hash = now[id] == null ? null : await digest(now[id]);
-      if (hash !== writes.photos[id]) { kept = true; continue; }
+      if ((snapshot.base && !Object.hasOwn(snapshot.base.photos, id)) || hash !== writes.photos[id]) { kept = true; continue; }
       const full = photos[id] && jpegFromDataUrl(photos[id]);
       const record = full && { full, ...await thumbFromBlob(full) };
       const store = await latestPhotos();
@@ -669,6 +779,11 @@ export const CORRUPT_JOURNAL_MESSAGE =
 
 // Removes leftover photo recovery copies when no import journal exists (for example after an interrupted cleanup).
 export async function cleanupOrphanPhotoCopies() {
+  return vaultLock(IMPORT_STATE, cleanupUnderLock);
+}
+
+async function cleanupUnderLock() {
+  finishImport();
   await retryReceiptCleanup();
   if (rawJournal() !== null) return false;
   if (!globalThis.indexedDB) { memoryPhotoCopies = null; return false; }
@@ -719,7 +834,22 @@ const missingPhotoCopies = () => Error('The photo recovery copy for the unfinish
 
 // Runs at startup and before every import. If an earlier import never finished (browser closed, tab killed,
 // storage failure), the records and photos saved before that import are put back.
+function finishImport() {
+  const state = importStateNow();
+  if (state.active && rawJournal() === null) {
+    localStorage.setItem(IMPORT_STATE, JSON.stringify({ generation: state.generation }));
+  }
+}
+
 export async function recoverInterruptedImport(latestPhotos) {
+  return vaultLock(IMPORT_STATE, async () => {
+    const recovered = await recoverUnderLock(latestPhotos);
+    finishImport();
+    return recovered;
+  });
+}
+
+async function recoverUnderLock(latestPhotos) {
   await retryReceiptCleanup();
   await refreshEncrypted();
   const journal = readJournal();
@@ -748,9 +878,22 @@ const verificationFailed = check => check === false || (check && typeof check ==
 // Stages an import: snapshot first, run the import, verify it, and only then clear the recovery journal.
 // If the import or its verification fails or throws, undo only writes still owned by this import.
 export async function stagedImport(latestPhotos, work, verify) {
-  await recoverInterruptedImport(latestPhotos);
+  return vaultLock(IMPORT_STATE, async () => {
+    await recoverUnderLock(latestPhotos);
+    const state = { active: newId(), generation: importStateNow().generation + 1 };
+    localStorage.setItem(IMPORT_STATE, JSON.stringify(state));
+    try { return await runImport(latestPhotos, work, verify, ledger().sequence); }
+    finally { finishImport(); }
+  });
+}
+
+async function runImport(latestPhotos, work, verify, sequence) {
   let snapshot;
-  try { snapshot = await captureVaultSnapshot(latestPhotos); }
+  try {
+    snapshot = await captureVaultSnapshot(latestPhotos);
+    snapshot.sequence = sequence;
+    await refreshEncrypted();
+  }
   catch { throw Error('Cannot save a recovery copy before importing. Your collection is unchanged. Free up browser space and try again.'); }
   try { localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(snapshot)); }
   catch {
@@ -997,6 +1140,7 @@ const jsonOr = (raw, fallback) => { try { return raw == null ? fallback : JSON.p
 
 async function captureBundle(db, latestPhotos) {
   const snapshot = captureLocal(db);
+  snapshot.import = importStateNow();
   snapshot.portfolio = backupPortfolio(snapshot.current.watches, snapshot.read);
   snapshot.photos = await (await latestPhotos()).exportAll();
   return snapshot;
@@ -1250,36 +1394,38 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
   const current = db.load();
   onValidated?.();
   const before = current.error ? null : await importState(db, latestPhotos);
-  const restored = await db.restore(incoming, current.error ? 'replace' : 'merge', current.revision);
+  const restored = await importStore(db, journal).restore(incoming, current.error ? 'replace' : 'merge', db.load().revision);
   recordWrites(journal, { [COLLECTION_KEY]: restored.revision });
   if (apart.photos) {
     const photoStore = await latestPhotos();
     // Keep every owner photo in the bundle, including photos whose watch record is held or missing.
     for (const [id, full] of bundlePhotos) {
-      await photoStore.set(id, { full, ...await thumbFromBlob(full) });
+      const record = { full, ...await thumbFromBlob(full) };
+      await rememberPhoto(journal, latestPhotos, id);
+      await photoStore.set(id, record);
       await recordPhoto(journal, id, apart.photos[id]);
     }
   }
-  writeSupportingData(journal, () => {
-    if (extras) { const store = openExtras(); store.save(mergeExtras(store.load(), extras)); }
-    if (portfolio) restorePortfolio(portfolio, restored.watches);
+  writeSupportingData(journal, storage => {
+    if (extras) { const store = openExtras(storage); store.save(mergeExtras(store.load(), extras)); }
+    if (portfolio) restorePortfolio(portfolio, restored.watches, storage);
   });
   if (Array.isArray(bundle.wishlist) && bundle.wishlist.length) {
-    const merged = await openWishlist().merge(bundle.wishlist);
+    const merged = await openWishlist().merge(bundle.wishlist, () => rememberBase(journal, WISHLIST_KEY));
     recordWrites(journal, { [WISHLIST_KEY]: JSON.stringify(merged) });
     reloadWishlist?.();
   }
-  writeSupportingData(journal, () => {
+  writeSupportingData(journal, storage => {
     if (mode === 'empty' || obj(bundle.prefs) === bundle.prefs) {
       const existingPrefs = readLocal(PREFS, {});
       const { prefs: nextPrefs } = mergePreferences(existingPrefs, bundle.prefs, { mode: current.error ? 'replace' : mode });
-      localStorage.setItem(PREFS, JSON.stringify(nextPrefs));
+      storage.setItem(PREFS, JSON.stringify(nextPrefs));
     }
     if (typeof bundle.recovery_copy === 'string' && localStorage.getItem(RECOVERY_KEY) === null) {
-      localStorage.setItem(RECOVERY_KEY, bundle.recovery_copy);
+      storage.setItem(RECOVERY_KEY, bundle.recovery_copy);
     }
     if (typeof bundle.dismissed_ownership === 'string' && localStorage.getItem(DISMISSED_KEY) === null) {
-      localStorage.setItem(DISMISSED_KEY, bundle.dismissed_ownership);
+      storage.setItem(DISMISSED_KEY, bundle.dismissed_ownership);
     }
   });
   await reconcileImportDate(db, before, latestPhotos, journal, restored.revision);

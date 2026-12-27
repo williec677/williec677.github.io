@@ -412,7 +412,11 @@ async function populatedTarget() {
 }
 
 function recordState(ctx) {
-  const entries = [...ctx.storage.m.entries()].filter(([key]) => key !== ctx.backup.IMPORT_JOURNAL_KEY).sort();
+  // The generation advances even after rollback. No active marker may remain.
+  const generation = 'mrtictoctalk:app-import-state:v1';
+  assert.ok(!JSON.parse(ctx.storage.getItem(generation) || '{}').active);
+  const entries = [...ctx.storage.m.entries()].filter(([key]) =>
+    key !== ctx.backup.IMPORT_JOURNAL_KEY && key !== generation).sort();
   return JSON.stringify({entries, photos: Object.entries(ctx.photos.out).sort()});
 }
 
@@ -595,6 +599,7 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   delete ctx.photos.out[firstId];
   // This deletion belongs to the interrupted import, not to another tab.
   const journal = JSON.parse(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY));
+  journal.base.photos[firstId] = true;
   journal.writes.photos[firstId] = null;
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(journal));
   assert.equal(await ctx.backup.recoverInterruptedImport(ctx.latestPhotos), true);
