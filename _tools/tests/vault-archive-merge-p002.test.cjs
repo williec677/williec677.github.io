@@ -3,7 +3,7 @@
 // - Section 5: Archived Watch Restoration (all 8 required tests + individual record verification failure)
 // - P0.02: Encrypted Full Vault Backup button physically ABOVE all unencrypted export options
 // - Section 6 (App side): Rolex "Coke" nickname (16760 & 16710, no 1675) + all 19 additional nicknames
-// - Section 18: Interrupted import rollback with archives, SW v49 upgrade cache cleanup, multi-tab sync, permanent deletion
+// - Section 18: Interrupted import rollback with archives, SW v50 upgrade cache cleanup, multi-tab sync, permanent deletion
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -504,7 +504,7 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
 });
 
 // =========================================================================
-// SECTION 18: INTERRUPTED IMPORT ROLLBACK, SW v49 UPGRADE, MULTI-TAB, ERASE
+// SECTION 18: INTERRUPTED IMPORT ROLLBACK, SW v50 UPGRADE, MULTI-TAB, ERASE
 // =========================================================================
 
 test('Section 18: interrupted import rollback restores pre-import watches, photos and existing archive records intact', async () => {
@@ -528,14 +528,16 @@ test('Section 18: interrupted import rollback restores pre-import watches, photo
   assert.equal(ctx.db.load().watches.length, 1);
 });
 
-test('Section 18: SW v49 activate deletes v48 shell and photo caches while keeping v49 caches', async () => {
+test('Section 18: SW v50 activate deletes v48 and v49 shell and photo caches while keeping v50 caches', async () => {
   const swSource = read('app/sw.js');
-  assert.match(swSource, /const VERSION = 49;/);
+  assert.match(swSource, /const VERSION = 50;/);
   const cacheNames = new Set([
     'mrtictoctalk-vault-app-shell-48',
     'mrtictoctalk-vault-app-photos-48',
     'mrtictoctalk-vault-app-shell-49',
     'mrtictoctalk-vault-app-photos-49',
+    'mrtictoctalk-vault-app-shell-50',
+    'mrtictoctalk-vault-app-photos-50',
     'unrelated-cache-1'
   ]);
   const listeners = {};
@@ -561,8 +563,10 @@ test('Section 18: SW v49 activate deletes v48 shell and photo caches while keepi
   await waitPromise;
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-48'), false, 'v48 shell deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-48'), false, 'v48 photos deleted');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-49'), true, 'v49 shell preserved');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-49'), true, 'v49 photos preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-49'), false, 'v49 shell deleted so cached v49 split-search.mjs is refreshed');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-49'), false, 'v49 photos deleted');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-50'), true, 'v50 shell preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-50'), true, 'v50 photos preserved');
   assert.equal(cacheNames.has('unrelated-cache-1'), true, 'unrelated cache untouched');
 });
 
