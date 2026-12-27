@@ -2041,3 +2041,122 @@ for (const mid of [false,true]) test('R7-12 CSV refuses an overlapping import, g
   assert.equal(c.files.length,0);
   assert.equal(c.storage.getItem(STATUS),null);
 });
+
+function round8(name, run) {
+  test(name, async t => {
+    const request = navigator.locks.request.bind(navigator.locks);
+    t.mock.method(navigator.locks,'request',(name,callback) => request(name,async () => callback()));
+    await run(t);
+  });
+}
+
+round8('R8-1 Replace restores same date services in either order alongside a later service', async t => {
+  const c = await fixture(t);
+  const other = c.shared.openCollection(c.storage);
+  const service = (description,cost,date='2025-01-01') => ({date,cost,description,nextDate:''});
+  const inspection = service('Inspection',100);
+  const repair = service('Repair',4500);
+  const polish = service('Polish',200,'2026-02-02');
+  const imported = service('Imported',300);
+  for (const services of [[inspection,repair],[repair,inspection],[inspection,inspection],[inspection,imported]]) {
+    await other.update(c.shared.vaultEdit({services},c.watch),other.load().revision);
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches = [c.shared.vaultEdit({services:[imported]},c.watch)];
+    c.onRead = async () => {
+      const state = other.load();
+      if (state.watches[0].vault.services[0].description !== 'Imported') return;
+      c.onRead = null;
+      await other.update(c.shared.vaultEdit({services:[imported,polish]},state.watches[0]),state.revision);
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',kept);
+    const restored = other.load().watches[0].vault.services;
+    assert.deepEqual(restored.filter(row => row.date === inspection.date),services);
+    assert.deepEqual(restored.filter(row => row.date !== inspection.date),[polish]);
+    assert.equal(c.backup.importJournalState(),'none');
+  }
+});
+
+round8('R8-2 deleting a sealed edit never resurrects the quarantined main copy', async t => {
+  const c = await fixture(t);
+  const vault = await load('app/collection-store.js');
+  c.storage.m = new Map(JSON.parse(read('_tools/tests/vault-disable-f54f7bec9.json')));
+  const plain = c.storage.m.get(COLLECTION);
+  vault.install(c.storage);
+  t.after(() => vault._debug.reset(c.storage));
+  await vault.unlock(PASS);
+  const state = c.db.load();
+  assert.equal(state.watches[0].model,'Sealed edit');
+  await c.db.remove(state.watches[0].id,state.revision);
+  await vault.flush();
+  for (const reload of [false,true]) {
+    await vault.lock();
+    if (reload) { vault._debug.reset(c.storage); vault.install(c.storage); }
+    await vault.unlock(PASS);
+    assert.deepEqual(c.db.load().watches,[]);
+    assert.equal(c.storage.m.get(COLLECTION),plain);
+  }
+});
+
+round8('R8-3 unmarked main disable photos recover for both exports and disable after reload', async t => {
+  const {c,vault,idb,reopen} = await setupPhotos(t);
+  c.photos = {first:photoURL('first'),second:photoURL('second')};
+  await vault.enableEncryption(PASS);
+  for (const id of Object.keys(c.photos)) idb.records.set(id,photo(id));
+  for (let i=0; i<2; i++) {
+    reopen();
+    await vault.unlock(PASS);
+    for (const id of Object.keys(c.photos)) assert.ok(idb.records.get(id).sealed);
+    await vault.verifyExportPhotos(c.photos);
+    for (const kind of ['bundle','encrypted']) assert.match(await c.run(kind),/^Backup generated/);
+    // The mock DOM retains closed dialogs. Discard the first before reopening.
+    c.elements.splice(c.elements.findIndex(el => el.tag === 'dialog'));
+    await vault.lock();
+  }
+  await vault.unlock(PASS);
+  await vault.disableEncryption(PASS);
+});
+
+round8('R8-4 rollback removes only the assignment for a discarded imported watch', async t => {
+  const c = await fixture(t);
+  const original = {binders:[binder],assign:{[c.id]:binder.id}};
+  c.storage.setItem(bindersKey,JSON.stringify(original));
+  const bundle = await c.backup.buildBundle(c);
+  bundle.collection.watches.push({...c.watch,id:'incoming',model:'New'});
+  await assert.rejects(c.backup.stagedImport(c.latestPhotos,journal =>
+    c.backup.importBundle(bundle,{...c,journal}),() => {
+    assert.ok(c.db.load().watches.some(row => row.id === 'incoming'));
+    const state = JSON.parse(c.storage.getItem(bindersKey));
+    state.assign.incoming = binder.id;
+    c.storage.setItem(bindersKey,JSON.stringify(state));
+    return false;
+  }),/put back|newer changes/i);
+  assert.deepEqual(c.db.load().watches.map(row => row.id),[c.id]);
+  assert.deepEqual(JSON.parse(c.storage.getItem(bindersKey)),original);
+  assert.equal(c.backup.importJournalState(),'none');
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+});
+
+round8('R8-5 identical save after blocked plain rollback still inherits a rejected date', async t => {
+  const c = await fixture(t);
+  for (const save of [true,false]) {
+    const other = c.shared.openCollection(c.storage);
+    c.onRead = async () => {
+      if (!other.load().backed_up_on) return;
+      c.onRead = null;
+      if (save) await other.update(c.watch,other.load().revision);
+      else setArchive(c,{[c.id]:sold});
+      c.storage.failOn = key => key === COLLECTION;
+    };
+    assert.equal(await c.run('bundle'),changed);
+    assert.ok(c.storage.getItem(pendingKey));
+    c.storage.failOn = null;
+    const state = other.load();
+    assert.ok(state.backed_up_on);
+    await other.update(state.watches[0],state.revision);
+    await c.backup.cleanupOrphanPhotoCopies();
+    assert.equal(other.load().backed_up_on,'');
+    assert.ok(c.shared.needsBackup(other.load()));
+    assert.equal(c.storage.getItem(pendingKey),null);
+  }
+});

@@ -408,6 +408,9 @@ async function cleanPendingReceipt() {
       }
     }
     await verifyPersistedRecords();
+    const live = db.load();
+    if (live.error || (live.backed_up_on === intent.date && intent.previous !== intent.date &&
+        ledger().sequence < intent.sequence)) return showUnconfirmed(live);
     // A committed ledger, a superseding receipt, or a write that never
     // reached the date requires no correction.
     retireReceipt(intent);
@@ -441,13 +444,12 @@ async function rollbackReceipt(db, intent) {
       return true;
     } catch { /* Retry using a fresh handle. The durable intent stays armed. */ }
   }
-  // A plain store that rejected both writes has no deferred encrypted
-  // flush. Pin cleanup to its last observed revision so a later independent
-  // legacy markBackedUp is not mistaken for a save during this rollback.
+  // Pin the latest revision without ending verification. Even an identical
+  // save can carry the provisional date across a blocked rollback.
   if (!vaultStatus().enabled && pendingReceipt()?.id === intent.id) {
     try {
       const live = db.load();
-      if (await ownsReceipt(live, intent)) writePending({ ...intent, verifying: false, token: receiptToken(live) });
+      if (await ownsReceipt(live, intent)) writePending({ ...intent, token: receiptToken(live) });
     } catch { /* The existing durable marker remains armed. */ }
   }
   return false;
@@ -501,7 +503,10 @@ async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = t
         writePending(attempt);
       }
       // A save during verification inherits our provisional date, even for identical rows.
-      attempt.verifying = sameReceipt(db.load(), receipt);
+      // If the snapshot already diverged before verification began, a later
+      // identical revision could instead be an independent legacy receipt.
+      const initial = captureLocal(db);
+      attempt.verifying = sameReceipt(initial.current, receipt) && initial.fingerprint === start.fingerprint;
       const committed = !failed && await photoLock(async () => {
         if (eligible() && await matchingRevision(db, latestPhotos, start) !== null &&
             eligible() && await matchingRevision(db, latestPhotos, start) !== null &&
@@ -765,9 +770,27 @@ function undoFields(before, written, live) {
   if (live === written || (live != null && written != null && same(live, written))) return before;
   if (Array.isArray(written) && Array.isArray(live)) {
     const rows = [...(before ?? []), ...written, ...live];
-    const identity = rows.every(row => row?.id) ? row => row.id :
-      rows.every(row => row?.date) ? row => row.date : stable;
-    return undoRows(before ?? [], written, live, identity);
+    if (rows.every(row => row?.id)) return undoRows(before ?? [], written, live);
+    if (!rows.every(row => row?.date)) return undoRows(before ?? [], written, live, stable);
+    if ([before ?? [], written, live].every(list =>
+        new Set(list.map(row => row.date)).size === list.length)) {
+      return undoRows(before ?? [], written, live, row => row.date);
+    }
+    // Count identical rows independently in each snapshot.
+    const numbered = list => {
+      const counts = new Map();
+      return list.map(row => {
+        const key = stable(row);
+        const n = counts.get(key) ?? 0;
+        counts.set(key, n + 1);
+        return { id: n + ':' + key, row };
+      });
+    };
+    const original = numbered(before ?? []);
+    const restored = undoRows(original, numbered(written), numbered(live));
+    // A row shared with the import must keep its place among restored peers.
+    const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
+    return [...original.filter(entry => remaining.delete(entry.id)).map(entry => entry.row), ...remaining.values()];
   }
   if (written && live && typeof written === 'object' && typeof live === 'object' &&
       !Array.isArray(written) && !Array.isArray(live)) {
@@ -916,17 +939,33 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       await (vaultModule.default ?? globalThis.VaultStore).locked(key, async () => restore());
     } else await supportLock(restore);
   }
-  if (Object.hasOwn(writes.keys, BINDERS_KEY)) {
+  if (Object.hasOwn(writes.keys, BINDERS_KEY)) await supportLock(() => {
     const saved = localStorage.getItem(BINDERS_KEY);
     if (saved !== null) {
       const state = JSON.parse(saved);
-      const watches = new Set(openCollection().load().watches.map(row => row.id));
+      const restored = openCollection().load();
+      if (restored.error) throw Error(restored.error);
+      const watches = new Set(restored.watches.map(row => row.id));
       const binders = new Set(state.binders.map(row => row.id));
+      let corrected = false;
+      if (snapshot.base && writes.keys[COLLECTION_KEY]) {
+        const original = JSON.parse(snapshot.base.keys[COLLECTION_KEY] ?? 'null') ?? snapshot.legacy;
+        const prior = new Set(original.watches.map(row => row.id));
+        // Later receipt writes can include a sibling's newly added watches.
+        const imported = snapshot.history?.[COLLECTION_KEY]?.[0]?.written ?? writes.keys[COLLECTION_KEY];
+        for (const { id } of JSON.parse(imported).watches) {
+          if (!prior.has(id) && !watches.has(id) && Object.hasOwn(state.assign, id)) {
+            delete state.assign[id];
+            corrected = true;
+          }
+        }
+      }
       if (Object.entries(state.assign).some(([watch, id]) => !watches.has(watch) || !binders.has(id))) {
         throw Error('The restored binder assignments could not be verified.');
       }
+      if (corrected) localStorage.setItem(BINDERS_KEY, JSON.stringify(state));
     }
-  }
+  });
   let photos = snapshot.photos ?? null;
   if (!photos && expectsPhotoCopies(snapshot)) {
     try { photos = await loadPhotoCopies(snapshot); }

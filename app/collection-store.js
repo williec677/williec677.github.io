@@ -85,7 +85,7 @@ async function checkSnapshot() {
 const photoMemory = new Map();
 const pendingPhotos = new Set();
 const failedPhotos = new Set();
-let clearBaseline, handledWishlist;
+let clearBaseline, handledWishlist, quarantinedCollection;
 const retryBases = new Map();
 const listeners = new Set();
 
@@ -573,6 +573,7 @@ export async function refreshEncrypted() {
         raw.get(SEALED_KEY) !== envelope) throw Error(changedElsewhere);
     memory = new Map(payload.entries);
     handledWishlist = payload.handledWishlist;
+    quarantinedCollection = payload.quarantinedCollection;
     revision = payload.revision ?? 0;
     loadedEnvelope = envelope;
     pendingRotation = rotation;
@@ -589,7 +590,7 @@ async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   requireCurrentEnvelope();
   const key = activeKey;
-  const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], handledWishlist });
+  const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], handledWishlist, quarantinedCollection });
   let envelope = await sealAtRest(key, salt, payload, iterations);
   // Verify the round trip before touching the committed copy.
   const check = JSON.parse(await openAtRest(key, envelope));
@@ -869,8 +870,14 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
             // Main could leave an unmarked disable copy. Keep ambiguous
             // versions for recovery rather than replacing committed edits.
             if (!setup && !preferSealed) {
+              const fingerprint = await rotationPhotoDigest(COLLECTION, text);
+              if (payload.quarantinedCollection === fingerprint) continue;
               const sealed = new Map(original.watches.map(row => [row.id, JSON.stringify(row)]));
-              if (incoming.watches.some(row => sealed.has(row.id) && sealed.get(row.id) !== JSON.stringify(row))) continue;
+              if (incoming.watches.some(row => sealed.has(row.id) && sealed.get(row.id) !== JSON.stringify(row))) {
+                payload.quarantinedCollection = fingerprint;
+                changed = true;
+                continue;
+              }
             }
             incoming.watches = union(original.watches, incoming.watches, row => row.id);
             for (const key of ['held', 'conflicts']) incoming[key] = union(original[key], incoming[key], JSON.stringify);
@@ -1031,6 +1038,21 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     await discardDisableCopies(disabling);
     const plain = (await readRawPhotos()).filter(row => isLivePhotoRecord(row) && !row.sealed);
     if (plain.length) await applyPhotoChanges(await Promise.all(plain.map(row => encryptPhotoRecord(row, opened.key))), []);
+  } else if (!setup && !rotationId) {
+    // Main could stop after writing plaintext photos without a disable marker.
+    const plain = (await readRawPhotos()).filter(row => isLivePhotoRecord(row) && !row.sealed);
+    if (plain.length) {
+      const sealed = await Promise.all(plain.map(row => encryptPhotoRecord(row, opened.key)));
+      await updatePhotosIfCurrent(async rows => {
+        const current = new Map(rows.map(row => [row.id, row]));
+        const puts = [];
+        for (const [index, photo] of plain.entries()) {
+          const live = current.get(photo.id);
+          if (live && !live.sealed && await samePhoto(live, photo)) puts.push(sealed[index]);
+        }
+        return puts;
+      });
+    }
   }
   if (setup) await promoteSetup(setup, opened.key);
   let incompleteRecovery = false;
@@ -1079,6 +1101,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   if (disabling) raw.remove(DISABLE_KEY);
   memory = new Map(payload.entries);
   handledWishlist = payload.handledWishlist;
+  quarantinedCollection = payload.quarantinedCollection;
   photoMemory.clear();
   for (const record of decrypted) photoMemory.set(record.id, record);
   activeKey = opened.key;
@@ -1201,7 +1224,7 @@ export async function changePassphrase(current, next) {
     // Prepare the new-key collection envelope and every new-key photo in memory, and verify each one.
     let newEnvelope, newPhotos;
     try {
-      const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], handledWishlist });
+      const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], handledWishlist, quarantinedCollection });
       newEnvelope = await sealAtRest(newKey, newSalt, payload, ITERATIONS);
       const check = JSON.parse(await openAtRest(newKey, newEnvelope));
       if (check.revision !== revision + 1 || JSON.stringify(check.entries) !== JSON.stringify([...memory.entries()])) {
@@ -1379,7 +1402,7 @@ export const _debug = {
     }
     delete native.getAll;
     loadedEnvelope = null; pendingCommits = 0;
-    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; failedPhotos.clear(); retryBases.clear(); handledWishlist = undefined; clearBaseline = null; photoError = null; lastWriteError = null; unsaved = false; keyChangeInProgress = committingChange = cancelChange = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; failedPhotos.clear(); retryBases.clear(); handledWishlist = quarantinedCollection = undefined; clearBaseline = null; photoError = null; lastWriteError = null; unsaved = false; keyChangeInProgress = committingChange = cancelChange = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 
