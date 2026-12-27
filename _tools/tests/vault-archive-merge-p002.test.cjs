@@ -240,7 +240,7 @@ test('Section 5 (4/8): conflicting archive classifications resolve deterministic
   const conflict = verified.archiveSummary.archiveConflicts[0];
   assert.equal(conflict.id, sharedWatch.id);
   assert.equal(conflict.resolution, 'incoming');
-  assert.match(read('app/backup.js'), /A newer decision to make a watch active takes precedence over an older archive\./);
+  assert.match(read('app/backup.js'), /When both decisions have timestamps, the newer decision wins\./);
   assert.deepEqual(conflict.existing, { reason: 'sold', archived_on: '2026-03-01' });
   assert.deepEqual(conflict.incoming, { reason: 'traded', archived_on: '2026-10-15' });
 });
@@ -590,4 +590,59 @@ test('Section 18: multi-tab storage sync and permanent erase clear active watche
   assert.equal(res.ok, true);
   assert.equal(ctx.db.load().watches.length, 0);
   assert.deepEqual(getArchive(ctx), {});
+});
+
+test('Mixed precision keeps local decisions across repeated merges regardless of the calendar date', async () => {
+  const { mergePreferences } = await load('app/vault-organize.mjs');
+  const active = { status: 'active', at: '2026-12-02T12:00:00.000Z' };
+  const explicit = { archived: {}, archive_status_history: { watch: [active] } };
+  for (const archived_on of ['2026-12-01', '2026-12-02', '2026-12-03']) {
+    const legacy = { archived: { watch: { reason: 'sold', archived_on } } };
+    for (const [local, incoming, result] of [[explicit, legacy, 'active'], [legacy, explicit, 'archived']]) {
+      let current = local;
+      for (let pass = 0; pass < 3; pass++) {
+        const { prefs, archive } = mergePreferences(current, incoming);
+        assert.deepEqual(prefs.archived, local.archived);
+        assert.deepEqual(prefs.archive_status_history, explicit.archive_status_history);
+        assert.deepEqual(archive.classificationChanges, [{ id: 'watch', before: result,
+          incoming: result === 'active' ? 'archived' : 'active', result, decidedBy: 'current' }]);
+        assert.equal(archive.archiveConflicts.length, 1);
+        assert.equal(archive.archiveConflicts[0].mixedPrecision, true);
+        assert.equal(archive.archiveConflicts[0].resolution, 'existing');
+        if (pass) assert.deepEqual(prefs, current);
+        current = structuredClone(prefs);
+      }
+    }
+  }
+});
+
+test('Explicit decisions override stale calendar dates and exact timestamp ties stay local', async () => {
+  const { mergePreferences } = await load('app/vault-organize.mjs');
+  const at = '2026-12-02T12:00:00.000Z';
+  const entry = { reason: 'traded', archived_on: '2027-01-01' };
+  const local = { archived: { watch: entry }, archive_status_history: { watch: [{ status: 'active', at }] } };
+  const remote = { archived: { watch: entry }, archive_status_history: { watch: [{ status: 'archived', at, ...entry }] } };
+  assert.deepEqual(mergePreferences(local, remote).prefs.archived, {});
+  assert.deepEqual(mergePreferences(remote, local).prefs.archived, remote.archived);
+  remote.archive_status_history.watch[0].at = '2026-12-02T12:00:01.000Z';
+  assert.deepEqual(mergePreferences(local, remote).prefs.archived, remote.archived);
+});
+
+test('Two legacy dates still compare by day and a fresh explicit action supersedes a retained conflict', async () => {
+  const { mergePreferences, recordArchiveEvent } = await load('app/vault-organize.mjs');
+  const older = { archived: { watch: { reason: 'traded', archived_on: '2026-12-01' } } };
+  const newer = { archived: { watch: { reason: 'sold', archived_on: '2026-12-03' } } };
+  for (const [a, b] of [[older, newer], [newer, older]]) {
+    assert.deepEqual(mergePreferences(a, b).prefs.archived, newer.archived);
+  }
+  const activation = { status: 'active', at: '2026-12-02T12:00:00.000Z' };
+  const active = { archived: {}, archive_status_history: { watch: [activation] } };
+  const { prefs } = mergePreferences(older, active);
+  assert.equal(prefs.archive_legacy_kept.watch, activation.at);
+  prefs.archive_status_history = recordArchiveEvent(prefs.archive_status_history, 'watch', {
+    status: 'active', at: '2026-12-04T12:00:00.000Z'
+  });
+  const next = mergePreferences(prefs, newer);
+  assert.deepEqual(next.prefs.archived, {});
+  assert.equal(next.prefs.archive_legacy_kept, undefined);
 });

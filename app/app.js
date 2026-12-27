@@ -533,8 +533,14 @@ function activeWatches() {
 function archivedWatches() {
   return splitArchive(state?.watches ?? [], archiveMap()).archived;
 }
+function clearLegacyDecision(prefs, id) {
+  if (!prefs.archive_legacy_kept) return;
+  delete prefs.archive_legacy_kept[id];
+  if (!Object.keys(prefs.archive_legacy_kept).length) delete prefs.archive_legacy_kept;
+}
 function saveArchive(next, id, event) {
   const current = readLocal(PREFS, {});
+  clearLegacyDecision(current, id);
   current.archived = next;
   current.archive_status_history = recordArchiveEvent(current.archive_status_history, id, event);
   localStorage.setItem(PREFS, JSON.stringify(current));
@@ -1287,6 +1293,7 @@ async function cleanDeletedWatch(id) {
   try {
     const prefs = readLocal(PREFS, {});
     if (prefs.archived?.[id] || prefs.archive_status_history?.[id]) {
+      clearLegacyDecision(prefs, id);
       delete prefs.archived?.[id];
       delete prefs.archive_status_history?.[id];
       localStorage.setItem(PREFS, JSON.stringify(prefs));

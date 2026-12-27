@@ -94,25 +94,21 @@ export function latestArchiveEvent(history, id) {
   return typeof id === 'string' && ID.test(id) && Array.isArray(history?.[id]) ? cleanEvents(history[id]).at(-1) : undefined;
 }
 
-// A later date-only archive can survive an earlier explicit activation across repeated merges.
 function decision(entry, event) {
-  if (entry && (!event || (event.status === 'active' && entry.archived_on >= event.at.slice(0, 10)) ||
-      (event.status === 'archived' && entry.archived_on !== event.archived_on && entry.archived_on > event.at.slice(0, 10)))) {
-    return { entry, day: entry.archived_on };
-  }
-  if (!event) return null;
-  return { at: event.at, day: event.at.slice(0, 10), entry: event.status === 'active' ? null : {
+  if (!event) return entry ? { entry, day: entry.archived_on } : null;
+  return { at: event.at, entry: event.status === 'active' ? null : {
     reason: event.reason ?? entry?.reason ?? 'other',
     archived_on: event.archived_on ?? entry?.archived_on ?? event.at.slice(0, 10)
   } };
 }
 
 export function mergeArchiveMaps(existingArchive, incomingArchive, {
-  mode = 'merge', currentHistory = {}, incomingHistory = {}, sharedIds
+  mode = 'merge', currentHistory = {}, incomingHistory = {}, sharedIds,
+  currentLegacy = {}, incomingLegacy = {}
 } = {}) {
   const cur = readArchive({ archived: existingArchive });
   const inc = readArchive({ archived: incomingArchive });
-  const classificationChanges = [], archiveConflicts = [];
+  const classificationChanges = [], archiveConflicts = [], legacyIds = [];
   if (mode === 'replace' || mode === 'empty') {
     const total = Object.keys(inc).length;
     return { merged: inc, archivedImported: total, archivedPreserved: 0, archivedTotal: total, archiveConflicts, classificationChanges };
@@ -123,33 +119,38 @@ export function mergeArchiveMaps(existingArchive, incomingArchive, {
   for (const id of ids) {
     const a = Object.hasOwn(cur, id) ? cur[id] : null;
     const b = Object.hasOwn(inc, id) ? inc[id] : null;
-    const local = decision(a, latestArchiveEvent(currentHistory, id));
-    const remote = decision(b, latestArchiveEvent(incomingHistory, id));
-    // Exact ties and ambiguous mixed-precision ties stay local. Preserve legacy archive tie behaviour.
+    const localEvent = latestArchiveEvent(currentHistory, id);
+    const remoteEvent = latestArchiveEvent(incomingHistory, id);
+    // A timestamp retained for audit after a mixed-precision conflict is not a local decision.
+    const local = decision(a, a && currentLegacy?.[id] === localEvent?.at ? null : localEvent);
+    const remote = decision(b, b && incomingLegacy?.[id] === remoteEvent?.at ? null : remoteEvent);
     let takeIncoming = Boolean(remote);
+    const mixedPrecision = Boolean(local && remote && Boolean(local.at) !== Boolean(remote.at));
     if (local && remote) {
       if (local.at && remote.at) takeIncoming = remote.at > local.at;
+      else if (mixedPrecision) takeIncoming = false;
       else if (local.day !== remote.day) takeIncoming = remote.day > local.day;
-      else takeIncoming = !local.at && !remote.at && !sameArchive(a, b);
+      else takeIncoming = !sameArchive(a, b);
     }
-    const resolved = (takeIncoming ? remote : local)?.entry;
+    const chosen = takeIncoming ? remote : local;
+    const resolved = chosen?.entry;
+    if (resolved && !chosen.at && (localEvent || remoteEvent)) legacyIds.push(id);
     if (resolved) {
       merged[id] = resolved;
       if (takeIncoming) archivedImported++;
       else archivedPreserved++;
     }
     const resolution = takeIncoming ? 'incoming' : 'existing';
-    const classificationDiffers = Boolean(a) !== Boolean(b) && (!sharedIds || sharedIds.has(id));
-    const detailsDiffer = a && b && !sameArchive(a, b);
+    const classificationDiffers = Boolean(local?.entry) !== Boolean(remote?.entry) && (!sharedIds || sharedIds.has(id));
+    const detailsDiffer = local?.entry && remote?.entry && !sameArchive(local.entry, remote.entry);
     if (!classificationDiffers && !detailsDiffer) continue;
     if (classificationDiffers) {
-      classificationChanges.push({ id, before: a ? 'archived' : 'active', incoming: b ? 'archived' : 'active',
-        result: resolved ? 'archived' : 'active', decidedBy: local && remote && (!local.at || !remote.at)
-          ? 'legacy-date' : takeIncoming ? 'incoming' : 'current' });
+      classificationChanges.push({ id, before: local?.entry ? 'archived' : 'active', incoming: remote?.entry ? 'archived' : 'active',
+        result: resolved ? 'archived' : 'active', decidedBy: takeIncoming ? 'incoming' : 'current' });
     }
-    archiveConflicts.push({ id, existing: a, incoming: b, resolved, resolution });
+    archiveConflicts.push({ id, existing: local?.entry ?? null, incoming: remote?.entry ?? null, resolved, resolution, mixedPrecision });
   }
-  return { merged: { ...merged }, archivedImported, archivedPreserved, archivedTotal: Object.keys(merged).length, archiveConflicts, classificationChanges };
+  return { merged: { ...merged }, legacyIds, archivedImported, archivedPreserved, archivedTotal: Object.keys(merged).length, archiveConflicts, classificationChanges };
 }
 
 function sameArchive(a, b) {
@@ -160,7 +161,10 @@ export function mergePreferences(existingPrefs, incomingPrefs, { mode = 'merge',
   const cur = mode === 'merge' && plain(existingPrefs) ? existingPrefs : {};
   const inc = plain(incomingPrefs) ? incomingPrefs : {};
   const currentHistory = readArchiveHistory(cur), incomingHistory = readArchiveHistory(inc);
-  const archive = mergeArchiveMaps(cur.archived, inc.archived, { mode, currentHistory, incomingHistory, sharedIds });
+  const archive = mergeArchiveMaps(cur.archived, inc.archived, {
+    mode, currentHistory, incomingHistory, sharedIds,
+    currentLegacy: cur.archive_legacy_kept, incomingLegacy: inc.archive_legacy_kept
+  });
   const base = { ...inc, ...cur };
   if (Object.keys(archive.merged).length || plain(cur.archived) || plain(inc.archived)) base.archived = archive.merged;
   else delete base.archived;
@@ -170,6 +174,14 @@ export function mergePreferences(existingPrefs, incomingPrefs, { mode = 'merge',
       history[id] = cleanEvents([...(Object.hasOwn(history, id) ? history[id] : []), ...events]);
     }
     base.archive_status_history = history;
+  }
+  // Preserve the union without promoting a rejected timestamp on the next merge.
+  // Empty restores carry the original markers unchanged.
+  if (mode === 'merge') {
+    if (archive.legacyIds.length) {
+      base.archive_legacy_kept = Object.fromEntries(archive.legacyIds.map(id =>
+        [id, base.archive_status_history[id].at(-1).at]));
+    } else delete base.archive_legacy_kept;
   }
   return { prefs: base, archive };
 }

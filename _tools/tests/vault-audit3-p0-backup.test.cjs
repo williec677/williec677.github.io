@@ -227,7 +227,7 @@ test('TEST 07: unarchived watch stays active after older merge and report lists 
   assert.equal(after.counts.active_watches, 2);
   assert.equal(verified.archiveSummary.archiveConflicts.length, 1);
   assert.deepEqual(verified.archiveSummary.classificationChanges, [
-    { id, before: 'active', incoming: 'archived', result: 'active', decidedBy: 'legacy-date' }
+    { id, before: 'active', incoming: 'archived', result: 'active', decidedBy: 'current' }
   ]);
   const dom = mockDOM();
   ctx.backup.renderReport(document.body, verified);
@@ -253,6 +253,9 @@ test('TEST 08: all archive reasons, absent decisions, same-day ties and newer ac
     const { verified } = await runVerifiedImport(ctx, newer);
     assert.equal(verified.archiveSummary.archiveConflicts.length, 1);
     assert.equal(getArchive(ctx)[id].reason, reason);
+    // Only two explicit timestamps can establish that activation came later.
+    ctx.storage.setItem(PREFS, JSON.stringify({ archived: old.prefs.archived,
+      archive_status_history: { [id]: [{ ...archived, reason }] } }));
     newer.prefs.archive_status_history[id].push(active);
     await runVerifiedImport(ctx, newer);
     assert.deepEqual(getArchive(ctx), {});
@@ -404,5 +407,69 @@ test('Bundle tools show restored mode and verification, then report a rolled-bac
     assert.equal(ctx.db.load().watches.length, 2);
   } finally {
     globalThis.window = previous;
+  }
+});
+
+for (const sealed of [false, true]) for (const populated of [false, true]) {
+  test('Empty pre-PR-217 ' + (sealed ? 'encrypted' : 'plain') + (populated ? ' populated merge' : ' empty restore'), async () => {
+    const ctx = await fixture();
+    if (populated) await runVerifiedImport(ctx, historical());
+    const before = await ctx.backup.buildBundle(ctx);
+    const json = read('_tools/tests/fixtures/pre-pr-217/empty.json');
+    const bundle = ctx.backup.readBundle(sealed
+      ? await ctx.cryptoMod.decryptBackup(read('_tools/tests/fixtures/pre-pr-217/empty.cvault'), PASS) : json);
+    assert.deepEqual(bundle, JSON.parse(json));
+    assert.deepEqual(Object.keys(bundle.counts), Object.keys(historical().counts));
+    assert.ok(Object.values(bundle.counts).every(n => n === 0));
+    const { verified, after } = await runVerifiedImport(ctx, bundle);
+    assert.equal(verified.mode, populated ? 'merge' : 'empty');
+    assert.deepEqual(verified.derivedKeys, ctx.backup.ACTIVE_COUNT_KEYS);
+    assert.deepEqual(after.counts, before.counts);
+    assert.deepEqual(after.collection.watches, before.collection.watches);
+    assert.deepEqual(after.collection.vault_photos, before.collection.vault_photos);
+    assert.deepEqual(after.wishlist, before.wishlist);
+    assert.deepEqual(after.prefs, before.prefs);
+  });
+}
+
+test('Verified repeated mixed-precision imports preserve local status, totals and conflict reporting in both directions', async () => {
+  for (const date of ['2026-12-01', '2026-12-02', '2026-12-03']) {
+    for (const localActive of [true, false]) {
+      const ctx = await fixture();
+      const legacy = historical();
+      legacy.prefs.archived[id].archived_on = date;
+      const explicit = historical();
+      explicit.prefs = { archived: {}, archive_status_history: { [id]: [archived, active] } };
+      explicit.counts = ctx.backup.countBundle(explicit);
+      explicit.backup_format_version = 2;
+      const local = localActive ? explicit : legacy;
+      const incoming = localActive ? legacy : explicit;
+      const { after: before } = await runVerifiedImport(ctx, local);
+      assert.doesNotMatch(ctx.backup.restoreQuestion(before, incoming, 'merge'), /would change/);
+      let previous;
+      for (let n = 0; n < 3; n++) {
+        const { verified, after } = await runVerifiedImport(ctx, incoming);
+        assert.deepEqual(after.prefs.archived, local.prefs.archived);
+        assert.deepEqual(after.prefs.archive_status_history, explicit.prefs.archive_status_history);
+        if (previous) assert.deepEqual(after.prefs, previous);
+        previous = after.prefs;
+        for (const key of ctx.backup.ACTIVE_COUNT_KEYS) assert.equal(after.counts[key], before.counts[key]);
+        assert.deepEqual(after.collection.watches, before.collection.watches);
+        assert.deepEqual(after.collection.vault_photos, before.collection.vault_photos);
+        const summary = verified.archiveSummary;
+        assert.equal(summary.archiveConflicts.length, 1);
+        assert.equal(summary.classificationChanges.length, 1);
+        assert.equal(summary.classificationChanges[0].result, localActive ? 'active' : 'archived');
+        const dom = mockDOM();
+        ctx.backup.renderReport(document.body, verified);
+        assert.ok(dom.text().includes(id + ' (date only vs timestamp, kept local'));
+        installMockCanvasDocument();
+      }
+      const saved = await ctx.backup.buildBundle(ctx);
+      const fresh = await fixture();
+      await runVerifiedImport(fresh, saved);
+      const { after } = await runVerifiedImport(fresh, incoming);
+      assert.deepEqual(after.prefs, previous);
+    }
   }
 });

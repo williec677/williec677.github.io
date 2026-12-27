@@ -1090,8 +1090,8 @@ export function renderReport(host, report, heading = 'Restore verification repor
       const summaryText = 'Archived watches: ' + arch.archivedTotal + ' total (' +
         arch.archivedImported + ' imported, ' + arch.archivedPreserved + ' preserved, ' +
         conflicts.length + (conflicts.length === 1 ? ' conflict' : ' conflicts') + ').' +
-        ' A newer decision to make a watch active takes precedence over an older archive.' +
-        (conflicts.length ? ' Conflicts resolved: ' + conflicts.map(c => c.id + ' (' + c.resolution + ': ' +
+        ' When both decisions have timestamps, the newer decision wins.' +
+        (conflicts.length ? ' Conflicts resolved: ' + conflicts.map(c => c.id + ' (' + (c.mixedPrecision ? 'date only vs timestamp, kept local' : c.resolution) + ': ' +
           (c.resolved?.reason ?? 'active') + (c.resolved?.archived_on ? ' on ' + c.resolved.archived_on : '') + ')').join('; ') + '.' : '');
       host.append(make('p', summaryText, 'migration-archive-summary'));
       const changes = arch.classificationChanges ?? [];
