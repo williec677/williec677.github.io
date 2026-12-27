@@ -1,7 +1,7 @@
 import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {
-  readArchive, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
+  readArchive, recordArchiveEvent, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
   valueCategories, backupStatusText, storageText
 } from './vault-organize.mjs';
 
@@ -533,9 +533,10 @@ function activeWatches() {
 function archivedWatches() {
   return splitArchive(state?.watches ?? [], archiveMap()).archived;
 }
-function saveArchive(next) {
+function saveArchive(next, id, event) {
   const current = readLocal(PREFS, {});
   current.archived = next;
+  current.archive_status_history = recordArchiveEvent(current.archive_status_history, id, event);
   localStorage.setItem(PREFS, JSON.stringify(current));
 }
 
@@ -1283,6 +1284,14 @@ async function commitWatch(change, deleting = false) {
 async function cleanDeletedWatch(id) {
   let complete = true;
   selection.delete(id);
+  try {
+    const prefs = readLocal(PREFS, {});
+    if (prefs.archived?.[id] || prefs.archive_status_history?.[id]) {
+      delete prefs.archived?.[id];
+      delete prefs.archive_status_history?.[id];
+      localStorage.setItem(PREFS, JSON.stringify(prefs));
+    }
+  } catch { complete = false; }
   try { saveBinders(binderData()); }
   catch { complete = false; }
   try {
@@ -2497,7 +2506,10 @@ window.addEventListener('vault-unlocked', () => { privateDomCleared = false; rel
 function setWatchArchived(watch, archive, reason = 'other') {
   try {
     const map = archiveMap();
-    saveArchive(archive ? archiveWatch(map, watch.id, { reason, archived_on: today() }) : unarchiveWatch(map, watch.id));
+    const at = new Date().toISOString();
+    const details = { reason, archived_on: today() };
+    saveArchive(archive ? archiveWatch(map, watch.id, details) : unarchiveWatch(map, watch.id),
+      watch.id, archive ? { status: 'archived', at, ...details } : { status: 'active', at });
   } catch (error) {
     status('This watch could not be ' + (archive ? 'archived' : 'unarchived') + '. Nothing was changed. ' + (error?.message ?? ''));
     return;
@@ -2681,7 +2693,7 @@ function showRecoveryProblem(messageText) {
       if (!window.confirm(backupModule.UNENCRYPTED_EXPORT_WARNING + '\n\nDownload this unencrypted copy now?')) return;
       const bundle = await backupModule.buildBundle({ db: database, latestPhotos });
       downloadText(JSON.stringify(bundle, null, 2) + '\n', 'MrTicTocTalk-Full-Vault-Bundle.json');
-      feedback.textContent = 'Your current Vault data was exported. Keep the file private.';
+      feedback.textContent = 'Backup generated: your current Vault data was exported. Keep the file private.';
     } catch (error) {
       feedback.textContent = 'The export could not be created: ' + (error?.message ?? error);
     }

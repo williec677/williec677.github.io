@@ -1,0 +1,115 @@
+{
+  "format": "mrtictoctalk-vault-bundle-v1",
+  "version": 1,
+  "exported_on": "2026-12-27T04:04:34.768Z",
+  "collection": {
+    "format": "mrtictoctalk.collection",
+    "version": 1,
+    "exported_on": "2026-12-26",
+    "watches": [
+      {
+        "id": "a2bf787e-e60f-4bbc-ac48-2c9f5a3f8af8",
+        "catalogue_id": null,
+        "brand": "Omega",
+        "model": "Speedmaster",
+        "reference": "310",
+        "era": "unknown",
+        "source": "manual",
+        "added_on": "2026-12-26",
+        "purchase_date": "",
+        "last_service": "",
+        "next_service": "",
+        "purchase": 1100000,
+        "estimate": 1200000,
+        "condition": "",
+        "box_papers": "",
+        "notes": ""
+      },
+      {
+        "id": "23d86691-405d-4071-9e8d-cfa5c9878639",
+        "catalogue_id": null,
+        "brand": "Seiko",
+        "model": "Diver",
+        "reference": "SKX",
+        "era": "unknown",
+        "source": "manual",
+        "added_on": "2026-12-26",
+        "purchase_date": "",
+        "last_service": "",
+        "next_service": "",
+        "purchase": 35000,
+        "estimate": 45000,
+        "condition": "",
+        "box_papers": "",
+        "notes": "",
+        "vault": {
+          "id": "23d86691-405d-4071-9e8d-cfa5c9878639",
+          "legacyName": "",
+          "legacyExpenses": 0,
+          "estimateDate": "",
+          "warrantyDate": "",
+          "services": [
+            {
+              "date": "2025-05-01",
+              "cost": 5000,
+              "description": "Seal replacement",
+              "nextDate": ""
+            }
+          ]
+        }
+      }
+    ],
+    "conflicts": [],
+    "held": [],
+    "backed_up_on": "2026-12-26",
+    "value_history": [],
+    "binders": {
+      "binders": [],
+      "assign": {}
+    },
+    "vault_photos": {
+      "version": 1,
+      "photos": {
+        "23d86691-405d-4071-9e8d-cfa5c9878639": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAIAAgDAREAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAVAQEBAAAAAAAAAAAAAAAAAAAFCP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ADSVWEf/2Q=="
+      }
+    }
+  },
+  "wishlist": [
+    {
+      "id": "133987f4-1ad3-48ee-bad7-aa88bb1a15a6",
+      "brand": "Oris",
+      "model": "Aquis",
+      "reference": "123",
+      "target": 200000
+    }
+  ],
+  "prefs": {
+    "archived": {
+      "23d86691-405d-4071-9e8d-cfa5c9878639": {
+        "reason": "sold",
+        "archived_on": "2026-12-01"
+      }
+    }
+  },
+  "recovery_copy": null,
+  "dismissed_ownership": null,
+  "counts": {
+    "watch_records": 2,
+    "owner_photos": 1,
+    "wishlist": 1,
+    "wrist_check_days": 0,
+    "wrist_check_entries": 0,
+    "serial_numbers": 0,
+    "binders": 0,
+    "binder_assignments": 0,
+    "valuations": 2,
+    "valuation_total_cents": 1245000,
+    "purchase_total_cents": 1135000,
+    "service_records": 1,
+    "value_history_points": 0,
+    "conflicts": 0,
+    "held_records": 0,
+    "preferences": 1,
+    "recovery_copy": 0
+  }
+}

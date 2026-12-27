@@ -4,7 +4,7 @@ import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
 import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
-import { mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
+import { backupStatusText, mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
 
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
@@ -39,7 +39,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     const raw = localStorage.getItem(recoveryKey);
     parseBackup(raw);
     download(raw, 'Vault-recovery.json', 'application/json');
-    return 'Your recovery copy is ready.';
+    return 'Backup generated: your recovery copy is ready.';
   }));
   controls.push(mode, recovery);
   let busy = false;
@@ -57,6 +57,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       input.disabled = false;
       controls.forEach(control => { control.disabled = false; });
       refreshControls();
+      refreshBackupStatus(db);
       if (document.activeElement === document.body && !feedback.closest('[hidden]')) feedback.focus();
     }
   }
@@ -76,11 +77,11 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     } else content = vaultCSV(current);
     download(content, 'MrTicTocTalk-Vault.' + format, json ? 'application/json' : 'text/csv;charset=utf-8');
     // A spreadsheet is not a complete backup, so it never resets the backup reminder.
-    if (!json || !resetsBackupReminder('json')) return 'Your export is ready to download. It is not encrypted.';
+    if (!json || !resetsBackupReminder('json')) return 'Backup generated: your export is ready to download. It is not encrypted.';
     try { await db.markBackedUp(current.revision); }
-    catch { return 'Your export is ready to download. The backup reminder could not be updated.'; }
+    catch { return 'Backup generated: your export is ready to download. The backup reminder could not be updated.'; }
     finally { reload(); }
-    return 'Your export is ready to download.';
+    return 'Backup generated: your export is ready to download.';
   }
 
   async function restoreRecords(incoming, action, current) {
@@ -160,7 +161,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       if (photoStore) await latestPhotos().catch(() => {});
     }
     const note = collectionNotice({ ...restored, conflicts: [] });
-    return ['Backup imported.', skipped ? skipped + (skipped === 1 ? ' photo was skipped.' : ' photos were skipped.') : '', note]
+    return ['Backup restored: collection imported.', skipped ? skipped + (skipped === 1 ? ' photo was skipped.' : ' photos were skipped.') : '', note]
       .filter(Boolean).join(' ');
   }
 
@@ -168,7 +169,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   byId('export-csv').addEventListener('click', () => operation(() => exportCollection('csv')));
   byId('export-wishlist').addEventListener('click', () => operation(() => {
     download(wishlistBackup(wishlist.load()), 'MrTicTocTalk-Wishlist.json', 'application/json');
-    return 'Your Wishlist export is ready to download. It is not encrypted, and it does not reset the collection backup reminder.';
+    return 'Backup generated: your Wishlist export is ready to download. It is not encrypted, and it does not reset the collection backup reminder.';
   }));
 
   const showClear = () => { clear.hidden = !input.files.length; };
@@ -194,7 +195,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         }
         await stagedImport(latestPhotos, () => wishlist.merge(wanted));
         reloadWishlist();
-        note = 'Wishlist backup imported. For matching IDs, the saved Wishlist entry was kept.';
+        note = 'Backup restored: Wishlist imported. For matching IDs, the saved Wishlist entry was kept.';
       } else note = await importCollection(raw);
       if (note) { mode.value = 'merge'; input.value = ''; clear.hidden = true; }
       return note ?? 'Restore cancelled.';
@@ -206,6 +207,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
 
 // ---------- Full Vault bundle (one file for moving to vault.mrtictoctalk.com) ----------
+const FORMAT_VERSION = 2;
+const APP_VERSION = 'vault-sw-51';
 export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
@@ -495,11 +498,12 @@ export async function stagedImport(latestPhotos, work, verify) {
     await restoreVaultSnapshot(snapshot, latestPhotos);
     await clearJournal();
   };
-  const fail = async message => {
+  const fail = async (message, verification) => {
     try { await rollback(); }
     catch { throw Error('The import failed and the original records could not be restored yet. They are kept in a recovery copy and will be restored the next time the app opens.'); }
     const failure = Error(message + ' Your original records and photos were restored unchanged.');
     failure.rolledBack = true;
+    if (verification) failure.verification = verification;
     throw failure;
   };
   let result, check = null;
@@ -510,7 +514,7 @@ export async function stagedImport(latestPhotos, work, verify) {
     await fail(error?.message ?? String(error));
   }
   if (verificationFailed(check)) {
-    await fail('The imported records did not match the backup.');
+    await fail('The imported records did not match the backup.', check);
   }
   await clearJournal();
   return { result, check, rolledBack: false };
@@ -643,8 +647,8 @@ export function verifyRecords({ bundle, before, after, mode }) {
     if (!got || !same({ ...got, date: undefined }, { ...point, date: undefined })) problems.value_history.push(date);
   }
 
-  const bp = obj(bundle.prefs), fp = obj(before?.prefs), ap = obj(after.prefs);
-  const { prefs: wantPrefs, archive: archiveSummary } = mergePreferences(empty ? {} : fp, bp, { mode: empty ? 'empty' : 'merge' });
+  const ap = obj(after.prefs);
+  const { prefs: wantPrefs, archive: archiveSummary } = archivePlan(before, bundle, mode);
   for (const [key, value] of Object.entries(wantPrefs)) {
     if (key === 'archived') continue;
     if (!same(ap[key], value)) problems.preferences.push(key);
@@ -705,6 +709,7 @@ export function verifyRecords({ bundle, before, after, mode }) {
       archivedImported: archiveSummary.archivedImported,
       archivedPreserved: archiveSummary.archivedPreserved,
       archivedTotal: archiveSummary.archivedTotal,
+      classificationChanges: archiveSummary.classificationChanges,
       archiveConflicts: archiveSummary.archiveConflicts
     },
     status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH'
@@ -723,7 +728,8 @@ export async function buildBundle({ db, latestPhotos }) {
   const collection = JSON.parse(withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll()));
   const wishlist = jsonOr(localStorage.getItem(WISHLIST_KEY), []);
   const bundle = {
-    format: BUNDLE_FORMAT, version: 1, exported_on: new Date().toISOString(),
+    format: BUNDLE_FORMAT, version: 1, backup_format_version: FORMAT_VERSION, app_version: APP_VERSION,
+    exported_on: new Date().toISOString(),
     collection,
     wishlist: Array.isArray(wishlist) ? wishlist : [],
     prefs: readLocal(PREFS, {}),
@@ -799,7 +805,7 @@ export function expectedMergedCounts(before, bundle) {
   const historyDates = new Set([...list(fc.value_history), ...list(bc.value_history)].map(p => p.date));
   const conflictKeys = new Set([...list(fc.conflicts), ...list(bc.conflicts)].map(pair => stable(pair)));
   const heldKeys = new Set([...list(fc.held), ...list(bc.held)].map(item => stable(item)));
-  const mergedPrefs = mergePreferences(obj(before?.prefs), obj(bundle?.prefs), { mode: 'merge' });
+  const mergedPrefs = archivePlan(before, bundle, 'merge');
   const { active: activeMerged, archived: archivedMerged } = splitArchive(merged, mergedPrefs.archive.merged);
   const valued = merged.filter(w => w.purchase != null || w.estimate != null);
   const activeValued = activeMerged.filter(w => w.purchase != null || w.estimate != null);
@@ -839,10 +845,73 @@ export const COUNT_LABELS = {
   held_records: 'Held unreadable records', preferences: 'Preferences', recovery_copy: 'Recovery copy'
 };
 
+export const ACTIVE_COUNT_KEYS = Object.freeze([
+  'active_watches', 'archived_watches', 'active_valuation_total_cents', 'active_purchase_total_cents'
+]);
+
+export function normalizeBackupCounts(bundle, computed = countBundle(bundle)) {
+  const stored = bundle.counts;
+  const counts = {}, derivedKeys = [], invalidKeys = [];
+  if (stored != null && obj(stored) !== stored) invalidKeys.push('counts');
+  for (const key of Object.keys(computed)) {
+    if (stored == null || !Object.hasOwn(stored, key) || stored[key] === undefined) {
+      counts[key] = computed[key];
+      derivedKeys.push(key);
+    } else {
+      counts[key] = stored[key];
+      if (!Number.isFinite(counts[key]) || counts[key] < 0) invalidKeys.push(key);
+    }
+  }
+  return { counts, derivedKeys, invalidKeys, legacy: derivedKeys.length > 0 };
+}
+
+function archivePlan(before, bundle, mode) {
+  const existing = new Set(list(before?.collection?.watches).map(w => w.id));
+  const sharedIds = new Set(list(bundle.collection?.watches).map(w => w?.id).filter(id => existing.has(id)));
+  return mergePreferences(before?.prefs, bundle.prefs, { mode, sharedIds });
+}
+
+export function restoreQuestion(before, bundle, mode) {
+  if (mode === 'empty') return 'Import this Full Vault bundle into your empty Vault?';
+  const changes = archivePlan(before, bundle, mode).archive.classificationChanges;
+  const n = changes.filter(change => change.before !== change.result).length;
+  return 'Merge this Full Vault bundle into your existing Vault? Saved details are kept when records match.' +
+    (n ? ' ' + n + ' watch(es) would change between active and archived. Your newer archive decisions on this device are kept.' : '');
+}
+
+// Check the source independently of merged totals, while the rollback journal is still live.
+export async function restoreVerifiedBundle(bundle, before, { db, latestPhotos, reloadWishlist }) {
+  const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
+  let normalized, source;
+  const { check } = await stagedImport(latestPhotos, () => importBundle(bundle, {
+    db, latestPhotos, reloadWishlist, mode,
+    onValidated() {
+      const computed = countBundle(bundle);
+      normalized = normalizeBackupCounts(bundle, computed);
+      source = compareCounts(normalized.counts, computed);
+    }
+  }), async restoredCounts => {
+    const after = await buildBundle({ db, latestPhotos });
+    const { counts: original, derivedKeys, invalidKeys } = normalized;
+    const expectedCounts = mode === 'merge' ? expectedMergedCounts(before, bundle) : original;
+    const counts = compareCounts(expectedCounts, restoredCounts);
+    const records = verifyRecords({ bundle, before, after, mode });
+    const sourceValid = !invalidKeys.length && source.status === 'PASS';
+    const pass = sourceValid && counts.status === 'PASS' && records.status === 'PASS';
+    return {
+      rows: sourceValid ? counts.rows : source.rows, sourceValid, mode, records, derivedKeys, invalidKeys,
+      archiveSummary: records.archiveSummary,
+      formatVersion: bundle.backup_format_version ?? 1, status: pass ? 'PASS' : 'MISMATCH'
+    };
+  });
+  return check;
+}
+
 export function compareCounts(original, restored) {
   const rows = Object.keys(COUNT_LABELS).map(key => {
-    const a = Number(original?.[key] ?? 0), b = Number(restored?.[key] ?? 0);
-    return { key, label: COUNT_LABELS[key], original: a, restored: b, status: a === b ? 'PASS' : 'MISMATCH' };
+    const a = original?.[key], b = restored?.[key];
+    const equal = a === b && (a === undefined || (Number.isFinite(a) && a >= 0));
+    return { key, label: COUNT_LABELS[key], original: a, restored: b, status: equal ? 'PASS' : 'MISMATCH' };
   });
   return { rows, status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH' };
 }
@@ -878,7 +947,7 @@ export async function countStored({ db, latestPhotos }) {
 }
 
 // Restores a bundle by merging into this device. Saved details win on conflicts, matching the normal import.
-export async function importBundle(bundle, { db, latestPhotos, reloadWishlist }) {
+export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, mode = 'merge', onValidated }) {
   const { jpegFromDataUrl, splitPhotos, thumbFromBlob } = await import('../assets/js/vault-photos.js');
   const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
   const apart = splitPhotos(JSON.stringify(bundle.collection));
@@ -895,8 +964,8 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist })
   }
   if (apart.skipped) throw Error('This Full Vault bundle contains photos that could not be read. Nothing was changed.');
   const current = db.load();
+  onValidated?.();
   const restored = await db.restore(incoming, current.error ? 'replace' : 'merge', current.revision);
-  const ids = new Set(db.load().watches.map(w => w.id));
   if (apart.photos) {
     const photoStore = await latestPhotos();
     // Keep every owner photo in the bundle, including photos whose watch record is held or missing.
@@ -910,9 +979,9 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist })
     await openWishlist().merge(bundle.wishlist);
     reloadWishlist?.();
   }
-  if (bundle.prefs && typeof bundle.prefs === 'object' && !Array.isArray(bundle.prefs)) {
+  if (mode === 'empty' || obj(bundle.prefs) === bundle.prefs) {
     const existingPrefs = readLocal(PREFS, {});
-    const { prefs: nextPrefs } = mergePreferences(existingPrefs, bundle.prefs, { mode: current.error ? 'replace' : 'merge' });
+    const { prefs: nextPrefs } = mergePreferences(existingPrefs, bundle.prefs, { mode: current.error ? 'replace' : mode });
     localStorage.setItem(PREFS, JSON.stringify(nextPrefs));
   }
   if (typeof bundle.recovery_copy === 'string' && localStorage.getItem(RECOVERY_KEY) === null) {
@@ -960,7 +1029,7 @@ const make = (tag, text, className) => {
   return element;
 };
 
-export function renderReport(host, report, heading = 'Migration verification report') {
+export function renderReport(host, report, heading = 'Restore verification report') {
   host.replaceChildren();
   host.hidden = false;
   const modeNote = report.mode === 'empty'
@@ -977,7 +1046,9 @@ export function renderReport(host, report, heading = 'Migration verification rep
   verdict.setAttribute('role', 'status');
   const table = make('table', undefined, 'migration-report');
   const head = make('tr');
-  for (const label of ['Item', 'Original bundle', 'Restored here', 'Status']) {
+  const expected = report.mode === 'merge' && report.sourceValid ? 'Expected after merge' : 'Original bundle';
+  const actual = report.sourceValid === false ? 'Backup contents' : 'Restored here';
+  for (const label of ['Item', expected, actual, 'Status']) {
     const th = make('th', label); th.scope = 'col'; head.append(th);
   }
   const thead = make('thead'); thead.append(head); table.append(thead);
@@ -990,8 +1061,13 @@ export function renderReport(host, report, heading = 'Migration verification rep
   }
   table.append(body);
   host.append(make('h3', heading));
+  if (report.formatVersion) host.append(make('p', 'Backup format version ' + report.formatVersion +
+    (report.formatVersion === 1 ? ' (older format)' : '')));
+  if (report.derivedKeys?.length) host.append(make('p', 'Older backup format: ' + report.derivedKeys.length +
+    ' verification totals were calculated from the backup contents because this backup was made before those totals existed.'));
   if (modeNote) host.append(make('p', modeNote, 'migration-mode'));
   host.append(verdict, table);
+  if (report.status === 'MISMATCH' && report.error) host.append(make('p', report.error));
   if (report.records) {
     const detail = make('table', undefined, 'migration-report migration-records');
     const dhead = make('tr');
@@ -1009,14 +1085,20 @@ export function renderReport(host, report, heading = 'Migration verification rep
     detail.append(dbody);
     host.append(make('h3', 'Record by record checks'), detail);
     const arch = report.records.archiveSummary ?? report.archiveSummary;
-    if (arch && (arch.archivedTotal > 0 || arch.archiveConflicts?.length > 0)) {
+    if (arch) {
       const conflicts = arch.archiveConflicts ?? [];
       const summaryText = 'Archived watches: ' + arch.archivedTotal + ' total (' +
         arch.archivedImported + ' imported, ' + arch.archivedPreserved + ' preserved, ' +
         conflicts.length + (conflicts.length === 1 ? ' conflict' : ' conflicts') + ').' +
-        ' Already-archived watches remain archived if they appear un-archived in an import.' +
-        (conflicts.length ? ' Conflicts resolved: ' + conflicts.map(c => c.id + ' (' + c.resolution + ': ' + c.resolved.reason + (c.resolved.archived_on ? ' on ' + c.resolved.archived_on : '') + ')').join('; ') + '.' : '');
+        ' A newer decision to make a watch active takes precedence over an older archive.' +
+        (conflicts.length ? ' Conflicts resolved: ' + conflicts.map(c => c.id + ' (' + c.resolution + ': ' +
+          (c.resolved?.reason ?? 'active') + (c.resolved?.archived_on ? ' on ' + c.resolved.archived_on : '') + ')').join('; ') + '.' : '');
       host.append(make('p', summaryText, 'migration-archive-summary'));
+      const changes = arch.classificationChanges ?? [];
+      const active = changes.filter(c => c.result === 'active').length;
+      host.append(make('p', 'Archive classification changes: ' + changes.length + ' (kept active: ' + active +
+        ', archived: ' + (changes.length - active) + ')'));
+      for (const change of changes) host.append(make('p', change.id + ': ' + change.result));
     }
   }
 }
@@ -1042,7 +1124,14 @@ export function askPassphrase(message, confirmIt = false) {
     const ok = make('button', confirmIt ? 'Encrypt and download' : 'Open backup', 'primary'); ok.type = 'submit';
     const cancel = make('button', 'Cancel', 'secondary'); cancel.type = 'button';
     buttons.append(ok, cancel);
-    form.append(title, label, input, ...(confirmField ?? []), error, buttons);
+    form.append(title);
+    if (confirmIt) {
+      const warning = make('p', 'Warning: if you lose this passphrase, this encrypted backup cannot be opened. There is no way to recover or reset it. Store the passphrase somewhere safe and separate from the backup file.');
+      warning.id = 'vault-passphrase-loss-warning';
+      warning.setAttribute('role', 'note');
+      form.append(warning);
+    }
+    form.append(label, input, ...(confirmField ?? []), error, buttons);
     dialog.append(form);
     let result = null;
     const finish = value => { result = value; input.value = ''; if (confirmField) confirmField[1].value = ''; dialog.close(); };
@@ -1059,6 +1148,12 @@ export function askPassphrase(message, confirmIt = false) {
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
     input.focus();
   });
+}
+
+function refreshBackupStatus(db, host = byId('bundle-backup-status')) {
+  if (!host) return;
+  const current = db?.load();
+  host.textContent = backupStatusText(current?.backed_up_on, current?.watches?.length);
 }
 
 export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
@@ -1083,6 +1178,10 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
   const fileLabel = make('label', 'Import Full Vault Bundle or encrypted backup'); fileLabel.htmlFor = 'bundle-file';
   const importButton = make('button', 'Import Full Vault Bundle', 'secondary'); importButton.type = 'button';
   const actions = make('div', undefined, 'actions'); actions.append(exportEncrypted, exportBundle);
+  const status = make('p');
+  status.id = 'bundle-backup-status';
+  refreshBackupStatus(db, status);
+  section.append(status, make('p', 'Backup format version ' + FORMAT_VERSION + ' · App version ' + APP_VERSION));
   section.append(actions, bundleWarning, fileLabel, file, importButton, feedback, report);
   exportBundle.setAttribute('aria-describedby', 'unencrypted-bundle-warning');
   if (topSlot) topSlot.replaceWith(section);
@@ -1094,14 +1193,14 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     [exportBundle, exportEncrypted, importButton].forEach(b => { b.disabled = true; });
     try { feedback.textContent = await task() ?? ''; }
     catch (error) { feedback.textContent = error.message; }
-    finally { [exportBundle, exportEncrypted, importButton].forEach(b => { b.disabled = false; }); }
+    finally { refreshBackupStatus(db, status); [exportBundle, exportEncrypted, importButton].forEach(b => { b.disabled = false; }); }
   };
 
   exportBundle.addEventListener('click', () => guard(async () => {
     const bundle = await buildBundle({ db, latestPhotos });
     download(JSON.stringify(bundle, null, 2) + '\n', 'MrTicTocTalk-Full-Vault-Bundle.json', 'application/json');
     if (resetsBackupReminder('bundle')) await markCompleteBackup(db, reload);
-    return 'Your unencrypted Full Vault bundle is ready to download. Keep it private.';
+    return 'Backup generated: your unencrypted Full Vault bundle is ready to download. Keep it private.';
   }));
 
   exportEncrypted.addEventListener('click', () => guard(async () => {
@@ -1110,7 +1209,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     const bundle = await buildBundle({ db, latestPhotos });
     download(await encryptBackup(JSON.stringify(bundle), passphrase), 'MrTicTocTalk-Full-Vault-Encrypted.cvault', 'application/json');
     if (resetsBackupReminder('encrypted')) await markCompleteBackup(db, reload);
-    return 'Your encrypted Full Vault backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.';
+    return 'Backup generated: your encrypted Full Vault backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.';
   }));
 
   importButton.addEventListener('click', () => guard(async () => {
@@ -1128,45 +1227,23 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     if (!bundle) throw Error('Choose a Full Vault bundle. Use Import backup above for older backup files.');
     const before = await buildBundle({ db, latestPhotos });
     const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
-    const question = mode === 'empty'
-      ? 'Import this Full Vault bundle into your empty Vault?'
-      : 'Merge this Full Vault bundle into your existing Vault? Saved details are kept when records match.';
-    if (!window.confirm(question)) return 'Import cancelled.';
-    const original = bundle.counts ?? countBundle(bundle);
-    let staged;
-    let verified = null;
+    if (!window.confirm(restoreQuestion(before, bundle, mode))) return 'Import cancelled.';
+    let result;
     try {
-      // Verification runs inside the staged import, before the recovery journal is cleared, so a mismatch rolls back.
-      staged = await stagedImport(latestPhotos, () => importBundle(bundle, { db, latestPhotos, reloadWishlist }), async restoredCounts => {
-        const after = await buildBundle({ db, latestPhotos });
-        // Merge mode: the Vault keeps records that were already here, so totals are compared with the
-        // expected post-merge state (saved records plus incoming records), not with the backup alone.
-        // Empty mode: the restored Vault must match the backup exactly.
-        const expectedCounts = mode === 'merge' ? expectedMergedCounts(before, bundle) : original;
-        const counts = compareCounts(expectedCounts, restoredCounts);
-        const records = verifyRecords({ bundle, before, after, mode });
-        verified = {
-          ...counts,
-          mode,
-          records,
-          archiveSummary: records.archiveSummary,
-          status: counts.status === 'PASS' && records.status === 'PASS' ? 'PASS' : 'MISMATCH'
-        };
-        return verified;
-      });
+      result = await restoreVerifiedBundle(bundle, before, { db, latestPhotos, reloadWishlist });
     } catch (error) {
       reload?.();
-      const result = { status: 'FAILED', rows: [], error: error?.message ?? String(error) };
+      result = { formatVersion: bundle.backup_format_version ?? 1, status: 'FAILED', rows: [],
+        ...error?.verification, error: error?.message ?? String(error) };
       renderReport(report, result);
       return result.error;
     }
-    const result = verified ?? { status: 'FAILED', rows: [], error: 'The import could not be verified.' };
     reload?.();
     renderReport(report, result);
     file.value = '';
     const where = mode === 'empty' ? 'Imported into an empty Vault.' : 'Merged into your existing Vault.';
     return result.status === 'PASS'
-      ? where + ' Every count and every individual record matches.'
+      ? 'Backup restored: ' + where + ' PASS: Every count and every individual record matches.'
       : where + ' Some records do not match. Keep your original data and review the report.';
   }));
 }

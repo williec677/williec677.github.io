@@ -374,7 +374,7 @@ test('Phase 1 sharing and export privacy defaults are unchanged', () => {
   assert.match(html, /Export Encrypted Full Vault Backup|encrypted Full Vault backup/);
 });
 
-test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v50 and precaches the Phase 2 module', () => {
+test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v51 and precaches the Phase 2 module', () => {
   const layout = read('_layouts/vault-app.html');
   assert.ok(layout.includes('<script type="module">' + read('app/boot-app.js') + '<\/script>'));
   assert.ok(layout.includes('<style>' + read('app/app.css') + '</style>'));
@@ -386,7 +386,7 @@ test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v50 an
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.equal(hash(boot), 'aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 50;/);
+  assert.match(read('app/sw.js'), /const VERSION = 51;/);
   assert.match(read('app/sw.js'), /'\/app\/vault-organize\.mjs'/);
 });
 

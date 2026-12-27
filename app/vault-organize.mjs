@@ -11,7 +11,7 @@ const plain = value => value !== null && typeof value === 'object' && !Array.isA
 export function readArchive(prefs) {
   const raw = plain(prefs) ? prefs.archived : null;
   if (!plain(raw)) return {};
-  const out = {};
+  const out = Object.create(null);
   for (const [id, info] of Object.entries(raw)) {
     if (!ID.test(id)) continue;
     const entry = plain(info) ? info : {};
@@ -20,7 +20,7 @@ export function readArchive(prefs) {
       archived_on: typeof entry.archived_on === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.archived_on) ? entry.archived_on : ''
     };
   }
-  return out;
+  return { ...out };
 }
 
 export function archiveWatch(archive, id, { reason = 'other', archived_on = '' } = {}) {
@@ -45,74 +45,132 @@ export function pruneArchive(archive, watches) {
 export function splitArchive(watches, archive) {
   const map = readArchive({ archived: archive });
   const active = [], archived = [];
-  for (const watch of watches ?? []) (map[watch.id] ? archived : active).push(watch);
+  for (const watch of watches ?? []) (Object.hasOwn(map, watch.id) ? archived : active).push(watch);
   return { active, archived };
 }
 
 export const reasonLabel = reason => ({ sold: 'Sold', traded: 'Traded', gifted: 'Gifted', other: 'Archived' })[reason] ?? 'Archived';
 
-// Merges existing and incoming archive maps individually by watch identity so neither map can wipe the other.
-// Conflict resolution (merge mode, same watch ID with differing reason or archived_on):
-// the newer archived_on date wins; if dates are equal or both missing, the incoming record wins.
-// Every conflict is recorded in archiveConflicts so nothing is silently lost.
-export function mergeArchiveMaps(existingArchive, incomingArchive, { mode = 'merge' } = {}) {
-  const cur = readArchive({ archived: existingArchive });
-  const inc = readArchive({ archived: incomingArchive });
-  if (mode === 'replace' || mode === 'empty') {
-    const merged = { ...inc };
-    const total = Object.keys(merged).length;
-    return { merged, archivedImported: total, archivedPreserved: 0, archivedTotal: total, archiveConflicts: [] };
+function cleanEvents(events) {
+  const unique = new Map();
+  for (const e of events) {
+    if (!plain(e) || !['active', 'archived'].includes(e.status) || typeof e.at !== 'string' ||
+        !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(e.at) || !Number.isFinite(Date.parse(e.at))) continue;
+    const event = { status: e.status, at: new Date(e.at).toISOString() };
+    if (event.at.slice(0, 19) !== e.at.slice(0, 19)) continue;
+    if (e.reason !== undefined) {
+      if (!ARCHIVE_REASONS.includes(e.reason)) continue;
+      event.reason = e.reason;
+    }
+    if (e.archived_on !== undefined) {
+      if (typeof e.archived_on !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(e.archived_on) ||
+          !Number.isFinite(Date.parse(e.archived_on)) || new Date(e.archived_on).toISOString().slice(0, 10) !== e.archived_on) continue;
+      event.archived_on = e.archived_on;
+    }
+    unique.set(JSON.stringify(event), event);
   }
-  const merged = {};
-  const archiveConflicts = [];
-  let archivedImported = 0;
-  let archivedPreserved = 0;
-  const ids = new Set([...Object.keys(cur), ...Object.keys(inc)]);
-  for (const id of ids) {
-    const a = cur[id];
-    const b = inc[id];
-    if (a && !b) {
-      merged[id] = { ...a };
-      archivedPreserved++;
-      continue;
-    }
-    if (!a && b) {
-      merged[id] = { ...b };
-      archivedImported++;
-      continue;
-    }
-    if (a.reason === b.reason && a.archived_on === b.archived_on) {
-      merged[id] = { ...a };
-      archivedPreserved++;
-      continue;
-    }
-    // Conflict: pick newer archived_on (YYYY-MM-DD lexicographical == chronological); ties/missing favour incoming.
-    const existingNewer = Boolean(a.archived_on) && (!b.archived_on || a.archived_on > b.archived_on);
-    const resolution = existingNewer ? 'existing' : 'incoming';
-    const resolved = existingNewer ? { ...a } : { ...b };
-    merged[id] = resolved;
-    if (resolution === 'incoming') archivedImported++;
-    else archivedPreserved++;
-    archiveConflicts.push({ id, existing: { ...a }, incoming: { ...b }, resolved, resolution });
-  }
-  return {
-    merged,
-    archivedImported,
-    archivedPreserved,
-    archivedTotal: Object.keys(merged).length,
-    archiveConflicts
-  };
+  return [...unique.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-50);
 }
 
-// Merges app preferences without letting a shallow spread wipe individual archive entries.
-export function mergePreferences(existingPrefs, incomingPrefs, { mode = 'merge' } = {}) {
-  const cur = plain(existingPrefs) ? existingPrefs : {};
+export function readArchiveHistory(prefs) {
+  const raw = prefs?.archive_status_history;
+  const entries = [];
+  if (plain(raw)) for (const [id, events] of Object.entries(raw)) {
+    if (!ID.test(id) || !Array.isArray(events)) continue;
+    const valid = cleanEvents(events);
+    if (valid.length) entries.push([id, valid]);
+  }
+  return Object.fromEntries(entries);
+}
+
+export function recordArchiveEvent(history, id, event) {
+  const next = readArchiveHistory({ archive_status_history: history });
+  if (typeof id !== 'string' || !ID.test(id)) return next;
+  const events = cleanEvents([...(Object.hasOwn(next, id) ? next[id] : []), event]);
+  return events.length ? { ...next, [id]: events } : next;
+}
+
+export function latestArchiveEvent(history, id) {
+  return typeof id === 'string' && ID.test(id) && Array.isArray(history?.[id]) ? cleanEvents(history[id]).at(-1) : undefined;
+}
+
+// A later date-only archive can survive an earlier explicit activation across repeated merges.
+function decision(entry, event) {
+  if (entry && (!event || (event.status === 'active' && entry.archived_on >= event.at.slice(0, 10)) ||
+      (event.status === 'archived' && entry.archived_on !== event.archived_on && entry.archived_on > event.at.slice(0, 10)))) {
+    return { entry, day: entry.archived_on };
+  }
+  if (!event) return null;
+  return { at: event.at, day: event.at.slice(0, 10), entry: event.status === 'active' ? null : {
+    reason: event.reason ?? entry?.reason ?? 'other',
+    archived_on: event.archived_on ?? entry?.archived_on ?? event.at.slice(0, 10)
+  } };
+}
+
+export function mergeArchiveMaps(existingArchive, incomingArchive, {
+  mode = 'merge', currentHistory = {}, incomingHistory = {}, sharedIds
+} = {}) {
+  const cur = readArchive({ archived: existingArchive });
+  const inc = readArchive({ archived: incomingArchive });
+  const classificationChanges = [], archiveConflicts = [];
+  if (mode === 'replace' || mode === 'empty') {
+    const total = Object.keys(inc).length;
+    return { merged: inc, archivedImported: total, archivedPreserved: 0, archivedTotal: total, archiveConflicts, classificationChanges };
+  }
+  const merged = Object.create(null);
+  let archivedImported = 0, archivedPreserved = 0;
+  const ids = new Set([...Object.keys(cur), ...Object.keys(inc), ...Object.keys(currentHistory), ...Object.keys(incomingHistory)]);
+  for (const id of ids) {
+    const a = Object.hasOwn(cur, id) ? cur[id] : null;
+    const b = Object.hasOwn(inc, id) ? inc[id] : null;
+    const local = decision(a, latestArchiveEvent(currentHistory, id));
+    const remote = decision(b, latestArchiveEvent(incomingHistory, id));
+    // Exact ties and ambiguous mixed-precision ties stay local. Preserve legacy archive tie behaviour.
+    let takeIncoming = Boolean(remote);
+    if (local && remote) {
+      if (local.at && remote.at) takeIncoming = remote.at > local.at;
+      else if (local.day !== remote.day) takeIncoming = remote.day > local.day;
+      else takeIncoming = !local.at && !remote.at && !sameArchive(a, b);
+    }
+    const resolved = (takeIncoming ? remote : local)?.entry;
+    if (resolved) {
+      merged[id] = resolved;
+      if (takeIncoming) archivedImported++;
+      else archivedPreserved++;
+    }
+    const resolution = takeIncoming ? 'incoming' : 'existing';
+    const classificationDiffers = Boolean(a) !== Boolean(b) && (!sharedIds || sharedIds.has(id));
+    const detailsDiffer = a && b && !sameArchive(a, b);
+    if (!classificationDiffers && !detailsDiffer) continue;
+    if (classificationDiffers) {
+      classificationChanges.push({ id, before: a ? 'archived' : 'active', incoming: b ? 'archived' : 'active',
+        result: resolved ? 'archived' : 'active', decidedBy: local && remote && (!local.at || !remote.at)
+          ? 'legacy-date' : takeIncoming ? 'incoming' : 'current' });
+    }
+    archiveConflicts.push({ id, existing: a, incoming: b, resolved, resolution });
+  }
+  return { merged: { ...merged }, archivedImported, archivedPreserved, archivedTotal: Object.keys(merged).length, archiveConflicts, classificationChanges };
+}
+
+function sameArchive(a, b) {
+  return a.reason === b.reason && a.archived_on === b.archived_on;
+}
+
+export function mergePreferences(existingPrefs, incomingPrefs, { mode = 'merge', sharedIds } = {}) {
+  const cur = mode === 'merge' && plain(existingPrefs) ? existingPrefs : {};
   const inc = plain(incomingPrefs) ? incomingPrefs : {};
-  const archive = mergeArchiveMaps(cur.archived, inc.archived, { mode });
-  const base = mode === 'replace' || mode === 'empty' ? { ...inc } : { ...inc, ...cur };
-  const hasArchived = Object.keys(archive.merged).length > 0 || plain(cur.archived) || plain(inc.archived);
-  if (hasArchived) base.archived = archive.merged;
+  const currentHistory = readArchiveHistory(cur), incomingHistory = readArchiveHistory(inc);
+  const archive = mergeArchiveMaps(cur.archived, inc.archived, { mode, currentHistory, incomingHistory, sharedIds });
+  const base = { ...inc, ...cur };
+  if (Object.keys(archive.merged).length || plain(cur.archived) || plain(inc.archived)) base.archived = archive.merged;
   else delete base.archived;
+  if (Object.hasOwn(base, 'archive_status_history')) {
+    const history = { ...incomingHistory };
+    for (const [id, events] of Object.entries(currentHistory)) {
+      history[id] = cleanEvents([...(Object.hasOwn(history, id) ? history[id] : []), ...events]);
+    }
+    base.archive_status_history = history;
+  }
   return { prefs: base, archive };
 }
 
