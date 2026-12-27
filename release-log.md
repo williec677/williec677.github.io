@@ -2113,3 +2113,66 @@ Window checked: ~2026-12-23 6:16 PM ET through ~2026-12-24 8:20 AM ET. Published
 | 2026-12-24 | Fratello coverage of Dennison x Worn & Wound Experimental Series (already covered Dec 24 AM); Worn & Wound Hands-On review of Red 5 Watch Works "Project Butters"; Monochrome Best Chronographs / Dress Watches of 2026 recaps; Hodinkee Editors' Picks 2026 & Year in Review #15; Time+Tide Russell's 3 most worn watches of 2026; Professional Watches "Watches of The Terminal List" | RSS, web fetch | Skipped: already covered / hands-on review of existing watch / year end recaps and lists |
 
 Window checked: ~2026-12-24 8:15 AM ET through ~2026-12-24 12:16 PM ET. Published: rolex-hong-kong-data-breach-157050-affected-china-alerts-news (12:25 PM ET).
+
+## Check run 2026-12-24 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-24 | CHECK RUN: ~6:20 PM ET. Window ~2026-12-24 12:16 PM ET through ~2026-12-24 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement RSS; r/Watches & YouTube (web search); X (searchPostsAll + searchNews). | RSS, web search, X | 0 posts published (quiet Christmas Eve afternoon; nothing new worth covering) |
+| 2026-12-24 | Hodinkee F1 Weekend at Watches of Switzerland Wynn with Jacob & Co. (sponsored gathering) & Year in Review #14 Breguet Experimentale 1; WatchAdvice Konstantin Chaykin Santa 2027 Wristmon (already covered Dec 11); Deployant Arnold & Son Perpetual Moon 41.5 Red Gold Year of the Goat (launched Dec 17, 8 pcs, CHF 63,700, delayed press release writeup); Monochrome Best Chronographs of 2026 recap; no new Rolex breach or 2027 price list updates beyond Dec 24 AM/noon posts. | RSS, web search, X | Skipped: already covered / delayed ultra limited writeup / sponsored event / year end recaps / no new confirmed facts |
+
+Window checked: ~2026-12-24 12:16 PM ET through ~2026-12-24 6:20 PM ET. Published: none.
+
+## Check run 2026-12-25 ~8:20 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-25 | CHECK RUN: ~8:20 AM ET (Christmas Day). Window ~2026-12-24 6:20 PM ET through ~2026-12-25 8:20 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct; WatchPro USA fetch + web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Oracle Time, Escapement RSS; Horlogerie.no, Passion Horlogere, Radar Horologico; r/Watches & YouTube (web search); X (searchNews + searchPostsAll). | RSS, web fetch, web search, X | 0 posts published (quiet Christmas Day morning; nothing new worth covering) |
+| 2026-12-25 | Fratello Laurent Ferrier Square Auto Jubile (already covered Dec 22) & Top 5 Dress Watches of 2026; Monochrome Best GMT & Travel Watches of 2026 recap; aBlogtoWatch Favorite New Watch Releases of 2026; Time+Tide 10 Favourite Stories of 2026; Oracle Time Most Famous Gifted Watches in History; Deployant Christmas greeting; Passion Horlogere BA111OD Chapter 7 Chronometer Ceramic (already covered Nov 29 / Dec 6); Horlogerie.no The Clock House Japan PEANUTS collab (minor regional quartz collab); Radar Horologico Swiss museum exhibitions; no new Rolex data breach or 2027 price list updates beyond Dec 24 posts. | RSS, web fetch, web search, X | Skipped: already covered / year end recaps / holiday features / minor regional collab / no new confirmed developments |
+
+Window checked: ~2026-12-24 6:20 PM ET through ~2026-12-25 8:20 AM ET. Published: none.
+
+## Check run 2026-12-25 ~12:18 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-25 | CHECK RUN: ~12:18 PM ET (Christmas Day). Window ~2026-12-25 8:20 AM ET through ~2026-12-25 12:18 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct; WatchPro USA fetch + web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice RSS; Horlogerie.no; r/Watches (403 direct, web search); X (searchPostsAll + searchNews). | RSS, web fetch, web search, X | 0 posts published (quiet Christmas Day midday; nothing new worth covering) |
+| 2026-12-25 | Hodinkee Year In Review #13 (A. Lange & Sohne HQ archives, 9:00 AM ET); Time+Tide 7 of the best 2026 watches priced between US$1,000 and US$5,000 (9:31 AM ET); no new brand launches, price list updates, or Rolex data breach developments since the 8:20 AM ET check. | RSS, web fetch, web search, X | Skipped: year end recaps and lists; no new releases or confirmed news |
+
+Window checked: ~2026-12-25 8:20 AM ET through ~2026-12-25 12:18 PM ET. Published: none.
+
+## Check run 2026-12-25 ~6:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-25 | CHECK RUN: ~6:25 PM ET (Christmas Day evening). Window ~2026-12-25 12:18 PM ET through ~2026-12-25 6:25 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement RSS; Horlogerie.no; r/Watches (403 direct, web search) & YouTube (web search); X (searchNews + searchPostsAll). | RSS, web fetch, web search, X | 0 posts published (quiet Christmas Day afternoon/evening; nothing new worth covering) |
+| 2026-12-25 | Hodinkee Year In Review #12 (Longines Heritage Workshop, 1:00 PM ET); Worn & Wound Best of 2026 Readers' Poll: Best Debut Watch From a New Brand (2:00 PM ET); WatchAdvice MeisterSinger Pangaea 2026 burgundy limited editions (3:01 PM ET, already covered Dec 2) & Revisiting Baume & Mercier Clifton hands-on review (3:00 PM ET); X trending Christmas Rolex unboxing shares; no new brand launches, price list updates, or Rolex data breach developments since the 12:18 PM ET check. | RSS, web fetch, web search, X | Skipped: year end recaps/polls, already covered, hands-on revisit of existing model, no new confirmed news |
+
+Window checked: ~2026-12-25 12:18 PM ET through ~2026-12-25 6:25 PM ET. Published: none.
+
+## Check run 2026-12-26 ~8:15 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-26 | CHECK RUN: ~8:15 AM ET (Boxing Day). Window ~2026-12-25 6:25 PM ET through ~2026-12-26 8:15 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search + WatchPro USA), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Oracle Time (fetch error), Escapement RSS; r/Watches & YouTube (web search); X (searchNews + searchPostsAll). | RSS, web fetch, web search, X | 0 posts published (quiet Boxing Day morning; nothing new worth covering) |
+| 2026-12-26 | Fratello Paulin x OT: The Podcast Scratch Modul (5:00 AM ET, already covered Dec 16) & The GI's Cigarette-Ration Patek human-interest story (1:00 AM ET); Monochrome Petrolhead Corner Best of 2026; aBlogtoWatch Watches We Wore Most In 2026; Time+Tide 5 best Cartier releases of 2026; Premium Japan The Citizen AQ4100-65F Unryu washi dial (already logged/covered); Coronet Magazine analysis on rumored Jan 1, 2027 Rolex steel price hike & CPO premiums (no new official price list; rumor already covered Dec 24); X holiday watch gifts & Rolex Sydney Hobart Yacht Race start. | RSS, web fetch, web search, X | Skipped: year end recaps, human-interest feature, already covered models, opinion piece with no new confirmed facts |
+
+Window checked: ~2026-12-25 6:25 PM ET through ~2026-12-26 8:15 AM ET. Published: none.
+
+## Check run 2026-12-26 ~12:15 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-26 | CHECK RUN: ~12:15 PM ET (Boxing Day midday). Window ~2026-12-26 8:15 AM ET through ~2026-12-26 12:15 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, WatchPro USA + web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement RSS; Horlogerie.no; r/Watches (403 direct, web search) & YouTube (web search); X (searchNews + searchPostsAll). | RSS, web fetch, web search, X | 0 posts published (quiet Boxing Day midday; nothing new worth covering) |
+| 2026-12-26 | Hodinkee Year In Review #11 (Andersen Geneve Rattrapante Mondial, 9:00 AM ET); Monochrome Recap ABCs of Time 2026 (10:00 AM ET); Revolution Our Horological Wishes for 2027 Parts 1 & 2 (10:00 AM & 10:59 AM ET); aBlogtoWatch BA111OD Chapter 7 Chronometer Ceramic trio (10:00 AM ET, already covered Nov 29 & US price logged Dec 6); Worn & Wound Watches, Stories, & Gear (10:00 AM ET, mentions Dec 16 PetaPixel critique of Timex Analog Life AI apparel campaign, non-watch clothing skipped Dec 11); Time+Tide best 2026 watches $1,000 to $5,000 & weekly roundup (Seiko, Pragma, Laurent Ferrier already covered); no new brand launches, price hikes, or Rolex data breach updates. | RSS, web fetch, web search, X | Skipped: year end recaps, opinion/wish lists, already covered models, non-watch apparel story |
+
+Window checked: ~2026-12-26 8:15 AM ET through ~2026-12-26 12:15 PM ET. Published: none.
+
+## Check run 2026-12-26 ~6:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-26 | CHECK RUN: ~6:25 PM ET (Boxing Day evening). Window ~2026-12-26 12:15 PM ET through ~2026-12-26 6:25 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice RSS; r/Watches (403 direct, web search) & web search; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (quiet Boxing Day evening; nothing new worth covering) |
+| 2026-12-26 | Hodinkee Year In Review #10 (Philippe Dufour workshop visit, 1:00 PM ET); WatchAdvice Breguet Classique 7155 Chinese New Year 2027 Year of the Goat feature (3:01 PM ET, already covered Dec 9; headline cites 28 timepieces, piece count not yet confirmed on breguet.com, follow up stays open); WatchAdvice hands on TAG Heuer Aquaracer Professional 500 Date (existing model review); X trending collector chatter and Tissot PRX holiday campaign in Thailand; no new brand launches, official price lists, or Rolex data breach updates. | RSS, web fetch, web search, X | Skipped: year end recap, already covered model, hands on review of existing model, social chatter with no new confirmed news |
+
+Window checked: ~2026-12-26 12:15 PM ET through ~2026-12-26 6:25 PM ET. Published: none.
