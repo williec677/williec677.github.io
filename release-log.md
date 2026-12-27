@@ -2204,3 +2204,12 @@ Window checked: ~2026-12-26 6:25 PM ET through ~2026-12-27 8:20 AM ET. Published
 | 2026-12-27 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists (confirm or refute WatchPro and Watchvice); Huret Billon price when announced. | n/a | Open |
 
 Window checked: ~2026-12-27 8:15 AM ET through ~2026-12-27 12:15 PM ET. Published: https://mrtictoctalk.com/blancpain-fire-goat-chinese-calendar-2027-benrus-z-branch-wmt-no-war-isotope-dead-money-dritle-news/ (12:10 PM ET).
+
+## Check run 2026-12-27 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-27 | CHECK RUN: ~6:20 PM ET (Sunday evening). Window ~2026-12-27 12:15 PM ET through ~2026-12-27 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search), Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, Quill & Pad, G-Central, Deployant RSS; WatchRanker news page; r/Watches, r/MicrobrandWatches & Kickstarter (web search); X (searchNews). | RSS, web fetch, web search, X | 0 posts published (quiet Sunday afternoon/evening; nothing new worth covering) |
+| 2026-12-27 | Hodinkee Year In Review #8 (Making A Tudor video, 1:00 PM ET); WatchAdvice Hermès Slim d'Hermès Sous le Charme d'Orphée (12 pcs, 39.5mm white gold, H1950; already logged and skipped Nov 19, Nov 21 and Nov 27, métiers d'art, no official price) & watch customisation opinion; aBlogtoWatch Weekly Podcast #253 (Seiko, Rolex hack, Swiss scarcity; topics already covered); WatchRanker Dec 27 items (Rolex Germany list covered this morning, W&W 2027, Swiss exports, Rado Captain Cook Discover, Longines Conquest Chrono Ski Edition, all logged at midday); no official Rolex 2027 price lists, new brand launches or data breach updates. | RSS, web fetch, web search, X | Skipped: year end recap, previously skipped métiers d'art piece, opinion/podcast, already covered or logged |
+
+Window checked: ~2026-12-27 12:15 PM ET through ~2026-12-27 6:20 PM ET. Published: none.
