@@ -1,12 +1,12 @@
 import { photoLock, supportLock } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
-import { openCollection, newId, backupText, collectionNotice, MAX_FILE, parseBackup, today, vaultCSV } from '../watch-search/collection-store.js';
+import { openCollection, newId, backupText, collectionNotice, MAX_FILE, parseBackup, today, vaultCSV, vaultEdit } from '../watch-search/collection-store.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
 
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
-import { vaultLock, conditionalPhotoWrite, RECOVERY_KEY, flush as flushEncrypted, refreshEncrypted, status as vaultStatus, verifyExportPhotos, verifyPersisted } from './collection-store.js';
-import { backupStatusText, mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
+import { vaultLock, persistedPhotos, verifyPersistedRecords, conditionalPhotoWrite, RECOVERY_KEY, flush as flushEncrypted, refreshEncrypted, status as vaultStatus, verifyExportPhotos, verifyPersisted } from './collection-store.js';
+import { backupStatusText, mergePreferences, readArchive, readArchiveHistory, splitArchive } from './vault-organize.mjs';
 
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
@@ -66,11 +66,13 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
   async function exportCollection(format) {
     const json = format === 'json';
+    const wait = 'Wait for the import to finish, then export your records again.';
+    const start = json ? null : importStateNow();
+    if (start && importing(start)) throw Error(wait);
     const snapshot = json ? await captureBundle(db, latestPhotos) : captureLocal(db);
     const { current } = snapshot;
     let content;
     if (json) {
-      const wait = 'Wait for the import to finish, then export your records again.';
       if (snapshot.importing) throw Error(wait);
       checkPhotoLimit(snapshot.photos);
       const { withPhotos } = await import('../assets/js/vault-photos.js');
@@ -85,7 +87,11 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       if (revision === null) {
         throw Error('Your collection changed while the backup was being created. Generate another backup to include the latest changes.');
       }
-    } else content = vaultCSV(current);
+    } else {
+      content = vaultCSV(current);
+      const state = importStateNow();
+      if (importing(state) || state.generation !== start.generation) throw Error(wait);
+    }
     download(content, 'MrTicTocTalk-Vault.' + format, json ? 'application/json' : 'text/csv;charset=utf-8');
     await supportLock(() => recordExport(format));
     return json ? 'Collection records exported. This file is not encrypted.' :
@@ -401,6 +407,7 @@ async function cleanPendingReceipt() {
         window.dispatchEvent(new StorageEvent('storage', { key: COLLECTION_KEY }));
       }
     }
+    await verifyPersistedRecords();
     // A committed ledger, a superseding receipt, or a write that never
     // reached the date requires no correction.
     retireReceipt(intent);
@@ -418,18 +425,30 @@ async function rollbackReceipt(db, intent) {
       if (await ownsReceipt(current, intent)) {
         // Persist the inherited revision before undo, so a blocked rollback
         // can recognize the same save on restart without claiming later receipts.
-        if (intent.verifying || receiptToken(current) !== intent.token) {
-          intent.verifying = false;
+        if (receiptToken(current) !== intent.token) {
+          intent.verifying = true;
           intent.token = receiptToken(current);
           writePending(intent);
         }
         if (!await restoreDate(handle, intent.previous, intent)) continue;
-        await flushEncrypted();
       } else if (current.backed_up_on === intent.date && ledger().sequence < intent.sequence &&
           receiptToken(current) === intent.token) continue;
+      // The fallback handle shares the same memory. A corrected in-memory
+      // date is not proof that the encrypted envelope was repaired.
+      try { await verifyPersistedRecords(); }
+      catch { return false; }
       retireReceipt(intent);
       return true;
     } catch { /* Retry using a fresh handle. The durable intent stays armed. */ }
+  }
+  // A plain store that rejected both writes has no deferred encrypted
+  // flush. Pin cleanup to its last observed revision so a later independent
+  // legacy markBackedUp is not mistaken for a save during this rollback.
+  if (!vaultStatus().enabled && pendingReceipt()?.id === intent.id) {
+    try {
+      const live = db.load();
+      if (await ownsReceipt(live, intent)) writePending({ ...intent, verifying: false, token: receiptToken(live) });
+    } catch { /* The existing durable marker remains armed. */ }
   }
   return false;
 }
@@ -619,8 +638,10 @@ function preserveConcurrentRows(incoming, confirmed, live, action) {
   const current = new Map(live.watches.map(row => [row.id, row]));
   const rows = new Map(incoming.watches.map(row => [row.id, row]));
   for (const id of seen.keys()) if (!current.has(id)) rows.delete(id);
-  if (action === 'replace') {
-    for (const [id, row] of current) if (!same(seen.get(id), row)) rows.set(id, row);
+  for (const [id, row] of current) {
+    if (same(seen.get(id), row)) continue;
+    if (action === 'replace') rows.set(id, row);
+    else rows.delete(id);
   }
   return { ...incoming, watches: [...rows.values()] };
 }
@@ -762,13 +783,22 @@ function undoFields(before, written, live) {
   return live;
 }
 
-function undoRows(before, written, live, identity = row => row.id) {
+function undoWatch(before, written, live) {
+  // vaultEdit materializes defaults even when the user only changes valuation.
+  const empty = vaultEdit({}, { id: live.id }).vault;
+  const normalize = row => ({ ...row, vault: { ...empty, ...row.vault, id: live.id } });
+  const restored = undoFields(normalize(before), normalize(written), normalize(live));
+  if (!before.vault && same(restored.vault, empty)) delete restored.vault;
+  return restored;
+}
+
+function undoRows(before, written, live, identity = row => row.id, reconcile = undoFields) {
   const original = new Map(before.map(row => [identity(row), row]));
   const imported = new Map(written.map(row => [identity(row), row]));
   const current = new Map(live.map(row => [identity(row), row]));
   for (const [id, row] of imported) {
     if (!same(current.get(id), row)) {
-      if (current.has(id) && original.has(id)) current.set(id, undoFields(original.get(id), row, current.get(id)));
+      if (current.has(id) && original.has(id)) current.set(id, reconcile(original.get(id), row, current.get(id)));
       continue;
     }
     if (original.has(id)) current.set(id, original.get(id));
@@ -780,6 +810,31 @@ function undoRows(before, written, live, identity = row => row.id) {
   return [...current.values()];
 }
 
+function preserveArchiveDecisions(restored, written, live) {
+  const prior = readArchiveHistory(written), current = readArchiveHistory(live);
+  for (const id of new Set([...Object.keys(written.archived ?? {}), ...Object.keys(current)])) {
+    const entry = live.archived?.[id];
+    const event = current[id]?.at(-1);
+    if (same(entry, written.archived?.[id]) && (!event || same(event, prior[id]?.at(-1)))) continue;
+    // A later decision owns the entire classification, even on the same day.
+    for (const field of ['archived', 'archive_legacy_kept']) {
+      if (Object.hasOwn(live[field] ?? {}, id)) {
+        restored[field] = { ...restored[field], [id]: live[field][id] };
+      } else if (restored[field]) delete restored[field][id];
+    }
+  }
+}
+
+function preserveAssignedBinders(restored, live) {
+  const binders = new Map(restored.binders.map(row => [row.id, row]));
+  for (const id of Object.values(restored.assign)) {
+    const binder = binders.get(id) ?? live.binders.find(row => row.id === id);
+    if (!binder) throw Error('The binder assignment could not be verified.');
+    binders.set(id, binder);
+  }
+  restored.binders = [...binders.values()];
+}
+
 function undoSharedRecords(key, original, written, current) {
   if (!written || !current) return;
   const before = jsonOr(original, null), own = jsonOr(written, null), live = jsonOr(current, null);
@@ -787,6 +842,8 @@ function undoSharedRecords(key, original, written, current) {
     if (!own || !live || (original && !before)) throw Error('Keep the recovery copy until the saved data can be read.');
     const initial = before ?? emptyStores[key] ?? { format: own.format, version: own.version, wear: {}, serials: {} };
     const restored = undoFields(initial, own, live);
+    if (key === PREFS) preserveArchiveDecisions(restored, own, live);
+    if (key === BINDERS_KEY) preserveAssignedBinders(restored, live);
     if (!same(restored, live)) return JSON.stringify(restored);
   } else if (key === WISHLIST_KEY && Array.isArray(own) && Array.isArray(live)) {
     const rows = undoRows(before ?? [], own, live);
@@ -794,7 +851,8 @@ function undoSharedRecords(key, original, written, current) {
   } else if (key === COLLECTION_KEY && own?.watches && live?.watches && (!original || before?.watches)) {
     const restored = { ...live };
     for (const field of ['watches', 'conflicts', 'held']) {
-      restored[field] = undoRows(before?.[field] ?? [], own[field], live[field], field === 'watches' ? undefined : stable);
+      restored[field] = undoRows(before?.[field] ?? [], own[field], live[field], field === 'watches' ? undefined : stable,
+        field === 'watches' ? undoWatch : undoFields);
     }
     if (before && live.backed_up_on === own.backed_up_on) restored.backed_up_on = before.backed_up_on;
     if (!same(restored, live)) {
@@ -858,17 +916,32 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       await (vaultModule.default ?? globalThis.VaultStore).locked(key, async () => restore());
     } else await supportLock(restore);
   }
+  if (Object.hasOwn(writes.keys, BINDERS_KEY)) {
+    const saved = localStorage.getItem(BINDERS_KEY);
+    if (saved !== null) {
+      const state = JSON.parse(saved);
+      const watches = new Set(openCollection().load().watches.map(row => row.id));
+      const binders = new Set(state.binders.map(row => row.id));
+      if (Object.entries(state.assign).some(([watch, id]) => !watches.has(watch) || !binders.has(id))) {
+        throw Error('The restored binder assignments could not be verified.');
+      }
+    }
+  }
   let photos = snapshot.photos ?? null;
   if (!photos && expectsPhotoCopies(snapshot)) {
     try { photos = await loadPhotoCopies(snapshot); }
     catch { throw missingPhotoCopies(); }
     if (!photos || typeof photos !== 'object') throw missingPhotoCopies();
   } else if (!photos) photos = await loadPhotoCopies(snapshot);
-  if (legacy && photos && !latestPhotos) throw missingPhotoCopies();
+  if (!latestPhotos && ((legacy && photos) || Object.keys(writes.photos).length)) throw missingPhotoCopies();
   if (photos && latestPhotos) {
     const { jpegFromDataUrl, thumbFromBlob } = await import('../assets/js/vault-photos.js');
-    const now = (await photoRecords(await latestPhotos())) ?? {};
-    for (const id of new Set([...Object.keys(now), ...Object.keys(photos)])) {
+    const durable = await persistedPhotos();
+    const now = durable ?? await photoRecords(await latestPhotos());
+    if (!now) throw missingPhotoCopies();
+    const ids = new Set([...Object.keys(now), ...Object.keys(photos),
+      ...Object.keys(writes.photos), ...Object.keys(snapshot.base?.photos ?? {})]);
+    for (const id of ids) {
       if (now[id] === photos[id]) continue;
       const hash = now[id] == null ? null : await digest(now[id]);
       if (!legacy && Object.hasOwn(snapshot.base.photos, id) && !Object.hasOwn(writes.photos, id)) {
@@ -879,13 +952,15 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       const record = full && { full, ...await thumbFromBlob(full) };
       if (photos[id] && !record) throw missingPhotoCopies();
       if (!await photoLock(() => comparePhoto(latestPhotos, id, now[id], record))) {
-        if (legacy) throw missingPhotoCopies();
+        if (legacy || durable) throw missingPhotoCopies();
         kept = true;
-      }
+      } else if (photos[id] == null) delete now[id];
+      else now[id] = photos[id];
     }
+    if (durable && !same(now, await persistedPhotos())) throw missingPhotoCopies();
+    if (legacy && !durable && !same(photos, await photoRecords(await latestPhotos()))) throw missingPhotoCopies();
   }
   await flushEncrypted();
-  if (legacy && photos && !same(photos, await photoRecords(await latestPhotos()))) throw missingPhotoCopies();
   return kept;
 }
 

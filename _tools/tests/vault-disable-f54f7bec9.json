@@ -1,0 +1,10 @@
+[
+  [
+    "mrtictoctalk:vault-sealed:v1",
+    "{\"format\":\"mrtictoctalk-vault-at-rest-v1\",\"version\":1,\"cipher\":\"AES-256-GCM\",\"kdf\":\"PBKDF2-SHA256\",\"iterations\":600000,\"salt\":\"/n6fLzYcyOwERufMv9Ditg==\",\"iv\":\"MMp+Kc3k+hRG6Tfm\",\"data\":\"tS/52KjMxDsHB4uLf66D7433wAm69KYw9APn9cr5lKJDmRzWwwMjtQr0A+58azScI+cMu26O+tTpHKtTRTl5t6/T1xUIcN+OZ9hO4NMhavnWj+5s9Uq5FHEu0Insl5cE7+RObvV2OjxHA+osbyg1o0pcM11PyysX28TDKEw3zPCYCmyG8yoIGo1J+ZewGtJSvIq/BLENNl+YUb+9Lq6KTcPoL2acAulice2OHmd+ZtmU0VbjG7epKipAqa+3kWq6dVWc1pLHgm1NWtoB3uLMvC6kEBxVlTrTZ32cDihecjLdvspYaLeCc9L81opEgQhrui2UGXfyQUGWXbMqE5m3Lplqju7rRqc7zv6NZmh3h0JZHM2L08XL+sPa9lFOB7TqwC/CD3IwKYsGQ8ncdZxqYjXJ2hpyGM/UKIr1HGaomLCuDvmrM832dR73r2SxgW05hHopxNXGZiXqX1/JFs6h+NlVZWsYp6iH58RDdlZS6VIv+SB1vLZDmHZ8jWXMbDyh/suzDtNipGO7u+TSKgioQlW5GvRlph4rZzTXu6e2R91kqWlWlin73UXzVBAvZbCKJIT8HORNaPw/dPBAaa/8yVr+mgLyUD8Hoi6rQhzzP1UeWKNUW/vHsGkFwv2LKHiGxKTbyaxStY+iCI9ZIwWZa4dNC/6K6VHaX2Lv53O8dWA/npTGkJiYVQAcOtbtgDV9F8suABkHuX1ncK+js98LMs+G5u37bHF/FcbhJ3VO6f23HaEzjQRn2eRvlJ7UQx8RRW57xjQ0aasCI+Yu1fh0fv4uPheyRBcq++LR4rwUL49AWaMHoyPfvg==\"}"
+  ],
+  [
+    "mrtictoctalk:collection:v1",
+    "{\"watches\":[{\"id\":\"229b524e-a652-436f-855b-0dc20a974ea8\",\"catalogue_id\":null,\"brand\":\"Casio\",\"model\":\"Original\",\"reference\":\"F91\",\"era\":\"unknown\",\"source\":\"manual\",\"added_on\":\"2026-12-27\",\"purchase_date\":\"\",\"last_service\":\"\",\"next_service\":\"\",\"purchase\":null,\"estimate\":null,\"condition\":\"\",\"box_papers\":\"\",\"notes\":\"\"}],\"held\":[],\"conflicts\":[],\"backed_up_on\":\"\",\"format\":\"mrtictoctalk.collection\",\"version\":1,\"revision\":\"320ff25b-c490-4e33-8b12-d7a4508c8c76\"}"
+  ]
+]
