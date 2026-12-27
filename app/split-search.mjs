@@ -153,7 +153,7 @@ const APP_NICKNAME_OVERRIDES = new Map([
     references: ['16760', '16710'],
     alwaysMatchReferences: ['16760'],
     requireRedBlackBezel: true,
-    note: 'Applies to the original GMT-Master II 16760 and black/red bezel configurations of the 16710; not every 16710 is a Coke (Pepsi and all-black bezels are excluded).'
+    note: 'Coke applies to 16760 and to 16710 only with a documented black and red bezel.'
   }]
 ]);
 
@@ -439,6 +439,7 @@ export function createFastLookup(records, aliases = []) {
     return normalized.map(alias => {
       const bucket = brandBuckets.get(alias.maker) ?? [];
       const watches = [];
+      const related = [];
       const hasRefs = Array.isArray(alias.references) && alias.references.length > 0;
       const hasFilter = hasRefs || Boolean(alias.dialPrefix || alias.dialIncludes || alias.braceletIncludes || alias.braceletPrefix);
       if (hasFilter) {
@@ -454,18 +455,30 @@ export function createFastLookup(records, aliases = []) {
           if (alias.requireRedBlackBezel && !alias.alwaysMatchReferences?.includes(record.reference)) {
             const bezelText = (String(record.bezel ?? '') + ' ' + String(record.model ?? '')).toLowerCase();
             if (/\b(blue|pepsi)\b/.test(bezelText)) continue;
-            if (!(/\bcoke\b/.test(bezelText) || (/\bred\b/.test(bezelText) && /\bblack\b/.test(bezelText)))) continue;
+            if (!(/\bcoke\b/.test(bezelText) || (/\bred\b/.test(bezelText) && /\bblack\b/.test(bezelText)))) {
+              if (record.reference === '16710' && !/\b(black|red|green|brown|grey|gray|white|orange|yellow|purple|pink|silver|gold)\b/.test(bezelText)) {
+                related.push(record);
+              }
+              continue;
+            }
           }
           watches.push(record);
         }
       }
       const available = watches.length > 0;
-      const statusText = available
+      const note = ['Batman', 'Batgirl'].includes(alias.nickname)
+        ? 'Batman: blue and black GMT-Master II 116710BLNR and 126710BLNR on any bracelet. Batgirl: fan nickname for the 126710BLNR on a Jubilee bracelet only.'
+        : alias.note;
+      const relatedText = related.length
+        ? 'Rolex GMT-Master II 16710: related reference. The black and red bezel required for Coke is not documented for this listing. Confirm the bezel before treating it as a Coke.'
+        : '';
+      const summary = available
         ? alias.nickname + ' (' + alias.maker + ' ' + alias.family + '): ' + watches.length +
           (watches.length === 1 ? ' matching version' : ' matching versions') + ' in the catalogue.' +
-          (alias.note ? ' ' + alias.note : '')
+          (note ? ' ' + note : '')
         : alias.nickname + ' (' + alias.maker + ' ' + alias.family + ') is not currently listed in the catalogue.';
-      return { ...alias, watches, available, statusText };
+      const statusText = relatedText ? summary + ' ' + relatedText : summary;
+      return { ...alias, note, watches, related, relatedText, available, statusText };
     });
   }
   nicknames = buildNicknames(aliasList);
@@ -547,6 +560,7 @@ export function createFastLookup(records, aliases = []) {
     const nickname = aliasFor(originalTerms);
     if (nickname && !originalTerms.some(word => digit.test(word))) {
       result.nickname = nickname;
+      result.related = nickname.related;
       result.watches = nickname.available ? nickname.watches : [];
       return result;
     }
@@ -587,6 +601,7 @@ export function createFastLookup(records, aliases = []) {
     const correctedAlias = aliasFor(queryTerms);
     if (correctedAlias && !queryTerms.some(word => digit.test(word))) {
       result.nickname = correctedAlias;
+      result.related = correctedAlias.related;
       result.watches = correctedAlias.available ? correctedAlias.watches : [];
     } else {
       const hits = found.length ? found : wordResults(queryTerms);

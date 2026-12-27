@@ -95,7 +95,7 @@ export function createPdf() {
       object(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, i) => (firstPage + i * 2) + ' 0 R').join(' ') + '] >>');
       object(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
       object(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-      object(5, '<< /Title (' + pdfText(info.title || 'Watch collection record') + ') /Producer (MrTicTocTalk Collector Vault) >>');
+      object(5, '<< /Title (' + pdfText(info.title || 'Watch collection record') + ') /Producer (MrTicTocTalk Collector\'s Vault) >>');
       images.forEach((image, i) => object(firstImage + i, '<< /Type /XObject /Subtype /Image /Width ' + image.width + ' /Height ' + image.height +
         ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + image.bytes.length + ' >>', image.bytes));
       const xobjects = images.length ? ' /XObject << ' + images.map((_, i) => '/Im' + i + ' ' + (firstImage + i) + ' 0 R').join(' ') + ' >>' : '';

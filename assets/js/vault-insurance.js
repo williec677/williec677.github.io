@@ -114,7 +114,7 @@ export function insurancePdf(watches, { serials = {}, photos = new Map(), today,
     }
   });
   doc.pages.forEach((sheet, i) => {
-    doc.text(sheet, margin, 792 - 32, 'MrTicTocTalk Collector Vault   mrtictoctalk.com/collector-vault', { size: 8, color: grey });
+    doc.text(sheet, margin, 792 - 32, 'MrTicTocTalk Collector\'s Vault   mrtictoctalk.com/collector-vault', { size: 8, color: grey });
     doc.text(sheet, 612 - margin - 60, 792 - 32, 'Page ' + (i + 1) + ' of ' + doc.pages.length, { size: 8, color: grey });
   });
   return doc.build({ title: 'Watch Collection Insurance Record' });

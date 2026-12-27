@@ -4,7 +4,7 @@
   const format = 'mrtictoctalk.collector-vault';
   const version = 2;
   const maxImportBytes = 16 * 1024 * 1024;
-  const invalidBackup = 'Choose a compatible, complete Collector Vault JSON backup.';
+  const invalidBackup = 'Choose a compatible, complete Collector\'s Vault JSON backup.';
   const storageFailure = 'Browser storage is unavailable or full. Your changes were not saved.';
   const conflict = 'The collection changed in another tab. Refresh the collection before trying again.';
   const specificationKeys = ['dial', 'bezel', 'bracelet', 'size', 'metal'];

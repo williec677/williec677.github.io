@@ -3,7 +3,7 @@
 // - Section 5: Archived Watch Restoration (all 8 required tests + individual record verification failure)
 // - P0.02: Encrypted Full Vault Backup button physically ABOVE all unencrypted export options
 // - Section 6 (App side): Rolex "Coke" nickname (16760 & 16710, no 1675) + all 19 additional nicknames
-// - Section 18: Interrupted import rollback with archives, SW v51 upgrade cache cleanup, multi-tab sync, permanent deletion
+// - Section 18: Interrupted import rollback with archives, SW v52 upgrade cache cleanup, multi-tab sync, permanent deletion
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -412,7 +412,7 @@ test('P0.02: recommended encrypted Full Vault backup button is physically above 
 // SECTION 6 (APP SIDE): ROLEX "COKE" & ALL 19 ADDITIONAL NICKNAMES
 // =========================================================================
 
-test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic availability and all 19 additional nicknames verified', async () => {
+test('Section 6: Rolex "Coke" confirms 16760 and relates generic 16710 (never 1675), with dynamic availability and all 19 additional nicknames verified', async () => {
   const { createFastLookup, createSplitSearch, decodeSearchShard } = await load('app/split-search.mjs');
   const rolexShard = json('watch-search/data/search-shards/rolex.json');
   const rolexRecords = decodeSearchShard(rolexShard, rolexShard.brand).records;
@@ -429,7 +429,8 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   assert.equal(cokeRefs.has('16760'), true, 'Coke matches 16760');
   assert.equal(cokeRefs.has('16710'), false, 'Coke does not falsely match generic 16710 without red/black bezel');
   assert.equal(cokeRefs.has('1675'), false, 'Coke does not match 1675');
-  assert.match(coke.nickname.statusText, /not every 16710 is a Coke/i);
+  assert.deepEqual(coke.related.map(w => w.id), ['rolex-16710']);
+  assert.match(coke.nickname.statusText, /Confirm the bezel/);
 
   // Explicit bezel discrimination for 16710 & 16760
   const syntheticGmt = [
@@ -441,6 +442,7 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   ];
   const syntheticLookup = createFastLookup(syntheticGmt, rawNicknames);
   const cokeFiltered = syntheticLookup.query('Coke');
+  assert.deepEqual(cokeFiltered.related, []);
   assert.deepEqual(cokeFiltered.watches.map(w => w.id).sort(), ['r-16710-coke', 'r-16760']);
 
   // 2. All 19 additional nicknames resolve cleanly with dynamic availability
@@ -501,10 +503,11 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   const splitCoke = await split.search('Coke');
   assert.ok(splitCoke.match, 'split search answers Coke directly from Rolex shard');
   assert.deepEqual(splitCoke.match.watches.map(w => w.reference).sort(), ['16760']);
+  assert.deepEqual(splitCoke.match.related.map(w => w.reference), ['16710']);
 });
 
 // =========================================================================
-// SECTION 18: INTERRUPTED IMPORT ROLLBACK, SW v51 UPGRADE, MULTI-TAB, ERASE
+// SECTION 18: INTERRUPTED IMPORT ROLLBACK, SW v52 UPGRADE, MULTI-TAB, ERASE
 // =========================================================================
 
 test('Section 18: interrupted import rollback restores pre-import watches, photos and existing archive records intact', async () => {
@@ -528,18 +531,20 @@ test('Section 18: interrupted import rollback restores pre-import watches, photo
   assert.equal(ctx.db.load().watches.length, 1);
 });
 
-test('Section 18: SW v51 activate deletes v49 and v50 shell and photo caches while keeping v51 caches', async () => {
+test('Section 18: SW v52 activate deletes v49, v50 and v51 shell and photo caches while keeping v52 caches', async () => {
   const swSource = read('app/sw.js');
-  assert.match(swSource, /const VERSION = 51;/);
+  assert.match(swSource, /const VERSION = 52;/);
   const cacheNames = new Set([
     'mrtictoctalk-vault-app-shell-48',
     'mrtictoctalk-vault-app-shell-50',
+    'mrtictoctalk-vault-app-shell-51',
     'mrtictoctalk-vault-app-photos-48',
     'mrtictoctalk-vault-app-photos-50',
+    'mrtictoctalk-vault-app-photos-51',
     'mrtictoctalk-vault-app-shell-49',
     'mrtictoctalk-vault-app-photos-49',
-    'mrtictoctalk-vault-app-shell-51',
-    'mrtictoctalk-vault-app-photos-51',
+    'mrtictoctalk-vault-app-shell-52',
+    'mrtictoctalk-vault-app-photos-52',
     'unrelated-cache-1'
   ]);
   const listeners = {};
@@ -565,12 +570,14 @@ test('Section 18: SW v51 activate deletes v49 and v50 shell and photo caches whi
   await waitPromise;
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-48'), false, 'v48 shell deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-50'), false, 'v50 shell deleted');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-51'), false, 'v51 shell deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-48'), false, 'v48 photos deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-50'), false, 'v50 photos deleted');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-51'), false, 'v51 photos deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-49'), false, 'v49 shell deleted so cached v49 split-search.mjs is refreshed');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-49'), false, 'v49 photos deleted');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-51'), true, 'v51 shell preserved');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-51'), true, 'v51 photos preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-52'), true, 'v52 shell preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-52'), true, 'v52 photos preserved');
   assert.equal(cacheNames.has('unrelated-cache-1'), true, 'unrelated cache untouched');
 });
 
