@@ -1,6 +1,6 @@
 [
-  {"nickname":"Batman","maker":"Rolex","family":"GMT-Master II","references":["116710BLNR","126710BLNR"],"listed":true},
-  {"nickname":"Batgirl","maker":"Rolex","family":"GMT-Master II","references":["126710BLNR"],"note":"Fan nickname for the Jubilee-bracelet configuration of GMT-Master II 126710BLNR.","listed":true,"braceletPrefix":"Jubilee"},
+  {"nickname":"Batman","maker":"Rolex","family":"GMT-Master II","references":["116710BLNR","126710BLNR"],"note":"Batman: blue-and-black GMT-Master II 116710BLNR and 126710BLNR on any bracelet. Batgirl: fan nickname for the Jubilee-bracelet 126710BLNR only.","listed":true},
+  {"nickname":"Batgirl","maker":"Rolex","family":"GMT-Master II","references":["126710BLNR"],"note":"Batman: blue-and-black GMT-Master II 116710BLNR and 126710BLNR on any bracelet. Batgirl: fan nickname for the Jubilee-bracelet 126710BLNR only.","listed":true,"braceletPrefix":"Jubilee"},
   {"nickname":"Sprite","maker":"Rolex","family":"GMT-Master II","references":["126720VTNR"],"listed":true},
   {"nickname":"Bruce Wayne","maker":"Rolex","family":"GMT-Master II","references":["126710GRNR"],"listed":true},
   {"nickname":"Root Beer","maker":"Rolex","family":"GMT-Master II","references":["126711CHNR","126715CHNR"],"listed":true},

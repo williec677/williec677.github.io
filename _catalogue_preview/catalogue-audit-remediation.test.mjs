@@ -16,7 +16,7 @@ const lookupModule = import('../watch-search/lookup.js');
 const APPROVED_STATEMENT =
   'Our catalogue currently includes 17,580 watch versions across 65 brands. Specifications are checked against manufacturer information, authorized retailer listings and documented historical sources where available.';
 
-test('Section 6: Rolex Coke matches verified 16760 and 16710 without 1675 or non-Coke 16710 bezels', async () => {
+test('TEST 11–12: Coke separates confirmed and related references without 1675 or non-Coke 16710 bezels', async () => {
   const { createLookup, nicknameMessage } = await lookupModule;
   const lookup = createLookup(records, nicknames);
   const coke = lookup.query('Coke');
@@ -24,10 +24,13 @@ test('Section 6: Rolex Coke matches verified 16760 and 16710 without 1675 or non
   assert.ok(coke.nickname, 'Coke nickname entry exists');
   assert.equal(coke.nickname.available, true, 'Coke is dynamically available');
   assert.equal(coke.nickname.references.includes('1675'), false, 'Coke must not associate 1675 GMT-Master');
-  assert.deepEqual(coke.watches.map(r => r.reference).sort(), ['16710', '16760']);
+  assert.deepEqual(coke.watches.map(r => r.id), ['rolex-16760']);
+  assert.deepEqual(coke.related.map(r => r.id), ['rolex-16710']);
   const msg = nicknameMessage(coke.nickname);
   assert.doesNotMatch(msg, /don't list that one yet/i, 'Available Coke must not show unavailable message');
-  assert.match(msg, /16760.*16710/);
+  assert.match(msg, /16760.*1 watch listed.*16710: related reference/);
+  assert.match(msg, /Confirm the bezel before treating it as a Coke/);
+  assert.doesNotMatch(msg, /Pepsi|16710 is (?:a |confirmed )?Coke/i);
 
   // Non-Coke 16710 bezel configs (Pepsi blue/red or all-black LN) must NOT be classified as Coke
   const base16710 = records.find(r => r.reference === '16710');
@@ -35,10 +38,15 @@ test('Section 6: Rolex Coke matches verified 16760 and 16710 without 1675 or non
     { ...base16710, id: 'syn-16710-coke', bezel: 'Two-colour black and red 24-hour' },
     { ...base16710, id: 'syn-16710-pepsi', bezel: 'Two-colour blue and red 24-hour' },
     { ...base16710, id: 'syn-16710-ln', bezel: 'Black 24-hour ceramic' },
+    { ...base16710, id: 'unknown', bezel: '' },
+    { ...base16710, id: 'model', model: 'GMT-Master II Coke' },
+    { ...base16710, id: 'mixed', model: 'Pepsi', bezel: 'Red and black' },
+    { ...base16710, id: 'older', reference: '1675', bezel: 'Red and black' },
     records.find(r => r.reference === '16760')
   ];
   const synCoke = createLookup(synthetic, nicknames).query('Coke');
-  assert.deepEqual(synCoke.watches.map(r => r.id).sort(), ['rolex-16760', 'syn-16710-coke']);
+  assert.deepEqual(synCoke.watches.map(r => r.id).sort(), ['model', 'rolex-16760', 'syn-16710-coke']);
+  assert.deepEqual(synCoke.related.map(r => r.id), ['unknown']);
 
   // Dynamic availability flips to unavailable if no matching Coke records exist in catalogue
   const withoutCoke = records.filter(r => r.reference !== '16710' && r.reference !== '16760');
@@ -46,6 +54,23 @@ test('Section 6: Rolex Coke matches verified 16760 and 16710 without 1675 or non
   assert.equal(emptyCoke.nickname.available, false);
   assert.equal(emptyCoke.watches.length, 0);
   assert.match(nicknameMessage(emptyCoke.nickname), /don't list that one yet/i);
+});
+
+test('Coke related reference link uses a colon and no dash punctuation', async t => {
+  const { searchNotes } = await import('../watch-search/search-box.js');
+  const lookup = await lookupModule;
+  const result = lookup.createLookup(records.filter(r => r.maker === 'Rolex'), nicknames).query('Coke');
+  const labels = [];
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  globalThis.document = { createDocumentFragment: () => ({ append() {} }) };
+  searchNotes({ ...lookup, make() {}, link: label => labels.push(label) }, result, 'Coke', []);
+  assert.equal(labels.length, 1);
+  assert.doesNotMatch(labels[0], /[—–]|\s-\s/);
+  assert.equal(labels[0], 'Related reference, bezel not confirmed: Rolex GMT-Master II 16710');
 });
 
 test('Section 6: all 19 additional Rolex nicknames are registered, accurate, and dynamically verified', async () => {
@@ -96,7 +121,39 @@ test('Section 6: all 19 additional Rolex nicknames are registered, accurate, and
   assert.ok(lookup.query('Wimbledon').watches.every(r => r.dial === 'Slate'));
 });
 
-test('Section 7: all public catalogue snapshots agree with watch-search/data/index.json (17,580 / 65 / 393 Rolex)', async () => {
+test('TEST 10, 13–15: published nickname IDs agree with Vault and direct references remain searchable', async () => {
+  const { createLookup } = await lookupModule;
+  const { createFastLookup, decodeSearchShard } = await import('../app/split-search.mjs');
+  const shard = json('watch-search/data/search-shards/rolex.json');
+  const app = createFastLookup(decodeSearchShard(shard, shard.brand).records, nicknames);
+  const web = createLookup(records.filter(r => r.maker === 'Rolex'), nicknames);
+  const ids = result => result.watches.map(r => r.id).sort();
+  const rolex = nicknames.filter(alias => alias.maker === 'Rolex');
+  assert.equal(rolex.length, 20);
+  for (const { nickname } of rolex) {
+    const result = web.query(nickname);
+    const vault = app.query(nickname);
+    assert.equal(result.nickname.nickname, nickname);
+    assert.equal(vault.nickname.nickname, nickname);
+    assert.deepEqual(ids(result), ids(vault), nickname);
+  }
+  assert.deepEqual(ids(web.query('Batman')), ['rolex-116710blnr', 'rolex-m126710blnr-0002', 'rolex-m126710blnr-0003']);
+  assert.deepEqual(ids(web.query('Batgirl')), ['rolex-m126710blnr-0002']);
+  for (const name of ['Batman', 'Batgirl']) {
+    assert.match(web.query(name).nickname.note, /116710BLNR and 126710BLNR on any bracelet.*Jubilee-bracelet 126710BLNR only/);
+  }
+  for (const ref of ['16710', '16760']) assert.ok(ids(web.query(ref)).includes('rolex-' + ref));
+
+  // No published 116508 yet. Exercise both the dial and reference restrictions.
+  const daytona = { maker: 'Rolex', collection: 'Cosmograph Daytona', reference: '116508', dial: 'Green' };
+  const fixture = createLookup([
+    { ...daytona, id: 'green' }, { ...daytona, id: 'white', dial: 'White' },
+    { ...daytona, id: 'other', reference: '126508' }
+  ], nicknames);
+  assert.deepEqual(ids(fixture.query('John Mayer')), ['green']);
+});
+
+test('TEST 16: all public catalogue snapshots agree with watch-search/data/index.json (17,580 / 65 / 393 Rolex)', async () => {
   const { slug } = await lookupModule;
   assert.equal(manifest.count, 17580);
   assert.equal(manifest.brands.length, 65);

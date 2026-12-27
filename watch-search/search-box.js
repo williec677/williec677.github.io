@@ -84,7 +84,13 @@ export function searchNotes(api, result, text, brands, { correct, manual, empty 
     notes.append(note);
   }
   for (const word of result.ignored) notes.append(api.make('p', "No exact match for '" + word + "', so it was left out.", 'watch-note'));
-  if (empty && !result.watches.length) {
+  if (result.related?.length) {
+    notes.append(api.make('p', api.nicknameMessage(result.nickname), 'watch-note'));
+    for (const record of result.related) {
+      notes.append(api.link('Related reference, bezel not confirmed: ' + api.titleOf(record),
+        queryPath('/watch-search/', record.reference)));
+    }
+  } else if (empty && !result.watches.length) {
     const note = api.make('p', result.nickname ? api.nicknameMessage(result.nickname) : api.noMatch(brands), 'watch-note');
     const actions = api.make('div', undefined, 'watch-empty-actions');
     const add = manual ? api.button('Add it yourself', () => manual(text)) : api.link('Add it yourself', '/collector-vault/#manage');
