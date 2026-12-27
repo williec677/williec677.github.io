@@ -3,7 +3,7 @@ import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs
 
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
-import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
+import { RECOVERY_KEY, flush as flushEncrypted, refreshEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
 import { backupStatusText, mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
 
 const byId = id => document.getElementById(id);
@@ -70,7 +70,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     if (json) {
       const { withPhotos } = await import('../assets/js/vault-photos.js');
       const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
-      const records = backupText(current, today());
+      const records = backupText(current, '');
       if (new Blob([records]).size > MAX_FILE) throw Error('The collection is larger than the 16 MB restore limit.');
       const data = JSON.stringify({ ...JSON.parse(records), ...backupPortfolio(current.watches) });
       content = withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll());
@@ -111,7 +111,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
     const apart = splitPhotos(raw);
     const { main, extras, portfolio } = splitBackup(apart.rest);
-    const incoming = parseBackup(main);
+    const incoming = { ...parseBackup(main), backed_up_on: '' };
     const current = db.load();
     const recovering = Boolean(current.error);
     const action = recovering ? 'replace' : mode.value;
@@ -141,7 +141,8 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     let restored;
     try {
       ({ result: restored } = await stagedImport(latestPhotos, async () => {
-        const done = await restoreRecords(incoming, action, current);
+        const result = await restoreRecords(incoming, action, current);
+        const done = await reconcileImportDate(db, current, result);
         for (const [id, photo] of prepared) await photoStore.set(id, photo);
         if (extras) {
           const store = openExtras();
@@ -180,7 +181,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   });
   byId('backup-import').addEventListener('submit', event => {
     event.preventDefault();
-    operation(async () => {
+    return operation(async () => {
       const file = input.files[0];
       if (!file) throw Error('Choose a JSON backup first.');
       if (file.size > maxBackupBytes) throw Error('Choose a JSON backup of 96 MB or less.');
@@ -263,7 +264,10 @@ function captureLocal(db) {
 
 async function matchingRevision(db, latestPhotos, start) {
   try {
+    await flushEncrypted();
+    await refreshEncrypted();
     const photos = await (await latestPhotos()).exportAll();
+    if (await refreshEncrypted()) return null;
     const live = captureLocal(db);
     const ids = Object.keys(photos);
     if (live.fingerprint !== start.fingerprint || ids.length !== Object.keys(start.photos).length ||
@@ -272,13 +276,55 @@ async function matchingRevision(db, latestPhotos, start) {
   } catch { return null; }
 }
 
+// Only change the date. A competing collection write invalidates the revision, so
+// each retry takes all three sets of records from a fresh load.
+async function restoreDate(db, previous) {
+  for (let attempt = 0; ; attempt++) {
+    const latest = db.load();
+    if (latest.error) throw Error(latest.error);
+    if (latest.backed_up_on === previous) return latest;
+    const { watches, conflicts, held } = latest;
+    try {
+      return await db.restore({ watches, conflicts, held, backed_up_on: previous }, 'replace', latest.revision);
+    } catch (error) {
+      if (attempt >= 2) throw error;
+    }
+  }
+}
+
+async function reconcileImportDate(db, before, after) {
+  if (!after.backed_up_on) return after;
+  const records = ({ watches, conflicts, held }) => JSON.stringify([watches, conflicts, held]);
+  return records(before) === records(after) ? after : restoreDate(db, '');
+}
+
 async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = true) {
   const revision = await matchingRevision(db, latestPhotos, start);
   if (!unchanged || revision === null || vaultStatus().locked) return false;
-  try { await db.markBackedUp(revision); }
-  catch { return false; }
+  let written = false;
+  try {
+    await db.markBackedUp(revision);
+    written = true;
+    // The collection lock does not protect Wishlist, photos or other stores.
+    // Wait for encrypted persistence, then check them all again after the lock.
+    if (await matchingRevision(db, latestPhotos, start) !== null) {
+      reload?.();
+      return true;
+    }
+  } catch { /* A stale revision or refused encrypted save is not a complete backup. */ }
+  if (written) {
+    try {
+      await restoreDate(db, start.current.backed_up_on);
+      await flushEncrypted();
+    } catch {
+      reload?.();
+      const reminder = byId('backup-reminder');
+      if (reminder) reminder.hidden = false;
+      return false;
+    }
+  }
   reload?.();
-  return true;
+  return false;
 }
 
 function snapshotKeys() {
@@ -998,7 +1044,7 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
   const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
   const apart = splitPhotos(JSON.stringify(bundle.collection));
   const { main, extras, portfolio } = splitBackup(apart.rest);
-  const incoming = parseBackup(main);
+  const incoming = { ...parseBackup(main), backed_up_on: '' };
   // Validate every photo in the bundle before anything is written.
   const bundlePhotos = [];
   if (apart.photos) {
@@ -1011,7 +1057,8 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
   if (apart.skipped) throw Error('This Full Vault bundle contains photos that could not be read. Nothing was changed.');
   const current = db.load();
   onValidated?.();
-  const restored = await db.restore(incoming, current.error ? 'replace' : 'merge', current.revision);
+  const result = await db.restore(incoming, current.error ? 'replace' : 'merge', current.revision);
+  const restored = await reconcileImportDate(db, current, result);
   if (apart.photos) {
     const photoStore = await latestPhotos();
     // Keep every owner photo in the bundle, including photos whose watch record is held or missing.

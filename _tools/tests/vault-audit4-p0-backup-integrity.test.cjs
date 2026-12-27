@@ -134,20 +134,16 @@ for (const n of ['01','02','03','04','11']) test('TEST ' + n + ' collection reco
     const html = read('app/index.html');
     assert.match(html, /id="export-json"[^>]*aria-describedby="collection-records-export-warning unencrypted-export-warning">Export Collection Records Only<\/button>/);
     assert.ok(html.includes('<p id="collection-records-export-warning">This export contains individual collection records and selected supporting information. It does not preserve every Vault setting, archive classification or Wishlist entry. Use a Full Vault backup to transfer your entire collection.</p>'));
-    const target = new MemoryStorage();
-    const db = c.shared.openCollection(target);
-    const {splitBackup} = await load('assets/js/vault-wear-log.js');
-    const {splitPhotos} = await load('assets/js/vault-photos.js');
-    const incoming = c.shared.parseBackup(splitBackup(splitPhotos(raw).rest).main);
-    // Merge into an empty collection with an existing overdue receipt.
-    if (n === '11') target.setItem('mrtictoctalk:collection:v1:legacy-backup', '2020-01-01');
-    await db.restore(incoming, 'merge', db.load().revision);
-    assert.equal(db.load().watches[0].id, c.id);
-    assert.deepEqual(getArchive({...c, storage:target}), {});
-    if (n === '11') {
-      assert.equal(db.load().backed_up_on, '2020-01-01');
-      assert.equal(c.shared.needsBackup(db.load()), true);
-    }
+    // Exercise the app import path. A merge that adds records invalidates even
+    // an overdue receipt inherited from an empty legacy collection.
+    c.storage.removeItem(COLLECTION);
+    c.storage.removeItem(PREFS);
+    if (n === '11') c.storage.setItem(COLLECTION + ':legacy-backup', '2020-01-01');
+    assert.equal(c.db.load().watches.length, 0);
+    await importRecords(c, records, 'merge');
+    assert.equal(c.db.load().watches[0].id, c.id);
+    assert.deepEqual(getArchive(c), {});
+    due(c);
   }
   if (n === '03' || n === '04') {
     const kind = n === '03' ? 'wishlist' : 'csv';
@@ -300,4 +296,192 @@ test('failed partial downloads leave export dates unset', async t => {
     assert.equal(c.storage.getItem(STATUS), null);
     due(c);
   }
+});
+
+const COLLECTION = 'mrtictoctalk:collection:v1';
+
+// Separate storage prototypes model separate browsing contexts with one backing store.
+async function encryptedTabs(t, c) {
+  const a = await load('app/collection-store.js');
+  const b = await import(pathToFileURL(path.join(root, 'app/collection-store.js')).href + '?second-tab');
+  class OtherStorage extends MemoryStorage {
+    get length() { return this.m.size; }
+  }
+  const other = new OtherStorage();
+  other.m = c.storage.m;
+  a.install(c.storage);
+  t.after(() => { b._debug.reset(other); a._debug.reset(c.storage); });
+  await a.enableEncryption(PASS);
+  b.install(other);
+  await b.unlock(PASS);
+  const second = c.shared.openCollection(other);
+  async function saveOther() {
+    await second.add({...item, model:'Second tab'}, second.load().revision);
+    await b.verifyPersisted();
+  }
+  return { a, b, second, saveOther };
+}
+
+for (const kind of ['bundle', 'encrypted']) {
+  test(kind + ' cannot overwrite an encrypted watch verified in a second tab', async t => {
+    const c = await fixture(t);
+    const { a, saveOther } = await encryptedTabs(t, c);
+    c.mutate = saveOther;
+    assert.equal(await c.run(kind), changed);
+    assert.equal(c.files.length, 1);
+    assert.equal(c.db.load().watches[1].model, 'Second tab');
+    await a.lock();
+    await a.unlock(PASS);
+    assert.equal(c.db.load().watches[1].model, 'Second tab');
+    due(c);
+  });
+
+  for (const protectedVault of [false, true]) {
+    test(kind + ' rolls back a receipt after Wishlist changes under the collection lock, encryption ' + protectedVault, async t => {
+      const c = await fixture(t);
+      const previous = protectedVault ? '2020-01-01' : '';
+      if (previous) await c.db.restore({...c.db.load(), backed_up_on:previous}, 'replace', c.db.load().revision);
+      const tabs = protectedVault ? await encryptedTabs(t, c) : null;
+      const {openWishlist} = await load('app/wishlist.mjs');
+      const waiting = Promise.withResolvers();
+      const original = c.db.markBackedUp;
+      c.db.markBackedUp = revision => {
+        const result = original(revision);
+        waiting.resolve();
+        return result;
+      };
+      let task;
+      await navigator.locks.request(COLLECTION, async () => {
+        task = c.run(kind);
+        await waiting.promise;
+        await openWishlist().merge([wanted]);
+      });
+      assert.equal(await task, changed);
+      if (tabs) { await tabs.a.lock(); await tabs.a.unlock(PASS); }
+      assert.deepEqual(openWishlist().load(), [wanted]);
+      assert.equal(c.db.load().backed_up_on, previous);
+      assert.equal(c.shared.needsBackup(c.db.load()), true);
+      assert.equal(c.files.length, 1);
+    });
+  }
+}
+
+test('a stale encrypted commit, retry and passphrase change preserve both tabs', async t => {
+  const c = await fixture(t);
+  const {a, b, saveOther} = await encryptedTabs(t, c);
+  await saveOther();
+  const committed = c.storage.m.get(a.SEALED_KEY);
+  c.storage.setItem(WISH, JSON.stringify([wanted]));
+  await assert.rejects(a.flush(), /another tab.*reload/);
+  await assert.rejects(a.changePassphrase(PASS, 'new passphrase'), /another tab.*reload/);
+  assert.equal(c.storage.m.get(a.SEALED_KEY), committed);
+  assert.equal(a.hasUnsavedChanges(), true);
+  assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), [wanted]);
+  await b.verifyPersisted();
+});
+
+test('receipt rollback retries on a new revision and preserves the newest records', async t => {
+  const c = await fixture(t);
+  const mark = c.db.markBackedUp;
+  c.db.markBackedUp = async revision => {
+    await mark(revision);
+    c.photos[c.id] = 'data:image/jpeg;base64,AA==';
+  };
+  const restore = c.db.restore;
+  let attempts = 0;
+  c.db.restore = async (...args) => {
+    if (++attempts === 1) {
+      await edit({model:'Updated while rolling back'})(c);
+      throw Error('Revision changed');
+    }
+    return restore(...args);
+  };
+  assert.equal(await c.run('bundle'), changed);
+  assert.equal(attempts, 2);
+  assert.equal(c.db.load().watches[0].model, 'Updated while rolling back');
+  due(c);
+});
+
+async function importRecords(c, data, mode) {
+  globalThis.window = { confirm: () => true };
+  c.get('restore-mode').value = mode;
+  c.get('backup-file').files = [new Blob([JSON.stringify(data)])];
+  try {
+    await c.get('backup-import').submitHandler({preventDefault() {}});
+    assert.match(c.get('backup-feedback').textContent, /collection imported/);
+  } finally { delete globalThis.window; }
+}
+
+for (const older of [false, true]) {
+  for (const scenario of ['empty', 'populated', 'replace', 'unchanged']) {
+    test((older ? 'legacy' : 'current') + ' records import into ' + scenario + ' collection', async t => {
+      const c = await fixture(t);
+      await c.db.markBackedUp(c.db.load().revision);
+      const date = c.db.load().backed_up_on;
+      await c.run('json');
+      const file = JSON.parse(await c.files[0].text());
+      assert.equal(file.backed_up_on, '');
+      if (older) file.backed_up_on = c.shared.today();
+      if (scenario === 'empty') await c.db.clear(c.db.load().revision);
+      if (scenario === 'populated') file.watches[0].id = 'additional';
+      await importRecords(c, file, scenario === 'replace' ? 'replace' : 'merge');
+      assert.equal(c.db.load().watches.length, scenario === 'populated' ? 2 : 1);
+      if (scenario === 'unchanged') assert.equal(c.db.load().backed_up_on, date);
+      else due(c);
+    });
+  }
+}
+
+test('Full Vault import never takes its complete date from the file', async t => {
+  const c = await fixture(t);
+  const bundle = await c.backup.buildBundle(c);
+  assert.equal(bundle.collection.backed_up_on, c.shared.today());
+  await c.db.clear(c.db.load().revision);
+  await c.backup.importBundle(bundle, c);
+  assert.equal(c.db.load().watches[0].id, c.id);
+  due(c);
+});
+
+for (const kind of ['bundle', 'encrypted']) {
+  test(kind + ' confirms an unchanged receipt in encrypted storage after reopening', async t => {
+    const c = await fixture(t);
+    const {a} = await encryptedTabs(t, c);
+    assert.match(await c.run(kind), /^Backup generated:/);
+    await a.verifyPersisted();
+    await a.lock();
+    await a.unlock(PASS);
+    assert.equal(c.db.load().backed_up_on, c.shared.today());
+  });
+
+  test(kind + ' refuses a stale encrypted receipt even after the final preflight', async t => {
+    const c = await fixture(t);
+    const {a, b, saveOther, second} = await encryptedTabs(t, c);
+    const mark = c.db.markBackedUp;
+    c.db.markBackedUp = async revision => {
+      await saveOther();
+      return mark(revision);
+    };
+    assert.equal(await c.run(kind), changed);
+    assert.equal(c.files.length, 1);
+    due(c);
+    await b.lock();
+    await b.unlock(PASS);
+    assert.equal(second.load().watches[1].model, 'Second tab');
+    assert.equal(second.load().backed_up_on, '');
+    assert.match(a.status().lastWriteError, /another tab.*reload/);
+  });
+}
+
+test('failed receipt rollback keeps the reminder visible after retries', async t => {
+  const c = await fixture(t);
+  const reminder = Object.assign(document.createElement('p'), {id:'backup-reminder', hidden:true});
+  const mark = c.db.markBackedUp;
+  c.db.markBackedUp = async revision => {
+    await mark(revision);
+    setArchive(c, {[c.id]:sold});
+  };
+  const restore = t.mock.method(c.db, 'restore', async () => { throw Error('Storage busy'); });
+  assert.equal(await c.run('bundle'), changed);
+  assert.equal(restore.mock.callCount(), 3);
+  assert.equal(reminder.hidden, false);
 });
