@@ -4,6 +4,7 @@ import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
 import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
+import { mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
 
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
@@ -545,6 +546,8 @@ const RECORD_CHECKS = {
   binders: 'Binder names and assignments',
   value_history: 'Historical valuations',
   preferences: 'Preferences',
+  archived_records: 'Archived watch records (reasons and dates)',
+  active_totals: 'Active collection totals (excluding archived)',
   conflicts: 'Ownership conflicts'
 };
 
@@ -641,8 +644,50 @@ export function verifyRecords({ bundle, before, after, mode }) {
   }
 
   const bp = obj(bundle.prefs), fp = obj(before?.prefs), ap = obj(after.prefs);
-  const wantPrefs = empty ? bp : { ...bp, ...fp };
-  for (const [key, value] of Object.entries(wantPrefs)) if (!same(ap[key], value)) problems.preferences.push(key);
+  const { prefs: wantPrefs, archive: archiveSummary } = mergePreferences(empty ? {} : fp, bp, { mode: empty ? 'empty' : 'merge' });
+  for (const [key, value] of Object.entries(wantPrefs)) {
+    if (key === 'archived') continue;
+    if (!same(ap[key], value)) problems.preferences.push(key);
+  }
+
+  // Verify every archived watch record (reason and archived_on date) individually by watch ID.
+  const wantArchive = archiveSummary.merged;
+  const gotArchive = readArchive(ap);
+  for (const [id, want] of Object.entries(wantArchive)) {
+    const got = gotArchive[id];
+    if (!got) problems.archived_records.push(id + ' is missing');
+    else {
+      if (got.reason !== want.reason) problems.archived_records.push(id + ' reason mismatch (' + got.reason + ' vs ' + want.reason + ')');
+      if (got.archived_on !== want.archived_on) problems.archived_records.push(id + ' date mismatch (' + got.archived_on + ' vs ' + want.archived_on + ')');
+    }
+  }
+  for (const id of Object.keys(gotArchive)) {
+    if (!(id in wantArchive)) problems.archived_records.push(id + ' unexpected');
+  }
+
+  // Verify active collection totals exclude archived watches after migration.
+  const { active: afterActive, archived: afterArchived } = splitArchive([...afterWatches.values()], gotArchive);
+  const expectedMergedWatches = [];
+  for (const id of expectedIds) {
+    const incoming = bundleWatches.get(id), saved = empty ? undefined : beforeWatches.get(id);
+    if (saved && incoming) {
+      const combined = { ...saved };
+      for (const field of ['purchase', 'estimate']) if (missing(saved[field]) && !missing(incoming[field])) combined[field] = incoming[field];
+      expectedMergedWatches.push(combined);
+    } else expectedMergedWatches.push(saved ?? incoming);
+  }
+  const { active: wantActive, archived: wantArchived } = splitArchive(expectedMergedWatches, wantArchive);
+  const sumField = (items, field) => items.reduce((sum, w) => sum + (w[field] ?? 0), 0);
+  if (afterActive.length !== wantActive.length) problems.active_totals.push('active count ' + afterActive.length + ' != ' + wantActive.length);
+  if (afterArchived.length !== wantArchived.length) problems.active_totals.push('archived count ' + afterArchived.length + ' != ' + wantArchived.length);
+  if (sumField(afterActive, 'estimate') !== sumField(wantActive, 'estimate')) problems.active_totals.push('active estimate total mismatch');
+  if (sumField(afterActive, 'purchase') !== sumField(wantActive, 'purchase')) problems.active_totals.push('active purchase total mismatch');
+  if (after.counts) {
+    if (after.counts.active_watches !== afterActive.length) problems.active_totals.push('counts.active_watches mismatch');
+    if (after.counts.archived_watches !== afterArchived.length) problems.active_totals.push('counts.archived_watches mismatch');
+    if (after.counts.active_valuation_total_cents !== sumField(afterActive, 'estimate')) problems.active_totals.push('counts.active_valuation_total_cents mismatch');
+    if (after.counts.active_purchase_total_cents !== sumField(afterActive, 'purchase')) problems.active_totals.push('counts.active_purchase_total_cents mismatch');
+  }
 
   const conflictKey = pair => list(pair).map(w => w?.id).join('|') + ':' + stable(pair);
   const wantConflicts = new Set([...(empty ? [] : list(fc.conflicts)), ...list(bc.conflicts)].map(conflictKey));
@@ -653,7 +698,17 @@ export function verifyRecords({ bundle, before, after, mode }) {
     key, label, issues: problems[key].length, status: problems[key].length ? 'MISMATCH' : 'PASS',
     detail: problems[key].slice(0, 5).join(', ')
   }));
-  return { mode: empty ? 'empty' : 'merge', rows, status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH' };
+  return {
+    mode: empty ? 'empty' : 'merge',
+    rows,
+    archiveSummary: {
+      archivedImported: archiveSummary.archivedImported,
+      archivedPreserved: archiveSummary.archivedPreserved,
+      archivedTotal: archiveSummary.archivedTotal,
+      archiveConflicts: archiveSummary.archiveConflicts
+    },
+    status: rows.every(row => row.status === 'PASS') ? 'PASS' : 'MISMATCH'
+  };
 }
 
 const jsonOr = (raw, fallback) => { try { return raw == null ? fallback : JSON.parse(raw); } catch { return fallback; } };
@@ -686,9 +741,14 @@ export function countBundle(bundle) {
   const extras = c.vault_extras ?? {};
   const wear = extras.wear ?? {};
   const binders = c.binders ?? {};
+  const archive = readArchive(bundle.prefs);
+  const { active: activeWatches, archived: archivedWatches } = splitArchive(watches, archive);
   const valued = watches.filter(w => w.purchase != null || w.estimate != null);
+  const activeValued = activeWatches.filter(w => w.purchase != null || w.estimate != null);
   return {
     watch_records: watches.length,
+    active_watches: activeWatches.length,
+    archived_watches: archivedWatches.length,
     owner_photos: Object.keys(c.vault_photos?.photos ?? {}).length,
     wishlist: Array.isArray(bundle.wishlist) ? bundle.wishlist.length : 0,
     wrist_check_days: Object.keys(wear).length,
@@ -699,6 +759,8 @@ export function countBundle(bundle) {
     valuations: valued.length,
     valuation_total_cents: valued.reduce((sum, w) => sum + (w.estimate ?? 0), 0),
     purchase_total_cents: valued.reduce((sum, w) => sum + (w.purchase ?? 0), 0),
+    active_valuation_total_cents: activeValued.reduce((sum, w) => sum + (w.estimate ?? 0), 0),
+    active_purchase_total_cents: activeValued.reduce((sum, w) => sum + (w.purchase ?? 0), 0),
     service_records: watches.reduce((sum, w) => sum + (Array.isArray(w.vault?.services) ? w.vault.services.length : 0), 0),
     value_history_points: Array.isArray(c.value_history) ? c.value_history.length : 0,
     conflicts: Array.isArray(c.conflicts) ? c.conflicts.length : 0,
@@ -737,9 +799,14 @@ export function expectedMergedCounts(before, bundle) {
   const historyDates = new Set([...list(fc.value_history), ...list(bc.value_history)].map(p => p.date));
   const conflictKeys = new Set([...list(fc.conflicts), ...list(bc.conflicts)].map(pair => stable(pair)));
   const heldKeys = new Set([...list(fc.held), ...list(bc.held)].map(item => stable(item)));
+  const mergedPrefs = mergePreferences(obj(before?.prefs), obj(bundle?.prefs), { mode: 'merge' });
+  const { active: activeMerged, archived: archivedMerged } = splitArchive(merged, mergedPrefs.archive.merged);
   const valued = merged.filter(w => w.purchase != null || w.estimate != null);
+  const activeValued = activeMerged.filter(w => w.purchase != null || w.estimate != null);
   return {
     watch_records: merged.length,
+    active_watches: activeMerged.length,
+    archived_watches: archivedMerged.length,
     owner_photos: unionKeys(fc.vault_photos?.photos, bc.vault_photos?.photos),
     wishlist: new Set([...list(before?.wishlist), ...list(bundle?.wishlist)].map(w => w.id)).size,
     wrist_check_days: wearDays.size,
@@ -750,20 +817,24 @@ export function expectedMergedCounts(before, bundle) {
     valuations: valued.length,
     valuation_total_cents: valued.reduce((sum, w) => sum + (w.estimate ?? 0), 0),
     purchase_total_cents: valued.reduce((sum, w) => sum + (w.purchase ?? 0), 0),
+    active_valuation_total_cents: activeValued.reduce((sum, w) => sum + (w.estimate ?? 0), 0),
+    active_purchase_total_cents: activeValued.reduce((sum, w) => sum + (w.purchase ?? 0), 0),
     service_records: merged.reduce((sum, w) => sum + list(w.vault?.services).length, 0),
     value_history_points: historyDates.size,
     conflicts: conflictKeys.size,
     held_records: heldKeys.size,
-    preferences: new Set([...Object.keys(obj(bundle?.prefs)), ...Object.keys(obj(before?.prefs))]).size,
+    preferences: Object.keys(mergedPrefs.prefs).length,
     recovery_copy: (typeof before?.recovery_copy === 'string' || typeof bundle?.recovery_copy === 'string') ? 1 : 0
   };
 }
 
 export const COUNT_LABELS = {
-  watch_records: 'Watch records', owner_photos: 'Owner photos', wishlist: 'Wishlist entries',
+  watch_records: 'Watch records', active_watches: 'Active watches', archived_watches: 'Archived watches',
+  owner_photos: 'Owner photos', wishlist: 'Wishlist entries',
   wrist_check_days: 'Wrist Check days', wrist_check_entries: 'Wrist Check entries', serial_numbers: 'Serial numbers',
   binders: 'Binders', binder_assignments: 'Binder assignments', valuations: 'Watches with a valuation or purchase price',
   valuation_total_cents: 'Valuation total (cents)', purchase_total_cents: 'Purchase total (cents)',
+  active_valuation_total_cents: 'Active valuation total (cents)', active_purchase_total_cents: 'Active purchase total (cents)',
   service_records: 'Service records', value_history_points: 'Value history points', conflicts: 'Conflicting records',
   held_records: 'Held unreadable records', preferences: 'Preferences', recovery_copy: 'Recovery copy'
 };
@@ -840,7 +911,9 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist })
     reloadWishlist?.();
   }
   if (bundle.prefs && typeof bundle.prefs === 'object' && !Array.isArray(bundle.prefs)) {
-    localStorage.setItem(PREFS, JSON.stringify({ ...bundle.prefs, ...readLocal(PREFS, {}) }));
+    const existingPrefs = readLocal(PREFS, {});
+    const { prefs: nextPrefs } = mergePreferences(existingPrefs, bundle.prefs, { mode: current.error ? 'replace' : 'merge' });
+    localStorage.setItem(PREFS, JSON.stringify(nextPrefs));
   }
   if (typeof bundle.recovery_copy === 'string' && localStorage.getItem(RECOVERY_KEY) === null) {
     localStorage.setItem(RECOVERY_KEY, bundle.recovery_copy);
@@ -935,6 +1008,15 @@ export function renderReport(host, report, heading = 'Migration verification rep
     }
     detail.append(dbody);
     host.append(make('h3', 'Record by record checks'), detail);
+    const arch = report.records.archiveSummary ?? report.archiveSummary;
+    if (arch && (arch.archivedTotal > 0 || arch.archiveConflicts?.length > 0)) {
+      const conflicts = arch.archiveConflicts ?? [];
+      const summaryText = 'Archived watches: ' + arch.archivedTotal + ' total (' +
+        arch.archivedImported + ' imported, ' + arch.archivedPreserved + ' preserved, ' +
+        conflicts.length + (conflicts.length === 1 ? ' conflict' : ' conflicts') + ').' +
+        (conflicts.length ? ' Conflicts resolved: ' + conflicts.map(c => c.id + ' (' + c.resolution + ': ' + c.resolved.reason + (c.resolved.archived_on ? ' on ' + c.resolved.archived_on : '') + ')').join('; ') + '.' : '');
+      host.append(make('p', summaryText, 'migration-archive-summary'));
+    }
   }
 }
 
@@ -979,26 +1061,32 @@ export function askPassphrase(message, confirmIt = false) {
 }
 
 export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
+  const topSlot = byId('recommended-backup-anchor');
+  const unencryptedWarning = byId('unencrypted-export-warning');
   const anchor = byId('backup-feedback');
-  if (!anchor || byId('bundle-tools')) return;
+  if ((!topSlot && !unencryptedWarning && !anchor) || byId('bundle-tools')) return;
   const section = make('div', undefined, 'bundle-tools');
   section.id = 'bundle-tools';
-  section.append(make('h3', 'Move or back up everything in one file'),
+  section.append(make('h3', 'Recommended: Encrypted Full Vault Backup'),
     make('p', 'Recommended: export an encrypted Full Vault backup. It holds your watches, serial numbers, service records, valuations, value history, owner photos, Wrist Check, binders, Wishlist, preferences and recovery copy in one file that only opens with your passphrase.'));
   const feedback = make('p', '', 'bundle-feedback'); feedback.setAttribute('role', 'status');
   const bundleWarning = make('p', 'Privacy warning: the standard Full Vault Bundle is not encrypted. It may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, so the app cannot encrypt or delete them. Keep it private, or choose the encrypted Full Vault backup.', 'privacy-warning');
   bundleWarning.id = 'unencrypted-bundle-warning';
   bundleWarning.setAttribute('role', 'note');
   const report = make('div'); report.id = 'migration-report'; report.hidden = true;
-  const exportEncrypted = make('button', 'Export Encrypted Full Vault Backup (recommended)', 'primary'); exportEncrypted.type = 'button';
-  const exportBundle = make('button', 'Export Full Vault Bundle (unencrypted)', 'secondary'); exportBundle.type = 'button';
+  const exportEncrypted = make('button', 'Export Encrypted Full Vault Backup (recommended)', 'primary');
+  exportEncrypted.type = 'button'; exportEncrypted.id = 'export-encrypted';
+  const exportBundle = make('button', 'Export Full Vault Bundle (unencrypted)', 'secondary');
+  exportBundle.type = 'button'; exportBundle.id = 'export-bundle';
   const file = make('input'); file.type = 'file'; file.accept = '.json,.cvault,application/json'; file.id = 'bundle-file';
   const fileLabel = make('label', 'Import Full Vault Bundle or encrypted backup'); fileLabel.htmlFor = 'bundle-file';
   const importButton = make('button', 'Import Full Vault Bundle', 'secondary'); importButton.type = 'button';
   const actions = make('div', undefined, 'actions'); actions.append(exportEncrypted, exportBundle);
-  section.append(bundleWarning, actions, fileLabel, file, importButton, feedback, report);
+  section.append(actions, bundleWarning, fileLabel, file, importButton, feedback, report);
   exportBundle.setAttribute('aria-describedby', 'unencrypted-bundle-warning');
-  anchor.after(section);
+  if (topSlot) topSlot.replaceWith(section);
+  else if (unencryptedWarning) unencryptedWarning.before(section);
+  else anchor.after(section);
 
   const guard = async task => {
     if (vaultStatus().locked) { feedback.textContent = 'Unlock your Vault first.'; return; }
@@ -1060,6 +1148,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
           ...counts,
           mode,
           records,
+          archiveSummary: records.archiveSummary,
           status: counts.status === 'PASS' && records.status === 'PASS' ? 'PASS' : 'MISMATCH'
         };
         return verified;
