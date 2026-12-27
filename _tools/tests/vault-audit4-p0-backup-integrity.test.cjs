@@ -2160,3 +2160,206 @@ round8('R8-5 identical save after blocked plain rollback still inherits a reject
     assert.equal(c.storage.getItem(pendingKey),null);
   }
 });
+
+// Round 9 uses the same native Web Locks wrapper as Round 8.
+for (const scenario of ['Inspection first','Polish first','cost edit','duplicate date edit']) {
+  round8('R9-1 Replace reconciles service occurrences: ' + scenario, async t => {
+    const c = await fixture(t);
+    const other = c.shared.openCollection(c.storage);
+    const inspection = {date:'2025-01-01',description:'Inspection',cost:100,nextDate:''};
+    const polish = {...inspection,description:'Polish',cost:200};
+    const repair = {...inspection,date:'2025-02-01',description:'Repair',cost:4500};
+    let before = [inspection], written = [repair], live = [repair,polish], expected = [inspection,polish];
+    if (scenario === 'Polish first') {
+      before = [polish]; live = [inspection,repair]; expected = [polish,inspection];
+    } else if (scenario === 'cost edit') {
+      before = [inspection,repair]; written = [inspection];
+      live = [{...inspection,cost:300},{...polish,date:repair.date}];
+      expected = [live[0],repair,live[1]];
+    } else if (scenario === 'duplicate date edit') {
+      before = [inspection,polish]; written = [{...inspection,cost:900},polish];
+      live = [{...written[0],description:'Checked'},polish];
+      expected = [{...inspection,description:'Checked'},polish];
+    }
+    await other.update(c.shared.vaultEdit({services:before},c.watch),other.load().revision);
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches = [c.shared.vaultEdit({services:written},c.watch)];
+    c.onRead = async () => {
+      const state = other.load();
+      if (!require('node:util').isDeepStrictEqual(state.watches[0].vault.services,written)) return;
+      c.onRead = null;
+      await other.update(c.shared.vaultEdit({services:live},state.watches[0]),state.revision);
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',kept);
+    assert.deepEqual(other.load().watches[0].vault.services,expected);
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+for (const scenario of ['deleted rows','Wishlist conflict','rewritten disable','rotation']) {
+  round8('R9-2 retained plaintext never restores ' + scenario, async t => {
+    const {c,vault,idb,reopen} = await setupPhotos(t);
+    const keep = {...wanted,id:'keep'};
+    const extra = await addWatch(c,{...item,model:'Keep'});
+    c.storage.setItem(WISH,JSON.stringify([wanted,keep]));
+    let plain = c.storage.getItem(COLLECTION);
+    const wish = c.storage.getItem(WISH);
+    await vault.enableEncryption(PASS);
+    if (scenario === 'rewritten disable') {
+      idb.state.failWrites = 1;
+      await assert.rejects(vault.disableEncryption(PASS));
+      assert.ok(c.storage.m.has('mrtictoctalk:vault-disabling:v1'));
+      plain = JSON.stringify({...JSON.parse(plain),revision:'rewritten'});
+      c.storage.m.set(COLLECTION,plain);
+      await vault.lock();
+      await vault.unlock(PASS);
+      assert.equal(c.storage.m.get(COLLECTION),plain);
+      // A second disable must still recognize the earlier quarantine even
+      // when a new sealed watch now makes the copy look partial.
+      await addWatch(c,{...item,model:'Later'});
+      await vault.flush();
+      idb.state.failWrites = 1;
+      await assert.rejects(vault.disableEncryption(PASS));
+    }
+    if (scenario === 'Wishlist conflict') plain = JSON.stringify({...JSON.parse(plain),revision:'older'});
+    c.storage.m.set(COLLECTION,plain);
+    c.storage.m.set(WISH,wish);
+    if (scenario === 'Wishlist conflict') {
+      c.storage.setItem(WISH,JSON.stringify([{...wanted,model:'Edited'},keep]));
+      await vault.flush();
+      await vault.lock();
+      await vault.unlock(PASS);
+      assert.equal(JSON.parse(c.storage.getItem(WISH))[0].model,'Edited');
+      // A later sealed addition makes the old copy a partial snapshot.
+      c.storage.setItem(WISH,JSON.stringify([keep,{...wanted,id:'new'}]));
+    } else c.storage.setItem(WISH,JSON.stringify([keep]));
+    await c.db.remove(c.id,c.db.load().revision);
+    await vault.flush();
+    await vault.lock();
+    await vault.unlock(PASS);
+    let pass = PASS;
+    if (scenario === 'rotation') {
+      pass += ' rotated';
+      await vault.changePassphrase(PASS,pass);
+      await addWatch(c,{...item,model:'New'});
+      c.storage.setItem(WISH,JSON.stringify([keep,{...wanted,id:'new'}]));
+      await vault.flush();
+    }
+    for (const reload of [false,true]) {
+      if (reload) { await vault.lock(); reopen(); await vault.unlock(pass); }
+      const ids = c.db.load().watches.map(w => w.id);
+      assert.ok(ids.includes(extra.id) && !ids.includes(c.id));
+      assert.ok(!JSON.parse(c.storage.getItem(WISH)).some(w => w.id === wanted.id));
+      assert.equal(c.storage.m.get(COLLECTION),plain);
+      if (scenario !== 'rewritten disable') assert.equal(c.storage.m.get(WISH),wish);
+    }
+  });
+}
+
+for (const scenario of ['deleted binder','collection only','existing orphan','null base']) {
+  round8('R9-3 rollback prunes assignments: ' + scenario, async t => {
+    const c = await fixture(t);
+    const deleting = scenario === 'deleted binder';
+    const assign = deleting ? {[c.id]:binder.id} : scenario === 'existing orphan' ? {missing:binder.id} : {};
+    const save = state => c.storage.setItem(bindersKey,JSON.stringify(state));
+    save({binders:[binder],assign});
+    if (scenario === 'null base') c.storage.removeItem(COLLECTION);
+    const original = c.db.load().watches;
+    // Replay the precise tracked writes of an interrupted Replace, including
+    // older journals with a null collection base and no legacy field.
+    await assert.rejects(c.backup.stagedImport(c.latestPhotos,async journal => {
+      journal.base.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+      await c.db.restore({...c.db.load(),watches:[{...c.watch,id:'incoming'}]},'replace',c.db.load().revision);
+      journal.writes.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+      if (scenario !== 'collection only') {
+        journal.base.keys[bindersKey] = c.storage.getItem(bindersKey);
+        save({binders:[binder],assign:{}});
+        journal.writes.keys[bindersKey] = c.storage.getItem(bindersKey);
+      }
+      c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
+    },() => {
+      if (deleting) save({binders:[],assign:{}});
+      if (scenario === 'collection only') save({binders:[binder],assign:{incoming:binder.id}});
+      return false;
+    }),error => error.rolledBack === true);
+    assert.deepEqual(c.db.load().watches,original);
+    assert.deepEqual(JSON.parse(c.storage.getItem(bindersKey)),{binders:deleting ? [] : [binder],assign:{}});
+    assert.equal(c.backup.importJournalState(),'none');
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+  });
+}
+
+for (const quota of [false,true]) round8('R9-4 pre-verification archive and identical save, quota=' + quota, async t => {
+  const c = await fixture(t);
+  const other = c.shared.openCollection(c.storage);
+  const reminder = Object.assign(document.createElement('p'),{id:'backup-reminder',hidden:true});
+  const mark = c.db.markBackedUp;
+  const waiting = Promise.withResolvers();
+  c.db.markBackedUp = revision => {
+    const task = mark(revision);
+    waiting.resolve();
+    return task;
+  };
+  c.onRead = async () => {
+    const state = other.load();
+    if (!state.backed_up_on) return;
+    c.onRead = null;
+    await other.update(state.watches[0],state.revision);
+    if (quota) c.storage.failOn = key => key === COLLECTION;
+  };
+  let task;
+  await navigator.locks.request(COLLECTION, async () => {
+    task = c.run('bundle');
+    await waiting.promise;
+    setArchive(c,{[c.id]:sold});
+  });
+  assert.equal(await task,changed);
+  assert.equal(c.onRead,null);
+  if (quota) {
+    assert.ok(c.storage.getItem(pendingKey));
+    await c.backup.cleanupOrphanPhotoCopies();
+    assert.ok(c.storage.getItem(pendingKey));
+    c.storage.failOn = null;
+    await c.backup.cleanupOrphanPhotoCopies();
+  }
+  assert.equal(other.load().backed_up_on,'');
+  assert.ok(c.shared.needsBackup(other.load()));
+  assert.equal(reminder.hidden,false);
+  assert.equal(c.storage.getItem(pendingKey),null);
+  c.db.markBackedUp = mark;
+  for (const sequence of [1,2]) {
+    assert.match(await c.run('bundle'),/^Backup generated/);
+    assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).sequence,sequence);
+  }
+});
+
+for (const rotation of [true,false]) round8('R9-5 seal late plaintext photos, pending rotation=' + rotation, async t => {
+  const {c,vault,idb,reopen} = await setupPhotos(t);
+  await vault.enableEncryption(PASS);
+  let pass = PASS;
+  if (rotation) {
+    pass += ' rotated';
+    vault._debug.simulateCrash = 'phase2';
+    await assert.rejects(vault.changePassphrase(PASS,pass),/Simulated crash/);
+    assert.ok(vault._debug.pendingRotation());
+  }
+  idb.records.set('first',photo('first'));
+  c.photos = {first:photoURL('first'),second:photoURL('second')};
+  c.photos.late = photoURL('late');
+  if (rotation) {
+    // This late live row has no matching rotation shadow.
+    idb.records.set('late',photo('late'));
+  } else {
+    let writes = 0;
+    Object.defineProperty(idb.state,'writeCount',{get:() => writes,set(value) {
+      writes = value;
+      if (value === 1) idb.records.set('late',photo('late'));
+    }});
+  }
+  reopen();
+  await vault.unlock(pass);
+  for (const id of Object.keys(c.photos)) assert.ok(idb.records.get(id).sealed);
+  await vault.verifyExportPhotos(c.photos);
+  for (const kind of ['bundle','encrypted']) assert.match(await c.run(kind),/^Backup generated/);
+});

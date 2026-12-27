@@ -336,8 +336,8 @@ export function openBackupCollection() {
 
 const RECEIPT_CLEANUP = 'mrtictoctalk:app-receipt-cleanup:v1';
 const pendingReceipt = () => readLocal(RECEIPT_CLEANUP, null);
-const writePending = ({ id, sequence, generation, token, date, previous, content, verifying }) =>
-  localStorage.setItem(RECEIPT_CLEANUP, JSON.stringify({ id, sequence, generation, token, date, previous, content, verifying }));
+const writePending = ({ id, sequence, generation, token, date, previous, content, verifying, closedToken }) =>
+  localStorage.setItem(RECEIPT_CLEANUP, JSON.stringify({ id, sequence, generation, token, date, previous, content, verifying, closedToken }));
 const sameReceipt = (current, owner) => current.revision === owner.revision &&
   current.backed_up_on === owner.backed_up_on;
 const contentId = state => digest(JSON.stringify([state.watches, state.conflicts, state.held]));
@@ -346,10 +346,12 @@ const contentId = state => digest(JSON.stringify([state.watches, state.conflicts
 // complete export changes the ledger, even if it ran on the same day.
 async function ownsReceipt(current, intent) {
   if (!intent.token || current.backed_up_on !== intent.date) return false;
+  if (pendingReceipt()?.id !== intent.id || ledger().sequence >= intent.sequence) return false;
+  // A legacy mark writes only the side key. It cannot carry a modern
+  // collection revision. A save migrating a legacy date can carry it forward.
   const token = receiptToken(current);
-  const carried = token !== intent.token && (intent.verifying || await contentId(current) !== intent.content);
-  return (token === intent.token || carried) && pendingReceipt()?.id === intent.id &&
-    ledger().sequence < intent.sequence;
+  if (token === 'legacy' && intent.token !== 'legacy') return false;
+  return !intent.closedToken || token === intent.closedToken;
 }
 
 async function restoreDate(db, previous, owner) {
@@ -409,8 +411,7 @@ async function cleanPendingReceipt() {
     }
     await verifyPersistedRecords();
     const live = db.load();
-    if (live.error || (live.backed_up_on === intent.date && intent.previous !== intent.date &&
-        ledger().sequence < intent.sequence)) return showUnconfirmed(live);
+    if (live.error || (intent.previous !== intent.date && await ownsReceipt(live, intent))) return showUnconfirmed(live);
     // A committed ledger, a superseding receipt, or a write that never
     // reached the date requires no correction.
     retireReceipt(intent);
@@ -434,12 +435,13 @@ async function rollbackReceipt(db, intent) {
           writePending(intent);
         }
         if (!await restoreDate(handle, intent.previous, intent)) continue;
-      } else if (current.backed_up_on === intent.date && ledger().sequence < intent.sequence &&
-          receiptToken(current) === intent.token) continue;
+      }
       // The fallback handle shares the same memory. A corrected in-memory
       // date is not proof that the encrypted envelope was repaired.
       try { await verifyPersistedRecords(); }
       catch { return false; }
+      const live = handle.load();
+      if (live.error || (intent.previous !== intent.date && await ownsReceipt(live, intent))) continue;
       retireReceipt(intent);
       return true;
     } catch { /* Retry using a fresh handle. The durable intent stays armed. */ }
@@ -449,7 +451,13 @@ async function rollbackReceipt(db, intent) {
   if (!vaultStatus().enabled && pendingReceipt()?.id === intent.id) {
     try {
       const live = db.load();
-      if (await ownsReceipt(live, intent)) writePending({ ...intent, token: receiptToken(live) });
+      if (await ownsReceipt(live, intent)) {
+        const token = receiptToken(live);
+        // A rejected mark already stale on entry, with no intervening save,
+        // ends at this token. Preserve a later independent mark after restart.
+        const closedToken = !intent.verifying && token === intent.token ? token : undefined;
+        writePending({ ...intent, token, closedToken });
+      }
     } catch { /* The existing durable marker remains armed. */ }
   }
   return false;
@@ -506,7 +514,11 @@ async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = t
       // If the snapshot already diverged before verification began, a later
       // identical revision could instead be an independent legacy receipt.
       const initial = captureLocal(db);
-      attempt.verifying = sameReceipt(initial.current, receipt) && initial.fingerprint === start.fingerprint;
+      if (!sameReceipt(initial.current, receipt)) {
+        // Another writer had already superseded this mark before verification.
+        attempt.closedToken = attempt.token;
+      }
+      attempt.verifying = initial.fingerprint === start.fingerprint;
       const committed = !failed && await photoLock(async () => {
         if (eligible() && await matchingRevision(db, latestPhotos, start) !== null &&
             eligible() && await matchingRevision(db, latestPhotos, start) !== null &&
@@ -772,10 +784,6 @@ function undoFields(before, written, live) {
     const rows = [...(before ?? []), ...written, ...live];
     if (rows.every(row => row?.id)) return undoRows(before ?? [], written, live);
     if (!rows.every(row => row?.date)) return undoRows(before ?? [], written, live, stable);
-    if ([before ?? [], written, live].every(list =>
-        new Set(list.map(row => row.date)).size === list.length)) {
-      return undoRows(before ?? [], written, live, row => row.date);
-    }
     // Count identical rows independently in each snapshot.
     const numbered = list => {
       const counts = new Map();
@@ -787,10 +795,44 @@ function undoFields(before, written, live) {
       });
     };
     const original = numbered(before ?? []);
-    const restored = undoRows(original, numbered(written), numbered(live));
+    const imported = numbered(written), current = numbered(live);
+    // Match exact occurrences first. Only a single unmatched triple on a
+    // date can be attributed to successive edits of the same record.
+    const occurrences = new Map();
+    for (const { id } of [...original, ...imported, ...current]) {
+      occurrences.set(id, (occurrences.get(id) ?? 0) + 1);
+    }
+    const dates = new Map();
+    for (const [index, list] of [original, imported, current].entries()) {
+      for (const entry of list) {
+        if (occurrences.get(entry.id) !== 1) continue;
+        const date = entry.row.date;
+        if (!dates.has(date)) dates.set(date, [[], [], []]);
+        dates.get(date)[index].push(entry);
+      }
+    }
+    for (const groups of dates.values()) {
+      if (!groups.every(group => group.length === 1)) continue;
+      const [[prior], [write], [now]] = groups;
+      write.id = now.id = prior.id;
+    }
+    const restored = undoRows(original, imported, current);
     // A row shared with the import must keep its place among restored peers.
     const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
-    return [...original.filter(entry => remaining.delete(entry.id)).map(entry => entry.row), ...remaining.values()];
+    const ordered = [];
+    const edits = new Map();
+    for (const { id, row } of current) {
+      if (occurrences.get(id) === 1 && remaining.has(id)) {
+        edits.set(row.date, edits.has(row.date) ? null : id);
+      }
+    }
+    for (const entry of original) {
+      // Keep a concurrent edit of an unchanged service in its original slot.
+      const id = remaining.has(entry.id) ? entry.id : edits.get(entry.row.date);
+      if (remaining.has(id)) ordered.push(remaining.get(id));
+      remaining.delete(id);
+    }
+    return [...ordered, ...remaining.values()];
   }
   if (written && live && typeof written === 'object' && typeof live === 'object' &&
       !Array.isArray(written) && !Array.isArray(live)) {
@@ -850,9 +892,9 @@ function preserveArchiveDecisions(restored, written, live) {
 
 function preserveAssignedBinders(restored, live) {
   const binders = new Map(restored.binders.map(row => [row.id, row]));
-  for (const id of Object.values(restored.assign)) {
+  for (const [watch, id] of Object.entries(restored.assign)) {
     const binder = binders.get(id) ?? live.binders.find(row => row.id === id);
-    if (!binder) throw Error('The binder assignment could not be verified.');
+    if (!binder) { delete restored.assign[watch]; continue; }
     binders.set(id, binder);
   }
   restored.binders = [...binders.values()];
@@ -939,7 +981,7 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       await (vaultModule.default ?? globalThis.VaultStore).locked(key, async () => restore());
     } else await supportLock(restore);
   }
-  if (Object.hasOwn(writes.keys, BINDERS_KEY)) await supportLock(() => {
+  await supportLock(() => {
     const saved = localStorage.getItem(BINDERS_KEY);
     if (saved !== null) {
       const state = JSON.parse(saved);
@@ -948,20 +990,12 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       const watches = new Set(restored.watches.map(row => row.id));
       const binders = new Set(state.binders.map(row => row.id));
       let corrected = false;
-      if (snapshot.base && writes.keys[COLLECTION_KEY]) {
-        const original = JSON.parse(snapshot.base.keys[COLLECTION_KEY] ?? 'null') ?? snapshot.legacy;
-        const prior = new Set(original.watches.map(row => row.id));
-        // Later receipt writes can include a sibling's newly added watches.
-        const imported = snapshot.history?.[COLLECTION_KEY]?.[0]?.written ?? writes.keys[COLLECTION_KEY];
-        for (const { id } of JSON.parse(imported).watches) {
-          if (!prior.has(id) && !watches.has(id) && Object.hasOwn(state.assign, id)) {
-            delete state.assign[id];
-            corrected = true;
-          }
-        }
-      }
-      if (Object.entries(state.assign).some(([watch, id]) => !watches.has(watch) || !binders.has(id))) {
-        throw Error('The restored binder assignments could not be verified.');
+      // The restored endpoints are authoritative, even for a collection-only
+      // import or a legacy journal without an original collection snapshot.
+      for (const [watch, id] of Object.entries(state.assign)) {
+        if (watches.has(watch) && binders.has(id)) continue;
+        delete state.assign[watch];
+        corrected = true;
       }
       if (corrected) localStorage.setItem(BINDERS_KEY, JSON.stringify(state));
     }
