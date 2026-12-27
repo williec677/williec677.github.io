@@ -578,11 +578,23 @@ export async function flush() {
 }
 pendingCount = () => pendingPhotos.size;
 
-function scrubPlaintext() {
-  for (const key of raw.keys()) {
-    if (isPrivateKey(key)) raw.remove(key);
+// Only remove the exact plaintext that was verified in the sealed copy.
+function scrubPlaintext(entries) {
+  for (const [key, value] of entries) {
+    try { if (isPrivateKey(key) && raw.get(key) === value) raw.remove(key); }
+    catch { /* Retain the verified encrypted copy even if cleanup fails. */ }
   }
-  try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* session storage may be unavailable */ }
+  try {
+    const recovery = new Map(entries).get(RECOVERY_KEY);
+    if (recovery != null && sessionStorage.getItem(RECOVERY_KEY) === recovery) sessionStorage.removeItem(RECOVERY_KEY);
+  } catch { /* session storage may be unavailable */ }
+  try {
+    if (!plaintextEntries().length) return;
+  } catch {
+    showSaveError('Could not confirm removal of unencrypted data on this device.');
+    return;
+  }
+  showSaveError('Another tab saved data outside the protected Vault. The unencrypted copy was kept on this device for recovery.');
 }
 
 function plaintextEntries() {
@@ -590,7 +602,7 @@ function plaintextEntries() {
   for (const key of raw.keys()) {
     if (isPrivateKey(key)) entries.push([key, raw.get(key)]);
   }
-  return entries;
+  return entries.sort(([a], [b]) => a.localeCompare(b));
 }
 
 export function isEncrypted() {
@@ -607,11 +619,8 @@ export function install(storage = globalThis.localStorage) {
   // Finish an interrupted enable: a staging copy without a committed copy is discarded, plaintext stays.
   try {
     if (raw.get(SEALED_KEY) !== null && isAtRestEnvelope(raw.get(SEALED_KEY))) mode = 'locked';
-    if (mode === 'locked') {
-      raw.remove(STAGING_KEY);
-      // If plaintext survived a crash between commit and scrub, finish the scrub now.
-      scrubPlaintext();
-    } else raw.remove(STAGING_KEY);
+    // Wait for unlock to compare any remaining plaintext with the decrypted entries.
+    raw.remove(STAGING_KEY);
   } catch { /* storage unavailable; the app reports it */ }
   return status();
 }
@@ -625,61 +634,113 @@ async function enableUnderLock(passphrase) {
   if (mode !== 'plain' || raw.get(SEALED_KEY) !== null) throw Error('Passphrase protection is already on.');
   const newSalt = randomBytes(SALT_BYTES);
   const key = await deriveKey(passphrase, newSalt, ITERATIONS);
-  const entries = plaintextEntries();
-  const photos = await readRawPhotos();
-  const previousKey = activeKey;
-  activeKey = key;
-  let sealedPhotos;
-  try { sealedPhotos = await Promise.all(photos.filter(p => !p.sealed).map(record => encryptPhotoRecord(record))); }
-  catch (error) { activeKey = previousKey; throw error; }
-  const payload = JSON.stringify({ revision: 1, entries });
-  const envelope = await sealAtRest(key, newSalt, payload, ITERATIONS);
-  // Verify: decrypt and compare with the originals before anything is replaced.
-  const decoded = JSON.parse(await openAtRest(key, envelope));
-  if (JSON.stringify(decoded.entries) !== JSON.stringify(entries)) { activeKey = previousKey; throw Error('Encryption could not be verified. Nothing was changed.'); }
-  for (let i = 0; i < sealedPhotos.length; i++) {
-    const back = await decryptPhotoRecord(key, sealedPhotos[i]);
-    const original = photos.filter(p => !p.sealed)[i];
-    if (back.full.size !== original.full.size || back.thumb.size !== original.thumb.size) {
-      activeKey = previousKey; throw Error('Photo encryption could not be verified. Nothing was changed.');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const entries = plaintextEntries();
+    const photos = await readRawPhotos();
+    if (photos.some(photo => photo.sealed)) throw Error('Existing protected photos need recovery before protection can be turned on.');
+    const sealed = await Promise.all(photos.map(photo => encryptPhotoRecord(photo, key)));
+    const payload = JSON.stringify({ revision: 1, entries });
+    const envelope = await sealAtRest(key, newSalt, payload, ITERATIONS);
+    const unchanged = () => JSON.stringify(plaintextEntries()) === JSON.stringify(entries);
+    let swapped = false;
+    try {
+      raw.set(STAGING_KEY, envelope);
+      if (await openAtRest(key, raw.get(STAGING_KEY)) !== payload) throw Error('Encryption could not be verified.');
+      for (let i = 0; i < photos.length; i++) {
+        if (!await samePhoto(photos[i], await decryptPhotoRecord(key, sealed[i]))) throw Error('Photo encryption could not be verified.');
+      }
+      if (!unchanged() || !await swapPlainPhotos(photos, sealed)) continue;
+      swapped = true;
+      if (!await sealedPhotosMatch(sealed) || !unchanged()) continue;
+      if (raw.get(STAGING_KEY) !== envelope) throw Error(changedElsewhere);
+      saveEnvelope(envelope);
+      if (!await sealedPhotosMatch(sealed) || !unchanged()) continue;
+      requireCurrentEnvelope();
+      mode = 'unlocked';
+      scrubPlaintext(entries);
+      memory = new Map(entries);
+      photoMemory.clear();
+      for (const record of photos) photoMemory.set(record.id, record);
+      activeKey = key;
+      salt = newSalt;
+      iterations = ITERATIONS;
+      revision = 1;
+      unsaved = false;
+      emit();
+      return status();
+    } catch (error) {
+      throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
+    } finally {
+      if (mode === 'plain') {
+        if (raw.get(SEALED_KEY) === envelope) {
+          raw.remove(SEALED_KEY);
+          loadedEnvelope = null;
+        }
+        if (swapped && sealed.length) await undoPhotoSwap(photos, sealed);
+      }
+      if (raw.get(STAGING_KEY) === envelope) raw.remove(STAGING_KEY);
     }
   }
+  throw Error('Your Vault changed in another tab. Passphrase protection was not turned on. Reload and try again.');
+}
+
+async function samePhoto(a, b) {
+  if (!b || a.id !== b.id || a.width !== b.width || a.height !== b.height || (a.added ?? '') !== (b.added ?? '')) return false;
+  for (const field of ['full', 'thumb']) {
+    if (a[field].size !== b[field]?.size) return false;
+    const left = new Uint8Array(await a[field].arrayBuffer());
+    const right = new Uint8Array(await b[field].arrayBuffer());
+    if (!left.every((byte, i) => byte === right[i])) return false;
+  }
+  return true;
+}
+
+const matchesSealed = (a, b) => b?.sealed && a.id === b.id && a.iv === b.iv && a.data === b.data;
+async function sealedPhotosMatch(sealed) {
+  const live = new Map((await readRawPhotos()).map(photo => [photo.id, photo]));
+  return live.size === sealed.length && sealed.every(photo => matchesSealed(photo, live.get(photo.id)));
+}
+
+// Recheck the blobs inside the write transaction. Keep the transaction active
+// while reading blob bytes, then apply the conditional writes in a request callback.
+async function updatePhotosIfCurrent(plan) {
+  if (!globalThis.indexedDB) return true;
+  const db = await openPhotoDb();
   try {
-    raw.set(STAGING_KEY, envelope);
-    JSON.parse(await openAtRest(key, raw.get(STAGING_KEY)));
-  } catch (error) {
-    activeKey = previousKey;
-    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
-  }
-  // Swap photos first; if this fails the committed plaintext is untouched and staging is removed.
-  const plainPhotos = photos;
-  try { if (sealedPhotos.length || photos.length) await replaceRawPhotos(sealedPhotos); }
-  catch (error) {
-    activeKey = previousKey;
-    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not encrypt your photos. Your data is unchanged. ' + error.message);
-  }
-  try {
-    if (raw.get(STAGING_KEY) !== envelope) throw Error(changedElsewhere);
-    saveEnvelope(envelope);
-  } catch (error) {
-    activeKey = previousKey;
-    try { await replaceRawPhotos(plainPhotos); raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
-  }
-  raw.remove(STAGING_KEY);
-  scrubPlaintext();
-  memory = new Map(entries);
-  photoMemory.clear();
-  for (const record of photos) photoMemory.set(record.id, record);
-  salt = newSalt;
-  iterations = ITERATIONS;
-  revision = 1;
-  mode = 'unlocked';
-  unsaved = false;
-  emit();
-  return status();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('photos', 'readwrite');
+      const store = tx.objectStore('photos');
+      const read = native.getAll.call(store);
+      let changes;
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+      tx.oncomplete = () => resolve(Boolean(changes));
+      read.onsuccess = () => {
+        plan(read.result).then(result => { changes = result; }, error => { reject(error); tx.abort(); });
+        const apply = () => {
+          if (changes === undefined) store.count().onsuccess = apply;
+          else if (changes) for (const photo of changes) native.put.call(store, photo);
+        };
+        apply();
+      };
+    });
+  } finally { db.close(); }
+}
+
+async function swapPlainPhotos(photos, sealed) {
+  if (!photos.length) return !(await readRawPhotos()).length;
+  return updatePhotosIfCurrent(async live => {
+    if (live.length !== photos.length) return null;
+    const byId = new Map(live.map(record => [record.id, record]));
+    for (const photo of photos) if (!await samePhoto(photo, byId.get(photo.id))) return null;
+    return sealed;
+  });
+}
+
+async function undoPhotoSwap(photos, sealed) {
+  await updatePhotosIfCurrent(async live => {
+    const byId = new Map(live.map(record => [record.id, record]));
+    return photos.filter((photo, i) => matchesSealed(sealed[i], byId.get(photo.id)));
+  });
 }
 
 export async function unlock(passphrase, { allowIncompletePhotoRecovery = false } = {}) {
@@ -747,7 +808,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   mode = 'unlocked';
   unsaved = false;
   lastWriteError = null;
-  scrubPlaintext();
+  scrubPlaintext(payload.entries);
   emit();
   return status();
 }

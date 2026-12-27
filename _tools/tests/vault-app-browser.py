@@ -1180,10 +1180,54 @@ def insights_and_offline(chromium, origin, width, height):
         context.set_offline(False)
         assert not errors, errors
 
+def backup_integrity(chromium, origin):
+    with mobile(chromium, 390, 844, origin) as context:
+        page = context.new_page()
+        goto_app(page, origin)
+        page.locator('#onboarding-skip').click()
+        tab(page, 'Add')
+        quick_result(page, '124060').locator('.quick-add').click()
+        expect(quick_result(page, '124060').locator('.quick-add')).to_have_text('✓')
+        tab(page, 'More')
+        reminder = page.locator('#backup-reminder')
+        records = json.loads(save_download(page, page.locator('#export-json')))
+        assert records['backed_up_on'] == ''
+        expect(reminder).to_be_visible()
+
+        def full_backup():
+            bundle = save_download(page, page.locator('#export-bundle'))
+            expect(page.locator('.bundle-feedback')).to_contain_text('Backup generated')
+            expect(reminder).to_be_hidden()
+            return bundle
+
+        full_backup()
+        records['backed_up_on'] = datetime.date.today().isoformat()
+        records['vault_extras'] = {'version': 1, 'wear': {}, 'serials': {records['watches'][0]['id']: 'TEST123'}}
+        restore(page, 'records.json', json.dumps(records).encode())
+        expect(reminder).to_be_visible()
+        full_backup()
+        wishlist = {'format': 'mrtictoctalk.app-wishlist', 'version': 1,
+                    'watches': [{'id': 'wish1', 'brand': 'Casio', 'model': 'Digital', 'reference': 'F91', 'target': None}]}
+        restore(page, 'wishlist.json', json.dumps(wishlist).encode())
+        expect(reminder).to_be_visible()
+        bundle = full_backup()
+        restore(page, 'unchanged.json', json.dumps(wishlist).encode())
+        expect(reminder).to_be_hidden()
+        page.locator('#bundle-file').set_input_files({'name': 'full.json', 'mimeType': 'application/json', 'buffer': bundle})
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.get_by_role('button', name='Import Full Vault Bundle', exact=True).click()
+        expect(page.locator('.bundle-feedback')).to_contain_text('PASS')
+        expect(reminder).to_be_hidden()
+        page.reload()
+        tab(page, 'More')
+        expect(page.locator('#bundle-backup-status')).to_contain_text('Last complete Vault backup')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     parser.add_argument('--screens', type=Path)
+    parser.add_argument('--backup-only', action='store_true', help='Run the backup integrity flow')
     parser.add_argument('--milestones-only', action='store_true', help='Run the mobile and desktop badge and Compare flows')
     args = parser.parse_args()
     if args.screens:
@@ -1193,6 +1237,11 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         origin = 'http://127.0.0.1:' + str(server.server_port)
         with sync_playwright() as playwright:
+            if args.backup_only or not args.milestones_only:
+                backup_integrity(playwright.chromium, origin)
+                print('Backup integrity passed', flush=True)
+                if args.backup_only and not args.milestones_only:
+                    return
             if args.milestones_only:
                 for width, height in [(390, 844), (1280, 800)]:
                     milestones_and_compare(playwright.chromium, origin, width, height)

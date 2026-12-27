@@ -593,6 +593,10 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
   const firstId = Object.keys(photos)[0];
   delete ctx.photos.out[firstId];
+  // This deletion belongs to the interrupted import, not to another tab.
+  const journal = JSON.parse(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY));
+  journal.writes.photos[firstId] = null;
+  ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(journal));
   assert.equal(await ctx.backup.recoverInterruptedImport(ctx.latestPhotos), true);
   assert.deepEqual(ctx.photos.out, photos);
   assert.equal(recordState(ctx), before);

@@ -76,10 +76,17 @@ async function fixture(t) {
     Object.assign(document.createElement('input'), { id, files: [] });
   }
   const ctx = { storage, shared, backup, organize, db, ...dom, photos: {}, files: [],
-    reload() {}, refreshControls() {}, reads: 0,
-    latestPhotos: async () => ({ exportAll: async () => {
+    reload() {}, reloadWishlist() {}, refreshControls() {}, reads: 0,
+    latestPhotos: async () => ({
+      has: id => id in ctx.photos,
+      set: async (id, record) => {
+        ctx.photos[id] = 'data:image/jpeg;base64,' + Buffer.from(await record.full.arrayBuffer()).toString('base64');
+      },
+      remove: async id => { delete ctx.photos[id]; },
+      exportAll: async () => {
       const out = { ...ctx.photos };
       if (++ctx.reads === 1) await ctx.mutate?.();
+      await ctx.onRead?.();
       return out;
     } }) };
   ctx.watch = await addWatch(ctx, item);
@@ -380,7 +387,7 @@ test('a stale encrypted commit, retry and passphrase change preserve both tabs',
   await b.verifyPersisted();
 });
 
-test('receipt rollback retries on a new revision and preserves the newest records', async t => {
+test('receipt rollback stops before writing over a new revision and preserves the newest records', async t => {
   const c = await fixture(t);
   const mark = c.db.markBackedUp;
   c.db.markBackedUp = async revision => {
@@ -391,24 +398,25 @@ test('receipt rollback retries on a new revision and preserves the newest record
   let attempts = 0;
   c.db.restore = async (...args) => {
     if (++attempts === 1) {
-      await edit({model:'Updated while rolling back'})(c);
+      const edited = await edit({model:'Updated while rolling back'})(c);
+      await restore({...edited, backed_up_on:''}, 'replace', edited.revision);
       throw Error('Revision changed');
     }
     return restore(...args);
   };
   assert.equal(await c.run('bundle'), changed);
-  assert.equal(attempts, 2);
+  assert.equal(attempts, 1);
   assert.equal(c.db.load().watches[0].model, 'Updated while rolling back');
   due(c);
 });
 
-async function importRecords(c, data, mode) {
+async function importRecords(c, data, mode, message = /collection imported/) {
   globalThis.window = { confirm: () => true };
   c.get('restore-mode').value = mode;
   c.get('backup-file').files = [new Blob([JSON.stringify(data)])];
   try {
     await c.get('backup-import').submitHandler({preventDefault() {}});
-    assert.match(c.get('backup-feedback').textContent, /collection imported/);
+    assert.match(c.get('backup-feedback').textContent, message);
   } finally { delete globalThis.window; }
 }
 
@@ -484,4 +492,268 @@ test('failed receipt rollback keeps the reminder visible after retries', async t
   assert.equal(await c.run('bundle'), changed);
   assert.equal(restore.mock.callCount(), 3);
   assert.equal(reminder.hidden, false);
+  const reopened = c.shared.openCollection(c.storage).load();
+  assert.equal(reopened.backed_up_on, '');
+  assert.equal(c.shared.needsBackup(reopened), true);
+});
+
+// Round 2. Run the real handlers with an independent store and an interrupted journal.
+const wishFile = () => ({format:'mrtictoctalk.app-wishlist', version:1, watches:[wanted]});
+const kept = /newer changes saved in another tab were kept/i;
+const {installFakeIndexedDB, photo} = require('./vault-photo-idb.cjs');
+
+for (const protectedVault of [false, true]) {
+  for (const startup of [false, true]) {
+    for (const kind of ['records', 'bundle', 'wishlist']) {
+      test('failed ' + kind + ' keeps a concurrent watch, encrypted=' + protectedVault + ', startup=' + startup, async t => {
+        const c = await fixture(t);
+        await c.db.markBackedUp(c.db.load().revision);
+        const source = await c.backup.buildBundle(c);
+        source.collection.watches.push({...source.collection.watches[0], id:'imported', model:'Imported'});
+        const tabs = protectedVault ? await encryptedTabs(t, c) : null;
+        const other = tabs?.second ?? c.shared.openCollection(c.storage);
+        const key = c.backup.IMPORT_JOURNAL_KEY;
+        let interrupted = false;
+        c.onRead = async () => {
+          const journal = JSON.parse(c.storage.getItem(key));
+          if (!journal || !Object.keys(journal.writes.keys).length) return;
+          c.onRead = null;
+          if (tabs) {
+            await tabs.a.flush();
+            await tabs.b.refreshEncrypted();
+            await tabs.saveOther();
+          } else await other.add({...item,model:'Second tab'}, other.load().revision);
+          assert.equal(other.load().watches.at(-1).model, 'Second tab');
+          if (startup) {
+            // Interrupt the first rollback write, then retry against persisted data.
+            for (const method of ['setItem','removeItem']) {
+              const original = c.storage[method].bind(c.storage);
+              c.storage[method] = (...args) => {
+                if ([COLLECTION, WISH].includes(args[0])) throw Error('Interrupted');
+                return original(...args);
+              };
+            }
+          }
+          interrupted = true;
+          throw Error('Import interrupted');
+        };
+        const message = startup ? /recovery copy|could not be saved/ : kept;
+        if (kind === 'bundle') {
+          await assert.rejects(c.backup.restoreVerifiedBundle(source, await c.backup.buildBundle(c), c), message);
+        } else {
+          await importRecords(c, kind === 'wishlist' ? wishFile() : source.collection, 'merge', message);
+        }
+        assert.ok(interrupted);
+        if (startup) {
+          delete c.storage.setItem;
+          delete c.storage.removeItem;
+          assert.ok(c.storage.getItem(key));
+          if (tabs) { await tabs.a.lock(); await tabs.a.unlock(PASS); }
+          await c.backup.recoverInterruptedImport(c.latestPhotos);
+        }
+        if (tabs) { await tabs.a.lock(); await tabs.a.unlock(PASS); }
+        const reopened = c.shared.openCollection(c.storage).load();
+        assert.deepEqual(reopened.watches.map(w => w.model), ['Digital','Second tab']);
+        assert.equal(c.storage.getItem(WISH), null);
+        assert.equal(c.storage.getItem(key), null);
+      });
+    }
+  }
+}
+
+for (const kind of ['bundle', 'encrypted']) {
+  for (const decision of ['import', 'receipt']) {
+    test(kind + ' rollback respects a later ' + decision, async t => {
+      const c = await fixture(t);
+      await c.db.restore({...c.db.load(), backed_up_on:'2020-01-01'}, 'replace', c.db.load().revision);
+      const other = c.shared.openCollection(c.storage);
+      const mark = c.db.markBackedUp;
+      let latest;
+      c.db.markBackedUp = async revision => {
+        const receipt = await mark(revision);
+        if (decision === 'import') {
+          await importRecords(c, wishFile(), 'merge', /Wishlist imported/);
+        } else {
+          setArchive(c, {[c.id]:sold});
+          await other.markBackedUp(other.load().revision);
+        }
+        latest = other.load();
+        return receipt;
+      };
+      assert.equal(await c.run(kind), changed);
+      assert.equal(c.db.load().revision, latest.revision);
+      assert.equal(latest.backed_up_on, decision === 'import' ? '' : c.shared.today());
+      assert.equal(c.shared.needsBackup(latest), decision === 'import');
+    });
+  }
+
+  test(kind + ' rejected receipt after write restores the earlier date', async t => {
+    const c = await fixture(t);
+    await c.db.restore({...c.db.load(), backed_up_on:'2020-01-01'}, 'replace', c.db.load().revision);
+    const mark = c.db.markBackedUp;
+    c.db.markBackedUp = async revision => {
+      await mark(revision);
+      setArchive(c, {[c.id]:sold});
+      throw Error('Failure after write');
+    };
+    assert.equal(await c.run(kind), changed);
+    assert.equal(c.shared.openCollection(c.storage).load().backed_up_on, '2020-01-01');
+  });
+}
+
+for (const change of ['watch', 'wishlist', 'photo', 'commit', 'continuous']) {
+  test('enabling protection with concurrent ' + change, async t => {
+    const c = await fixture(t);
+    const vault = await load('app/collection-store.js');
+    const idb = installFakeIndexedDB({photos:[photo('first')]});
+    vault.install(c.storage);
+    t.after(() => {
+      vault._debug.reset(c.storage);
+      delete globalThis.IDBObjectStore;
+      delete globalThis.indexedDB;
+    });
+    const other = c.shared.openCollection(c.storage);
+    const encrypt = crypto.subtle.encrypt.bind(crypto.subtle);
+    let edits = 0;
+    if (change === 'commit') c.storage.failOn = key => {
+      if (key === vault.SEALED_KEY && !c.storage.m.has(WISH)) {
+        c.storage.m.set(WISH, JSON.stringify([wanted]));
+        idb.records.set('second', photo('second'));
+      }
+      return false;
+    };
+    t.mock.method(crypto.subtle, 'encrypt', async (...args) => {
+      if (!edits || change === 'continuous') {
+        edits++;
+        if (change === 'watch') await other.add({...item, model:'Second tab'}, other.load().revision);
+        if (change === 'wishlist') c.storage.setItem(WISH, JSON.stringify([wanted]));
+        if (change === 'photo') idb.records.set('second', photo('second'));
+        if (change === 'continuous') c.storage.setItem(PREFS, JSON.stringify({edits}));
+      }
+      return encrypt(...args);
+    });
+    if (change === 'continuous') {
+      await assert.rejects(vault.enableEncryption(PASS), /changed in another tab.*not turned on/);
+      assert.equal(vault.status().mode, 'plain');
+      assert.equal(c.storage.getItem(vault.SEALED_KEY), null);
+      assert.equal(JSON.parse(c.storage.getItem(PREFS)).edits, edits);
+      assert.equal(await idb.records.get('first').full.text(), 'full-first');
+      return;
+    }
+    await vault.enableEncryption(PASS);
+    await vault.verifyPersisted();
+    await vault.lock();
+    await vault.unlock(PASS);
+    if (change === 'watch') assert.equal(c.db.load().watches.at(-1).model, 'Second tab');
+    if (change === 'wishlist' || change === 'commit') assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), [wanted]);
+    if (change === 'photo' || change === 'commit') assert.equal(vault._debug.photoCount(), 2);
+    assert.ok([...idb.records.values()].every(record => record.sealed));
+  });
+}
+
+test('plaintext written after scrub survives installation and unlock', async t => {
+  const c = await fixture(t);
+  const vault = await load('app/collection-store.js');
+  t.after(() => vault._debug.reset(c.storage));
+  vault.install(c.storage);
+  await vault.enableEncryption(PASS);
+  c.storage.m.set(WISH, JSON.stringify([wanted]));
+  vault._debug.reset(c.storage);
+  vault.install(c.storage);
+  assert.ok(c.storage.m.has(WISH));
+  await vault.unlock(PASS);
+  assert.deepEqual(JSON.parse(c.storage.m.get(WISH)), [wanted]);
+  assert.match(c.get('vault-save-error').textContent, /kept.*recovery/);
+});
+
+function mockPhotos(t) {
+  globalThis.createImageBitmap = async () => ({width:2,height:2,close() {}});
+  t.after(() => { delete globalThis.createImageBitmap; });
+  const create = document.createElement;
+  t.mock.method(document,'createElement', tag => tag === 'canvas' ? {
+    getContext: () => ({ fillRect() {}, drawImage() {} }),
+    toBlob: cb => cb(new Blob(['thumb']))
+  } : create(tag));
+}
+
+for (const kind of ['records','bundle','wishlist']) {
+  const changes = kind === 'wishlist' ? ['wishlist','none'] : ['photo','extras','portfolio','none'];
+  if (kind === 'bundle') changes.push('wishlist','archive','recovery','dismissed');
+  for (const change of changes) test(kind + ' import with only ' + change + ' changed', async t => {
+    const c = await fixture(t);
+    mockPhotos(t);
+    await c.db.markBackedUp(c.db.load().revision);
+    const before = c.db.load();
+    const bundle = await c.backup.buildBundle(c);
+    if (change === 'photo') bundle.collection.vault_photos = {version:1,photos:{[c.id]:'data:image/jpeg;base64,/9j/2Q=='}};
+    if (change === 'extras') bundle.collection.vault_extras = {version:1,wear:{},serials:{[c.id]:'SN1'}};
+    if (change === 'portfolio') bundle.collection.value_history = [{date:'2020-01-01',count:1,total_cents:200}];
+    if (change === 'wishlist') bundle.wishlist = [wanted];
+    if (change === 'archive') bundle.prefs.archived = {[c.id]:sold};
+    if (change === 'recovery') bundle.recovery_copy = '{}';
+    if (change === 'dismissed') bundle.dismissed_ownership = '[]';
+    if (kind === 'bundle') await c.backup.importBundle(bundle, c);
+    else if (kind === 'records') await importRecords(c, bundle.collection, 'merge');
+    else {
+      if (change === 'none') c.storage.setItem(WISH, JSON.stringify([wanted]));
+      await importRecords(c, wishFile(), 'merge', /Wishlist imported/);
+    }
+    assert.deepEqual(c.db.load().watches, before.watches);
+    assert.equal(c.db.load().backed_up_on, change === 'none' ? before.backed_up_on : '');
+    assert.equal(c.shared.needsBackup(c.db.load()), change !== 'none');
+  });
+}
+
+for (const newer of [false, true]) {
+  test('startup retries a blocked receipt cleanup' + (newer ? ' without touching a newer receipt' : ''), async t => {
+    const c = await fixture(t);
+    const mark = c.db.markBackedUp;
+    // Model a rejected storage write without throwing synchronously inside Node's lock callback.
+    const request = navigator.locks.request.bind(navigator.locks);
+    t.mock.method(navigator.locks, 'request', (name, callback) => request(name, async () => callback()));
+    c.db.markBackedUp = async revision => {
+      const result = await mark(revision);
+      setArchive(c, {[c.id]:sold});
+      c.storage.failOn = key => key === COLLECTION;
+      return result;
+    };
+    assert.equal(await c.run('bundle'), changed);
+    assert.match(c.get('bundle-backup-status').textContent, /could not be confirmed/);
+    c.storage.failOn = null;
+    const reopened = c.shared.openCollection(c.storage);
+    assert.equal(reopened.load().backed_up_on, c.shared.today());
+    const later = newer && await reopened.markBackedUp(reopened.load().revision);
+    await c.backup.cleanupOrphanPhotoCopies();
+    if (newer) assert.equal(reopened.load().revision, later.revision);
+    else assert.equal(c.shared.needsBackup(reopened.load()), true);
+  });
+}
+
+test('failed bundle keeps a later photo and preferences at the same keys', async t => {
+  const c = await fixture(t);
+  mockPhotos(t);
+  const bundle = await c.backup.buildBundle(c);
+  bundle.collection.vault_photos = {version:1,photos:{[c.id]:'data:image/jpeg;base64,/9j/2Q=='}};
+  bundle.prefs.archived = {[c.id]:sold};
+  const later = 'data:image/jpeg;base64,/9j/AQ==';
+  const prefs = JSON.stringify({currency:'EUR'});
+  await assert.rejects(c.backup.stagedImport(c.latestPhotos, journal => c.backup.importBundle(bundle, {...c, journal}), () => {
+    c.photos[c.id] = later;
+    c.storage.setItem(PREFS, prefs);
+    return false;
+  }), kept);
+  assert.equal(c.photos[c.id], later);
+  assert.equal(c.storage.getItem(PREFS), prefs);
+});
+
+test('a receipt rejected before writing does not claim the winning export', async t => {
+  const c = await fixture(t);
+  const mark = c.db.markBackedUp;
+  let winner;
+  c.db.markBackedUp = async revision => {
+    winner = await mark(revision);
+    return mark(revision);
+  };
+  assert.equal(await c.run('bundle'), changed);
+  assert.equal(c.db.load().revision, winner.revision);
 });
