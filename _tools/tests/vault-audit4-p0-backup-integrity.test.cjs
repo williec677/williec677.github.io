@@ -2642,3 +2642,193 @@ round8('R10-5 an ambiguous same-day revision stays unconfirmed until a verified 
   assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).token,JSON.parse(later.revision).revision);
   assert.equal(c.storage.getItem(pendingKey),null);
 });
+
+// Round 11 uses the native Web Locks wrapper and shared photo store above.
+for (const scenario of ['unlocked','locked','late write','deleted','mixed','retry','old envelope','other key','invalid']) {
+  round8('R11-1 disable reconciles retained plaintext: ' + scenario, async t => {
+    const {c,vault,idb,reopen} = await setupPhotos(t);
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    if (scenario === 'other key') c.storage.setItem(historyKey,'[]');
+    const original = JSON.parse(c.storage.getItem(COLLECTION));
+    await vault.enableEncryption(PASS);
+    await c.db.update({...c.watch,model:'Edited'},c.db.load().revision);
+    const late = {...c.watch,id:'late-watch',model:'Late'};
+    const wish = {...wanted,id:'late-wish'};
+    const deleted = ['deleted','mixed','old envelope'].includes(scenario);
+    const wishes = [wanted];
+    if (deleted) {
+      const removed = await addWatch(c,{...item,model:'Deleted'});
+      original.watches.push(removed);
+      wishes.push({...wanted,id:'deleted-wish'});
+      c.storage.setItem(WISH,JSON.stringify(wishes));
+      await vault.flush();
+      await c.db.remove(removed.id,c.db.load().revision);
+      c.storage.setItem(WISH,JSON.stringify([wanted]));
+    }
+    if (scenario !== 'deleted') {
+      original.watches.push(late);
+      wishes.push(wish);
+    }
+    await vault.flush();
+    const plain = scenario === 'invalid' ? '{invalid' : JSON.stringify(original);
+    const write = () => {
+      c.storage.m.set(COLLECTION,plain);
+      c.storage.m.set(WISH,JSON.stringify(wishes));
+      if (scenario === 'other key') c.storage.m.set(historyKey,'[{"count":1}]');
+    };
+    if (scenario === 'late write') write();
+    else {
+      await vault.lock();
+      if (scenario === 'old envelope') {
+        const crypto = await load('app/crypto.mjs');
+        const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
+        const {revision,entries} = JSON.parse(box.text);
+        c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify({revision,entries}),box.iterations));
+      }
+      write();
+      reopen();
+      if (scenario !== 'locked') await vault.unlock(PASS);
+    }
+    if (['old envelope','other key','invalid'].includes(scenario)) {
+      const snapshot = new Map(c.storage.m);
+      await assert.rejects(vault.disableEncryption(PASS),/recovery|unprotected/i);
+      assert.deepEqual(c.storage.m,snapshot);
+      assert.equal(vault.status().mode,'unlocked');
+      assert.deepEqual(c.db.load().watches.map(row => row.model),['Edited']);
+      return;
+    }
+    if (scenario === 'retry') {
+      idb.state.failWrites = 1;
+      await assert.rejects(vault.disableEncryption(PASS));
+      assert.ok(c.storage.m.has('mrtictoctalk:vault-disabling:v1'));
+    }
+    await vault.disableEncryption(PASS);
+    assert.equal(vault.status().mode,'plain');
+    assert.ok(!c.storage.m.has(vault.SEALED_KEY));
+    const state = c.db.load();
+    assert.ok(!state.error);
+    assert.deepEqual(state.watches.map(row => row.model),scenario === 'deleted' ? ['Edited'] : ['Edited','Late']);
+    assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),scenario === 'deleted' ? [wanted] : [wanted,wish]);
+    await vault.enableEncryption(PASS);
+    assert.ok(!c.storage.m.has(COLLECTION) && !c.storage.m.has(WISH));
+  });
+}
+
+const sameDayService = (description,cost) => ({date:'2025-01-01',description,cost,nextDate:''});
+for (const [finding,scenario] of [['2','removed'],['2','unchanged'],['3','addition'],['4','first'],['4','second'],['4','descriptions']]) {
+  for (const interrupt of [false,true]) round8('R11-' + finding + ' Replace service ' + scenario + ', restart=' + interrupt, async t => {
+    const c = await fixture(t);
+    const other = c.shared.openCollection(c.storage);
+    const inspection = sameDayService('Inspection',100), polish = sameDayService('Polish',200);
+    const before = [inspection];
+    let written = [polish], live = [], expected = [inspection];
+    if (scenario === 'unchanged') live = written;
+    if (scenario === 'addition') {
+      written = [sameDayService('Repair',900)];
+      live = [...written,sameDayService('Polish',900)];
+      expected.push(live[1]);
+    }
+    if (finding === '4') {
+      before.push(polish);
+      written = [sameDayService('Inspection',200),sameDayService('Polish',100)];
+      if (scenario === 'descriptions') {
+        written.reverse();
+        live = [{...written[0],cost:300},written[1]];
+        expected = [{...inspection,cost:300},polish];
+      } else {
+        const rename = rows => rows.map((row,i) => i === Number(scenario === 'second') ? {...row,description:'Checked'} : row);
+        live = rename(written);
+        expected = rename(before);
+      }
+    }
+    await other.update(c.shared.vaultEdit({services:before},c.watch),other.load().revision);
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches = [c.shared.vaultEdit({services:written},c.watch)];
+    let interruptions = interrupt ? 2 : 0;
+    const remove = c.storage.removeItem.bind(c.storage);
+    t.mock.method(c.storage,'removeItem',key => {
+      if (interruptions && key === c.backup.IMPORT_JOURNAL_KEY && c.storage.getItem(key)) {
+        interruptions--;
+        throw Error('Interrupted journal removal');
+      }
+      remove(key);
+    });
+    c.onRead = async () => {
+      const state = other.load();
+      if (!require('node:util').isDeepStrictEqual(state.watches[0].vault.services,written)) return;
+      c.onRead = null;
+      if (scenario !== 'unchanged') await other.update(c.shared.vaultEdit({services:live},state.watches[0]),state.revision);
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',interrupt ? /recovery copy/i : /restored|kept|put back/i);
+    assert.equal(c.onRead,null);
+    const check = () => assert.deepEqual(other.load().watches[0].vault.services,expected);
+    check();
+    if (interrupt) {
+      assert.equal(c.backup.importJournalState(),'active');
+      await assert.rejects(c.backup.recoverInterruptedImport(c.latestPhotos),/Interrupted journal removal/);
+      check();
+      await c.backup.recoverInterruptedImport(c.latestPhotos);
+      check();
+      await c.backup.recoverInterruptedImport(c.latestPhotos);
+      check();
+    }
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+for (const scenario of ['keys and values','values only','both identical','differing','retry']) {
+  round8('R11-5 quota during unlock: ' + scenario, async t => {
+    const c = await fixture(t);
+    const vault = await load('app/collection-store.js');
+    const crypto = await load('app/crypto.mjs');
+    c.storage.m = new Map(JSON.parse(read('_tools/tests/vault-disable-f54f7bec9.json')));
+    const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
+    const payload = JSON.parse(box.text);
+    const wish = JSON.stringify([wanted]);
+    payload.entries.push([WISH,wish]);
+    const envelope = await crypto.sealAtRest(box.key,box.salt,JSON.stringify(payload),box.iterations);
+    c.storage.m.set(vault.SEALED_KEY,envelope);
+    const plain = c.storage.m.get(COLLECTION);
+    if (scenario === 'both identical') c.storage.m.set(COLLECTION,new Map(payload.entries).get(COLLECTION));
+    const differing = scenario === 'differing';
+    const rawWish = differing ? JSON.stringify([{...wanted,model:'Other'}]) : wish;
+    c.storage.m.set(WISH,rawWish);
+    const usage = () => [...c.storage.m].reduce((n,[k,v]) => n+v.length+(scenario === 'values only' ? 0 : k.length),0);
+    const limit = usage() + (differing ? 0 : 120);
+    let attempts = 0;
+    c.storage.failOn = (key,text) => {
+      if (key !== vault.SEALED_KEY) return false;
+      attempts++;
+      return (scenario === 'retry' && attempts === 1) || usage()-c.storage.m.get(key).length+text.length > limit;
+    };
+    vault.install(c.storage);
+    t.after(() => vault._debug.reset(c.storage));
+    if (differing) {
+      await assert.rejects(vault.unlock(PASS),/Quota/);
+      assert.equal(c.storage.m.get(WISH),rawWish);
+      assert.equal(c.storage.m.get(COLLECTION),plain);
+      assert.equal(c.storage.m.get(vault.SEALED_KEY),envelope);
+      assert.equal(attempts,2);
+      return;
+    }
+    for (let n=0; n<2; n++) {
+      await vault.unlock(PASS);
+      assert.equal(c.db.load().watches[0].model,'Sealed edit');
+      assert.equal(c.storage.m.has(WISH),false);
+      if (scenario === 'both identical') {
+        assert.ok(!c.storage.m.has(COLLECTION));
+        assert.equal(c.storage.m.get(vault.SEALED_KEY),envelope);
+      } else assert.equal(c.storage.m.get(COLLECTION),plain);
+      if (!n) await vault.lock();
+    }
+    c.storage.failOn = null;
+    c.storage.setItem(WISH,'[]');
+    await vault.flush();
+    await vault.lock();
+    vault._debug.reset(c.storage);
+    vault.install(c.storage);
+    await vault.unlock(PASS);
+    assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[]);
+  });
+}

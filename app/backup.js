@@ -818,8 +818,20 @@ function undoFields(before, written, live) {
     const imported = numbered(written), current = numbered(live);
     // Use the written occurrence as the bridge. A removed original and
     // an unrelated concurrent addition never match merely by date.
-    pairDatedRows(imported, current);
+    const originals = new Map(original.map(entry => [entry.id, entry]));
     pairDatedRows(imported, original);
+    // On a retry, reserve restored occurrences before a concurrent addition
+    // with the imported cost can claim their identity. Exact writes win first.
+    const liveIds = new Set(current.map(entry => entry.id));
+    const reserved = new Set();
+    const peers = current.filter(entry => {
+      const prior = originals.get(entry.id);
+      if (!prior || (prior.id !== entry.id && liveIds.has(prior.id))) return true;
+      entry.id = prior.id;
+      reserved.add(prior.id);
+      return false;
+    });
+    pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, true);
     const restored = undoRows(original, imported, current);
     const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
     const ordered = [];
@@ -845,7 +857,7 @@ function undoFields(before, written, live) {
 
 // Exact matches (including their occurrence numbers) already share an ID.
 // Resolve only mutual, unique best matches among the remaining peers.
-function pairDatedRows(written, rows) {
+function pairDatedRows(written, rows, live = false) {
   const dates = new Map();
   for (const [side, list] of [written, rows].entries()) {
     const other = new Set((side ? written : rows).map(entry => entry.id));
@@ -856,24 +868,39 @@ function pairDatedRows(written, rows) {
       dates.get(date)[side].add(entry);
     }
   }
-  const best = (entry, candidates) => {
-    let winner, high = 0;
-    const fields = Object.keys(entry.row).filter(key => key !== 'date');
-    for (const candidate of candidates) {
-      const score = fields.filter(key => entry.row[key] === candidate.row[key]).length;
-      if (score > high) { high = score; winner = candidate; }
-      else if (score === high) winner = undefined;
-    }
-    return winner;
-  };
   for (const [writes, peers] of dates.values()) {
+    // If costs stayed in place and only labels moved, cost identifies the
+    // original service. Otherwise prefer the description on equal scores.
+    const prior = [...peers];
+    const fixedCosts = !live && writes.size > 1 && writes.size === peers.size &&
+      new Set(prior.map(entry => entry.row.cost)).size === prior.length &&
+      [...writes].every(({ row }, i) => row.cost != null && row.cost === prior[i].row.cost &&
+        prior.some(entry => entry.row.description === row.description));
+    const best = (entry, candidates) => {
+      let winner, high = 0;
+      const fields = Object.keys(entry.row).filter(key => key !== 'date' && entry.row[key] != null && entry.row[key] !== '');
+      for (const candidate of candidates) {
+        const matches = fields.filter(key => entry.row[key] === candidate.row[key]);
+        // Rank by match count, identifying field, then non-cost evidence.
+        const score = matches.length * 4 + (matches.includes(fixedCosts ? 'cost' : 'description') ? 2 : 0)
+          - (matches.includes('cost') ? 1 : 0);
+        if (score > high) { high = score; winner = candidate; }
+        else if (score === high) winner = undefined;
+      }
+      return winner;
+    };
     while (writes.size && peers.size) {
       const pairs = [];
       for (const write of writes) {
         const peer = best(write, peers);
         if (peer && best(peer, writes) === write) pairs.push([write, peer]);
       }
-      if (!pairs.length && writes.size === 1 && peers.size === 1) pairs.push([[...writes][0], [...peers][0]]);
+      // A date identifies a value-history point, but is insufficient to
+      // link an unrelated replacement service to a removed original.
+      if (!pairs.length && writes.size === 1 && peers.size === 1) {
+        const [write] = writes, [peer] = peers;
+        if (live || !Object.hasOwn(write.row, 'description')) pairs.push([write, peer]);
+      }
       if (!pairs.length) break;
       for (const [write, peer] of pairs) {
         peer.id = write.id;

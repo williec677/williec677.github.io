@@ -891,16 +891,28 @@ function retainSnapshot(sealed, incoming, preferSealed, history, field) {
 }
 
 async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
-  payload.sealedIds = rememberIds(payload);
+  const history = rememberIds(payload);
   const originalValues = new Map(payload.entries);
   const values = new Map(originalValues);
   const observed = plaintextEntries();
-  let changed = false;
+  // The authenticated envelope already contains these exact bytes. Free
+  // their space before saving any differing copy's reconciliation digest.
+  const reclaim = () => {
+    if (setup) return;
+    requireCurrentEnvelope();
+    for (const [name, text] of observed) {
+      if ((name === COLLECTION || name === WISHLIST) && originalValues.get(name) === text &&
+          raw.get(name) === text) raw.remove(name);
+    }
+  };
+  reclaim();
+  let changed = false, merged = false;
   for (const [name, text] of observed) {
     const prior = values.get(name);
+    if (prior === text) continue;
     if (!setup && (name === COLLECTION || name === WISHLIST)) {
-      // Older envelopes stored a single digest. Remember even equal or
-      // conflicting copies before any branch can skip reconciliation.
+      // Older envelopes stored a single digest. Remember differing copies
+      // even when a conflict prevents automatic reconciliation.
       const field = name === COLLECTION ? 'quarantinedCollection' : 'handledWishlist';
       const seen = [payload[field] ?? []].flat();
       const fingerprint = await rotationPhotoDigest(name, text);
@@ -908,7 +920,6 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
       payload[field] = [...seen, fingerprint];
       changed = true;
     }
-    if (prior === text) continue;
     let next = text;
     if (name === COLLECTION || name === WISHLIST) {
       try {
@@ -919,7 +930,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
           const { openCollection, newId } = await import('../watch-search/collection-store.js');
           const validate = value => openCollection({ getItem: () => value }).load();
           if (validate(text).error || (prior && validate(prior).error)) continue;
-          if (!setup && retainSnapshot(original?.watches ?? [], incoming.watches, preferSealed, payload.sealedIds, 'collection')) continue;
+          if (!setup && retainSnapshot(original?.watches ?? [], incoming.watches, preferSealed, history, 'collection')) continue;
           if (original) {
             incoming.watches = union(original.watches, incoming.watches, row => row.id);
             for (const key of ['held', 'conflicts']) incoming[key] = union(original[key], incoming[key], JSON.stringify);
@@ -931,27 +942,34 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
         } else {
           const { readWishlistBackup, wishlistBackup } = await import('./wishlist.mjs');
           const rows = readWishlistBackup(wishlistBackup(incoming));
-          if (!setup && retainSnapshot(original ?? [], rows, preferSealed, payload.sealedIds, 'wishlist')) continue;
+          if (!setup && retainSnapshot(original ?? [], rows, preferSealed, history, 'wishlist')) continue;
           next = JSON.stringify(union(original ?? [], rows, row => row.id));
         }
       } catch { continue; } // Leave unreadable copies visible for manual recovery.
     } else if (!setup) continue;
     values.set(name, next);
+    merged = true;
     changed = true;
   }
   if (changed) {
     payload.entries = [...values];
-    payload.sealedIds = rememberIds(payload);
+    // On an older, already incomplete envelope, defer adding ID history
+    // until the next data write if the only change is a retained digest.
+    if (merged || !history.incomplete) payload.sealedIds = rememberIds({ ...payload, sealedIds: history });
     payload.revision++;
     const text = JSON.stringify(payload);
     const envelope = await sealAtRest(opened.key, opened.salt, text, opened.iterations);
     if (await openAtRest(opened.key, envelope) !== text) throw Error('Encryption could not be verified.');
-    saveEnvelope(envelope);
+    try { saveEnvelope(envelope); }
+    catch (error) {
+      if (setup || !/QuotaExceededError/i.test(error.name + ' ' + error.message)) throw error;
+      reclaim();
+      saveEnvelope(envelope);
+    }
   }
-  // Remove only bytes actually included in the verified union. Outside
-  // setup, keep differing side data available for explicit recovery.
-  for (const [name, text] of observed) {
-    if ((setup || name === COLLECTION) && values.has(name) && raw.get(name) === text &&
+  // Only setup scrubs a differing copy included in the verified union.
+  if (setup) for (const [name, text] of observed) {
+    if (values.has(name) && raw.get(name) === text &&
         (values.get(name) === text || values.get(name) !== originalValues.get(name))) raw.remove(name);
   }
 }
@@ -1209,22 +1227,86 @@ async function discardDisableCopies(disabling) {
   }
 }
 
+// A retained copy may contain both stale rows and never-sealed additions.
+// Prepare the entire plaintext result before writing the disable marker.
+async function disableEntries(observed) {
+  const result = new Map(memory);
+  const unsafe = () => Error('A separate unprotected copy needs recovery. Protection is still on. Keep both copies and review them before trying again.');
+  for (const [name, text] of observed) {
+    const prior = memory.get(name);
+    if (prior === text) continue;
+    if (name !== COLLECTION && name !== WISHLIST) {
+      if (prior != null) throw unsafe();
+      continue;
+    }
+    const field = name === COLLECTION ? 'collection' : 'wishlist';
+    const known = new Set(sealedIds[field]);
+    const additions = rows => {
+      const fresh = rows.filter(row => !known.has(row.id));
+      if (fresh.length && sealedIds.incomplete) throw unsafe();
+      return fresh;
+    };
+    try {
+      if (name === WISHLIST) {
+        const { readWishlistBackup, wishlistBackup } = await import('./wishlist.mjs');
+        const incoming = JSON.parse(text);
+        readWishlistBackup(wishlistBackup(incoming));
+        const merged = [...JSON.parse(prior ?? '[]'), ...additions(incoming)];
+        readWishlistBackup(wishlistBackup(merged));
+        result.set(name, JSON.stringify(merged));
+      } else {
+        const { openCollection, newId } = await import('../watch-search/collection-store.js');
+        const read = value => {
+          const state = openCollection({ getItem: key => key === COLLECTION ? value : null, length: 0 }).load();
+          if (state.error) throw unsafe();
+          return state;
+        };
+        const incoming = read(text);
+        const current = read(prior ?? null);
+        const watches = [...current.watches, ...additions(incoming.watches)];
+        const active = new Set(watches.map(row => row.id));
+        const union = rows => [...new Map(rows.map(row => [JSON.stringify(row), row])).values()];
+        const held = union([...current.held, ...incoming.held]);
+        const conflicts = union([...current.conflicts, ...incoming.conflicts.filter(([row]) => active.has(row.id))]);
+        if (prior && watches.length === current.watches.length && held.length === current.held.length &&
+            conflicts.length === current.conflicts.length) continue;
+        const merged = JSON.stringify({ ...JSON.parse(prior ?? text), watches, held, conflicts,
+          backed_up_on: '', revision: newId() });
+        read(merged);
+        result.set(name, merged);
+      }
+    } catch { throw unsafe(); }
+  }
+  return [...result];
+}
+
 async function disableUnderLock() {
   checkSession();
   await finishPendingRotation();
   if (pendingRotation) throw Error('Finish photo recovery before turning protection off.');
   await checkSnapshot();
   committingChange = true;
-  const entries = [...memory.entries()];
   const photos = [...photoMemory.values()];
   const previous = raw.get(DISABLE_KEY);
   if (previous) await discardDisableCopies(previous);
+  const observed = plaintextEntries();
+  const entries = await disableEntries(observed);
   const nonce = crypto.randomUUID();
-  const copies = await Promise.all(entries.map(entry => rotationPhotoDigest(nonce, JSON.stringify(entry))));
+  // A merged row may exist only in plaintext. Retry cleanup may discard
+  // only exact duplicates of data already protected by the envelope.
+  const duplicates = entries.filter(([key, value]) => memory.get(key) === value);
+  const copies = await Promise.all(duplicates.map(entry => rotationPhotoDigest(nonce, JSON.stringify(entry))));
+  checkSession();
+  if (JSON.stringify(plaintextEntries()) !== JSON.stringify(observed)) throw Error(changedElsewhere);
   raw.set(DISABLE_KEY, JSON.stringify({ nonce, copies }));
-  for (const [key, value] of entries) raw.set(key, value);
+  const baseline = new Map(observed);
+  for (const [key, value] of entries) {
+    if (raw.get(key) !== (baseline.get(key) ?? null)) throw Error(changedElsewhere);
+    raw.set(key, value);
+  }
   await replaceRawPhotos(photos);
   requireCurrentEnvelope();
+  if (entries.some(([key, value]) => raw.get(key) !== value)) throw Error(changedElsewhere);
   raw.remove(SEALED_KEY);
   try { raw.remove(DISABLE_KEY); } catch { /* Plain startup retries cleanup. */ }
   loadedEnvelope = null;
