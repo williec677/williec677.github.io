@@ -56,6 +56,23 @@ test('TEST 11–12: Coke separates confirmed and related references without 1675
   assert.match(nicknameMessage(emptyCoke.nickname), /don't list that one yet/i);
 });
 
+test('Coke related reference link uses a colon and no dash punctuation', async t => {
+  const { searchNotes } = await import('../watch-search/search-box.js');
+  const lookup = await lookupModule;
+  const result = lookup.createLookup(records.filter(r => r.maker === 'Rolex'), nicknames).query('Coke');
+  const labels = [];
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  globalThis.document = { createDocumentFragment: () => ({ append() {} }) };
+  searchNotes({ ...lookup, make() {}, link: label => labels.push(label) }, result, 'Coke', []);
+  assert.equal(labels.length, 1);
+  assert.doesNotMatch(labels[0], /[—–]|\s-\s/);
+  assert.equal(labels[0], 'Related reference, bezel not confirmed: Rolex GMT-Master II 16710');
+});
+
 test('Section 6: all 19 additional Rolex nicknames are registered, accurate, and dynamically verified', async () => {
   const { createLookup, nicknameMessage } = await lookupModule;
   const lookup = createLookup(records, nicknames);

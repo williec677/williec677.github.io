@@ -87,7 +87,7 @@ export function searchNotes(api, result, text, brands, { correct, manual, empty 
   if (result.related?.length) {
     notes.append(api.make('p', api.nicknameMessage(result.nickname), 'watch-note'));
     for (const record of result.related) {
-      notes.append(api.link('Related reference, bezel not confirmed — ' + api.titleOf(record),
+      notes.append(api.link('Related reference, bezel not confirmed: ' + api.titleOf(record),
         queryPath('/watch-search/', record.reference)));
     }
   } else if (empty && !result.watches.length) {
