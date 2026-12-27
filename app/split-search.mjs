@@ -440,7 +440,7 @@ export function createFastLookup(records, aliases = []) {
       const bucket = brandBuckets.get(alias.maker) ?? [];
       const watches = [];
       const hasRefs = Array.isArray(alias.references) && alias.references.length > 0;
-      const hasFilter = hasRefs || Boolean(alias.dialPrefix || alias.dialIncludes || alias.braceletIncludes);
+      const hasFilter = hasRefs || Boolean(alias.dialPrefix || alias.dialIncludes || alias.braceletIncludes || alias.braceletPrefix);
       if (hasFilter) {
         for (let k = 0; k < bucket.length; k++) {
           const record = records[bucket[k]];
@@ -449,6 +449,8 @@ export function createFastLookup(records, aliases = []) {
           if (alias.dialPrefix && !record.dial?.startsWith(alias.dialPrefix)) continue;
           if (alias.dialIncludes && !String(record.dial ?? '').toLowerCase().includes(alias.dialIncludes.toLowerCase())) continue;
           if (alias.braceletIncludes && !String(record.bracelet ?? '').toLowerCase().includes(alias.braceletIncludes.toLowerCase())) continue;
+          // nicknames.json expresses the Batgirl Jubilee requirement as braceletPrefix (same rule as watch-search/lookup.js).
+          if (alias.braceletPrefix && !String(record.bracelet ?? '').toLowerCase().startsWith(alias.braceletPrefix.toLowerCase())) continue;
           if (alias.requireRedBlackBezel && !alias.alwaysMatchReferences?.includes(record.reference)) {
             const bezelText = (String(record.bezel ?? '') + ' ' + String(record.model ?? '')).toLowerCase();
             if (/\b(blue|pepsi)\b/.test(bezelText)) continue;

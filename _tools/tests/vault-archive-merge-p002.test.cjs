@@ -454,7 +454,6 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
     ['Starbucks', ['126610LV']],
     ['Hulk', ['116610LV']],
     ['Panda', ['126500LN']],
-    ['John Mayer', ['126508']],
     ['Wimbledon', ['126334']],
     ['James Cameron', ['136660']],
     ['Polar', ['226570']],
@@ -478,7 +477,11 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   assert.ok(batgirl.watches.every(w => w.reference === '126710BLNR' && /jubilee/i.test(w.bracelet || '')), 'Batgirl matches Jubilee only');
   assert.ok(batgirl.watches.every(w => !/oyster/i.test(w.bracelet || '')), 'Oyster 126710BLNR does not match Batgirl');
 
-  const expectedUnavailable = ['Pepsi', 'Cookie Monster', 'Smurf', 'Paul Newman'];
+  // John Mayer is the discontinued Daytona 116508 green dial, which nicknames.json marks listed: false.
+  const expectedUnavailable = ['Pepsi', 'Cookie Monster', 'Smurf', 'Paul Newman', 'John Mayer'];
+  const johnMayer = lookup.query('John Mayer');
+  assert.deepEqual(johnMayer.nickname.references, ['116508'], 'John Mayer maps to the discontinued 116508 only');
+  assert.equal(johnMayer.nickname.listed, false, 'John Mayer is listed: false in nicknames.json');
   for (const name of expectedUnavailable) {
     const res = lookup.query(name);
     assert.ok(res.nickname, name + ' resolves as nickname');
