@@ -100,9 +100,9 @@ layout: default
     {%- endif -%}
     {%- assign watch_q = m.brand | append: " " | append: m.model | append: " " | append: m.refs[0] | replace: " ", "+" -%}
     <p class="sf-actions sf-buy-watch">
-      <a class="button button-secondary sf-shop-btn" href="https://www.ebay.com/sch/i.html?_nkw={{ watch_q }}&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339239000&amp;toolid=10001&amp;mkevt=1&amp;customid={{ fid }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="ebay">Shop this watch on eBay (Authenticity Guarantee)</a>
+      <a class="button button-secondary sf-shop-btn" href="https://www.ebay.com/sch/i.html?_nkw={{ watch_q }}&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339239000&amp;toolid=10001&amp;mkevt=1&amp;customid={{ fid }}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-partner="ebay">Shop this watch on eBay</a>
     </p>
-    <p class="meta">Shopping for the {{ m.brand }} {{ m.model }} ({{ m.refs[0] }}) itself? eBay Authenticity Guarantee covers eligible watches. Check the listing for the exact reference, dial and bracelet.</p>
+    <p class="meta sf-ebay-note">Look for the eBay Authenticity Guarantee badge on eligible listings. Confirm the reference, condition and seller details before purchasing.</p>
   </section>
   {% if m.fit == "standard" %}<p>Want more options? See every <a href="{{ '/strap-finder/' | relative_url }}#size-{{ m.lug }}">{{ m.lug }}mm watch</a> in the finder, or the <a href="{{ '/lug-width/' | append: m.lug | append: 'mm/' | relative_url }}">{{ m.lug }}mm size guide</a>.</p>{% else %}<p>See all <a href="{{ '/strap-finder/' | relative_url }}#special-fits">special fit watches</a> in the finder.</p>{% endif %}
   <p>More {{ m.brand | replace: "Omega x Swatch", "Omega" }} sizes: <a href="{{ '/lug-width/' | append: brand_slug | append: '/' | relative_url }}">{{ m.brand | replace: "Omega x Swatch", "Omega" }} lug widths</a>.</p>

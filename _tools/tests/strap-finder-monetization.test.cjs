@@ -95,7 +95,9 @@ test('built Strap Finder pages carry tagged Amazon and eBay affiliate CTAs with 
       assert.ok(q.includes(part.toLowerCase()), m.id + ' eBay query missing ' + part + ': ' + q);
     }
     assert.ok(!/strap/.test(q), m.id + ' eBay watch query should target the watch');
-    assert.equal(ebay[0].text, 'Shop this watch on eBay (Authenticity Guarantee)', m.id);
+    assert.equal(ebay[0].text, 'Shop this watch on eBay', m.id);
+    assert.ok(!/\(Authenticity Guarantee\)/.test(ebay[0].text), m.id + ' button must not imply every listing qualifies');
+    assert.match(buy, /Shop this watch on eBay<\/a>\s*<\/p>\s*<p class="meta sf-ebay-note">Look for the eBay Authenticity Guarantee badge on eligible listings\. Confirm the reference, condition and seller details before purchasing\.<\/p>/, m.id + ' eligibility note directly under the eBay button');
     for (const a of anchors(html)) {
       if (a.href && /amazon\.com|ebay\.com/.test(a.href)) assert.ok(!/blumsafe|takeads|briteco/i.test(a.href), m.id);
     }
@@ -120,7 +122,7 @@ test('built Khaki Field Mechanical 38 and Auto 38 pages link to the strap guide,
   }
 });
 
-test('built Strap Finder hub has disclosed Amazon lug width CTAs and an eBay Authenticity Guarantee CTA', t => {
+test('built Strap Finder hub has disclosed Amazon lug width CTAs and a Browse watches on eBay CTA', t => {
   assert.ok(hubSource.includes('sf-buy'), 'hub source has buy section');
   if (!siteDir) { t.diagnostic('Set SITE_DIR to verify the built Strap Finder hub.'); return; }
   const html = fs.readFileSync(path.join(siteDir, 'strap-finder/index.html'), 'utf8');
@@ -137,7 +139,19 @@ test('built Strap Finder hub has disclosed Amazon lug width CTAs and an eBay Aut
   }
   for (const a of amazon) assert.deepEqual(new URL(a.href).searchParams.getAll('tag'), ['mrtictoctalk-20']);
   assert.deepEqual(new URL(ebay[0].href).searchParams.getAll('campid'), ['5339239000']);
-  assert.match(ebay[0].text, /Authenticity Guarantee/);
+  assert.equal(ebay[0].text, 'Browse watches on eBay');
+  assert.match(buy, /Browse watches on eBay<\/a><\/p>\s*<p class="meta sf-ebay-note">Look for the eBay Authenticity Guarantee badge on eligible listings\. Confirm the reference, condition and seller details before purchasing\.<\/p>/, 'hub eligibility note directly under the eBay button');
+  assert.ok(!hubSource.includes('Shop watches on eBay (Authenticity Guarantee)'), 'hub button no longer claims Authenticity Guarantee');
+});
+
+test('source wording uses Shop this watch on eBay and Browse watches on eBay with the eligibility note underneath', () => {
+  assert.ok(layout.includes('>Shop this watch on eBay</a>'), 'model button label');
+  assert.ok(!layout.includes('Shop this watch on eBay (Authenticity Guarantee)'), 'model button must not say Authenticity Guarantee');
+  assert.match(layout, /Shop this watch on eBay<\/a>\s*<\/p>\s*<p class="meta sf-ebay-note">Look for the eBay Authenticity Guarantee badge on eligible listings\. Confirm the reference, condition and seller details before purchasing\.<\/p>/, 'model note is directly underneath the button');
+
+  assert.ok(hubSource.includes('>Browse watches on eBay</a>'), 'hub button label');
+  assert.ok(!hubSource.includes('(Authenticity Guarantee)'), 'hub no longer quotes Authenticity Guarantee on a button');
+  assert.match(hubSource, /Browse watches on eBay<\/a><\/p>\s*<p class="meta sf-ebay-note">Look for the eBay Authenticity Guarantee badge on eligible listings\. Confirm the reference, condition and seller details before purchasing\.<\/p>/, 'hub note is directly underneath the button');
 });
 
 test('the private Vault app stays free of the public funnel and affiliate scripts', t => {
