@@ -1030,3 +1030,280 @@ for (const kind of ['bundle','encrypted']) {
     due(c);
   });
 }
+
+// Round 4. Interrupt at the storage boundary, including before a promise
+// resolves, so these tests also exercise recovery with no caller bookkeeping.
+const markerKey = 'mrtictoctalk:app-import-state:v1';
+const ledgerKey = 'mrtictoctalk:app-receipts:v1';
+const pendingKey = 'mrtictoctalk:app-receipt-cleanup:v1';
+const originalPhoto = 'data:image/jpeg;base64,/9j/AA==';
+const incomingPhoto = 'data:image/jpeg;base64,/9j/2Q==';
+const newerPhoto = 'data:image/jpeg;base64,/9j/AQ==';
+
+for (const kind of ['replace','merge','bundle']) {
+  test('R4.1 successful ' + kind + ' retains saves during preparation', async t => {
+    const c = await fixture(t);
+    const removed = await addWatch(c, {...item, model:'Removed'});
+    const source = await c.backup.buildBundle(c);
+    source.collection.watches[0].id = 'imported';
+    const other = c.shared.openCollection(c.storage);
+    c.onRead = async () => {
+      c.onRead = null;
+      await other.remove(removed.id, other.load().revision);
+      await other.add({...item, model:'During copy'}, other.load().revision);
+      assert.equal(other.load().watches.at(-1).model, 'During copy');
+    };
+    if (kind === 'bundle') await c.backup.stagedImport(c.latestPhotos, journal =>
+      c.backup.importBundle(source, {...c, journal}));
+    else await importRecords(c, source.collection, kind);
+    assert.ok(other.load().watches.some(w => w.model === 'During copy'));
+    assert.ok(other.load().watches.some(w => w.id === 'imported'));
+    assert.ok(!other.load().watches.some(w => w.id === removed.id));
+    assert.equal(other.load().watches.some(w => w.id === c.id), kind !== 'replace');
+  });
+}
+
+async function photoImport(t) {
+  const c = await fixture(t);
+  mockPhotos(t);
+  c.photos[c.id] = originalPhoto;
+  const source = await c.backup.buildBundle(c);
+  source.collection.vault_photos.photos[c.id] = incomingPhoto;
+  c.importPhoto = () => c.backup.stagedImport(c.latestPhotos, journal =>
+    c.backup.importBundle(source, {...c, journal}), () => false);
+  return c;
+}
+
+for (const startup of [false,true]) {
+  test('R4.2 final photo read cannot overwrite a replacement, startup=' + startup, async t => {
+    const c = await photoImport(t);
+    const key = c.backup.IMPORT_JOURNAL_KEY;
+    let changed = false;
+    c.onRead = () => {
+      const journal = JSON.parse(c.storage.getItem(key));
+      if (changed || !journal?.base.photos[c.id]) return;
+      changed = true;
+      c.photos[c.id] = newerPhoto;
+      if (startup) c.storage.failOn = k => k === COLLECTION;
+    };
+    await assert.rejects(c.importPhoto());
+    assert.ok(changed);
+    c.storage.failOn = null;
+    if (startup) {
+      assert.ok(c.storage.getItem(key));
+      await c.backup.recoverInterruptedImport(c.latestPhotos);
+    }
+    assert.equal(c.photos[c.id], newerPhoto);
+  });
+}
+
+test('R4.3 cold security gate refuses a save before the storage event', async t => {
+  const c = await fixture(t);
+  class ColdStorage extends MemoryStorage { get length() { return this.m.size; } }
+  const storage = new ColdStorage();
+  const previous = globalThis.Storage;
+  globalThis.Storage = ColdStorage;
+  globalThis.localStorage = storage;
+  globalThis.window = {addEventListener() {}};
+  document.addEventListener = () => {};
+  t.after(() => {
+    if (previous) globalThis.Storage = previous; else delete globalThis.Storage;
+    globalThis.localStorage = c.storage;
+    delete globalThis.window;
+  });
+  document.readyState = 'loading';
+  const gate = await import(pathToFileURL(path.join(root,'app/vault-security-gate.js')).href + '?cold');
+  gate.startVaultSecurity({});
+  storage.m.set('mrtictoctalk:vault-sealed:v1','protected');
+  assert.throws(() => storage.setItem(COLLECTION, '{}'), /unlock/);
+  assert.equal(storage.getItem(COLLECTION), null);
+  await gate.ensureVaultSecurity();
+  const vault = await load('app/collection-store.js');
+  vault._debug.reset(storage);
+});
+
+for (const after of [false,true]) test('R4.4 partial collection union after scrub, reload=' + after, async t => {
+  const {c,vault,reopen} = await setupPhotos(t);
+  const partial = JSON.parse(c.storage.getItem(COLLECTION));
+  partial.watches[0].id = 'late';
+  partial.watches[0].model = 'Late';
+  const inject = () => c.storage.m.set(COLLECTION, JSON.stringify(partial));
+  if (!after) {
+    const remove = c.storage.m.delete.bind(c.storage.m);
+    let once = true;
+    t.mock.method(c.storage.m, 'delete', key => {
+      const result = remove(key);
+      if (once && key === COLLECTION) { once = false; inject(); }
+      return result;
+    });
+  }
+  await vault.enableEncryption(PASS);
+  await vault.lock();
+  if (after) inject();
+  reopen();
+  await vault.unlock(PASS);
+  assert.deepEqual(c.db.load().watches.map(w => w.model), ['Digital','Late']);
+  await vault.verifyPersisted();
+});
+
+for (const rotation of [false,true]) for (const deletion of [false,true]) {
+  test(`R4.5 promotion checks live photo, rotation=${rotation} delete=${deletion}`, async t => {
+    const {vault,idb,reopen} = await setupPhotos(t);
+    if (rotation) await vault.enableEncryption(PASS);
+    let writes = 0;
+    // The competing transaction finishes immediately before final promotion
+    // acquires its readwrite transaction, after staging and setup promotion.
+    Object.defineProperty(idb.state, 'writeCount', {
+      get: () => writes,
+      set(value) {
+        writes = value;
+        if (writes !== (rotation ? 2 : 3)) return;
+        if (deletion) idb.records.delete('first');
+        else idb.records.set('first', {...photo('replacement'),id:'first'});
+      }
+    });
+    const next = PASS + ' new';
+    if (rotation) await vault.changePassphrase(PASS, next);
+    else await vault.enableEncryption(PASS);
+    assert.ok(writes >= (rotation ? 2 : 3));
+    reopen();
+    await vault.unlock(rotation ? next : PASS);
+    await vault.verifyPersisted();
+    await vault.disableEncryption(rotation ? next : PASS);
+    assert.equal(idb.records.has('first'), !deletion);
+    if (!deletion) assert.equal(await idb.records.get('first').full.text(),'full-replacement');
+  });
+}
+
+test('R4.6 crash at Replace setItem leaves a recoverable collection intent', async t => {
+  const request = navigator.locks.request.bind(navigator.locks);
+  t.mock.method(navigator.locks, 'request', (name, callback) => request(name, async () => callback()));
+  const c = await fixture(t);
+  const source = await c.backup.buildBundle(c);
+  source.collection.watches[0].id = 'replacement';
+  const set = c.storage.setItem.bind(c.storage);
+  let crash;
+  c.storage.setItem = (key,value) => {
+    if (crash) throw Error('Process stopped');
+    set(key,value);
+    if (key === COLLECTION) crash = new Map(c.storage.m);
+  };
+  await importRecords(c,source.collection,'replace', /recovery copy|could not be saved/);
+  delete c.storage.setItem;
+  c.storage.m = crash;
+  const pending = JSON.parse(c.storage.getItem(c.backup.IMPORT_JOURNAL_KEY));
+  assert.equal(pending.writes.keys[COLLECTION],c.storage.getItem(COLLECTION));
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+  assert.deepEqual(c.db.load().watches.map(w => w.id),[c.id]);
+});
+
+test('R4.7 photo bytes saved before commit are undone on startup', async t => {
+  const c = await photoImport(t);
+  const latest = c.latestPhotos;
+  let crashed = false;
+  c.latestPhotos = async () => {
+    const store = await latest();
+    const set = store.set;
+    store.set = async (...args) => {
+      await set(...args);
+      if (!crashed) {
+        crashed = true;
+        c.storage.failOn = k => k === COLLECTION;
+        throw Error('Interrupted after photo');
+      }
+    };
+    return store;
+  };
+  await assert.rejects(c.importPhoto(), /recovery copy/);
+  assert.equal(c.photos[c.id], incomingPhoto);
+  c.storage.failOn = null;
+  await c.backup.recoverInterruptedImport(latest);
+  assert.equal(c.photos[c.id], originalPhoto);
+});
+
+for (const kind of ['bundle','encrypted']) {
+  test('R4.8 ' + kind + ' ledger quota failure leaves durable cleanup', async t => {
+    const c = await fixture(t);
+    const request = navigator.locks.request.bind(navigator.locks);
+    t.mock.method(navigator.locks, 'request', (name, callback) => request(name, async () => callback()));
+    const reminder = Object.assign(document.createElement('p'), {id:'backup-reminder',hidden:true});
+    let full = false;
+    c.storage.failOn = key => {
+      if (key === ledgerKey && c.db.load().backed_up_on) full = true;
+      return full;
+    };
+    assert.equal(await c.run(kind),changed);
+    assert.ok(full && c.storage.getItem(pendingKey));
+    assert.equal(reminder.hidden,false);
+    c.storage.failOn = null;
+    await c.backup.cleanupOrphanPhotoCopies();
+    assert.equal(c.shared.openCollection(c.storage).load().backed_up_on,'');
+    assert.equal(c.storage.getItem(pendingKey),null);
+  });
+  test('R4.10 ' + kind + ' invalidates a carried provisional receipt', async t => {
+    const c = await fixture(t);
+    const reminder = Object.assign(document.createElement('p'), {id:'backup-reminder',hidden:true});
+    const other = c.shared.openCollection(c.storage);
+    c.onRead = async () => {
+      if (other.load().backed_up_on) {
+        c.onRead = null;
+        await other.add({...item, model:'Late'},other.load().revision);
+      }
+    };
+    assert.equal(await c.run(kind),changed);
+    assert.equal(other.load().watches.at(-1).model,'Late');
+    due(c);
+    assert.equal(reminder.hidden,false);
+  });
+}
+
+test('R4.9 simultaneous passphrase rotations have exactly one winner', async t => {
+  const {vault,c} = await setupPhotos(t);
+  await vault.enableEncryption(PASS);
+  const results = await Promise.allSettled(['first','second'].map(s => vault.changePassphrase(PASS, PASS+s)));
+  assert.deepEqual(results.map(r => r.status),['fulfilled','rejected']);
+  await vault.lock();
+  await vault.unlock(PASS+'first');
+  assert.equal(c.db.load().watches.length,1);
+  assert.equal(vault._debug.photoCount(),2);
+});
+
+for (const action of ['changePassphrase','disableEncryption']) {
+  test('R4.9 lock cancels ' + action + ' during derivation', async t => {
+    const {vault,c} = await setupPhotos(t);
+    await vault.enableEncryption(PASS);
+    const pending = assert.rejects(vault[action](PASS,PASS+' new'), /locked/i);
+    await vault.lock();
+    await pending;
+    await vault.unlock(PASS);
+    assert.equal(c.db.load().watches[0].id,c.id);
+    assert.equal(vault._debug.photoCount(),2);
+    await vault.verifyPersisted();
+  });
+}
+
+test('R4.11 Wishlist import invalidates a date carried by a concurrent watch', async t => {
+  const c = await fixture(t);
+  await c.db.markBackedUp(c.db.load().revision);
+  const other = c.shared.openCollection(c.storage);
+  c.onRead = async () => {
+    if (c.storage.getItem(c.backup.IMPORT_JOURNAL_KEY)) {
+      c.onRead = null;
+      await other.add({...item,model:'During read'},other.load().revision);
+    }
+  };
+  await importRecords(c,wishFile(),'merge',/Wishlist imported/);
+  assert.equal(other.load().watches.at(-1).model,'During read');
+  assert.equal(other.load().backed_up_on,'');
+  assert.ok(c.shared.needsBackup(other.load()));
+});
+
+test('R4.12 discard releases the active generation immediately', async t => {
+  const c = await fixture(t);
+  c.storage.setItem(markerKey,JSON.stringify({generation:7,active:'abandoned'}));
+  c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,'{');
+  await c.backup.discardImportJournal();
+  assert.deepEqual(JSON.parse(c.storage.getItem(markerKey)),{generation:7});
+  assert.match(await c.run('bundle'),/^Backup generated/);
+  assert.equal(c.shared.needsBackup(c.db.load()),false);
+});

@@ -1,3 +1,4 @@
+import { supportLock } from './vault-security-gate.js';
 import { today } from '../watch-search/collection-store.js';
 import { formatValue } from './values.mjs';
 
@@ -12,8 +13,8 @@ export function readLocal(key, fallback) {
   catch { return fallback; }
 }
 
-export function savePreference(key, value) {
-  try { localStorage.setItem(PREFS, JSON.stringify({ ...readLocal(PREFS, {}), [key]: value })); }
+export async function savePreference(key, value) {
+  try { await supportLock(() => localStorage.setItem(PREFS, JSON.stringify({ ...readLocal(PREFS, {}), [key]: value }))); }
   catch { /* The preference is still usable in this session. */ }
 }
 
@@ -42,8 +43,11 @@ export function snapshot(total, count) {
   const updated = [...points.filter(point => point.date !== date),
     { date, total_cents: cents <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(cents) : String(cents), count }]
     .slice(-MAX_POINTS);
-  try { localStorage.setItem(HISTORY, JSON.stringify(updated)); }
-  catch { /* Keep the current point visible when storage is full. */ }
+  // Render immediately, but never overwrite a history changed while queued.
+  supportLock(() => {
+    const live = normalizeHistory(readLocal(HISTORY, []));
+    if (JSON.stringify(live) === JSON.stringify(points)) localStorage.setItem(HISTORY, JSON.stringify(updated));
+  }).catch(() => { /* Keep the current point visible when storage is full. */ });
   return updated;
 }
 

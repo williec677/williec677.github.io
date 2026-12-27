@@ -1180,6 +1180,42 @@ def insights_and_offline(chromium, origin, width, height):
         context.set_offline(False)
         assert not errors, errors
 
+def stale_plain_tab(chromium, origin):
+    with mobile(chromium, 390, 844, origin) as context:
+        owner = context.new_page()
+        owner.goto(origin + '/app/app.css')
+        owner.evaluate("""async () => {
+          window.vault = await import('/app/collection-store.js');
+          vault.install();
+          const {openCollection} = await import('/watch-search/collection-store.js');
+          const db = openCollection();
+          await db.add({brand:'Casio', model:'Original', reference:'F91'}, db.load().revision);
+        }""")
+        stale = context.new_page()
+        # Hold the event until after the attempted save. The synchronous guard
+        # must protect the write even before this tab hears about the change.
+        stale.add_init_script("addEventListener('storage', e => e.stopImmediatePropagation(), true)")
+        goto_app(stale, origin)
+        assert not stale.evaluate("performance.getEntriesByType('resource').some(r => r.name.endsWith('/app/collection-store.js'))")
+        await_enable = "() => vault.enableEncryption('synthetic browser passphrase')"
+        owner.evaluate(await_enable)
+        refused = stale.evaluate("""async () => {
+          const {openCollection} = await import('/watch-search/collection-store.js');
+          const db = openCollection();
+          try {
+            await db.add({brand:'Casio',model:'Stale',reference:'F92'}, db.load().revision);
+            return false;
+          } catch { return true; }
+        }""")
+        assert refused
+        assert owner.evaluate("""async () => {
+          await vault.lock();
+          await vault.unlock('synthetic browser passphrase');
+          const {openCollection} = await import('/watch-search/collection-store.js');
+          return openCollection().load().watches.map(w => w.model);
+        }""") == ['Original']
+
+
 def backup_integrity(chromium, origin):
     with mobile(chromium, 390, 844, origin) as context:
         page = context.new_page()
@@ -1240,6 +1276,8 @@ def main():
             if args.backup_only or not args.milestones_only:
                 backup_integrity(playwright.chromium, origin)
                 print('Backup integrity passed', flush=True)
+                stale_plain_tab(playwright.chromium, origin)
+                print('Stale plain tab refused the save', flush=True)
                 if args.backup_only and not args.milestones_only:
                     return
             if args.milestones_only:

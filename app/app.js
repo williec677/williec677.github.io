@@ -1,9 +1,14 @@
-import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
+import { supportLock, photoLock, ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {
   readArchive, recordArchiveEvent, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
   valueCategories, backupStatusText, storageText
 } from './vault-organize.mjs';
+
+function unconfirmedReceipt() {
+  const intent = readLocal('mrtictoctalk:app-receipt-cleanup:v1', null);
+  return intent && intent.id !== readLocal('mrtictoctalk:app-receipts:v1', {})?.id;
+}
 
 const BINDERS = 'mrtictoctalk:app-binders:v1';
 const HISTORY = 'mrtictoctalk:app-value-history:v1';
@@ -15,11 +20,11 @@ function readLocal(key, fallback) {
   } catch { return fallback; }
 }
 function savePreference(key, value) {
-  try {
+  supportLock(() => {
     const current = readLocal(PREFS, {});
     current[key] = value;
     localStorage.setItem(PREFS, JSON.stringify(current));
-  } catch { /* Preferences remain in memory if storage is full. */ }
+  }).catch(() => { /* Preferences remain in memory if storage is full. */ });
 }
 
 const COLLECTION_KEYS = ['mrtictoctalk:collection:v1', 'mrtictoctalk:/collector-vault/:v2', 'mrtictoctalk:my-collection'];
@@ -1135,7 +1140,7 @@ function render() {
   refreshInsights();
   if (view && !photoBusy) renderView();
   if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
-  byId('backup-reminder').hidden = !(needsBackup && needsBackup(state));
+  byId('backup-reminder').hidden = !unconfirmedReceipt() && !(needsBackup && needsBackup(state));
   refreshBackupControls();
 }
 
@@ -1209,7 +1214,8 @@ byId('dismiss-ownership').addEventListener('click', () => {
   byId('ownership-notice').hidden = true;
   byId('collection-title').focus();
   if (/^[0-9a-f]{64}$/.test(dismissedConflict ?? '')) {
-    try { localStorage.setItem(ownershipKey, dismissedConflict); } catch { /* Keep the session dismissal. */ }
+    const value = dismissedConflict;
+    supportLock(() => localStorage.setItem(ownershipKey, value)).catch(() => {});
   }
 });
 
@@ -1267,8 +1273,8 @@ async function commitWatch(change, deleting = false) {
     let notice = deleting ? deletionNotice(1, await cleanDeletedWatch(watch.id)) : 'Watch updated.';
     if (quick && !deleting) {
       try {
-        assignWatches([watch.id], valueForm.elements.binder.value);
-        if (prepared) await (await latestPhotos()).set(watch.id, prepared);
+        await supportLock(() => assignWatches([watch.id], valueForm.elements.binder.value));
+        if (prepared) await photoLock(async () => (await latestPhotos()).set(watch.id, prepared));
       } catch { notice = 'Watch updated. Check its binder and photo in watch details.'; }
     }
     closeDialog();
@@ -1291,31 +1297,35 @@ async function cleanDeletedWatch(id) {
   let complete = true;
   selection.delete(id);
   try {
-    const prefs = readLocal(PREFS, {});
-    if (prefs.archived?.[id] || prefs.archive_status_history?.[id]) {
-      clearLegacyDecision(prefs, id);
-      delete prefs.archived?.[id];
-      delete prefs.archive_status_history?.[id];
-      localStorage.setItem(PREFS, JSON.stringify(prefs));
-    }
+    await supportLock(() => {
+      const prefs = readLocal(PREFS, {});
+      if (prefs.archived?.[id] || prefs.archive_status_history?.[id]) {
+        clearLegacyDecision(prefs, id);
+        delete prefs.archived?.[id];
+        delete prefs.archive_status_history?.[id];
+        localStorage.setItem(PREFS, JSON.stringify(prefs));
+      }
+    });
   } catch { complete = false; }
-  try { saveBinders(binderData()); }
+  try { await supportLock(() => saveBinders(binderData())); }
   catch { complete = false; }
   try {
     const { openExtras } = await import('../assets/js/vault-wear-log.js');
-    const extras = openExtras();
-    const data = extras.load();
-    const days = Object.keys(data.wear).filter(day => data.wear[day].includes(id));
-    if (Object.hasOwn(data.serials, id) || days.length) {
-      delete data.serials[id];
-      for (const day of days) {
-        data.wear[day] = data.wear[day].filter(watchId => watchId !== id);
-        if (!data.wear[day].length) delete data.wear[day];
+    await supportLock(() => {
+      const extras = openExtras();
+      const data = extras.load();
+      const days = Object.keys(data.wear).filter(day => data.wear[day].includes(id));
+      if (Object.hasOwn(data.serials, id) || days.length) {
+        delete data.serials[id];
+        for (const day of days) {
+          data.wear[day] = data.wear[day].filter(watchId => watchId !== id);
+          if (!data.wear[day].length) delete data.wear[day];
+        }
+        extras.save(data);
       }
-      extras.save(data);
-    }
+    });
   } catch { complete = false; }
-  try { await (await latestPhotos()).remove(id); }
+  try { await photoLock(async () => (await latestPhotos()).remove(id)); }
   catch { complete = false; }
   return complete;
 }
@@ -2087,10 +2097,10 @@ addForm.addEventListener('submit', async event => {
     const watch = state.watches.at(-1);
     let notice = 'Watch added.';
     try {
-      if (fields.binder.value) assignWatches([watch.id], fields.binder.value);
+      if (fields.binder.value) await supportLock(() => assignWatches([watch.id], fields.binder.value));
       if (prepared) {
         const store = await latestPhotos();
-        await store.set(watch.id, prepared);
+        await photoLock(() => store.set(watch.id, prepared));
       }
     } catch {
       notice = 'Watch added. Check its binder and photo in watch details.';
@@ -2230,10 +2240,10 @@ function setLayout(value) {
 }
 byId('layout-toggle').addEventListener('click', () => setLayout(layout === 'grid' ? 'list' : 'grid'));
 byId('layout-setting').addEventListener('change', event => setLayout(event.target.value));
-byId('clear-history').addEventListener('click', () => {
+byId('clear-history').addEventListener('click', async () => {
   if (!window.confirm('Clear saved collection value history?')) return;
   try {
-    localStorage.removeItem(HISTORY);
+    await supportLock(() => localStorage.removeItem(HISTORY));
     render();
     status('Value history cleared.');
   } catch { status('Value history could not be cleared.'); }
@@ -2287,30 +2297,32 @@ function openBinderEditor(operation) {
 }
 
 byId('cancel-binder').addEventListener('click', requestClose);
-byId('binder-form').addEventListener('submit', event => {
+byId('binder-form').addEventListener('submit', async event => {
   event.preventDefault();
   const { action, binder, ids } = binderOperation;
   const fields = event.currentTarget.elements;
   try {
     let created;
-    if (action === 'move') {
-      assignWatches(ids, fields.target.value);
-      selection.clear();
-      selecting = false;
-    } else {
-      const data = binderData();
-      const name = fields.name.value.trim();
-      if (!name) throw Error('Enter a binder name.');
-      if (action === 'rename') {
-        const saved = data.binders.find(entry => entry.id === binder.id);
-        if (!saved) throw Error('This binder no longer exists.');
-        saved.name = name;
+    await supportLock(() => {
+      if (action === 'move') {
+        assignWatches(ids, fields.target.value);
+        selection.clear();
+        selecting = false;
       } else {
-        created = newId();
-        data.binders.push({ id: created, name, created: today() });
+        const data = binderData();
+        const name = fields.name.value.trim();
+        if (!name) throw Error('Enter a binder name.');
+        if (action === 'rename') {
+          const saved = data.binders.find(entry => entry.id === binder.id);
+          if (!saved) throw Error('This binder no longer exists.');
+          saved.name = name;
+        } else {
+          created = newId();
+          data.binders.push({ id: created, name, created: today() });
+        }
+        saveBinders(data);
       }
-      saveBinders(data);
-    }
+    });
     closeDialog();
     render();
     if (created) openView('binder', created);
@@ -2318,13 +2330,15 @@ byId('binder-form').addEventListener('submit', event => {
   } catch (error) { message(byId('binder-error'), error.message); }
 });
 
-function deleteBinder(binder) {
+async function deleteBinder(binder) {
   if (!window.confirm('Delete ' + binder.name + '? Its watches will stay in your collection.')) return;
   try {
-    const data = binderData();
-    data.binders = data.binders.filter(entry => entry.id !== binder.id);
-    data.assign = Object.fromEntries(Object.entries(data.assign).filter(([, id]) => id !== binder.id));
-    saveBinders(data);
+    await supportLock(() => {
+      const data = binderData();
+      data.binders = data.binders.filter(entry => entry.id !== binder.id);
+      data.assign = Object.fromEntries(Object.entries(data.assign).filter(([, id]) => id !== binder.id));
+      saveBinders(data);
+    });
     render();
     history.back();
     status('Binder deleted.');
@@ -2484,8 +2498,8 @@ async function updatePhoto(watch, file) {
     const store = await latestPhotos();
     const prepared = file && await preparePhoto(file);
     if (!db.load().watches.some(entry => entry.id === watch.id)) throw Error('This watch is no longer in your collection.');
-    if (prepared) await store.set(watch.id, prepared);
-    else await store.remove(watch.id);
+    if (prepared) await photoLock(() => store.set(watch.id, prepared));
+    else await photoLock(() => store.remove(watch.id));
     status(file ? 'Photo saved.' : 'Photo removed.');
   } catch (error) { status(error.message); }
   finally { photoBusy = false; render(); }
@@ -2511,13 +2525,15 @@ window.addEventListener('vault-unlocked', () => { privateDomCleared = false; rel
 
 // ---------- Phase 2 (Dec 26, 2026): archive, Wishlist move, status indicators, recovery escape hatch ----------
 
-function setWatchArchived(watch, archive, reason = 'other') {
+async function setWatchArchived(watch, archive, reason = 'other') {
   try {
-    const map = archiveMap();
-    const at = new Date().toISOString();
-    const details = { reason, archived_on: today() };
-    saveArchive(archive ? archiveWatch(map, watch.id, details) : unarchiveWatch(map, watch.id),
-      watch.id, archive ? { status: 'archived', at, ...details } : { status: 'active', at });
+    await supportLock(() => {
+      const map = archiveMap();
+      const at = new Date().toISOString();
+      const details = { reason, archived_on: today() };
+      saveArchive(archive ? archiveWatch(map, watch.id, details) : unarchiveWatch(map, watch.id),
+        watch.id, archive ? { status: 'archived', at, ...details } : { status: 'active', at });
+    });
   } catch (error) {
     status('This watch could not be ' + (archive ? 'archived' : 'unarchived') + '. Nothing was changed. ' + (error?.message ?? ''));
     return;
@@ -2655,7 +2671,7 @@ function renderVaultStatus(watches) {
     ? 'Encryption: on. Your Vault is encrypted on this device with your passphrase.'
     : 'Encryption: off. Your Vault is stored without encryption on this device. You can turn on passphrase protection under More, Settings.');
   encryption.id = 'vault-encryption-status';
-  const backup = make('p', backupStatusText(state.backed_up_on, watches.length));
+  const backup = make('p', backupStatusText(unconfirmedReceipt() ? '' : state.backed_up_on, watches.length));
   backup.id = 'vault-backup-status';
   const storage = make('p', storageText(storageEstimate));
   storage.id = 'vault-storage-status';
@@ -2729,11 +2745,18 @@ async function recoverInterruptedImportIfNeeded() {
     if (isLocked()) return;
     if (localStorage.getItem('mrtictoctalk:vault-sealed:v1')) await ensureVaultSecurity();
     if (!localStorage.getItem('mrtictoctalk:app-import-journal:v1')) {
-      // Clean startup: remove photo recovery copies left behind when no import journal exists.
+      // Do not load the backup and encryption modules on a clean cold visit.
+      // Browsers without database enumeration still run the orphan check.
+      if (!unconfirmedReceipt() && !readLocal('mrtictoctalk:app-import-state:v1', {})?.active &&
+          globalThis.indexedDB?.databases) {
+        const databases = await indexedDB.databases().catch(() => null);
+        if (databases && !databases.some(db => db.name === 'mrtictoctalk-vault-import-photos')) return;
+      }
       const { cleanupOrphanPhotoCopies } = await import('./backup.js');
       await cleanupOrphanPhotoCopies().catch(() => {});
       return;
     }
+    await ensureVaultSecurity();
     const { recoverInterruptedImport } = await import('./backup.js');
     if (await recoverInterruptedImport(latestPhotos)) {
       reloadCollection();

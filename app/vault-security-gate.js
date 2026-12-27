@@ -17,10 +17,58 @@ let loading = null;
 let pendingLocked = hasSealedVault();
 let startOptions = null;
 let started = false;
+let watching = false;
+const restoreGuards = [];
+const changed = 'Vault protection changed in another tab. Reload and unlock before saving.';
+
+function recheckProtection() {
+  if (!hasSealedVault() || realModule?.status().enabled) return;
+  pendingLocked = true;
+  if (realModule) {
+    if (localStorage.getItem(SEALED_KEY)) location.reload();
+  } else ensureVaultSecurity().catch(() => {});
+}
+
+// Storage events are queued. Guard the actual synchronous write even when
+// the event has not fired and the encryption module has never been fetched.
+function guard(proto, methods, applies) {
+  if (!proto) return;
+  for (const method of methods) {
+    const original = proto[method];
+    proto[method] = function (...args) {
+      if (applies(this, args[0]) && hasSealedVault()) {
+        recheckProtection();
+        const status = document.getElementById('status');
+        if (status) status.textContent = changed;
+        throw Error(changed);
+      }
+      return original.apply(this, args);
+    };
+    restoreGuards.push(() => { proto[method] = original; });
+  }
+}
+
+function watchProtection() {
+  if (watching || typeof window === 'undefined') return;
+  watching = true;
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === SEALED_KEY || event.key === STAGING_KEY) recheckProtection();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) recheckProtection();
+  });
+  if (realModule) return;
+  guard(globalThis.Storage?.prototype, ['setItem', 'removeItem', 'clear'], (store, key) =>
+    store === localStorage && (key == null || String(key).startsWith('mrtictoctalk:')));
+  guard(globalThis.IDBObjectStore?.prototype, ['put', 'add', 'delete', 'clear'], store =>
+    store.name === 'photos' && store.transaction.db.name === 'mrtictoctalk-vault-photos');
+}
+
 const listeners = new Set();
 
 export function isLocked() {
-  return realModule ? realModule.isLocked() : pendingLocked;
+  return pendingLocked || (realModule ? realModule.isLocked() ||
+    (!realModule.status().enabled && hasSealedVault()) : hasSealedVault());
 }
 
 export function subscribe(fn) {
@@ -32,6 +80,7 @@ export function subscribe(fn) {
 export function ensureVaultSecurity() {
   if (realModule) return Promise.resolve(realModule);
   loading ??= import('./collection-store.js').then(mod => {
+    for (const restore of restoreGuards.splice(0)) restore();
     realModule = mod;
     for (const fn of listeners) mod.subscribe(fn);
     listeners.clear();
@@ -47,7 +96,37 @@ export function ensureVaultSecurity() {
 
 export function startVaultSecurity(options) {
   startOptions = options;
+  watchProtection();
   if (pendingLocked) {
     ensureVaultSecurity().catch(() => {});
   }
+}
+
+// Shared resource locks. Collection and Wishlist use these same Web Lock
+// names and IndexedDB gate databases in the shared store. Never wait for
+// an import while holding a data lock.
+export const supportLock = work => vaultLock('mrtictoctalk:app-support:v1', work);
+export const photoLock = work => vaultLock('mrtictoctalk-vault-photos', work);
+
+export function vaultLock(name, work) {
+  if (globalThis.navigator?.locks) return navigator.locks.request(name, async () => work());
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name + ':lock', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('gate');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction('gate', 'readwrite');
+      const gate = tx.objectStore('gate');
+      db.close();
+      let done = false;
+      tx.onabort = () => reject(tx.error ?? Error('Vault storage is unavailable.'));
+      // Keep this readwrite transaction alive across asynchronous crypto operations.
+      const hold = () => { if (!done) gate.get('write').onsuccess = hold; };
+      gate.get('write').onsuccess = () => {
+        hold();
+        Promise.resolve().then(work).then(resolve, reject).finally(() => { done = true; });
+      };
+    };
+  });
 }

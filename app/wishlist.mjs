@@ -50,12 +50,11 @@ export function openWishlist() {
     }
   }
 
-  function write(change, beforeWrite) {
+  function write(change, storage) {
     return Vault.locked(WISHLIST_KEY, () => {
       const watches = change(load());
-      beforeWrite?.();
       try {
-        localStorage.setItem(WISHLIST_KEY, JSON.stringify(watches));
+        (storage ?? localStorage).setItem(WISHLIST_KEY, JSON.stringify(watches));
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }
@@ -85,10 +84,10 @@ export function openWishlist() {
       if (!validWatch(watch)) throw Error('Check the watch details and target price.');
       return original ? edit(original, watch) : write(watches => [watch, ...watches]);
     },
-    merge: (incoming, beforeWrite) => write(watches => {
+    merge: (incoming, storage) => write(watches => {
       const existing = new Set(watches.map(watch => watch.id));
       return [...watches, ...validate(incoming).filter(watch => !existing.has(watch.id))];
-    }, beforeWrite),
+    }, storage),
     remove: original => edit(original)
   };
 }
