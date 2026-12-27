@@ -143,6 +143,59 @@ function readCol(col, idx) {
   return col.d[code];
 }
 
+// App-side verified nickname corrections and supplemental Rolex nicknames.
+// Fixes Coke (16760 original Coke & 16710; never 1675 which is GMT-Master) and adds verified collector nicknames.
+const APP_NICKNAME_OVERRIDES = new Map([
+  ['coke', {
+    nickname: 'Coke',
+    maker: 'Rolex',
+    family: 'GMT-Master II',
+    references: ['16760', '16710'],
+    alwaysMatchReferences: ['16760'],
+    requireRedBlackBezel: true,
+    note: 'Applies to the original GMT-Master II 16760 and black/red bezel configurations of the 16710; not every 16710 is a Coke (Pepsi and all-black bezels are excluded).'
+  }]
+]);
+
+const APP_EXTRA_NICKNAMES = [
+  { nickname: 'Batgirl', maker: 'Rolex', family: 'GMT-Master II', references: ['126710BLNR'], braceletIncludes: 'Jubilee' },
+  { nickname: 'Bruce Wayne', maker: 'Rolex', family: 'GMT-Master II', references: ['126710GRNR'] },
+  { nickname: 'Kermit', maker: 'Rolex', family: 'Submariner', references: ['16610LV'] },
+  { nickname: 'Cookie Monster', maker: 'Rolex', family: 'Submariner', references: ['126619LB'] },
+  { nickname: 'Smurf', maker: 'Rolex', family: 'Submariner', references: ['116619LB'] },
+  { nickname: 'Paul Newman', maker: 'Rolex', family: 'Cosmograph Daytona', references: ['6239', '6241', '6262', '6263', '6264', '6265'] },
+  { nickname: 'John Mayer', maker: 'Rolex', family: 'Cosmograph Daytona', references: ['116508', '126508'], dialIncludes: 'green' },
+  { nickname: 'Wimbledon', maker: 'Rolex', family: 'Datejust', references: [], dialPrefix: 'Slate',
+    note: 'Refers to Datejust slate dial configurations with green-outlined Roman numerals.' },
+  { nickname: 'James Cameron', maker: 'Rolex', family: 'Deepsea', references: ['136660', '126660', '116660'], dialIncludes: 'D-blue' },
+  { nickname: 'Polar', maker: 'Rolex', family: 'Explorer II', references: ['226570', '216570', '16570'], dialPrefix: 'White' },
+  { nickname: 'Fat Lady', maker: 'Rolex', family: 'GMT-Master II', references: ['16760'],
+    note: 'Original GMT-Master II 16760 ("Fat Lady" / "Sophia Loren").' },
+  { nickname: 'Sophia Loren', maker: 'Rolex', family: 'GMT-Master II', references: ['16760'],
+    note: 'Original GMT-Master II 16760 ("Sophia Loren" / "Fat Lady").' }
+];
+
+export function normalizeAppNicknames(list) {
+  if (!Array.isArray(list) || !list.length) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of list) {
+    if (!item || typeof item.nickname !== 'string') continue;
+    const key = item.nickname.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(APP_NICKNAME_OVERRIDES.get(key) ?? item);
+  }
+  for (const extra of APP_EXTRA_NICKNAMES) {
+    const key = extra.nickname.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(extra);
+    }
+  }
+  return out;
+}
+
 export function createFastLookup(records, aliases = []) {
   const n = records.length;
   const terms = new Array(n);
@@ -382,18 +435,35 @@ export function createFastLookup(records, aliases = []) {
   let nicknames = [];
   let aliasList = aliases;
   function buildNicknames(list) {
-    return list.map(alias => {
-    const bucket = brandBuckets.get(alias.maker) ?? [];
-    const watches = [];
-    for (let k = 0; k < bucket.length; k++) {
-      const record = records[bucket[k]];
-      if (record.collection === alias.family && alias.references.includes(record.reference) &&
-          (!alias.dialPrefix || record.dial?.startsWith(alias.dialPrefix))) {
-        watches.push(record);
+    const normalized = normalizeAppNicknames(list);
+    return normalized.map(alias => {
+      const bucket = brandBuckets.get(alias.maker) ?? [];
+      const watches = [];
+      const hasRefs = Array.isArray(alias.references) && alias.references.length > 0;
+      const hasFilter = hasRefs || Boolean(alias.dialPrefix || alias.dialIncludes || alias.braceletIncludes);
+      if (hasFilter) {
+        for (let k = 0; k < bucket.length; k++) {
+          const record = records[bucket[k]];
+          if (record.collection !== alias.family) continue;
+          if (hasRefs && !alias.references.includes(record.reference)) continue;
+          if (alias.dialPrefix && !record.dial?.startsWith(alias.dialPrefix)) continue;
+          if (alias.dialIncludes && !String(record.dial ?? '').toLowerCase().includes(alias.dialIncludes.toLowerCase())) continue;
+          if (alias.braceletIncludes && !String(record.bracelet ?? '').toLowerCase().includes(alias.braceletIncludes.toLowerCase())) continue;
+          if (alias.requireRedBlackBezel && !alias.alwaysMatchReferences?.includes(record.reference)) {
+            const bezelText = (String(record.bezel ?? '') + ' ' + String(record.model ?? '')).toLowerCase();
+            if (/\b(blue|pepsi)\b/.test(bezelText)) continue;
+            if (!(/\bcoke\b/.test(bezelText) || (/\bred\b/.test(bezelText) && /\bblack\b/.test(bezelText)))) continue;
+          }
+          watches.push(record);
+        }
       }
-    }
-    return { ...alias, watches, available: alias.references.length > 0 &&
-      alias.references.every(reference => watches.some(record => record.reference === reference)) };
+      const available = watches.length > 0;
+      const statusText = available
+        ? alias.nickname + ' (' + alias.maker + ' ' + alias.family + '): ' + watches.length +
+          (watches.length === 1 ? ' matching version' : ' matching versions') + ' in the catalogue.' +
+          (alias.note ? ' ' + alias.note : '')
+        : alias.nickname + ' (' + alias.maker + ' ' + alias.family + ') is not currently listed in the catalogue.';
+      return { ...alias, watches, available, statusText };
     });
   }
   nicknames = buildNicknames(aliasList);
@@ -945,6 +1015,16 @@ export function createSplitSearch({ base = import.meta.url, fetcher = (...args) 
     try { router = await preloadRouter(); } catch { return { fallback: 'router' }; }
     let selected;
     try { selected = [...router.route(text)].sort((a, b) => a - b); } catch { return { fallback: 'route' }; }
+    if (!selected.length && nicknames.length) {
+      const qTerms = words(text);
+      const phrase = ' ' + qTerms.join(' ') + ' ';
+      const matchedAlias = normalizeAppNicknames(nicknames).find(alias =>
+        phrase.includes(' ' + words(alias.nickname).join(' ') + ' ') || qTerms.includes(referenceKey(alias.nickname)));
+      if (matchedAlias) {
+        const brandIndex = router.brands.findIndex(b => b.name === matchedAlias.maker);
+        if (brandIndex >= 0) selected = [brandIndex];
+      }
+    }
     if (!selected.length || selected.length >= router.brands.length || selected.length > maxShards) {
       return { fallback: 'too-many-shards', shards: selected.length };
     }
