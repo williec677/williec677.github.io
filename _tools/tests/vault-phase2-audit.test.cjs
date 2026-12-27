@@ -237,7 +237,9 @@ test('archive state is stored in preferences so watch records and backups keep t
   assert.match(read('app/index.html'), /id="show-archived"/);
   assert.match(app, /'Unarchive'/);
   assert.match(app, /'Archive'/);
-  assert.match(read('app/backup.js'), /prefs: readLocal\(PREFS, \{\}\)/);
+  const backup = read('app/backup.js');
+  assert.match(backup, /values\.set\(key, localStorage\.getItem\(key\)\)/);
+  assert.match(backup, /prefs: source\.read\(PREFS, \{\}\)/);
 });
 
 test('value breakdown separates purchase cost, estimates, verified prices and service expenses with counts', async () => {
