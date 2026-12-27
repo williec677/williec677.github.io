@@ -68,7 +68,7 @@ Look at that gap. Even if the rumored **$19,100 USD** US retail tag becomes real
 
 * **The Rumor:** WatchPro's Rob Corder reported on December 23, 2026 that unnamed sources expect a **10% to 15% US Rolex price increase on January 1, 2027** hitting **steel watches only**, with gold and two tone models staying flat and the steel **Daytona 126500LN** rumored to rise from **$16,900 USD to $19,100 USD**.
 * **What Is Confirmed:** Only current 2026 US retail pricing ($16,900 USD on rolex.com for the 126500LN) and secondary market values ($28,199 USD black dial / $33,551 USD white dial estimated private sale on WatchCharts as of December 23, 2026). Rolex has confirmed nothing for 2027.
-* **What Happens Next:** Watch for official US, UK, and European price list updates on **January 1, 2027**. We will update with verified model by model numbers the moment Rolex publishes them.
+* **What Happens Next:** Watch for official US, UK, and European price list updates on **January 1, 2027**. We will update with verified model by model numbers the moment Rolex publishes them. Since this story ran, an unconfirmed [Rolex 2027 price list for Germany from the dealer Watchvice](/rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news/) has also surfaced, listing steel models up to 14.9% higher.
 
 Would a 10% to 15% jump on steel Rolex watches make you walk away from your authorized dealer waitlist, or would you still take the call? Drop your take in the comments.
 

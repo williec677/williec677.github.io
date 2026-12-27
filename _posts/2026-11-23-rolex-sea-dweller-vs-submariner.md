@@ -71,6 +71,8 @@ All three ship on the Oyster bracelet with an Oysterlock safety clasp and the Gl
 
 At Rolex, the Sea Dweller's MSRP is $4,500 USD higher than the no date Submariner's. On the pre owned market, that order flips.
 
+There is a 2027 twist on the retail side too. An [unconfirmed Rolex 2027 price list for Germany](/rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news/) shows the Sea Dweller 126600 rising just 3.6%, while the Submariner Date 126610LN rises 9.1%, which would shrink the German retail gap between those two from about $3,210 USD (€3,000) to about $2,670 USD (€2,500). Rolex has not confirmed those 2027 prices.
+
 * **Sea Dweller 126600:** WatchCharts estimates a private sale price of about **$11,666 USD** as of November 23, 2026, below its MSRP of $14,550 USD. Expect about $12,964 USD from a pre owned dealer ([WatchCharts](https://watchcharts.com/watch_model/1300-rolex-sea-dweller-126600/overview)).
 * **Submariner 124060:** WatchCharts estimates about **$12,263 USD** as of November 23, 2026, above its MSRP of $10,050 USD. Expect about $13,500 USD from a dealer ([WatchCharts](https://watchcharts.com/watch_model/21813-rolex-submariner-124060/overview)).
 

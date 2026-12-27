@@ -56,7 +56,7 @@ Benrus is an American heritage brand famous for its military watches, and its 30
 
 **Price (Benrus, per Gear Patrol and Hourstriker):** **$1,895 USD** for either dial.
 
-**My take:** that arrow hand gives a plain field watch real attitude, and at 39.5 mm and just under 10 mm thick it should disappear under a cuff. The ETA 2892 is a thinner, more refined automatic than you usually see at this price. The burgundy fumé is the one to get. If you are shopping field watches in general, line it up against our [Hamilton Khaki Field buyer's guide](https://mrtictoctalk.com/hamilton-khaki-field-buyers-guide/) before you pull the trigger.
+**My take:** that arrow hand gives a plain field watch real attitude, and at 39.5 mm and just under 10 mm thick it should disappear under a cuff. The ETA 2892 is a thinner, more refined automatic than you usually see at this price. The burgundy fumé is the one to get. Benrus fans should also see the later [Benrus Type 1 Z-Branch, a 50 piece military diver at $1,995 USD](https://mrtictoctalk.com/blancpain-fire-goat-chinese-calendar-2027-benrus-z-branch-wmt-no-war-isotope-dead-money-dritle-news/#benrus-type-1-z-branch-a-50-piece-military-diver-with-a-hidden-ian-fleming-easter-egg) with a hidden Ian Fleming tribute on the case back. If you are shopping field watches in general, line it up against our [Hamilton Khaki Field buyer's guide](https://mrtictoctalk.com/hamilton-khaki-field-buyers-guide/) before you pull the trigger.
 
 ## Armin Strom Tribute² Palladium: a mainplate engraved by hand
 
