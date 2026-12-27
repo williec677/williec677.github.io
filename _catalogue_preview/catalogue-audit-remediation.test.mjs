@@ -89,6 +89,7 @@ test('Section 6: all 19 additional Rolex nicknames are registered, accurate, and
   }
 
   // Dial-specific nicknames exclude non-matching dials
+  assert.deepEqual(lookup.query('Batgirl').watches.map(r => r.id), ['rolex-m126710blnr-0002']);
   assert.deepEqual(lookup.query('Panda').watches.map(r => r.id), ['rolex-m126500ln-0001']);
   assert.deepEqual(lookup.query('James Cameron').watches.map(r => r.id), ['rolex-m136660-0005']);
   assert.deepEqual(lookup.query('Polar').watches.map(r => r.id), ['rolex-m226570-0001']);

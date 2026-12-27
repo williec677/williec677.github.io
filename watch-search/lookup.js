@@ -176,14 +176,16 @@ export function createLookup(records, aliases = []) {
     if (!alias.bezelExclude?.length) return true;
     const bezel = normalize(record.bezel);
     if (!bezel) return true;
-    if (bezel.includes('black') && bezel.includes('red')) return true;
+    if (bezel.includes('black') && bezel.includes('red') && !bezel.includes('blue')) return true;
     return !alias.bezelExclude.some(term => bezel.includes(normalize(term)));
   }
 
   const nicknames = aliases.map(alias => {
     addCorrection(alias.nickname);
     const watches = records.filter(record => record.maker === alias.maker && record.collection === alias.family &&
-      alias.references.includes(record.reference) && (!alias.dialPrefix || record.dial?.startsWith(alias.dialPrefix)) &&
+      alias.references.includes(record.reference) &&
+      (!alias.dialPrefix || normalize(record.dial).startsWith(normalize(alias.dialPrefix))) &&
+      (!alias.braceletPrefix || normalize(record.bracelet).startsWith(normalize(alias.braceletPrefix))) &&
       matchesBezel(alias, record));
     return { ...alias, watches, available: watches.length > 0 };
   });

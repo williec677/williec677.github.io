@@ -86,6 +86,7 @@ test('nicknames resolve to their listed references and do not admit the black Pa
   assert.equal(nicknameMessage(pepsi.nickname), "Pepsi is the fan name for Rolex GMT-Master II 126710BLRO. We don't list that one yet.");
   assert.equal(nicknameMessage((await run('Snoopy')).nickname), "Snoopy is a fan name for an Omega Speedmaster. We don't list that one yet.");
   assert.deepEqual((await run('Batman')).watches.map(record => record.reference).sort(), ['116710BLNR', '126710BLNR', '126710BLNR']);
+  assert.deepEqual(ids(await run('Batgirl')), ['rolex-m126710blnr-0002']);
   assert.deepEqual(ids(await run('Panda')), ['rolex-m126500ln-0001']);
   assert.deepEqual((await run('Starbucks')).watches.map(record => record.reference), ['126610LV']);
   for (const nickname of nicknames) {
@@ -285,4 +286,33 @@ test('"GMT 2" returns only the Rolex GMT-Master II, with no Certina DS-X GMT wat
   assert.deepEqual(watches.map(record => record.id).sort(), expected);
   assert.ok(!watches.some(watch => watch.maker === 'Certina'));
   assert.ok(records.some(record => record.maker === 'Certina' && record.model === 'DS-X GMT' && String(record.case_size_mm).includes('41.2')));
+});
+
+test('Batgirl requires Jubilee 126710BLNR, Batman requires Oyster BLNR, and Coke excludes Pepsi and all-black 16710', async () => {
+  const { createLookup } = await modulePromise;
+  const batgirl = await run('Batgirl');
+  assert.deepEqual(ids(batgirl), ['rolex-m126710blnr-0002']);
+  assert.ok(batgirl.watches.every(record => /jubilee/i.test(record.bracelet)), 'Batgirl matches Jubilee only');
+  assert.equal(ids(batgirl).includes('rolex-m126710blnr-0003'), false, 'Batgirl must never match Oyster 126710BLNR');
+
+  const batman = await run('Batman');
+  assert.ok(ids(batman).includes('rolex-116710blnr') && ids(batman).includes('rolex-m126710blnr-0003'), 'Batman includes Oyster 116710BLNR and 126710BLNR');
+
+  const base16710 = records.find(record => record.reference === '16710');
+  const base16760 = records.find(record => record.reference === '16760');
+  const base126710 = records.find(record => record.id === 'rolex-m126710blnr-0003');
+  const synthetic = [
+    { ...base126710, id: 'syn-blnr-oyster', bracelet: 'Oyster, three-piece solid links' },
+    { ...base126710, id: 'syn-blnr-jubilee', bracelet: 'Jubilee, five-piece links' },
+    { ...base16710, id: 'syn-16710-coke', bezel: 'Two-colour black and red 24-hour' },
+    { ...base16710, id: 'syn-16710-pepsi', bezel: 'Two-colour blue and red 24-hour' },
+    { ...base16710, id: 'syn-16710-black', bezel: 'Bezel rotatable, BLACK, 24-hour' },
+    base16760
+  ];
+  const synLookup = createLookup(synthetic, nicknames);
+  assert.deepEqual(ids(synLookup.query('Batgirl')), ['syn-blnr-jubilee']);
+  // braceletPrefix filtering also isolates Oyster-only aliases cleanly
+  const oysterOnlyLookup = createLookup(synthetic, [{ nickname: 'Batman', maker: 'Rolex', family: 'GMT-Master II', references: ['126710BLNR'], braceletPrefix: 'Oyster' }]);
+  assert.deepEqual(ids(oysterOnlyLookup.query('Batman')), ['syn-blnr-oyster']);
+  assert.deepEqual(ids(synLookup.query('Coke')).sort(), ['rolex-16760', 'syn-16710-coke']);
 });
