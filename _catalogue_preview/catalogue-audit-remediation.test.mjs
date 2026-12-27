@@ -1,16 +1,17 @@
-const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const { resolve } = require('node:path');
-const { test } = require('node:test');
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
-const root = resolve(__dirname, '../..');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const json = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const text = path => readFileSync(resolve(root, path), 'utf8');
 
 const manifest = json('watch-search/data/index.json');
 const records = manifest.brands.flatMap(brand => brand.files.flatMap(file => json('watch-search/data/' + file)));
 const nicknames = json('watch-search/lookup/nicknames.json');
-const lookupModule = import('../../watch-search/lookup.js');
+const lookupModule = import('../watch-search/lookup.js');
 
 const APPROVED_STATEMENT =
   'Our catalogue currently includes 17,580 watch versions across 65 brands. Specifications are checked against manufacturer information, authorized retailer listings and documented historical sources where available.';
