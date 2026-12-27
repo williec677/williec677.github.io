@@ -8,4 +8,4 @@ Rolex, Omega, Tudor, Seiko and other brand names are trademarks of their owners 
 
 ## Collector platform
 
-Market Intelligence combines sourced retail observations, documented results and the Journal’s editorial research. Collector Vault keeps personal watch records and backups in the visitor’s browser. The ownership calculator can consume a one-time, same-tab handoff. See [_tools/MARKET-VAULT.md](_tools/MARKET-VAULT.md) for data entry, storage and event conventions, tests, and future integration boundaries.
+Market Intelligence combines sourced retail observations, documented results and the Journal’s editorial research. Collector's Vault keeps personal watch records and backups in the visitor’s browser. The ownership calculator can consume a one-time, same-tab handoff. See [_tools/MARKET-VAULT.md](_tools/MARKET-VAULT.md) for data entry, storage and event conventions, tests, and future integration boundaries.

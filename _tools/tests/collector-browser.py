@@ -172,7 +172,7 @@ def responsive_checks(browser, build):
                 assert page.locator('link[rel=canonical]').get_attribute('href') == route
                 if page.locator('.nav-toggle').is_visible():
                     page.locator('.nav-toggle').click()
-                    expect(page.locator('.nav-mobile a', has_text='Collector Vault')).to_be_visible()
+                    expect(page.locator('.nav-mobile a', has_text="Collector's Vault")).to_be_visible()
                     assert_layout(page, width)
                     page.locator('.nav-toggle').click()
                 else:

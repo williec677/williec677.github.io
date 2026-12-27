@@ -32,6 +32,8 @@ searchable: true
   <h2 id="about-vault-title">About Collector's Vault</h2>
   <p>Collector's Vault is the MrTicTocTalk app for a private watch collection. It keeps saved watches, Wishlist entries and backups on this device. No account is required. The app does not load Google Analytics.</p>
   <p>This page is the guide to that app, and it also keeps a local register in this browser. Use Open Collector's Vault to manage the collection in the app.</p>
+  <p id="vault-storage-note">The local register on this page and the Collector's Vault app at <a href="{{ '/app/' | relative_url }}">/app/</a> save records in this browser, using browser storage such as localStorage and IndexedDB. Browser storage is limited in size, can be cleared by the browser or when you clear site data, and does not sync to another browser or device. Keep an encrypted Full Vault Bundle backup, which opens only with your passphrase, so your records can be restored.</p>
+  <p id="vault-origin-note">A dedicated Collector's Vault address, vault.mrtictoctalk.com, is prepared so the app can keep its storage separate from the rest of mrtictoctalk.com. Its public launch is still on hold, so the links on this site still open /app/ and this local register stays in place. When the move is verified, you will export an encrypted Full Vault Bundle here and import it on the dedicated address. Your original records are preserved until restoration there is confirmed. Read the <a href="{{ '/privacy/' | relative_url }}">privacy page</a> for details.</p>
   <h3>What you can do</h3>
   <ul>
     <li>Save watches you own and keep a separate Wishlist.</li>
@@ -183,7 +185,7 @@ searchable: true
   </section>
 </div>
 <section class="product-section newsletter-section"><h2>The Next Chapter of Collecting</h2>
-  <p>Collector Vault is the beginning of a more connected collecting experience. Join our Weekly Watch Report for collector resources, watch news and updates as new tools become available.</p>
+  <p>Collector's Vault is the beginning of a more connected collecting experience. Join our Weekly Watch Report for collector resources, watch news and updates as new tools become available.</p>
   {% include vault-newsletter.html %}
   <p><a href="{{ '/newsletter/' | relative_url }}">Visit the newsletter page</a></p>
 </section>
