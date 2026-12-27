@@ -230,3 +230,30 @@ test('Section 8: general attribution statement and deterministic record-level so
   assert.ok(collActions.includes("'Source classification'"));
   assert.ok(collActions.includes('classifySource(record)'));
 });
+
+test('Rolex nickname filters reject unrelated references and unverified Daytona dials', async () => {
+  const { createLookup } = await lookupModule;
+  const fixture = (collection, reference, dial = '', bezel = '') => ({
+    maker: 'Rolex', collection, reference, dial, bezel, id: reference + dial
+  });
+  const daytona = 'Cosmograph Daytona';
+  const lookup = createLookup([
+    fixture('GMT-Master II', '126710BLNR', '', 'Black and blue'),
+    fixture('GMT-Master II', '16710', '', 'Black and red'),
+    fixture('Submariner', '126619LB'),
+    fixture('Submariner', '116619LB'),
+    fixture(daytona, '116508', 'Green'),
+    fixture(daytona, '116508', 'Black'),
+    fixture(daytona, '126508', 'Green'),
+    ...['6239', '6241', '6262', '6263', '6264', '6265'].flatMap(ref => [
+      fixture(daytona, ref, 'Black'), fixture(daytona, ref, 'Exotic dial')
+    ])
+  ], nicknames);
+  const ids = name => lookup.query(name).watches.map(record => record.id);
+  assert.deepEqual(ids('Pepsi'), []);
+  assert.deepEqual(ids('Cookie Monster'), ['126619LB']);
+  assert.deepEqual(ids('Smurf'), ['116619LB']);
+  assert.deepEqual(ids('John Mayer'), ['116508Green']);
+  // A dial label alone cannot establish official evidence for a configuration.
+  assert.deepEqual(ids('Paul Newman'), []);
+});
