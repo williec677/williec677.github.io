@@ -14,7 +14,7 @@
   {"nickname":"Cookie Monster","maker":"Rolex","family":"Submariner","references":["126619LB"],"listed":false},
   {"nickname":"Smurf","maker":"Rolex","family":"Submariner","references":["116619LB"],"listed":false},
   {"nickname":"Panda","maker":"Rolex","family":"Cosmograph Daytona","references":["126500LN"],"dialPrefix":"White","listed":true},
-  {"nickname":"Paul Newman","maker":"Rolex","family":"Cosmograph Daytona","references":["6239","6241","6263","6264","6265"],"listed":false},
+  {"nickname":"Paul Newman","maker":"Rolex","family":"Cosmograph Daytona","references":[],"listed":false},
   {"nickname":"John Mayer","maker":"Rolex","family":"Cosmograph Daytona","references":["116508"],"dialPrefix":"Green","listed":false},
   {"nickname":"Wimbledon","maker":"Rolex","family":"Datejust","references":["126234","126333","126334"],"dialPrefix":"Slate","listed":true},
   {"nickname":"James Cameron","maker":"Rolex","family":"Deepsea","references":["136660"],"dialPrefix":"D-blue","listed":true},

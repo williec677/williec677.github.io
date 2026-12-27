@@ -389,6 +389,9 @@ export function catalogueAttribution(count, brandCount) {
 }
 
 export function nicknameMessage(alias) {
+  if (alias.nickname === "Paul Newman" && !alias.references.length) {
+    return "Paul Newman requires a verified exotic dial. We don't list that one yet.";
+  }
   if (alias.nickname === 'Coke' && (alias.available || alias.related?.length)) {
     const summary = 'Coke applies to Rolex GMT-Master II 16760 and documented black-and-red 16710 configurations. ' +
       watchCount(alias.watches.length) + ' listed in the catalogue.';
