@@ -2363,3 +2363,282 @@ for (const rotation of [true,false]) round8('R9-5 seal late plaintext photos, pe
   await vault.verifyExportPhotos(c.photos);
   for (const kind of ['bundle','encrypted']) assert.match(await c.run(kind),/^Backup generated/);
 });
+
+// Round 10 shares the strict, non-reentrant Web Locks harness with R8 and R9.
+for (const action of ['replace','delete','unchanged','continuous']) {
+  round8('R10-1 interrupted disable photo recovery: ' + action, async t => {
+    const {c,vault,idb,reopen} = await setupPhotos(t);
+    await vault.enableEncryption(PASS);
+    const remove = c.storage.m.delete.bind(c.storage.m);
+    const stop = t.mock.method(c.storage.m,'delete',key => {
+      if (key === vault.SEALED_KEY) throw Error('Interrupted disable');
+      return remove(key);
+    });
+    await assert.rejects(vault.disableEncryption(PASS),/Interrupted disable/);
+    stop.mock.restore();
+    assert.ok(c.storage.m.has('mrtictoctalk:vault-disabling:v1'));
+    assert.ok(!idb.records.get('first').sealed);
+    reopen();
+    let writes = 0;
+    Object.defineProperty(idb.state,'writeCount',{get:() => writes,set(n) {
+      writes = n;
+      if (action === 'continuous') idb.records.set('late'+n,photo('late'+n));
+      if (n !== 1) return;
+      if (action === 'replace') idb.records.set('first',{...photo('replacement'),id:'first'});
+      if (action === 'delete') idb.records.delete('first');
+    }});
+    if (action === 'continuous') {
+      await assert.rejects(vault.unlock(PASS),/Unlock to finish protection/);
+      assert.ok(vault.status().locked);
+      assert.equal(writes,3);
+      assert.equal(idb.records.size,5);
+      assert.equal(await idb.records.get('late3').full.text(),'full-late3');
+      return;
+    }
+    await vault.unlock(PASS);
+    c.photos = {second:photoURL('second')};
+    if (action !== 'delete') c.photos.first = photoURL(action === 'replace' ? 'replacement' : 'first');
+    assert.equal(idb.records.has('first'),action !== 'delete');
+    for (const row of idb.records.values()) assert.ok(row.sealed);
+    await vault.verifyExportPhotos(c.photos);
+    for (const kind of ['bundle','encrypted']) assert.match(await c.run(kind),/^Backup generated/);
+    await vault.disableEncryption(PASS);
+    if (action === 'replace') assert.equal(await idb.records.get('first').full.text(),'full-replacement');
+    if (action === 'delete') assert.ok(!idb.records.has('first'));
+  });
+}
+
+for (const scenario of ['shared row','only row','rotation','older envelope']) {
+  round8('R10-2 delete then replace before unlock: ' + scenario, async t => {
+    const {c,vault,reopen} = await setupPhotos(t);
+    const keep = scenario === 'shared row' || scenario === 'rotation';
+    if (keep) await addWatch(c,{...item,model:'Keep'});
+    const extra = keep ? [{...wanted,id:'keep'}] : [];
+    c.storage.setItem(WISH,JSON.stringify([wanted,...extra]));
+    const collection = c.storage.getItem(COLLECTION), wish = c.storage.getItem(WISH);
+    await vault.enableEncryption(PASS);
+    c.storage.m.set(COLLECTION,collection);
+    c.storage.m.set(WISH,wish);
+    await c.db.remove(c.id,c.db.load().revision);
+    const replacement = await addWatch(c,{...item,model:'Replacement'});
+    const next = [...extra,{...wanted,id:'replacement'}];
+    c.storage.setItem(WISH,JSON.stringify(next));
+    await vault.flush();
+    await vault.lock();
+    const crypto = await load('app/crypto.mjs');
+    if (scenario === 'older envelope') {
+      // Main stored only entries and revision, with no deletion history.
+      const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
+      const {entries,revision} = JSON.parse(box.text);
+      c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify({entries,revision}),box.iterations));
+    }
+    let pass = PASS;
+    for (let n=0; n<3; n++) {
+      if (n === 2) reopen();
+      await vault.unlock(pass);
+      const ids = c.db.load().watches.map(row => row.id);
+      assert.ok(ids.includes(replacement.id) && !ids.includes(c.id));
+      assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),next);
+      assert.equal(c.storage.m.get(COLLECTION),collection);
+      assert.equal(c.storage.m.get(WISH),wish);
+      if (scenario === 'rotation' && n === 0) {
+        pass += ' new';
+        await vault.changePassphrase(PASS,pass);
+        const payload = JSON.parse((await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),pass)).text);
+        assert.ok(payload.sealedIds.collection.includes(c.id));
+        assert.ok(payload.sealedIds.wishlist.includes(wanted.id));
+        assert.ok(payload.quarantinedCollection.length && payload.handledWishlist.length);
+      }
+      await vault.lock();
+    }
+  });
+}
+
+for (const key of [WISH,COLLECTION]) round8('R10-2 remembers the oldest of nine copies: ' + key, async t => {
+  const {c,vault,reopen} = await setupPhotos(t);
+  const base = {...wanted,id:'original'};
+  c.storage.setItem(WISH,JSON.stringify([base]));
+  const template = JSON.parse(c.storage.getItem(COLLECTION));
+  await vault.enableEncryption(PASS);
+  let oldest;
+  for (let n=0; n<9; n++) {
+    const id = 'late'+n;
+    const text = JSON.stringify(key === WISH ? [{...wanted,id}] : {...template,watches:[{...c.watch,id}]});
+    oldest ??= text;
+    await vault.lock();
+    c.storage.m.set(key,text);
+    await vault.unlock(PASS);
+    const rows = key === WISH ? JSON.parse(c.storage.getItem(key)) : c.db.load().watches;
+    assert.ok(rows.some(row => row.id === id));
+  }
+  if (key === WISH) c.storage.setItem(key,JSON.stringify([base]));
+  else await c.db.restore(template,'replace',c.db.load().revision);
+  await vault.flush();
+  await vault.lock();
+  reopen();
+  c.storage.m.set(key,oldest);
+  await vault.unlock(PASS);
+  const rows = key === WISH ? JSON.parse(c.storage.getItem(key)) : c.db.load().watches;
+  assert.deepEqual(rows.map(row => row.id),[key === WISH ? base.id : c.id]);
+  const crypto = await load('app/crypto.mjs');
+  const payload = JSON.parse((await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS)).text);
+  assert.equal(payload[key === WISH ? 'handledWishlist' : 'quarantinedCollection'].length,9);
+});
+
+for (const variant of ['first','second','addition']) round8('R10-3 same date service edits: ' + variant, async t => {
+  const c = await fixture(t);
+  const other = c.shared.openCollection(c.storage);
+  const service = (description,cost) => ({date:'2025-01-01',description,cost,nextDate:''});
+  const before = [service('Inspection',100),service('Repair',200)];
+  if (variant === 'addition') before.pop();
+  const written = before.map(row => ({...row,cost:row.cost+800}));
+  const index = variant === 'second' ? 1 : 0;
+  const renamed = rows => rows.map((row,i) => i === index ? {...row,description:'Renamed'} : row);
+  const extra = variant === 'addition' ? [service('Polish',400)] : [];
+  await other.update(c.shared.vaultEdit({services:before},c.watch),other.load().revision);
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches = [c.shared.vaultEdit({services:written},c.watch)];
+  c.onRead = async () => {
+    const state = other.load();
+    if (state.watches[0].vault.services[0].cost !== 900) return;
+    c.onRead = null;
+    await other.update(c.shared.vaultEdit({services:[...renamed(written),...extra]},state.watches[0]),state.revision);
+    throw Error('Verification interrupted');
+  };
+  await importRecords(c,source,'replace',kept);
+  const rows = other.load().watches[0].vault.services;
+  assert.deepEqual(rows,[...renamed(before),...extra]);
+  assert.equal(rows.reduce((sum,row) => sum+row.cost,0),extra.length ? 500 : 300);
+  assert.equal(c.backup.importJournalState(),'none');
+});
+
+round8('R10-4 unreadable original allows photo recovery after a transient rollback failure', async t => {
+  const c = await fixture(t);
+  mockPhotos(t);
+  const source = (await c.backup.buildBundle(c)).collection;
+  const saved = JSON.stringify({binders:[binder],assign:{[c.id]:binder.id}});
+  c.storage.setItem(bindersKey,saved);
+  c.photos[c.id] = originalPhoto;
+  const journal = await c.backup.captureVaultSnapshot(c.latestPhotos);
+  journal.base.keys[COLLECTION] = journal.keys[COLLECTION] = 'broken';
+  journal.writes.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+  journal.base.photos[c.id] = originalPhoto;
+  c.photos[c.id] = incomingPhoto;
+  journal.writes.photos[c.id] = Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(incomingPhoto))).toString('base64');
+  c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
+  c.storage.failOn = key => key === COLLECTION;
+  await assert.rejects(c.backup.recoverInterruptedImport(c.latestPhotos));
+  c.storage.failOn = null;
+  await c.backup.recoverInterruptedImport(c.latestPhotos);
+  assert.equal(c.storage.getItem(COLLECTION),'broken');
+  assert.equal(c.storage.getItem(bindersKey),saved);
+  assert.equal(c.photos[c.id],originalPhoto);
+  assert.equal(c.backup.importJournalState(),'none');
+  await importRecords(c,source,'replace',/imported|recovered/i);
+  assert.deepEqual(c.db.load().watches,[c.watch]);
+});
+
+for (const saved of ['{bad','null','{}','{"binders":[]}','{"binders":[],"assign":null}']) {
+  round8('R10-4 optional pruning skips unreadable binders: ' + saved, async t => {
+    const c = await fixture(t);
+    c.storage.setItem(bindersKey,saved);
+    const journal = await c.backup.captureVaultSnapshot(c.latestPhotos);
+    journal.base.keys[COLLECTION] = journal.keys[COLLECTION];
+    await addWatch(c,{...item,model:'Imported'});
+    journal.writes.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+    c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    assert.equal(c.storage.getItem(bindersKey),saved);
+    assert.deepEqual(c.db.load().watches,[c.watch]);
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+for (const blocked of [false,true]) round8('R10-5 identical save after failed undo, startup blocked=' + blocked, async t => {
+  const c = await fixture(t);
+  const other = c.shared.openCollection(c.storage);
+  const reminder = Object.assign(document.createElement('p'),{id:'backup-reminder',hidden:true});
+  const mark = c.db.markBackedUp;
+  const waiting = Promise.withResolvers();
+  c.db.markBackedUp = revision => {
+    const result = mark(revision);
+    waiting.resolve();
+    return result;
+  };
+  c.onRead = async () => {
+    if (!other.load().backed_up_on) return;
+    c.onRead = null;
+    c.storage.failOn = key => key === COLLECTION;
+  };
+  let task;
+  await navigator.locks.request(COLLECTION, async () => {
+    task = c.run('bundle');
+    await waiting.promise;
+    setArchive(c,{[c.id]:sold});
+  });
+  assert.equal(await task,changed);
+  const state = other.load();
+  assert.ok(state.backed_up_on && c.storage.getItem(pendingKey));
+  c.storage.failOn = null;
+  await other.update(state.watches[0],state.revision);
+  if (blocked) {
+    c.storage.failOn = key => key === COLLECTION;
+    await c.backup.cleanupOrphanPhotoCopies();
+    assert.ok(c.storage.getItem(pendingKey));
+    assert.match(c.get('bundle-backup-status').textContent,/could not be confirmed/);
+    c.storage.failOn = null;
+  }
+  await c.backup.cleanupOrphanPhotoCopies();
+  assert.equal(other.load().backed_up_on,'');
+  assert.ok(c.shared.needsBackup(other.load()));
+  assert.equal(reminder.hidden,false);
+  assert.equal(c.storage.getItem(pendingKey),null);
+  c.db.markBackedUp = mark;
+  for (const sequence of [1,2]) {
+    assert.match(await c.run('bundle'),/^Backup generated/);
+    assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).sequence,sequence);
+  }
+});
+
+round8('R10-5 an older closed token follows a carried date but respects a legacy side receipt', async t => {
+  const c = await fixture(t);
+  const state = await c.db.markBackedUp(c.db.load().revision);
+  const token = JSON.parse(state.revision).revision;
+  const marker = JSON.stringify({id:'old',token,closedToken:token,sequence:1,date:state.backed_up_on,previous:''});
+  c.storage.setItem(pendingKey,marker);
+  await c.db.update(c.watch,state.revision);
+  await c.backup.cleanupOrphanPhotoCopies();
+  assert.equal(c.db.load().backed_up_on,'');
+  assert.equal(c.storage.getItem(pendingKey),null);
+  c.storage.setItem(pendingKey,marker);
+  c.storage.removeItem(COLLECTION);
+  const legacy = c.db.load();
+  assert.ok(legacy.revision.startsWith('legacy:'));
+  await c.shared.openCollection(c.storage).markBackedUp(legacy.revision);
+  await c.backup.cleanupOrphanPhotoCopies();
+  assert.equal(c.storage.getItem(COLLECTION),null);
+  assert.equal(c.storage.getItem(COLLECTION+':legacy-backup'),state.backed_up_on);
+  assert.equal(c.storage.getItem(pendingKey),null);
+});
+
+round8('R10-5 an ambiguous same-day revision stays unconfirmed until a verified export', async t => {
+  const c = await fixture(t);
+  const mark = c.db.markBackedUp;
+  const other = c.shared.openCollection(c.storage);
+  c.db.markBackedUp = async revision => {
+    const saved = await mark(revision);
+    setArchive(c,{[c.id]:sold});
+    await other.markBackedUp(other.load().revision);
+    return saved;
+  };
+  assert.equal(await c.run('bundle'),changed);
+  const later = other.load();
+  await c.backup.cleanupOrphanPhotoCopies();
+  assert.equal(other.load().revision,later.revision);
+  assert.ok(c.storage.getItem(pendingKey));
+  assert.match(c.get('bundle-backup-status').textContent,/could not be confirmed/);
+  c.db.markBackedUp = mark;
+  assert.match(await c.run('bundle'),/^Backup generated/);
+  assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).token,JSON.parse(later.revision).revision);
+  assert.equal(c.storage.getItem(pendingKey),null);
+});

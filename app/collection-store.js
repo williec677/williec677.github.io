@@ -85,7 +85,7 @@ async function checkSnapshot() {
 const photoMemory = new Map();
 const pendingPhotos = new Set();
 const failedPhotos = new Set();
-let clearBaseline, handledWishlist, quarantinedCollection;
+let clearBaseline, handledWishlist, quarantinedCollection, sealedIds;
 const retryBases = new Map();
 const listeners = new Set();
 
@@ -574,6 +574,7 @@ export async function refreshEncrypted() {
     memory = new Map(payload.entries);
     handledWishlist = payload.handledWishlist;
     quarantinedCollection = payload.quarantinedCollection;
+    sealedIds = rememberIds(payload);
     revision = payload.revision ?? 0;
     loadedEnvelope = envelope;
     pendingRotation = rotation;
@@ -590,7 +591,7 @@ async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   requireCurrentEnvelope();
   const key = activeKey;
-  const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], handledWishlist, quarantinedCollection });
+  const payload = memoryPayload();
   let envelope = await sealAtRest(key, salt, payload, iterations);
   // Verify the round trip before touching the committed copy.
   const check = JSON.parse(await openAtRest(key, envelope));
@@ -779,7 +780,7 @@ async function enableUnderLock(passphrase) {
     if (photos.some(photo => photo.sealed)) throw Error('Existing protected photos need recovery before protection can be turned on.');
     const setup = btoaBytes(randomBytes(16));
     const sealed = await Promise.all(photos.map(photo => encryptPhotoRecord(photo, key)));
-    const payload = JSON.stringify({ revision: 1, entries });
+    const payload = JSON.stringify({ revision: 1, entries, sealedIds: rememberIds({ revision: 1, entries }) });
     const expected = await Promise.all(photos.map(photo => rotationPhotoDigest(setup, photo.id)));
     const envelope = withPendingRotation(await sealAtRest(key, newSalt, payload, ITERATIONS), setup, expected);
     let interrupted = false;
@@ -846,12 +847,37 @@ async function promoteSetup(setup, key) {
 const COLLECTION = 'mrtictoctalk:collection:v1';
 const WISHLIST = 'mrtictoctalk:app-wishlist:v1';
 
-// Plain tabs can have seen an empty collection between scrub and reload.
-// Absence from that partial view is never evidence of deletion.
-// A complete earlier snapshot can include deleted IDs. Only partial
-// copies supply evidence of independent additions outside setup.
-function retainSnapshot(sealed, incoming, preferSealed) {
+// Keep prior IDs inside the encrypted envelope. A replacement can be
+// completely disjoint from a snapshot taken before the deletion.
+function rememberIds({ entries, revision, sealedIds: prior }) {
+  const values = new Map(entries);
+  const result = { incomplete: prior ? prior.incomplete : revision !== 1 };
+  for (const [key, field] of [[COLLECTION, 'collection'], [WISHLIST, 'wishlist']]) {
+    const ids = new Set(prior?.[field]);
+    try {
+      const value = JSON.parse(values.get(key) ?? 'null');
+      const rows = key === COLLECTION ? value?.watches : value;
+      for (const row of rows ?? []) if (typeof row?.id === 'string') ids.add(row.id);
+    } catch { /* Unreadable entries stay intact for recovery. */ }
+    result[field] = [...ids];
+  }
+  return result;
+}
+
+function memoryPayload() {
+  const entries = [...memory.entries()];
+  sealedIds = rememberIds({ entries, revision, sealedIds });
+  return JSON.stringify({ revision: revision + 1, entries, handledWishlist, quarantinedCollection, sealedIds });
+}
+
+function retainSnapshot(sealed, incoming, preferSealed, history, field) {
   const copies = new Map(incoming.map(row => [row.id, row]));
+  const active = new Set(sealed.map(row => row.id));
+  const known = new Set(history[field]);
+  const additions = incoming.filter(row => !active.has(row.id));
+  // Revision one is the initial seal. Older, subsequently rewritten
+  // envelopes cannot prove whether disjoint IDs were previously deleted.
+  if (additions.some(row => history.incomplete || known.has(row.id))) return true;
   let complete = true;
   for (const row of sealed) {
     const copy = copies.get(row.id);
@@ -859,12 +885,13 @@ function retainSnapshot(sealed, incoming, preferSealed) {
     if (Object.keys(copy).some(key => JSON.stringify(copy[key]) !== JSON.stringify(row[key]))) {
       if (!preferSealed) return true;
       complete = false;
-    }
+    } else if (additions.length) return true;
   }
   return complete;
 }
 
 async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
+  payload.sealedIds = rememberIds(payload);
   const originalValues = new Map(payload.entries);
   const values = new Map(originalValues);
   const observed = plaintextEntries();
@@ -878,7 +905,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
       const seen = [payload[field] ?? []].flat();
       const fingerprint = await rotationPhotoDigest(name, text);
       if (seen.includes(fingerprint)) continue;
-      payload[field] = [...seen.slice(-7), fingerprint];
+      payload[field] = [...seen, fingerprint];
       changed = true;
     }
     if (prior === text) continue;
@@ -892,7 +919,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
           const { openCollection, newId } = await import('../watch-search/collection-store.js');
           const validate = value => openCollection({ getItem: () => value }).load();
           if (validate(text).error || (prior && validate(prior).error)) continue;
-          if (!setup && retainSnapshot(original?.watches ?? [], incoming.watches, preferSealed)) continue;
+          if (!setup && retainSnapshot(original?.watches ?? [], incoming.watches, preferSealed, payload.sealedIds, 'collection')) continue;
           if (original) {
             incoming.watches = union(original.watches, incoming.watches, row => row.id);
             for (const key of ['held', 'conflicts']) incoming[key] = union(original[key], incoming[key], JSON.stringify);
@@ -904,7 +931,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
         } else {
           const { readWishlistBackup, wishlistBackup } = await import('./wishlist.mjs');
           const rows = readWishlistBackup(wishlistBackup(incoming));
-          if (!setup && retainSnapshot(original ?? [], rows, preferSealed)) continue;
+          if (!setup && retainSnapshot(original ?? [], rows, preferSealed, payload.sealedIds, 'wishlist')) continue;
           next = JSON.stringify(union(original ?? [], rows, row => row.id));
         }
       } catch { continue; } // Leave unreadable copies visible for manual recovery.
@@ -914,6 +941,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
   }
   if (changed) {
     payload.entries = [...values];
+    payload.sealedIds = rememberIds(payload);
     payload.revision++;
     const text = JSON.stringify(payload);
     const envelope = await sealAtRest(opened.key, opened.salt, text, opened.iterations);
@@ -1063,11 +1091,9 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   const rotationId = pendingRotationOf(envelope);
   const setup = raw.get(SETUP_KEY);
   const disabling = raw.get(DISABLE_KEY);
-  if (disabling) {
-    await discardDisableCopies(disabling);
-    const plain = (await readRawPhotos()).filter(row => isLivePhotoRecord(row) && !row.sealed);
-    if (plain.length) await applyPhotoChanges(await Promise.all(plain.map(row => encryptPhotoRecord(row, opened.key))), []);
-  }
+  // All live photos, including interrupted disable copies, go through
+  // the conditional readwrite transaction in sealedPhotoSnapshot below.
+  if (disabling) await discardDisableCopies(disabling);
   if (setup) await promoteSetup(setup, opened.key);
   let incompleteRecovery = false;
   pendingRotation = rotationId;
@@ -1116,6 +1142,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   memory = new Map(payload.entries);
   handledWishlist = payload.handledWishlist;
   quarantinedCollection = payload.quarantinedCollection;
+  sealedIds = rememberIds(payload);
   photoMemory.clear();
   for (const record of decrypted) photoMemory.set(record.id, record);
   activeKey = opened.key;
@@ -1149,6 +1176,7 @@ export async function lock() {
   }
   const key = activeKey;
   memory = new Map();
+  sealedIds = undefined;
   photoMemory.clear();
   salt = null;
   mode = 'locked';
@@ -1203,6 +1231,7 @@ async function disableUnderLock() {
   raw.remove(STAGING_KEY);
   activeKey = null;
   memory = new Map();
+  sealedIds = undefined;
   photoMemory.clear();
   mode = 'plain';
   emit();
@@ -1238,7 +1267,7 @@ export async function changePassphrase(current, next) {
     // Prepare the new-key collection envelope and every new-key photo in memory, and verify each one.
     let newEnvelope, newPhotos;
     try {
-      const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], handledWishlist, quarantinedCollection });
+      const payload = memoryPayload();
       newEnvelope = await sealAtRest(newKey, newSalt, payload, ITERATIONS);
       const check = JSON.parse(await openAtRest(newKey, newEnvelope));
       if (check.revision !== revision + 1 || JSON.stringify(check.entries) !== JSON.stringify([...memory.entries()])) {
@@ -1416,7 +1445,7 @@ export const _debug = {
     }
     delete native.getAll;
     loadedEnvelope = null; pendingCommits = 0;
-    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; failedPhotos.clear(); retryBases.clear(); handledWishlist = quarantinedCollection = undefined; clearBaseline = null; photoError = null; lastWriteError = null; unsaved = false; keyChangeInProgress = committingChange = cancelChange = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; failedPhotos.clear(); retryBases.clear(); handledWishlist = quarantinedCollection = sealedIds = undefined; clearBaseline = null; photoError = null; lastWriteError = null; unsaved = false; keyChangeInProgress = committingChange = cancelChange = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 
@@ -1646,7 +1675,7 @@ export async function startVaultSecurity({ reload } = {}) {
       const key = activeKey;
       flush().then(() => {
         if (mode !== 'locking') return;
-        memory = new Map(); photoMemory.clear(); salt = null; mode = 'locked';
+        memory = new Map(); sealedIds = undefined; photoMemory.clear(); salt = null; mode = 'locked';
         if (activeKey === key) activeKey = null;
         emit();
       }, error => {

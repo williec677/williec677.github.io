@@ -330,14 +330,17 @@ export function openBackupCollection() {
     writePending(attempt);
     localStorage.setItem(key, value);
     attempt.written = db.load();
+    // Observe supporting data under the write lock. A change before this
+    // point is already part of the provisional write, not a later mark.
+    attempt.atWrite = captureLocal(db).fingerprint;
   }));
   return db;
 }
 
 const RECEIPT_CLEANUP = 'mrtictoctalk:app-receipt-cleanup:v1';
 const pendingReceipt = () => readLocal(RECEIPT_CLEANUP, null);
-const writePending = ({ id, sequence, generation, token, date, previous, content, verifying, closedToken }) =>
-  localStorage.setItem(RECEIPT_CLEANUP, JSON.stringify({ id, sequence, generation, token, date, previous, content, verifying, closedToken }));
+const writePending = ({ id, sequence, generation, token, date, previous, content, verifying, interruptedHandoff }) =>
+  localStorage.setItem(RECEIPT_CLEANUP, JSON.stringify({ id, sequence, generation, token, date, previous, content, verifying, interruptedHandoff }));
 const sameReceipt = (current, owner) => current.revision === owner.revision &&
   current.backed_up_on === owner.backed_up_on;
 const contentId = state => digest(JSON.stringify([state.watches, state.conflicts, state.held]));
@@ -351,7 +354,9 @@ async function ownsReceipt(current, intent) {
   // collection revision. A save migrating a legacy date can carry it forward.
   const token = receiptToken(current);
   if (token === 'legacy' && intent.token !== 'legacy') return false;
-  return !intent.closedToken || token === intent.closedToken;
+  // Older closedToken pins cannot distinguish an inherited date from a
+  // later mark. They never cancel ownership of an uncommitted date.
+  return true;
 }
 
 async function restoreDate(db, previous, owner) {
@@ -394,6 +399,13 @@ function retireReceipt(intent) {
   if (pendingReceipt()?.id === intent.id) localStorage.removeItem(RECEIPT_CLEANUP);
 }
 
+// A separate same-day mark and a save of identical data produce the same
+// modern record. If the snapshot changed between the locked write and its
+// acknowledgement, preserve an intervening revision and keep the reminder
+// armed until a fresh export can actually confirm it.
+const uncertainHandoff = (current, intent) =>
+  intent.interruptedHandoff && intent.date === today() && receiptToken(current) !== intent.token;
+
 async function cleanPendingReceipt() {
   const intent = pendingReceipt();
   if (!intent || vaultStatus().locked) return;
@@ -403,6 +415,10 @@ async function cleanPendingReceipt() {
     const current = db.load();
     if (current.error) throw Error(current.error);
     if (await ownsReceipt(current, intent)) {
+      if (uncertainHandoff(current, intent)) {
+        showUnconfirmed(current);
+        return intent;
+      }
       if (!await restoreDate(db, intent.previous, intent)) throw Error('The backup status changed.');
       await flushEncrypted();
       if (typeof window !== 'undefined' && window.dispatchEvent) {
@@ -427,6 +443,10 @@ async function rollbackReceipt(db, intent) {
       const current = handle.load();
       if (current.error) throw Error(current.error);
       if (await ownsReceipt(current, intent)) {
+        if (uncertainHandoff(current, intent)) {
+          writePending(intent);
+          return false;
+        }
         // Persist the inherited revision before undo, so a blocked rollback
         // can recognize the same save on restart without claiming later receipts.
         if (receiptToken(current) !== intent.token) {
@@ -453,10 +473,7 @@ async function rollbackReceipt(db, intent) {
       const live = db.load();
       if (await ownsReceipt(live, intent)) {
         const token = receiptToken(live);
-        // A rejected mark already stale on entry, with no intervening save,
-        // ends at this token. Preserve a later independent mark after restart.
-        const closedToken = !intent.verifying && token === intent.token ? token : undefined;
-        writePending({ ...intent, token, closedToken });
+        writePending({ ...intent, token });
       }
     } catch { /* The existing durable marker remains armed. */ }
   }
@@ -475,20 +492,29 @@ async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = t
   };
   if (!eligible()) return false;
   return receiptLock(async () => {
-    await cleanPendingReceipt();
-    if (pendingReceipt()) return false;
+    const unresolved = await cleanPendingReceipt();
+    if (pendingReceipt() && !unresolved) return false;
     const revision = await matchingRevision(db, latestPhotos, start);
     const before = db.load();
     if (!unchanged || revision === null || vaultStatus().locked || before.revision !== revision ||
         (start.current.backed_up_on && !before.backed_up_on) || !eligible()) return false;
-    const attempt = { id: newId(), sequence: ledger().sequence + 1, generation: start.import.generation,
-      previous: before.backed_up_on, date: today(), verifying: true, content: await contentId(before) };
+    // Reconfirm an ambiguous same-day receipt without writing another
+    // provisional date. Only the normal verified ledger commit retires it.
+    if (unresolved && (unresolved.date !== today() || !await ownsReceipt(before, unresolved))) return false;
+    const attempt = unresolved ? { ...unresolved, generation: start.import.generation } :
+      { id: newId(), sequence: ledger().sequence + 1, generation: start.import.generation,
+        previous: before.backed_up_on, date: today(), verifying: true, content: await contentId(before) };
     let receipt, failed = false;
     marking = true;
     attempts.set(db, attempt);
     try {
-      writePending(attempt);
-      if (eligible()) receipt = await db.markBackedUp(revision);
+      if (unresolved) {
+        receipt = before;
+        attempt.token = receiptToken(before);
+      } else {
+        writePending(attempt);
+        if (eligible()) receipt = await db.markBackedUp(revision);
+      }
     } catch (error) {
       if (error?.message?.startsWith('The collection changed in another tab.')) {
         retireReceipt(attempt);
@@ -510,14 +536,8 @@ async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = t
         attempt.token = receiptToken(receipt);
         writePending(attempt);
       }
-      // A save during verification inherits our provisional date, even for identical rows.
-      // If the snapshot already diverged before verification began, a later
-      // identical revision could instead be an independent legacy receipt.
       const initial = captureLocal(db);
-      if (!sameReceipt(initial.current, receipt)) {
-        // Another writer had already superseded this mark before verification.
-        attempt.closedToken = attempt.token;
-      }
+      attempt.interruptedHandoff = attempt.atWrite !== undefined && attempt.atWrite !== initial.fingerprint;
       attempt.verifying = initial.fingerprint === start.fingerprint;
       const committed = !failed && await photoLock(async () => {
         if (eligible() && await matchingRevision(db, latestPhotos, start) !== null &&
@@ -533,7 +553,7 @@ async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = t
       });
       if (committed) return true;
     } catch { /* A rejected ledger write leaves the write ahead intent in place. */ }
-    const confirmed = await rollbackReceipt(db, attempt);
+    const confirmed = !unresolved && await rollbackReceipt(db, attempt);
     reload?.();
     if (!confirmed) showUnconfirmed(db.load());
     else if (!db.load().backed_up_on && byId('backup-reminder')) byId('backup-reminder').hidden = false;
@@ -796,39 +816,14 @@ function undoFields(before, written, live) {
     };
     const original = numbered(before ?? []);
     const imported = numbered(written), current = numbered(live);
-    // Match exact occurrences first. Only a single unmatched triple on a
-    // date can be attributed to successive edits of the same record.
-    const occurrences = new Map();
-    for (const { id } of [...original, ...imported, ...current]) {
-      occurrences.set(id, (occurrences.get(id) ?? 0) + 1);
-    }
-    const dates = new Map();
-    for (const [index, list] of [original, imported, current].entries()) {
-      for (const entry of list) {
-        if (occurrences.get(entry.id) !== 1) continue;
-        const date = entry.row.date;
-        if (!dates.has(date)) dates.set(date, [[], [], []]);
-        dates.get(date)[index].push(entry);
-      }
-    }
-    for (const groups of dates.values()) {
-      if (!groups.every(group => group.length === 1)) continue;
-      const [[prior], [write], [now]] = groups;
-      write.id = now.id = prior.id;
-    }
+    // Use the written occurrence as the bridge. A removed original and
+    // an unrelated concurrent addition never match merely by date.
+    pairDatedRows(imported, current);
+    pairDatedRows(imported, original);
     const restored = undoRows(original, imported, current);
-    // A row shared with the import must keep its place among restored peers.
     const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
     const ordered = [];
-    const edits = new Map();
-    for (const { id, row } of current) {
-      if (occurrences.get(id) === 1 && remaining.has(id)) {
-        edits.set(row.date, edits.has(row.date) ? null : id);
-      }
-    }
-    for (const entry of original) {
-      // Keep a concurrent edit of an unchanged service in its original slot.
-      const id = remaining.has(entry.id) ? entry.id : edits.get(entry.row.date);
+    for (const { id } of original) {
       if (remaining.has(id)) ordered.push(remaining.get(id));
       remaining.delete(id);
     }
@@ -846,6 +841,47 @@ function undoFields(before, written, live) {
     return result;
   }
   return live;
+}
+
+// Exact matches (including their occurrence numbers) already share an ID.
+// Resolve only mutual, unique best matches among the remaining peers.
+function pairDatedRows(written, rows) {
+  const dates = new Map();
+  for (const [side, list] of [written, rows].entries()) {
+    const other = new Set((side ? written : rows).map(entry => entry.id));
+    for (const entry of list) {
+      if (other.has(entry.id)) continue;
+      const date = entry.row.date;
+      if (!dates.has(date)) dates.set(date, [new Set(), new Set()]);
+      dates.get(date)[side].add(entry);
+    }
+  }
+  const best = (entry, candidates) => {
+    let winner, high = 0;
+    const fields = Object.keys(entry.row).filter(key => key !== 'date');
+    for (const candidate of candidates) {
+      const score = fields.filter(key => entry.row[key] === candidate.row[key]).length;
+      if (score > high) { high = score; winner = candidate; }
+      else if (score === high) winner = undefined;
+    }
+    return winner;
+  };
+  for (const [writes, peers] of dates.values()) {
+    while (writes.size && peers.size) {
+      const pairs = [];
+      for (const write of writes) {
+        const peer = best(write, peers);
+        if (peer && best(peer, writes) === write) pairs.push([write, peer]);
+      }
+      if (!pairs.length && writes.size === 1 && peers.size === 1) pairs.push([[...writes][0], [...peers][0]]);
+      if (!pairs.length) break;
+      for (const [write, peer] of pairs) {
+        peer.id = write.id;
+        writes.delete(write);
+        peers.delete(peer);
+      }
+    }
+  }
 }
 
 function undoWatch(before, written, live) {
@@ -984,9 +1020,12 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
   await supportLock(() => {
     const saved = localStorage.getItem(BINDERS_KEY);
     if (saved !== null) {
-      const state = JSON.parse(saved);
+      // Optional pruning cannot establish orphans from unreadable data.
+      const state = jsonOr(saved, null);
+      if (!Array.isArray(state?.binders) || !state.binders.every(row => typeof row?.id === 'string') ||
+          !state.assign || typeof state.assign !== 'object' || Array.isArray(state.assign)) return;
       const restored = openCollection().load();
-      if (restored.error) throw Error(restored.error);
+      if (restored.error) return;
       const watches = new Set(restored.watches.map(row => row.id));
       const binders = new Set(state.binders.map(row => row.id));
       let corrected = false;
@@ -997,7 +1036,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         delete state.assign[watch];
         corrected = true;
       }
-      if (corrected) localStorage.setItem(BINDERS_KEY, JSON.stringify(state));
+      if (corrected) {
+        try { localStorage.setItem(BINDERS_KEY, JSON.stringify(state)); }
+        catch { /* Optional pruning must not strand photo recovery. */ }
+      }
     }
   });
   let photos = snapshot.photos ?? null;
