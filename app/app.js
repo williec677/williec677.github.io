@@ -1926,7 +1926,8 @@ function renderMatch(match, text) {
   shown = 0;
   const statusText = match.nickname?.statusText && (!filters?.active || !results.length)
     ? match.nickname.statusText
-    : results.length ? results.length + (results.length === 1 ? ' match' : ' matches')
+    : results.length ? results.length + (results.length === 1 ? ' match' : ' matches') +
+      (match.nickname?.relatedText ? '. ' + match.nickname.relatedText : '')
     : 'No matches. Try another search or add your watch manually.';
   message(byId('search-status'), statusText);
 }
