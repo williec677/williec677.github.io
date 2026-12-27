@@ -172,7 +172,7 @@ def responsive_checks(browser, build):
                 assert page.locator('link[rel=canonical]').get_attribute('href') == route
                 if page.locator('.nav-toggle').is_visible():
                     page.locator('.nav-toggle').click()
-                    expect(page.locator('.nav-mobile a', has_text='Collector Vault')).to_be_visible()
+                    expect(page.locator('.nav-mobile a', has_text="Collector's Vault")).to_be_visible()
                     assert_layout(page, width)
                     page.locator('.nav-toggle').click()
                 else:
@@ -291,7 +291,7 @@ def check_market(browser, build):
     resources.get_by_role('link', name='Find a Watch').click()
     expect(page).to_have_url(ORIGIN + '/watch-search/')
     page.go_back()
-    resources.get_by_role('link', name='Open Collector Vault').click()
+    resources.get_by_role('link', name="Open Collector's Vault").click()
     expect(page).to_have_url(VAULT)
     print('PASS market search, charts, attribution, failed images, and resource links', flush=True)
     context.close()
