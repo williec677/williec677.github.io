@@ -1014,6 +1014,7 @@ export function renderReport(host, report, heading = 'Migration verification rep
       const summaryText = 'Archived watches: ' + arch.archivedTotal + ' total (' +
         arch.archivedImported + ' imported, ' + arch.archivedPreserved + ' preserved, ' +
         conflicts.length + (conflicts.length === 1 ? ' conflict' : ' conflicts') + ').' +
+        ' Already-archived watches remain archived if they appear un-archived in an import.' +
         (conflicts.length ? ' Conflicts resolved: ' + conflicts.map(c => c.id + ' (' + c.resolution + ': ' + c.resolved.reason + (c.resolved.archived_on ? ' on ' + c.resolved.archived_on : '') + ')').join('; ') + '.' : '');
       host.append(make('p', summaryText, 'migration-archive-summary'));
     }

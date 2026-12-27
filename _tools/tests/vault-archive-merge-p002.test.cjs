@@ -240,6 +240,7 @@ test('Section 5 (4/8): conflicting archive classifications resolve deterministic
   const conflict = verified.archiveSummary.archiveConflicts[0];
   assert.equal(conflict.id, sharedWatch.id);
   assert.equal(conflict.resolution, 'incoming');
+  assert.match(read('app/backup.js'), /Already-archived watches remain archived if they appear un-archived in an import\./);
   assert.deepEqual(conflict.existing, { reason: 'sold', archived_on: '2026-03-01' });
   assert.deepEqual(conflict.incoming, { reason: 'traded', archived_on: '2026-10-15' });
 });
@@ -418,7 +419,7 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   const rawNicknames = json('watch-search/lookup/nicknames.json');
   const lookup = createFastLookup(rolexRecords, rawNicknames);
 
-  // 1. Coke: MUST match 16760 and 16710, MUST NOT include 1675, MUST note not every 16710 is a Coke
+  // 1. Coke: MUST match 16760 (original Coke) and ONLY red/black bezel 16710 configs; NEVER 1675, Pepsi, all-black or unspecified 16710
   const coke = lookup.query('Coke');
   assert.ok(coke.nickname, 'Coke resolves as nickname');
   assert.equal(coke.nickname.available, true);
@@ -426,9 +427,21 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   assert.deepEqual(coke.nickname.references, ['16760', '16710']);
   const cokeRefs = new Set(coke.watches.map(w => w.reference));
   assert.equal(cokeRefs.has('16760'), true, 'Coke matches 16760');
-  assert.equal(cokeRefs.has('16710'), true, 'Coke matches 16710');
+  assert.equal(cokeRefs.has('16710'), false, 'Coke does not falsely match generic 16710 without red/black bezel');
   assert.equal(cokeRefs.has('1675'), false, 'Coke does not match 1675');
   assert.match(coke.nickname.statusText, /not every 16710 is a Coke/i);
+
+  // Explicit bezel discrimination for 16710 & 16760
+  const syntheticGmt = [
+    { id: 'r-16760', maker: 'Rolex', collection: 'GMT-Master II', model: 'GMT-Master II', reference: '16760', dial: 'Black', bezel: 'Bezel rotatable, 24-hour', bracelet: 'Oyster', metal: 'Oystersteel' },
+    { id: 'r-16710-coke', maker: 'Rolex', collection: 'GMT-Master II', model: 'GMT-Master II', reference: '16710', dial: 'Black', bezel: 'Two-colour red and black aluminium insert', bracelet: 'Oyster', metal: 'Oystersteel' },
+    { id: 'r-16710-pepsi', maker: 'Rolex', collection: 'GMT-Master II', model: 'GMT-Master II', reference: '16710', dial: 'Black', bezel: 'Two-colour blue and red Pepsi aluminium insert', bracelet: 'Oyster', metal: 'Oystersteel' },
+    { id: 'r-16710-black', maker: 'Rolex', collection: 'GMT-Master II', model: 'GMT-Master II', reference: '16710', dial: 'Black', bezel: 'Black anodized aluminium 24-hour insert', bracelet: 'Oyster', metal: 'Oystersteel' },
+    { id: 'r-1675', maker: 'Rolex', collection: 'GMT-Master', model: 'GMT-Master', reference: '1675', dial: 'Black', bezel: 'Blue and red 24-hour insert', bracelet: 'Oyster', metal: 'Oystersteel' }
+  ];
+  const syntheticLookup = createFastLookup(syntheticGmt, rawNicknames);
+  const cokeFiltered = syntheticLookup.query('Coke');
+  assert.deepEqual(cokeFiltered.watches.map(w => w.id).sort(), ['r-16710-coke', 'r-16760']);
 
   // 2. All 19 additional nicknames resolve cleanly with dynamic availability
   const expectedAvailable = [
@@ -459,9 +472,11 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
     assert.match(res.nickname.statusText, /matching version/i, name + ' has dynamic available status');
   }
 
-  // Batgirl specifically filters to Jubilee bracelet
+  // Batgirl specifically filters to Jubilee bracelet (Oyster 126710BLNR must NOT match Batgirl)
   const batgirl = lookup.query('Batgirl');
-  assert.ok(batgirl.watches.every(w => /jubilee/i.test(w.bracelet || '')), 'Batgirl matches Jubilee only');
+  assert.equal(batgirl.watches.length, 1, 'Batgirl matches only the Jubilee 126710BLNR');
+  assert.ok(batgirl.watches.every(w => w.reference === '126710BLNR' && /jubilee/i.test(w.bracelet || '')), 'Batgirl matches Jubilee only');
+  assert.ok(batgirl.watches.every(w => !/oyster/i.test(w.bracelet || '')), 'Oyster 126710BLNR does not match Batgirl');
 
   const expectedUnavailable = ['Pepsi', 'Cookie Monster', 'Smurf', 'Paul Newman'];
   for (const name of expectedUnavailable) {
@@ -482,7 +497,7 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   await new Promise(r => setTimeout(r, 10));
   const splitCoke = await split.search('Coke');
   assert.ok(splitCoke.match, 'split search answers Coke directly from Rolex shard');
-  assert.deepEqual(splitCoke.match.watches.map(w => w.reference).sort(), ['16710', '16760']);
+  assert.deepEqual(splitCoke.match.watches.map(w => w.reference).sort(), ['16760']);
 });
 
 // =========================================================================

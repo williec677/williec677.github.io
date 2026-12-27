@@ -151,7 +151,9 @@ const APP_NICKNAME_OVERRIDES = new Map([
     maker: 'Rolex',
     family: 'GMT-Master II',
     references: ['16760', '16710'],
-    note: 'Applies to black/red bezel configurations of the Rolex GMT-Master II 16760 (original Coke) and 16710; not every 16710 is a Coke.'
+    alwaysMatchReferences: ['16760'],
+    requireRedBlackBezel: true,
+    note: 'Applies to the original GMT-Master II 16760 and black/red bezel configurations of the 16710; not every 16710 is a Coke (Pepsi and all-black bezels are excluded).'
   }]
 ]);
 
@@ -447,6 +449,11 @@ export function createFastLookup(records, aliases = []) {
           if (alias.dialPrefix && !record.dial?.startsWith(alias.dialPrefix)) continue;
           if (alias.dialIncludes && !String(record.dial ?? '').toLowerCase().includes(alias.dialIncludes.toLowerCase())) continue;
           if (alias.braceletIncludes && !String(record.bracelet ?? '').toLowerCase().includes(alias.braceletIncludes.toLowerCase())) continue;
+          if (alias.requireRedBlackBezel && !alias.alwaysMatchReferences?.includes(record.reference)) {
+            const bezelText = (String(record.bezel ?? '') + ' ' + String(record.model ?? '')).toLowerCase();
+            if (/\b(blue|pepsi)\b/.test(bezelText)) continue;
+            if (!(/\bcoke\b/.test(bezelText) || (/\bred\b/.test(bezelText) && /\bblack\b/.test(bezelText)))) continue;
+          }
           watches.push(record);
         }
       }
