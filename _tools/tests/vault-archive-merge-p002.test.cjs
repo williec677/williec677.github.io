@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { pathToFileURL } = require('node:url');
+const { pathToFileURL, fileURLToPath } = require('node:url');
 
 const root = path.join(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -475,8 +475,7 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
   // 3. Split search also routes Coke to Rolex shard and returns 16760 & 16710
   const base = pathToFileURL(path.join(root, 'app/split-search.mjs')).href;
   const localFetcher = async url => {
-    const rel = new URL(url).pathname.replace(/^\//, '');
-    const filePath = rel.startsWith('tmp/') ? '/' + rel : path.join(root, rel);
+    const filePath = url.startsWith('file://') ? fileURLToPath(url) : path.join(root, new URL(url).pathname.replace(/^\//, ''));
     return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(filePath, 'utf8')) };
   };
   const split = createSplitSearch({ base, fetcher: localFetcher, nicknamesPromise: Promise.resolve(rawNicknames) });
