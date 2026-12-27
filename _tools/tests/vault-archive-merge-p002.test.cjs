@@ -3,7 +3,7 @@
 // - Section 5: Archived Watch Restoration (all 8 required tests + individual record verification failure)
 // - P0.02: Encrypted Full Vault Backup button physically ABOVE all unencrypted export options
 // - Section 6 (App side): Rolex "Coke" nickname (16760 & 16710, no 1675) + all 19 additional nicknames
-// - Section 18: Interrupted import rollback with archives, SW v50 upgrade cache cleanup, multi-tab sync, permanent deletion
+// - Section 18: Interrupted import rollback with archives, SW v51 upgrade cache cleanup, multi-tab sync, permanent deletion
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -240,7 +240,7 @@ test('Section 5 (4/8): conflicting archive classifications resolve deterministic
   const conflict = verified.archiveSummary.archiveConflicts[0];
   assert.equal(conflict.id, sharedWatch.id);
   assert.equal(conflict.resolution, 'incoming');
-  assert.match(read('app/backup.js'), /Already-archived watches remain archived if they appear un-archived in an import\./);
+  assert.match(read('app/backup.js'), /When both decisions have timestamps, the newer decision wins\./);
   assert.deepEqual(conflict.existing, { reason: 'sold', archived_on: '2026-03-01' });
   assert.deepEqual(conflict.incoming, { reason: 'traded', archived_on: '2026-10-15' });
 });
@@ -504,7 +504,7 @@ test('Section 6: Rolex "Coke" matches 16760 & 16710 (never 1675), with dynamic a
 });
 
 // =========================================================================
-// SECTION 18: INTERRUPTED IMPORT ROLLBACK, SW v50 UPGRADE, MULTI-TAB, ERASE
+// SECTION 18: INTERRUPTED IMPORT ROLLBACK, SW v51 UPGRADE, MULTI-TAB, ERASE
 // =========================================================================
 
 test('Section 18: interrupted import rollback restores pre-import watches, photos and existing archive records intact', async () => {
@@ -528,16 +528,18 @@ test('Section 18: interrupted import rollback restores pre-import watches, photo
   assert.equal(ctx.db.load().watches.length, 1);
 });
 
-test('Section 18: SW v50 activate deletes v48 and v49 shell and photo caches while keeping v50 caches', async () => {
+test('Section 18: SW v51 activate deletes v49 and v50 shell and photo caches while keeping v51 caches', async () => {
   const swSource = read('app/sw.js');
-  assert.match(swSource, /const VERSION = 50;/);
+  assert.match(swSource, /const VERSION = 51;/);
   const cacheNames = new Set([
     'mrtictoctalk-vault-app-shell-48',
+    'mrtictoctalk-vault-app-shell-50',
     'mrtictoctalk-vault-app-photos-48',
+    'mrtictoctalk-vault-app-photos-50',
     'mrtictoctalk-vault-app-shell-49',
     'mrtictoctalk-vault-app-photos-49',
-    'mrtictoctalk-vault-app-shell-50',
-    'mrtictoctalk-vault-app-photos-50',
+    'mrtictoctalk-vault-app-shell-51',
+    'mrtictoctalk-vault-app-photos-51',
     'unrelated-cache-1'
   ]);
   const listeners = {};
@@ -562,11 +564,13 @@ test('Section 18: SW v50 activate deletes v48 and v49 shell and photo caches whi
   listeners.activate({ waitUntil: p => { waitPromise = p; } });
   await waitPromise;
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-48'), false, 'v48 shell deleted');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-50'), false, 'v50 shell deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-48'), false, 'v48 photos deleted');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-50'), false, 'v50 photos deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-49'), false, 'v49 shell deleted so cached v49 split-search.mjs is refreshed');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-49'), false, 'v49 photos deleted');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-50'), true, 'v50 shell preserved');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-50'), true, 'v50 photos preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-51'), true, 'v51 shell preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-51'), true, 'v51 photos preserved');
   assert.equal(cacheNames.has('unrelated-cache-1'), true, 'unrelated cache untouched');
 });
 
@@ -586,4 +590,59 @@ test('Section 18: multi-tab storage sync and permanent erase clear active watche
   assert.equal(res.ok, true);
   assert.equal(ctx.db.load().watches.length, 0);
   assert.deepEqual(getArchive(ctx), {});
+});
+
+test('Mixed precision keeps local decisions across repeated merges regardless of the calendar date', async () => {
+  const { mergePreferences } = await load('app/vault-organize.mjs');
+  const active = { status: 'active', at: '2026-12-02T12:00:00.000Z' };
+  const explicit = { archived: {}, archive_status_history: { watch: [active] } };
+  for (const archived_on of ['2026-12-01', '2026-12-02', '2026-12-03']) {
+    const legacy = { archived: { watch: { reason: 'sold', archived_on } } };
+    for (const [local, incoming, result] of [[explicit, legacy, 'active'], [legacy, explicit, 'archived']]) {
+      let current = local;
+      for (let pass = 0; pass < 3; pass++) {
+        const { prefs, archive } = mergePreferences(current, incoming);
+        assert.deepEqual(prefs.archived, local.archived);
+        assert.deepEqual(prefs.archive_status_history, explicit.archive_status_history);
+        assert.deepEqual(archive.classificationChanges, [{ id: 'watch', before: result,
+          incoming: result === 'active' ? 'archived' : 'active', result, decidedBy: 'current' }]);
+        assert.equal(archive.archiveConflicts.length, 1);
+        assert.equal(archive.archiveConflicts[0].mixedPrecision, true);
+        assert.equal(archive.archiveConflicts[0].resolution, 'existing');
+        if (pass) assert.deepEqual(prefs, current);
+        current = structuredClone(prefs);
+      }
+    }
+  }
+});
+
+test('Explicit decisions override stale calendar dates and exact timestamp ties stay local', async () => {
+  const { mergePreferences } = await load('app/vault-organize.mjs');
+  const at = '2026-12-02T12:00:00.000Z';
+  const entry = { reason: 'traded', archived_on: '2027-01-01' };
+  const local = { archived: { watch: entry }, archive_status_history: { watch: [{ status: 'active', at }] } };
+  const remote = { archived: { watch: entry }, archive_status_history: { watch: [{ status: 'archived', at, ...entry }] } };
+  assert.deepEqual(mergePreferences(local, remote).prefs.archived, {});
+  assert.deepEqual(mergePreferences(remote, local).prefs.archived, remote.archived);
+  remote.archive_status_history.watch[0].at = '2026-12-02T12:00:01.000Z';
+  assert.deepEqual(mergePreferences(local, remote).prefs.archived, remote.archived);
+});
+
+test('Two legacy dates still compare by day and a fresh explicit action supersedes a retained conflict', async () => {
+  const { mergePreferences, recordArchiveEvent } = await load('app/vault-organize.mjs');
+  const older = { archived: { watch: { reason: 'traded', archived_on: '2026-12-01' } } };
+  const newer = { archived: { watch: { reason: 'sold', archived_on: '2026-12-03' } } };
+  for (const [a, b] of [[older, newer], [newer, older]]) {
+    assert.deepEqual(mergePreferences(a, b).prefs.archived, newer.archived);
+  }
+  const activation = { status: 'active', at: '2026-12-02T12:00:00.000Z' };
+  const active = { archived: {}, archive_status_history: { watch: [activation] } };
+  const { prefs } = mergePreferences(older, active);
+  assert.equal(prefs.archive_legacy_kept.watch, activation.at);
+  prefs.archive_status_history = recordArchiveEvent(prefs.archive_status_history, 'watch', {
+    status: 'active', at: '2026-12-04T12:00:00.000Z'
+  });
+  const next = mergePreferences(prefs, newer);
+  assert.deepEqual(next.prefs.archived, {});
+  assert.equal(next.prefs.archive_legacy_kept, undefined);
 });

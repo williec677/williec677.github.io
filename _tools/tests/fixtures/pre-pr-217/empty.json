@@ -1,0 +1,42 @@
+{
+  "format": "mrtictoctalk-vault-bundle-v1",
+  "version": 1,
+  "exported_on": "2026-12-27T04:04:34.768Z",
+  "collection": {
+    "format": "mrtictoctalk.collection",
+    "version": 1,
+    "exported_on": "2026-12-26",
+    "watches": [],
+    "conflicts": [],
+    "held": [],
+    "backed_up_on": "2026-12-26",
+    "value_history": [],
+    "binders": {
+      "binders": [],
+      "assign": {}
+    }
+  },
+  "wishlist": [],
+  "prefs": {},
+  "recovery_copy": null,
+  "dismissed_ownership": null,
+  "counts": {
+    "watch_records": 0,
+    "owner_photos": 0,
+    "wishlist": 0,
+    "wrist_check_days": 0,
+    "wrist_check_entries": 0,
+    "serial_numbers": 0,
+    "binders": 0,
+    "binder_assignments": 0,
+    "valuations": 0,
+    "valuation_total_cents": 0,
+    "purchase_total_cents": 0,
+    "service_records": 0,
+    "value_history_points": 0,
+    "conflicts": 0,
+    "held_records": 0,
+    "preferences": 0,
+    "recovery_copy": 0
+  }
+}
