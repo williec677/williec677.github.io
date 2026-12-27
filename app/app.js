@@ -1,4 +1,4 @@
-import { supportLock, photoLock, ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
+import { supportLock, savePhoto, ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {
   readArchive, recordArchiveEvent, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
@@ -1274,7 +1274,7 @@ async function commitWatch(change, deleting = false) {
     if (quick && !deleting) {
       try {
         await supportLock(() => assignWatches([watch.id], valueForm.elements.binder.value));
-        if (prepared) await photoLock(async () => (await latestPhotos()).set(watch.id, prepared));
+        if (prepared) await savePhoto(async () => (await latestPhotos()).set(watch.id, prepared));
       } catch { notice = 'Watch updated. Check its binder and photo in watch details.'; }
     }
     closeDialog();
@@ -1325,7 +1325,7 @@ async function cleanDeletedWatch(id) {
       }
     });
   } catch { complete = false; }
-  try { await photoLock(async () => (await latestPhotos()).remove(id)); }
+  try { await savePhoto(async () => (await latestPhotos()).remove(id)); }
   catch { complete = false; }
   return complete;
 }
@@ -2100,7 +2100,7 @@ addForm.addEventListener('submit', async event => {
       if (fields.binder.value) await supportLock(() => assignWatches([watch.id], fields.binder.value));
       if (prepared) {
         const store = await latestPhotos();
-        await photoLock(() => store.set(watch.id, prepared));
+        await savePhoto(() => store.set(watch.id, prepared));
       }
     } catch {
       notice = 'Watch added. Check its binder and photo in watch details.';
@@ -2498,8 +2498,8 @@ async function updatePhoto(watch, file) {
     const store = await latestPhotos();
     const prepared = file && await preparePhoto(file);
     if (!db.load().watches.some(entry => entry.id === watch.id)) throw Error('This watch is no longer in your collection.');
-    if (prepared) await photoLock(() => store.set(watch.id, prepared));
-    else await photoLock(() => store.remove(watch.id));
+    if (prepared) await savePhoto(() => store.set(watch.id, prepared));
+    else await savePhoto(() => store.remove(watch.id));
     status(file ? 'Photo saved.' : 'Photo removed.');
   } catch (error) { status(error.message); }
   finally { photoBusy = false; render(); }

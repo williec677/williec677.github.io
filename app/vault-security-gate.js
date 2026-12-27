@@ -22,7 +22,8 @@ const restoreGuards = [];
 const changed = 'Vault protection changed in another tab. Reload and unlock before saving.';
 
 function recheckProtection() {
-  if (!hasSealedVault() || realModule?.status().enabled) return;
+  if (realModule?.status().enabled) return;
+  if (!hasSealedVault()) { pendingLocked = false; return; }
   pendingLocked = true;
   if (realModule) {
     if (localStorage.getItem(SEALED_KEY)) location.reload();
@@ -106,6 +107,10 @@ export function startVaultSecurity(options) {
 // names and IndexedDB gate databases in the shared store. Never wait for
 // an import while holding a data lock.
 export const supportLock = work => vaultLock('mrtictoctalk:app-support:v1', work);
+export const savePhoto = work => photoLock(async () => {
+  await work();
+  await realModule?.flush();
+});
 export const photoLock = work => vaultLock('mrtictoctalk-vault-photos', work);
 
 export function vaultLock(name, work) {
