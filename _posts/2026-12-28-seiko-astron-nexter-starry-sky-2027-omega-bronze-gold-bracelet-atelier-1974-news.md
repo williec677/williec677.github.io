@@ -13,6 +13,9 @@ related_urls:
   - /seiko-star-time-the-moment-hhm001j-shohei-ohtani-limited-edition-news/
   - /blancpain-fire-goat-chinese-calendar-2027-benrus-z-branch-wmt-no-war-isotope-dead-money-dritle-news/
   - /omega-aqua-terra-teak-new-bracelet-atowak-cosmofleet-ascent-news/
+image: "/assets/img/watches/seiko-astron-nexter-starry-sky-2027-hab013j-og.jpg"
+image_alt: "Official Seiko photo of the Seiko Astron Nexter Starry Sky 2027 GPS Solar chronograph HAB013J with a black titanium case and bracelet, rose gold colored accents, and a glittery dark brown dial"
+image_credit: "Seiko"
 ig_caption: "SEIKO STARTS 2027 UNDER THE STARS: the new Astron Nexter Starry Sky 2027 limited editions pair all black titanium cases and bracelets with glittery dark brown dials that fade to black at the edges, inspired by a newborn star growing into a shining sun. Four models: the GPS Solar HAB013J chronograph (1,500 pieces, about $2,380 USD), the GPS Solar HAA001J (1,200 pieces, about $1,830 USD), and two Japan only solar radio controlled models, the HAD004J (about $1,430 USD) and the slim 39.6 mm HAC004J (about $1,020 USD). On sale in Japan from January 9, 2027. Also today: Omega puts its Seamaster 300 and Speedmaster Chronoscope in Bronze Gold on matching Bronze Gold bracelets at $32,900 USD and $36,600 USD, and German watchmaker Erdal Yildiz of Tourby launches new brand Atelier 1974. Full specs and prices on mrtictoctalk.com. #seiko #seikoastron #starrysky #omega #bronzegold #watchnews #mrtictoctalk YouTube @MrTicTocTalk · Instagram @mrtictoctalk · TikTok @mr.tictoctalk · X @MrTicTocTalk · Facebook MrTicTocTalk"
 ---
 
