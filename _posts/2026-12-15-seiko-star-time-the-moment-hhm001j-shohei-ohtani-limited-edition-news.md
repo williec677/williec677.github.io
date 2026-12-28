@@ -73,6 +73,8 @@ The 38.4mm size is a smart move too. The original was a 41.8mm by 17.4mm monster
 
 The tough part is the Japan only rule. With Ohtani's fan base in the US, especially in Los Angeles, we fully expect these to show up on the resale market once deliveries start in spring 2027, and likely for well over the Japanese price. That is our prediction, not a fact, so watch real sold prices before you pay anybody a premium. If you want Seiko magic you can buy today without a plane ticket, the new [Seiko Presage Japanese Garden pieces](https://mrtictoctalk.com/seiko-presage-japanese-garden-hcb012j1-hcb013j1-seiko-5-sports-snxs-hdb014-hda001-turquoise-news/) are a great place to start, and our [vintage Seiko 6105 buyer's guide](https://mrtictoctalk.com/vintage-seiko-6105-buyers-guide/) covers one of the most loved Seiko divers ever made. For another one of one celebrity piece from this week, see the [Jacob & Co. Astronomia Doom built for Robert Downey Jr.](https://mrtictoctalk.com/jacob-co-astronomia-doom-robert-downey-jr-chrono24-premium-sold-prices-news/)
 
+If the night sky theme is what won you over, Seiko is starting 2027 with more of it. Read about the [Seiko Astron Nexter Starry Sky 2027 limited editions](https://mrtictoctalk.com/seiko-astron-nexter-starry-sky-2027-omega-bronze-gold-bracelet-atelier-1974-news/), four watches with glittering dials inspired by a newborn star.
+
 {% include ebay-shop.html lead="Want Seiko with a story behind it?" q="seiko+shohei+ohtani+watch" label="Seiko Shohei Ohtani watch" q2="seiko+presage" label2="Seiko Presage" %}
 
 ## The bottom line
