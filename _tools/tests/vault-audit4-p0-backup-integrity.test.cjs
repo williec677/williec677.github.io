@@ -3977,3 +3977,197 @@ round8('R15-10 stale observation from a previous protection key is ignored',asyn
   await vault.disableEncryption(PASS+' new');
   assert.equal(c.db.load().watches[0].notes,c.watch.notes);
 });
+
+for (const [finding,variant] of [[1,'revision'],[1,'same'],[4,'collection'],[4,'wishlist'],[5,'collection'],[5,'wishlist'],[5,'notes']]) {
+  round8('R16-'+finding+' publication evidence '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const wish = variant === 'wishlist', key = wish ? WISH : COLLECTION;
+    const first = wish ? wanted : c.watch;
+    const second = {...first,id:'second',model:'Second'};
+    const third = {...first,id:'third',model:'Third'};
+    const rows = data => wish ? data : data.watches;
+    const retained = wish ? [first] : plain;
+    const protectedRows = [first,second];
+    if (finding === 5) protectedRows.push(third);
+    write(wish ? protectedRows : {...plain,watches:protectedRows,revision:'protected'},key);
+    await vault.enableEncryption(PASS);
+    if (finding !== 4) { write(retained,key); await reload(); }
+    const mock = crashWrite15(t,c.storage,(name,text) => finding === 1 ? name === key :
+      name === disabling12 && JSON.parse(text).intent?.name === key);
+    await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+    mock.mock.restore();
+    const marker = JSON.parse(c.storage.m.get(disabling12));
+    assert.equal(marker.intent.name,key);
+    const copy = finding === 1 ? JSON.parse(c.storage.m.get(key)) : retained;
+    if (finding === 1) rows(copy).pop();
+    else if (finding === 4) rows(copy).splice(0,1,{...first,id:'added',model:'Added'});
+    else if (variant === 'notes') rows(copy)[0] = {...first,notes:'Later'};
+    else rows(copy).push(second);
+    if (!wish && variant !== 'same') copy.revision = 'later';
+    write(copy,key);
+    const check = () => {
+      const current = rows(JSON.parse(c.storage.getItem(key)));
+      assert.deepEqual(current.map(row=>row.model).sort(),finding === 1 ? ['Digital'] :
+        ['Digital','Second',finding === 4 ? 'Added' : 'Third'].sort());
+      if (variant === 'notes') assert.equal(current[0].notes,'Later');
+    };
+    await reload();
+    check();
+    await vault.disableEncryption(PASS);
+    check();
+  });
+}
+
+for (const variant of ['missing','fields','fields only','services','append','reverse']) {
+  round8('R16-'+(['append','reverse'].includes(variant) ? 6 : 2)+' rollback '+variant,async t => {
+    const c = await fixture(t), db = c.shared.openCollection(c.storage);
+    const original = c.shared.vaultEdit({services:[inspect12],notes:'Original'},c.watch);
+    await db.update(original,db.load().revision);
+    const missing = variant === 'missing', fields = variant.startsWith('fields');
+    const second = missing && await addWatch(c,{...item,model:'Second'},{services:[polish12]});
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches = [c.shared.vaultEdit({services:[variant === 'fields only' ? inspect12 : changed12],model:'Imported',
+      notes:fields || ['append','reverse'].includes(variant) ? 'Imported' : 'Original'},original)];
+    const key = c.backup.IMPORT_JOURNAL_KEY;
+    c.onRead = async () => {
+      const state = db.load();
+      if (state.watches[0].model !== 'Imported') return;
+      c.onRead = null;
+      await db.update({...state.watches[0],...(fields ? {brand:'Concurrent'} : {model:'Concurrent'})},state.revision);
+      c.storage.failOn = (name,text) => missing ?
+        name === COLLECTION && Boolean(JSON.parse(c.storage.getItem(key))?.rollbackRevision) :
+        name === key && JSON.parse(text).published === 1;
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',/recovery copy/i);
+    c.storage.failOn = null;
+    assert.equal(JSON.parse(c.storage.getItem(key)).published,0);
+    const state = db.load(), row = state.watches[0];
+    assert.deepEqual(row.vault.services,[missing ? changed12 : inspect12]);
+    const extras = [changed12,polish12];
+    if (variant === 'reverse') extras.reverse();
+    const edit = missing ? {notes:'Later'} : fields ? {model:'Imported',notes:'Later'} :
+      {services:variant === 'services' ? [checked12] : [inspect12,...extras],notes:variant === 'services' ? 'Original' : 'Imported'};
+    await db.update(c.shared.vaultEdit(edit,row),state.revision);
+    const expected = db.load().watches[0];
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    assert.deepEqual(db.load().watches,missing ? [c.shared.vaultEdit({services:[inspect12]},expected),second] : [expected]);
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+for (const [finding,variant] of [[3,'forward'],[3,'reverse'],[7,'both'],[7,'partial'],[8,'vault'],[8,'services']]) {
+  round8('R16-'+finding+' retained service '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const june = {...inspect12,date:'2025-06-01'};
+    const service = services => c.shared.vaultEdit({services},c.watch);
+    const stored = finding === 3 ? [polish12] : [inspect12,june];
+    const before = finding === 3 ? [inspect12,polish12] : variant === 'both' ? stored : [inspect12];
+    if (variant === 'reverse') before.reverse();
+    plain.watches = [service(before)];
+    plain.revision = 'retained';
+    await vault.enableEncryption(PASS);
+    await c.db.update(service(stored),c.db.load().revision);
+    write();
+    await reload();
+    const expected = finding === 3 ? [{...polish12,cost:100}] : finding === 7 ? [june,june] : stored;
+    if (variant === 'vault') delete plain.watches[0].vault;
+    else if (variant === 'services') delete plain.watches[0].vault.services;
+    else plain.watches = [service(variant === 'partial' ? [june] : expected)];
+    write();
+    await reload();
+    assert.deepEqual(c.db.load().watches[0].vault.services,expected);
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().watches[0].vault.services,expected);
+  });
+}
+
+for (const finding of [9,10]) {
+  round8('R16-'+finding+' duplicate service matching',async t => {
+    const c = await fixture(t);
+    const dates = year => ['01','02'].map(month=>({...inspect12,nextDate:year+'-'+month+'-01'}));
+    const original = finding === 9 ? [inspect12,inspect12] : dates('2026');
+    const written = [finding === 9 ? {...changed12,cost:800} : changed12,changed12];
+    const live = finding === 9 ? [sameDayService('Checked',800),sameDayService('Cleaned',900),
+      sameDayService('Inspection',300)] : dates('2027').map(row=>({...row,cost:900}));
+    await checkServiceRecovery(t,c,c.shared.openCollection(c.storage),original,written,live,
+      live.map(row=>row.cost === 300 ? row : {...row,cost:100}),true);
+  });
+}
+
+for (const store of ['indexeddb','local']) {
+  round8('R16-11 sibling rotation with deferred '+store,async t => {
+    const {a,b,c,idb} = await photoTabs(t);
+    const plain = JSON.parse(c.storage.getItem(COLLECTION));
+    plain.revision = 'older';
+    await a.lock();
+    c.storage.m.set(COLLECTION,JSON.stringify(plain));
+    if (store === 'local') idb.state.failWrites = 10;
+    c.storage.failOn = name=>name === a.SEALED_KEY;
+    await a.unlock(PASS);
+    assert.ok((store === 'local' ? c.storage.m : idb.records).has(deferred14));
+    c.storage.failOn = null;
+    idb.state.failWrites = 0;
+    await a.lock();
+    plain.watches[0].notes = 'Later';
+    c.storage.m.set(COLLECTION,JSON.stringify(plain));
+    await b.changePassphrase(PASS,PASS+' new');
+    await b.lock();
+    await a.unlock(PASS+' new');
+    assert.equal(c.db.load().watches[0].notes,'Later');
+    await a.disableEncryption(PASS+' new');
+    assert.equal(c.db.load().watches[0].notes,'Later');
+  });
+}
+
+round8('R16-12 no space for guard and no session on restart',async t => {
+  const {c,vault,idb,plain,write,reopen} = await retained13(t);
+  const session = session15(t);
+  await vault.enableEncryption(PASS);
+  await vault.lock();
+  plain.revision = 'retained';
+  write();
+  c.storage.failOn = () => true;
+  idb.state.failWrites = 10;
+  await vault.unlock(PASS);
+  assert.ok(session.m.has(deferred14));
+  plain.watches[0].notes = 'Later';
+  write();
+  await vault.lock();
+  session.clear();
+  idb.state.failWrites = 0;
+  c.storage.failOn = null;
+  reopen();
+  await vault.unlock(PASS);
+  await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+  assert.equal(JSON.parse(c.storage.m.get(COLLECTION)).watches[0].notes,'Later');
+});
+
+round8('R16-13 older durable observation cannot replace lost session',async t => {
+  const {c,vault,idb,plain,write,reopen} = await retained13(t);
+  const session = session15(t);
+  await addWatch(c,{...item,model:'Second'});
+  const both = {...JSON.parse(c.storage.getItem(COLLECTION)),revision:'both'};
+  await vault.enableEncryption(PASS);
+  await vault.lock();
+  write();
+  c.storage.failOn = key => key === vault.SEALED_KEY || key === deferred14;
+  await vault.unlock(PASS);
+  await vault.lock();
+  assert.ok(idb.records.has(deferred14));
+  idb.state.failWrites = 10;
+  write(both);
+  await vault.unlock(PASS);
+  await vault.lock();
+  assert.ok(session.m.has(deferred14));
+  session.clear();
+  c.storage.m.set(deferred14+':ready','1');
+  idb.state.failWrites = 0;
+  c.storage.failOn = null;
+  write(plain);
+  reopen();
+  await vault.unlock(PASS);
+  assert.deepEqual(c.db.load().watches,[c.watch]);
+  await vault.disableEncryption(PASS);
+  assert.deepEqual(c.db.load().watches,[c.watch]);
+});

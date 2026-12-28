@@ -883,6 +883,7 @@ function undoFields(before, written, live) {
 // Exact matches (including their occurrence numbers) already share an ID.
 // Prefer mutual unique matches before resolving a single renamed continuation.
 function pairDatedRows(written, rows, live = null) {
+  const sameService = (a, b) => a.date === b.date && a.description === b.description && a.cost === b.cost;
   const dates = new Map(), tied = [];
   for (const [side, list] of [written, rows].entries()) {
     const other = new Set((side ? written : rows).map(entry => entry.id));
@@ -927,12 +928,12 @@ function pairDatedRows(written, rows, live = null) {
         for (const write of writes) {
           if (!write.row.description) continue;
           const candidates = [...peers].filter(peer => peer.row.description === write.row.description);
-          if (candidates.length < 2 || !candidates.every(peer => same(peer.row, candidates[0].row))) continue;
+          if (candidates.length < 2 || !candidates.every(peer => sameService(peer.row, candidates[0].row))) continue;
           const peer = candidates.find(item => available.has(item));
           if (!peer) continue;
           // Distinct written costs (or other fields) establish separate
           // lineages even when the originals were identical.
-          peer.duplicate = [...writes].some(other => other !== write && same(other.row, write.row));
+          peer.duplicate = [...writes].some(other => other !== write && sameService(other.row, write.row));
           pairs.push([write, peer]);
           available.delete(peer);
         }
@@ -943,7 +944,7 @@ function pairDatedRows(written, rows, live = null) {
         const available = new Set(peers);
         for (const write of writes) {
           if (!live.has(write.id) || !write.row.description ||
-              ![...writes].some(other => other !== write && same(other.row, write.row))) continue;
+              ![...writes].some(other => other !== write && sameService(other.row, write.row))) continue;
           const peer = [...available].find(item => item.row.description === write.row.description &&
             item.row.cost === write.row.cost);
           if (peer) {
@@ -961,7 +962,8 @@ function pairDatedRows(written, rows, live = null) {
         const available = new Set(peers);
         for (const write of [...writes].sort(compare)) {
           if (!live.has(write.id) || !write.row.description || write.row.cost == null ||
-              [...peers].some(peer => peer.row.description === write.row.description)) continue;
+              [...peers].some(peer => peer.row.description === write.row.description &&
+                (peers.size <= writes.size || [...writes].some(other => other.row.cost === peer.row.cost)))) continue;
           const candidates = [...available].filter(peer => peer.row.cost === write.row.cost &&
             ![...writes].some(other => other.row.description === peer.row.description));
           const evidence = peer => Object.keys(write.row).filter(key => key !== 'date' && key !== 'cost' &&
@@ -1086,24 +1088,43 @@ function restoredServices(snapshot, current) {
   const rows = serviceSnapshot(current);
   if (snapshot.published == null) return same(rows, checkpoint.restored) || !same(rows, checkpoint.before);
   if (!rows || !checkpoint.inputRevision || jsonOr(current, null)?.revision === checkpoint.inputRevision) return false;
-  if (same(rows, checkpoint.restored)) return true;
-  const watches = jsonOr(current, null)?.watches ?? [];
-  // Fields restored alongside the services distinguish an edit back to
-  // the import price from a write that never left the imported state.
+  const input = new Map(checkpoint.before), live = new Map(rows);
+  // A field edit on a surviving watch cannot establish that a missing
+  // watch was restored. Count service occurrences, including duplicates.
+  let published = false, pending = false;
+  for (const [id, restored] of checkpoint.restored) {
+    if (!input.has(id)) {
+      if (!live.has(id)) return false;
+      published = true;
+      continue;
+    }
+    const before = input.get(id), services = live.get(id);
+    if (!services || same(before, restored)) continue;
+    const remaining = [...services];
+    const complete = restored.every(row => {
+      const index = remaining.findIndex(item => same(row, item));
+      if (index < 0) return false;
+      remaining.splice(index, 1);
+      return true;
+    });
+    const imported = same(services.slice(0, before.length), before);
+    // A restored occurrence added back alongside the import also counts,
+    // unless it was already part of the untouched input prefix.
+    const alreadyPresent = same(before.slice(0, restored.length), restored);
+    if (same(services, restored) || (complete && (!imported || !alreadyPresent))) published = true;
+    else if (imported) pending = true;
+    else if (!same(services, before)) published = true;
+  }
+  const watches = new Map(jsonOr(current, null).watches.map(row => [row.id, row]));
+  let edited = false;
   for (const [id, field, before, after] of checkpoint.fields ?? []) {
-    const watch = watches.find(row => row.id === id);
-    if (!watch) continue;
-    if (same(watch[field] ?? null, after)) return true;
-    if (same(watch[field] ?? null, before)) return false;
+    if (!watches.has(id)) continue;
+    const value = watches.get(id)[field] ?? null;
+    if (same(value, after)) published = true;
+    else if (same(value, before)) pending = true;
+    else edited = true;
   }
-  const restored = new Map(checkpoint.restored);
-  for (const [id, before] of checkpoint.before) {
-    if (same(before, restored.get(id))) continue;
-    const live = rows.find(([watch]) => watch === id)?.[1];
-    if (live?.length > before.length && same(live.slice(0, before.length), before)) return false;
-  }
-  // A new revision can intentionally recreate the exact imported cost.
-  return true;
+  return (edited && same(checkpoint.before, checkpoint.restored)) || published || (!pending && !same(rows, checkpoint.before));
 }
 
 async function restoreVaultSnapshot(snapshot, latestPhotos) {
@@ -1167,7 +1188,7 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         // Completion can fail after publication. Never subtract the import
         // from already restored services or subsequent edits to those rows.
         const before = serviceSnapshot(current), restored = serviceSnapshot(value);
-        if (!same(before, restored)) {
+        if (before && restored) {
           const input = jsonOr(current, {}) ?? {}, fields = [];
           const after = new Map((jsonOr(value, null)?.watches ?? []).map(row => [row.id, row]));
           for (const row of input.watches ?? []) {
