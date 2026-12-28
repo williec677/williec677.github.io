@@ -919,9 +919,7 @@ function memoryPayload() {
   sealedIds = rememberIds({ entries, revision, sealedIds });
   // Preserve the legacy missing-guard signal as well as the explicit
   // session-only state used before the first protected edit.
-  if (!sealedIds.observationGuard && raw.get(observationGuard) !== '0') {
-    try { raw.set(observationGuard, '1'); sealedIds.observationGuard = true; } catch { /* No space to reserve. */ }
-  }
+  if (reserveObservationGuard()) sealedIds.observationGuard = true;
   return JSON.stringify({ revision: revision + 1, entries, handledWishlist, quarantinedCollection, sealedIds, reconciled });
 }
 
@@ -999,6 +997,16 @@ async function observationsFor(payload, key, shadow) {
     }
   }
   return { found, present: observations.length > 0 };
+}
+
+// The optional reservation must never rearm a lost session.
+// Setup keeps its original storage footprint.
+function reserveObservationGuard() {
+  if (sealedIds.observationGuard) return false;
+  const current = raw.get(observationGuard);
+  if (current != null) return current === '1';
+  try { raw.set(observationGuard, '1'); return true; }
+  catch { return false; }
 }
 
 function missingObservation(history) {
@@ -1392,9 +1400,7 @@ export async function lock() {
     // Save first. If the encrypted save fails, keep the session and all unsaved changes in memory.
     await flush();
     // Reserve the guard before the first protected edit, outside setup.
-    if (!sealedIds.observationGuard && !raw.get(observationGuard)) {
-      try { raw.set(observationGuard, '1'); } catch { /* Storage may be full. */ }
-    }
+    reserveObservationGuard();
     const observation = sessionObservation();
     if (observation) await sealedLock(async () => {
       if (raw.get(SEALED_KEY) === loadedEnvelope && missingObservation(sealedIds) &&
