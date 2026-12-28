@@ -37,7 +37,6 @@ let installed = false;
 let storageRef = null;
 // plain | locked | unlocked
 let mode = 'plain';
-let freshSetup = false;
 let activeKey = null;
 let salt = null;
 let iterations = ITERATIONS;
@@ -953,6 +952,9 @@ function retainSnapshot(sealed, incoming, preferSealed, history, field) {
 // This reserved shadow has no photo suffix and is never a live photo or
 // rotation candidate. Authenticate its original base even as the store advances.
 const deferredId = ROTATION_PREFIX + 'reconciliation';
+// A successful setup scrub starts a new source. A tab that can only
+// save its comparison in session storage revokes this even at quota.
+const scrubbedKey = deferredId + ':scrubbed';
 const observationGuard = deferredId + ':ready';
 const observationWatermark = deferredId + ':latest';
 const observationSequence = values => Math.max(0, ...Object.values(values ?? {}).map(row => row?.sequence ?? 0));
@@ -970,7 +972,7 @@ function clearDeferredStorage(committed = 0) {
   } catch { /* Retry on startup. */ }
   try { raw.remove(deferredId); } catch { /* Retry on startup. */ }
   try { sessionStorage.removeItem(deferredId); } catch { /* Optional storage. */ }
-  try { if (!raw.get(SEALED_KEY)) raw.remove(observationGuard); } catch { /* Retry on plain startup. */ }
+  try { if (!raw.get(SEALED_KEY)) { raw.remove(observationGuard); raw.remove(scrubbedKey); } } catch { /* Retry on plain startup. */ }
 }
 
 async function saveObservation(record) {
@@ -1025,9 +1027,9 @@ async function observationsFor(payload, key, shadow, includeSession = true) {
 }
 
 // The optional reservation must never rearm a lost session.
-// Setup keeps its original storage footprint.
+// Keep an unresolved independent edit separate through a later lock.
 function reserveObservationGuard() {
-  if (sealedIds.observationGuard || raw.get(observationWatermark)) return false;
+  if (raw.get(scrubbedKey) === '2' || sealedIds.observationGuard || raw.get(observationWatermark)) return false;
   const current = raw.get(observationGuard);
   if (current != null) return current === '1';
   try {
@@ -1075,6 +1077,7 @@ async function deferObservation(key, { reconciled, handledWishlist, quarantinedC
   }
   try { raw.set(observationGuard, '0'); }
   catch { raw.remove(observationGuard); }
+  raw.remove(scrubbedKey);
   try { sessionStorage.setItem(deferredId, JSON.stringify(record)); } catch { /* Keep unlock available. */ }
   // Retry transient transaction failures before returning to a tab that
   // may close without an explicit lock.
@@ -1085,6 +1088,7 @@ async function deferObservation(key, { reconciled, handledWishlist, quarantinedC
 
 async function adoptPlaintext(payload, opened, setup, preferSealed = false, retryMetadata = false) {
   const originalRevision = payload.revision;
+  const originalPayload = { ...payload };
   const replacing = Boolean(payload.sealedIds?.observedThrough || observationSequence(payload.reconciled));
   const baselines = { ...payload.reconciled };
   const history = rememberIds(payload);
@@ -1102,7 +1106,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
     }
   };
   reclaim();
-  let changed = retryMetadata, merged = false;
+  let changed = retryMetadata, merged = false, additive = true;
   for (const key of Object.keys(baselines)) {
     if (!observed.some(([name]) => name === key)) { delete baselines[key]; changed = true; }
   }
@@ -1134,7 +1138,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
         try {
           const { next, conflict, conflictRows } = await reconcileCopy(name, prior, text, baseline, history, false);
           if (conflict) Object.assign(baselines[name], { conflict, conflictRows });
-          if (next !== prior) { values.set(name, next); merged = true; }
+          if (next !== prior) { values.set(name, next); merged = true; additive = false; }
           baselines[name].sealed = next;
         } catch { baselines[name] = baseline; } // Keep the last readable comparison.
         continue;
@@ -1145,6 +1149,12 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
       try {
         const incoming = JSON.parse(text);
         const original = prior == null ? null : JSON.parse(prior);
+        if (!setup) {
+          const rows = value => name === COLLECTION ? value?.watches : value;
+          const copies = new Map(rows(incoming).map(row => [row.id, row]));
+          if (!rows(original)?.length || !rows(original).every(row =>
+              canonical(row) === canonical(copies.get(row.id)))) additive = false;
+        }
         const union = (a, b, id) => [...new Map((preferSealed ? [...b, ...a] : [...a, ...b]).map(row => [id(row), row])).values()];
         if (name === COLLECTION) {
           const { openCollection, newId } = await import('../watch-search/collection-store.js');
@@ -1209,7 +1219,14 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
       reclaim();
       try { saveEnvelope(envelope); }
       catch (retry) {
-        if (merged || !quotaError(retry)) throw retry;
+        if (!quotaError(retry) || (merged && !additive)) throw retry;
+        if (merged) {
+          // A failed union has no committed comparison. Keep the original
+          // entries and history, so disable or a later unlock can retry.
+          for (const field of Object.keys(payload)) delete payload[field];
+          Object.assign(payload, originalPayload);
+          return false;
+        }
         // A deferred observation has not advanced the committed sequence.
         payload.sealedIds = priorHistory;
         await deferObservation(opened.key, payload, replacing);
@@ -1241,6 +1258,7 @@ async function finishSetup(payload, opened, setup, decrypted) {
       decrypted.splice(0, decrypted.length, ...current);
       raw.remove(STAGING_KEY);
       raw.remove(SETUP_KEY);
+      try { raw.set(scrubbedKey, '1'); } catch { /* Treat unknown origins conservatively. */ }
       return;
     }
   }
@@ -1357,7 +1375,7 @@ function canonical(value) {
 
 // Before the first reservation a lost session has no durable signal.
 // A missing shared row is just as ambiguous as a changed one.
-function checkUnreservedCopies(entries, history, baselines, observed, initial = false) {
+function checkUnreservedCopies(entries, history, baselines, observed, unlocking = false) {
   if (!history || history.observationGuard || raw.get(observationGuard) || raw.get(observationWatermark)) return;
   for (const [name, text] of observed) {
     if ((name !== COLLECTION && name !== WISHLIST) || baselines?.[name] || !entries.has(name)) continue;
@@ -1368,12 +1386,19 @@ function checkUnreservedCopies(entries, history, baselines, observed, initial = 
       incoming = rows(JSON.parse(text));
     } catch { continue; }
     if (!Array.isArray(prior) || !Array.isArray(incoming)) continue;
-    // Only the tab that just scrubbed the destination knows that a
-    // disjoint source started empty. After reload it may hide a deletion.
     const known = new Set(history[name === COLLECTION ? 'collection' : 'wishlist']);
-    if (initial && incoming.length && incoming.every(row => row?.id && !known.has(row.id))) continue;
+    const scrubbed = Boolean(raw.get(scrubbedKey));
+    if (scrubbed && incoming.length && incoming.every(row => row?.id && !known.has(row.id))) continue;
     const copies = new Map(incoming.map(row => [row?.id, row]));
-    if (prior.some(row => !copies.has(row?.id) || canonical(row) !== canonical(copies.get(row?.id)))) throw unsafeCopy();
+    if (prior.some(row => !copies.has(row?.id) || canonical(row) !== canonical(copies.get(row?.id)))) {
+      // Open the protected data without adopting an independent edit.
+      // A lost comparison still requires explicit recovery.
+      if (unlocking && scrubbed && prior.every(row => copies.has(row?.id))) {
+        raw.set(scrubbedKey, '2');
+        return true;
+      }
+      throw unsafeCopy();
+    }
   }
 }
 
@@ -1435,15 +1460,14 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   let deferred = false;
   const shadow = stored.find(row => row.id === deferredId);
   const { found: retryMetadata, present } = setup ? {} : await observationsFor(payload, opened.key, shadow);
-  if (!setup && !disabling && !retryMetadata) {
-    checkUnreservedCopies(new Map(payload.entries), payload.sealedIds, payload.reconciled, plaintextEntries());
-  }
+  const separate = !setup && !disabling && !retryMetadata &&
+    checkUnreservedCopies(new Map(payload.entries), payload.sealedIds, payload.reconciled, plaintextEntries(), true);
   if (disabling) payload.reconciled = await discardDisableCopies(disabling, new Map(payload.entries), payload.reconciled, opened.key);
   const lost = !setup && !retryMetadata && missingObservation(payload.sealedIds) &&
     plaintextEntries().some(([key, text]) =>
       (key === COLLECTION || key === WISHLIST) && new Map(payload.entries).get(key) !== text);
   if (setup) await finishSetup(payload, opened, setup, decrypted);
-  else if (!pendingRotation && !lost && (plaintextEntries().length || payload.reconciled)) {
+  else if (!separate && !pendingRotation && !lost && (plaintextEntries().length || payload.reconciled)) {
     deferred = await adoptPlaintext(payload, opened, false, Boolean(disabling), retryMetadata) === false;
   }
   if (!lost && !deferred && !pendingRotation) {
@@ -1467,7 +1491,6 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   salt = opened.salt;
   iterations = opened.iterations;
   revision = payload.revision ?? 0;
-  freshSetup = Boolean(setup);
   mode = 'unlocked';
   unsaved = false;
   lastWriteError = null;
@@ -1481,7 +1504,7 @@ const saveFailedMessage = error =>
   ' Your Vault is still open with your changes. Free up storage or fix the problem, then lock again.';
 
 async function persistSessionObservation(observation) {
-  if (raw.get(SEALED_KEY) !== loadedEnvelope || !missingObservation(sealedIds)) return;
+  if (raw.get(SEALED_KEY) !== loadedEnvelope) return;
   let saved;
   try { saved = JSON.parse(await openText(activeKey, observation.box, deferredId + observation.base)); }
   catch { return; }
@@ -1602,7 +1625,15 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
         let plain = source;
         if (intent?.name === name && !(written & (name === COLLECTION ? 1 : 2))) {
           // Older markers may still have an in-payload receipt.
-          let published = intent.published === 1;
+          let published = intent.published === 1 || intent.verified === 1;
+          if (!published && intent.verified === 0) {
+            // A separate writer may have merged a partial backup into
+            // the vacant store. Shared IDs cannot prove publication.
+            if (input == null) delete result[name];
+            else result[name] = { plain: input, sealed: source, pending: true, unpublished: true,
+              sequence: baselines?.[name]?.sequence };
+            continue;
+          }
           if (!published && intent.vacant === 1) {
             // A writer starting from an empty destination can create a
             // disjoint set of new rows. Those are additions, not deletions.
@@ -1657,7 +1688,8 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
   // Match continuations first. Only an agreed, still unchanged protected
   // occurrence can be removed by an explicit edit of the retained list.
   function services(old, previous, copy, row) {
-    const identity = item => JSON.stringify([item.date, item.description?.trim(), item.cost, item.nextDate ?? '']);
+    const label = item => item.description?.trim();
+    const identity = item => JSON.stringify([item.date, label(item), item.cost, item.nextDate ?? '']);
     // Reserve unchanged occurrences first. An edit can become identical
     // to another protected service without consuming that service.
     const remaining = new Set(copy.keys()), protectedRows = new Set(row.keys());
@@ -1678,8 +1710,8 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     // cost alone to claim a renamed service. Dates can also be edited.
     const unmatched = pairs.filter(pair => pair.incoming === undefined && pair.target !== undefined);
     for (const matches of [
-      (a, b) => a.description === b.description && a.date === b.date,
-      (a, b) => a.description === b.description && a.cost === b.cost,
+      (a, b) => label(a) === label(b) && a.date === b.date,
+      (a, b) => label(a) === label(b) && a.cost === b.cost,
       (a, b) => a.date === b.date && a.cost === b.cost
     ]) {
       for (const pair of unmatched) {
@@ -1739,7 +1771,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
         const disputed = legacyConflict || blocked.has(token) ||
           (source && blocked.has(JSON.stringify([field, heldIdentity(row)])));
         if (!copy) {
-          if (!disputed && equal(plainBase, sealedBase) && equal(sealedBase, row)) continue;
+          if (!baseline?.unpublished && !disputed && equal(plainBase, sealedBase) && equal(sealedBase, row)) continue;
         } else if (sealedBase && !disputed) {
           // Keep a recovery copy when both sides edited the same row.
           if (!equal(sealedBase, row) && !equal(copy, row)) blocked.add(token);
@@ -1838,7 +1870,7 @@ async function disableUnderLock() {
   const { found } = await observationsFor(payload, activeKey, (await readRawPhotos()).find(row => row.id === deferredId));
   const baselines = previous ? await discardDisableCopies(previous, memory, payload.reconciled) : payload.reconciled;
   const observed = plaintextEntries();
-  if (!previous && !found) checkUnreservedCopies(memory, sealedIds, baselines, observed, freshSetup);
+  if (!previous && !found) checkUnreservedCopies(memory, sealedIds, baselines, observed);
   if (!found && missingObservation(sealedIds) &&
       observed.some(([name, text]) => (name === COLLECTION || name === WISHLIST) &&
         memory.get(name) !== text)) throw unsafeCopy();
@@ -1849,7 +1881,7 @@ async function disableUnderLock() {
   // The live envelope may advance independently after an interrupted write.
   const stores = entries.filter(([key]) => key === COLLECTION || key === WISHLIST);
   const intents = new Map(await Promise.all(stores.map(async ([name]) =>
-    [name, { name, vacant: 0, published: 0, before: baseline.has(name) ? await rotationPhotoDigest(nonce, baseline.get(name)) : null }])));
+    [name, { name, vacant: 0, verified: 0, published: 0, before: baseline.has(name) ? await rotationPhotoDigest(nonce, baseline.get(name)) : null }])));
   for (const name of intents.keys()) {
     if (baseline.has(name)) stores.push(['before:' + name, baseline.get(name)]);
   }
@@ -1915,6 +1947,10 @@ async function disableUnderLock() {
           if (baseline.has(key) && baseline.get(key) !== value) overwritten = true;
           if (!baseline.has(key) && memory.get(key) === value) created.push([key, value]);
           if (marker.intent?.name === key) {
+            // Save the verified readback while the destination is locked.
+            // Older readers still use the publication acknowledgement.
+            marker.intent.verified = 1;
+            mark();
             marker.intent.published = 1;
             mark();
           }
