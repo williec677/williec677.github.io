@@ -4392,3 +4392,280 @@ for (const variant of ['stale lock','after cleanup']) {
     assert.deepEqual(c.db.load().watches,[c.watch]);
   });
 }
+
+for (const variant of ['delete','notes','wishlist','before','partial']) {
+  round8('R18-1 interrupted before publication receipt '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const wish = variant === 'wishlist', key = wish ? WISH : COLLECTION;
+    if (wish) c.storage.setItem(WISH,JSON.stringify([wanted,{...wanted,id:'second',model:'Second'}]));
+    else await addWatch(c,{...item,model:'Second'});
+    await vault.enableEncryption(PASS);
+    write(wish ? [wanted] : plain,key);
+    await reload();
+    const before = ['before','partial'].includes(variant);
+    const raw = c.storage.m, set = raw.set.bind(raw);
+    const crash = t.mock.method(raw,'set',(name,value) => {
+      const intent = name === disabling12 && JSON.parse(value).intent;
+      if (intent?.name === key && intent.published === 1) throw Error('Receipt interrupted');
+      const result = set(name,value);
+      if (before && intent?.name === key) throw Error('Intent interrupted');
+      return result;
+    });
+    await assert.rejects(vault.disableEncryption(PASS),/interrupted/);
+    crash.mock.restore();
+    assert.equal(JSON.parse(raw.get(disabling12)).intent.published,0);
+    if (wish) {
+      assert.equal(JSON.parse(raw.get(key)).length,2);
+      write([wanted],key);
+    } else {
+      const db = c.shared.openCollection({getItem:name=>raw.get(name) ?? null,setItem:(name,text)=>set(name,text)});
+      const state = db.load();
+      assert.equal(state.watches.length,before ? 1 : 2);
+      if (variant === 'delete') await db.remove(state.watches[1].id,state.revision);
+      if (variant === 'notes' || variant === 'partial') {
+        await db.update({...state.watches.at(-1),notes:'Later'},state.revision);
+      }
+    }
+    const check = () => {
+      if (wish) return assert.deepEqual(JSON.parse(c.storage.getItem(key)),[wanted]);
+      const rows = c.db.load().watches;
+      assert.deepEqual(rows.map(row=>row.model),variant === 'delete' ? ['Digital'] : ['Digital','Second']);
+      if (variant === 'notes' || variant === 'partial') assert.equal(rows[before ? 0 : 1].notes,'Later');
+    };
+    await reload();
+    check();
+    await vault.disableEncryption(PASS);
+    check();
+  });
+}
+
+for (const [finding,variant] of [[2,'field'],[2,'services'],[2,'missing'],[2,'landed'],[3,'model'],[3,'delete'],[3,'re-add'],
+  [3,'rejected'],[4,'one'],[4,'both'],[4,'failed']]) {
+  round8('R18-'+finding+' rollback evidence '+variant,async t => {
+    const c = await fixture(t), db = c.shared.openCollection(c.storage);
+    const empty = finding === 4 || ['model','re-add'].includes(variant);
+    const original = c.shared.vaultEdit({notes:'Original',services:empty ? [] : [inspect12]},c.watch);
+    await db.update(original,db.load().revision);
+    const second = (finding === 2 || variant === 'delete') &&
+      await addWatch(c,{...item,model:'Second'},{services:[polish12]});
+    const prior = c.storage.getItem(COLLECTION);
+    const source = (await c.backup.buildBundle(c)).collection;
+    const imported = variant === 'model' ? sameDayService('Polish',100) : changed12;
+    source.watches = [c.shared.vaultEdit({services:[imported],notes:empty ? 'Original' : 'Imported'},original)];
+    if (finding === 2 && variant !== 'missing') source.watches.push(c.shared.vaultEdit({services:[{...polish12,cost:777}]},second));
+    const key = c.backup.IMPORT_JOURNAL_KEY;
+    const failed = ['field','services','missing','failed','rejected'].includes(variant);
+    const remove = c.storage.removeItem.bind(c.storage);
+    let interruptCleanup = false;
+    t.mock.method(c.storage,'removeItem',name=>{
+      if (name === key && interruptCleanup) throw Error('Cleanup interrupted');
+      return remove(name);
+    });
+    c.onRead = async () => {
+      const state = db.load(), row = state.watches[0];
+      if (row.vault.services[0]?.cost !== imported.cost) return;
+      c.onRead = null;
+      if (finding !== 4) {
+        const edit = variant === 'model' ? {services:[imported,imported]} : {brand:'Concurrent'};
+        await db.update(c.shared.vaultEdit(edit,row),state.revision);
+      }
+      if (finding === 4 && !failed) interruptCleanup = true;
+      else c.storage.failOn = (name,text) => failed ? name === COLLECTION :
+        name === key && JSON.parse(text).rollbackReceipt === 1;
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',/recovery copy/i);
+    c.storage.failOn = null;
+    interruptCleanup = false;
+    const journal = JSON.parse(c.storage.getItem(key));
+    assert.ok(journal);
+    if (finding !== 4) assert.equal(journal.rollbackReceipt,0);
+    if (finding === 2 && failed) {
+      delete journal.rollbackReceipt;
+      delete journal.rollbackRejected;
+      c.storage.setItem(key,JSON.stringify(journal));
+    }
+    if (finding === 4 && !failed) assert.equal(c.storage.getItem(COLLECTION),prior);
+    const state = db.load(), row = state.watches[0];
+    if (variant === 'delete') await db.remove(second.id,state.revision);
+    const later = {
+      field:{notes:'Original'},missing:{notes:'Original'},services:{services:[inspect12]},landed:{notes:'Imported',model:'Later'},
+      model:{model:'Later'},'re-add':{services:[changed12]},one:{services:[changed12]},both:{services:[changed12,polish12]}
+    }[variant];
+    if (later) await db.update(c.shared.vaultEdit(later,row),state.revision);
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    const rows = db.load().watches;
+    if (later?.model) assert.equal(rows[0].model,'Later');
+    assert.equal(rows[0].notes,variant === 'landed' ? 'Imported' : 'Original');
+    assert.deepEqual(rows[0].vault.services,later?.services ?? (variant === 'model' ? [imported] : original.vault.services));
+    assert.deepEqual(rows.slice(1),finding === 2 ? [second] : []);
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+for (const [finding,variant] of [[5,'missing'],[5,'null'],[5,'changed'],[6,'zero'],[6,'null']]) {
+  round8('R18-'+finding+' normalized retained copy '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const row = c.shared.vaultEdit({services:[inspect12]},c.watch);
+    if (finding === 5) {
+      if (variant === 'null') row.vault.services[0].nextDate = null;
+      else delete row.vault.services[0].nextDate;
+    } else row.vault.legacyExpenses = variant === 'zero' ? 0 : null;
+    plain.watches = [row];
+    plain.revision = 'older';
+    await vault.enableEncryption(PASS);
+    const protectedRow = c.shared.vaultEdit({services:variant === 'changed' ? [inspect12] : []},c.watch);
+    protectedRow.vault.legacyExpenses = 4567;
+    await c.db.update(protectedRow,c.db.load().revision);
+    write();
+    await reload();
+    const edited = c.shared.vaultEdit({notes:'Later'},row);
+    if (finding === 6) delete edited.vault.legacyExpenses;
+    if (variant === 'changed') edited.vault.services[0].nextDate = '2028-01-01';
+    plain.watches = [edited];
+    write();
+    await reload();
+    const check = () => {
+      const current = c.db.load().watches[0];
+      assert.equal(current.notes,'Later');
+      assert.equal(current.vault.legacyExpenses,4567);
+      assert.deepEqual(current.vault.services,variant === 'changed' ? edited.vault.services : []);
+    };
+    check();
+    await vault.disableEncryption(PASS);
+    check();
+  });
+}
+
+for (const [finding,variant] of [[7,'strap'],[7,'rename'],[8,'distinct'],[8,'equal'],[8,'reverse']]) {
+  round8('R18-'+finding+' service lineage '+variant,async t => {
+    const c = await fixture(t);
+    const before = [inspect12,{...inspect12,cost:finding === 7 || variant === 'equal' ? 100 : 200}];
+    const written = before.map((row,index)=>({...row,cost:finding === 7 && !index ? 800 : 900,
+      nextDate:finding === 7 ? '' : '2028-0'+(index+1)+'-01'}));
+    const live = variant === 'strap' ? [sameDayService('Inspection',300),written[1],sameDayService('Strap',800)] :
+      variant === 'rename' ? [sameDayService('Checked',800),written[1],sameDayService('Inspection',300)] :
+      written.map((row,index)=>({...row,description:index ? 'Cleaned' : 'Checked'}));
+    const expected = live.map((row,index)=>({...row,cost:variant === 'strap' ? [300,100,800][index] :
+      before[index]?.cost ?? 300}));
+    if (variant === 'equal') for (const [i,row] of before.entries()) row.nextDate = written[i].nextDate;
+    if (variant === 'reverse') live.reverse();
+    await checkServiceRecovery(t,c,c.shared.openCollection(c.storage),before,written,live,expected,true);
+  });
+}
+
+for (const variant of ['reordered','identical','delete','direct']) {
+  round8('R18-'+(['delete','direct'].includes(variant) ? 10 : 9)+' unreserved '+variant,async t => {
+    const {c,vault,plain,write,reopen,idb} = await retained13(t);
+    const session = session15(t);
+    plain.watches = [c.shared.vaultEdit({services:[inspect12]},c.watch)];
+    write();
+    await vault.enableEncryption(PASS);
+    if (variant === 'reordered') {
+      const row = plain.watches[0];
+      row.vault.services[0] = Object.fromEntries(Object.entries(row.vault.services[0]).reverse());
+      row.vault = Object.fromEntries(Object.entries(row.vault).reverse());
+    }
+    if (variant === 'direct') {
+      plain.watches = [];
+      write();
+      await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+      return;
+    }
+    reopen();
+    if (variant === 'delete') {
+      plain.revision = 'retained';
+      c.storage.failOn = () => true;
+      idb.state.failWrites = 10;
+    }
+    write();
+    await vault.unlock(PASS);
+    if (variant === 'delete') {
+      assert.ok(session.m.has(deferred14));
+      session.clear();
+      plain.watches = [];
+      write();
+      c.storage.failOn = null;
+      idb.state.failWrites = 0;
+      reopen();
+      await assert.rejects(vault.unlock(PASS),/recovery/);
+      assert.deepEqual(JSON.parse(c.storage.m.get(COLLECTION)).watches,[]);
+      return;
+    }
+    reopen();
+    await vault.unlock(PASS);
+    assert.deepEqual(c.db.load().watches[0].vault.services,[inspect12]);
+  });
+}
+
+for (const variant of ['delete','notes']) {
+  round8('R18-11 stale session after cleanup '+variant,async t => {
+    const {c,vault,idb,plain,write,reopen} = await retained13(t);
+    const session = session15(t);
+    await addWatch(c,{...item,model:'Second'});
+    const both = {...JSON.parse(c.storage.getItem(COLLECTION)),revision:'both'};
+    await vault.enableEncryption(PASS);
+    await vault.lock();
+    const quota = name => name === vault.SEALED_KEY || name === deferred14;
+    c.storage.failOn = quota;
+    idb.state.failWrites = 10;
+    write();
+    await vault.unlock(PASS);
+    const stale = session.m.get(deferred14);
+    assert.ok(stale);
+    await vault.lock();
+    c.storage.failOn = null;
+    idb.state.failWrites = 0;
+    await vault.unlock(PASS);
+    assert.ok(!session.m.has(deferred14));
+    await vault.lock();
+    idb.state.failWrites = 10;
+    c.storage.failOn = key => quota(key) || (key === deferred14+':latest' && !c.storage.m.has(key));
+    write(both);
+    await vault.unlock(PASS);
+    assert.ok(session.m.has(deferred14));
+    session.m.set(deferred14,stale);
+    c.storage.failOn = null;
+    idb.state.failWrites = 0;
+    await vault.lock();
+    session.clear();
+    if (variant === 'delete') write(plain);
+    else {
+      both.watches[1].notes = 'Later';
+      write(both);
+    }
+    reopen();
+    await vault.unlock(PASS);
+    const check = () => {
+      const rows = c.db.load().watches;
+      if (variant === 'delete') assert.deepEqual(rows,[c.watch]);
+      else assert.equal(rows[1].notes,'Later');
+    };
+    check();
+    await vault.disableEncryption(PASS);
+    check();
+  });
+}
+
+round8('R18-1 empty destination after a hard stop restores the encrypted input',async t => {
+  const {c,vault,plain,write,reload} = await retained13(t);
+  await addWatch(c,{...item,model:'Second'});
+  await vault.enableEncryption(PASS);
+  write();
+  await reload();
+  const raw = c.storage.m;
+  let stopped;
+  const mock = crashWrite15(t,c.storage,(name,value)=>{
+    if (name !== disabling12 || !JSON.parse(value).intent?.vacant) return false;
+    stopped = new Map(raw);
+    return true;
+  });
+  await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+  mock.mock.restore();
+  assert.ok(stopped && !stopped.has(COLLECTION));
+  c.storage.m = stopped;
+  await reload();
+  assert.equal(c.storage.m.get(COLLECTION),JSON.stringify(plain));
+  await vault.disableEncryption(PASS);
+  assert.deepEqual(c.db.load().watches.map(row=>row.model),['Digital','Second']);
+});
