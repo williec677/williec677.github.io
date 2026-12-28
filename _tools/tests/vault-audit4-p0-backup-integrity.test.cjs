@@ -3349,9 +3349,18 @@ for (const variant of ['delete','notes','unchanged']) {
     plain.watches = [{...c.watch,id:'late',model:'Late'}];
     write();
     await reload();
-    c.storage.failOn = key => key === laterKey;
+    const prior = c.storage.m.get(COLLECTION);
+    let interrupted;
+    c.storage.failOn = key => {
+      if (key !== laterKey) return false;
+      interrupted = new Map(c.storage.m);
+      return true;
+    };
     await assert.rejects(vault.disableEncryption(PASS),/Quota/);
     c.storage.failOn = null;
+    assert.equal(c.storage.m.get(COLLECTION),prior);
+    // Replay a process exit at the failed write, before quota compensation.
+    c.storage.m = interrupted;
     const output = JSON.parse(c.storage.m.get(COLLECTION));
     assert.deepEqual(output.watches.map(row=>row.model),['Digital','Second','Late']);
     assert.ok(JSON.parse(c.storage.m.get(disabling12))?.written);
