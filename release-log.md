@@ -2245,3 +2245,14 @@ Window checked: ~2026-12-27 6:20 PM ET through ~2026-12-28 8:25 AM ET. Published
 | 2026-12-28 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
 
 Window checked: ~2026-12-28 8:22 AM ET through ~2026-12-28 12:40 PM ET. Published: https://mrtictoctalk.com/traska-venturer-gmt-meteorite-three-dials-news/ (12:25 PM ET post time, merged 12:38 PM ET, PR #231).
+
+
+## Check run 2026-12-28 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-28 | CHECK RUN: ~6:20 PM ET (Monday evening). Window ~2026-12-28 12:40 PM ET through ~2026-12-28 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Haute Time, Gear Patrol, Notebookcheck RSS; WatchPro and WatchTime (403), Escapement (DNS error); WatchRanker and Montre24 news pages; web searches incl. r/Watches; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-28 | Hodinkee Year In Review #6 Patek Philippe split seconds wristwatch (1:00 PM ET) & Dispatch: a day in Tokyo with Casio and the G-Shock inventor (3:00 PM ET); WatchAdvice Arnold & Son Perpetual Moon 41.5 Red Gold Year of the Goat (3:00 PM ET, already covered Dec 22); Montre24 Dec 28 writeups of Spinnaker x Peanuts Fleuss 40 SP-5187 (logged Dec 1) and Praesidus Montar Ana-Digi (covered Nov 6); Luxsure French recap of the Rolex Hong Kong data breach (covered Dec 24); X trending collection showcases and an authorized dealer buying experience debate. | RSS, web search, X | Skipped: year end recap, feature, already covered or logged, social chatter with no new confirmed news |
+| 2026-12-28 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-28 12:40 PM ET through ~2026-12-28 6:20 PM ET. Published: none.
