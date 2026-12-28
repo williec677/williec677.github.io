@@ -831,8 +831,14 @@ function undoFields(before, written, live) {
       reserved.add(prior.id);
       return false;
     });
-    pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, new Set(original.map(entry => entry.id)));
+    const tied = pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, new Set(original.map(entry => entry.id)));
     const restored = undoRows(original, imported, current);
+    // Pairing is independent of input order. Keep the user's relative
+    // order within a group of renamed continuations.
+    for (const group of tied) {
+      const order = current.filter(entry => group.has(entry.id)).map(entry => entry.id);
+      for (const entry of original) if (group.has(entry.id)) entry.id = order.shift();
+    }
     const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
     const ordered = [];
     for (const { id } of original) {
@@ -858,7 +864,7 @@ function undoFields(before, written, live) {
 // Exact matches (including their occurrence numbers) already share an ID.
 // Prefer mutual unique matches before resolving a single renamed continuation.
 function pairDatedRows(written, rows, live = null) {
-  const dates = new Map();
+  const dates = new Map(), tied = [];
   for (const [side, list] of [written, rows].entries()) {
     const other = new Set((side ? written : rows).map(entry => entry.id));
     for (const entry of list) {
@@ -895,22 +901,27 @@ function pairDatedRows(written, rows, live = null) {
         const peer = best(write, peers);
         if (peer && best(peer, writes) === write) pairs.push([write, peer]);
       }
-      // One renamed original can share its imported cost with additions.
-      // Prefer populated evidence above, then a stable order independent of cost.
-      if (!pairs.length && live && writes.size === 1 && peers.size > 1) {
-        const [write] = writes;
-        if (live.has(write.id) && write.row.description && write.row.cost != null) {
-          const candidates = [...peers].filter(peer => peer.row.cost === write.row.cost);
+      // Match renamed continuations only for writes linked to originals.
+      // Rank both sides independently of cost and input order, consuming
+      // each occurrence once. Leave surplus peers as concurrent additions.
+      if (!pairs.length && live) {
+        const rank = ({ row }) => stable({ ...row, cost: null });
+        const compare = (a, b) => rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0;
+        const available = new Set(peers);
+        for (const write of [...writes].sort(compare)) {
+          if (!live.has(write.id) || !write.row.description || write.row.cost == null ||
+              [...peers].some(peer => peer.row.description === write.row.description)) continue;
+          const candidates = [...available].filter(peer => peer.row.cost === write.row.cost &&
+            ![...writes].some(other => other.row.description === peer.row.description));
           const evidence = peer => Object.keys(write.row).filter(key => key !== 'date' && key !== 'cost' &&
             write.row[key] != null && write.row[key] !== '' && write.row[key] === peer.row[key]).length;
-          const most = candidates.reduce((n, peer) => Math.max(n, evidence(peer)), 0);
-          const tied = candidates.filter(peer => evidence(peer) === most);
-          const rank = ({ row }) => stable({ ...row, cost: null });
-          if (tied.length > 1 && ![...peers].some(peer => peer.row.description === write.row.description)) {
-            tied.sort((a, b) => rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0);
-            pairs.push([write, tied[0]]);
+          candidates.sort((a, b) => evidence(b) - evidence(a) || compare(a, b));
+          if (candidates.length) {
+            pairs.push([write, candidates[0]]);
+            available.delete(candidates[0]);
           }
         }
+        if (pairs.length > 1) tied.push(new Set(pairs.map(([write]) => write.id)));
       }
       // A date identifies a value-history point, but is insufficient to
       // link an unrelated replacement service to a removed original.
@@ -926,6 +937,7 @@ function pairDatedRows(written, rows, live = null) {
       }
     }
   }
+  return tied;
 }
 
 function undoWatch(before, written, live) {
@@ -1011,6 +1023,10 @@ function undoSharedRecords(key, original, written, current) {
   }
 }
 
+function serviceSnapshot(text) {
+  return jsonOr(text, null)?.watches?.map(row => [row.id, row.vault?.services ?? []]);
+}
+
 async function restoreVaultSnapshot(snapshot, latestPhotos) {
   await refreshEncrypted();
   // Main v2 and inline v1 snapshots predate write tracking. Restore their
@@ -1044,7 +1060,9 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       // the fresh collection revision before publishing it, then mark it
       // complete so subsequent user edits are never undone on restart.
       if (key === COLLECTION_KEY && snapshot.rollbackRevision &&
-          (snapshot.rollbackComplete || jsonOr(current, null)?.revision === snapshot.rollbackRevision)) {
+          (snapshot.rollbackComplete || jsonOr(current, null)?.revision === snapshot.rollbackRevision ||
+           (snapshot.rollbackServices && (same(serviceSnapshot(current), snapshot.rollbackServices.restored) ||
+             !same(serviceSnapshot(current), snapshot.rollbackServices.before))))) {
         kept = true;
         return;
       }
@@ -1065,6 +1083,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       const checkpoint = key === COLLECTION_KEY && value !== original && jsonOr(value, null)?.revision;
       if (checkpoint) {
         snapshot.rollbackRevision = checkpoint;
+        // Completion can fail after publication. Never subtract the import
+        // from already restored services or subsequent edits to those rows.
+        const before = serviceSnapshot(current), restored = serviceSnapshot(value);
+        if (!same(before, restored)) snapshot.rollbackServices = { before, restored };
         persistJournal(snapshot);
       }
       if (value == null) localStorage.removeItem(key);

@@ -3086,3 +3086,337 @@ round8('R12-2 interrupted merged output retains a subsequent edit',async t => {
   await vault.disableEncryption(PASS);
   assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[late]);
 });
+
+// Round 13. Keep an older writer outside the installed storage wrapper.
+async function retained13(t) {
+  const ctx = await setupPhotos(t);
+  const {c,vault,reopen} = ctx;
+  const plain = JSON.parse(c.storage.getItem(COLLECTION));
+  const write = (rows=plain, key=COLLECTION) => c.storage.m.set(key,JSON.stringify(rows));
+  async function reload() {
+    await vault.flush();
+    await vault.lock();
+    reopen();
+    await vault.unlock(PASS);
+  }
+  return {...ctx,plain,write,reload};
+}
+
+for (const variant of ['unlock','direct','addition','conflict','later service','nested','wishlist','held']) {
+  round8('R13-1 field merge '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const held = {key:'old',index:1,record:{id:'held',model:'Old',notes:''}};
+    if (variant === 'held') {
+      plain.held = [held];
+      write();
+    }
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    if (variant === 'wishlist' || variant === 'held') {
+      const wish = variant === 'wishlist';
+      if (wish) {
+        c.storage.setItem(WISH,JSON.stringify([{...wanted,model:'Protected'}]));
+        write([wanted],WISH);
+      } else {
+        c.storage.setItem(COLLECTION,JSON.stringify({...plain,held:[{...held,record:{...held.record,model:'Protected'}}]}));
+        write();
+      }
+      await reload();
+      if (wish) write([{...wanted,target:150}],WISH);
+      else { held.record.notes = 'New'; write(); }
+      await reload();
+      await vault.disableEncryption(PASS);
+      if (wish) assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[{...wanted,model:'Protected',target:150}]);
+      else assert.deepEqual(c.db.load().held,[{...held,record:{...held.record,model:'Protected'}}]);
+      return;
+    }
+    const service = () => c.db.update(c.shared.vaultEdit({services:[inspect12]},c.db.load().watches[0]),c.db.load().revision);
+    if (variant !== 'later service') await service();
+    else plain.revision = 'older';
+    if (variant === 'addition') plain.watches.push({...c.watch,id:'late',model:'Late'});
+    write();
+    await reload();
+    if (variant === 'later service') await service();
+    if (variant === 'conflict') await c.db.update({...c.db.load().watches[0],notes:'Protected'},c.db.load().revision);
+    if (variant === 'nested') plain.watches[0] = c.shared.vaultEdit({warrantyDate:'2027-01-01'},plain.watches[0]);
+    else plain.watches[0].notes = 'New notes';
+    write();
+    if (variant !== 'direct') await reload();
+    if (['conflict','later service'].includes(variant)) {
+      await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+      assert.equal(c.storage.m.get(COLLECTION),JSON.stringify(plain));
+      if (variant === 'conflict') assert.equal(c.db.load().watches[0].notes,'Protected');
+    } else {
+      await vault.disableEncryption(PASS);
+      assert.ok(!c.storage.m.has(vault.SEALED_KEY));
+      if (variant === 'nested') assert.equal(c.db.load().watches[0].vault.warrantyDate,'2027-01-01');
+      else assert.equal(c.db.load().watches[0].notes,'New notes');
+    }
+    assert.deepEqual(c.db.load().watches[0].vault.services,[inspect12]);
+    if (variant === 'addition') assert.deepEqual(c.db.load().watches.map(row=>row.model),['Digital','Late']);
+  });
+}
+
+for (const variant of ['delete','whole','direct','wishlist','held','agreed']) {
+  round8('R13-2 deletion after conflict '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const wish = variant === 'wishlist', held = variant === 'held';
+    const key = wish ? WISH : COLLECTION;
+    const late = {...c.watch,id:'late',model:'Late'};
+    const row = {key:'old',index:0,record:{id:'held',model:'Held'}};
+    if (held) { plain.held = [row]; write(); }
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    if (wish) write([{...wanted,id:'late'}],WISH);
+    else {
+      if (held) plain.revision = 'old';
+      else plain.watches = [late];
+      write();
+    }
+    await reload();
+    if (variant !== 'agreed') {
+      if (wish) {
+        c.storage.setItem(WISH,JSON.stringify([wanted,{...wanted,id:'late',model:'Protected'}]));
+        write([{...wanted,id:'late',model:'Other'}],WISH);
+      } else if (held) {
+        c.storage.setItem(COLLECTION,JSON.stringify({...plain,held:[{...row,record:{id:'held',model:'Protected'}}]}));
+        row.record.model = 'Other';
+        write();
+      } else {
+        await c.db.update(c.shared.vaultEdit({services:[inspect12]},late),c.db.load().revision);
+        late.notes = 'Other';
+        write();
+      }
+      await reload();
+      await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+    }
+    if (variant === 'whole') c.storage.m.delete(key);
+    else if (wish) write([],WISH);
+    else { plain[held ? 'held' : 'watches'] = []; write(); }
+    if (variant !== 'direct') await reload();
+    if (['whole','agreed'].includes(variant)) await vault.disableEncryption(PASS);
+    else await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+    if (wish) assert.equal(JSON.parse(c.storage.getItem(WISH))[1].model,'Protected');
+    else if (held) assert.equal(c.db.load().held[0].record.model,'Protected');
+    else if (variant === 'agreed') assert.deepEqual(c.db.load().watches.map(row=>row.id),[c.id]);
+    else assert.deepEqual(c.db.load().watches[1].vault.services,[inspect12]);
+  });
+}
+
+for (const variant of ['wishlist','collection','direct','unchanged','alternate']) {
+  round8('R13-3 fingerprint replay '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const late = {...wanted,id:'late-wish'};
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    const collection = variant === 'collection';
+    plain.watches = [{...c.watch,id:'late',model:'Late'}];
+    const save = more => collection ? write({...plain,watches:more ? [...plain.watches,{...c.watch,id:'more',model:'More'}] : plain.watches})
+      : write(more ? [wanted,late] : [wanted],WISH);
+    if (!collection) c.storage.setItem(WISH,JSON.stringify([wanted,late]));
+    save(false);
+    await reload();
+    for (let n=0;n<(variant === 'alternate' ? 2 : 1);n++) {
+      save(variant !== 'unchanged');
+      await reload();
+      save(false);
+      if (variant !== 'direct') await reload();
+    }
+    await vault.disableEncryption(PASS);
+    if (collection) assert.deepEqual(c.db.load().watches.map(row=>row.model),['Digital','Late']);
+    else assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),variant === 'unchanged' ? [wanted,late] : [wanted]);
+  });
+}
+
+for (const variant of ['addition','missing tag','unchanged','legacy','wishlist']) {
+  round8('R13-4 interrupted output '+variant,async t => {
+    const {c,vault,idb,reopen} = await setupPhotos(t);
+    await addWatch(c,{...item,model:'Second'});
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    idb.state.failWrites = 1;
+    await assert.rejects(vault.disableEncryption(PASS));
+    const raw = c.storage.m;
+    assert.ok(!raw.get(disabling12).includes('Second'));
+    const copy = JSON.parse(raw.get(COLLECTION));
+    copy.watches.shift();
+    raw.set(COLLECTION,JSON.stringify(copy));
+    if (variant === 'wishlist') raw.set(WISH,'[]');
+    if (variant === 'legacy') {
+      const {nonce,copies} = JSON.parse(raw.get(disabling12));
+      raw.set(disabling12,JSON.stringify({nonce,copies}));
+    }
+    if (!['unchanged','legacy'].includes(variant)) await addWatch(c,{...item,model:'Other'});
+    await vault.flush();
+    await vault.lock();
+    if (variant === 'missing tag') {
+      const crypto = await load('app/crypto.mjs');
+      const box = await crypto.unlockAtRest(raw.get(vault.SEALED_KEY),PASS);
+      const payload = JSON.parse(box.text);
+      delete payload.reconciled;
+      raw.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(payload),box.iterations));
+    }
+    reopen();
+    await vault.unlock(PASS);
+    if (variant === 'legacy') assert.equal(raw.get(COLLECTION),JSON.stringify(copy));
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().watches.map(row=>row.model),variant === 'legacy' ? ['Digital','Second'] :
+      variant === 'unchanged' ? ['Second'] : ['Second','Other']);
+    if (variant === 'wishlist') assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[]);
+  });
+}
+
+for (const variant of ['model','two','notes','unchanged','complete','restart','service']) {
+  round8('R13-5 rollback checkpoint '+variant,async t => {
+    const c = await fixture(t);
+    const other = c.shared.openCollection(c.storage);
+    const before = variant === 'two' ? [inspect12] : [];
+    const written = [...before,inspect12];
+    await other.update(c.shared.vaultEdit({services:before},c.watch),other.load().revision);
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches = [c.shared.vaultEdit({services:written},c.watch)];
+    const remove = c.storage.removeItem.bind(c.storage);
+    let interrupted = false;
+    if (variant === 'complete') t.mock.method(c.storage,'removeItem',key => {
+      if (!interrupted && key === c.backup.IMPORT_JOURNAL_KEY && c.storage.getItem(key)) {
+        interrupted = true;
+        throw Error('Interrupted');
+      }
+      remove(key);
+    });
+    else c.storage.failOn = (key,text) => {
+      if (key !== c.backup.IMPORT_JOURNAL_KEY || !JSON.parse(text).rollbackComplete) return false;
+      interrupted = true;
+      return true;
+    };
+    c.onRead = async () => {
+      const state = other.load();
+      if (state.watches[0].vault.services.length !== written.length) return;
+      c.onRead = null;
+      await other.update(c.shared.vaultEdit({services:[...written,inspect12]},state.watches[0]),state.revision);
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',/recovery copy/i);
+    c.storage.failOn = null;
+    assert.ok(interrupted);
+    const state = other.load();
+    assert.deepEqual(state.watches[0].vault.services,written);
+    const services = ['service','complete'].includes(variant) ? [checked12] : written;
+    const change = variant === 'notes' ? {notes:'Later'} : variant === 'unchanged' ? {} :
+      services !== written ? {services} : {model:'Later'};
+    if (variant !== 'unchanged') await other.update(c.shared.vaultEdit(change,state.watches[0]),state.revision);
+    const expected = other.load().watches[0];
+    if (variant === 'restart') {
+      const storage = globalThis.localStorage = new MemoryStorage();
+      storage.m = new Map(c.storage.m);
+    }
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    const final = c.shared.openCollection(globalThis.localStorage).load().watches[0];
+    assert.deepEqual(final.vault.services,services);
+    assert.deepEqual(final,expected);
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+for (const variant of ['restart','reverse','ordinary','three','addition']) {
+  round8('R13-6 multiple renamed services '+variant,async t => {
+    const c = await fixture(t);
+    const before = [inspect12,sameDayService('Polish',100)];
+    const renamed = [checked12,sameDayService('Cleaned',900)];
+    if (variant === 'three') {
+      before.push(sameDayService('Repair',100));
+      renamed.push(sameDayService('Fixed',900));
+    }
+    const expected = renamed.map(row=>({...row,cost:100}));
+    if (variant === 'reverse') { renamed.reverse(); expected.reverse(); }
+    if (variant === 'addition') {
+      const extra = sameDayService('Strap',900);
+      expected.push(extra);
+      renamed.unshift(extra);
+    }
+    await checkServiceRecovery(t,c,c.shared.openCollection(c.storage),before,before.map(row=>({...row,cost:900})),
+      renamed,expected,variant !== 'ordinary');
+  });
+}
+
+for (const variant of ['delete','notes','unchanged']) {
+  round8('R13-7 partial overwrite '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    await addWatch(c,{...item,model:'Second'});
+    const laterKey = 'mrtictoctalk:vault-extras:v1';
+    c.storage.setItem(laterKey,'{}');
+    await vault.enableEncryption(PASS);
+    plain.watches = [{...c.watch,id:'late',model:'Late'}];
+    write();
+    await reload();
+    c.storage.failOn = key => key === laterKey;
+    await assert.rejects(vault.disableEncryption(PASS),/Quota/);
+    c.storage.failOn = null;
+    const output = JSON.parse(c.storage.m.get(COLLECTION));
+    assert.deepEqual(output.watches.map(row=>row.model),['Digital','Second','Late']);
+    assert.ok(JSON.parse(c.storage.m.get(disabling12))?.written);
+    if (variant === 'delete') output.watches.shift();
+    if (variant === 'notes') output.watches[0].notes = 'Later';
+    write(output);
+    await reload();
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().watches,output.watches);
+  });
+}
+
+for (const variant of ['before lock','space restored','after reload','unchanged']) {
+  round8('R13-8 deferred observation '+variant,async t => {
+    const {c,vault,plain,write,reload,reopen} = await retained13(t);
+    await vault.enableEncryption(PASS);
+    await c.db.update({...c.watch,model:'Sealed edit'},c.db.load().revision);
+    await vault.flush();
+    await vault.lock();
+    write();
+    const envelope = c.storage.m.get(vault.SEALED_KEY);
+    c.storage.failOn = key => key === vault.SEALED_KEY;
+    await vault.unlock(PASS);
+    assert.equal(c.storage.m.get(vault.SEALED_KEY),envelope);
+    assert.equal(vault.status().mode,'unlocked');
+    c.storage.failOn = null;
+    if (variant === 'space restored') await reload();
+    if (variant === 'after reload') { await vault.lock(); reopen(); await vault.unlock(PASS); }
+    if (variant !== 'unchanged') {
+      plain.watches[0].notes = 'New notes';
+      write();
+    }
+    if (variant !== 'space restored') await reload();
+    await vault.disableEncryption(PASS);
+    const row = c.db.load().watches[0];
+    assert.equal(row.model,'Sealed edit');
+    assert.equal(row.notes,variant === 'unchanged' ? '' : 'New notes');
+  });
+}
+
+for (const variant of ['duplicate','third','fallback','deleted','legacy']) {
+  round8('R13-9 held source slots '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const held = index => ({key:'source',index,record:{id:'dup',model:'Held '+index}});
+    plain.held = variant === 'third' ? [held(0),held(1)] : [held(0)];
+    if (variant === 'fallback') delete plain.held[0].record.id;
+    write();
+    await vault.enableEncryption(PASS);
+    if (variant === 'deleted') c.storage.setItem(COLLECTION,JSON.stringify({...plain,held:[]}));
+    else if (variant === 'fallback') plain.held[0].record.model = 'Stale';
+    else plain.held.push(held(plain.held.length));
+    if (variant === 'legacy') {
+      await vault.lock();
+      const crypto = await load('app/crypto.mjs');
+      const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
+      const payload = JSON.parse(box.text);
+      delete payload.sealedIds.heldSources;
+      c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(payload),box.iterations));
+      write();
+      await vault.unlock(PASS);
+    } else { write(); await reload(); }
+    const expected = variant === 'deleted' ? [] : variant === 'fallback' ?
+      [{key:'source',index:0,record:{model:'Held 0'}}] : plain.held;
+    assert.deepEqual(c.db.load().held,expected);
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().held,expected);
+  });
+}

@@ -852,6 +852,22 @@ const WISHLIST = 'mrtictoctalk:app-wishlist:v1';
 // completely disjoint from a snapshot taken before the deletion.
 const heldIdentity = row => typeof row?.record?.id === 'string' ? row.record.id :
   row?.key != null && row.index != null ? JSON.stringify([row.key, row.index]) : null;
+// Damaged IDs can refer to several source slots. Keep bare IDs for
+// ordinary rows and remember the slots after one duplicate is resolved.
+const heldSource = row => typeof row?.record?.id === 'string' && row.key != null && row.index != null
+  ? JSON.stringify([row.record.id, row.key, row.index]) : null;
+function heldMatcher(history, ...groups) {
+  const sources = new Map();
+  const add = source => {
+    if (!source) return;
+    const [id] = JSON.parse(source);
+    if (!sources.has(id)) sources.set(id, new Set());
+    sources.get(id).add(source);
+  };
+  for (const source of history?.heldSources ?? []) add(source);
+  for (const rows of groups) for (const row of rows ?? []) add(heldSource(row));
+  return row => sources.get(row?.record?.id)?.size > 1 ? heldSource(row) ?? heldIdentity(row) : heldIdentity(row);
+}
 // Several independent conflicts can share a watch ID. Track the pair.
 const conflictIdentity = pair => JSON.stringify(pair);
 
@@ -871,8 +887,15 @@ function rememberIds({ entries, revision, sealedIds: prior }, initial = false) {
     const ids = new Set(prior?.[field]);
     if (!initial && (!prior?.[field] || prior[field + 'Incomplete'])) result[field + 'Incomplete'] = true;
     try {
-      for (const row of JSON.parse(values.get(COLLECTION) ?? '{}')[field] ?? []) {
-        const id = identity(row);
+      const rows = JSON.parse(values.get(COLLECTION) ?? '{}')[field] ?? [];
+      const identify = field === 'held' ? heldMatcher(prior, rows) : identity;
+      if (field === 'held') {
+        const sources = new Set(prior?.heldSources);
+        for (const row of rows) if (heldSource(row)) sources.add(heldSource(row));
+        if (sources.size) result.heldSources = [...sources];
+      }
+      for (const row of rows) {
+        const id = identify(row);
         if (id != null) ids.add(id);
       }
     } catch { /* Preserve unreadable entries. */ }
@@ -908,7 +931,23 @@ function retainSnapshot(sealed, incoming, preferSealed, history, field) {
   return complete;
 }
 
-async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
+// This reserved shadow has no photo suffix and is never a live photo or
+// rotation candidate. Bind deferred metadata to exactly one durable envelope.
+const deferredId = ROTATION_PREFIX + 'reconciliation';
+async function deferObservation(key, { reconciled, handledWishlist, quarantinedCollection }) {
+  const base = await rotationPhotoDigest(deferredId, loadedEnvelope);
+  const box = await sealText(key, JSON.stringify({ reconciled, handledWishlist, quarantinedCollection }), deferredId + base);
+  const record = { id: deferredId, base, box };
+  try {
+    if (globalThis.indexedDB) return await applyPhotoChanges([record], []);
+  } catch { /* Fall back to the smaller metadata-only local record. */ }
+  try { raw.set(deferredId, JSON.stringify(record)); }
+  catch {
+    try { sessionStorage.setItem(deferredId, JSON.stringify(record)); } catch { /* Keep unlock available. */ }
+  }
+}
+
+async function adoptPlaintext(payload, opened, setup, preferSealed = false, retryMetadata = false) {
   const originalRevision = payload.revision;
   const baselines = { ...payload.reconciled };
   const history = rememberIds(payload);
@@ -926,13 +965,21 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
     }
   };
   reclaim();
-  let changed = false, merged = false;
+  let changed = retryMetadata, merged = false;
   for (const key of Object.keys(baselines)) {
-    if (raw.get(key) == null) { delete baselines[key]; changed = true; }
+    if (!observed.some(([name]) => name === key)) { delete baselines[key]; changed = true; }
   }
   for (const [name, text] of observed) {
     const prior = values.get(name);
-    if (prior === text) continue;
+    if (prior === text) {
+      // A retained copy may have caught up with the sealed store. Keep
+      // the agreed comparison point for the older tab's next write.
+      if (baselines[name] && baselines[name].plain !== text) {
+        baselines[name] = { plain: text, sealed: prior };
+        changed = true;
+      }
+      continue;
+    }
     if (!setup && (name === COLLECTION || name === WISHLIST)) {
       // Older envelopes stored a single digest. Remember differing copies
       // even when a conflict prevents automatic reconciliation.
@@ -945,14 +992,11 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
       if (!replay) payload[field] = [...seen, fingerprint];
       changed = true;
       baselines[name] = { plain: text, sealed: prior };
-      if (replay && !baseline?.pending) {
-        if (baseline?.conflict) baselines[name].conflict = true;
-        continue;
-      }
+      if (replay && !baseline) continue;
       if (baseline) {
         try {
-          const { next, conflict } = await reconcileCopy(name, prior, text, baseline, history, false);
-          if (conflict) baselines[name].conflict = true;
+          const { next, conflict, conflictRows } = await reconcileCopy(name, prior, text, baseline, history, false);
+          if (conflict) Object.assign(baselines[name], { conflict, conflictRows });
           if (next !== prior) { values.set(name, next); merged = true; }
           baselines[name].sealed = next;
         } catch { baselines[name] = baseline; } // Keep the last readable comparison.
@@ -969,9 +1013,17 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
           const { openCollection, newId } = await import('../watch-search/collection-store.js');
           const validate = value => openCollection({ getItem: () => value }).load();
           if (validate(text).error || (prior && validate(prior).error)) continue;
-          if (!setup && retainSnapshot(original?.watches ?? [], incoming.watches, preferSealed, history, 'collection')) continue;
+          if (!setup && retainSnapshot(original?.watches ?? [], incoming.watches, preferSealed, history, 'collection')) {
+            // A duplicate record ID in a distinct source slot is an addition
+            // even if the watch snapshot itself must stay quarantined.
+            const sources = new Set(history.heldSources);
+            const extra = incoming.held.filter(row => heldSource(row) && !sources.has(heldSource(row)) &&
+              original?.held.some(other => heldSource(other) && other.record.id === row.record.id));
+            if (!extra.length || history.incomplete || history.heldIncomplete) continue;
+            next = JSON.stringify({ ...original, held: [...original.held, ...extra] });
+          }
           if (!setup) {
-            next = (await reconcileCopy(name, prior, text, null, history, false)).next;
+            next = (await reconcileCopy(name, prior, next, null, history, false)).next;
             if (next === prior) continue;
           } else {
             if (original) {
@@ -1014,6 +1066,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false) {
       catch (retry) {
         if (merged || !quotaError(retry)) throw retry;
         // Leave the durable revision untouched. Retry metadata on a later save.
+        await deferObservation(opened.key, payload);
         payload.revision = originalRevision;
         return false;
       }
@@ -1163,7 +1216,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   const disabling = raw.get(DISABLE_KEY);
   // All live photos, including interrupted disable copies, go through
   // the conditional readwrite transaction in sealedPhotoSnapshot below.
-  if (disabling) payload.reconciled = await discardDisableCopies(disabling, new Map(payload.entries), payload.reconciled);
+  if (disabling) payload.reconciled = await discardDisableCopies(disabling, new Map(payload.entries), payload.reconciled, opened.key);
   if (setup) await promoteSetup(setup, opened.key);
   let incompleteRecovery = false;
   pendingRotation = rotationId;
@@ -1206,10 +1259,29 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
     decrypted.push(await decryptPhotoRecord(opened.key, record));
   }
-  let deferred = false;
+  let deferred = false, retryMetadata = false;
+  const shadow = stored.find(row => row.id === deferredId);
+  let observation = shadow;
+  if (!observation) {
+    try { observation = JSON.parse(raw.get(deferredId) ?? sessionStorage.getItem(deferredId)); } catch { /* Optional storage. */ }
+  }
+  if (observation && !disabling && observation.base === await rotationPhotoDigest(deferredId, envelope)) {
+    const saved = JSON.parse(await openText(opened.key, observation.box, deferredId + observation.base));
+    payload.reconciled = saved.reconciled;
+    payload.handledWishlist = saved.handledWishlist;
+    payload.quarantinedCollection = saved.quarantinedCollection;
+    retryMetadata = true;
+  }
   if (setup) await finishSetup(payload, opened, setup, decrypted);
   else if (!pendingRotation && (plaintextEntries().length || payload.reconciled)) {
-    deferred = await adoptPlaintext(payload, opened, false, Boolean(disabling)) === false;
+    deferred = await adoptPlaintext(payload, opened, false, Boolean(disabling), retryMetadata) === false;
+  }
+  if (observation && !deferred && !pendingRotation) {
+    try {
+      if (shadow) await applyPhotoChanges([], [deferredId]);
+      raw.remove(deferredId);
+      sessionStorage.removeItem(deferredId);
+    } catch { /* A later envelope invalidates stale metadata. */ }
   }
   if (disabling && !deferred && !pendingRotation) raw.remove(DISABLE_KEY);
   memory = new Map(payload.entries);
@@ -1274,16 +1346,17 @@ export async function disableEncryption(passphrase) {
   });
 }
 
-async function discardDisableCopies(disabling, values, baselines) {
+async function discardDisableCopies(disabling, values, baselines, key = activeKey) {
   // Only discard exact copies written by the interrupted disable.
-  const { nonce, copies, written } = JSON.parse(disabling);
+  const { nonce, copies, written, output } = JSON.parse(disabling);
+  const saved = written && output ? new Map(JSON.parse(await openText(key, output, DISABLE_KEY + nonce))) : new Map();
   const result = { ...baselines };
   for (const [name, text] of plaintextEntries()) {
     if (copies.includes(await rotationPhotoDigest(nonce, JSON.stringify([name, text]))) &&
         raw.get(name) === text) raw.remove(name);
     else if (written & (name === COLLECTION ? 1 : name === WISHLIST ? 2 : 0)) {
       const sealed = values.get(name);
-      const source = baselines?.[name]?.attempt === nonce ? baselines[name].plain : sealed;
+      const source = saved.get(name) ?? (baselines?.[name]?.attempt === nonce ? baselines[name].plain : sealed);
       if (source != null && copies.includes(await rotationPhotoDigest(nonce, JSON.stringify([name, source])))) {
         result[name] = { plain: source, sealed: source, pending: true };
       }
@@ -1305,25 +1378,55 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
   const incoming = JSON.parse(text);
   const before = baseline && JSON.parse(baseline.plain);
   const protectedBefore = baseline && JSON.parse(baseline.sealed ?? (collection ? '{}' : '[]'));
-  let conflict = baseline?.conflict ?? false;
+  // Legacy conflicts lack row keys, so conservatively protect the whole
+  // copy. New conflicts must not prevent unrelated, agreed deletions.
+  const legacyConflict = baseline?.conflict && !baseline.conflictRows;
+  const blocked = new Set(baseline?.conflictRows);
   const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // Compare each field to its own side's observation. Arrays are one
+  // decision, while nested Vault and held record objects have independent fields.
+  function edit(old, previous, copy, row) {
+    if (equal(old, copy) || equal(copy, row)) return row;
+    // Vault edits materialize empty defaults on older sparse records.
+    if (old === undefined && (copy == null || copy === '' || (Array.isArray(copy) && !copy.length))) return row;
+    const object = value => value && typeof value === 'object' && !Array.isArray(value);
+    if (object(copy) && object(row) && (old == null || object(old)) && (previous == null || object(previous))) {
+      const result = { ...row };
+      for (const key of new Set([...Object.keys(old ?? {}), ...Object.keys(copy)])) {
+        const value = edit(old?.[key], previous?.[key], copy[key], row[key]);
+        if (value === undefined) delete result[key];
+        else Object.defineProperty(result, key, { value, enumerable: true, writable: true, configurable: true });
+      }
+      return result;
+    }
+    if (equal(previous, row)) return copy;
+    return row;
+  }
   function merge(field, identity, property) {
     const rows = value => (property ? value?.[property] : value) ?? [];
     const old = new Map(rows(before).map(row => [identity(row), row]));
     const previous = new Map(rows(protectedBefore).map(row => [identity(row), row]));
     const copies = new Map(rows(incoming).map(row => [identity(row), row]));
     const known = new Set(history[field]);
+    if (field === 'held') for (const source of history.heldSources ?? []) known.add(source);
     const active = new Set(rows(sealed).map(identity));
+    for (const id of active) known.add(id);
     const result = [];
     for (const row of rows(sealed)) {
       const id = identity(row);
       const copy = copies.get(id);
       if (id != null && old.has(id) && !equal(old.get(id), copy)) {
-        if (equal(previous.get(id), row)) {
-          if (copy) result.push(copy);
+        const plainBase = old.get(id), sealedBase = previous.get(id);
+        const token = JSON.stringify([field, id]);
+        const disputed = legacyConflict || blocked.has(token);
+        if (!copy) {
+          if (!disputed && equal(plainBase, sealedBase) && equal(sealedBase, row)) continue;
+        } else if (sealedBase && !disputed) {
+          // Keep a recovery copy when both sides edited the same row.
+          if (!equal(sealedBase, row) && !equal(copy, row)) blocked.add(token);
+          result.push(edit(plainBase, sealedBase, copy, row));
           continue;
-        }
-        if (copy && !equal(copy, row)) conflict = true;
+        } else if (!equal(copy, row)) blocked.add(token);
       }
       result.push(row);
     }
@@ -1336,7 +1439,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
           if (removing) throw unsafeCopy();
         } else if (removing || !old.has(id) || !equal(old.get(id), row)) result.push(row);
       } else if (old.has(id) && !equal(old.get(id), row) && !active.has(id)) {
-        conflict = true;
+        blocked.add(JSON.stringify([field, id]));
       }
     }
     return result;
@@ -1351,7 +1454,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     if (prior) validate(prior);
     const watches = merge('collection', row => row.id, 'watches');
     const active = new Set(watches.map(row => row.id));
-    const held = merge('held', heldIdentity, 'held');
+    const held = merge('held', heldMatcher(history, before?.held, protectedBefore?.held, sealed.held, incoming.held), 'held');
     const conflicts = merge('conflicts', conflictIdentity, 'conflicts')
       .filter(pair => active.has(pair[0].id) || sealed.conflicts?.includes(pair));
     if (!prior || !equal(watches, sealed.watches) || !equal(held, sealed.held) || !equal(conflicts, sealed.conflicts)) {
@@ -1365,8 +1468,9 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     readWishlistBackup(wishlistBackup(rows));
     if (!prior || !equal(rows, sealed)) next = JSON.stringify(rows);
   }
+  const conflict = legacyConflict || blocked.size > 0;
   if (conflict && removing) throw unsafeCopy();
-  return { next, conflict };
+  return { next, conflict, conflictRows: legacyConflict ? undefined : [...blocked] };
 }
 
 async function disableEntries(observed, baselines) {
@@ -1400,7 +1504,10 @@ async function disableUnderLock() {
   const nonce = crypto.randomUUID();
   const baseline = new Map(observed);
   const copies = await Promise.all(entries.map(entry => rotationPhotoDigest(nonce, JSON.stringify(entry))));
-  const marker = { nonce, copies, written: 0 };
+  // The live envelope may advance independently after an interrupted write.
+  const stores = entries.filter(([key]) => key === COLLECTION || key === WISHLIST);
+  const output = await sealText(activeKey, JSON.stringify(stores), DISABLE_KEY + nonce);
+  const marker = { nonce, copies, written: 0, output };
   // Seal any actual merges first. Thus every disable output has an exact
   // encrypted comparison source, even when only some plaintext writes fit.
   const changed = entries.filter(([name, value]) => memory.get(name) !== value);
@@ -1425,11 +1532,13 @@ async function disableUnderLock() {
   if (JSON.stringify(plaintextEntries()) !== JSON.stringify(observed)) throw Error(changedElsewhere);
   const mark = () => raw.set(DISABLE_KEY, JSON.stringify(marker));
   const created = [];
+  let overwritten = false;
   try {
     mark();
     for (const [key, value] of entries) {
       if (raw.get(key) !== (baseline.get(key) ?? null)) throw Error(changedElsewhere);
       raw.set(key, value);
+      if (baseline.has(key) && baseline.get(key) !== value) overwritten = true;
       if (!baseline.has(key) && memory.get(key) === value) created.push([key, value]);
       if (key === COLLECTION || key === WISHLIST) {
         reconciled = { ...reconciled, [key]: { plain: value, sealed: value, attempt: nonce } };
@@ -1440,7 +1549,7 @@ async function disableUnderLock() {
   } catch (error) {
     if (quotaError(error) && JSON.parse(raw.get(DISABLE_KEY) ?? 'null')?.nonce === nonce) {
       for (const [key, value] of created) if (raw.get(key) === value) raw.remove(key);
-      raw.remove(DISABLE_KEY);
+      if (!overwritten) raw.remove(DISABLE_KEY);
     }
     throw error;
   }
