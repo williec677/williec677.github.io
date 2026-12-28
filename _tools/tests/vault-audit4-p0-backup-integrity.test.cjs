@@ -3744,3 +3744,236 @@ round8('R14-11 plain startup cleans stale observations without touching collecti
   assert.equal(c.storage.m.get(COLLECTION),original);
   for (const data of [idb.records,c.storage.m,session.m]) assert.ok(!data.has(deferred14));
 });
+
+function crashWrite15(t,storage,stop) {
+  const set = storage.m.set.bind(storage.m);
+  return t.mock.method(storage.m,'set',(key,value) => {
+    const result = set(key,value);
+    if (stop(key,value)) throw Error('Crash during disable');
+    return result;
+  });
+}
+
+for (const variant of ['intent','unchanged','written','wishlist']) {
+  round8('R15-1 disable publication '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const wish = variant === 'wishlist', key = wish ? WISH : COLLECTION;
+    const partial = wish ? [wanted] : plain;
+    if (wish) c.storage.setItem(WISH,JSON.stringify([wanted,{...wanted,id:'second',model:'Second'}]));
+    else await addWatch(c,{...item,model:'Second'});
+    await vault.enableEncryption(PASS);
+    write(partial,key);
+    await reload();
+    const mock = crashWrite15(t,c.storage,(name,value) => variant === 'written' ? name === key :
+      name === disabling12 && JSON.parse(value).intent?.name === key);
+    await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+    mock.mock.restore();
+    const current = JSON.parse(c.storage.m.get(key));
+    const rows = data => wish ? data : data.watches;
+    if (variant !== 'unchanged') rows(current)[0].notes = 'Retained edit';
+    write(current,key);
+    const check = () => {
+      const list = rows(JSON.parse(c.storage.getItem(key)));
+      assert.equal(list.length,2);
+      assert.equal(list[1].model,'Second');
+      if (variant !== 'unchanged') assert.equal(list[0].notes,'Retained edit');
+    };
+    await reload();
+    check();
+    await vault.disableEncryption(PASS);
+    check();
+  });
+}
+
+for (const variant of ['model','cost']) {
+  round8('R15-2 rollback before publication bit '+variant,async t => {
+    const c = await fixture(t), db = c.shared.openCollection(c.storage);
+    const model = variant === 'model';
+    const original = c.shared.vaultEdit({services:model ? [] : [inspect12],notes:'Original'},c.watch);
+    await db.update(original,db.load().revision);
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches = [c.shared.vaultEdit({services:[model ? inspect12 : changed12],notes:'Imported'},original)];
+    const key = c.backup.IMPORT_JOURNAL_KEY;
+    c.onRead = async () => {
+      const state = db.load();
+      if (state.watches[0].notes !== 'Imported') return;
+      c.onRead = null;
+      const edit = model ? {services:[inspect12,inspect12]} : {model:'Concurrent'};
+      await db.update(c.shared.vaultEdit(edit,state.watches[0]),state.revision);
+      c.storage.failOn = (name,text) => name === key && JSON.parse(text).published === 1;
+      throw Error('Verification interrupted');
+    };
+    await importRecords(c,source,'replace',/recovery copy/i);
+    c.storage.failOn = null;
+    assert.equal(JSON.parse(c.storage.getItem(key)).published,0);
+    const state = db.load();
+    assert.deepEqual(state.watches[0].vault.services,[inspect12]);
+    const later = c.shared.vaultEdit(model ? {model:'Later'} : {services:[changed12]},state.watches[0]);
+    await db.update(later,state.revision);
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    assert.deepEqual(db.load().watches[0],later);
+    assert.equal(c.backup.importJournalState(),'none');
+  });
+}
+
+round8('R15-3 null expense becomes a default on notes edit',async t => {
+  const {c,vault,plain,write,reload} = await retained13(t);
+  const row = c.shared.vaultEdit({},c.watch);
+  row.vault.legacyExpenses = null;
+  plain.watches = [row];
+  await vault.enableEncryption(PASS);
+  const protectedRow = c.shared.vaultEdit({},c.watch);
+  protectedRow.vault.legacyExpenses = 4567;
+  await c.db.update(protectedRow,c.db.load().revision);
+  write();
+  await reload();
+  plain.watches = [c.shared.vaultEdit({notes:'Later'},row)];
+  write();
+  await reload();
+  const check = () => {
+    const current = c.db.load().watches[0];
+    assert.equal(current.notes,'Later');
+    assert.equal(current.vault.legacyExpenses,4567);
+  };
+  check();
+  await vault.disableEncryption(PASS);
+  check();
+});
+
+for (const [finding,variant] of [[4,'partial'],[4,'both'],[5,'removed'],[5,'absent']]) {
+  round8('R15-'+finding+' retained service '+variant,async t => {
+    const {c,vault,plain,write,reload} = await retained13(t);
+    const service = services => c.shared.vaultEdit({services},c.watch);
+    const polish = {...polish12,date:'2025-06-01'};
+    const stored = [inspect12,changed12];
+    if (variant !== 'absent') plain.watches = [service(variant === 'both' ? stored : [inspect12])];
+    plain.revision = 'partial';
+    await vault.enableEncryption(PASS);
+    await c.db.update(service(stored),c.db.load().revision);
+    if (finding === 5) {
+      const state = JSON.parse(c.storage.getItem(COLLECTION));
+      delete state.watches[0].vault;
+      c.storage.setItem(COLLECTION,JSON.stringify({...state,revision:'removed'}));
+    }
+    write();
+    await reload();
+    const expected = finding === 4 ? [changed12,changed12] : [polish];
+    plain.watches = [service(variant === 'partial' ? [changed12] : variant === 'removed' ? [inspect12,polish] : expected)];
+    write();
+    await reload();
+    assert.deepEqual(c.db.load().watches[0].vault.services,expected);
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().watches[0].vault.services,expected);
+  });
+}
+
+for (const [finding,variant] of [[6,'forward'],[6,'reverse'],[7,'both'],[7,'one']]) {
+  round8('R15-'+finding+' duplicate services '+variant,async t => {
+    const c = await fixture(t);
+    const written = [finding === 6 ? {...changed12,cost:800} : changed12,changed12];
+    const live = finding === 6 ? [sameDayService('Checked',800),sameDayService('Cleaned',900)] :
+      [{...changed12,nextDate:'2027-01-01'},{...changed12,nextDate:variant === 'one' ? '' : '2027-02-02'}];
+    if (variant === 'reverse') live.reverse();
+    await checkServiceRecovery(t,c,c.shared.openCollection(c.storage),[inspect12,inspect12],written,live,
+      live.map(row=>({...row,cost:100})),true);
+  });
+}
+
+function session15(t) {
+  const previous = globalThis.sessionStorage;
+  t.after(()=>{ if (previous) globalThis.sessionStorage = previous; else delete globalThis.sessionStorage; });
+  return globalThis.sessionStorage = new MemoryStorage();
+}
+
+for (const finding of [8,10]) {
+  round8('R15-'+finding+' newest retained observation wins',async t => {
+    const {c,vault,idb,plain,write,reopen} = await retained13(t);
+    const session = session15(t);
+    await addWatch(c,{...item,model:'Second'});
+    const both = {...JSON.parse(c.storage.getItem(COLLECTION)),revision:'retained'};
+    await vault.enableEncryption(PASS);
+    await vault.lock();
+    write();
+    if (finding === 10) c.storage.failOn = key => key === vault.SEALED_KEY;
+    await vault.unlock(PASS);
+    await vault.lock();
+    write(both);
+    if (finding === 10) idb.state.failWrites = 10;
+    c.storage.failOn = key => key === vault.SEALED_KEY || key === deferred14;
+    await vault.unlock(PASS);
+    await vault.lock();
+    assert.ok(idb.records.has(deferred14));
+    if (finding === 10) assert.ok(session.m.has(deferred14));
+    else {
+      const crypto = await load('app/crypto.mjs');
+      const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
+      const payload = JSON.parse(box.text);
+      payload.revision++;
+      payload.entries.push([WISH,JSON.stringify([wanted])]);
+      c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(payload),box.iterations));
+    }
+    idb.state.failWrites = 0;
+    c.storage.failOn = null;
+    write(plain);
+    reopen();
+    await vault.unlock(PASS);
+    assert.deepEqual(c.db.load().watches,[c.watch]);
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().watches,[c.watch]);
+  });
+}
+
+round8('R15-9 session lost before first protected edit',async t => {
+  const {c,vault,idb,plain,write,reopen} = await retained13(t);
+  const session = session15(t);
+  await vault.enableEncryption(PASS);
+  await vault.lock();
+  plain.revision = 'retained';
+  write();
+  idb.state.failWrites = 10;
+  c.storage.failOn = key => key === vault.SEALED_KEY || key === deferred14;
+  await vault.unlock(PASS);
+  assert.ok(session.m.has(deferred14));
+  plain.watches[0].notes = 'Later';
+  write();
+  await vault.lock();
+  session.clear();
+  idb.state.failWrites = 0;
+  c.storage.failOn = null;
+  reopen();
+  await vault.unlock(PASS);
+  await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+  assert.equal(JSON.parse(c.storage.m.get(COLLECTION)).watches[0].notes,'Later');
+});
+
+round8('R15-11 deferred copy survives initial disable marker',async t => {
+  const {c,vault,restoreSpace,reopen,edit,check} = await deferredCopy14(t,'indexeddb');
+  restoreSpace();
+  const mock = crashWrite15(t,c.storage,key=>key === disabling12);
+  await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+  mock.mock.restore();
+  const marker = JSON.parse(c.storage.m.get(disabling12));
+  assert.equal(marker.written,0);
+  assert.ok(!marker.intent);
+  await vault.lock();
+  reopen();
+  edit();
+  await vault.unlock(PASS);
+  await vault.disableEncryption(PASS);
+  check();
+});
+
+round8('R15-10 stale observation from a previous protection key is ignored',async t => {
+  const {c,vault,idb,restoreSpace,edit} = await deferredCopy14(t,'indexeddb');
+  const stale = idb.records.get(deferred14);
+  restoreSpace();
+  await vault.disableEncryption(PASS);
+  await vault.enableEncryption(PASS+' new');
+  await vault.lock();
+  idb.records.set(deferred14,stale);
+  edit();
+  await vault.unlock(PASS+' new');
+  assert.equal(c.db.load().watches[0].notes,c.watch.notes);
+  await vault.disableEncryption(PASS+' new');
+  assert.equal(c.db.load().watches[0].notes,c.watch.notes);
+});

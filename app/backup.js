@@ -832,8 +832,19 @@ function undoFields(before, written, live) {
       return false;
     });
     const tied = pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, new Set(original.map(entry => entry.id)));
-    // Identical originals have no distinct rename lineage. Restore their
-    // original labels without overwriting later changes to other fields.
+    // Identical originals can follow the live order, even if one exact
+    // match was reserved before the remaining occurrences were paired.
+    const groups = new Map();
+    for (const entry of original) {
+      if (!entry.row.description) continue;
+      const key = stable(entry.row);
+      if (!groups.has(key)) groups.set(key, new Set());
+      groups.get(key).add(entry.id);
+    }
+    for (const group of groups.values()) {
+      if (group.size > 1 && current.filter(entry => group.has(entry.id)).length === group.size) tied.push(group);
+    }
+    // Only identical writes lack distinct rename lineage.
     const repeated = new Set(original.filter(entry => entry.duplicate).map(entry => entry.id));
     const restored = undoRows(original, imported, current, entry => entry.id, (before, write, peer) => {
       const result = undoFields(before, write, peer);
@@ -842,13 +853,14 @@ function undoFields(before, written, live) {
     });
     // Pairing is independent of input order. Keep the user's relative
     // order within a group of renamed continuations.
+    let ids = original.map(entry => entry.id);
     for (const group of tied) {
       const order = current.filter(entry => group.has(entry.id)).map(entry => entry.id);
-      for (const entry of original) if (group.has(entry.id)) entry.id = order.shift();
+      ids = ids.map(id => group.has(id) ? order.shift() : id);
     }
     const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
     const ordered = [];
-    for (const { id } of original) {
+    for (const id of ids) {
       if (remaining.has(id)) ordered.push(remaining.get(id));
       remaining.delete(id);
     }
@@ -918,9 +930,26 @@ function pairDatedRows(written, rows, live = null) {
           if (candidates.length < 2 || !candidates.every(peer => same(peer.row, candidates[0].row))) continue;
           const peer = candidates.find(item => available.has(item));
           if (!peer) continue;
-          peer.duplicate = true;
+          // Distinct written costs (or other fields) establish separate
+          // lineages even when the originals were identical.
+          peer.duplicate = [...writes].some(other => other !== write && same(other.row, write.row));
           pairs.push([write, peer]);
           available.delete(peer);
+        }
+      }
+      // Same description and cost but different next dates: consume
+      // duplicate writes one at a time before trying renamed services.
+      if (!pairs.length && live) {
+        const available = new Set(peers);
+        for (const write of writes) {
+          if (!live.has(write.id) || !write.row.description ||
+              ![...writes].some(other => other !== write && same(other.row, write.row))) continue;
+          const peer = [...available].find(item => item.row.description === write.row.description &&
+            item.row.cost === write.row.cost);
+          if (peer) {
+            pairs.push([write, peer]);
+            available.delete(peer);
+          }
         }
       }
       // Match renamed continuations only for writes linked to originals.
@@ -1049,6 +1078,34 @@ function serviceSnapshot(text) {
   return jsonOr(text, null)?.watches?.map(row => [row.id, row.vault?.services ?? []]);
 }
 
+// The publication bit can lag the collection. Identify edits of the
+// restored result without mistaking an append to the input for publication.
+function restoredServices(snapshot, current) {
+  const checkpoint = snapshot.rollbackServices;
+  if (!checkpoint) return false;
+  const rows = serviceSnapshot(current);
+  if (snapshot.published == null) return same(rows, checkpoint.restored) || !same(rows, checkpoint.before);
+  if (!rows || !checkpoint.inputRevision || jsonOr(current, null)?.revision === checkpoint.inputRevision) return false;
+  if (same(rows, checkpoint.restored)) return true;
+  const watches = jsonOr(current, null)?.watches ?? [];
+  // Fields restored alongside the services distinguish an edit back to
+  // the import price from a write that never left the imported state.
+  for (const [id, field, before, after] of checkpoint.fields ?? []) {
+    const watch = watches.find(row => row.id === id);
+    if (!watch) continue;
+    if (same(watch[field] ?? null, after)) return true;
+    if (same(watch[field] ?? null, before)) return false;
+  }
+  const restored = new Map(checkpoint.restored);
+  for (const [id, before] of checkpoint.before) {
+    if (same(before, restored.get(id))) continue;
+    const live = rows.find(([watch]) => watch === id)?.[1];
+    if (live?.length > before.length && same(live.slice(0, before.length), before)) return false;
+  }
+  // A new revision can intentionally recreate the exact imported cost.
+  return true;
+}
+
 async function restoreVaultSnapshot(snapshot, latestPhotos) {
   await refreshEncrypted();
   // Main v2 and inline v1 snapshots predate write tracking. Restore their
@@ -1083,9 +1140,7 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       // complete so subsequent user edits are never undone on restart.
       if (key === COLLECTION_KEY && snapshot.rollbackRevision &&
           (snapshot.rollbackComplete || snapshot.published === 1 || jsonOr(current, null)?.revision === snapshot.rollbackRevision ||
-           (snapshot.published == null && snapshot.rollbackServices &&
-             (same(serviceSnapshot(current), snapshot.rollbackServices.restored) ||
-              !same(serviceSnapshot(current), snapshot.rollbackServices.before))))) {
+           restoredServices(snapshot, current))) {
         kept = true;
         return;
       }
@@ -1112,7 +1167,20 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         // Completion can fail after publication. Never subtract the import
         // from already restored services or subsequent edits to those rows.
         const before = serviceSnapshot(current), restored = serviceSnapshot(value);
-        if (!same(before, restored)) snapshot.rollbackServices = { before, restored };
+        if (!same(before, restored)) {
+          const input = jsonOr(current, {}) ?? {}, fields = [];
+          const after = new Map((jsonOr(value, null)?.watches ?? []).map(row => [row.id, row]));
+          for (const row of input.watches ?? []) {
+            const next = after.get(row.id);
+            if (!next) continue;
+            for (const field of new Set([...Object.keys(row), ...Object.keys(next)])) {
+              if (field !== 'vault' && !same(row[field], next[field])) {
+                fields.push([row.id, field, row[field] ?? null, next[field] ?? null]);
+              }
+            }
+          }
+          snapshot.rollbackServices = { before, restored, inputRevision: input.revision, fields };
+        } else delete snapshot.rollbackServices;
         persistJournal(snapshot);
       }
       if (value == null) localStorage.removeItem(key);

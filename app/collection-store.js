@@ -917,9 +917,9 @@ function memoryPayload() {
   const entries = [...memory.entries()];
   for (const name of Object.keys(reconciled ?? {})) if (raw.get(name) == null) delete reconciled[name];
   sealedIds = rememberIds({ entries, revision, sealedIds });
-  // Reserve the guard on the first protected edit, outside setup. A
-  // quota failure can still signal a lost observation by removing it.
-  if (!sealedIds.observationGuard) {
+  // Preserve the legacy missing-guard signal as well as the explicit
+  // session-only state used before the first protected edit.
+  if (!sealedIds.observationGuard && raw.get(observationGuard) !== '0') {
     try { raw.set(observationGuard, '1'); sealedIds.observationGuard = true; } catch { /* No space to reserve. */ }
   }
   return JSON.stringify({ revision: revision + 1, entries, handledWishlist, quarantinedCollection, sealedIds, reconciled });
@@ -970,16 +970,56 @@ function sessionObservation() {
   try { return JSON.parse(sessionStorage.getItem(deferredId)); } catch { return null; }
 }
 
+// An envelope revision can advance without observing either plaintext key.
+function nextSequence(previous, revision) {
+  return Math.max(previous?.sequence ?? 0, revision ?? 0) + 1;
+}
+
+async function observationsFor(payload, key, shadow) {
+  let local;
+  try { local = JSON.parse(raw.get(deferredId)); } catch { /* Try the other stores. */ }
+  const session = sessionObservation();
+  const observations = [shadow, local, session].filter(Boolean);
+  let found = false;
+  const sessionOnly = raw.get(observationGuard) === '0';
+  for (const observation of observations) {
+    let saved;
+    try { saved = JSON.parse(await openText(key, observation.box, deferredId + observation.base)); }
+    catch { continue; } // Stale protection key.
+    // An older durable record cannot account for a lost session.
+    if (!sessionOnly || observation === session) found = true;
+    for (const [name, baseline] of Object.entries(saved.reconciled ?? {})) {
+      const current = payload.reconciled?.[name];
+      if (baseline && (!current || (baseline.sequence ?? 0) >= (current.sequence ?? 0))) {
+        payload.reconciled = { ...payload.reconciled, [name]: baseline };
+      }
+    }
+    for (const field of ['handledWishlist', 'quarantinedCollection']) {
+      if (saved[field]) payload[field] = [...new Set([payload[field] ?? [], saved[field]].flat())];
+    }
+  }
+  return { found, present: observations.length > 0 };
+}
+
+function missingObservation(history) {
+  const guard = raw.get(observationGuard);
+  return guard === '0' || (history?.observationGuard && !guard);
+}
+
 async function deferObservation(key, { reconciled, handledWishlist, quarantinedCollection }) {
   const base = await rotationPhotoDigest(deferredId, loadedEnvelope);
   const box = await sealText(key, JSON.stringify({ reconciled, handledWishlist, quarantinedCollection }), deferredId + base);
   const record = { id: deferredId, base, box };
-  if (await saveObservation(record)) return;
-  raw.remove(observationGuard);
+  if (await saveObservation(record)) {
+    if (raw.get(observationGuard) === '0') raw.set(observationGuard, '1');
+    return;
+  }
+  try { raw.set(observationGuard, '0'); }
+  catch { raw.remove(observationGuard); }
   try { sessionStorage.setItem(deferredId, JSON.stringify(record)); } catch { /* Keep unlock available. */ }
   // Retry transient transaction failures before returning to a tab that
   // may close without an explicit lock.
-  await saveObservation(record);
+  if (await saveObservation(record)) raw.set(observationGuard, '1');
 }
 
 async function adoptPlaintext(payload, opened, setup, preferSealed = false, retryMetadata = false) {
@@ -1083,7 +1123,13 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
     merged = true;
     changed = true;
   }
-  if (!setup) payload.reconciled = baselines;
+  if (!setup) {
+    for (const [name, baseline] of Object.entries(baselines)) {
+      const previous = payload.reconciled?.[name];
+      if (baseline && baseline !== previous) baseline.sequence = nextSequence(previous, originalRevision);
+    }
+    payload.reconciled = baselines;
+  }
   if (changed) {
     payload.entries = [...values];
     // On an older, already incomplete envelope, defer adding ID history
@@ -1251,7 +1297,6 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   const disabling = raw.get(DISABLE_KEY);
   // All live photos, including interrupted disable copies, go through
   // the conditional readwrite transaction in sealedPhotoSnapshot below.
-  if (disabling) payload.reconciled = await discardDisableCopies(disabling, new Map(payload.entries), payload.reconciled, opened.key);
   if (setup) await promoteSetup(setup, opened.key);
   let incompleteRecovery = false;
   pendingRotation = rotationId;
@@ -1294,44 +1339,27 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
     decrypted.push(await decryptPhotoRecord(opened.key, record));
   }
-  let deferred = false, retryMetadata = false;
+  let deferred = false;
   const shadow = stored.find(row => row.id === deferredId);
-  let local;
-  try { local = JSON.parse(raw.get(deferredId)); } catch { /* Try the other stores. */ }
-  const observations = [shadow, local, sessionObservation()].filter(Boolean);
-  if (!disabling && !setup) {
-    for (const observation of observations) {
-      let saved;
-      try { saved = JSON.parse(await openText(opened.key, observation.box, deferredId + observation.base)); }
-      catch { continue; } // A previous protection key may have left stale metadata.
-      const exact = observation.base === await rotationPhotoDigest(deferredId, envelope);
-      // An unrelated commit can advance the envelope without reconciling
-      // these keys. Prefer newer durable baselines over old observations.
-      payload.reconciled = exact ? saved.reconciled : { ...saved.reconciled, ...payload.reconciled };
-      for (const field of ['handledWishlist', 'quarantinedCollection']) {
-        if (saved[field]) payload[field] = [...new Set([payload[field] ?? [], saved[field]].flat())];
-      }
-      retryMetadata = true;
-      break;
-    }
-  }
-  const lost = !setup && !disabling && !retryMetadata && payload.sealedIds?.observationGuard &&
-    !raw.get(observationGuard) && plaintextEntries().some(([key, text]) =>
+  const { found: retryMetadata, present } = setup ? {} : await observationsFor(payload, opened.key, shadow);
+  if (disabling) payload.reconciled = await discardDisableCopies(disabling, new Map(payload.entries), payload.reconciled, opened.key);
+  const lost = !setup && !retryMetadata && missingObservation(payload.sealedIds) &&
+    plaintextEntries().some(([key, text]) =>
       (key === COLLECTION || key === WISHLIST) && new Map(payload.entries).get(key) !== text);
   if (setup) await finishSetup(payload, opened, setup, decrypted);
   else if (!pendingRotation && !lost && (plaintextEntries().length || payload.reconciled)) {
     deferred = await adoptPlaintext(payload, opened, false, Boolean(disabling), retryMetadata) === false;
   }
   if (!lost && !deferred && !pendingRotation) {
-    if (payload.sealedIds?.observationGuard && !raw.get(observationGuard)) {
+    if (missingObservation(payload.sealedIds)) {
       try { raw.set(observationGuard, '1'); } catch { /* The committed baseline is still available. */ }
     }
-    if (observations.length) {
+    if (present) {
       if (shadow) try { await applyPhotoChanges([], [deferredId]); } catch { /* Retry on next unlock. */ }
       clearDeferredStorage();
     }
   }
-  if (disabling && !deferred && !pendingRotation) raw.remove(DISABLE_KEY);
+  if (disabling && !lost && !deferred && !pendingRotation) raw.remove(DISABLE_KEY);
   memory = new Map(payload.entries);
   handledWishlist = payload.handledWishlist;
   quarantinedCollection = payload.quarantinedCollection;
@@ -1363,9 +1391,14 @@ export async function lock() {
   try {
     // Save first. If the encrypted save fails, keep the session and all unsaved changes in memory.
     await flush();
+    // Reserve the guard before the first protected edit, outside setup.
+    if (!sealedIds.observationGuard && !raw.get(observationGuard)) {
+      try { raw.set(observationGuard, '1'); } catch { /* Storage may be full. */ }
+    }
     const observation = sessionObservation();
     if (observation) await sealedLock(async () => {
-      if (raw.get(SEALED_KEY) === loadedEnvelope) await saveObservation(observation);
+      if (raw.get(SEALED_KEY) === loadedEnvelope && missingObservation(sealedIds) &&
+          await saveObservation(observation)) raw.set(observationGuard, '1');
     });
   } catch (error) {
     if (mode === 'locking') mode = 'unlocked';
@@ -1423,7 +1456,22 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
       const sealed = values.get(name);
       const source = saved.get(name) ?? (baselines?.[name]?.attempt === nonce ? baselines[name].plain : sealed);
       if (source != null && copies.includes(await rotationPhotoDigest(nonce, JSON.stringify([name, source])))) {
-        result[name] = { plain: source, sealed: source, pending: true };
+        // An intent alone does not prove publication. An older tab may
+        // have edited the partial input while the write was interrupted.
+        const input = saved.get('before:' + name);
+        let plain = source;
+        if (intent?.name === name && input != null && !(written & (name === COLLECTION ? 1 : 2))) {
+          plain = input;
+          try {
+            const rows = value => name === COLLECTION ? value.watches : value;
+            const before = JSON.parse(input), live = JSON.parse(text), output = JSON.parse(source);
+            const ids = new Set(rows(before).map(row => row.id));
+            const published = (output.revision !== before.revision && live.revision === output.revision) ||
+              rows(output).some(row => !ids.has(row.id) && rows(live).some(item => item.id === row.id));
+            if (published) plain = source;
+          } catch { /* Leave unreadable copies for recovery. */ }
+        }
+        result[name] = { plain, sealed: source, pending: true, sequence: baselines?.[name]?.sequence };
       }
     }
   }
@@ -1452,38 +1500,41 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
   // Only a removal from the observed list can remove a sealed occurrence.
   function services(old, copy, row) {
     const identity = item => JSON.stringify([item.date, item.description, item.cost, item.nextDate]);
-    const counts = list => {
-      const result = new Map();
-      for (const item of list) result.set(identity(item), (result.get(identity(item)) ?? 0) + 1);
-      return result;
+    // Reserve unchanged occurrences first. An edit can become identical
+    // to another protected service without consuming that service.
+    const remaining = new Set(copy.keys()), protectedRows = new Set(row.keys());
+    const take = (indices, match) => {
+      for (const i of indices) if (match(i)) {
+        indices.delete(i);
+        return i;
+      }
     };
-    const prior = counts(old), incoming = counts(copy), remaining = counts(row);
-    const result = row.filter(item => {
-      const id = identity(item);
-      const remove = (prior.get(id) ?? 0) - (incoming.get(id) ?? 0);
-      if (remove <= 0) return true;
-      prior.set(id, prior.get(id) - 1);
-      return false;
-    });
-    for (const item of copy) {
-      const id = identity(item);
-      const existing = Math.max(prior.get(id) ?? 0, remaining.get(id) ?? 0);
-      if (existing) {
-        prior.set(id, existing - 1);
-        remaining.set(id, existing - 1);
-      } else result.push(item);
+    const pairs = old.map(item => ({
+      item, target: take(protectedRows, i => identity(row[i]) === identity(item)),
+      incoming: take(remaining, i => identity(copy[i]) === identity(item))
+    }));
+    const result = [...row];
+    for (const { item, target, incoming } of pairs) {
+      if (incoming !== undefined) continue;
+      const replacement = take(remaining, i => copy[i].date === item.date &&
+        (copy[i].description === item.description || copy[i].cost === item.cost));
+      if (target !== undefined) result[target] = copy[replacement];
     }
-    return result;
+    for (const index of remaining) {
+      if (take(protectedRows, i => identity(row[i]) === identity(copy[index])) === undefined) result.push(copy[index]);
+    }
+    return result.filter(Boolean);
   }
   function edit(old, previous, copy, row, field) {
     if (equal(old, copy) || equal(copy, row)) return row;
-    if (field === 'services' && Array.isArray(copy) && Array.isArray(row)) {
-      return equal(previous, row) ? services(old ?? [], copy, row) : row;
+    if (field === 'services' && Array.isArray(copy) && (row == null || Array.isArray(row))) {
+      return equal(previous, row) ? services(old ?? [], copy, row ?? []) : row;
     }
     // Vault edits materialize empty defaults on older sparse records.
-    if (old === undefined && field === 'legacyExpenses' && copy === 0) return row;
+    if (old == null && field === 'legacyExpenses' && copy === 0) return row;
     if (old === undefined && (copy == null || copy === '' || (Array.isArray(copy) && !copy.length))) return row;
     const object = value => value && typeof value === 'object' && !Array.isArray(value);
+    if (field === 'vault' && object(copy) && row == null && previous == null) row = { id: copy.id };
     if (object(copy) && object(row) && (old == null || object(old)) && (previous == null || object(previous))) {
       const result = { ...row };
       for (const key of new Set([...Object.keys(old ?? {}), ...Object.keys(copy)])) {
@@ -1595,11 +1646,13 @@ async function disableUnderLock() {
   committingChange = true;
   const photos = [...photoMemory.values()];
   const previous = raw.get(DISABLE_KEY);
-  const baselines = previous ? await discardDisableCopies(previous, memory, reconciled) : reconciled;
+  const payload = { reconciled };
+  const { found } = await observationsFor(payload, activeKey, (await readRawPhotos()).find(row => row.id === deferredId));
+  const baselines = previous ? await discardDisableCopies(previous, memory, payload.reconciled) : payload.reconciled;
   const observed = plaintextEntries();
-  if (sealedIds.observationGuard && !raw.get(observationGuard) &&
+  if (!found && missingObservation(sealedIds) &&
       observed.some(([name, text]) => (name === COLLECTION || name === WISHLIST) &&
-        memory.get(name) !== text && !baselines?.[name])) throw unsafeCopy();
+        memory.get(name) !== text)) throw unsafeCopy();
   const entries = await disableEntries(observed, baselines);
   const nonce = crypto.randomUUID();
   const baseline = new Map(observed);
@@ -1608,6 +1661,9 @@ async function disableUnderLock() {
   const stores = entries.filter(([key]) => key === COLLECTION || key === WISHLIST);
   const intents = new Map(await Promise.all(stores.map(async ([name]) =>
     [name, { name, before: baseline.has(name) ? await rotationPhotoDigest(nonce, baseline.get(name)) : null }])));
+  for (const name of intents.keys()) {
+    if (baseline.has(name)) stores.push(['before:' + name, baseline.get(name)]);
+  }
   const output = await sealText(activeKey, JSON.stringify(stores), DISABLE_KEY + nonce);
   const marker = { nonce, copies, written: 0, output };
   // Seal any actual merges first. Thus every disable output has an exact
@@ -1616,7 +1672,9 @@ async function disableUnderLock() {
   if (changed.length) {
     const next = new Map(entries);
     const snapshots = { ...baselines };
-    for (const [name, value] of changed) snapshots[name] = { plain: baseline.get(name), sealed: value };
+    for (const [name, value] of changed) snapshots[name] = {
+      plain: baseline.get(name), sealed: value, sequence: nextSequence(baselines?.[name], revision)
+    };
     const history = rememberIds({ entries, revision, sealedIds });
     const text = JSON.stringify({ revision: revision + 1, entries, handledWishlist, quarantinedCollection,
       sealedIds: history, reconciled: snapshots });
