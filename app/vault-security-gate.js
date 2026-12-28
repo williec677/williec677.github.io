@@ -12,6 +12,27 @@ export function wishlistReceipt(nonce) {
     parseInt(digit, 16).toString(2).padStart(4, '0')).join('').replaceAll('0', ' ').replaceAll('1', '\t') + '\n';
 }
 
+// A writer holding the store lock can witness the previous destination
+// even when the publishing tab no longer exists. Transfer that evidence
+// before serializing a new revision or replacing a neutral placeholder.
+export function witnessDestination(storage, name, previous, wishlist) {
+  const marker = JSON.parse(storage.getItem(DISABLE_KEY));
+  if (!marker?.nonce) return;
+  const bit = wishlist ? 2 : 1;
+  if ((marker.cleaning & bit) && !(marker.cleaned & bit) &&
+      (wishlist ? previous === '[]\n' : JSON.parse(previous)?.revision === 'vault-cleanup')) {
+    marker.cleaned |= bit;
+  } else {
+    const intent = marker.intent;
+    if (intent?.name !== name || !intent.vacant || intent.verified) return;
+    if (previous == null) intent.independent = 1;
+    else if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) :
+        JSON.parse(previous).revision === marker.nonce) intent.verified = 1;
+    else return;
+  }
+  storage.setItem(DISABLE_KEY, JSON.stringify(marker));
+}
+
 function hasSealedVault() {
   try {
     return Boolean(localStorage.getItem(SEALED_KEY) || localStorage.getItem(STAGING_KEY));

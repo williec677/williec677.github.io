@@ -1,4 +1,4 @@
-import { wishlistReceipt, DISABLE_KEY } from './vault-security-gate.js';
+import { witnessDestination } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
 
@@ -59,16 +59,7 @@ export function openWishlist() {
         // A pending handoff belongs to this storage area only. Transfer
         // proof before replacing the array, even if the serializer trims it.
         const prior = target.getItem(WISHLIST_KEY);
-        if (prior?.startsWith('\n')) {
-          const key = DISABLE_KEY;
-          const marker = JSON.parse(target.getItem(key));
-          const intent = marker?.intent;
-          if (intent?.name === WISHLIST_KEY && intent.vacant && !intent.verified &&
-              typeof marker.nonce === 'string' && prior.startsWith(wishlistReceipt(marker.nonce))) {
-            intent.verified = 1;
-            target.setItem(key, JSON.stringify(marker));
-          }
-        }
+        witnessDestination(target, WISHLIST_KEY, prior, true);
         target.setItem(WISHLIST_KEY, JSON.stringify(watches));
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');

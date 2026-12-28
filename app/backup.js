@@ -1,4 +1,4 @@
-import { photoLock, supportLock } from './vault-security-gate.js';
+import { photoLock, supportLock, witnessDestination } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { openCollection, newId, backupText, collectionNotice, MAX_FILE, parseBackup, today, vaultCSV, vaultEdit } from '../watch-search/collection-store.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
@@ -349,7 +349,10 @@ function observedStorage(write) {
     get length() { return localStorage.length; },
     key: index => localStorage.key(index),
     getItem: key => localStorage.getItem(key),
-    setItem: write
+    setItem(key, value) {
+      if (key === COLLECTION_KEY) witnessDestination(localStorage, key, localStorage.getItem(key), false);
+      return write(key, value);
+    }
   };
 }
 
@@ -927,7 +930,8 @@ function serviceLabel(description) {
 
 function continuesLabel(before, after) {
   const original = serviceLabel(before), current = serviceLabel(after);
-  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed by ') || current.startsWith(original + ' completed at ')) return true;
+  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed by ') || (current.startsWith(original + ' completed at ') &&
+      /\b(?:center|centre|shop|workshop|dealer|boutique|factory|studio|facility)$/.test(current))) return true;
   const stem = text => text.replace(/(at)(?:ion|ed|ing|e)$/, '$1').replace(/(\w{4,})(?:ed|ing)$/, '$1');
   return stem(original) === stem(current);
 }
