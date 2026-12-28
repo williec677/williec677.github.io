@@ -4671,6 +4671,7 @@ round8('R18-1 empty destination after a hard stop restores the encrypted input',
 });
 
 // Round 19. Snapshot the failed publication before compensation can run.
+const inspection19 = sameDayService('Inspection',100);
 for (const variant of ['empty','wishlist','addition','published','quota','marker']) {
   round8('R19-1 vacant destination '+variant,async t => {
     const {c,vault,plain,write,reload} = await retained13(t);
@@ -4726,7 +4727,7 @@ for (const [finding,variant] of [[2,'correct'],[2,'unchanged'],[2,'empty'],[3,'p
   [4,'re-add'],[4,'delete'],[4,'model'],[4,'rejected']]) {
   round8('R19-'+finding+' rollback '+variant,async t => {
     const c = await fixture(t), db = c.shared.openCollection(c.storage);
-    const services = variant === 'empty' ? [] : [inspect12];
+    const services = variant === 'empty' ? [] : [inspection19];
     const original = c.shared.vaultEdit({services,notes:'Original'},c.watch);
     await db.update(original,db.load().revision);
     const second = (variant === 'delete' || finding === 2 && variant !== 'empty') &&
@@ -4768,7 +4769,7 @@ for (const [finding,variant] of [[2,'correct'],[2,'unchanged'],[2,'empty'],[3,'p
     const rows = db.load().watches;
     assert.equal(rows[0].notes,'Original');
     if (variant === 'model') assert.equal(rows[0].model,'Later');
-    assert.deepEqual(rows[0].vault.services,finding === 3 ? [{...inspect12,description:'Checked'}] :
+    assert.deepEqual(rows[0].vault.services,finding === 3 ? [{...inspection19,description:'Checked'}] :
       variant === 're-add' ? imported : services);
     assert.deepEqual(rows.slice(1),second && variant !== 'delete' ? [second] : []);
     assert.equal(c.backup.importJournalState(),'none');
@@ -4778,14 +4779,14 @@ for (const [finding,variant] of [[2,'correct'],[2,'unchanged'],[2,'empty'],[3,'p
 for (const variant of ['trim','rename','null']) {
   round8('R19-'+(variant === 'null' ? 6 : 5)+' retained '+variant,async t => {
     const {c,vault,plain,write,reload} = await retained13(t);
-    const row = c.shared.vaultEdit({services:[inspect12]},c.watch);
+    const row = c.shared.vaultEdit({services:[inspection19]},c.watch);
     row.vault.services[0].description += ' ';
     delete row.vault.services[0].nextDate;
     row.vault.legacyExpenses = 0;
     plain.watches = [row];
     plain.revision = 'retained';
     await vault.enableEncryption(PASS);
-    const protectedRow = c.shared.vaultEdit({services:variant === 'rename' ? [inspect12] : []},c.watch);
+    const protectedRow = c.shared.vaultEdit({services:variant === 'rename' ? [inspection19] : []},c.watch);
     protectedRow.vault.legacyExpenses = 4567;
     await c.db.update(protectedRow,c.db.load().revision);
     write();
@@ -4811,12 +4812,12 @@ for (const variant of ['trim','rename','null']) {
 for (const rename of [false,true]) {
   round8('R19-7 service order rename='+rename,async t => {
     const c = await fixture(t);
-    const before = [inspect12,inspect12];
-    const written = [{...inspect12,cost:800,nextDate:'2028-01-01'},changed12];
+    const before = [inspection19,inspection19];
+    const written = [{...inspection19,cost:800,nextDate:'2028-01-01'},changed12];
     const extra = {...written[0],description:rename ? 'Checked' : 'Strap',nextDate:rename ? '2028-01-01' : '2029-01-01'};
-    const live = [extra,changed12,{...inspect12,cost:300}];
-    const expected = rename ? [inspect12,{...inspect12,description:'Checked'},live[2]] :
-      [inspect12,live[2],extra];
+    const live = [extra,changed12,{...inspection19,cost:300}];
+    const expected = rename ? [inspection19,{...inspection19,description:'Checked'},live[2]] :
+      [inspection19,live[2],extra];
     if (rename) live.reverse();
     await checkServiceRecovery(t,c,c.shared.openCollection(c.storage),before,written,live,expected,true);
   });
@@ -4826,7 +4827,7 @@ for (const wish of [false,true]) {
   round8('R19-8 reordered deletion wishlist='+wish,async t => {
     const {c,vault,plain,write,reopen,reload} = await retained13(t);
     const key = wish ? WISH : COLLECTION;
-    const row = wish ? {...wanted} : c.shared.vaultEdit({services:[inspect12]},c.watch);
+    const row = wish ? {...wanted} : c.shared.vaultEdit({services:[inspection19]},c.watch);
     plain.watches = [row];
     write(wish ? [row] : plain,key);
     await vault.enableEncryption(PASS);
