@@ -831,7 +831,7 @@ function undoFields(before, written, live) {
       reserved.add(prior.id);
       return false;
     });
-    pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, true);
+    pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, new Set(original.map(entry => entry.id)));
     const restored = undoRows(original, imported, current);
     const remaining = new Map(restored.map(entry => [entry.id, entry.row]));
     const ordered = [];
@@ -856,8 +856,8 @@ function undoFields(before, written, live) {
 }
 
 // Exact matches (including their occurrence numbers) already share an ID.
-// Resolve only mutual, unique best matches among the remaining peers.
-function pairDatedRows(written, rows, live = false) {
+// Prefer mutual unique matches before resolving a single renamed continuation.
+function pairDatedRows(written, rows, live = null) {
   const dates = new Map();
   for (const [side, list] of [written, rows].entries()) {
     const other = new Set((side ? written : rows).map(entry => entry.id));
@@ -894,6 +894,23 @@ function pairDatedRows(written, rows, live = false) {
       for (const write of writes) {
         const peer = best(write, peers);
         if (peer && best(peer, writes) === write) pairs.push([write, peer]);
+      }
+      // One renamed original can share its imported cost with additions.
+      // Prefer populated evidence above, then a stable order independent of cost.
+      if (!pairs.length && live && writes.size === 1 && peers.size > 1) {
+        const [write] = writes;
+        if (live.has(write.id) && write.row.description && write.row.cost != null) {
+          const candidates = [...peers].filter(peer => peer.row.cost === write.row.cost);
+          const evidence = peer => Object.keys(write.row).filter(key => key !== 'date' && key !== 'cost' &&
+            write.row[key] != null && write.row[key] !== '' && write.row[key] === peer.row[key]).length;
+          const most = candidates.reduce((n, peer) => Math.max(n, evidence(peer)), 0);
+          const tied = candidates.filter(peer => evidence(peer) === most);
+          const rank = ({ row }) => stable({ ...row, cost: null });
+          if (tied.length > 1 && ![...peers].some(peer => peer.row.description === write.row.description)) {
+            tied.sort((a, b) => rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0);
+            pairs.push([write, tied[0]]);
+          }
+        }
       }
       // A date identifies a value-history point, but is insufficient to
       // link an unrelated replacement service to a removed original.
@@ -1023,6 +1040,14 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         return;
       }
       if (current === original) return;
+      // A restored service can exactly equal an import addition. Remember
+      // the fresh collection revision before publishing it, then mark it
+      // complete so subsequent user edits are never undone on restart.
+      if (key === COLLECTION_KEY && snapshot.rollbackRevision &&
+          (snapshot.rollbackComplete || jsonOr(current, null)?.revision === snapshot.rollbackRevision)) {
+        kept = true;
+        return;
+      }
       if (key === RECOVERY_KEY && uncertain) { kept = true; return; }
       let value = current;
       const history = snapshot.history?.[key] ?? [];
@@ -1037,8 +1062,17 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         }
       }
       if (value === current) return;
+      const checkpoint = key === COLLECTION_KEY && value !== original && jsonOr(value, null)?.revision;
+      if (checkpoint) {
+        snapshot.rollbackRevision = checkpoint;
+        persistJournal(snapshot);
+      }
       if (value == null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);
+      if (checkpoint) {
+        snapshot.rollbackComplete = true;
+        persistJournal(snapshot);
+      }
     };
     if (key === COLLECTION_KEY || key === WISHLIST_KEY) {
       await (vaultModule.default ?? globalThis.VaultStore).locked(key, async () => restore());

@@ -2741,40 +2741,44 @@ for (const [finding,scenario] of [['2','removed'],['2','unchanged'],['3','additi
         expected = rename(before);
       }
     }
-    await other.update(c.shared.vaultEdit({services:before},c.watch),other.load().revision);
-    const source = (await c.backup.buildBundle(c)).collection;
-    source.watches = [c.shared.vaultEdit({services:written},c.watch)];
-    let interruptions = interrupt ? 2 : 0;
-    const remove = c.storage.removeItem.bind(c.storage);
-    t.mock.method(c.storage,'removeItem',key => {
-      if (interruptions && key === c.backup.IMPORT_JOURNAL_KEY && c.storage.getItem(key)) {
-        interruptions--;
-        throw Error('Interrupted journal removal');
-      }
-      remove(key);
-    });
-    c.onRead = async () => {
-      const state = other.load();
-      if (!require('node:util').isDeepStrictEqual(state.watches[0].vault.services,written)) return;
-      c.onRead = null;
-      if (scenario !== 'unchanged') await other.update(c.shared.vaultEdit({services:live},state.watches[0]),state.revision);
-      throw Error('Verification interrupted');
-    };
-    await importRecords(c,source,'replace',interrupt ? /recovery copy/i : /restored|kept|put back/i);
-    assert.equal(c.onRead,null);
-    const check = () => assert.deepEqual(other.load().watches[0].vault.services,expected);
-    check();
-    if (interrupt) {
-      assert.equal(c.backup.importJournalState(),'active');
-      await assert.rejects(c.backup.recoverInterruptedImport(c.latestPhotos),/Interrupted journal removal/);
-      check();
-      await c.backup.recoverInterruptedImport(c.latestPhotos);
-      check();
-      await c.backup.recoverInterruptedImport(c.latestPhotos);
-      check();
-    }
-    assert.equal(c.backup.importJournalState(),'none');
+    await checkServiceRecovery(t,c,other,before,written,live,expected,interrupt,scenario !== 'unchanged');
   });
+}
+
+async function checkServiceRecovery(t,c,other,before,written,live,expected,interrupt,edit=true) {
+  await other.update(c.shared.vaultEdit({services:before},c.watch),other.load().revision);
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches = [c.shared.vaultEdit({services:written},c.watch)];
+  let interruptions = interrupt ? 2 : 0;
+  const remove = c.storage.removeItem.bind(c.storage);
+  t.mock.method(c.storage,'removeItem',key => {
+    if (interruptions && key === c.backup.IMPORT_JOURNAL_KEY && c.storage.getItem(key)) {
+      interruptions--;
+      throw Error('Interrupted journal removal');
+    }
+    remove(key);
+  });
+  c.onRead = async () => {
+    const state = other.load();
+    if (!require('node:util').isDeepStrictEqual(state.watches[0].vault.services,written)) return;
+    c.onRead = null;
+    if (edit) await other.update(c.shared.vaultEdit({services:live},state.watches[0]),state.revision);
+    throw Error('Verification interrupted');
+  };
+  await importRecords(c,source,'replace',interrupt ? /recovery copy/i : /restored|kept|put back/i);
+  assert.equal(c.onRead,null);
+  const check = () => assert.deepEqual(other.load().watches[0].vault.services,expected);
+  check();
+  if (interrupt) {
+    assert.equal(c.backup.importJournalState(),'active');
+    await assert.rejects(c.backup.recoverInterruptedImport(c.latestPhotos),/Interrupted journal removal/);
+    check();
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    check();
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    check();
+  }
+  assert.equal(c.backup.importJournalState(),'none');
 }
 
 for (const scenario of ['keys and values','values only','both identical','differing','retry']) {
@@ -2805,7 +2809,8 @@ for (const scenario of ['keys and values','values only','both identical','differ
     vault.install(c.storage);
     t.after(() => vault._debug.reset(c.storage));
     if (differing) {
-      await assert.rejects(vault.unlock(PASS),/Quota/);
+      await vault.unlock(PASS); // R12-5 defers bookkeeping when the retry also exceeds quota.
+      assert.equal(vault.status().mode,'unlocked');
       assert.equal(c.storage.m.get(WISH),rawWish);
       assert.equal(c.storage.m.get(COLLECTION),plain);
       assert.equal(c.storage.m.get(vault.SEALED_KEY),envelope);
@@ -2832,3 +2837,252 @@ for (const scenario of ['keys and values','values only','both identical','differ
     assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[]);
   });
 }
+
+// Round 12. Reuse the interrupted rollback checks for earlier service shapes.
+const inspect12 = sameDayService('Inspection',100);
+const polish12 = sameDayService('Polish',200);
+const repair12 = sameDayService('Repair',4500);
+const imported12 = sameDayService('Imported',300);
+const later12 = {...polish12,date:'2026-02-02'};
+const changed12 = {...inspect12,cost:900};
+const checked12 = {...changed12,description:'Checked'};
+const extra12 = {...changed12,description:'Polish'};
+const restored12 = {...checked12,cost:100};
+const repairLater12 = {...repair12,date:'2025-02-01'};
+const serviceCases12 = [
+  ['R12-3 collision',[inspect12],[changed12,{...polish12,cost:100}],[extra12,{...polish12,cost:100}],[{...polish12,cost:100}]],
+  ['R12-3 remove addition',[inspect12],[inspect12,polish12],[inspect12,polish12],[inspect12]],
+  ['R12-4 tie',[inspect12],[changed12],[checked12,extra12],[restored12,extra12]],
+  ['R12-4 reverse',[inspect12],[changed12],[extra12,checked12],[restored12,extra12]],
+  ['R12-4 three',[inspect12],[changed12],[checked12,extra12,sameDayService('Strap',900)],[restored12,extra12,sameDayService('Strap',900)]],
+  ...[[inspect12,repair12],[repair12,inspect12],[inspect12,inspect12],[inspect12,imported12]].map((rows,i) =>
+    ['R12-3 R8 order '+i,rows,[imported12],[imported12,later12],[...rows,later12]]),
+  ['R12-3 R9 inspection',[inspect12],[repairLater12],[repairLater12,polish12],[inspect12,polish12]],
+  ['R12-3 R9 polish',[polish12],[repairLater12],[inspect12,repairLater12],[polish12,inspect12]],
+  ['R12-3 R9 cost',[inspect12,repairLater12],[inspect12],[{...inspect12,cost:300},{...polish12,date:repairLater12.date}],
+    [{...inspect12,cost:300},repairLater12,{...polish12,date:repairLater12.date}]],
+  ['R12-3 R9 duplicate',[inspect12,polish12],[changed12,polish12],[checked12,polish12],[restored12,polish12]]
+];
+for (const variant of ['first','second','addition']) {
+  const rows = variant === 'addition' ? [inspect12] : [inspect12,sameDayService('Repair',200)];
+  const written = rows.map(row => ({...row,cost:row.cost+800}));
+  const rename = list => list.map((row,i) => i === Number(variant === 'second') ? {...row,description:'Renamed'} : row);
+  const extra = variant === 'addition' ? [sameDayService('Polish',400)] : [];
+  serviceCases12.push(['R12-3 R10 '+variant,rows,written,[...rename(written),...extra],[...rename(rows),...extra]]);
+}
+for (const [name,before,written,live,expected] of serviceCases12) {
+  for (const restart of [true,false]) {
+    if (!restart && / R(8|9|10) /.test(name)) continue;
+    round8(name+' restart='+restart,async t => {
+      const c = await fixture(t);
+      await checkServiceRecovery(t,c,c.shared.openCollection(c.storage),before,written,live,expected,restart);
+    });
+  }
+}
+
+for (const variant of ['edit','direct','delete','wishlist','sealed','conflict']) {
+  round8('R12-1 retained copy '+variant,async t => {
+    const {c,vault,reopen} = await setupPhotos(t);
+    const late = {...c.watch,id:'late-watch',model:'Late'};
+    const plain = {...JSON.parse(c.storage.getItem(COLLECTION)),watches:[late]};
+    const wish = {...wanted,id:'late-wish'};
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    await vault.lock();
+    c.storage.m.set(COLLECTION,JSON.stringify(plain));
+    if (variant === 'wishlist') c.storage.m.set(WISH,JSON.stringify([wish]));
+    reopen();
+    await vault.unlock(PASS);
+    assert.deepEqual(c.db.load().watches.map(row => row.model),['Digital','Late']);
+    assert.equal(c.storage.m.get(COLLECTION),JSON.stringify(plain));
+    const sealed = ['sealed','conflict'].includes(variant);
+    if (sealed) await c.db.update({...late,notes:'Protected'},c.db.load().revision);
+    await vault.flush();
+    await vault.lock();
+    if (variant === 'delete') plain.watches = [];
+    else if (variant === 'wishlist') c.storage.m.set(WISH,JSON.stringify([{...wish,model:'Wish edited'}]));
+    else if (variant !== 'sealed') late.notes = 'New notes';
+    c.storage.m.set(COLLECTION,JSON.stringify(plain));
+    reopen();
+    if (variant !== 'direct') {
+      await vault.unlock(PASS);
+      if (variant === 'edit') assert.equal(c.db.load().watches[1].notes,'New notes');
+    }
+    if (variant === 'conflict') {
+      await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+      assert.equal(c.db.load().watches[1].notes,'Protected');
+      assert.equal(c.storage.m.get(COLLECTION),JSON.stringify(plain));
+      return;
+    }
+    await vault.disableEncryption(PASS);
+    assert.equal(vault.status().mode,'plain');
+    assert.ok(!c.storage.m.has(vault.SEALED_KEY));
+    const rows = c.db.load().watches;
+    assert.deepEqual(rows.map(row => row.model),variant === 'delete' ? ['Digital'] : ['Digital','Late']);
+    if (variant === 'wishlist') assert.equal(JSON.parse(c.storage.getItem(WISH))[1].model,'Wish edited');
+    else if (variant !== 'delete') assert.equal(rows[1].notes,sealed ? 'Protected' : 'New notes');
+  });
+}
+
+const disabling12 = 'mrtictoctalk:vault-disabling:v1';
+for (const variant of ['edit','delete','mixed','wishlist','untouched','legacy','direct retry']) {
+  round8('R12-2 interrupted disable '+variant,async t => {
+    const {c,vault,idb,reopen} = await setupPhotos(t);
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    let writes = idb.state.writeCount;
+    let changed = false;
+    if (variant === 'untouched') idb.state.failWrites = 1;
+    else Object.defineProperty(idb.state,'writeCount',{get:() => writes,set(value) {
+      writes = value;
+      if (!changed && c.storage.m.has(disabling12)) {
+        changed = true;
+        if (variant === 'direct retry') idb.state.failWrites = 1;
+        const plain = JSON.parse(c.storage.m.get(COLLECTION));
+        if (variant === 'delete') plain.watches = [];
+        else if (variant !== 'wishlist') plain.watches[0].notes = 'Older tab edit';
+        c.storage.m.set(COLLECTION,JSON.stringify(plain));
+        c.storage.m.set(WISH,JSON.stringify(['delete','mixed'].includes(variant) ? [] : [{...wanted,model:'Wish edited'}]));
+      }
+    }});
+    await assert.rejects(vault.disableEncryption(PASS));
+    assert.ok(c.storage.m.has(disabling12) && c.storage.m.has(vault.SEALED_KEY));
+    if (variant === 'legacy') {
+      const {nonce,copies} = JSON.parse(c.storage.m.get(disabling12));
+      c.storage.m.set(disabling12,JSON.stringify({nonce,copies}));
+    }
+    if (variant !== 'direct retry') {
+      await vault.lock();
+      reopen();
+      await vault.unlock(PASS);
+    }
+    if (variant === 'legacy') {
+      assert.equal(JSON.parse(c.storage.m.get(WISH))[0].model,'Wish edited');
+      assert.equal(JSON.parse(c.storage.m.get(COLLECTION)).watches[0].notes,'Older tab edit');
+      assert.equal(c.db.load().watches[0].notes,'');
+      return;
+    }
+    await vault.disableEncryption(PASS);
+    assert.equal(vault.status().mode,'plain');
+    assert.ok(!c.storage.m.has(vault.SEALED_KEY));
+    assert.deepEqual(c.db.load().watches.map(row => row.notes),variant === 'delete' ? [] :
+      [['wishlist','untouched'].includes(variant) ? '' : 'Older tab edit']);
+    assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),['delete','mixed'].includes(variant) ? [] :
+      [variant === 'untouched' ? wanted : {...wanted,model:'Wish edited'}]);
+  });
+}
+
+for (const variant of ['keys and values','values only','deletion','merged','partial']) {
+  round8('R12-5 disable quota '+variant,async t => {
+    const {c,vault,reopen} = await setupPhotos(t);
+    c.storage.setItem(WISH,JSON.stringify([wanted]));
+    await vault.enableEncryption(PASS);
+    const late = {...wanted,id:'late-wish'};
+    const retained = JSON.stringify(variant === 'merged' ? [late] : [wanted,late]);
+    if (variant !== 'partial') c.storage.m.set(WISH,retained);
+    const size = (key,value) => value.length+(variant === 'values only' ? 0 : key.length);
+    const usage = () => [...c.storage.m].reduce((n,[k,v]) => n+size(k,v),0);
+    const limit = usage()+245;
+    c.storage.failOn = (key,value) => usage()-(c.storage.m.has(key) ? size(key,c.storage.m.get(key)) : 0)+size(key,value)>limit;
+    if (variant !== 'merged') {
+      await assert.rejects(vault.disableEncryption(PASS),/Quota/);
+      assert.ok(!c.storage.m.has(disabling12));
+      if (variant === 'partial') {
+        assert.ok(!c.storage.m.has(WISH) && !c.storage.m.has(COLLECTION));
+        return;
+      }
+    }
+    for (let n=0;n<2;n++) {
+      await vault.lock();
+      reopen();
+      if (variant === 'merged') {
+        await assert.rejects(vault.unlock(PASS),/Quota/);
+        assert.equal(c.storage.m.get(WISH),retained);
+        assert.equal(vault.status().mode,'locked');
+        c.storage.failOn = null;
+        await vault.unlock(PASS);
+        assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[wanted,late]);
+        return;
+      }
+      await vault.unlock(PASS);
+      assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[wanted]);
+      assert.equal(c.storage.m.get(WISH),retained);
+    }
+    c.storage.failOn = null;
+    await vault.lock();
+    await vault.unlock(PASS);
+    if (variant === 'deletion') {
+      c.storage.setItem(WISH,'[]');
+      await vault.flush();
+      await vault.lock();
+      reopen();
+      await vault.unlock(PASS);
+      assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[]);
+    }
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),variant === 'deletion' ? [late] : [wanted,late]);
+  });
+}
+
+for (const variant of ['deleted','edited','addition','legacy','fallback','conflict','later edit']) {
+  round8('R12-6 held history '+variant,async t => {
+    const {c,vault,reopen} = await setupPhotos(t);
+    const held = (id,index) => ({key:'old',index,record:{id,model:'Original'}});
+    const a = held('held-a',0), b = held('held-b',1);
+    if (variant === 'fallback') delete b.record.id;
+    const original = JSON.parse(c.storage.getItem(COLLECTION));
+    original.held = [a,b];
+    if (variant === 'conflict') original.conflicts = [[c.watch,{...c.watch,model:'Other'}]];
+    c.storage.setItem(COLLECTION,JSON.stringify(original));
+    await vault.enableEncryption(PASS);
+    const edited = {...b,record:{...b.record,model:'Protected'}};
+    c.storage.setItem(COLLECTION,JSON.stringify({...original,revision:'next',held:[edited],conflicts:[]}));
+    await vault.flush();
+    await vault.lock();
+    if (variant === 'legacy') {
+      const crypto = await load('app/crypto.mjs');
+      const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
+      const data = JSON.parse(box.text);
+      delete data.sealedIds.held;
+      c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(data),box.iterations));
+    }
+    if (variant === 'addition') original.held.push(held('late',2));
+    c.storage.m.set(COLLECTION,JSON.stringify(original));
+    reopen();
+    await vault.unlock(PASS);
+    assert.deepEqual(c.db.load().held,[edited]);
+    if (variant === 'legacy') {
+      await assert.rejects(vault.disableEncryption(PASS),/recovery/);
+      assert.equal(c.storage.m.get(COLLECTION),JSON.stringify(original));
+      return;
+    }
+    if (variant === 'later edit') {
+      b.record.model = 'Later';
+      c.storage.m.set(COLLECTION,JSON.stringify(original));
+    }
+    await vault.disableEncryption(PASS);
+    const state = c.db.load();
+    assert.deepEqual(state.conflicts,[]);
+    assert.deepEqual(state.held,variant === 'addition' ? [edited,original.held[2]] : [variant === 'later edit' ? b : edited]);
+  });
+}
+
+round8('R12-2 interrupted merged output retains a subsequent edit',async t => {
+  const {c,vault,idb,reopen} = await setupPhotos(t);
+  c.storage.setItem(WISH,JSON.stringify([wanted]));
+  await vault.enableEncryption(PASS);
+  const late = {...wanted,id:'late-wish'};
+  c.storage.m.set(WISH,JSON.stringify([late]));
+  idb.state.failWrites = 1;
+  await assert.rejects(vault.disableEncryption(PASS));
+  assert.deepEqual(JSON.parse(c.storage.m.get(WISH)),[wanted,late]);
+  assert.ok(!c.storage.m.get(disabling12).includes('late-wish'));
+  late.model = 'Edited after abort';
+  c.storage.m.set(WISH,JSON.stringify([late]));
+  await vault.lock();
+  reopen();
+  await vault.unlock(PASS);
+  assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[late]);
+  await vault.disableEncryption(PASS);
+  assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),[late]);
+});
