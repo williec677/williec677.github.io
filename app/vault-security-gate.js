@@ -12,6 +12,10 @@ export function wishlistReceipt(nonce) {
     parseInt(digit, 16).toString(2).padStart(4, '0')).join('').replaceAll('0', ' ').replaceAll('1', '\t') + '\n';
 }
 
+// A compensated partial input must stay distinguishable from a user
+// edit back to the same bytes until the marker acknowledges its restore.
+export const compensationPrefix = nonce => '\t' + wishlistReceipt(nonce);
+
 // A writer holding the store lock can witness the previous destination
 // even when the publishing tab no longer exists. Transfer that evidence
 // before serializing a new revision or replacing a neutral placeholder.
@@ -25,14 +29,27 @@ export function witnessDestination(storage, name, previous, wishlist) {
     if (!wishlist && previous != null) revision = JSON.parse(previous)?.revision;
   } catch { return; } // Unreadable bytes are never evidence.
   const bit = wishlist ? 2 : 1;
-  if ((marker.cleaning & bit) && !(marker.cleaned & bit) &&
-      (wishlist ? previous === '[]\n' : revision === 'vault-cleanup')) {
-    marker.cleaned |= bit;
+  if ((marker.undo & bit) && !(marker.undone & bit) &&
+      (previous == null || previous.startsWith(compensationPrefix(marker.nonce)))) {
+    marker.undone |= bit;
+  } else if ((marker.cleaning & bit) && !(marker.cleaned & bit)) {
+    // A writer which still sees the originals cancels the pending
+    // cleanup. Only a neutral predecessor proves an independent start.
+    if (wishlist ? previous === '[]\n' : revision === 'vault-cleanup') marker.cleaned |= bit;
+    else marker.cleaning &= ~bit;
   } else {
     const intent = marker.intent;
     if (intent?.name !== name || !intent.vacant || intent.verified) return;
-    if (previous == null) intent.independent = 1;
-    else if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) :
+    if (previous == null) {
+      // Vacancy alone is not a write. Commit this reserved bit only once
+      // setItem has returned and only for the same pending handoff.
+      return () => {
+        if (storage.getItem(DISABLE_KEY) !== text) return;
+        intent.independent = 1;
+        storage.setItem(DISABLE_KEY, JSON.stringify(marker));
+      };
+    }
+    if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) :
         revision === marker.nonce) intent.verified = 1;
     else return;
   }
@@ -100,12 +117,15 @@ export function collectionBoundary(storage) {
     return key === collectionKey ? collectionRead(this, text) : text;
   };
   proto.setItem = function (key, value) {
+    let acknowledge;
     if (key === collectionKey) {
       const previous = getItem.call(this, key);
-      witnessDestination(this, key, previous, false);
+      acknowledge = witnessDestination(this, key, previous, false);
       witnessRollback(this, previous);
     }
-    return setItem.call(this, key, value);
+    const result = setItem.call(this, key, value);
+    acknowledge?.();
+    return result;
   };
   Object.defineProperty(proto.setItem, boundary, { value: true });
   const original = { getItem, setItem };

@@ -59,8 +59,9 @@ export function openWishlist() {
         // A pending handoff belongs to this storage area only. Transfer
         // proof before replacing the array, even if the serializer trims it.
         const prior = target.getItem(WISHLIST_KEY);
-        witnessDestination(target, WISHLIST_KEY, prior, true);
+        const acknowledge = witnessDestination(target, WISHLIST_KEY, prior, true);
         target.setItem(WISHLIST_KEY, JSON.stringify(watches));
+        acknowledge?.();
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }

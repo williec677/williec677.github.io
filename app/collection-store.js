@@ -1,4 +1,4 @@
-import { vaultLock, supportLock, wishlistReceipt, DISABLE_KEY, collectionBoundary, collectionRead, witnessRollback } from './vault-security-gate.js';
+import { vaultLock, supportLock, wishlistReceipt, compensationPrefix, DISABLE_KEY, collectionBoundary, collectionRead, witnessRollback } from './vault-security-gate.js';
 export { vaultLock };
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
@@ -158,14 +158,17 @@ function observeReplacement(name, previous) {
 
 function observeStorageEvent(event) {
   if (event.storageArea !== storageRef) return;
-  if (event.key === COLLECTION && event.oldValue && mode === 'locked' && raw.get(observationWatermark)) {
+  const history = event.key === COLLECTION && event.oldValue;
+  const wishlist = event.key === WISHLIST && event.newValue && mode === 'locking' && revision === 1;
+  if (wishlist || (history && (mode === 'locking' || (mode === 'locked' && raw.get(observationWatermark))))) {
     // Events from another realm may arrive after the key has been dropped.
     // Persist only envelope-bound fingerprints, never service or watch data.
     const envelope = raw.get(SEALED_KEY);
     lateVisibility = lateVisibility.then(async () => {
-      const rows = JSON.parse(event.oldValue).watches;
+      const rows = history ? JSON.parse(event.oldValue).watches : [];
       const base = await rotationPhotoDigest(visibilityKey, envelope);
       const seen = new Set(JSON.parse(raw.get(visibilityKey) ?? '[]'));
+      if (wishlist) seen.add(await rotationPhotoDigest(base, WISHLIST + event.newValue));
       for (const row of rows) if (row.vault?.services?.length) {
         seen.add(await serviceFingerprint(base, row));
       }
@@ -211,6 +214,11 @@ function installStorage(storage) {
       if (!isLocal(this) && (key === COLLECTION || key === WISHLIST)) {
         const previous = native.getItem.call(this, key);
         if (loadedEnvelope && previous === raw.get(key) && native.getItem.call(this, SEALED_KEY) === loadedEnvelope) {
+          if (previous == null) {
+            const result = native.setItem.call(this, key, value);
+            try { observeReplacement(key, previous); } catch { /* Already written. */ }
+            return result;
+          }
           try { observeReplacement(key, previous); } catch { /* Keep independent storage usable. */ }
         }
       }
@@ -1664,6 +1672,25 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       } catch { /* Without a readable copy, keep the protected history. */ }
     }
   }
+  // A Wishlist change can arrive after the first lock has already
+  // captured the other store. Require the same envelope, exact event
+  // bytes and all prior IDs before using that first comparison point.
+  if (!setup && !disabling && payload.revision === 1 && raw.get(scrubbedKey) === '1' &&
+      !payload.reconciled?.[WISHLIST] && raw.get(visibilityKey)) {
+    const prior = new Map(payload.entries).get(WISHLIST), text = raw.get(WISHLIST);
+    if (prior && text && prior !== text) {
+      const base = await rotationPhotoDigest(visibilityKey, envelope);
+      const digest = await rotationPhotoDigest(base, WISHLIST + text);
+      if (JSON.parse(raw.get(visibilityKey) ?? '[]').includes(digest) && raw.get(WISHLIST) === text) {
+        try {
+          const ids = new Set(JSON.parse(text).map(row => row.id));
+          if (JSON.parse(prior).every(row => ids.has(row.id))) {
+            (payload.reconciled ??= {})[WISHLIST] = { plain: prior, sealed: prior, pending: true, sparse: true };
+          }
+        } catch { /* Keep unreadable copies separate. */ }
+      }
+    }
+  }
   const independent = !setup && !disabling && !retryMetadata &&
     checkUnreservedCopies(new Map(payload.entries), payload.sealedIds, payload.reconciled, plaintextEntries(), payload);
   if (disabling) payload.reconciled = await discardDisableCopies(disabling, new Map(payload.entries), payload.reconciled, opened.key);
@@ -1777,6 +1804,9 @@ export async function lock() {
     reserveObservationGuard();
     const observation = sessionObservation();
     if (observation) await sealedLock(() => persistSessionObservation(observation));
+    // Events can queue further fingerprints while a digest is pending.
+    let pending;
+    do { pending = lateVisibility; await pending; } while (pending !== lateVisibility);
   } catch (error) {
     if (mode === 'locking') mode = 'unlocked';
     emit();
@@ -1867,6 +1897,14 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
     delete result[name];
   }
   for (const name of [COLLECTION, WISHLIST]) {
+    const before = saved.get('before:' + name);
+    if ((marker.undo & bit(name)) && before != null &&
+        raw.get(name) === compensationPrefix(nonce) + before) {
+      // A stop after the tagged restore but before its acknowledgement.
+      marker.undone |= bit(name);
+      raw.set(DISABLE_KEY, JSON.stringify(marker));
+      if (raw.get(name) === compensationPrefix(nonce) + before) raw.set(name, before);
+    }
     if (marker.undone & bit(name)) continue;
     // The restore may have landed just before its acknowledgement.
     if ((marker.undo & bit(name)) && raw.get(name) == null && !saved.has('before:' + name)) continue;
@@ -1928,9 +1966,9 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
     }
   }
   for (const [name, text] of plaintextEntries()) {
-    if ((marker.undone & bit(name)) ||
-        ((marker.undo & bit(name)) && text === saved.get('before:' + name))) continue;
-    if (marker.cleaned & bit(name)) {
+    if (marker.undone & bit(name)) continue;
+    if ((marker.cleaned & bit(name)) ||
+        ((marker.cleaning & bit(name)) && text !== saved.get(name))) {
       // The writer started after recovery emptied the destination.
       result[name] = { plain: emptyDestination(name), sealed: saved.get(name), pending: true, unpublished: true };
       continue;
@@ -2056,11 +2094,15 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
         .filter(([, rank]) => rank >= 0).sort((a, b) => a[1] - b[1]);
       candidates.set(pair, options);
     }
+    // A correction can coincide with an unseen protected occurrence.
+    // Prefer that continuation so a distinct addition is not consumed.
+    const repeats = new Set([...protectedRows].map(i => identity(row[i])));
     function assign(pair, visited) {
       // Prefer an equally strong free continuation over displacing a
       // correction and forcing it onto a cost-only match.
       const options = candidates.get(pair).slice().sort(([i,a],[j,b]) =>
         a - b || Number(owners.has(i)) - Number(owners.has(j)) ||
+        Number(repeats.has(identity(copy[j]))) - Number(repeats.has(identity(copy[i]))) ||
         Number(copy[j].date === pair.item.date) - Number(copy[i].date === pair.item.date));
       for (const [i] of options) {
         if (visited.has(i)) continue;
@@ -2091,9 +2133,11 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     if (equal(old, copy) || equal(copy, row)) return row;
     const empty = value => value == null || value === '' || value === 0 || (Array.isArray(value) && !value.length);
     const sparse = baseline?.sparse && !(field === 'services' && baseline.visibleServices?.includes(watchId));
+    if (baseline?.unpublished && empty(copy)) return row;
     if (collection && empty(copy) && (sparse || (baseline?.independent && empty(observed)))) return row;
 
     if (field === 'services' && Array.isArray(copy) && (row == null || Array.isArray(row))) {
+      if (baseline?.unpublished) old = [];
       if (baseline?.independent) {
         // Compare only occurrences the two snapshots shared. Unmatched
         // sibling jobs are additions, even on a subsequent notes edit.
@@ -2292,7 +2336,7 @@ async function disableUnderLock() {
   // The live envelope may advance independently after an interrupted write.
   const stores = entries.filter(([key]) => key === COLLECTION || key === WISHLIST);
   const intents = new Map(await Promise.all(stores.map(async ([name]) =>
-    [name, { name, vacant: 0, committing: 0, verified: 0, published: 0, before: baseline.has(name) ? await rotationPhotoDigest(nonce, baseline.get(name)) : null }])));
+    [name, { name, vacant: 0, independent: 0, committing: 0, verified: 0, published: 0, before: baseline.has(name) ? await rotationPhotoDigest(nonce, baseline.get(name)) : null }])));
   for (const name of intents.keys()) {
     if (baseline.has(name)) stores.push(['before:' + name, baseline.get(name)]);
   }
@@ -2421,14 +2465,18 @@ async function disableUnderLock() {
           raw.set(DISABLE_KEY, JSON.stringify(durable));
           if (raw.get(key) !== current) { changed = true; continue; }
         }
-        if (before !== current) {
-          if (before == null) raw.remove(key);
-          else raw.set(key, before);
+        const store = key === COLLECTION || key === WISHLIST;
+        const restored = store && before != null && before !== current ?
+          compensationPrefix(nonce) + before : before;
+        if (restored !== current) {
+          if (restored == null) raw.remove(key);
+          else raw.set(key, restored);
         }
-        if (key === COLLECTION || key === WISHLIST) {
-          if (raw.get(key) !== (before ?? null)) { changed = true; continue; }
+        if (store) {
+          if (raw.get(key) !== (restored ?? null)) { changed = true; continue; }
           durable.undone |= key === COLLECTION ? 1 : 2;
           raw.set(DISABLE_KEY, JSON.stringify(durable));
+          if (restored !== before && raw.get(key) === restored) raw.set(key, before);
         }
       }
       if (!changed) raw.remove(DISABLE_KEY);

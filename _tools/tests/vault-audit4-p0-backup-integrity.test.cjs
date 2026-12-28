@@ -8460,3 +8460,472 @@ round8('R27-10 legacy pending rollback stays native until a shared edit witnesse
   assert.equal(JSON.parse(c.storage.getItem(key)).rollbackReceipt,1);
   assert.deepEqual(db.load().held,[owner]);
 });
+
+// A separate My Collection page has its own Storage prototype
+// and shares the same localStorage bytes.
+function otherCollectionPage27(c) {
+  class PageStorage {
+    get length() { return c.storage.m.size; }
+    key(index) { return [...c.storage.m.keys()][index] ?? null; }
+    getItem(key) { return c.storage.m.get(key) ?? null; }
+    setItem(key, value) { c.storage.m.set(key, String(value)); }
+    removeItem(key) { c.storage.m.delete(key); }
+  }
+  return c.shared.openCollection(new PageStorage());
+}
+
+async function interruptedRollback27(t) {
+  const c = await fixture(t);
+  const db = c.shared.openCollection();
+  const key = c.backup.IMPORT_JOURNAL_KEY;
+  const second = await addWatch(c,{...item,model:'Second'});
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches = [{...c.watch,notes:'Imported'}];
+  c.onRead = async () => {
+    const state = db.load();
+    if (state.watches.length !== 1 || state.watches[0]?.notes !== 'Imported') return;
+    c.onRead = null;
+    await db.update({...state.watches[0],brand:'Concurrent'},state.revision);
+    throw Error('Verification interrupted');
+  };
+  let disk;
+  const stop = crashWrite15(t,c.storage,(name,value)=>{
+    if (name !== COLLECTION || JSON.parse(c.storage.getItem(key))?.rollbackRevision !== JSON.parse(value).revision) return false;
+    disk = new Map(c.storage.m);
+    return true;
+  });
+  await importRecords(c,source,'replace',/recovery copy/i);
+  stop.mock.restore();
+  assert.ok(disk);
+  c.storage.m = disk;
+  const journal = JSON.parse(disk.get(key));
+  assert.equal(journal.rollbackReceipt,0);
+  assert.ok(journal.rollbackToken);
+  assert.equal(c.backup.importJournalState(),'active');
+  return {c,second,journal};
+}
+
+for (const action of ['delete restored watch','save same notes as failed import']) {
+  round8('R27 review interrupted rollback then other My Collection page '+action,async t=>{
+    const {c,second} = await interruptedRollback27(t);
+    const db = otherCollectionPage27(c);
+    const before = db.load();
+    assert.deepEqual(before.watches.map(row=>row.model),['Digital','Second']);
+    assert.equal(before.watches[0].brand,'Concurrent');
+    assert.equal(before.watches[0].notes,'');
+    if (action==='delete restored watch') await db.remove(second.id,before.revision);
+    else await db.update({...before.watches[0],notes:'Imported'},before.revision);
+    const expected = db.load().watches;
+    await c.backup.recoverInterruptedImport(c.latestPhotos);
+    assert.equal(c.backup.importJournalState(),'none');
+    assert.deepEqual(db.load().watches,expected);
+  });
+}
+
+// Both tabs run the Vault hooks. The writer already waits for the
+// collection lock when startup reads the pending recovery journal.
+for (const legacy of [false,true]) {
+  round8('R27 review queued writer witnesses rollback after journal read, legacy='+legacy,async t=>{
+    const {c,second,journal} = await interruptedRollback27(t);
+    const key = c.backup.IMPORT_JOURNAL_KEY;
+    if (legacy) {
+      const raw = JSON.parse(c.storage.m.get(COLLECTION));
+      raw.held = [{rollback:journal.rollbackToken}];
+      c.storage.m.set(COLLECTION,JSON.stringify(raw));
+    }
+    const db = c.shared.openCollection();
+    const state = db.load();
+    assert.deepEqual(state.watches.map(row=>row.model),['Digital','Second']);
+    const queued = Promise.withResolvers();
+    const request = navigator.locks.request.bind(navigator.locks);
+    let removal,recovery,witnessed=false;
+    await navigator.locks.request(COLLECTION,async ()=>{
+      removal = db.remove(second.id,state.revision);
+      const hook = t.mock.method(navigator.locks,'request',(name,fn)=>{
+        const result = request(name,fn);
+        if (name===COLLECTION) queued.resolve();
+        return result;
+      });
+      recovery = c.backup.recoverInterruptedImport(c.latestPhotos);
+      await queued.promise;
+      hook.mock.restore();
+      const set = c.storage.m.set.bind(c.storage.m);
+      t.mock.method(c.storage.m,'set',(name,value)=>{
+        if (name===COLLECTION && JSON.parse(value).watches.length===1) {
+          witnessed ||= JSON.parse(c.storage.m.get(key) ?? 'null')?.rollbackReceipt===1;
+        }
+        return set(name,value);
+      });
+    });
+    const expected = (await removal).watches;
+    await recovery;
+    assert.ok(witnessed);
+    assert.equal(c.backup.importJournalState(),'none');
+    assert.deepEqual(db.load().watches,expected);
+  });
+}
+
+for (const action of ['add','add then remove']) {
+  round8('R27 review another page '+action+' after neutral write before cleaned',async t=>{
+    const {c,vault,original,snapshot,close,reopen} = await stoppedPublication24(t,false,'written',false);
+    reopen();
+    const stop = crashWrite15(t,c.storage,(name,text)=>{
+      if (name!==COLLECTION || JSON.parse(text).revision!=='vault-cleanup') return false;
+      snapshot();
+      return true;
+    });
+    await assert.rejects(vault.unlock(PASS),/Crash/);
+    stop.mock.restore();
+    close();
+    const db = otherCollectionPage27(c);
+    assert.deepEqual(db.load().watches,[]);
+    await db.add({...item,model:'Third'},db.load().revision);
+    const added = db.load();
+    assert.deepEqual(added.watches.map(w=>w.model),['Third']);
+    if (action==='add then remove') await db.remove(added.watches[0].id,added.revision);
+    const expected = [...original,...db.load().watches];
+    reopen();
+    await vault.unlock(PASS);
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(c.db.load().watches.sort((a,b)=>a.model.localeCompare(b.model)),expected);
+  });
+}
+
+for (const wish of [false,true]) for (const partial of [false,true]) {
+  for (const action of (partial ? ['add'] : ['add','add then remove'])) {
+    round8('R27 review '+(wish?'Wishlist':'collection')+' '+action+' after compensation before undone, partial='+partial, async t => {
+      const {c,vault,plain,write,reopen,reload} = await retained13(t);
+      const key = wish ? WISH : COLLECTION, bit = wish ? 2 : 1;
+      const second = wish ? {...wanted,id:'second',model:'Second'} : await addWatch(c,{...item,model:'Second'});
+      if (wish) write([wanted,second],WISH);
+      const original = wish ? [wanted,second] : c.db.load().watches;
+      const {openExtras,emptyExtras} = await load('assets/js/vault-wear-log.js');
+      const extras = emptyExtras();
+      extras.wear['2025-01-01'] = [c.id];
+      openExtras(c.storage).save(extras);
+      await vault.enableEncryption(PASS);
+      if (partial) {
+        write(wish ? [wanted] : plain,key);
+        await reload();
+      }
+      const operation = partial ? 'set' : 'delete';
+      const apply = c.storage.m[operation].bind(c.storage.m);
+      const hook = t.mock.method(c.storage.m,operation,(name,value)=>{
+        const done = apply(name,value);
+        const marker = JSON.parse(c.storage.m.get(disabling12) ?? 'null');
+        if (name===key && (marker?.undo & bit) && !(marker.undone & bit)) throw Error('Stopped after compensation');
+        return done;
+      });
+      c.storage.failOn = name => name === 'mrtictoctalk:vault-extras:v1';
+      await assert.rejects(vault.disableEncryption(PASS),/Stopped after compensation/);
+      hook.mock.restore();
+      c.storage.failOn = null;
+      vault._debug.reset(c.storage);
+      const db = wish ? (await load('app/wishlist.mjs')).openWishlist() : c.db;
+      const rows = () => wish ? db.load() : db.load().watches;
+      assert.deepEqual(rows(),partial ? [original[0]] : []);
+      if (wish) await db.save({...wanted,model:'Third'});
+      else await db.add({...item,model:'Third'},db.load().revision);
+      const third = rows().find(row=>row.model==='Third');
+      assert.ok(third);
+      if (action==='add then remove') {
+        if (wish) await db.remove(third);
+        else await db.remove(third.id,db.load().revision);
+      }
+      const expected = action==='add' ? [...original,third] : original;
+      reopen();
+      await vault.unlock(PASS);
+      await vault.disableEncryption(PASS);
+      assert.deepEqual(rows().sort((a,b)=>a.model.localeCompare(b.model)),expected);
+    });
+  }
+}
+
+round8('R27 review current Wishlist removal matching prior input before undo runs', async t => {
+  const {c,vault,write,reopen,reload} = await retained13(t);
+  const first = {id:wanted.id,...wanted};
+  const second = {...wanted,id:'second',model:'Second'};
+  write([first,second],WISH);
+  const {openExtras,emptyExtras} = await load('assets/js/vault-wear-log.js');
+  const extras = emptyExtras();
+  extras.wear['2025-01-01'] = [c.id];
+  openExtras(c.storage).save(extras);
+  await vault.enableEncryption(PASS);
+  write([first],WISH);
+  await reload();
+  const before = c.storage.m.get(WISH);
+  assert.deepEqual(JSON.parse(before),[first]);
+  c.storage.failOn = name => name === 'mrtictoctalk:vault-extras:v1';
+  const stop = crashWrite15(t,c.storage,(name,text) => name===disabling12 && Boolean(JSON.parse(text).undo & 2));
+  await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+  stop.mock.restore();
+  c.storage.failOn = null;
+  vault._debug.reset(c.storage);
+  const db = (await load('app/wishlist.mjs')).openWishlist();
+  assert.deepEqual(db.load(),[first,second]);
+  await db.remove(second);
+  assert.deepEqual(db.load(),[first]);
+  assert.equal(c.storage.m.get(WISH),before);
+  reopen();
+  await vault.unlock(PASS);
+  await vault.disableEncryption(PASS);
+  assert.deepEqual(db.load(),[first]);
+});
+
+for (const wish of [false,true]) {
+  round8('R27 review independent older merge preserves a newer '+(wish?'target':'service')+' after a prewrite stop', async t => {
+    const {c,vault,plain,idb,reopen} = await retained13(t);
+    const key = wish ? WISH : COLLECTION;
+    const db = wish ? (await load('app/wishlist.mjs')).openWishlist() : c.db;
+    const rows = () => wish ? db.load() : db.load().watches;
+    if (wish) await db.merge([wanted]);
+    else await db.update(c.shared.vaultEdit({services:[]},c.watch),db.load().revision);
+    const earlier = rows()[0];
+    if (wish) await db.save({...earlier,target:3500},earlier);
+    else await db.update(c.shared.vaultEdit({services:[sameDayService('Pressure test',325)]},earlier),db.load().revision);
+    const expected = rows();
+    assert.notDeepEqual(expected,[earlier]);
+    await vault.enableEncryption(PASS);
+    let disk,photos;
+    const stop = crashWrite15(t,c.storage,(name,text)=>{
+      if (disk || name!==disabling12) return false;
+      const {intent} = JSON.parse(text);
+      if (intent?.name!==key || !intent.vacant || intent.verified || !intent.committing) return false;
+      disk = new Map(c.storage.m);
+      photos = new Map(idb.records);
+      return true;
+    });
+    await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+    stop.mock.restore();
+    vault._debug.reset(c.storage);
+    c.storage.m = disk;
+    idb.records.clear();
+    for (const [id,row] of photos) idb.records.set(id,row);
+    assert.deepEqual(rows(),[]);
+    if (wish) await db.merge([earlier]);
+    else await db.restore({...plain,watches:[earlier]},'merge',db.load().revision);
+    assert.deepEqual(rows(),[earlier]);
+    reopen();
+    await vault.unlock(PASS);
+    try { await vault.disableEncryption(PASS); }
+    catch (error) { assert.match(error.message,/recovery/); return; }
+    assert.deepEqual(rows(),expected);
+  });
+}
+
+round8('R27 review an older merge into an empty destination does not delete unseen service history',async t=>{
+  const {c,vault,key,second,plain,snapshot,close,reopen} = await stoppedPublication24(t,false,'written',false);
+  reopen();
+  const stop = crashWrite15(t,c.storage,(name,text)=>{
+    if (name !== key || JSON.parse(text).revision !== 'vault-cleanup') return false;
+    snapshot();
+    return true;
+  });
+  await assert.rejects(vault.unlock(PASS),/Crash/);
+  stop.mock.restore();
+  close();
+  const db = c.db;
+  assert.deepEqual(db.load().watches,[]);
+  const older = c.shared.vaultEdit({services:[]},second);
+  await db.restore({...plain,watches:[older]},'merge',db.load().revision);
+  assert.deepEqual(db.load().watches,[older]);
+  reopen();
+  await vault.unlock(PASS);
+  try { await vault.disableEncryption(PASS); }
+  catch (error) { assert.match(error.message,/recovery/); return; }
+  const saved = db.load().watches.find(row=>row.id===second.id);
+  assert.deepEqual(saved.vault.services,second.vault.services);
+});
+
+round8('R27 review a same day addition must not consume a service after an earlier date correction', async t => {
+  const {c,vault,plain,write,reload} = await retained13(t);
+  const original = sameDayService('Inspection',200);
+  const corrected = {...original,date:'2024-11-01'};
+  const added = {...original,cost:400};
+  plain.watches = [c.shared.vaultEdit({services:[original,corrected]},c.watch)];
+  write();
+  await vault.enableEncryption(PASS);
+  plain.watches = [c.shared.vaultEdit({services:[original]},c.watch)];
+  plain.revision = 'retained';
+  write();
+  await reload();
+  const history = () => c.db.load().watches[0].vault.services;
+  assert.deepEqual(history(),[original,corrected]);
+  const storage = new MemoryStorage();
+  storage.m = c.storage.m;
+  const other = c.shared.openCollection(storage);
+  for (const services of [[corrected],[corrected,added]]) {
+    const state = other.load();
+    await other.update(c.shared.vaultEdit({services},state.watches[0]),state.revision);
+    assert.deepEqual(other.load().watches[0].vault.services,services);
+  }
+  await reload();
+  try { await vault.disableEncryption(PASS); }
+  catch (error) { assert.match(error.message,/recovery/); return; }
+  assert.deepEqual(history().sort((a,b)=>a.cost-b.cost),[corrected,corrected,added]);
+});
+
+round8('R27 review appending a service location to a punctuated label restores the original cost', async t => {
+  const c = await fixture(t), db = c.shared.openCollection(c.storage);
+  const before = [sameDayService('Inspection.',100),sameDayService('Inspection.',100)];
+  const written = [sameDayService('Inspection.',800),sameDayService('Inspection.',900)];
+  const renamed = sameDayService('Inspection. Completed at service center',800);
+  const extra = sameDayService('Inspection.',300);
+  const save = services => {
+    const state = db.load();
+    return db.update(c.shared.vaultEdit({services},state.watches[0]),state.revision);
+  };
+  await save(before);
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches = [c.shared.vaultEdit({services:written},c.watch)];
+  c.onRead = async () => {
+    if (!require('node:util').isDeepStrictEqual(db.load().watches[0].vault.services,written)) return;
+    c.onRead = null;
+    await save([renamed,written[1]]);
+    await save([renamed,written[1],extra]);
+    throw Error('Verification interrupted');
+  };
+  await importRecords(c,source,'replace',/restored|kept|put back/i);
+  assert.equal(c.onRead,null);
+  assert.equal(c.backup.importJournalState(),'none');
+  const saved = db.load().watches[0].vault.services;
+  assert.deepEqual(saved.filter(row => row.description===renamed.description),[{...renamed,cost:100}]);
+  assert.deepEqual(saved.filter(row => row.description==='Inspection.').sort((a,b) => a.cost-b.cost),[before[1],extra]);
+});
+
+round8('R27 review a sibling event during first lock must survive the Wishlist observation', async t => {
+  const previous = globalThis.addEventListener;
+  let listener;
+  globalThis.addEventListener = (type,fn) => {
+    if (type === 'storage') listener = fn;
+    else previous?.call(globalThis,type,fn);
+  };
+  t.after(() => {
+    if (previous) globalThis.addEventListener = previous;
+    else delete globalThis.addEventListener;
+  });
+  const {c,vault,plain,write,reopen} = await retained13(t);
+  plain.watches = [c.shared.vaultEdit({services:[sameDayService('Inspection',1200)]},c.watch)];
+  write();
+  write([wanted],WISH);
+  await vault.enableEncryption(PASS);
+  const events = [];
+  const sibling = {
+    getItem: key => c.storage.m.get(key) ?? null,
+    setItem(key,newValue) {
+      events.push({storageArea:c.storage,key,oldValue:this.getItem(key),newValue});
+      c.storage.m.set(key,newValue);
+    },
+    get length() { return c.storage.m.size; },
+    key: i => [...c.storage.m.keys()][i] ?? null
+  };
+  const db = c.shared.openCollection(sibling);
+  await db.restore(plain,'merge',db.load().revision);
+  const initial = db.load();
+  await db.update(c.shared.vaultEdit({services:[]},initial.watches[0]),initial.revision);
+  await db.add({...item,model:'Second'},db.load().revision);
+  sibling.setItem(WISH,JSON.stringify([{...wanted,target:500}]));
+  const expected = db.load().watches;
+  assert.deepEqual(expected.map(row => row.model),['Digital','Second']);
+  assert.deepEqual(expected[0].vault.services,[]);
+  // Dispatch the queued events while first lock waits for IndexedDB.
+  const open = indexedDB.open.bind(indexedDB);
+  let delivered;
+  const hook = t.mock.method(indexedDB,'open',(...args) => {
+    if (!delivered) require('node:timers').setTimeout(() => {
+      delivered = vault.status().mode;
+      for (const event of events) listener(event);
+    },0);
+    return open(...args);
+  });
+  await vault.lock();
+  hook.mock.restore();
+  assert.equal(delivered,'locking');
+  reopen();
+  await vault.unlock(PASS);
+  const exported = await c.backup.buildBundle(c);
+  assert.deepEqual(exported.collection.watches,expected);
+  assert.deepEqual(c.db.load().watches,expected);
+});
+
+// A failed first write in a vacant store proves nothing about the writer.
+for (const wish of [false,true]) {
+  round8('R28-10 quota on vacant '+(wish?'Wishlist':'Collection')+' leaves no independent receipt',async t=>{
+    const {c,vault,write,reopen,idb} = await retained13(t);
+    const key = wish ? WISH : COLLECTION;
+    if (wish) write([wanted,{...wanted,id:'second',model:'Second'}],key);
+    else await addWatch(c,{...item,model:'Second'});
+    const original = wish ? JSON.parse(c.storage.getItem(key)) : c.db.load().watches;
+    await vault.enableEncryption(PASS);
+    let disk, photos;
+    const stop = crashWrite15(t,c.storage,(name,text)=>{
+      if (disk || name!==disabling12) return false;
+      const {intent} = JSON.parse(text);
+      if (intent?.name!==key || !intent.committing || intent.verified) return false;
+      disk = new Map(c.storage.m);
+      photos = new Map(idb.records);
+      return true;
+    });
+    await assert.rejects(vault.disableEncryption(PASS),/Crash/);
+    stop.mock.restore();
+    vault._debug.reset(c.storage);
+    c.storage.m = disk;
+    idb.records.clear();
+    for (const [id,row] of photos) idb.records.set(id,row);
+    const db = wish ? (await load('app/wishlist.mjs')).openWishlist() : c.shared.openCollection();
+    assert.equal(c.storage.getItem(key),null);
+    let refused = false;
+    c.storage.failOn = name => {
+      if (name!==key) return false;
+      refused = true;
+      assert.equal(Boolean(JSON.parse(c.storage.getItem(disabling12)).intent.independent),false);
+      return true;
+    };
+    await assert.rejects(wish ? db.save({...wanted,model:'Third'}) :
+      db.add({...item,model:'Third'},db.load().revision));
+    c.storage.failOn = null;
+    assert.ok(refused);
+    assert.equal(c.storage.getItem(key),null);
+    assert.equal(Boolean(JSON.parse(c.storage.getItem(disabling12)).intent.independent),false);
+    reopen();
+    await vault.unlock(PASS);
+    await vault.disableEncryption(PASS);
+    assert.deepEqual(wish ? db.load() : db.load().watches,original);
+  });
+}
+
+round8('R28-9 Wishlist change during first lock survives a pending Collection observation',async t=>{
+  const previous = globalThis.addEventListener;
+  let listener;
+  globalThis.addEventListener = (type,fn) => {
+    if (type === 'storage') listener = fn;
+    else previous?.call(globalThis,type,fn);
+  };
+  t.after(()=>{
+    if (previous) globalThis.addEventListener = previous;
+    else delete globalThis.addEventListener;
+  });
+  const {c,vault,plain,write,reopen} = await retained13(t);
+  write([wanted],WISH);
+  await vault.enableEncryption(PASS);
+  plain.watches[0].notes = 'Sibling';
+  write();
+  const open = indexedDB.open.bind(indexedDB);
+  const updated = [{...wanted,target:500}];
+  let delivered;
+  const hook = t.mock.method(indexedDB,'open',(...args)=>{
+    if (!delivered) {
+      delivered = vault.status().mode;
+      write(updated,WISH);
+      listener({storageArea:c.storage,key:WISH,oldValue:null,newValue:JSON.stringify(updated)});
+    }
+    return open(...args);
+  });
+  await vault.lock();
+  hook.mock.restore();
+  assert.equal(delivered,'locking');
+  reopen();
+  await vault.unlock(PASS);
+  assert.equal(c.db.load().watches[0].notes,'Sibling');
+  assert.deepEqual(JSON.parse(c.storage.getItem(WISH)),updated);
+});

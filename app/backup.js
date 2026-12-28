@@ -921,7 +921,7 @@ function undoFields(before, written, live) {
 // Match equivalent maintenance terminology without treating an unrelated
 // component or another operation at the same price as a rename.
 function serviceLabel(description) {
-  return String(description).trim().toLowerCase().replace(/[.!?…。！？]+$/u, '').trimEnd()
+  return String(description).trim().toLowerCase().replace(/[.!?…。！？]+(?=\s+completed\b|$)/gu, '').trimEnd()
     .replace(/\b(?:inspection|inspected|inspect|checkup|checked|checking)\b/g, 'check');
 }
 
@@ -1189,9 +1189,17 @@ function restoredServices(snapshot, current) {
   if (snapshot.rollbackRejected) return false;
   const targets = new Map(checkpoint.restored);
   for (const id of input.keys()) if (!targets.has(id) && live.has(id)) return false;
-  // New checkpoints carry a receipt in the collection itself. Without
-  // either acknowledgement a later edit cannot establish publication.
-  if (snapshot.rollbackToken && snapshot.rollbackReceipt === 0) return false;
+  if (snapshot.rollbackToken && snapshot.rollbackReceipt === 0) {
+    // Another page may have reserialized the restored rows without the
+    // receipt. Require a restored-only watch or a restored field alongside
+    // the restored service history, never a changed revision alone.
+    const returned = [...targets.keys()].filter(id => !input.has(id));
+    if (returned.some(id => live.has(id))) return true;
+    return returned.length > 0 && [...input.keys()].every(id =>
+      !targets.has(id) || same(live.get(id), targets.get(id))) &&
+      (checkpoint.fields ?? []).some(([id, field, before, restored]) =>
+        watches.has(id) && !same(before, restored) && same(watches.get(id)[field] ?? null, restored));
+  }
   for (const [id, restored] of checkpoint.restored) {
     if (!live.has(id)) return false;
     if (!input.has(id)) continue;
@@ -1230,6 +1238,16 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
     const original = legacy ? snapshot.keys[key] : snapshot.base.keys[key];
     if (key === IMPORT_JOURNAL_KEY) continue;
     const restore = () => {
+      // Startup read the snapshot before joining the collection lock.
+      // A queued writer may since have witnessed this exact publication.
+      if (key === COLLECTION_KEY && snapshot.rollbackToken) {
+        const latest = readJournal();
+        if (latest?.started === snapshot.started && latest?.rollbackToken === snapshot.rollbackToken) {
+          for (const flag of ['rollbackReceipt', 'published', 'rollbackComplete', 'rollbackRejected']) {
+            if (latest[flag]) snapshot[flag] = latest[flag];
+          }
+        }
+      }
       const current = localStorage.getItem(key);
       if (legacy) {
         if (current === (original ?? null)) return;
