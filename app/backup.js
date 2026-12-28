@@ -927,7 +927,7 @@ function serviceLabel(description) {
 
 function continuesLabel(before, after) {
   const original = serviceLabel(before), current = serviceLabel(after);
-  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed by ')) return true;
+  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed by ') || current.startsWith(original + ' completed at ')) return true;
   const stem = text => text.replace(/(at)(?:ion|ed|ing|e)$/, '$1').replace(/(\w{4,})(?:ed|ing)$/, '$1');
   return stem(original) === stem(current);
 }

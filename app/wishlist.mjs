@@ -1,4 +1,4 @@
-import { wishlistReceipt } from './vault-security-gate.js';
+import { wishlistReceipt, DISABLE_KEY } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
 
@@ -60,7 +60,7 @@ export function openWishlist() {
         // proof before replacing the array, even if the serializer trims it.
         const prior = target.getItem(WISHLIST_KEY);
         if (prior?.startsWith('\n')) {
-          const key = 'mrtictoctalk:vault-disabling:v1';
+          const key = DISABLE_KEY;
           const marker = JSON.parse(target.getItem(key));
           const intent = marker?.intent;
           if (intent?.name === WISHLIST_KEY && intent.vacant && !intent.verified &&

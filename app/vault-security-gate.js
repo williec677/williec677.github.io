@@ -2,6 +2,7 @@
 // Avoids downloading collection-store.js and crypto.mjs on unencrypted cold visits while
 // failing closed (isLocked() === true synchronously) whenever a sealed vault exists in storage.
 const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
+export const DISABLE_KEY = 'mrtictoctalk:vault-disabling:v1';
 const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
 
 // A temporary prefix identifies a published bare array until readback.
