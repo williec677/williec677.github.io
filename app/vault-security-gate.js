@@ -4,6 +4,13 @@
 const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
 
+// A temporary prefix identifies a published bare array until readback.
+// Before a writer reserializes it, transfer the acknowledgement to the marker.
+export function wishlistReceipt(nonce) {
+  return '\n' + nonce.replaceAll('-', '').split('').map(digit =>
+    parseInt(digit, 16).toString(2).padStart(4, '0')).join('').replaceAll('0', ' ').replaceAll('1', '\t') + '\n';
+}
+
 function hasSealedVault() {
   try {
     return Boolean(localStorage.getItem(SEALED_KEY) || localStorage.getItem(STAGING_KEY));

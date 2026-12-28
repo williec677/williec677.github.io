@@ -1,3 +1,4 @@
+import { wishlistReceipt } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
 
@@ -41,9 +42,9 @@ export function readWishlistBackup(raw) {
 }
 
 export function openWishlist() {
-  function load() {
+  function load(source = localStorage) {
     try {
-      const raw = localStorage.getItem(WISHLIST_KEY);
+      const raw = source.getItem(WISHLIST_KEY);
       return raw === null ? [] : validate(JSON.parse(raw));
     } catch {
       throw Error(unreadable);
@@ -52,13 +53,23 @@ export function openWishlist() {
 
   function write(change, storage) {
     return Vault.locked(WISHLIST_KEY, () => {
-      const watches = change(load());
+      const target = storage ?? localStorage;
+      const watches = change(load(target));
       try {
-        // Keep a pending protection removal receipt outside the array,
-        // including through removal of the last item and a later addition.
-        const target = storage ?? localStorage;
-        const prefix = localStorage.getItem(WISHLIST_KEY)?.match(/^\n[ \t]{128}\n/)?.[0] ?? '';
-        target.setItem(WISHLIST_KEY, prefix + JSON.stringify(watches));
+        // A pending handoff belongs to this storage area only. Transfer
+        // proof before replacing the array, even if the serializer trims it.
+        const prior = target.getItem(WISHLIST_KEY);
+        if (prior?.startsWith('\n')) {
+          const key = 'mrtictoctalk:vault-disabling:v1';
+          const marker = JSON.parse(target.getItem(key));
+          const intent = marker?.intent;
+          if (intent?.name === WISHLIST_KEY && intent.vacant && !intent.verified &&
+              typeof marker.nonce === 'string' && prior.startsWith(wishlistReceipt(marker.nonce))) {
+            intent.verified = 1;
+            target.setItem(key, JSON.stringify(marker));
+          }
+        }
+        target.setItem(WISHLIST_KEY, JSON.stringify(watches));
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }
@@ -76,7 +87,7 @@ export function openWishlist() {
   }
 
   return {
-    load,
+    load: () => load(),
     async save({ brand, model, reference, target, catalogue_id }, original) {
       const watch = { id: original?.id ?? newId(), brand: brand.trim(), model: model.trim(),
         reference: reference.trim(), target };

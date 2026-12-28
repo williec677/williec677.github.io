@@ -15,7 +15,7 @@ const maxBackupBytes = 96 * 1024 * 1024;
 // Damaged owner records, including those with a key, remain untouched.
 function exportableRecords(state) {
   if (!Array.isArray(state?.held)) return state;
-  const held = state.held.filter(row => !(typeof row?.rollback === 'string' && Object.keys(row).length === 1));
+  const held = state.held.filter(row => !((typeof row?.rollback === 'string' || typeof row?.disableReceipt === 'string') && Object.keys(row).length === 1));
   return held.length === state.held.length ? state : { ...state, held };
 }
 
@@ -927,7 +927,7 @@ function serviceLabel(description) {
 
 function continuesLabel(before, after) {
   const original = serviceLabel(before), current = serviceLabel(after);
-  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed ')) return true;
+  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed by ')) return true;
   const stem = text => text.replace(/(at)(?:ion|ed|ing|e)$/, '$1').replace(/(\w{4,})(?:ed|ing)$/, '$1');
   return stem(original) === stem(current);
 }
