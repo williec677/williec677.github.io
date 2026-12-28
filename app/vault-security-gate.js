@@ -16,10 +16,29 @@ export function wishlistReceipt(nonce) {
 // edit back to the same bytes until the marker acknowledges its restore.
 export const compensationPrefix = nonce => '\t' + wishlistReceipt(nonce);
 
+// An independent Wishlist start must be distinguishable from a legacy
+// serializer even if the tab stops inside setItem, before acknowledgement.
+export const independentPrefix = nonce => ' ' + wishlistReceipt(nonce);
+
+// Synchronous equality index for the shared storage boundary. Never
+// persist the plaintext predecessor in the disable marker. This is only
+// for matching rows against the authenticated output, not authentication.
+export function rowIndex(nonce, row) {
+  const text = nonce + JSON.stringify(row, (_, value) =>
+    value && typeof value === 'object' && !Array.isArray(value) ?
+      Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value);
+  let a = 0, b = 0;
+  for (let i = 0; i < text.length; i++) {
+    a = Math.imul(a ^ text.charCodeAt(i), 16777619);
+    b = Math.imul(b ^ text.charCodeAt(i), 2246822519);
+  }
+  return (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36);
+}
+
 // A writer holding the store lock can witness the previous destination
 // even when the publishing tab no longer exists. Transfer that evidence
 // before serializing a new revision or replacing a neutral placeholder.
-export function witnessDestination(storage, name, previous, wishlist) {
+export function witnessDestination(storage, name, previous, wishlist, next) {
   const text = storage.getItem(DISABLE_KEY);
   if (!text) return;
   let marker, revision;
@@ -29,7 +48,28 @@ export function witnessDestination(storage, name, previous, wishlist) {
     if (!wishlist && previous != null) revision = JSON.parse(previous)?.revision;
   } catch { return; } // Unreadable bytes are never evidence.
   const bit = wishlist ? 2 : 1;
-  if ((marker.undo & bit) && !(marker.undone & bit) &&
+  const rows = text => wishlist ? JSON.parse(text) : JSON.parse(text).watches;
+  const intent = marker.intent;
+  const pending = intent?.name === name && intent.vacant && !intent.verified;
+  if (previous != null && ((marker.undone & bit) || (pending && !((marker.undo | marker.cleaning) & bit) &&
+      !(wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) : revision === marker.nonce)))) {
+    const prior = rows(previous);
+    if (!Array.isArray(prior)) return;
+    // An unacknowledged first add may be retried with a fresh ID.
+    // Refuse only that identical insertion into the pending handoff.
+    if (pending && intent.independent === 0 && prior.length === 1 && next) {
+      const after = rows(next);
+      const added = after.find(row => row.id !== prior[0].id);
+      if (after.length === 2 && added && after.some(row => row.id === prior[0].id) &&
+          rowIndex(marker.nonce, { ...added, id: prior[0].id }) === rowIndex(marker.nonce, prior[0])) {
+        throw Error('This watch is already saved. Check your saved watches before trying again.');
+      }
+    }
+    if (pending && wishlist && previous.startsWith(independentPrefix(marker.nonce))) intent.independent = 1;
+    const seen = new Set(marker.seen?.[bit]);
+    for (const row of prior) seen.add(rowIndex(marker.nonce, row));
+    (marker.seen ??= {})[bit] = [...seen];
+  } else if ((marker.undo & bit) && !(marker.undone & bit) &&
       (previous == null || previous.startsWith(compensationPrefix(marker.nonce)))) {
     marker.undone |= bit;
   } else if ((marker.cleaning & bit) && !(marker.cleaned & bit)) {
@@ -38,16 +78,19 @@ export function witnessDestination(storage, name, previous, wishlist) {
     if (wishlist ? previous === '[]\n' : revision === 'vault-cleanup') marker.cleaned |= bit;
     else marker.cleaning &= ~bit;
   } else {
-    const intent = marker.intent;
-    if (intent?.name !== name || !intent.vacant || intent.verified) return;
+    if (!pending) return;
     if (previous == null) {
       // Vacancy alone is not a write. Commit this reserved bit only once
       // setItem has returned and only for the same pending handoff.
-      return () => {
-        if (storage.getItem(DISABLE_KEY) !== text) return;
-        intent.independent = 1;
-        storage.setItem(DISABLE_KEY, JSON.stringify(marker));
+      const acknowledge = () => {
+        try {
+          if (storage.getItem(DISABLE_KEY) !== text) return;
+          intent.independent = 1;
+          storage.setItem(DISABLE_KEY, JSON.stringify(marker));
+        } catch { /* The destination succeeded. Recovery accepts an unacknowledged start. */ }
       };
+      if (wishlist) acknowledge.prefix = independentPrefix(marker.nonce);
+      return acknowledge;
     }
     if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) :
         revision === marker.nonce) intent.verified = 1;
@@ -99,6 +142,18 @@ export function collectionRead(storage, text) {
 }
 
 export function witnessRollback(storage, previous) {
+  if (!recovering && previous && !previous.startsWith('\n') && !previous.includes('"rollback"')) {
+    // Record a writer replacing the exact prepublication revision. Even
+    // a subsequent restore of matching fields cannot prove publication.
+    let pending;
+    try { pending = JSON.parse(storage.getItem(journalKey)); }
+    catch { return; } // An unreadable journal cannot attest to a revision.
+    if (pending?.rollbackToken && !pending.rollbackReceipt && !pending.published &&
+        pending.rollbackServices?.inputRevision && JSON.parse(previous).revision === pending.rollbackServices.inputRevision) {
+      pending.rollbackRejected = 1;
+      storage.setItem(journalKey, JSON.stringify(pending));
+    }
+  }
   const journal = pendingReceipt(storage, previous);
   if (journal && !journal.rollbackReceipt && !journal.rollbackRejected) {
     journal.rollbackReceipt = 1;
@@ -120,7 +175,7 @@ export function collectionBoundary(storage) {
     let acknowledge;
     if (key === collectionKey) {
       const previous = getItem.call(this, key);
-      acknowledge = witnessDestination(this, key, previous, false);
+      acknowledge = witnessDestination(this, key, previous, false, value);
       witnessRollback(this, previous);
     }
     const result = setItem.call(this, key, value);

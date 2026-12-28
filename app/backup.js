@@ -921,7 +921,7 @@ function undoFields(before, written, live) {
 // Match equivalent maintenance terminology without treating an unrelated
 // component or another operation at the same price as a rename.
 function serviceLabel(description) {
-  return String(description).trim().toLowerCase().replace(/[.!?…。！？]+(?=\s+completed\b|$)/gu, '').trimEnd()
+  return String(description).trim().toLowerCase().replace(/[.!?…。！？]+(?=\s+completed\b|$)/gu, '').replace(/\s+/gu, ' ').trimEnd()
     .replace(/\b(?:inspection|inspected|inspect|checkup|checked|checking)\b/g, 'check');
 }
 
@@ -1190,15 +1190,18 @@ function restoredServices(snapshot, current) {
   const targets = new Map(checkpoint.restored);
   for (const id of input.keys()) if (!targets.has(id) && live.has(id)) return false;
   if (snapshot.rollbackToken && snapshot.rollbackReceipt === 0) {
-    // Another page may have reserialized the restored rows without the
-    // receipt. Require a restored-only watch or a restored field alongside
-    // the restored service history, never a changed revision alone.
-    const returned = [...targets.keys()].filter(id => !input.has(id));
-    if (returned.some(id => live.has(id))) return true;
-    return returned.length > 0 && [...input.keys()].every(id =>
-      !targets.has(id) || same(live.get(id), targets.get(id))) &&
-      (checkpoint.fields ?? []).some(([id, field, before, restored]) =>
-        watches.has(id) && !same(before, restored) && same(watches.get(id)[field] ?? null, restored));
+    // A standalone writer strips the prefix. Require the complete
+    // restored membership and service checkpoint apart from the single
+    // subsequent edit. A partial merge cannot certify missing rows.
+    const missing = [...targets.keys()].filter(id => !live.has(id));
+    if (missing.length > 1 || ![...input.keys()].every(id =>
+        !targets.has(id) || same(live.get(id), targets.get(id)))) return false;
+    const fields = checkpoint.fields ?? [];
+    const matched = fields.filter(([id, field, before, restored]) =>
+      watches.has(id) && !same(before, restored) && same(watches.get(id)[field] ?? null, restored));
+    const returned = [...targets.keys()].filter(id => !input.has(id) && live.has(id));
+    return missing.length ? matched.length > 0 && matched.length === fields.length :
+      matched.length > 0 || (returned.length > 0 && fields.length <= 1);
   }
   for (const [id, restored] of checkpoint.restored) {
     if (!live.has(id)) return false;

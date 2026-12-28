@@ -1,4 +1,4 @@
-import { vaultLock, supportLock, wishlistReceipt, compensationPrefix, DISABLE_KEY, collectionBoundary, collectionRead, witnessRollback } from './vault-security-gate.js';
+import { independentPrefix, rowIndex, vaultLock, supportLock, wishlistReceipt, compensationPrefix, DISABLE_KEY, collectionBoundary, collectionRead, witnessRollback } from './vault-security-gate.js';
 export { vaultLock };
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
@@ -159,8 +159,9 @@ function observeReplacement(name, previous) {
 function observeStorageEvent(event) {
   if (event.storageArea !== storageRef) return;
   const history = event.key === COLLECTION && event.oldValue;
-  const wishlist = event.key === WISHLIST && event.newValue && mode === 'locking' && revision === 1;
-  if (wishlist || (history && (mode === 'locking' || (mode === 'locked' && raw.get(observationWatermark))))) {
+  const firstCopy = (event.key === WISHLIST || event.key === COLLECTION) && event.newValue &&
+    (mode === 'locking' || mode === 'locked') && revision === 1;
+  if (firstCopy || (history && (mode === 'locking' || (mode === 'locked' && raw.get(observationWatermark))))) {
     // Events from another realm may arrive after the key has been dropped.
     // Persist only envelope-bound fingerprints, never service or watch data.
     const envelope = raw.get(SEALED_KEY);
@@ -168,7 +169,7 @@ function observeStorageEvent(event) {
       const rows = history ? JSON.parse(event.oldValue).watches : [];
       const base = await rotationPhotoDigest(visibilityKey, envelope);
       const seen = new Set(JSON.parse(raw.get(visibilityKey) ?? '[]'));
-      if (wishlist) seen.add(await rotationPhotoDigest(base, WISHLIST + event.newValue));
+      if (firstCopy) seen.add(await rotationPhotoDigest(base, event.key + event.newValue));
       for (const row of rows) if (row.vault?.services?.length) {
         seen.add(await serviceFingerprint(base, row));
       }
@@ -224,8 +225,8 @@ function installStorage(storage) {
       }
       if (!isLocal(this) || !isPrivateKey(String(key))) return native.setItem.call(this, key, value);
       if (committingChange || (mode === 'plain' && raw.get(SEALED_KEY))) throw Error(changedElsewhere);
-      if (mode === 'locked') throw lockedError();
-      if (mode === 'unlocked' || mode === 'locking') {
+      if (mode === 'locked' || mode === 'locking') throw lockedError();
+      if (mode === 'unlocked') {
         if (key === COLLECTION) witnessRollback(this, memory.get(key));
         memory.set(String(key), String(value)); unsaved = true; scheduleCommit(); return;
       }
@@ -234,15 +235,15 @@ function installStorage(storage) {
     removeItem: { configurable: true, writable: true, value: function (key) {
       if (!isLocal(this) || !isPrivateKey(String(key))) return native.removeItem.call(this, key);
       if (committingChange || (mode === 'plain' && raw.get(SEALED_KEY))) throw Error(changedElsewhere);
-      if (mode === 'locked') throw lockedError();
-      if (mode === 'unlocked' || mode === 'locking') { if (memory.delete(String(key))) { unsaved = true; scheduleCommit(); } return; }
+      if (mode === 'locked' || mode === 'locking') throw lockedError();
+      if (mode === 'unlocked') { if (memory.delete(String(key))) { unsaved = true; scheduleCommit(); } return; }
       return native.removeItem.call(this, key);
     } },
     clear: { configurable: true, writable: true, value: function () {
       if (!isLocal(this)) return native.clear.call(this);
       if (committingChange || (mode === 'plain' && raw.get(SEALED_KEY))) throw Error(changedElsewhere);
       if (mode === 'plain') return native.clear.call(this);
-      if (mode === 'locked') throw lockedError();
+      if (mode === 'locked' || mode === 'locking') throw lockedError();
       memory.clear();
       unsaved = true;
       scheduleCommit();
@@ -1672,23 +1673,23 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       } catch { /* Without a readable copy, keep the protected history. */ }
     }
   }
-  // A Wishlist change can arrive after the first lock has already
-  // captured the other store. Require the same envelope, exact event
-  // bytes and all prior IDs before using that first comparison point.
-  if (!setup && !disabling && payload.revision === 1 && raw.get(scrubbedKey) === '1' &&
-      !payload.reconciled?.[WISHLIST] && raw.get(visibilityKey)) {
-    const prior = new Map(payload.entries).get(WISHLIST), text = raw.get(WISHLIST);
-    if (prior && text && prior !== text) {
-      const base = await rotationPhotoDigest(visibilityKey, envelope);
-      const digest = await rotationPhotoDigest(base, WISHLIST + text);
-      if (JSON.parse(raw.get(visibilityKey) ?? '[]').includes(digest) && raw.get(WISHLIST) === text) {
-        try {
-          const ids = new Set(JSON.parse(text).map(row => row.id));
-          if (JSON.parse(prior).every(row => ids.has(row.id))) {
-            (payload.reconciled ??= {})[WISHLIST] = { plain: prior, sealed: prior, pending: true, sparse: true };
-          }
-        } catch { /* Keep unreadable copies separate. */ }
-      }
+  // First-lock events can arrive after the observation for the other
+  // store. Bind the exact incoming bytes to this envelope before using
+  // its original rows as a sparse comparison point.
+  if (!setup && !disabling && payload.revision === 1 && raw.get(scrubbedKey) === '1' && raw.get(visibilityKey)) {
+    const base = await rotationPhotoDigest(visibilityKey, envelope);
+    for (const name of [COLLECTION, WISHLIST]) {
+      const prior = new Map(payload.entries).get(name), text = raw.get(name);
+      if (payload.reconciled?.[name] || !prior || !text || prior === text) continue;
+      const digest = await rotationPhotoDigest(base, name + text);
+      if (!JSON.parse(raw.get(visibilityKey) ?? '[]').includes(digest) || raw.get(name) !== text) continue;
+      try {
+        const rows = data => name === COLLECTION ? JSON.parse(data).watches : JSON.parse(data);
+        const ids = new Set(rows(text).map(row => row.id));
+        if (rows(prior).every(row => ids.has(row.id))) {
+          (payload.reconciled ??= {})[name] = { plain: prior, sealed: prior, pending: true, sparse: true };
+        }
+      } catch { /* Keep unreadable copies separate. */ }
     }
   }
   const independent = !setup && !disabling && !retryMetadata &&
@@ -1871,6 +1872,14 @@ function publicationValue(name, value, nonce) {
 }
 
 async function discardDisableCopies(disabling, values, baselines, key = activeKey) {
+  return vaultLock(COLLECTION, () => vaultLock(WISHLIST, () => {
+    const live = raw.get(DISABLE_KEY);
+    if (!live || JSON.parse(live).nonce !== JSON.parse(disabling).nonce) throw Error(changedElsewhere);
+    return discardLockedCopies(live, values, baselines, key);
+  }));
+}
+
+async function discardLockedCopies(disabling, values, baselines, key) {
   // Only discard exact copies written by the interrupted disable.
   const marker = JSON.parse(disabling);
   const { nonce, copies, written, intent } = marker;
@@ -1966,7 +1975,13 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
     }
   }
   for (const [name, text] of plaintextEntries()) {
-    if (marker.undone & bit(name)) continue;
+    if (marker.undone & bit(name)) {
+      if (marker.seen?.[bit(name)] && saved.has(name)) {
+        result[name] = { plain: saved.get('before:' + name) ?? emptyDestination(name), sealed: saved.get(name),
+          pending: true, unpublished: true, seen: marker.seen[bit(name)], nonce };
+      }
+      continue;
+    }
     if ((marker.cleaned & bit(name)) ||
         ((marker.cleaning & bit(name)) && text !== saved.get(name))) {
       // The writer started after recovery emptied the destination.
@@ -1999,6 +2014,7 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
             // A separate writer may have merged a partial backup into
             // the vacant store. Shared IDs cannot prove publication.
             result[name] = { plain: input ?? emptyDestination(name), sealed: source, pending: true, unpublished: true,
+              seen: marker.seen?.[bit(name)], nonce, independentStart: intent.independent === 1 || (name === WISHLIST && text.startsWith(independentPrefix(nonce))),
               sequence: baselines?.[name]?.sequence };
             continue;
           }
@@ -2078,7 +2094,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     // cost alone to claim a renamed service. Dates can also be edited.
     const unmatched = pairs.filter(pair => pair.incoming === undefined && pair.target !== undefined);
     const preferences = [
-      (a, b) => a.nextDate && a.nextDate === b.nextDate && a.date === b.date &&
+      (a, b) => a.nextDate && a.nextDate === b.nextDate && (a.date === b.date || a.cost === b.cost) &&
         label(a) === label(b),
       (a, b) => label(a) === label(b) && a.date === b.date && a.cost === b.cost,
       (a, b) => a.nextDate && a.nextDate === b.nextDate && a.date === b.date && a.cost === b.cost &&
@@ -2128,16 +2144,18 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     }
     return result.filter((_, index) => !removed.has(index));
   }
+  const witnessed = new Set(baseline?.seen);
+  const visible = new Set();
   function edit(old, previous, copy, row, field, observed, watchId) {
     if ((field === 'services' || field === 'vault') && copy === undefined) return row;
     if (equal(old, copy) || equal(copy, row)) return row;
     const empty = value => value == null || value === '' || value === 0 || (Array.isArray(value) && !value.length);
     const sparse = baseline?.sparse && !(field === 'services' && baseline.visibleServices?.includes(watchId));
-    if (baseline?.unpublished && empty(copy)) return row;
+    if (baseline?.unpublished && !visible.has(watchId) && empty(copy)) return row;
     if (collection && empty(copy) && (sparse || (baseline?.independent && empty(observed)))) return row;
 
     if (field === 'services' && Array.isArray(copy) && (row == null || Array.isArray(row))) {
-      if (baseline?.unpublished) old = [];
+      if (baseline?.unpublished && !visible.has(watchId)) old = [];
       if (baseline?.independent) {
         // Compare only occurrences the two snapshots shared. Unmatched
         // sibling jobs are additions, even on a subsequent notes edit.
@@ -2185,8 +2203,21 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
       // A writer rebuilding a vacant store can restore and edit a known
       // watch. Compare that row to its saved original without inferring
       // deletion of any other watch it never saw.
-      if (baseline?.unpublished && copy && !old.has(id) && previous.has(id) &&
-          (field === 'collection' || field === 'wishlist')) old.set(id, previous.get(id));
+      if (baseline?.unpublished && previous.has(id) && (field === 'collection' || field === 'wishlist')) {
+        const original = previous.get(id);
+        if (witnessed.has(rowIndex(baseline.nonce, original))) {
+          visible.add(id);
+          old.set(id, original);
+        } else if (copy && !old.has(id)) {
+          // A first independent merge can be an older backup. Retain
+          // the protected version until a writer has seen that row.
+          if (baseline.independentStart && !equal(copy, original)) {
+            result.push(row);
+            continue;
+          }
+          old.set(id, original);
+        }
+      }
       if (id != null && old.has(id) && (baseline?.independent || !equal(old.get(id), copy))) {
         const sealedBase = previous.get(id);
         const plainBase = baseline?.independent ? sealedBase : old.get(id);
@@ -2200,7 +2231,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
             result.push(row);
             continue;
           }
-          if (!baseline?.unpublished && !disputed && (baseline?.independent || equal(plainBase, sealedBase)) && equal(sealedBase, row)) continue;
+          if ((!baseline?.unpublished || visible.has(id)) && !disputed && (baseline?.independent || equal(plainBase, sealedBase)) && equal(sealedBase, row)) continue;
         } else if (sealedBase && !disputed) {
           // Keep a recovery copy when both sides edited the same row.
           if (baseline?.deferred && (field === 'collection' || field === 'wishlist') &&
