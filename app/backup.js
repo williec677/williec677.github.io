@@ -848,7 +848,8 @@ function undoFields(before, written, live) {
     const repeated = new Set(original.filter(entry => entry.duplicate).map(entry => entry.id));
     const restored = undoRows(original, imported, current, entry => entry.id, (before, write, peer) => {
       const result = undoFields(before, write, peer);
-      if (!repeated.has(write.id) || peer.row.cost !== write.row.cost) return result;
+      if (!repeated.has(write.id) || peer.row.cost !== write.row.cost ||
+          peer.row.nextDate !== write.row.nextDate) return result;
       return { ...result, row: { ...result.row, description: before.row.description } };
     });
     // Pairing is independent of input order. Keep the user's relative
@@ -917,7 +918,20 @@ function pairDatedRows(written, rows, live = null) {
     };
     while (writes.size && peers.size) {
       const pairs = [];
-      for (const write of writes) {
+      // Exact siblings have already been reserved. A surplus entry with
+      // their label must not outrank a unique continuation at the write cost.
+      if (live && peers.size > writes.size) {
+        for (const write of writes) {
+          if (!live.has(write.id) || !write.row.description || write.row.cost == null ||
+              !written.some(other => other !== write && other.row.date === write.row.date &&
+                other.row.description === write.row.description && other.row.cost !== write.row.cost)) continue;
+          const matches = [...peers].filter(peer => peer.row.cost === write.row.cost);
+          if (matches.length === 1 && ![...writes].some(other => other !== write && other.row.cost === write.row.cost)) {
+            pairs.push([write, matches[0]]);
+          }
+        }
+      }
+      if (!pairs.length) for (const write of writes) {
         const peer = best(write, peers);
         if (peer && best(peer, writes) === write) pairs.push([write, peer]);
       }
@@ -933,7 +947,8 @@ function pairDatedRows(written, rows, live = null) {
           if (!peer) continue;
           // Distinct written costs (or other fields) establish separate
           // lineages even when the originals were identical.
-          peer.duplicate = [...writes].some(other => other !== write && sameService(other.row, write.row));
+          peer.duplicate = candidates.every(item => same(item.row, peer.row)) &&
+            [...writes].some(other => other !== write && same(other.row, write.row));
           pairs.push([write, peer]);
           available.delete(peer);
         }
@@ -1088,43 +1103,28 @@ function restoredServices(snapshot, current) {
   const rows = serviceSnapshot(current);
   if (snapshot.published == null) return same(rows, checkpoint.restored) || !same(rows, checkpoint.before);
   if (!rows || !checkpoint.inputRevision || jsonOr(current, null)?.revision === checkpoint.inputRevision) return false;
+  // For older checkpoints, look for positive evidence of restoration.
+  // A third value (a later user edit) proves neither state. In particular,
+  // it must not excuse an untouched import on another watch.
   const input = new Map(checkpoint.before), live = new Map(rows);
-  // A field edit on a surviving watch cannot establish that a missing
-  // watch was restored. Count service occurrences, including duplicates.
-  let published = false, pending = false;
   for (const [id, restored] of checkpoint.restored) {
-    if (!input.has(id)) {
-      if (!live.has(id)) return false;
-      published = true;
-      continue;
-    }
+    if (!live.has(id)) continue;
+    if (!input.has(id)) return true;
     const before = input.get(id), services = live.get(id);
-    if (!services || same(before, restored)) continue;
+    if (same(before, restored)) continue;
+    if (same(services, restored)) return true;
     const remaining = [...services];
-    const complete = restored.every(row => {
-      const index = remaining.findIndex(item => same(row, item));
-      if (index < 0) return false;
-      remaining.splice(index, 1);
-      return true;
-    });
-    const imported = same(services.slice(0, before.length), before);
-    // A restored occurrence added back alongside the import also counts,
-    // unless it was already part of the untouched input prefix.
-    const alreadyPresent = same(before.slice(0, restored.length), restored);
-    if (same(services, restored) || (complete && (!imported || !alreadyPresent))) published = true;
-    else if (imported) pending = true;
-    else if (!same(services, before)) published = true;
+    if (restored.length && !same(before.slice(0, restored.length), restored) &&
+        restored.every(row => {
+          const index = remaining.findIndex(item => same(row, item));
+          if (index < 0) return false;
+          remaining.splice(index, 1);
+          return true;
+        })) return true;
   }
   const watches = new Map(jsonOr(current, null).watches.map(row => [row.id, row]));
-  let edited = false;
-  for (const [id, field, before, after] of checkpoint.fields ?? []) {
-    if (!watches.has(id)) continue;
-    const value = watches.get(id)[field] ?? null;
-    if (same(value, after)) published = true;
-    else if (same(value, before)) pending = true;
-    else edited = true;
-  }
-  return (edited && same(checkpoint.before, checkpoint.restored)) || published || (!pending && !same(rows, checkpoint.before));
+  return (checkpoint.fields ?? []).some(([id, field, , after]) =>
+    watches.has(id) && same(watches.get(id)[field] ?? null, after));
 }
 
 async function restoreVaultSnapshot(snapshot, latestPhotos) {
@@ -1160,8 +1160,9 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       // the fresh collection revision before publishing it, then mark it
       // complete so subsequent user edits are never undone on restart.
       if (key === COLLECTION_KEY && snapshot.rollbackRevision &&
-          (snapshot.rollbackComplete || snapshot.published === 1 || jsonOr(current, null)?.revision === snapshot.rollbackRevision ||
-           restoredServices(snapshot, current))) {
+          (snapshot.rollbackComplete || snapshot.published === 1 || snapshot.rollbackReceipt === 1 ||
+           jsonOr(current, null)?.revision === snapshot.rollbackRevision ||
+           (snapshot.rollbackReceipt == null && restoredServices(snapshot, current)))) {
         kept = true;
         return;
       }
@@ -1185,6 +1186,7 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         // Reserve the publication bit before touching the collection.
         // A changed service list alone does not prove the write succeeded.
         snapshot.published = 0;
+        snapshot.rollbackReceipt = 0;
         // Completion can fail after publication. Never subtract the import
         // from already restored services or subsequent edits to those rows.
         const before = serviceSnapshot(current), restored = serviceSnapshot(value);
@@ -1205,7 +1207,18 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         persistJournal(snapshot);
       }
       if (value == null) localStorage.removeItem(key);
-      else localStorage.setItem(key, value);
+      else if (!checkpoint) localStorage.setItem(key, value);
+      else {
+        // Capture the readback while the collection lock still excludes
+        // other writers. A later revision cannot invalidate this receipt.
+        try { localStorage.setItem(key, value); }
+        finally {
+          if (localStorage.getItem(key) === value) {
+            snapshot.rollbackReceipt = 1;
+            persistJournal(snapshot);
+          }
+        }
+      }
       if (checkpoint) {
         // Flipping a reserved digit needs no extra quota. Keep the existing
         // completion flag for older readers and interrupted journals.
