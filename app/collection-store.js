@@ -37,6 +37,7 @@ let installed = false;
 let storageRef = null;
 // plain | locked | unlocked
 let mode = 'plain';
+let freshSetup = false;
 let activeKey = null;
 let salt = null;
 let iterations = ITERATIONS;
@@ -933,6 +934,10 @@ function retainSnapshot(sealed, incoming, preferSealed, history, field) {
   // Revision one is the initial seal. Older, subsequently rewritten
   // envelopes cannot prove whether disjoint IDs were previously deleted.
   if (additions.some(row => history.incomplete || known.has(row.id))) return true;
+  // An unreserved copy containing all sealed rows unchanged can safely
+  // contribute never-sealed additions even after its session was lost.
+  if (additions.length && !history.observationGuard && !raw.get(observationGuard) &&
+      !raw.get(observationWatermark) && sealed.every(row => canonical(row) === canonical(copies.get(row.id)))) return false;
   let complete = true;
   for (const row of sealed) {
     const copy = copies.get(row.id);
@@ -1352,7 +1357,7 @@ function canonical(value) {
 
 // Before the first reservation a lost session has no durable signal.
 // A missing shared row is just as ambiguous as a changed one.
-function checkUnreservedCopies(entries, history, baselines, observed) {
+function checkUnreservedCopies(entries, history, baselines, observed, initial = false) {
   if (!history || history.observationGuard || raw.get(observationGuard) || raw.get(observationWatermark)) return;
   for (const [name, text] of observed) {
     if ((name !== COLLECTION && name !== WISHLIST) || baselines?.[name] || !entries.has(name)) continue;
@@ -1363,10 +1368,10 @@ function checkUnreservedCopies(entries, history, baselines, observed) {
       incoming = rows(JSON.parse(text));
     } catch { continue; }
     if (!Array.isArray(prior) || !Array.isArray(incoming)) continue;
-    // A disjoint set of never-sealed additions is a separate source,
-    // not a shortened copy of known rows. An empty list can be a deletion.
+    // Only the tab that just scrubbed the destination knows that a
+    // disjoint source started empty. After reload it may hide a deletion.
     const known = new Set(history[name === COLLECTION ? 'collection' : 'wishlist']);
-    if (incoming.length && incoming.every(row => row?.id && !known.has(row.id))) continue;
+    if (initial && incoming.length && incoming.every(row => row?.id && !known.has(row.id))) continue;
     const copies = new Map(incoming.map(row => [row?.id, row]));
     if (prior.some(row => !copies.has(row?.id) || canonical(row) !== canonical(copies.get(row?.id)))) throw unsafeCopy();
   }
@@ -1462,6 +1467,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   salt = opened.salt;
   iterations = opened.iterations;
   revision = payload.revision ?? 0;
+  freshSetup = Boolean(setup);
   mode = 'unlocked';
   unsaved = false;
   lastWriteError = null;
@@ -1604,7 +1610,13 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
             try {
               const outputIds = new Set(rows(JSON.parse(source)).map(row => row.id));
               const current = rows(JSON.parse(text));
-              published = !current.length || current.some(row => outputIds.has(row.id));
+              published = current.some(row => outputIds.has(row.id));
+              // Absence from an independently populated destination says
+              // nothing about either the saved input or the sealed rows.
+              if (!published) {
+                delete result[name];
+                continue;
+              }
             } catch { /* Unreadable copies stay available for recovery. */ }
           }
           if (intent.published == null && name === COLLECTION) {
@@ -1640,12 +1652,12 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
   // copy. New conflicts must not prevent unrelated, agreed deletions.
   const legacyConflict = baseline?.conflict && !baseline.conflictRows;
   const blocked = new Set(baseline?.conflictRows);
-  const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const equal = (a, b) => canonical(a) === canonical(b);
   // Compare service occurrences, including repeated identical services.
   // Match continuations first. Only an agreed, still unchanged protected
   // occurrence can be removed by an explicit edit of the retained list.
   function services(old, previous, copy, row) {
-    const identity = item => JSON.stringify([item.date, item.description, item.cost, item.nextDate ?? '']);
+    const identity = item => JSON.stringify([item.date, item.description?.trim(), item.cost, item.nextDate ?? '']);
     // Reserve unchanged occurrences first. An edit can become identical
     // to another protected service without consuming that service.
     const remaining = new Set(copy.keys()), protectedRows = new Set(row.keys());
@@ -1690,7 +1702,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     }
     // Vault edits materialize empty defaults on older sparse records.
     if (field === 'legacyExpenses' && ((old == null && copy === 0) ||
-        (copy === undefined && (old == null || old === 0)))) return row;
+        (copy == null && (old == null || old === 0)))) return row;
     if (old === undefined && (copy == null || copy === '' || (Array.isArray(copy) && !copy.length))) return row;
     const object = value => value && typeof value === 'object' && !Array.isArray(value);
     if (field === 'vault' && object(copy) && row == null && previous == null) row = { id: copy.id };
@@ -1826,7 +1838,7 @@ async function disableUnderLock() {
   const { found } = await observationsFor(payload, activeKey, (await readRawPhotos()).find(row => row.id === deferredId));
   const baselines = previous ? await discardDisableCopies(previous, memory, payload.reconciled) : payload.reconciled;
   const observed = plaintextEntries();
-  if (!previous && !found) checkUnreservedCopies(memory, sealedIds, baselines, observed);
+  if (!previous && !found) checkUnreservedCopies(memory, sealedIds, baselines, observed, freshSetup);
   if (!found && missingObservation(sealedIds) &&
       observed.some(([name, text]) => (name === COLLECTION || name === WISHLIST) &&
         memory.get(name) !== text)) throw unsafeCopy();
@@ -1920,8 +1932,11 @@ async function disableUnderLock() {
     if (pending && baseline.has(pending) && raw.get(pending) == null) {
       // Keep the encrypted input recoverable if storage is still full.
       marker.intent.vacant = 0;
-      mark();
-      raw.set(pending, baseline.get(pending));
+      try { mark(); }
+      catch { /* Still restore the input and run the quota cleanup below. */ }
+      try {
+        if (raw.get(pending) == null) raw.set(pending, baseline.get(pending));
+      } catch { throw error; }
     }
     if (quotaError(error) && !marker.intent?.published && JSON.parse(raw.get(DISABLE_KEY) ?? 'null')?.nonce === nonce) {
       for (const [key, value] of created) if (raw.get(key) === value) raw.remove(key);
