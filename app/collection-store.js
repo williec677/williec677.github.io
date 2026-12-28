@@ -879,6 +879,23 @@ function heldMatcher(history, ...groups) {
 // Several independent conflicts can share a watch ID. Track the pair.
 const conflictIdentity = pair => JSON.stringify(pair);
 
+// During deferral a change to the alternative watch changes the serialized
+// pair. Link it to the original only if the unchanged side is unambiguous.
+// Keep the full pair as the history key, including for duplicate conflicts.
+function deferredConflictMatcher(original = [], ...groups) {
+  const anchors = new Map();
+  for (const pair of original) anchors.set(canonical(pair[0]), conflictIdentity(pair));
+  for (const rows of [original, ...groups]) {
+    const seen = new Set();
+    for (const pair of rows ?? []) {
+      const key = canonical(pair[0]);
+      if (seen.has(key)) anchors.delete(key);
+      seen.add(key);
+    }
+  }
+  return pair => anchors.get(canonical(pair[0])) ?? conflictIdentity(pair);
+}
+
 function rememberIds({ entries, revision, sealedIds: prior, reconciled: snapshots }, initial = false) {
   const values = new Map(entries);
   const result = { incomplete: prior ? prior.incomplete : revision !== 1 };
@@ -1088,6 +1105,16 @@ async function deferObservation(key, { reconciled, handledWishlist, quarantinedC
   }
 }
 
+// A deferred writer can edit its new rows at capacity. Require all
+// previously shared records to remain unchanged before deferring again.
+function onlyDeferredAdditions(name, baseline, text) {
+  const before = JSON.parse(baseline.plain), copy = JSON.parse(text);
+  const rows = data => name === COLLECTION ? data.watches : data;
+  const current = new Map(rows(copy).map(row => [row.id, row]));
+  return rows(before).every(row => canonical(current.get(row.id)) === canonical(row)) &&
+    ['held', 'conflicts'].every(field => canonical(before[field]) === canonical(copy[field]));
+}
+
 async function adoptPlaintext(payload, opened, setup, preferSealed = false, retryMetadata = false) {
   const originalRevision = payload.revision;
   const originalPayload = { ...payload };
@@ -1145,7 +1172,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
             values.set(name, next);
             merged = true;
             if (baseline.deferred === fingerprint) repeated.add(name);
-            else additive = false;
+            else if (!baseline.deferred || !onlyDeferredAdditions(name, baseline, text)) additive = false;
           }
           baselines[name].sealed = next;
         } catch { baselines[name] = baseline; } // Keep the last readable comparison.
@@ -1247,8 +1274,10 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
               if (name === COLLECTION) {
                 const shared = JSON.parse(prior), incoming = JSON.parse(baseline.plain);
                 for (const field of ['held', 'conflicts']) {
-                  const visible = new Set((incoming[field] ?? []).map(canonical));
-                  shared[field] = (shared[field] ?? []).filter(row => visible.has(canonical(row)));
+                  const identity = field === 'held' ? heldMatcher(history, shared.held, incoming.held) :
+                    deferredConflictMatcher(shared.conflicts, incoming.conflicts);
+                  const visible = new Set((incoming[field] ?? []).map(row => identity(row) ?? canonical(row)));
+                  shared[field] = (shared[field] ?? []).filter(row => visible.has(identity(row) ?? canonical(row)));
                 }
                 baselines[name].plain = JSON.stringify(shared);
               }
@@ -1584,8 +1613,8 @@ async function observeBeforeFirstLock() {
       const incoming = new Map(rows(JSON.parse(text)).map(row => [row.id, row]));
       if (!original.length || !original.every(row => incoming.has(row.id)) ||
           !original.some(row => canonical(row) !== canonical(incoming.get(row.id)))) continue;
-      // A correction can replace an occurrence without reducing the count.
-      // Missing services in a partial restore are not evidence of removal.
+      // Leave shorter partial backups quarantined. For equal or longer
+      // lists the sparse merge keeps each unmatched protected occurrence.
       if (original.some(row => (row.vault?.services?.length ?? 0) >
           (incoming.get(row.id).vault?.services?.length ?? 0))) continue;
       baselines[name] = { plain: prior, sealed: prior, pending: true, sparse: true, sequence: nextSequence(null, revision) };
@@ -1652,7 +1681,6 @@ async function disableOutput(marker, key) {
 }
 
 // Recognize the temporary collection metadata written by older versions.
-// New receipts live in the disable marker for both stores.
 function stagedCollection(value, nonce) {
   try {
     const data = JSON.parse(value);
@@ -1660,6 +1688,25 @@ function stagedCollection(value, nonce) {
     data.vault_extras = { ...data.vault_extras, disableReceipt: nonce };
     return JSON.stringify(data);
   } catch { return value; }
+}
+
+// Collection writers preserve held entries even on clear. Wishlist is a
+// bare array, so carry the nonce in legal JSON whitespace outside the rows.
+// The Wishlist writer preserves this prefix even when the last row is gone.
+function wishlistReceipt(nonce) {
+  return '\n' + nonce.replaceAll('-', '').split('').map(digit =>
+    parseInt(digit, 16).toString(2).padStart(4, '0')).join('').replaceAll('0', ' ').replaceAll('1', '\t') + '\n';
+}
+
+function publicationValue(name, value, nonce) {
+  if (name === WISHLIST) return wishlistReceipt(nonce) + value;
+  if (name !== COLLECTION) return value;
+  let data;
+  try { data = JSON.parse(value); }
+  catch { return value; } // Preserve unreadable legacy bytes.
+  if (!Array.isArray(data?.held)) return value;
+  data.held.push({ disableReceipt: nonce });
+  return JSON.stringify(data);
 }
 
 async function discardDisableCopies(disabling, values, baselines, key = activeKey) {
@@ -1675,7 +1722,40 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
   try { saved = new Map(JSON.parse(await disableOutput(marker, key) ?? '[]')); }
   catch { /* Fall back to digest-verified sources. Never block a valid unlock. */ }
   const result = { ...baselines };
-  if (intent?.vacant != null && !intent.published && saved.has('before:' + intent.name) && raw.get(intent.name) == null) {
+  if (intent?.vacant === 1 && saved.has(intent.name)) {
+    const name = intent.name, current = raw.get(name);
+    const output = saved.get(name);
+    let clean = current;
+    if (current != null) {
+      if (current === publicationValue(name, output, nonce)) clean = output;
+      else if (name === WISHLIST && current.startsWith(wishlistReceipt(nonce))) clean = current.trimStart();
+      else if (name === COLLECTION) {
+        try {
+          const data = JSON.parse(current);
+          const index = data.held.findIndex(row => row?.disableReceipt === nonce && Object.keys(row).length === 1);
+          if (index >= 0) {
+            data.held.splice(index, 1);
+            clean = JSON.stringify(data);
+          }
+        } catch { /* Preserve unreadable input for manual recovery. */ }
+      }
+      if (clean !== current) {
+        // Transfer the evidence before stripping it from the destination.
+        intent.verified = 1;
+        raw.set(DISABLE_KEY, JSON.stringify(marker));
+        if (raw.get(name) !== current) throw Error(changedElsewhere);
+        raw.set(name, clean);
+      }
+    } else if (intent.published || intent.verified || witnessed) {
+      // An acknowledged destination was subsequently deleted. Reconcile
+      // against an empty list so newer protected edits still win.
+      raw.set(name, name === WISHLIST ? '[]' : JSON.stringify({
+        ...JSON.parse(output), watches: [], held: [], conflicts: []
+      }));
+    }
+  }
+  if (intent?.vacant != null && !intent.published && !intent.verified && !witnessed &&
+      saved.has('before:' + intent.name) && raw.get(intent.name) == null) {
     // A stop during handoff left the destination empty. Restore the
     // encrypted input, never interpreting its absence as a deletion.
     const input = saved.get('before:' + intent.name);
@@ -1793,6 +1873,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     for (const matches of [
       (a, b) => a.nextDate && a.nextDate === b.nextDate && a.date === b.date &&
         label(a) === label(b),
+      (a, b) => a.nextDate && a.nextDate === b.nextDate && a.date === b.date && a.cost === b.cost,
       (a, b) => label(a) === label(b) && a.date === b.date,
       (a, b) => label(a) === label(b) && a.cost === b.cost,
       (a, b) => a.date === b.date && a.cost === b.cost
@@ -1803,16 +1884,17 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
         if (pair.incoming !== undefined) result[pair.target] = copy[pair.incoming];
       }
     }
-    const removed = new Set(unmatched.filter(pair => pair.incoming === undefined).map(pair => pair.target));
+    // A setup snapshot can include jobs the sparse writer never saw.
+    const removed = new Set(unmatched.filter(pair => !baseline?.sparse && pair.incoming === undefined).map(pair => pair.target));
     if (equal(previous.map(identity), row.map(identity))) for (const index of remaining) {
       if (take(protectedRows, i => identity(row[i]) === identity(copy[index])) === undefined) result.push(copy[index]);
     }
     return result.filter((_, index) => !removed.has(index));
   }
-  function edit(old, previous, copy, row, field) {
+  function edit(old, previous, copy, row, field, observed) {
     if ((field === 'services' || field === 'vault') && copy === undefined) return row;
     if (equal(old, copy) || equal(copy, row)) return row;
-    if (baseline?.sparse && collection && (copy == null || copy === '' || copy === 0 ||
+    if (collection && (baseline?.sparse || (baseline?.independent && equal(observed, copy))) && (copy == null || copy === '' || copy === 0 ||
         (Array.isArray(copy) && !copy.length))) return row;
     if (field === 'services' && Array.isArray(copy) && (row == null || Array.isArray(row))) {
       return services(old ?? [], previous ?? [], copy, row ?? []);
@@ -1826,7 +1908,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     if (object(copy) && object(row) && (old == null || object(old)) && (previous == null || object(previous))) {
       const result = { ...row };
       for (const key of new Set([...Object.keys(old ?? {}), ...Object.keys(copy)])) {
-        const value = edit(old?.[key], previous?.[key], copy[key], row[key], key);
+        const value = edit(old?.[key], previous?.[key], copy[key], row[key], key, observed?.[key]);
         if (value === undefined) delete result[key];
         else Object.defineProperty(result, key, { value, enumerable: true, writable: true, configurable: true });
       }
@@ -1865,7 +1947,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
         } else if (sealedBase && !disputed) {
           // Keep a recovery copy when both sides edited the same row.
           if (!equal(sealedBase, row) && !equal(copy, row)) blocked.add(token);
-          result.push(edit(plainBase, sealedBase, copy, row));
+          result.push(edit(plainBase, sealedBase, copy, row, undefined, old.get(id)));
           continue;
         } else if (!equal(copy, row)) blocked.add(token);
       }
@@ -1913,7 +1995,9 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     const watches = merge('collection', row => row.id, 'watches');
     const active = new Set(watches.map(row => row.id));
     const held = merge('held', heldMatcher(history, before?.held, protectedBefore?.held, sealed.held, incoming.held), 'held');
-    const conflicts = merge('conflicts', conflictIdentity, 'conflicts')
+    const identifyConflict = baseline?.deferred ?
+      deferredConflictMatcher(before.conflicts, protectedBefore.conflicts, sealed.conflicts, incoming.conflicts) : conflictIdentity;
+    const conflicts = merge('conflicts', identifyConflict, 'conflicts')
       .filter(pair => active.has(pair[0].id) || sealed.conflicts?.includes(pair));
     if (!prior || !equal(watches, sealed.watches) || !equal(held, sealed.held) || !equal(conflicts, sealed.conflicts)) {
       next = JSON.stringify({ ...(prior ? sealed : incoming), watches, held, conflicts, backed_up_on: '', revision: newId() });
@@ -2037,9 +2121,10 @@ async function disableUnderLock() {
       }
       // Normal writers rebuild their JSON. Record a verified write in
       // the marker before acknowledging it, even if set threw after storing.
-      try { raw.set(key, value); }
+      const publication = publicationValue(key, value, nonce);
+      try { raw.set(key, publication); }
       finally {
-        if (raw.get(key) === value) {
+        if (raw.get(key) === publication) {
           if (baseline.has(key) && baseline.get(key) !== value) overwritten = true;
           if (!baseline.has(key) && memory.get(key) === value) created.push([key, value]);
           if (marker.intent?.name === key) {
@@ -2047,6 +2132,10 @@ async function disableUnderLock() {
             // Older readers still use the publication acknowledgement.
             marker.intent.verified = 1;
             mark();
+            if (publication !== value) {
+              if (raw.get(key) !== publication) throw Error(changedElsewhere);
+              raw.set(key, value);
+            }
             marker.intent.published = 1;
             mark();
           }

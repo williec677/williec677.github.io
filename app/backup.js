@@ -927,7 +927,7 @@ function serviceLabel(description) {
 
 function continuesLabel(before, after) {
   const original = serviceLabel(before), current = serviceLabel(after);
-  if (current === original || current === original + ' completed') return true;
+  if (current === original || current === original + ' completed' || current.startsWith(original + ' completed ')) return true;
   const stem = text => text.replace(/(at)(?:ion|ed|ing|e)$/, '$1').replace(/(\w{4,})(?:ed|ing)$/, '$1');
   return stem(original) === stem(current);
 }
@@ -1149,7 +1149,9 @@ function undoSharedRecords(key, original, written, current) {
     const restored = { ...live };
     for (const field of ['watches', 'conflicts', 'held']) {
       if (field === 'held' && before && Object.hasOwn(before, field) && !Array.isArray(before.held)) {
-        restored.held = before.held;
+        // Preserve unreadable data alongside any records merged since import.
+        const damaged = before.held == null ? [] : [{ key, field, value: before.held }];
+        restored.held = undoRows(damaged, own.held ?? [], live.held ?? [], stable);
         continue;
       }
       restored[field] = undoRows(before?.[field] ?? [], own[field], live[field], field === 'watches' ? undefined : stable,
@@ -1159,8 +1161,7 @@ function undoSharedRecords(key, original, written, current) {
     if (!same(restored, live)) {
       restored.revision = newId();
       const text = JSON.stringify(restored);
-      const check = Array.isArray(restored.held) ? text : JSON.stringify({ ...restored, held: [] });
-      if (openCollection({ getItem: () => check }).load().error) throw Error('The combined watch edits could not be verified.');
+      if (openCollection({ getItem: () => text }).load().error) throw Error('The combined watch edits could not be verified.');
       return text;
     }
   } else if (key === COLLECTION_KEY || key === WISHLIST_KEY) {
@@ -1551,6 +1552,7 @@ async function recoverUnderLock(latestPhotos) {
   }
   const kept = await restoreVaultSnapshot(journal, latestPhotos);
   await clearJournal();
+  await removeRollbackReceipts();
   if (kept && typeof document !== 'undefined') {
     const status = byId('status');
     if (status) status.textContent = keptMessage;

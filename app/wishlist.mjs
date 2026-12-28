@@ -54,7 +54,11 @@ export function openWishlist() {
     return Vault.locked(WISHLIST_KEY, () => {
       const watches = change(load());
       try {
-        (storage ?? localStorage).setItem(WISHLIST_KEY, JSON.stringify(watches));
+        // Keep a pending protection removal receipt outside the array,
+        // including through removal of the last item and a later addition.
+        const target = storage ?? localStorage;
+        const prefix = localStorage.getItem(WISHLIST_KEY)?.match(/^\n[ \t]{128}\n/)?.[0] ?? '';
+        target.setItem(WISHLIST_KEY, prefix + JSON.stringify(watches));
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }
