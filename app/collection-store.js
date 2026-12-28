@@ -883,11 +883,6 @@ function rememberIds({ entries, revision, sealedIds: prior }, initial = false) {
   const values = new Map(entries);
   const result = { incomplete: prior ? prior.incomplete : revision !== 1 };
   if (prior?.observationGuard) result.observationGuard = true;
-  if (initial || (!result.observationGuard && prior && activeKey)) {
-    // Removing a reserved key works even at full quota. Its absence warns
-    // a later tab that a session-only observation may have been lost.
-    try { raw.set(observationGuard, '1'); result.observationGuard = true; } catch { /* Older quota limits. */ }
-  }
   for (const [key, field] of [[COLLECTION, 'collection'], [WISHLIST, 'wishlist']]) {
     const ids = new Set(prior?.[field]);
     try {
@@ -922,6 +917,11 @@ function memoryPayload() {
   const entries = [...memory.entries()];
   for (const name of Object.keys(reconciled ?? {})) if (raw.get(name) == null) delete reconciled[name];
   sealedIds = rememberIds({ entries, revision, sealedIds });
+  // Reserve the guard on the first protected edit, outside setup. A
+  // quota failure can still signal a lost observation by removing it.
+  if (!sealedIds.observationGuard) {
+    try { raw.set(observationGuard, '1'); sealedIds.observationGuard = true; } catch { /* No space to reserve. */ }
+  }
   return JSON.stringify({ revision: revision + 1, entries, handledWishlist, quarantinedCollection, sealedIds, reconciled });
 }
 
