@@ -1,4 +1,4 @@
-import { photoLock, supportLock, witnessDestination } from './vault-security-gate.js';
+import { photoLock, supportLock, withRollbackReceipt, wishlistReceipt as rollbackPrefix } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { openCollection, newId, backupText, collectionNotice, MAX_FILE, parseBackup, today, vaultCSV, vaultEdit } from '../watch-search/collection-store.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
@@ -27,7 +27,7 @@ function exportableRecovery(text) {
 
 async function removeRollbackReceipts() {
   const changed = await (vaultModule.default ?? globalThis.VaultStore).locked(COLLECTION_KEY, () => {
-    const current = jsonOr(localStorage.getItem(COLLECTION_KEY), null);
+    const current = jsonOr(withRollbackReceipt(() => localStorage.getItem(COLLECTION_KEY)), null);
     const clean = exportableRecords(current);
     if (current === clean) return false;
     const text = JSON.stringify(clean);
@@ -349,10 +349,7 @@ function observedStorage(write) {
     get length() { return localStorage.length; },
     key: index => localStorage.key(index),
     getItem: key => localStorage.getItem(key),
-    setItem(key, value) {
-      if (key === COLLECTION_KEY) witnessDestination(localStorage, key, localStorage.getItem(key), false);
-      return write(key, value);
-    }
+    setItem: write
   };
 }
 
@@ -924,7 +921,7 @@ function undoFields(before, written, live) {
 // Match equivalent maintenance terminology without treating an unrelated
 // component or another operation at the same price as a rename.
 function serviceLabel(description) {
-  return String(description).trim().toLowerCase()
+  return String(description).trim().toLowerCase().replace(/[.!?…。！？]+$/u, '').trimEnd()
     .replace(/\b(?:inspection|inspected|inspect|checkup|checked|checking)\b/g, 'check');
 }
 
@@ -1248,13 +1245,14 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       if (key === COLLECTION_KEY && snapshot.rollbackToken && !snapshot.rollbackRejected) {
         const live = jsonOr(current, null);
         const index = Array.isArray(live?.held) ? live.held.findIndex(row => same(row, { rollback: snapshot.rollbackToken })) : -1;
-        if (index >= 0) {
-          // The ordinary writer retains held entries verbatim through
-          // edits and deletions. Acknowledge before removing our own tag.
+        const prefix = rollbackPrefix(snapshot.rollbackToken);
+        if (index >= 0 || current?.startsWith(prefix)) {
+          // Older journals published a held entry. Acknowledge either
+          // representation before removing the temporary evidence.
           snapshot.rollbackReceipt = 1;
           persistJournal(snapshot);
-          live.held.splice(index, 1);
-          const cleaned = JSON.stringify(live);
+          if (index >= 0) live.held.splice(index, 1);
+          const cleaned = index >= 0 ? JSON.stringify(live) : current.slice(prefix.length);
           localStorage.setItem(key, cleaned);
           if (localStorage.getItem(key) !== cleaned) throw Error('The restored collection could not be verified.');
           kept = true;
@@ -1318,13 +1316,11 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       else {
         // Capture the readback while the collection lock still excludes
         // other writers. A later revision cannot invalidate this receipt.
-        // Publish evidence in the same write as the restored records.
-        // The token is temporary and contains no collection contents.
-        const tagged = JSON.parse(value);
-        // An unreadable original must round trip byte for byte. It cannot
-        // be edited by a normal writer, so its revision suffices on retry.
-        if (Array.isArray(tagged.held)) tagged.held.push({ rollback: snapshot.rollbackToken });
-        const publication = Array.isArray(tagged.held) ? JSON.stringify(tagged) : value;
+        // Keep the receipt outside the JSON data model. Even a separate
+        // My Collection page without the Vault hooks cannot export it as
+        // an owner record. Malformed originals still round trip exactly.
+        const publication = Array.isArray(JSON.parse(value).held) ?
+          rollbackPrefix(snapshot.rollbackToken) + value : value;
         try { localStorage.setItem(key, publication); }
         catch (error) {
           if (localStorage.getItem(key) === current) {
@@ -1358,7 +1354,7 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       }
     };
     if (key === COLLECTION_KEY || key === WISHLIST_KEY) {
-      await (vaultModule.default ?? globalThis.VaultStore).locked(key, async () => restore());
+      await (vaultModule.default ?? globalThis.VaultStore).locked(key, async () => withRollbackReceipt(restore));
     } else await supportLock(restore);
   }
   await supportLock(() => {

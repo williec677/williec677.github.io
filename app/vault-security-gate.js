@@ -16,22 +16,105 @@ export function wishlistReceipt(nonce) {
 // even when the publishing tab no longer exists. Transfer that evidence
 // before serializing a new revision or replacing a neutral placeholder.
 export function witnessDestination(storage, name, previous, wishlist) {
-  const marker = JSON.parse(storage.getItem(DISABLE_KEY));
-  if (!marker?.nonce) return;
+  const text = storage.getItem(DISABLE_KEY);
+  if (!text) return;
+  let marker, revision;
+  try {
+    marker = JSON.parse(text);
+    if (typeof marker?.nonce !== 'string' || !marker.nonce) return;
+    if (!wishlist && previous != null) revision = JSON.parse(previous)?.revision;
+  } catch { return; } // Unreadable bytes are never evidence.
   const bit = wishlist ? 2 : 1;
   if ((marker.cleaning & bit) && !(marker.cleaned & bit) &&
-      (wishlist ? previous === '[]\n' : JSON.parse(previous)?.revision === 'vault-cleanup')) {
+      (wishlist ? previous === '[]\n' : revision === 'vault-cleanup')) {
     marker.cleaned |= bit;
   } else {
     const intent = marker.intent;
     if (intent?.name !== name || !intent.vacant || intent.verified) return;
     if (previous == null) intent.independent = 1;
     else if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) :
-        JSON.parse(previous).revision === marker.nonce) intent.verified = 1;
+        revision === marker.nonce) intent.verified = 1;
     else return;
   }
   storage.setItem(DISABLE_KEY, JSON.stringify(marker));
 }
+
+// Shared Collection handles can outlive an encryption session. Keep this
+// boundary underneath the session hooks, including on plain startup.
+const collectionKey = 'mrtictoctalk:collection:v1';
+const journalKey = 'mrtictoctalk:app-import-journal:v1';
+const boundaries = new WeakMap();
+const boundary = Symbol.for('mrtictoctalk.collectionBoundary');
+let recovering = false;
+
+// Only synchronous journal operations need access to the unfiltered token.
+export function withRollbackReceipt(operation) {
+  const prior = recovering;
+  recovering = true;
+  try { return operation(); }
+  finally { recovering = prior; }
+}
+
+function pendingReceipt(storage, text) {
+  if (recovering || (!text?.startsWith('\n') && !text?.includes('"rollback"'))) return;
+  try {
+    const journal = JSON.parse(storage.getItem(journalKey));
+    if (typeof journal?.rollbackToken !== 'string') return;
+    if (text.startsWith(wishlistReceipt(journal.rollbackToken))) return journal;
+    if (JSON.parse(text).held?.some(row =>
+        row?.rollback === journal.rollbackToken && Object.keys(row).length === 1)) return journal;
+  } catch { /* Do not infer publication from a damaged journal. */ }
+}
+
+export function collectionRead(storage, text) {
+  if (recovering || !text?.includes('"rollback"')) return text;
+  try {
+    const data = JSON.parse(text);
+    const token = pendingReceipt(storage, text)?.rollbackToken;
+    // Orphans can outlive their journal. Only hide single-key legacy
+    // tokens, never an owner's record with an additional property.
+    const held = data.held.filter(row => !(typeof row?.rollback === 'string' &&
+      Object.keys(row).length === 1 && (row.rollback === token ||
+        /^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(row.rollback))));
+    if (held.length !== data.held.length) return JSON.stringify({ ...data, held });
+  } catch { /* Keep unreadable records available for recovery. */ }
+  return text;
+}
+
+export function witnessRollback(storage, previous) {
+  const journal = pendingReceipt(storage, previous);
+  if (journal && !journal.rollbackReceipt && !journal.rollbackRejected) {
+    journal.rollbackReceipt = 1;
+    storage.setItem(journalKey, JSON.stringify(journal));
+  }
+}
+
+export function collectionBoundary(storage) {
+  const proto = Object.getPrototypeOf(storage);
+  if (!proto || proto === Object.prototype || !proto.getItem || !proto.setItem) return;
+  if (boundaries.has(proto)) return boundaries.get(proto);
+  if (proto.setItem[boundary]) return;
+  const { getItem, setItem } = proto;
+  proto.getItem = function (key) {
+    const text = getItem.call(this, key);
+    return key === collectionKey ? collectionRead(this, text) : text;
+  };
+  proto.setItem = function (key, value) {
+    if (key === collectionKey) {
+      const previous = getItem.call(this, key);
+      witnessDestination(this, key, previous, false);
+      witnessRollback(this, previous);
+    }
+    return setItem.call(this, key, value);
+  };
+  Object.defineProperty(proto.setItem, boundary, { value: true });
+  const original = { getItem, setItem };
+  boundaries.set(proto, original);
+  return original;
+}
+
+try { if (globalThis.localStorage) collectionBoundary(localStorage); }
+catch { /* Storage may be disabled on this origin. */ }
 
 function hasSealedVault() {
   try {

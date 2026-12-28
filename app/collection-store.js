@@ -1,4 +1,4 @@
-import { vaultLock, supportLock, wishlistReceipt, DISABLE_KEY } from './vault-security-gate.js';
+import { vaultLock, supportLock, wishlistReceipt, DISABLE_KEY, collectionBoundary, collectionRead, witnessRollback } from './vault-security-gate.js';
 export { vaultLock };
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
@@ -89,8 +89,8 @@ const retryBases = new Map();
 const listeners = new Set();
 
 const raw = {
-  get: key => native.getItem.call(storageRef, key),
-  set: (key, value) => native.setItem.call(storageRef, key, String(value)),
+  get: key => native.direct.getItem.call(storageRef, key),
+  set: (key, value) => native.direct.setItem.call(storageRef, key, String(value)),
   remove: key => native.removeItem.call(storageRef, key),
   keys: () => Array.from({ length: native.length.call(storageRef) }, (_, i) => native.key.call(storageRef, i))
 };
@@ -191,14 +191,19 @@ function installStorage(storage) {
   storageRef = storage;
   globalThis.addEventListener?.('storage', observeStorageEvent);
   const proto = Object.getPrototypeOf(storage);
+  const original = collectionBoundary(storage);
   for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) native[name] = proto[name];
+  native.direct = original ?? native;
   native.length = Object.getOwnPropertyDescriptor(proto, 'length').get;
   const isLocal = target => target === storageRef;
   Object.defineProperties(proto, {
     getItem: { configurable: true, writable: true, value: function (key) {
       if (!isLocal(this) || !isPrivateKey(String(key))) return readableValue(key, native.getItem.call(this, key));
       if (mode === 'locked') throw lockedError();
-      if (mode === 'unlocked' || mode === 'locking') return readableValue(key, memory.get(String(key)) ?? null);
+      if (mode === 'unlocked' || mode === 'locking') {
+        const text = memory.get(String(key)) ?? null;
+        return readableValue(key, key === COLLECTION ? collectionRead(this, text) : text);
+      }
       return readableValue(key, native.getItem.call(this, key));
     } },
     setItem: { configurable: true, writable: true, value: function (key, value) {
@@ -212,7 +217,10 @@ function installStorage(storage) {
       if (!isLocal(this) || !isPrivateKey(String(key))) return native.setItem.call(this, key, value);
       if (committingChange || (mode === 'plain' && raw.get(SEALED_KEY))) throw Error(changedElsewhere);
       if (mode === 'locked') throw lockedError();
-      if (mode === 'unlocked' || mode === 'locking') { memory.set(String(key), String(value)); unsaved = true; scheduleCommit(); return; }
+      if (mode === 'unlocked' || mode === 'locking') {
+        if (key === COLLECTION) witnessRollback(this, memory.get(key));
+        memory.set(String(key), String(value)); unsaved = true; scheduleCommit(); return;
+      }
       return native.setItem.call(this, key, value);
     } },
     removeItem: { configurable: true, writable: true, value: function (key) {
@@ -1223,7 +1231,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
   // The authenticated envelope already contains these exact bytes. Free
   // their space before saving any differing copy's reconciliation digest.
   const reclaim = () => {
-    if (setup) return;
+    if (setup || raw.get(DISABLE_KEY)) return;
     requireCurrentEnvelope();
     for (const [name, text] of observed) {
       if ((name === COLLECTION || name === WISHLIST) && originalValues.get(name) === text &&
@@ -1634,7 +1642,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   // A shorter history may have been quarantined at lock because the
   // event proving visibility was still queued. Reconstruct the sparse
   // comparison only for that first envelope and a witnessed removal.
-  const initial = !sparse && !setup && !disabling && !retryMetadata && payload.revision === 1 &&
+  const initial = !sparse && !setup && !disabling && payload.revision === 1 &&
     raw.get(scrubbedKey) === '1' && new Map(payload.entries).get(COLLECTION);
   if ((initial || (sparse?.pending && sparse.sparse)) && raw.get(visibilityKey)) {
     const base = await rotationPhotoDigest(visibilityKey, envelope);
@@ -1859,7 +1867,9 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
     delete result[name];
   }
   for (const name of [COLLECTION, WISHLIST]) {
-    if (marker.undo & bit(name)) continue;
+    if (marker.undone & bit(name)) continue;
+    // The restore may have landed just before its acknowledgement.
+    if ((marker.undo & bit(name)) && raw.get(name) == null && !saved.has('before:' + name)) continue;
     if (marker.cleaned & bit(name) || raw.get(name) === emptyDestination(name)) {
       delete result[name];
       continue;
@@ -1918,8 +1928,8 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
     }
   }
   for (const [name, text] of plaintextEntries()) {
-    if ((marker.undo & bit(name)) && text !== saved.get(name) &&
-        text !== publicationValue(name, saved.get(name), nonce)) continue;
+    if ((marker.undone & bit(name)) ||
+        ((marker.undo & bit(name)) && text === saved.get('before:' + name))) continue;
     if (marker.cleaned & bit(name)) {
       // The writer started after recovery emptied the destination.
       result[name] = { plain: emptyDestination(name), sealed: saved.get(name), pending: true, unpublished: true };
@@ -1950,8 +1960,7 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
           if (!published && intent.verified === 0) {
             // A separate writer may have merged a partial backup into
             // the vacant store. Shared IDs cannot prove publication.
-            if (input == null) delete result[name];
-            else result[name] = { plain: input, sealed: source, pending: true, unpublished: true,
+            result[name] = { plain: input ?? emptyDestination(name), sealed: source, pending: true, unpublished: true,
               sequence: baselines?.[name]?.sequence };
             continue;
           }
@@ -2051,7 +2060,8 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
       // Prefer an equally strong free continuation over displacing a
       // correction and forcing it onto a cost-only match.
       const options = candidates.get(pair).slice().sort(([i,a],[j,b]) =>
-        a - b || Number(owners.has(i)) - Number(owners.has(j)));
+        a - b || Number(owners.has(i)) - Number(owners.has(j)) ||
+        Number(copy[j].date === pair.item.date) - Number(copy[i].date === pair.item.date));
       for (const [i] of options) {
         if (visited.has(i)) continue;
         visited.add(i);
@@ -2128,6 +2138,11 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     for (const row of rows(sealed)) {
       const id = identity(row);
       const copy = copies.get(id);
+      // A writer rebuilding a vacant store can restore and edit a known
+      // watch. Compare that row to its saved original without inferring
+      // deletion of any other watch it never saw.
+      if (baseline?.unpublished && copy && !old.has(id) && previous.has(id) &&
+          (field === 'collection' || field === 'wishlist')) old.set(id, previous.get(id));
       if (id != null && old.has(id) && (baseline?.independent || !equal(old.get(id), copy))) {
         const sealedBase = previous.get(id);
         const plainBase = baseline?.independent ? sealedBase : old.get(id);
@@ -2264,8 +2279,7 @@ async function disableUnderLock() {
   const payload = { reconciled, sealedIds };
   const { found } = await observationsFor(payload, activeKey, (await readRawPhotos()).find(row => row.id === deferredId));
   const baselines = previous ? await discardDisableCopies(previous, memory, payload.reconciled) : payload.reconciled;
-  if (previous) retireDisable();
-  else removeNeutralCopies(); // A prior retirement may have stopped before housekeeping.
+  if (!previous) removeNeutralCopies(); // A prior retirement may have stopped before housekeeping.
   const observed = plaintextEntries();
   if (!previous && !found) checkUnreservedCopies(memory, sealedIds, baselines, observed);
   if (!found && missingObservation(sealedIds) &&
@@ -2285,7 +2299,7 @@ async function disableUnderLock() {
   const storedCopies = JSON.stringify(stores);
   const output = await sealText(activeKey, storedCopies, DISABLE_KEY + nonce);
   if (await openText(activeKey, output, DISABLE_KEY + nonce) !== storedCopies) throw unsafeCopy();
-  const marker = { nonce, copies, undo: 0, written: 0, cleaning: 0, cleaned: 0, output };
+  const marker = { nonce, copies, undo: 0, undone: 0, written: 0, cleaning: 0, cleaned: 0, output };
   // Seal any actual merges first. Thus every disable output has an exact
   // encrypted comparison source, even when only some plaintext writes fit.
   const changed = entries.filter(([name, value]) => memory.get(name) !== value);
@@ -2310,6 +2324,7 @@ async function disableUnderLock() {
   }
   checkSession();
   if (JSON.stringify(plaintextEntries()) !== JSON.stringify(observed)) throw Error(changedElsewhere);
+  if (previous) retireDisable();
   const mark = () => {
     const text = JSON.stringify(marker);
     raw.set(DISABLE_KEY, text);
@@ -2406,9 +2421,15 @@ async function disableUnderLock() {
           raw.set(DISABLE_KEY, JSON.stringify(durable));
           if (raw.get(key) !== current) { changed = true; continue; }
         }
-        if (before === current) continue;
-        if (before == null) raw.remove(key);
-        else raw.set(key, before);
+        if (before !== current) {
+          if (before == null) raw.remove(key);
+          else raw.set(key, before);
+        }
+        if (key === COLLECTION || key === WISHLIST) {
+          if (raw.get(key) !== (before ?? null)) { changed = true; continue; }
+          durable.undone |= key === COLLECTION ? 1 : 2;
+          raw.set(DISABLE_KEY, JSON.stringify(durable));
+        }
       }
       if (!changed) raw.remove(DISABLE_KEY);
     }
