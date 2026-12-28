@@ -1258,7 +1258,10 @@ async function finishSetup(payload, opened, setup, decrypted) {
       decrypted.splice(0, decrypted.length, ...current);
       raw.remove(STAGING_KEY);
       raw.remove(SETUP_KEY);
-      try { raw.set(scrubbedKey, '1'); } catch { /* Treat unknown origins conservatively. */ }
+      // Only known rows can later be mistaken for missing records.
+      if (payload.sealedIds?.collection?.length || payload.sealedIds?.wishlist?.length) {
+        try { raw.set(scrubbedKey, '1'); } catch { /* Treat unknown origins conservatively. */ }
+      }
       return;
     }
   }
