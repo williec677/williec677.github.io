@@ -952,6 +952,7 @@ function retainSnapshot(sealed, incoming, preferSealed, history, field) {
 // This reserved shadow has no photo suffix and is never a live photo or
 // rotation candidate. Authenticate its original base even as the store advances.
 const deferredId = ROTATION_PREFIX + 'reconciliation';
+const publishedDisableId = ROTATION_PREFIX + 'publishedDisable';
 const rejectedDisableId = ROTATION_PREFIX + 'rejectedDisable';
 // A successful setup scrub starts a new source. A tab that can only
 // save its comparison in session storage revokes this even at quota.
@@ -1108,6 +1109,7 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
   };
   reclaim();
   let changed = retryMetadata, merged = false, additive = true;
+  const repeated = new Set();
   for (const key of Object.keys(baselines)) {
     if (!observed.some(([name]) => name === key)) { delete baselines[key]; changed = true; }
   }
@@ -1139,7 +1141,12 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
         try {
           const { next, conflict, conflictRows } = await reconcileCopy(name, prior, text, baseline, history, false);
           if (conflict) Object.assign(baselines[name], { conflict, conflictRows });
-          if (next !== prior) { values.set(name, next); merged = true; additive = false; }
+          if (next !== prior) {
+            values.set(name, next);
+            merged = true;
+            if (baseline.deferred === fingerprint) repeated.add(name);
+            else additive = false;
+          }
           baselines[name].sealed = next;
         } catch { baselines[name] = baseline; } // Keep the last readable comparison.
         continue;
@@ -1222,12 +1229,29 @@ async function adoptPlaintext(payload, opened, setup, preferSealed = false, retr
       catch (retry) {
         if (!quotaError(retry) || (merged && !additive)) throw retry;
         if (merged) {
+          // A retry of the same deferred input needs no new reservation.
+          if (repeated.size && observed.every(([name]) =>
+              repeated.has(name) || baselines[name] === originalPayload.reconciled?.[name])) {
+            Object.assign(payload, originalPayload);
+            return false;
+          }
           // The shared rows matched exactly. Compare the next copy with
           // the original sealed rows, leaving additions eligible for retry.
           for (const [name, baseline] of Object.entries(baselines)) {
             const prior = originalValues.get(name);
             if (prior && values.get(name) !== prior) {
-              baselines[name] = { plain: prior, sealed: prior, sequence: baseline.sequence, pending: true };
+              baselines[name] = { plain: prior, sealed: prior, sequence: baseline.sequence, pending: true,
+                deferred: await rotationPhotoDigest(name, baseline.plain) };
+              // Only the shared watches were checked for equality. A held
+              // or conflict row is shared only if it was actually present.
+              if (name === COLLECTION) {
+                const shared = JSON.parse(prior), incoming = JSON.parse(baseline.plain);
+                for (const field of ['held', 'conflicts']) {
+                  const visible = new Set((incoming[field] ?? []).map(canonical));
+                  shared[field] = (shared[field] ?? []).filter(row => visible.has(canonical(row)));
+                }
+                baselines[name].plain = JSON.stringify(shared);
+              }
             }
           }
           for (const field of Object.keys(payload)) delete payload[field];
@@ -1560,18 +1584,11 @@ async function observeBeforeFirstLock() {
       const incoming = new Map(rows(JSON.parse(text)).map(row => [row.id, row]));
       if (!original.length || !original.every(row => incoming.has(row.id)) ||
           !original.some(row => canonical(row) !== canonical(incoming.get(row.id)))) continue;
-      // An older partial backup can contain every watch but omit some
-      // services. Require each original occurrence, including duplicates.
-      if (original.some(row => {
-        const services = (incoming.get(row.id).vault?.services ?? []).map(canonical);
-        return (row.vault?.services ?? []).some(item => {
-          const index = services.indexOf(canonical(item));
-          if (index < 0) return true;
-          services.splice(index, 1);
-          return false;
-        });
-      })) continue;
-      baselines[name] = { plain: prior, sealed: prior, pending: true, sequence: nextSequence(null, revision) };
+      // A correction can replace an occurrence without reducing the count.
+      // Missing services in a partial restore are not evidence of removal.
+      if (original.some(row => (row.vault?.services?.length ?? 0) >
+          (incoming.get(row.id).vault?.services?.length ?? 0))) continue;
+      baselines[name] = { plain: prior, sealed: prior, pending: true, sparse: true, sequence: nextSequence(null, revision) };
       changed = true;
     } catch { /* Retain unreadable copies for recovery. */ }
   }
@@ -1649,11 +1666,11 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
   // Only discard exact copies written by the interrupted disable.
   const marker = JSON.parse(disabling);
   const { nonce, copies, written, intent } = marker;
-  // The commit decision precedes the destination write. A writer that
-  // rebuilds JSON can therefore never erase the decision. A failed write
-  // cancels it, even if quota prevents updating the local marker.
-  const rejected = intent?.committing && (await readRawPhotos()).some(record =>
-    record.id === rejectedDisableId && record.nonce === nonce && record.name === intent.name);
+  // Only a verified readback can turn a pending intent into a receipt.
+  const receipts = intent?.committing ? (await readRawPhotos()).filter(record =>
+    record.nonce === nonce && record.name === intent.name) : [];
+  const witnessed = receipts.some(record => record.id === publishedDisableId) &&
+    !receipts.some(record => record.id === rejectedDisableId);
   let saved = new Map();
   try { saved = new Map(JSON.parse(await disableOutput(marker, key) ?? '[]')); }
   catch { /* Fall back to digest-verified sources. Never block a valid unlock. */ }
@@ -1689,7 +1706,7 @@ async function discardDisableCopies(disabling, values, baselines, key = activeKe
         if (intent?.name === name && !(written & (name === COLLECTION ? 1 : 2))) {
           // Older markers may still have an in-payload receipt.
           let published = intent.published === 1 || intent.verified === 1 ||
-            (intent.committing === 1 && !rejected);
+            witnessed;
           if (!published && intent.verified === 0) {
             // A separate writer may have merged a partial backup into
             // the vacant store. Shared IDs cannot prove publication.
@@ -1775,7 +1792,7 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     const unmatched = pairs.filter(pair => pair.incoming === undefined && pair.target !== undefined);
     for (const matches of [
       (a, b) => a.nextDate && a.nextDate === b.nextDate && a.date === b.date &&
-        (label(a) === label(b) || a.cost === b.cost),
+        label(a) === label(b),
       (a, b) => label(a) === label(b) && a.date === b.date,
       (a, b) => label(a) === label(b) && a.cost === b.cost,
       (a, b) => a.date === b.date && a.cost === b.cost
@@ -1795,6 +1812,8 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
   function edit(old, previous, copy, row, field) {
     if ((field === 'services' || field === 'vault') && copy === undefined) return row;
     if (equal(old, copy) || equal(copy, row)) return row;
+    if (baseline?.sparse && collection && (copy == null || copy === '' || copy === 0 ||
+        (Array.isArray(copy) && !copy.length))) return row;
     if (field === 'services' && Array.isArray(copy) && (row == null || Array.isArray(row))) {
       return services(old ?? [], previous ?? [], copy, row ?? []);
     }
@@ -1829,14 +1848,19 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     for (const row of rows(sealed)) {
       const id = identity(row);
       const copy = copies.get(id);
-      if (id != null && old.has(id) && !equal(old.get(id), copy)) {
-        const plainBase = old.get(id), sealedBase = previous.get(id);
+      if (id != null && old.has(id) && (baseline?.independent || !equal(old.get(id), copy))) {
+        const sealedBase = previous.get(id);
+        const plainBase = baseline?.independent ? sealedBase : old.get(id);
         const source = field === 'held' && heldSource(row);
         const token = JSON.stringify([field, source || id]);
         // Older conflicts used the bare damaged ID before a duplicate appeared.
         const disputed = legacyConflict || blocked.has(token) ||
           (source && blocked.has(JSON.stringify([field, heldIdentity(row)])));
         if (!copy) {
+          if (baseline?.sparse && (field === 'held' || field === 'conflicts')) {
+            result.push(row);
+            continue;
+          }
           if (!baseline?.unpublished && !disputed && (baseline?.independent || equal(plainBase, sealedBase)) && equal(sealedBase, row)) continue;
         } else if (sealedBase && !disputed) {
           // Keep a recovery copy when both sides edited the same row.
@@ -2037,6 +2061,12 @@ async function disableUnderLock() {
     }
   } catch (error) {
     const pending = marker.intent?.name;
+    if (pending && marker.intent.verified) {
+      // A failing storage operation can land before its acknowledgement.
+      // Keep independent evidence even if the marker store rolls back.
+      try { await writePhotoRecord({ id: publishedDisableId, nonce, name: pending }); }
+      catch { /* The verified local marker is also sufficient. */ }
+    }
     if (pending && raw.get(pending) == null) {
       // Keep rejection independent of the store that refused the write.
       const cancelled = marker.intent.committing;

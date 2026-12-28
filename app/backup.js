@@ -35,7 +35,14 @@ async function removeRollbackReceipts() {
     if (localStorage.getItem(COLLECTION_KEY) !== text) throw Error('The restored collection could not be verified.');
     return true;
   });
-  if (changed) await flushEncrypted();
+  const recoveryChanged = await supportLock(() => {
+    const raw = localStorage.getItem(RECOVERY_KEY);
+    const clean = exportableRecovery(raw);
+    if (clean === raw) return false;
+    localStorage.setItem(RECOVERY_KEY, clean);
+    return true;
+  });
+  if (changed || recoveryChanged) await flushEncrypted();
 }
 
 function download(content, name, type) {
@@ -144,7 +151,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
     const apart = splitPhotos(raw);
     const { main, extras, portfolio } = splitBackup(apart.rest);
-    const incoming = { ...parseBackup(main), backed_up_on: '' };
+    const incoming = { ...exportableRecords(parseBackup(main)), backed_up_on: '' };
     const current = db.load();
     const recovering = Boolean(current.error);
     const action = recovering ? 'replace' : mode.value;
@@ -920,7 +927,7 @@ function serviceLabel(description) {
 
 function continuesLabel(before, after) {
   const original = serviceLabel(before), current = serviceLabel(after);
-  if (current === original || current.startsWith(original + ' ')) return true;
+  if (current === original || current === original + ' completed') return true;
   const stem = text => text.replace(/(at)(?:ion|ed|ing|e)$/, '$1').replace(/(\w{4,})(?:ed|ing)$/, '$1');
   return stem(original) === stem(current);
 }
@@ -1141,6 +1148,10 @@ function undoSharedRecords(key, original, written, current) {
   } else if (key === COLLECTION_KEY && own?.watches && live?.watches && (!original || before?.watches)) {
     const restored = { ...live };
     for (const field of ['watches', 'conflicts', 'held']) {
+      if (field === 'held' && before && Object.hasOwn(before, field) && !Array.isArray(before.held)) {
+        restored.held = before.held;
+        continue;
+      }
       restored[field] = undoRows(before?.[field] ?? [], own[field], live[field], field === 'watches' ? undefined : stable,
         field === 'watches' ? undoWatch : undoFields);
     }
@@ -1148,7 +1159,8 @@ function undoSharedRecords(key, original, written, current) {
     if (!same(restored, live)) {
       restored.revision = newId();
       const text = JSON.stringify(restored);
-      if (openCollection({ getItem: () => text }).load().error) throw Error('The combined watch edits could not be verified.');
+      const check = Array.isArray(restored.held) ? text : JSON.stringify({ ...restored, held: [] });
+      if (openCollection({ getItem: () => check }).load().error) throw Error('The combined watch edits could not be verified.');
       return text;
     }
   } else if (key === COLLECTION_KEY || key === WISHLIST_KEY) {
@@ -1464,7 +1476,6 @@ export async function discardImportJournal() {
 }
 
 async function discardUnderLock() {
-  await removeRollbackReceipts();
   const before = rawJournal();
   localStorage.removeItem(IMPORT_JOURNAL_KEY);
   if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) throw Error('The recovery record could not be discarded. Nothing was changed.');
@@ -1474,6 +1485,8 @@ async function discardUnderLock() {
     try { if (before !== null) localStorage.setItem(IMPORT_JOURNAL_KEY, before); } catch { /* Reported below. */ }
     throw Error('The recovery record could not be discarded because storage could not be saved. Nothing was changed. ' + (error?.message ?? ''));
   }
+  // Once discard is durable, any remaining tokens are harmless orphans.
+  await removeRollbackReceipts();
   try { await clearPhotoCopies(); } catch { /* Removed on the next clean startup. */ }
   return true;
 }
@@ -1866,7 +1879,7 @@ export async function buildBundle({ db, latestPhotos, snapshot }) {
 
 // Counts used by the side-by-side migration verification report.
 export function countBundle(bundle) {
-  const c = bundle.collection ?? {};
+  const c = exportableRecords(bundle.collection) ?? {};
   const watches = Array.isArray(c.watches) ? c.watches : [];
   const extras = c.vault_extras ?? {};
   const wear = extras.wear ?? {};
@@ -2005,6 +2018,13 @@ export function restoreQuestion(before, bundle, mode) {
 
 // Check the source independently of merged totals, while the rollback journal is still live.
 export async function restoreVerifiedBundle(bundle, before, { db, latestPhotos, reloadWishlist }) {
+  const collection = exportableRecords(bundle.collection);
+  if (collection !== bundle.collection) {
+    // Older exports counted the receipt itself. Only adjust that exact count.
+    const counts = bundle.counts?.held_records === bundle.collection.held.length ?
+      { ...bundle.counts, held_records: collection.held.length } : bundle.counts;
+    bundle = { ...bundle, collection, counts };
+  }
   const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
   let normalized, source;
   const { check } = await stagedImport(latestPhotos, journal => importBundle(bundle, {
@@ -2076,7 +2096,7 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
   const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
   const apart = splitPhotos(JSON.stringify(bundle.collection));
   const { main, extras, portfolio } = splitBackup(apart.rest);
-  const incoming = { ...parseBackup(main), backed_up_on: '' };
+  const incoming = { ...exportableRecords(parseBackup(main)), backed_up_on: '' };
   // Validate every photo in the bundle before anything is written.
   const bundlePhotos = [];
   if (apart.photos) {
@@ -2118,7 +2138,7 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
       storage.setItem(PREFS, JSON.stringify(nextPrefs));
     }
     if (typeof bundle.recovery_copy === 'string' && localStorage.getItem(RECOVERY_KEY) === null) {
-      storage.setItem(RECOVERY_KEY, bundle.recovery_copy);
+      storage.setItem(RECOVERY_KEY, exportableRecovery(bundle.recovery_copy));
     }
     if (typeof bundle.dismissed_ownership === 'string' && localStorage.getItem(DISMISSED_KEY) === null) {
       storage.setItem(DISMISSED_KEY, bundle.dismissed_ownership);
