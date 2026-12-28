@@ -13,6 +13,9 @@ related_urls:
   - /nezumi-aviera-traveler-gmt-gen-4-piaget-altiplano-fire-goat-2027-news/
   - /affordable-rolex-gmt-alternatives/
   - /seiko-astron-nexter-starry-sky-2027-omega-bronze-gold-bracelet-atelier-1974-news/
+image: "/assets/img/watches/traska-venturer-gmt-meteorite-original-copper-dark-og.jpg"
+image_alt: "Official Traska photos of the Traska Venturer GMT Meteorite Ref. 4217 in Original, Copper, and Dark dials side by side on steel bracelets"
+image_credit: "Traska"
 ig_caption: "A PIECE OF SPACE FOR $1,250 USD: Traska's Venturer GMT Meteorite Ref. 4217 is now in stock in three dial versions, Meteorite Original, Meteorite Copper and Meteorite Dark. Every dial is cut from the 4.5 billion year old Muonionalusta meteorite, so no two show the same Widmanstätten pattern. The 38.5 mm hardened steel case is 12.1 mm thick with 150 meters of water resistance, and inside beats the Miyota 9075 traveler GMT movement, which lets you jump the local hour hand without stopping the watch. All three cost $1,250 USD, the official Traska price, while the enamel dial Venturer GMT is $950 USD. Full specs on mrtictoctalk.com. #traska #venturer #meteoritedial #gmtwatch #microbrand #watchnews #mrtictoctalk YouTube @MrTicTocTalk · Instagram @mrtictoctalk · TikTok @mr.tictoctalk · X @MrTicTocTalk · Facebook MrTicTocTalk"
 ---
 
