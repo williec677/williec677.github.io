@@ -11,6 +11,33 @@ import { backupStatusText, mergePreferences, readArchive, readArchiveHistory, sp
 const byId = id => document.getElementById(id);
 const maxBackupBytes = 96 * 1024 * 1024;
 
+// Only the single-property receipt belongs to the rollback protocol.
+// Damaged owner records, including those with a key, remain untouched.
+function exportableRecords(state) {
+  if (!Array.isArray(state?.held)) return state;
+  const held = state.held.filter(row => !(typeof row?.rollback === 'string' && Object.keys(row).length === 1));
+  return held.length === state.held.length ? state : { ...state, held };
+}
+
+function exportableRecovery(text) {
+  const records = jsonOr(text, null);
+  const clean = exportableRecords(records);
+  return clean === records ? text : JSON.stringify(clean);
+}
+
+async function removeRollbackReceipts() {
+  const changed = await (vaultModule.default ?? globalThis.VaultStore).locked(COLLECTION_KEY, () => {
+    const current = jsonOr(localStorage.getItem(COLLECTION_KEY), null);
+    const clean = exportableRecords(current);
+    if (current === clean) return false;
+    const text = JSON.stringify(clean);
+    localStorage.setItem(COLLECTION_KEY, text);
+    if (localStorage.getItem(COLLECTION_KEY) !== text) throw Error('The restored collection could not be verified.');
+    return true;
+  });
+  if (changed) await flushEncrypted();
+}
+
 function download(content, name, type) {
   const blob = new Blob([content], { type });
   if (type === 'application/json' && blob.size > maxBackupBytes) {
@@ -40,7 +67,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   recovery.addEventListener('click', () => operation(() => {
     const raw = localStorage.getItem(recoveryKey);
     parseBackup(raw);
-    download(raw, 'Vault-recovery.json', 'application/json');
+    download(exportableRecovery(raw), 'Vault-recovery.json', 'application/json');
     return 'Backup generated: your recovery copy is ready.';
   }));
   controls.push(mode, recovery);
@@ -77,7 +104,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       checkPhotoLimit(snapshot.photos);
       const { withPhotos } = await import('../assets/js/vault-photos.js');
       const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
-      const records = backupText(current, '');
+      const records = backupText(exportableRecords(current), '');
       if (new Blob([records]).size > MAX_FILE) throw Error('The collection is larger than the 16 MB restore limit.');
       const data = JSON.stringify({ ...JSON.parse(records), ...snapshot.portfolio });
       content = withPhotos(withExtras(data, openExtras(snapshot).load()), snapshot.photos);
@@ -103,7 +130,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     if (action !== 'replace' || current.error || !(current.watches.length || current.conflicts.length)) {
       return importStore(db, journal).restore(incoming, action, current.revision);
     }
-    const copy = JSON.stringify({ ...JSON.parse(backupText(current)), ...backupPortfolio(current.watches) });
+    const copy = JSON.stringify({ ...JSON.parse(backupText(exportableRecords(current))), ...backupPortfolio(current.watches) });
     parseBackup(copy);
     if (db.load().revision !== current.revision) throw Error('Collection changed. Review it and try again.');
     try { await supportLock(() => writeKey(journal, recoveryKey, copy)); }
@@ -891,6 +918,13 @@ function serviceLabel(description) {
     .replace(/\b(?:inspection|inspected|inspect|checkup|checked|checking)\b/g, 'check');
 }
 
+function continuesLabel(before, after) {
+  const original = serviceLabel(before), current = serviceLabel(after);
+  if (current === original || current.startsWith(original + ' ')) return true;
+  const stem = text => text.replace(/(at)(?:ion|ed|ing|e)$/, '$1').replace(/(\w{4,})(?:ed|ing)$/, '$1');
+  return stem(original) === stem(current);
+}
+
 // Exact matches (including their occurrence numbers) already share an ID.
 // Prefer mutual unique matches before resolving a single renamed continuation.
 function pairDatedRows(written, rows, live = null) {
@@ -939,7 +973,7 @@ function pairDatedRows(written, rows, live = null) {
           // A populated next date follows the service across reordering.
           // Undated rows have no persistent ID. Only use a cost tie
           // for related maintenance labels, never a bare part name.
-          const related = peer => serviceLabel(peer.row.description) === serviceLabel(write.row.description);
+          const related = peer => continuesLabel(write.row.description, peer.row.description);
           // A coordinated relabeling may describe several completed jobs.
           // Require a matching operation in that group, not just a matching
           // label on a surplus row that has an unrelated cost.
@@ -1270,8 +1304,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
         // Publish evidence in the same write as the restored records.
         // The token is temporary and contains no collection contents.
         const tagged = JSON.parse(value);
-        (tagged.held ??= []).push({ rollback: snapshot.rollbackToken });
-        const publication = JSON.stringify(tagged);
+        // An unreadable original must round trip byte for byte. It cannot
+        // be edited by a normal writer, so its revision suffices on retry.
+        if (Array.isArray(tagged.held)) tagged.held.push({ rollback: snapshot.rollbackToken });
+        const publication = Array.isArray(tagged.held) ? JSON.stringify(tagged) : value;
         try { localStorage.setItem(key, publication); }
         catch (error) {
           if (localStorage.getItem(key) === current) {
@@ -1289,10 +1325,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
           snapshot.rollbackReceipt = 0;
           snapshot.published = 1;
           persistJournal(snapshot);
-          localStorage.setItem(key, value);
+          if (publication !== value) localStorage.setItem(key, value);
           throw error;
         }
-        localStorage.setItem(key, value);
+        if (publication !== value) localStorage.setItem(key, value);
         if (localStorage.getItem(key) !== value) throw Error('The restored collection could not be verified.');
       }
       if (checkpoint) {
@@ -1402,6 +1438,7 @@ export async function cleanupOrphanPhotoCopies() {
 async function cleanupUnderLock() {
   try {
     await refreshEncrypted();
+    if (!readJournal()) await removeRollbackReceipts();
     if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) return false;
     finishImport();
     await retryReceiptCleanup();
@@ -1427,6 +1464,7 @@ export async function discardImportJournal() {
 }
 
 async function discardUnderLock() {
+  await removeRollbackReceipts();
   const before = rawJournal();
   localStorage.removeItem(IMPORT_JOURNAL_KEY);
   if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) throw Error('The recovery record could not be discarded. Nothing was changed.');
@@ -1492,6 +1530,7 @@ async function recoverUnderLock(latestPhotos) {
   await refreshEncrypted();
   const journal = readJournal();
   if (!journal) {
+    await removeRollbackReceipts();
     // A damaged journal is reported, never silently ignored, and its photo recovery copy is kept.
     if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) throw Error(CORRUPT_JOURNAL_MESSAGE);
     await clearPhotoCopies();
@@ -1808,7 +1847,7 @@ export async function buildBundle({ db, latestPhotos, snapshot }) {
   const { current } = source;
   const { withPhotos } = await import('../assets/js/vault-photos.js');
   const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
-  const records = backupText(current, today());
+  const records = backupText(exportableRecords(current), today());
   const data = JSON.stringify({ ...JSON.parse(records), ...source.portfolio });
   const collection = JSON.parse(withPhotos(withExtras(data, openExtras(source).load()), source.photos));
   const wishlist = source.read(WISHLIST_KEY, []);
@@ -1818,7 +1857,7 @@ export async function buildBundle({ db, latestPhotos, snapshot }) {
     collection,
     wishlist: Array.isArray(wishlist) ? wishlist : [],
     prefs: source.read(PREFS, {}),
-    recovery_copy: source.getItem(RECOVERY_KEY),
+    recovery_copy: exportableRecovery(source.getItem(RECOVERY_KEY)),
     dismissed_ownership: source.getItem(DISMISSED_KEY)
   };
   bundle.counts = countBundle(bundle);
