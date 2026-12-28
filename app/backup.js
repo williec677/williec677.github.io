@@ -832,7 +832,14 @@ function undoFields(before, written, live) {
       return false;
     });
     const tied = pairDatedRows(imported.filter(entry => !reserved.has(entry.id)), peers, new Set(original.map(entry => entry.id)));
-    const restored = undoRows(original, imported, current);
+    // Identical originals have no distinct rename lineage. Restore their
+    // original labels without overwriting later changes to other fields.
+    const repeated = new Set(original.filter(entry => entry.duplicate).map(entry => entry.id));
+    const restored = undoRows(original, imported, current, entry => entry.id, (before, write, peer) => {
+      const result = undoFields(before, write, peer);
+      if (!repeated.has(write.id) || peer.row.cost !== write.row.cost) return result;
+      return { ...result, row: { ...result.row, description: before.row.description } };
+    });
     // Pairing is independent of input order. Keep the user's relative
     // order within a group of renamed continuations.
     for (const group of tied) {
@@ -900,6 +907,21 @@ function pairDatedRows(written, rows, live = null) {
       for (const write of writes) {
         const peer = best(write, peers);
         if (peer && best(peer, writes) === write) pairs.push([write, peer]);
+      }
+      // Equal occurrences tie in both directions. Consume identical
+      // originals once each when their description links them to a write.
+      if (!pairs.length && !live) {
+        const available = new Set(peers);
+        for (const write of writes) {
+          if (!write.row.description) continue;
+          const candidates = [...peers].filter(peer => peer.row.description === write.row.description);
+          if (candidates.length < 2 || !candidates.every(peer => same(peer.row, candidates[0].row))) continue;
+          const peer = candidates.find(item => available.has(item));
+          if (!peer) continue;
+          peer.duplicate = true;
+          pairs.push([write, peer]);
+          available.delete(peer);
+        }
       }
       // Match renamed continuations only for writes linked to originals.
       // Rank both sides independently of cost and input order, consuming
@@ -1060,9 +1082,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       // the fresh collection revision before publishing it, then mark it
       // complete so subsequent user edits are never undone on restart.
       if (key === COLLECTION_KEY && snapshot.rollbackRevision &&
-          (snapshot.rollbackComplete || jsonOr(current, null)?.revision === snapshot.rollbackRevision ||
-           (snapshot.rollbackServices && (same(serviceSnapshot(current), snapshot.rollbackServices.restored) ||
-             !same(serviceSnapshot(current), snapshot.rollbackServices.before))))) {
+          (snapshot.rollbackComplete || snapshot.published === 1 || jsonOr(current, null)?.revision === snapshot.rollbackRevision ||
+           (snapshot.published == null && snapshot.rollbackServices &&
+             (same(serviceSnapshot(current), snapshot.rollbackServices.restored) ||
+              !same(serviceSnapshot(current), snapshot.rollbackServices.before))))) {
         kept = true;
         return;
       }
@@ -1083,6 +1106,9 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       const checkpoint = key === COLLECTION_KEY && value !== original && jsonOr(value, null)?.revision;
       if (checkpoint) {
         snapshot.rollbackRevision = checkpoint;
+        // Reserve the publication bit before touching the collection.
+        // A changed service list alone does not prove the write succeeded.
+        snapshot.published = 0;
         // Completion can fail after publication. Never subtract the import
         // from already restored services or subsequent edits to those rows.
         const before = serviceSnapshot(current), restored = serviceSnapshot(value);
@@ -1092,6 +1118,10 @@ async function restoreVaultSnapshot(snapshot, latestPhotos) {
       if (value == null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);
       if (checkpoint) {
+        // Flipping a reserved digit needs no extra quota. Keep the existing
+        // completion flag for older readers and interrupted journals.
+        snapshot.published = 1;
+        persistJournal(snapshot);
         snapshot.rollbackComplete = true;
         persistJournal(snapshot);
       }
