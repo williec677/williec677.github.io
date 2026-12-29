@@ -155,6 +155,20 @@ export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
     try { return store[name](...args); }
     catch (error) { throw refusal() ?? error; }
   };
+  const EXPORT_REFUSAL = 'Your Vault is protected. Open the app to export a backup.';
+  // Share cards, the insurance PDF and serial reveal read private data, so they refuse while the Vault is protected.
+  async function refuseOutput(message) {
+    try {
+      beforeWrite?.();
+      await waitForLock?.();
+      beforeWrite?.();
+      return false;
+    } catch (error) {
+      if (error?.protectedVault && showRefusal) showRefusal(message);
+      else status(error.message);
+      return true;
+    }
+  }
   const report = error => {
     if (error?.protectedVault && showRefusal) showRefusal();
     else status(error.message);
@@ -287,12 +301,19 @@ export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
       report(error);
     }
   });
-  serials.addEventListener('click', event => {
+  serials.addEventListener('click', async event => {
     const eye = event.target.closest('.serial-eye');
     const row = eye?.closest('.serial-row');
     if (!row) return;
     const id = row.dataset.id;
-    if (revealed.has(id)) revealed.delete(id); else revealed.add(id);
+    if (revealed.has(id)) {
+      revealed.delete(id);
+      paintSerial(row, store.load().serials[id] || '');
+      return;
+    }
+    if (await refuseOutput()) return;
+    if (refusal()) { report(refusal()); return; }
+    revealed.add(id);
     paintSerial(row, store.load().serials[id] || '');
   });
 
@@ -325,12 +346,14 @@ export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
   }
 
   async function shareCard(size) {
+    if (await refuseOutput(EXPORT_REFUSAL)) return;
     if (!watches.length) { status('Add a watch first, then make your card.'); return; }
     const buttons = [byId('share-post'), byId('share-story')];
     buttons.forEach(button => { button.disabled = true; });
     status('Making your ' + sizes[size].toLowerCase() + ' card.');
     try {
       const { blob } = await buildCard(size);
+      if (await refuseOutput(EXPORT_REFUSAL)) return;
       const name = 'My-Vault-' + sizes[size] + '-MrTicTocTalk.png';
       lastCard = { blob, name };
       const preview = byId('share-preview');
@@ -359,9 +382,13 @@ export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
   }
   byId('share-post').addEventListener('click', () => shareCard('post'));
   byId('share-story').addEventListener('click', () => shareCard('story'));
-  byId('share-save').addEventListener('click', () => { if (lastCard) save(lastCard.blob, lastCard.name); });
+  byId('share-save').addEventListener('click', async () => {
+    if (!lastCard || await refuseOutput(EXPORT_REFUSAL)) return;
+    save(lastCard.blob, lastCard.name);
+  });
 
   byId('insurance-pdf').addEventListener('click', async () => {
+    if (await refuseOutput(EXPORT_REFUSAL)) return;
     if (!watches.length) { status('Add a watch first, then make your insurance PDF.'); return; }
     const button = byId('insurance-pdf');
     button.disabled = true;
@@ -374,6 +401,7 @@ export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
       }
       const today = localDay();
       const bytes = insurancePdf(watches, { serials: store.load().serials, photos, today });
+      if (await refuseOutput(EXPORT_REFUSAL)) return;
       save(new Blob([bytes], { type: 'application/pdf' }), 'Watch-Insurance-Record-' + today + '.pdf');
       status('Your insurance PDF is downloading. Check your Downloads folder.');
       track('insurance_pdf_created');

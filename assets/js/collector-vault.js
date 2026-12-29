@@ -33,11 +33,24 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
       done(true);
       return new Promise(() => {});
     }).catch(() => {
+      // A rejected request never held the lock. Do not treat it as held; the next action asks again.
+      if (!lockReady) { lockWait = undefined; done(false); }
+    });
+  }
+  function holdVaultLock() {
+    if (lockWait || lockReady || !globalThis.navigator?.locks?.request) return;
+    let done;
+    lockWait = new Promise(resolve => { done = resolve; });
+    navigator.locks.request('mrtictoctalk:vault-open', { mode: 'shared' }, () => {
       lockReady = true;
       done(true);
+      return new Promise(() => {});
+    }).catch(() => {
+      if (!lockReady) { lockWait = undefined; done(false); }
     });
   }
   async function waitForVaultLock(timeoutMs = 1500) {
+    holdVaultLock();
     if (lockReady) return;
     let timer;
     const ok = await Promise.race([
@@ -360,11 +373,15 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
   async function download(format) {
     if (isProtected()) { showProtected(PROTECTED_EXPORT_MSG); return; }
     try {
+      await waitForVaultLock();
+      if (isProtected()) { showProtected(PROTECTED_EXPORT_MSG); return; }
       const state = db.load();
       if (state.error) throw Error(state.error);
       let content = format === 'json' ? extras.backupText(backupText(state, today())) : vaultCSV(state);
       if (format === 'json') content = withPhotos(content, await photos.exportAll());
+      if (isProtected()) { showProtected(PROTECTED_EXPORT_MSG); return; }
       const data = new Blob([content], {type:format === 'json' ? 'application/json' : 'text/csv;charset=utf-8'});
+      if (isProtected()) { showProtected(PROTECTED_EXPORT_MSG); return; }
       const url = URL.createObjectURL(data);
       const a = document.createElement('a');
       a.href = url;
@@ -383,10 +400,17 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
   }
   byId('export-json').addEventListener('click', () => download('json'));
   byId('export-csv').addEventListener('click', () => download('csv'));
-  byId('clear-vault').addEventListener('click', () => {
+  byId('clear-vault').addEventListener('click', async () => {
     if (isProtected()) { showProtected(); return; }
+    const revision = snapshot?.revision;
     if (confirm('Clear all watches and service records from this browser? Export a JSON backup first to keep a copy.')) {
-      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, () => { reset(); beforeWrite(); extras.clear(); photos.clear().catch(fail); });
+      try {
+        await waitForVaultLock();
+        beforeWrite();
+        // Another tab may have changed the list while the confirm was open. Clear only the list that was confirmed.
+        if (db.load().revision !== revision) { reload(); status('The collection changed in another tab. Nothing was cleared.'); return; }
+      } catch (error) { fail(error); return; }
+      commit(() => db.clear(revision), 'Vault cleared.', null, null, () => { beforeWrite(); reset(); extras.clear(); photos.clear().catch(fail); });
     }
   });
   window.addEventListener('storage', event => {

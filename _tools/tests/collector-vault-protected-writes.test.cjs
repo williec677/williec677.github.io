@@ -83,7 +83,12 @@ async function harness({ protectedAtStart = false, empty = false, lockMode = 'gr
     ...(lockMode === 'none' ? {} : {
       locks: { request: async (name, a, b) => {
         const fn = typeof a === 'function' ? a : b;
-        if (name === 'mrtictoctalk:vault-open') return lockMode === 'hang' ? new Promise(() => {}) : Promise.resolve().then(() => fn());
+        if (name === 'mrtictoctalk:vault-open') {
+          if (lockMode === 'hang') return new Promise(() => {});
+          if (lockMode === 'reject') return Promise.reject(new Error('lock request rejected'));
+          if (lockMode === 'delayed') return new Promise(resolve => { state.releaseShared = () => resolve(fn()); });
+          return Promise.resolve().then(() => fn());
+        }
         await Promise.resolve();
         if (state.beforeLock) { const hook = state.beforeLock; state.beforeLock = null; hook(); }
         return fn();
@@ -392,4 +397,164 @@ test('writes wait for shared lock without hanging and keep working without Web L
   const before2 = noLocks.snap();
   await noLocks.run['manual add']();
   assert.notEqual(noLocks.snap(), before2);
+});
+
+
+// Round 3 reproductions (Gemini and Muse review of a20f0c3b).
+const EXPORT_MESSAGE = 'Your Vault is protected. Open the app to export a backup.';
+const BUSY = 'Another tab is finishing a change. Wait a moment and try again.';
+const settle = (ms = 30) => new Promise(resolve => setTimeout(resolve, ms));
+function stubCanvas(h) {
+  const canvas = h.byId('share-canvas');
+  canvas.getContext = () => new Proxy({}, { get: (o, k) => k === 'measureText' ? () => ({ width: 10 }) : (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
+  canvas.toBlob = cb => cb(new Blob(['png'], { type: 'image/png' }));
+  globalThis.Image = class { set src(v) { this.width = 10; this.height = 10; setTimeout(() => this.onload?.(), 0); } };
+}
+function countDownloads() {
+  const state = { created: 0, orig: globalThis.URL.createObjectURL };
+  globalThis.URL.createObjectURL = () => { state.created += 1; return 'blob:r3/' + state.created; };
+  state.done = () => { globalThis.URL.createObjectURL = state.orig; };
+  return state;
+}
+function assertExportRefused(h) {
+  const notice = h.byId('vault-status');
+  assert.ok(notice.textContent.includes(EXPORT_MESSAGE), 'Expected export refusal, got: ' + notice.textContent);
+  assert.ok(notice.children.some(c => c && c.href === '/app/'), 'Expected a link to /app/');
+}
+function serialRow(h) {
+  const list = h.byId('insurance-serials');
+  const row = list.children.find(c => c && c.dataset && c.dataset.id === h.id);
+  assert.ok(row, 'serial row rendered');
+  const field = row.children.find(c => c.className === undefined || true) && row.querySelector('input') ? row : row;
+  const input = row.querySelector('input');
+  const eye = row.querySelector('button');
+  eye.closest = selector => selector === '.serial-eye' ? eye : selector === '.serial-row' ? row : null;
+  return { row, input, eye, click: () => list.fire('click', { target: eye }) };
+}
+
+for (const when of ['opened protected', 'protected after loading']) {
+  test('R3 share card, insurance PDF and serial reveal refuse when ' + when, async () => {
+    const h = await harness({ protectedAtStart: when === 'opened protected' });
+    stubCanvas(h);
+    h.storage.setItem(EXTRAS, JSON.stringify({ format: h.wear.EXTRAS_FORMAT, version: 1, wear: {}, serials: { [h.id]: 'SERIAL9999' } }));
+    for (const fn of globalThis.window.listeners?.get('storage') || []) fn({ key: EXTRAS });
+    h.protect();
+    const dl = countDownloads();
+    try {
+      h.byId('vault-status').replaceChildren();
+      await h.byId('share-post').fire('click'); await settle(60);
+      assert.equal(dl.created, 0, 'share card was made while protected');
+      assert.ok(!h.byId('share-preview').src, 'share preview was shown while protected');
+      assertExportRefused(h);
+      h.byId('vault-status').replaceChildren();
+      await h.byId('insurance-pdf').fire('click'); await settle(60);
+      assert.equal(dl.created, 0, 'insurance PDF was made while protected');
+      assertExportRefused(h);
+      const s = serialRow(h);
+      h.byId('vault-status').replaceChildren();
+      await s.click();
+      assert.notEqual(s.input.value, 'SERIAL9999', 'serial number was revealed while protected');
+      assertProtected(h);
+    } finally { dl.done(); }
+  });
+}
+
+test('R3 JSON and CSV download wait for the shared lock while the app holds it exclusively', async () => {
+  const h = await harness({ lockMode: 'hang' });
+  const dl = countDownloads();
+  try {
+    for (const id of ['export-json', 'export-csv']) {
+      h.byId('vault-status').replaceChildren();
+      await h.byId(id).fire('click'); await settle(1800);
+    }
+    assert.equal(dl.created, 0, 'download created a file while another tab held the exclusive lock');
+    assert.ok(h.byId('vault-status').textContent.includes(BUSY), h.byId('vault-status').textContent);
+  } finally { dl.done(); }
+});
+
+test('R3 JSON download rechecks protection after photos are added', async () => {
+  const h = await harness();
+  const dl = countDownloads();
+  const orig = h.saved;
+  try {
+    // photos.exportAll reads each photo; protect while that read is pending.
+    const photos = globalThis.window.VaultOwnerPhotos;
+    const realExport = photos.exportAll.bind(photos);
+    photos.exportAll = async () => { const out = await realExport(); h.protect(); return out; };
+    await h.byId('export-json').fire('click'); await settle(60);
+    assert.equal(dl.created, 0, 'JSON downloaded after protection was turned on during photo export');
+    assertExportRefused(h);
+  } finally { dl.done(); }
+});
+
+test('R3 clear waits for the lock and rechecks after the confirm', async () => {
+  const h = await harness({ lockMode: 'hang' });
+  const before = h.snap();
+  await h.run.clear();
+  await settle(1800);
+  assert.equal(h.snap(), before, 'clear changed storage while another tab held the exclusive lock');
+  assert.ok(!h.byId('vault-status').textContent.includes('Vault cleared.'), h.byId('vault-status').textContent);
+});
+
+test('R3 clear does not clear or report success when another tab changes the list while the confirm is open', async () => {
+  const h = await harness();
+  const collection = await load('watch-search/collection-store.js');
+  h.state.confirmAction = async () => {};
+  h.state.confirmAction = () => {
+    const db = collection.openCollection(h.storage);
+    // another tab adds a watch synchronously through storage
+    const state = db.load();
+    const data = JSON.parse(h.storage.getItem(KEY));
+    data.watches.push({ ...data.watches[0], id: 'other-tab', model: 'Black Bay' });
+    data.revision = 'other-tab-revision';
+    h.storage.setItem(KEY, JSON.stringify(data));
+    for (const fn of globalThis.window.listeners?.get('storage') || []) fn({ key: KEY });
+  };
+  await h.run.clear();
+  await settle(60);
+  const raw = h.storage.getItem(KEY) || '';
+  assert.ok(raw.includes('Black Bay') && raw.includes('Pelagos'), 'clear removed the watch added in another tab: ' + raw);
+  assert.ok(!h.byId('vault-status').textContent.includes('Vault cleared.'), h.byId('vault-status').textContent);
+});
+
+test('R3 clear never shows success or resets as if it worked when protection lands partway', async () => {
+  const h = await harness();
+  h.state.confirmAction = () => {};
+  // Protect right after the collection is cleared, before extras and photos are cleared.
+  const origSet = h.storage.setItem;
+  let cleared = false;
+  h.storage.setItem = (k, v) => { origSet(k, v); if (k === KEY && !cleared && !String(v).includes('Pelagos')) { cleared = true; h.protect(); } };
+  await h.run.clear();
+  await settle(60);
+  h.storage.setItem = origSet;
+  assert.ok(cleared, 'clear did not run');
+  assert.ok(!h.byId('vault-status').textContent.includes('Vault cleared.'), h.byId('vault-status').textContent);
+});
+
+test('R3 damaged storage wording that routes to the app message stays in collection-store.js', () => {
+  const store = fs.readFileSync(path.join(root, 'watch-search/collection-store.js'), 'utf8');
+  assert.ok(store.includes('Restore a valid backup'), 'collection-store.js no longer says Restore a valid backup, so update isDamaged');
+  const page = fs.readFileSync(path.join(root, 'assets/js/collector-vault.js'), 'utf8');
+  assert.ok(page.includes("msg.includes('Restore a valid backup')"));
+});
+
+test('R3 CSV download waits for the shared lock and rechecks protection before the download', async () => {
+  const h = await harness({ lockMode: 'delayed' });
+  const dl = countDownloads();
+  try {
+    const clicked = h.byId('export-csv').fire('click');
+    await settle();
+    h.protect();
+    h.state.releaseShared?.();
+    await clicked; await settle(60);
+    assert.equal(dl.created, 0, 'CSV downloaded after protection was turned on while waiting for the lock');
+  } finally { dl.done(); }
+});
+
+test('R3 a rejected shared lock request is not treated as holding the lock', async () => {
+  const h = await harness({ lockMode: 'reject' });
+  const before = h.snap();
+  await h.run['manual add']();
+  await settle(1800);
+  assert.equal(h.snap(), before, 'a write went ahead after the shared lock request was rejected');
 });
