@@ -517,10 +517,15 @@ test('Section 18: interrupted import rollback restores pre-import watches, photo
   setArchive(ctx, { [w1.id]: { reason: 'sold', archived_on: '2026-08-20' } });
 
   await assert.rejects(
-    ctx.backup.stagedImport(ctx.latestPhotos, async () => {
-      // Simulate mid-import mutation followed by failure
+    ctx.backup.stagedImport(ctx.latestPhotos, async journal => {
+      // Simulate the writes and their persisted ownership before failure.
       setArchive(ctx, {});
       delete ctx.photos.out[w1.id];
+      journal.base.keys[PREFS] = journal.keys[PREFS];
+      journal.base.photos[w1.id] = true;
+      journal.writes.keys[PREFS] = ctx.storage.getItem(PREFS);
+      journal.writes.photos[w1.id] = null;
+      ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(journal));
       throw Error('Simulated mid-import storage error');
     }),
     /restored unchanged/i

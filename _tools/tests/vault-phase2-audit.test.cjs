@@ -425,8 +425,8 @@ async function standardJsonImport(ctx, raw, action) {
 
 test('standard JSON import restores the portfolio from the restored state, not an unassigned outer variable', () => {
   const source = read('app/backup.js');
-  assert.match(source, /if \(portfolio\) restorePortfolio\(portfolio, done\.watches\);/);
-  assert.doesNotMatch(source, /restorePortfolio\(portfolio, restored\.watches\);[\s\S]{0,80}return done;/);
+  assert.match(source, /if \(portfolio\) restorePortfolio\(portfolio, done\.watches, storage\);/);
+  assert.doesNotMatch(source, /restorePortfolio\(portfolio, restored\.watches(?:, storage)?\);[\s\S]{0,80}return done;/);
 });
 
 for (const [label, seed, action] of [
