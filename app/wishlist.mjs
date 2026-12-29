@@ -1,4 +1,3 @@
-import { witnessDestination } from './vault-security-gate.js';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
 
@@ -42,27 +41,20 @@ export function readWishlistBackup(raw) {
 }
 
 export function openWishlist() {
-  function load(source = localStorage) {
+  function load() {
     try {
-      const raw = source.getItem(WISHLIST_KEY);
+      const raw = localStorage.getItem(WISHLIST_KEY);
       return raw === null ? [] : validate(JSON.parse(raw));
     } catch {
       throw Error(unreadable);
     }
   }
 
-  function write(change, storage) {
+  function write(change) {
     return Vault.locked(WISHLIST_KEY, () => {
-      const target = storage ?? localStorage;
-      const watches = change(load(target));
+      const watches = change(load());
       try {
-        // A pending handoff belongs to this storage area only. Transfer
-        // proof before replacing the array, even if the serializer trims it.
-        const prior = target.getItem(WISHLIST_KEY);
-        const text = JSON.stringify(watches);
-        const acknowledge = witnessDestination(target, WISHLIST_KEY, prior, true, text);
-        target.setItem(WISHLIST_KEY, (acknowledge?.prefix ?? '') + text);
-        acknowledge?.();
+        localStorage.setItem(WISHLIST_KEY, JSON.stringify(watches));
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }
@@ -80,7 +72,7 @@ export function openWishlist() {
   }
 
   return {
-    load: () => load(),
+    load,
     async save({ brand, model, reference, target, catalogue_id }, original) {
       const watch = { id: original?.id ?? newId(), brand: brand.trim(), model: model.trim(),
         reference: reference.trim(), target };
@@ -92,10 +84,10 @@ export function openWishlist() {
       if (!validWatch(watch)) throw Error('Check the watch details and target price.');
       return original ? edit(original, watch) : write(watches => [watch, ...watches]);
     },
-    merge: (incoming, storage) => write(watches => {
+    merge: incoming => write(watches => {
       const existing = new Set(watches.map(watch => watch.id));
       return [...watches, ...validate(incoming).filter(watch => !existing.has(watch.id))];
-    }, storage),
+    }),
     remove: original => edit(original)
   };
 }

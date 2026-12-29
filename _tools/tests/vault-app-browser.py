@@ -1180,90 +1180,10 @@ def insights_and_offline(chromium, origin, width, height):
         context.set_offline(False)
         assert not errors, errors
 
-def stale_plain_tab(chromium, origin):
-    with mobile(chromium, 390, 844, origin) as context:
-        owner = context.new_page()
-        owner.goto(origin + '/app/app.css')
-        owner.evaluate("""async () => {
-          window.vault = await import('/app/collection-store.js');
-          vault.install();
-          const {openCollection} = await import('/watch-search/collection-store.js');
-          const db = openCollection();
-          await db.add({brand:'Casio', model:'Original', reference:'F91'}, db.load().revision);
-        }""")
-        stale = context.new_page()
-        # Hold the event until after the attempted save. The synchronous guard
-        # must protect the write even before this tab hears about the change.
-        stale.add_init_script("addEventListener('storage', e => e.stopImmediatePropagation(), true)")
-        goto_app(stale, origin)
-        assert not stale.evaluate("performance.getEntriesByType('resource').some(r => r.name.endsWith('/app/collection-store.js'))")
-        await_enable = "() => vault.enableEncryption('synthetic browser passphrase')"
-        owner.evaluate(await_enable)
-        refused = stale.evaluate("""async () => {
-          const {openCollection} = await import('/watch-search/collection-store.js');
-          const db = openCollection();
-          try {
-            await db.add({brand:'Casio',model:'Stale',reference:'F92'}, db.load().revision);
-            return false;
-          } catch { return true; }
-        }""")
-        assert refused
-        assert owner.evaluate("""async () => {
-          await vault.lock();
-          await vault.unlock('synthetic browser passphrase');
-          const {openCollection} = await import('/watch-search/collection-store.js');
-          return openCollection().load().watches.map(w => w.model);
-        }""") == ['Original']
-
-
-def backup_integrity(chromium, origin):
-    with mobile(chromium, 390, 844, origin) as context:
-        page = context.new_page()
-        goto_app(page, origin)
-        page.locator('#onboarding-skip').click()
-        tab(page, 'Add')
-        quick_result(page, '124060').locator('.quick-add').click()
-        expect(quick_result(page, '124060').locator('.quick-add')).to_have_text('✓')
-        tab(page, 'More')
-        reminder = page.locator('#backup-reminder')
-        records = json.loads(save_download(page, page.locator('#export-json')))
-        assert records['backed_up_on'] == ''
-        expect(reminder).to_be_visible()
-
-        def full_backup():
-            bundle = save_download(page, page.locator('#export-bundle'))
-            expect(page.locator('.bundle-feedback')).to_contain_text('Backup generated')
-            expect(reminder).to_be_hidden()
-            return bundle
-
-        full_backup()
-        records['backed_up_on'] = datetime.date.today().isoformat()
-        records['vault_extras'] = {'version': 1, 'wear': {}, 'serials': {records['watches'][0]['id']: 'TEST123'}}
-        restore(page, 'records.json', json.dumps(records).encode())
-        expect(reminder).to_be_visible()
-        full_backup()
-        wishlist = {'format': 'mrtictoctalk.app-wishlist', 'version': 1,
-                    'watches': [{'id': 'wish1', 'brand': 'Casio', 'model': 'Digital', 'reference': 'F91', 'target': None}]}
-        restore(page, 'wishlist.json', json.dumps(wishlist).encode())
-        expect(reminder).to_be_visible()
-        bundle = full_backup()
-        restore(page, 'unchanged.json', json.dumps(wishlist).encode())
-        expect(reminder).to_be_hidden()
-        page.locator('#bundle-file').set_input_files({'name': 'full.json', 'mimeType': 'application/json', 'buffer': bundle})
-        page.once('dialog', lambda dialog: dialog.accept())
-        page.get_by_role('button', name='Import Full Vault Bundle', exact=True).click()
-        expect(page.locator('.bundle-feedback')).to_contain_text('PASS')
-        expect(reminder).to_be_hidden()
-        page.reload()
-        tab(page, 'More')
-        expect(page.locator('#bundle-backup-status')).to_contain_text('Last complete Vault backup')
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     parser.add_argument('--screens', type=Path)
-    parser.add_argument('--backup-only', action='store_true', help='Run the backup integrity flow')
     parser.add_argument('--milestones-only', action='store_true', help='Run the mobile and desktop badge and Compare flows')
     args = parser.parse_args()
     if args.screens:
@@ -1273,13 +1193,6 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         origin = 'http://127.0.0.1:' + str(server.server_port)
         with sync_playwright() as playwright:
-            if args.backup_only or not args.milestones_only:
-                backup_integrity(playwright.chromium, origin)
-                print('Backup integrity passed', flush=True)
-                stale_plain_tab(playwright.chromium, origin)
-                print('Stale plain tab refused the save', flush=True)
-                if args.backup_only and not args.milestones_only:
-                    return
             if args.milestones_only:
                 for width, height in [(390, 844), (1280, 800)]:
                     milestones_and_compare(playwright.chromium, origin, width, height)

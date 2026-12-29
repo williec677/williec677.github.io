@@ -1,5 +1,4 @@
-import { supportLock } from './vault-security-gate.js';
-import { openCollection, today } from '../watch-search/collection-store.js';
+import { today } from '../watch-search/collection-store.js';
 import { formatValue } from './values.mjs';
 
 export const PREFS = 'mrtictoctalk:app-prefs:v1';
@@ -13,8 +12,8 @@ export function readLocal(key, fallback) {
   catch { return fallback; }
 }
 
-export async function savePreference(key, value) {
-  try { await supportLock(() => localStorage.setItem(PREFS, JSON.stringify({ ...readLocal(PREFS, {}), [key]: value }))); }
+export function savePreference(key, value) {
+  try { localStorage.setItem(PREFS, JSON.stringify({ ...readLocal(PREFS, {}), [key]: value })); }
   catch { /* The preference is still usable in this session. */ }
 }
 
@@ -43,11 +42,8 @@ export function snapshot(total, count) {
   const updated = [...points.filter(point => point.date !== date),
     { date, total_cents: cents <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(cents) : String(cents), count }]
     .slice(-MAX_POINTS);
-  // Render immediately, but never overwrite a history changed while queued.
-  supportLock(() => {
-    const live = normalizeHistory(readLocal(HISTORY, []));
-    if (JSON.stringify(live) === JSON.stringify(points)) localStorage.setItem(HISTORY, JSON.stringify(updated));
-  }).catch(() => { /* Keep the current point visible when storage is full. */ });
+  try { localStorage.setItem(HISTORY, JSON.stringify(updated)); }
+  catch { /* Keep the current point visible when storage is full. */ }
   return updated;
 }
 
@@ -75,23 +71,19 @@ export function backupPortfolio(watches, read = readLocal) {
   };
 }
 
-export function restorePortfolio({ value_history, binders }, watches, storage = localStorage) {
+export function restorePortfolio({ value_history, binders }, watches) {
   if (value_history !== undefined) {
     const points = normalizeHistory([...normalizeHistory(value_history), ...normalizeHistory(readLocal(HISTORY, []))]);
-    storage.setItem(HISTORY, JSON.stringify(points));
+    localStorage.setItem(HISTORY, JSON.stringify(points));
   }
   if (binders !== undefined) {
-    // The caller holds the supporting data lock. Photo preparation may
-    // have allowed another tab to add a watch and assign it to a binder.
-    const live = openCollection(storage).load();
-    if (live.error) throw Error(live.error);
-    const watchIds = new Set([...watches, ...live.watches].map(watch => watch.id));
+    const watchIds = new Set(watches.map(watch => watch.id));
     const saved = normalizeBinders(readLocal(BINDERS, {}), watchIds);
     const incoming = normalizeBinders(binders, watchIds);
     const merged = normalizeBinders({
       binders: [...saved.binders, ...incoming.binders], assign: { ...incoming.assign, ...saved.assign }
     }, watchIds);
-    storage.setItem(BINDERS, JSON.stringify(merged));
+    localStorage.setItem(BINDERS, JSON.stringify(merged));
   }
 }
 

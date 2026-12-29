@@ -1,4 +1,3 @@
-import { supportLock } from './vault-security-gate.js';
 /* Wrist Check per owned watch and Pokemon-style brand progress. Wear days live in the shared
    Wrist Check log (assets/js/vault-wear-log.js), which the main Vault JSON backup already carries. */
 import { make } from '../watch-search/collection-actions.js';
@@ -52,9 +51,9 @@ export const refreshWear = () => { if (extras) wear = extras.load().wear; };
 
 const datesOf = id => wearDates({ wear }, id);
 
-async function toggle(id) {
+function toggle(id) {
   try {
-    const on = await supportLock(() => extras.toggle(localDay(), id));
+    const on = extras.toggle(localDay(), id);
     wear = extras.load().wear;
     rerender();
     document.querySelector('[data-worn="' + id + '"]')?.focus({ preventScroll: true });
