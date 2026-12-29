@@ -1,3 +1,4 @@
+import { independentWrite, recipient } from './recovery-journal.mjs';
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
 
@@ -40,21 +41,26 @@ export function readWishlistBackup(raw) {
   }
 }
 
-export function openWishlist() {
+export function openWishlist(storage) {
   function load() {
     try {
-      const raw = localStorage.getItem(WISHLIST_KEY);
+      const raw = (storage ?? localStorage).getItem(WISHLIST_KEY);
       return raw === null ? [] : validate(JSON.parse(raw));
     } catch {
       throw Error(unreadable);
     }
   }
 
-  function write(change) {
-    return Vault.locked(WISHLIST_KEY, () => {
+  function write(change, request) {
+    return Vault.locked(WISHLIST_KEY, async () => {
       const watches = change(load());
       try {
-        localStorage.setItem(WISHLIST_KEY, JSON.stringify(watches));
+        const destination = storage ?? localStorage;
+        const text = JSON.stringify(watches);
+        if (!storage && recipient(destination) && destination.getItem('mrtictoctalk:vault-sealed:v1') &&
+            !(await import('./collection-store.js')).usesMemory(destination)) {
+          await independentWrite(destination, WISHLIST_KEY, destination.getItem(WISHLIST_KEY), text, request);
+        } else destination.setItem(WISHLIST_KEY, text);
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }
@@ -82,7 +88,7 @@ export function openWishlist() {
       }
       if (!watch.model) throw Error('Enter the model or name of the watch.');
       if (!validWatch(watch)) throw Error('Check the watch details and target price.');
-      return original ? edit(original, watch) : write(watches => [watch, ...watches]);
+      return original ? edit(original, watch) : write(watches => [watch, ...watches], { brand, model, reference, target, catalogue_id });
     },
     merge: incoming => write(watches => {
       const existing = new Set(watches.map(watch => watch.id));

@@ -516,7 +516,7 @@ for (const protectedVault of [false, true]) {
         let interrupted = false;
         c.onRead = async () => {
           const journal = JSON.parse(c.storage.getItem(key));
-          if (!journal || !Object.keys(journal.writes.keys).length) return;
+          if (!journal || !journal.entries.some(entry=>entry.kind==='import')) return;
           c.onRead = null;
           if (tabs) {
             await tabs.a.flush();
@@ -790,7 +790,7 @@ for (const protectedVault of [false, true]) for (const startup of [false, true])
         }
         const journal = JSON.parse(c.storage.getItem(key));
         const target = ['bundle','wishlist'].includes(kind) ? WISH : COLLECTION;
-        if (!journal?.writes.keys[target]) return;
+        if (!journal?.entries.some(entry=>entry.store===target)) return;
         c.onRead = null;
         failed = true;
         if (startup) {
@@ -817,7 +817,7 @@ for (const protectedVault of [false, true]) for (const startup of [false, true])
       assert.deepEqual(c.db.load().watches.map(w => w.model), remove ? [] : ['Digital','Foreign']);
       assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), remove ? [] : [foreign]);
       assert.equal(c.storage.getItem(key), null);
-      assert.ok(!JSON.parse(c.storage.getItem('mrtictoctalk:app-import-state:v1')).active);
+      assert.ok(!c.backup.importing());
     });
   }
 }
@@ -864,7 +864,7 @@ for (const kind of ['bundle','encrypted']) {
       const overlap = async () => {
         if (checked) return;
         checked = true;
-        assert.ok(JSON.parse(c.storage.getItem('mrtictoctalk:app-import-state:v1')).active);
+        assert.ok(c.backup.importing());
         assert.equal(await c.run(kind), changed);
       };
       if (when === 'preparation') {
@@ -874,7 +874,7 @@ for (const kind of ['bundle','encrypted']) {
       } else {
         c.onRead = async () => {
           const journal = JSON.parse(c.storage.getItem(c.backup.IMPORT_JOURNAL_KEY));
-          if (when === 'snapshot' ? !journal : journal?.writes.keys[COLLECTION]) await overlap();
+          if (when === 'snapshot' ? !journal : journal?.entries.some(entry=>entry.store===COLLECTION)) await overlap();
         };
         await c.backup.stagedImport(c.latestPhotos, journal => c.backup.importBundle(source, {...c,journal}));
         assert.deepEqual(JSON.parse(c.storage.getItem(WISH)), [wanted]);
@@ -993,7 +993,7 @@ test('installing photo protection preserves session storage clear', async t => {
 test('startup skips unowned values after a crash between base and write', async t => {
   const c = await fixture(t);
   const snapshot = await c.backup.captureVaultSnapshot(c.latestPhotos);
-  snapshot.base.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+  assert.equal(snapshot.keys[COLLECTION],c.storage.getItem(COLLECTION));
   c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
   c.storage.setItem('mrtictoctalk:app-import-state:v1', JSON.stringify({generation:4,active:'lost'}));
   await addWatch(c, {...item,model:'After base'});
@@ -9403,6 +9403,9 @@ round8('R28 review two spaces when appending a service location to a punctuated 
 // The destination write succeeds, then the independent acknowledgement write
 // to the disable marker fails. The caller reports a failed save although the
 // data landed, and a retry of the same add creates a duplicate row.
+const recoveryKey30 = 'mrtictoctalk:vault-recovery:v1';
+function lastEntry30(text) { return JSON.parse(text ?? '[]').at(-1); }
+
 async function ackFailsAfterWrite29(t, key) {
   const ctx = await retained13(t);
   const {c,vault,write,idb} = ctx;
@@ -9410,9 +9413,9 @@ async function ackFailsAfterWrite29(t, key) {
   await vault.enableEncryption(PASS);
   let disk,photos;
   const stop = crashWrite15(t,c.storage,(name,text)=>{
-    if (disk || name!==disabling12) return false;
-    const {intent} = JSON.parse(text);
-    if (intent?.name!==key || !intent.vacant || !intent.committing || intent.verified) return false;
+    if (disk || name!==recoveryKey30) return false;
+    const intent = lastEntry30(text);
+    if (intent?.store!==key || intent.kind!=='disable') return false;
     disk = new Map(c.storage.m);
     photos = new Map(idb.records);
     return true;
@@ -9912,8 +9915,8 @@ for (const action of ['delete','clear notes','clear services']) {
     c.storage.failOn = null;
     assert.ok(saved);
     const expected = (await saved).watches;
-    assert.equal(pending.pending.key,COLLECTION);
-    assert.equal(pending.base.keys[COLLECTION],before.revision);
+    assert.equal(pending.entries.at(-1).store,COLLECTION);
+    assert.equal(pending.entries.at(-1).before,before.revision);
     assert.equal(c.backup.importJournalState(),'none');
     assert.deepEqual(db.load().watches,expected);
   });
@@ -9926,7 +9929,7 @@ async function stopRecordsImport30(t,c,source,mode,published) {
   let disk;
   const stop = crashWrite15(t,c.storage,(name,text)=>{
     if (disk || (published ? name !== COLLECTION :
-        name !== journal || JSON.parse(text).pending?.key !== COLLECTION)) return false;
+        name !== journal || JSON.parse(text).entries?.at(-1)?.store !== COLLECTION)) return false;
     disk = new Map(c.storage.m);
     return true;
   });
@@ -9941,8 +9944,8 @@ async function stopRecordsImport30(t,c,source,mode,published) {
   assert.ok(disk);
   c.storage.m = disk;
   const pending = JSON.parse(disk.get(journal));
-  assert.equal(pending.pending.key,COLLECTION);
-  assert.equal(disk.get(COLLECTION),(published ? pending.writes : pending.base).keys[COLLECTION]);
+  assert.equal(pending.entries.at(-1).store,COLLECTION);
+  assert.equal(disk.get(COLLECTION),pending.entries.at(-1)[published ? "after" : "before"]);
 }
 
 // The sibling saves against the exact pre-import revision.
@@ -10008,7 +10011,7 @@ for (const wish of [false,true]) for (const action of ['older merge','delete','c
     const remove = c.storage.m.delete.bind(c.storage.m);
     const stop = t.mock.method(c.storage.m,'delete',name=>{
       const result = remove(name);
-      if (name!==key || disk || JSON.parse(c.storage.m.get(disabling12) ?? 'null')?.intent?.name!==name) return result;
+      if (name!==key || disk || lastEntry30(c.storage.m.get(recoveryKey30))?.store!==name) return result;
       disk = new Map(c.storage.m);
       photos = new Map(idb.records);
       throw Error('Crash after removal');
@@ -10016,7 +10019,8 @@ for (const wish of [false,true]) for (const action of ['older merge','delete','c
     await assert.rejects(vault.disableEncryption(PASS),/Crash/);
     stop.mock.restore();
     assert.ok(disk);
-    assert.equal(JSON.parse(disk.get(disabling12)).intent.vacant,0);
+    assert.equal(lastEntry30(disk.get(recoveryKey30)).kind,'remove');
+    assert.equal(disk.has(key),false);
     vault._debug.reset(c.storage);
     c.storage.m = disk;
     idb.records.clear();
@@ -10110,9 +10114,9 @@ for (const action of ['add','correct','remove','warranty']) {
     await vault.enableEncryption(PASS);
     let disk,photos;
     const stop = crashWrite15(t,c.storage,(key,value)=>{
-      if (disk || key!==disabling12) return false;
-      const intent = JSON.parse(value).intent;
-      if (intent?.name!==COLLECTION || !intent.committing || intent.verified) return false;
+      if (disk || key!==recoveryKey30) return false;
+      const intent = lastEntry30(value);
+      if (intent?.store!==COLLECTION || intent.kind!=='disable') return false;
       disk = new Map(c.storage.m);
       photos = new Map(idb.records);
       return true;
@@ -10271,7 +10275,7 @@ for (const wish of [false,true]) for (const reason of ['an unrelated save','quot
     await vault.lock();
     assert.equal(sibling.getItem(key),text);
     c.storage.failOn = null;
-    if (reason==='quota pressure') assert.ok(rejected.includes(disabling12+':history'));
+    if (reason==='quota pressure') assert.ok(rejected.includes(vault.STAGING_KEY));
     reopen();
     await vault.unlock(PASS);
     const bundle = await c.backup.buildBundle(c);
@@ -10366,8 +10370,8 @@ for (const action of ['add','correct','remove']) {
     const history = ()=>db.load().watches[0].vault.services;
     assert.deepEqual(history(),[first,second]);
     const stop = crashWrite15(t,c.storage,name=>{
-      const marker = JSON.parse(c.storage.m.get(disabling12) ?? 'null');
-      return name===COLLECTION && (marker?.undo & 1) && !(marker.undone & 1);
+      const marker = lastEntry30(c.storage.m.get(recoveryKey30));
+      return name===COLLECTION && marker?.kind==='restore' && marker.store===COLLECTION;
     });
     c.storage.failOn = name=>name==='mrtictoctalk:vault-extras:v1';
     await assert.rejects(vault.disableEncryption(PASS),/Crash/);

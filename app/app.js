@@ -40,14 +40,15 @@ const fallbackNewId = () => (globalThis.crypto?.randomUUID?.() ?? (Date.now().to
 const fallbackToday = () => new Date().toISOString().slice(0, 10);
 
 let collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId = fallbackNewId,
-  openCollection, today = fallbackToday, vaultEdit, db;
+  today = fallbackToday, vaultEdit, db;
 let storeRequest;
 const storeReady = () => Boolean(db);
 function ensureStore() {
   if (db) return Promise.resolve(db);
-  storeRequest ??= import('../watch-search/collection-store.js').then(mod => {
-    ({ collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId, openCollection, today, vaultEdit } = mod);
-    db = openCollection();
+  storeRequest ??= import('../watch-search/collection-store.js').then(async mod => {
+    ({ collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId, today, vaultEdit } = mod);
+    const { openBackupCollection } = await import('./backup.js');
+    db = openBackupCollection();
     return db;
   }).catch(err => { storeRequest = undefined; throw err; });
   return storeRequest;

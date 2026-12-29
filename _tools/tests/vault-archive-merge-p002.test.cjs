@@ -521,10 +521,11 @@ test('Section 18: interrupted import rollback restores pre-import watches, photo
       // Simulate the writes and their persisted ownership before failure.
       setArchive(ctx, {});
       delete ctx.photos.out[w1.id];
-      journal.base.keys[PREFS] = journal.keys[PREFS];
-      journal.base.photos[w1.id] = true;
-      journal.writes.keys[PREFS] = ctx.storage.getItem(PREFS);
-      journal.writes.photos[w1.id] = null;
+      journal.entries.push(
+        { sequence: 1, kind: 'import', store: PREFS, operation: journal.operation,
+          before: journal.keys[PREFS], after: ctx.storage.getItem(PREFS) },
+        { sequence: 2, kind: 'photo', store: w1.id, operation: journal.operation,
+          before: JPEG_DATA_URL, after: null });
       ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(journal));
       throw Error('Simulated mid-import storage error');
     }),

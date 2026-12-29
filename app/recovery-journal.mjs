@@ -1,0 +1,211 @@
+// The caller holds the destination lock. Entries contain opaque storage
+// strings, including whitespace. Null means absent, never an empty value.
+const bytes = value => value === null || typeof value === 'string';
+
+export function appendEntry(entries, operation, kind, store, before, after) {
+  if (!operation || !store || !bytes(before) || !bytes(after)) {
+    throw Error('The recovery entry is incomplete.');
+  }
+  const entry = { sequence: entries.length + 1, operation, kind, store, before, after };
+  entries.push(entry);
+  return entry;
+}
+
+// The next writer's locked read is the end of the preceding write's
+// lifetime. Never compare an old intent directly to a later owner's save.
+export function replayStore(entries, store, current, merge) {
+  let value = current;
+  const writes = entries.filter(entry => entry.store === store);
+  for (let i = writes.length - 1; i >= 0; --i) {
+    const entry = writes[i];
+    const observed = i + 1 < writes.length ? writes[i + 1].before : current;
+    if (entry.kind === 'restore') {
+      if (observed === entry.after) break;
+      continue;
+    }
+    if (entry.kind !== 'import' || observed === entry.before) continue;
+    if (value === entry.after) value = entry.before;
+    else if (value !== entry.before) {
+      const subsequent = writes.slice(i + 1).map(write => write.before);
+      value = merge(entry.before, entry.after, value, subsequent) ?? value;
+    }
+  }
+  return value;
+}
+
+export function validEntries(entries) {
+  return Array.isArray(entries) && entries.every((entry, index) =>
+    entry?.sequence === index + 1 && typeof entry.operation === 'string' && entry.operation &&
+    typeof entry.store === 'string' && entry.store && bytes(entry.before) && bytes(entry.after) &&
+    ['import', 'edit', 'restore', 'receipt', 'photo'].includes(entry.kind));
+}
+
+const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+function equal(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  return Object.keys(a).length === Object.keys(b).length &&
+    Object.keys(a).every(key => Object.hasOwn(b, key) && equal(a[key], b[key]));
+}
+
+// Reserve exact occurrences first, then match stable ids. Older service
+// rows have no id. Track each occurrence through successive single edits,
+// before a later insertion can make its identity ambiguous.
+function occurrences(source, destination) {
+  const available = new Set(destination.keys());
+  const pairs = new Map();
+  function match(predicate) {
+    source.forEach((row, index) => {
+      if (pairs.has(index)) return;
+      for (const slot of available) {
+        if (!predicate(row, destination[slot])) continue;
+        pairs.set(index, slot);
+        available.delete(slot);
+        break;
+      }
+    });
+  }
+  match(equal);
+  match((a,b) => a?.id != null && a.id === b?.id);
+  const service = row => record(row) && !row.id && 'date' in row && 'cost' in row;
+  if (source.every(service) && destination.every(service)) {
+    const fields = ['date', 'nextDate', 'cost', 'description'];
+    match((a,b) => fields.filter(key => a[key] === b[key]).length === 3);
+    if (available.size === 1 && source.length - pairs.size === 1) {
+      match((a,b) => a.cost === b.cost && a.date === b.date);
+    }
+  }
+  return { pairs, available };
+}
+
+// Apply only changes the independent writer made relative to what it read.
+// This also handles a rollback by choosing the pre-import state as target.
+export function mergeEdit(target, before, after) {
+  if (equal(before, after)) return target;
+  if (equal(target, before)) return after;
+  if (record(before) && record(after) && record(target)) {
+    const result = { ...target };
+    for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      if (!Object.hasOwn(after, key)) delete result[key];
+      else {
+        const value = mergeEdit(Object.hasOwn(target, key) ? target[key] : undefined,
+          Object.hasOwn(before, key) ? before[key] : undefined, after[key]);
+        if (value !== undefined) Object.defineProperty(result, key,
+          { value, enumerable: true, configurable: true, writable: true });
+      }
+    }
+    return result;
+  }
+  if (Array.isArray(before) && Array.isArray(after) && Array.isArray(target)) {
+    const result = new Map(target.entries());
+    const prior = occurrences(before, target);
+    const next = occurrences(before, after);
+    for (const [index, slot] of prior.pairs) {
+      if (!next.pairs.has(index)) result.delete(slot);
+      else result.set(slot, mergeEdit(target[slot], before[index], after[next.pairs.get(index)]));
+    }
+    for (const [index, slot] of next.pairs) {
+      if (!prior.pairs.has(index) && !equal(before[index], after[slot])) result.set(target.length + slot, after[slot]);
+    }
+    for (const slot of next.available) {
+      const row = after[slot];
+      if (row?.id != null && target.some(item => item?.id === row.id)) continue;
+      result.set(target.length + slot, row);
+    }
+    // An insertion before a known occurrence retains that position even
+    // when the sealed copy has additional predecessors.
+    const ordered = [...result.keys()];
+    for (const slot of next.available) {
+      const id = target.length + slot;
+      if (!result.has(id)) continue;
+      const successor = [...next.pairs].find(([index, position]) => position > slot && prior.pairs.has(index));
+      if (!successor) continue;
+      ordered.splice(ordered.indexOf(id), 1);
+      ordered.splice(ordered.indexOf(prior.pairs.get(successor[0])), 0, id);
+    }
+    return ordered.map(id => result.get(id));
+  }
+  return after;
+}
+
+import { sealText, openText, fromBase64, toBase64 } from './crypto.mjs';
+
+export const JOURNAL = 'mrtictoctalk:vault-recovery:v1';
+const sealed = 'mrtictoctalk:vault-sealed:v1';
+const wrap = { name: 'RSA-OAEP', hash: 'SHA-256' };
+const aes = { name: 'AES-GCM', length: 256 };
+
+// A writer in a tab that predates protection cannot open the Vault.
+// It needs only the public wrapping key to leave a confidential entry.
+export async function createInbox() {
+  const pair = await crypto.subtle.generateKey({ ...wrap, modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]) }, true, ['wrapKey', 'unwrapKey']);
+  return {
+    recipient: await crypto.subtle.exportKey('jwk', pair.publicKey),
+    secret: await crypto.subtle.exportKey('jwk', pair.privateKey)
+  };
+}
+
+export function recipient(storage) {
+  try {
+    const raw = storage.getItem(sealed);
+    return raw && JSON.parse(raw).recipient;
+  } catch { return null; }
+}
+
+export async function encodeEntry(recipient, entry) {
+  const pub = await crypto.subtle.importKey('jwk', recipient, wrap, false, ['wrapKey']);
+  const key = await crypto.subtle.generateKey(aes, true, ['encrypt']);
+  const wrapped = toBase64(await crypto.subtle.wrapKey('raw', key, pub, wrap));
+  const { operation, store, kind, sequence } = entry;
+  const header = { sequence, operation, store, kind };
+  const body = await sealText(key, JSON.stringify([entry.before, entry.after]), JSON.stringify(header));
+  return { ...header, wrapped, body };
+}
+
+export async function decodeEntries(secret, log) {
+  if (!log?.length) return [];
+  const priv = await crypto.subtle.importKey('jwk', secret, wrap, false, ['unwrapKey']);
+  return Promise.all(log.map(async ({ sequence, operation, store, kind, wrapped, body }, i) => {
+    if (sequence !== i + 1) throw Error('Recovery entries are out of order.');
+    const key = await crypto.subtle.unwrapKey('raw', fromBase64(wrapped), priv, wrap, aes, false, ['decrypt']);
+    const header = { sequence, operation, store, kind };
+    const [before, after] = JSON.parse(await openText(key, body, JSON.stringify(header)));
+    if (!bytes(before) || !bytes(after)) throw Error('The recovery entry is damaged.');
+    return { ...header, before, after };
+  }));
+}
+
+export async function publish(storage, key, operation, kind, store, before, after) {
+  const original = storage.getItem(JOURNAL);
+  const log = JSON.parse(original ?? '[]');
+  const entry = await encodeEntry(key, { operation, store, kind, before, after, sequence: log.length + 1 });
+  if (storage.getItem(JOURNAL) !== original || storage.getItem(store) !== before) {
+    throw Error('The Vault changed in another tab. Try again.');
+  }
+  storage.setItem(JOURNAL, JSON.stringify([...log, entry]));
+  if (after === null) storage.removeItem(store);
+  else storage.setItem(store, after);
+  if (storage.getItem(store) !== after) throw Error('The saved change could not be verified.');
+}
+
+// A failed acknowledgement keeps the operation id for the caller's retry.
+// Request arguments exclude generated record ids and calendar defaults.
+const pending = new WeakMap();
+export async function independentWrite(storage, store, before, after, request) {
+  const key = recipient(storage);
+  if (!key) return storage.setItem(store, after);
+  let retries = pending.get(storage);
+  if (!retries) pending.set(storage, retries = new Map());
+  const signature = request && JSON.stringify([store, request]);
+  const operation = retries.get(signature) ?? crypto.randomUUID();
+  if (signature && retries.has(signature)) {
+    const log = JSON.parse(storage.getItem(JOURNAL) ?? '[]');
+    if (log.some(entry => entry.operation === operation && entry.store === store)) {
+      throw Error('This addition is awaiting recovery.');
+    }
+  }
+  if (signature) retries.set(signature, operation);
+  await publish(storage, key, operation, 'edit', store, before, after);
+  if (signature) retries.delete(signature);
+}

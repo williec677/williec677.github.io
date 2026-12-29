@@ -71,10 +71,10 @@ export function backupPortfolio(watches, read = readLocal) {
   };
 }
 
-export function restorePortfolio({ value_history, binders }, watches) {
+export function restorePortfolio({ value_history, binders }, watches, storage = localStorage) {
   if (value_history !== undefined) {
     const points = normalizeHistory([...normalizeHistory(value_history), ...normalizeHistory(readLocal(HISTORY, []))]);
-    localStorage.setItem(HISTORY, JSON.stringify(points));
+    storage.setItem(HISTORY, JSON.stringify(points));
   }
   if (binders !== undefined) {
     const watchIds = new Set(watches.map(watch => watch.id));
@@ -83,7 +83,7 @@ export function restorePortfolio({ value_history, binders }, watches) {
     const merged = normalizeBinders({
       binders: [...saved.binders, ...incoming.binders], assign: { ...incoming.assign, ...saved.assign }
     }, watchIds);
-    localStorage.setItem(BINDERS, JSON.stringify(merged));
+    storage.setItem(BINDERS, JSON.stringify(merged));
   }
 }
 

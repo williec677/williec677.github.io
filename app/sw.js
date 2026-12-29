@@ -11,7 +11,7 @@ const STATIC = [
   "/assets/css/market-tiers.css",
   '/app/', '/app/app.css', '/app/vault-secondary.css', '/app/boot-app.js', '/app/app.js', '/app/discovery.js', '/app/install.js', '/app/values.mjs', '/app/vault-organize.mjs', '/app/portfolio.mjs',
   '/app/prices.mjs', '/app/split-search.mjs', '/app/catalogue-search.mjs', '/app/observations.json', '/app/price-search.mjs', '/app/wishlist.mjs', '/app/wishlist-view.js', '/app/backup.js', '/app/erase.js',
-  '/app/crypto.mjs', '/app/vault-security-gate.js', '/app/collection-store.js',
+  '/app/recovery-journal.mjs', '/app/crypto.mjs', '/app/vault-security-gate.js', '/app/collection-store.js',
   '/app/wrist.js', '/app/milestones.js', '/app/compare.js', '/app/insights.js', '/app/manifest.webmanifest', '/app/maskable-512.png',
   '/assets/img/brand/logo-mark.png', '/assets/img/brand/favicon-32x32.png',
   '/assets/img/brand/android-chrome-192x192.png', '/assets/img/brand/android-chrome-512x512.png',

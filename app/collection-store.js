@@ -1,3 +1,4 @@
+import { JOURNAL, createInbox, decodeEntries, publish, mergeEdit } from './recovery-journal.mjs';
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
 // IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are
@@ -34,6 +35,26 @@ let storageRef = null;
 // plain | locked | unlocked
 let mode = 'plain';
 let activeKey = null;
+let inbox;
+const changes = new Map();
+function observe(event) {
+  if (event.storageArea !== storageRef || !sharedStores.includes(event.key)) return;
+  changes.set(event.key, event.newValue);
+}
+const collection = 'mrtictoctalk:collection:v1';
+const wishlist = 'mrtictoctalk:app-wishlist:v1';
+const sharedStores = [collection, wishlist];
+const rawStorage = {
+  getItem: key => raw.get(key),
+  setItem: (key, value) => raw.set(key, value),
+  removeItem: key => raw.remove(key)
+};
+const address = (envelope, keys) => keys ?
+  JSON.stringify({ ...JSON.parse(envelope), recipient: keys.recipient }) : envelope;
+export function usesMemory(storage) {
+  return installed && storage === storageRef && mode !== 'plain';
+}
+
 let salt = null;
 let iterations = ITERATIONS;
 let memory = new Map();
@@ -503,6 +524,7 @@ export async function refreshEncrypted() {
     } catch { throw Error(changedElsewhere); }
     if (mode !== 'unlocked' || key !== activeKey || hasUnsavedChanges() ||
         raw.get(SEALED_KEY) !== envelope) throw Error(changedElsewhere);
+    inbox = payload.inbox;
     memory = new Map(payload.entries);
     revision = payload.revision ?? 0;
     loadedEnvelope = envelope;
@@ -520,8 +542,8 @@ async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   requireCurrentEnvelope();
   const key = activeKey;
-  const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
-  let envelope = await sealAtRest(key, salt, payload, iterations);
+  const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], inbox });
+  let envelope = address(await sealAtRest(key, salt, payload, iterations), inbox);
   // Verify the round trip before touching the committed copy.
   const check = JSON.parse(await openAtRest(key, envelope));
   if (JSON.stringify(check) !== payload) throw Error('The encrypted save could not be verified.');
@@ -602,6 +624,7 @@ export function isEncrypted() {
 export function install(storage = globalThis.localStorage) {
   if (installed) return status();
   installStorage(storage);
+  globalThis.addEventListener?.("storage", observe);
   installPhotos();
   installed = true;
   // Finish an interrupted enable: a staging copy without a committed copy is discarded, plaintext stays.
@@ -609,9 +632,8 @@ export function install(storage = globalThis.localStorage) {
     if (raw.get(SEALED_KEY) !== null && isAtRestEnvelope(raw.get(SEALED_KEY))) mode = 'locked';
     if (mode === 'locked') {
       raw.remove(STAGING_KEY);
-      // If plaintext survived a crash between commit and scrub, finish the scrub now.
-      scrubPlaintext();
-    } else raw.remove(STAGING_KEY);
+      // Unlock authenticates and reconciles surviving copies before cleanup.
+    } else if (!isAtRestEnvelope(raw.get(STAGING_KEY))) raw.remove(STAGING_KEY);
   } catch { /* storage unavailable; the app reports it */ }
   return status();
 }
@@ -621,8 +643,18 @@ export async function enableEncryption(passphrase) {
   return sealedLock(() => enableUnderLock(passphrase));
 }
 
-async function enableUnderLock(passphrase) {
+async function enableUnderLock(passphrase, attempt = 0) {
   if (mode !== 'plain' || raw.get(SEALED_KEY) !== null) throw Error('Passphrase protection is already on.');
+  const staging = raw.get(STAGING_KEY);
+  if (staging && isAtRestEnvelope(staging) && (await readRawPhotos()).some(row => isLivePhotoRecord(row) && row.sealed)) {
+    const opened = await unlockAtRest(staging, passphrase);
+    for (const row of await readRawPhotos()) if (row.sealed) await decryptPhotoRecord(opened.key, row);
+    saveEnvelope(staging);
+    raw.remove(STAGING_KEY);
+    mode = 'locked';
+    return unlockUnderLock(passphrase, false);
+  }
+  await deleteOrphanShadows();
   const newSalt = randomBytes(SALT_BYTES);
   const key = await deriveKey(passphrase, newSalt, ITERATIONS);
   const entries = plaintextEntries();
@@ -632,8 +664,9 @@ async function enableUnderLock(passphrase) {
   let sealedPhotos;
   try { sealedPhotos = await Promise.all(photos.filter(p => !p.sealed).map(record => encryptPhotoRecord(record))); }
   catch (error) { activeKey = previousKey; throw error; }
-  const payload = JSON.stringify({ revision: 1, entries });
-  const envelope = await sealAtRest(key, newSalt, payload, ITERATIONS);
+  const keys = await createInbox();
+  const payload = JSON.stringify({ revision: 1, entries, inbox: keys });
+  const envelope = address(await sealAtRest(key, newSalt, payload, ITERATIONS), keys);
   // Verify: decrypt and compare with the originals before anything is replaced.
   const decoded = JSON.parse(await openAtRest(key, envelope));
   if (JSON.stringify(decoded.entries) !== JSON.stringify(entries)) { activeKey = previousKey; throw Error('Encryption could not be verified. Nothing was changed.'); }
@@ -652,31 +685,53 @@ async function enableUnderLock(passphrase) {
     try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
     throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
   }
-  // Swap photos first; if this fails the committed plaintext is untouched and staging is removed.
-  const plainPhotos = photos;
-  try { if (sealedPhotos.length || photos.length) await replaceRawPhotos(sealedPhotos); }
-  catch (error) {
-    activeKey = previousKey;
-    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not encrypt your photos. Your data is unchanged. ' + error.message);
-  }
+  // Write encrypted shadows before publishing the envelope. The original
+  // photos remain readable through any interruption before that commit.
+  const operation = crypto.randomUUID();
+  const shadows = sealedPhotos.map(row => ({ ...row, id: shadowPhotoId(operation, row.id) }));
   try {
+    await applyPhotoChanges(shadows, []);
+    if (_debug.simulateCrash === 'setup_shadow') throw simulatedCrash();
     if (raw.get(STAGING_KEY) !== envelope) throw Error(changedElsewhere);
-    saveEnvelope(envelope);
+    if (JSON.stringify(plaintextEntries()) !== JSON.stringify(entries)) {
+      raw.remove(STAGING_KEY);
+      activeKey = previousKey;
+      await deleteOrphanShadows();
+      if (attempt < 2) return enableUnderLock(passphrase, attempt + 1);
+      throw Error('The Vault changed in another tab. Protection was not turned on.');
+    }
+    const expected = await Promise.all(photos.map(row => rotationPhotoDigest(operation, row.id)));
+    saveEnvelope(shadows.length ? withPendingRotation(envelope, operation, expected) : envelope);
   } catch (error) {
     activeKey = previousKey;
-    try { await replaceRawPhotos(plainPhotos); raw.remove(STAGING_KEY); } catch { /* ignore */ }
+    if (error.simulatedCrash) throw error;
+    if (raw.get(SEALED_KEY) === null) {
+      raw.remove(STAGING_KEY);
+      await deleteOrphanShadows();
+    }
     throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
   }
+  if (_debug.simulateCrash === 'setup_commit') throw simulatedCrash();
   raw.remove(STAGING_KEY);
-  scrubPlaintext();
-  memory = new Map(entries);
+  for (const [name, text] of entries) if (raw.get(name) === text) raw.remove(name);
+  try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* Storage may be unavailable. */ }
+  if (_debug.simulateCrash === 'setup_promote') throw simulatedCrash();
+  const live = (await readRawPhotos()).filter(isLivePhotoRecord);
+  // A late writer can publish between shadow creation and commit.
+  const remaining = live.filter(row => !row.sealed);
+  if (remaining.length) await applyPhotoChanges(await Promise.all(remaining.map(row => encryptPhotoRecord(row, key))), []);
+  if (shadows.length) await finalizePendingPhotoRotation(operation, key);
+  inbox = keys;
+  const recovered = await replayShared(new Map(entries), keys);
+  memory = recovered.values;
   photoMemory.clear();
-  for (const record of photos) photoMemory.set(record.id, record);
+  for (const record of live) photoMemory.set(record.id, await decryptPhotoRecord(key, record));
   salt = newSalt;
   iterations = ITERATIONS;
   revision = 1;
   mode = 'unlocked';
+  if (recovered.changed) await commitMemory();
+  retireShared(recovered);
   unsaved = false;
   emit();
   return status();
@@ -737,7 +792,9 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
     decrypted.push(await decryptPhotoRecord(opened.key, record));
   }
-  memory = new Map(payload.entries);
+  inbox = payload.inbox ?? await createInbox();
+  const recovered = await replayShared(new Map(payload.entries), inbox);
+  memory = recovered.values;
   photoMemory.clear();
   for (const record of decrypted) photoMemory.set(record.id, record);
   activeKey = opened.key;
@@ -747,7 +804,20 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   mode = 'unlocked';
   unsaved = false;
   lastWriteError = null;
-  scrubPlaintext();
+  if (recovered.changed || !payload.inbox) {
+    try { await commitMemory(); }
+    catch (error) {
+      mode = 'locked';
+      memory.clear();
+      activeKey = inbox = null;
+      photoMemory.clear();
+      throw error;
+    }
+  }
+  if (!recovered.log && [...recovered.observed.keys()].some(store => sharedStores.includes(store))) {
+    showSaveError('A separate copy was kept for recovery.');
+  }
+  retireShared(recovered);
   emit();
   return status();
 }
@@ -768,7 +838,24 @@ export async function lock() {
     emit();
     throw Error(saveFailedMessage(error));
   }
+  // Compact witnessed writes into the sealed snapshot when space permits.
+  // The source log stays durable through a failed checkpoint.
+  if (changes.size && raw.get(JOURNAL)) {
+    await sealedLock(async () => {
+      const saved = memory;
+      const recovered = await replayShared(new Map(memory), inbox);
+      if (!recovered.changed) return;
+      memory = recovered.values;
+      try { await commitMemory(); }
+      catch (error) {
+        memory = saved;
+        if (!/quota/i.test(error.message)) throw error;
+      }
+    });
+  }
+  changes.clear();
   const key = activeKey;
+  inbox = null;
   memory = new Map();
   photoMemory.clear();
   salt = null;
@@ -790,15 +877,90 @@ export async function disableEncryption(passphrase) {
   return sealedLock(disableUnderLock);
 }
 
+// An independent first write to an empty destination is a partial copy.
+// Only subsequent changes to that copy can delete or replace sealed fields.
+async function replayShared(values, keys) {
+  const log = raw.get(JOURNAL);
+  const entries = await decodeEntries(keys.secret, JSON.parse(log ?? '[]'));
+  const observed = new Map(plaintextEntries());
+  let changed = false;
+  for (const store of sharedStores) {
+    const live = observed.get(store) ?? null;
+    const steps = entries.filter(entry => entry.store === store);
+    if (!steps.length && live === null) continue;
+    const original = values.get(store) ?? null;
+    if (original === live && !steps.length) continue;
+    const empty = store === collection ? { watches: [], conflicts: [], held: [] } : [];
+    const parse = text => text === null ? empty : JSON.parse(text);
+    try {
+      let state = parse(original);
+      if (!steps.length) {
+        const copy = parse(live);
+        state = original === null ? copy : mergeEdit(state, empty, copy);
+      }
+      for (let i = 0; i < steps.length; ++i) {
+        const entry = steps[i];
+        const seen = i + 1 < steps.length ? steps[i + 1].before : live;
+        if (seen === entry.before) continue;
+        if (entry.kind === 'edit') {
+          state = mergeEdit(state, parse(entry.before), parse(seen));
+        } else if (seen !== entry.after && seen !== null) {
+          state = mergeEdit(state, parse(entry.after), parse(seen));
+        }
+      }
+      const rows = store === collection ? state.watches : state;
+      if (!Array.isArray(rows) || rows.some(row => typeof row?.id !== 'string')) throw Error('Invalid watch');
+      const result = JSON.stringify(state);
+      if (original !== result) { values.set(store, result); changed = true; }
+    } catch {
+      throw Error('A separate copy needs recovery. The saved records have been retained.');
+    }
+  }
+  return { values, changed, log, observed };
+}
+
+function retireShared({ log, observed }) {
+  if (raw.get(JOURNAL) !== log) return;
+  for (const [store, text] of observed) {
+    if (!log && sharedStores.includes(store) && (memory.get(store) !== text || !observed.has(collection))) continue;
+    if (raw.get(store) !== text) return;
+    if (sharedStores.includes(store) || memory.get(store) === text) raw.remove(store);
+  }
+  if (log && raw.get(JOURNAL) === log) raw.remove(JOURNAL);
+}
+
 async function disableUnderLock() {
   requireCurrentEnvelope();
   await finishPendingRotation();
-  const entries = [...memory.entries()];
-  const photos = [...photoMemory.values()];
-  for (const [key, value] of entries) raw.set(key, value);
-  await replaceRawPhotos(photos);
-  requireCurrentEnvelope();
-  raw.remove(SEALED_KEY);
+  const recovered = await replayShared(new Map(memory), inbox);
+  if (recovered.changed) {
+    memory = recovered.values;
+    await commitMemory();
+  }
+  const operation = crypto.randomUUID();
+  const undo = [];
+  const write = (store, before, after, kind) =>
+    publish(rawStorage, inbox.recipient, operation, kind, store, before, after);
+  try {
+    for (const [store, after] of [...memory].sort(([a],[b]) => Number(sharedStores.includes(b)) - Number(sharedStores.includes(a)))) {
+      const before = recovered.observed.get(store) ?? null;
+      if (before === after) continue;
+      undo.push({store, before, after});
+      if (before !== null) await write(store, before, null, 'remove');
+      await write(store, null, after, 'disable');
+    }
+    await replaceRawPhotos([...photoMemory.values()]);
+    requireCurrentEnvelope();
+    raw.remove(SEALED_KEY);
+  } catch (error) {
+    for (const {store, before, after} of undo.reverse()) {
+      const live = raw.get(store);
+      if (live !== before && (live === after || live === null)) await write(store, live, before, 'restore');
+    }
+    throw error;
+  }
+  raw.remove(JOURNAL);
+  inbox = null;
   loadedEnvelope = null;
   raw.remove(STAGING_KEY);
   activeKey = null;
@@ -838,8 +1000,8 @@ export async function changePassphrase(current, next) {
     // Prepare the new-key collection envelope and every new-key photo in memory, and verify each one.
     let newEnvelope, newPhotos;
     try {
-      const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
-      newEnvelope = await sealAtRest(newKey, newSalt, payload, ITERATIONS);
+      const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], inbox });
+      newEnvelope = address(await sealAtRest(newKey, newSalt, payload, ITERATIONS), inbox);
       const check = JSON.parse(await openAtRest(newKey, newEnvelope));
       if (check.revision !== revision + 1 || JSON.stringify(check.entries) !== JSON.stringify([...memory.entries()])) {
         throw Error('The re-encrypted Vault could not be verified.');
@@ -958,7 +1120,9 @@ export const _debug = {
     if (installed && globalThis.IDBObjectStore && native.getAll) {
       for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = native[name];
     }
-    loadedEnvelope = null; pendingCommits = 0;
+    globalThis.removeEventListener?.("storage", observe);
+    changes.clear();
+    inbox = null; loadedEnvelope = null; pendingCommits = 0;
     installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
