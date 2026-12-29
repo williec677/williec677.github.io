@@ -9,6 +9,7 @@ import {
 import { beginChange, endChange, noteChange, reserveBackupTracking } from './vault-backup-token.js';
 import { noteDeferredLock, setBeforeExclusive } from './vault-exclusive.js';
 
+export const FAIL_CLOSED_GUARD_SUPPORT = true;
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 export const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
 export const SETTINGS_KEY = 'mrtictoctalk:vault-lock-settings:v1';
@@ -104,7 +105,11 @@ export function setAutoLockMinutes(minutes) {
 function installStorage(storage) {
   storageRef = storage;
   const proto = Object.getPrototypeOf(storage);
-  for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) native[name] = proto[name];
+  // If the load guard is already wrapped around these methods, keep the real originals so
+  // encrypted saves after unlock are not sent back through the guard.
+  const underneath = fn => (typeof fn === 'function' && fn.__vaultLoadGuard && fn.__vaultLoadGuardOrig)
+    ? underneath(fn.__vaultLoadGuardOrig) : fn;
+  for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) native[name] = underneath(proto[name]);
   native.length = Object.getOwnPropertyDescriptor(proto, 'length').get;
   const isLocal = target => target === storageRef;
   Object.defineProperties(proto, {
@@ -249,7 +254,9 @@ function queuePhotoWrite(work) {
 function installPhotos() {
   if (!globalThis.IDBObjectStore) return;
   const proto = IDBObjectStore.prototype;
-  for (const name of ['getAll', 'put', 'delete', 'clear']) nativePhotos[name] = proto[name];
+  const underneath = fn => (typeof fn === 'function' && fn.__vaultLoadGuard && fn.__vaultLoadGuardOrig)
+    ? underneath(fn.__vaultLoadGuardOrig) : fn;
+  for (const name of ['getAll', 'put', 'delete', 'clear']) nativePhotos[name] = underneath(proto[name]);
   proto.getAll = function (...args) {
     if (!isPhotoStore(this) || mode === 'plain') return nativePhotos.getAll.apply(this, args);
     if (mode === 'locked') throw lockedError();
@@ -687,6 +694,9 @@ export function install(storage = globalThis.localStorage) {
   if (installed) return status();
   installStorage(storage);
   installPhotos();
+  // installStorage and installPhotos replace prototype methods, so put the load guard back on top
+  // before anything else can run. The guard stays active until a successful unlock or a plain Vault.
+  globalThis.__vaultLoadGuard?.reapply?.();
   installed = true;
   // Finish an interrupted enable: a staging copy without a committed copy is discarded, plaintext stays.
   try {
@@ -845,6 +855,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   lastPhotoError = unsealedPhotos.size ? 'A watch photo could not be sealed yet. Keep this tab open and save again.' : null;
   scrubPlaintext();
   reserveBackupTracking();
+  globalThis.__vaultLoadGuard?.release?.();
   emit();
   return status();
 }
@@ -874,6 +885,7 @@ export async function lock() {
   mode = 'locked';
   await writes.catch(() => {});
   if (mode === 'locked' && activeKey === key) activeKey = null;
+  if (mode === 'locked') globalThis.__vaultLoadGuard?.hold?.();
   emit();
   return status();
 }
@@ -1324,7 +1336,11 @@ export async function startVaultSecurity({ reload } = {}) {
       });
     });
     const ready = () => { settingsPanel(); if (mode === 'locked') showLock(); };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+    if (document.readyState === 'loading') {
+      await new Promise((resolve, reject) => document.addEventListener('DOMContentLoaded', () => {
+        try { ready(); resolve(); } catch (err) { reject(err); }
+      }, { once: true }));
+    } else ready();
     const activity = () => armAutoLock(showLock);
     for (const event of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(event, activity, { passive: true });
     // Drop the key when the page is hidden, closed or frozen.
@@ -1342,6 +1358,7 @@ export async function startVaultSecurity({ reload } = {}) {
         if (mode !== 'locking') return;
         memory = new Map(); photoMemory.clear(); salt = null; mode = 'locked';
         if (activeKey === key) activeKey = null;
+        globalThis.__vaultLoadGuard?.hold?.();
         emit();
       }, error => {
         if (mode !== 'locking') return;
@@ -1368,6 +1385,14 @@ export async function startVaultSecurity({ reload } = {}) {
       event.returnValue = '';
     });
     armAutoLock(showLock);
+  }
+  if (mode === 'plain') {
+    let sealedValue;
+    try { sealedValue = raw.get(SEALED_KEY); } catch {
+      throw Error('Your Vault could not finish opening. Reload to try again.');
+    }
+    if (sealedValue !== null) throw Error('Your Vault could not finish opening. Reload to try again.');
+    globalThis.__vaultLoadGuard?.release?.();
   }
   return status();
 }

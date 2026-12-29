@@ -266,3 +266,188 @@ test('browser: loading safety guard blocks add, photo, and Erase All on failed o
     server.close();
   }
 });
+
+async function probeBlocked(page) {
+  return page.evaluate(async () => {
+    const sealedBefore = localStorage.getItem('mrtictoctalk:vault-sealed:v1');
+    const attempt = fn => { try { fn(); return false; } catch { return true; } };
+    const setBlocked = attempt(() => localStorage.setItem('mrtictoctalk:collection:v1', '{"watches":[]}'));
+    const removeBlocked = attempt(() => localStorage.removeItem('mrtictoctalk:vault-sealed:v1'));
+    const clearBlocked = attempt(() => localStorage.clear());
+    let deleteBlocked = false;
+    try { indexedDB.deleteDatabase('mrtictoctalk-vault-photos'); } catch { deleteBlocked = true; }
+    let putBlocked = false;
+    try {
+      await new Promise((resolve, reject) => {
+        const req = indexedDB.open('mrtictoctalk-vault-photos', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('photos')) req.result.createObjectStore('photos', { keyPath: 'id' }); };
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          try {
+            const tx = db.transaction('photos', 'readwrite');
+            tx.objectStore('photos').put({ id: 'probe', sealed: true });
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => { db.close(); reject(tx.error); };
+          } catch (error) { db.close(); reject(error); }
+        };
+      });
+    } catch { putBlocked = true; }
+    const sealedAfter = localStorage.getItem('mrtictoctalk:vault-sealed:v1');
+    return {
+      bootError: Boolean(document.getElementById('vault-boot-error')),
+      reloadButton: Boolean(document.getElementById('vault-boot-reload')),
+      lockScreen: Boolean(document.getElementById('vault-lock-screen')),
+      setBlocked, removeBlocked, clearBlocked, deleteBlocked, putBlocked,
+      sealedIntact: Boolean(sealedBefore) && sealedAfter === sealedBefore
+    };
+  });
+}
+
+test('async startVaultSecurity failures stay blocked with the error screen and Reload button', async t => {
+  const modulePath = playwrightPath();
+  const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(file => fs.existsSync(file));
+  if (!modulePath || !chrome) return t.skip('Playwright and Chrome are required for the async startup failure check.');
+  const pw = await import(pathToFileURL(modulePath).href);
+  const { server, setFaults } = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const realStore = read('app/collection-store.js');
+
+  const patches = {
+    install: src => src.replace('export function install(storage = globalThis.localStorage) {', 'export function install(storage = globalThis.localStorage) { throw new Error("forced install failure");'),
+    installHalfway: src => src.replace('  installStorage(storage);\n  installPhotos();', '  installStorage(storage);\n  throw new Error("forced install halfway failure");\n  installPhotos();'),
+    settingsPanel: src => src.replace('function settingsPanel() {', 'function settingsPanel() { throw new Error("forced settingsPanel failure");'),
+    lockScreen: src => src.replace('function lockScreen(onUnlocked) {', 'function lockScreen(onUnlocked) { throw new Error("forced lockScreen failure");'),
+    listeners: src => src.replace('\n    armAutoLock(showLock);\n', '\n    armAutoLock(showLock);\n    throw new Error("forced listener setup failure");\n'),
+    delayedLockScreen: src => src.replace(
+      '    if (document.readyState === \'loading\') {',
+      '    if (true) {\n      await new Promise(resolve => setTimeout(resolve, 40));\n      throw new Error("forced delayed lockScreen failure");\n    }\n    if (document.readyState === \'loading\') {'
+    )
+  };
+
+  const engines = [['chromium', pw.chromium, chrome]];
+
+  try {
+    for (const [engineName, engine, executablePath] of engines) {
+      const browser = await engine.launch({ ...(executablePath ? { executablePath } : {}), headless: true, args: engineName === 'chromium' ? ['--no-sandbox'] : [] });
+      try {
+        for (const [name, patch] of Object.entries(patches)) {
+          const patched = patch(realStore);
+          assert.notEqual(patched, realStore, name + ' patch must change collection-store.js');
+          const ctx = await browser.newContext({ serviceWorkers: 'block' });
+          const page = await ctx.newPage();
+          setFaults({});
+          await page.goto(origin + '/app/', { waitUntil: 'load' });
+          await page.evaluate(async () => {
+            localStorage.setItem('mrtictoctalk:app-prefs:v1', JSON.stringify({ onboarded: true }));
+            localStorage.setItem('mrtictoctalk:collection:v1', JSON.stringify({
+              format: 'mrtictoctalk.collection', version: 1, revision: 'r1',
+              watches: [{ id: 'w1', brand: 'Omega', model: 'Speedmaster' }],
+              conflicts: [], held: [], backed_up_on: ''
+            }));
+            const cs = await import('/app/collection-store.js');
+            cs.install(localStorage);
+            await (cs._debug?.enableEncryptionCore ?? cs.enableEncryption)('correct horse battery');
+            await cs.lock();
+          });
+          await ctx.route('**/app/collection-store.js*', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: patched }));
+          await page.reload({ waitUntil: 'load' });
+          await page.waitForSelector('#vault-boot-error', { timeout: 8000 });
+          const result = await probeBlocked(page);
+          assert.equal(result.bootError, true, engineName + ' ' + name + ': error screen');
+          assert.equal(result.reloadButton, true, engineName + ' ' + name + ': Reload button');
+          assert.equal(result.setBlocked, true, engineName + ' ' + name + ': setItem blocked');
+          assert.equal(result.removeBlocked, true, engineName + ' ' + name + ': sealed removeItem blocked');
+          assert.equal(result.clearBlocked, true, engineName + ' ' + name + ': clear blocked');
+          assert.equal(result.deleteBlocked, true, engineName + ' ' + name + ': deleteDatabase blocked');
+          assert.equal(result.putBlocked, true, engineName + ' ' + name + ': photo put blocked');
+          assert.equal(result.sealedIntact, true, engineName + ' ' + name + ': sealed Vault intact');
+          await ctx.close();
+        }
+      } finally {
+        await browser.close();
+      }
+    }
+  } finally {
+    server.close();
+  }
+});
+
+test('gate fails closed on unreadable or corrupt sealed key, sticky retries, and pre-start ensureVaultSecurity, while allowing leftover staging key', async () => {
+  const gateUrl = pathToFileURL(path.join(root, 'app/vault-security-gate.js')).href;
+  const csMod = await import(pathToFileURL(path.join(root, 'app/collection-store.js')).href);
+  const origLS = globalThis.localStorage;
+  let seq = 0;
+
+  function makeStorage(initial = {}, { throwOnSealed = false } = {}) {
+    const map = new Map(Object.entries(initial));
+    const proto = {
+      get length() { return map.size; },
+      key(i) { return [...map.keys()][i] ?? null; },
+      getItem(k) {
+        if (throwOnSealed && k === 'mrtictoctalk:vault-sealed:v1') throw new Error('storage read failed');
+        return map.has(String(k)) ? map.get(String(k)) : null;
+      },
+      setItem(k, v) { map.set(String(k), String(v)); },
+      removeItem(k) { map.delete(String(k)); },
+      clear() { map.clear(); }
+    };
+    return { map, storage: Object.create(proto) };
+  }
+
+  try {
+    // 1a. Unreadable sealed key stays blocked and locked.
+    {
+      csMod._debug.reset(); delete globalThis.__vaultLoadGuard;
+      const { storage } = makeStorage({ 'mrtictoctalk:vault-sealed:v1': '{"v":1}' }, { throwOnSealed: true });
+      globalThis.localStorage = storage;
+      const gate = await import(gateUrl + '?u=' + (++seq));
+      gate.startVaultSecurity({ reload() {} });
+      await assert.rejects(() => gate.ensureVaultSecurity());
+      assert.equal(gate.isLocked(), true);
+      assert.throws(() => storage.setItem('mrtictoctalk:collection:v1', '{}'), /could not finish opening/i);
+    }
+
+    // 1b. Corrupt sealed key (non-envelope) stays blocked, and 2nd/3rd retries stay blocked.
+    {
+      csMod._debug.reset(); delete globalThis.__vaultLoadGuard;
+      const { storage } = makeStorage({ 'mrtictoctalk:vault-sealed:v1': '{not-a-valid-envelope' });
+      globalThis.localStorage = storage;
+      const gate = await import(gateUrl + '?u=' + (++seq));
+      gate.startVaultSecurity({ reload() {} });
+      await assert.rejects(() => gate.ensureVaultSecurity());
+      await assert.rejects(() => gate.ensureVaultSecurity());
+      await assert.rejects(() => gate.ensureVaultSecurity());
+      assert.equal(gate.isLocked(), true);
+      assert.throws(() => storage.setItem('mrtictoctalk:collection:v1', '{}'), /could not finish opening/i);
+    }
+
+    // 1c. Leftover staging key with no sealed key discards staging and opens normally as plain.
+    {
+      csMod._debug.reset(); delete globalThis.__vaultLoadGuard;
+      const { map, storage } = makeStorage({ 'mrtictoctalk:vault-sealed-staging:v1': '{"format":"mrtictoctalk-vault-at-rest-v1"}' });
+      globalThis.localStorage = storage;
+      const gate = await import(gateUrl + '?u=' + (++seq));
+      gate.startVaultSecurity({ reload() {} });
+      await gate.ensureVaultSecurity();
+      assert.equal(gate.isLocked(), false);
+      storage.setItem('mrtictoctalk:collection:v1', '{"watches":[]}');
+      assert.equal(map.get('mrtictoctalk:collection:v1'), '{"watches":[]}');
+    }
+
+    // 3. ensureVaultSecurity() before startVaultSecurity() fails closed when a sealed key is present.
+    {
+      csMod._debug.reset(); delete globalThis.__vaultLoadGuard;
+      const { storage } = makeStorage({ 'mrtictoctalk:vault-sealed:v1': '{"format":"mrtictoctalk-vault-at-rest-v1"}' });
+      globalThis.localStorage = storage;
+      const gate = await import(gateUrl + '?u=' + (++seq));
+      await assert.rejects(() => gate.ensureVaultSecurity());
+      assert.equal(gate.isLocked(), true);
+      assert.throws(() => storage.setItem('mrtictoctalk:collection:v1', '{}'), /could not finish opening/i);
+    }
+  } finally {
+    globalThis.localStorage = origLS;
+    csMod._debug.reset(); delete globalThis.__vaultLoadGuard;
+  }
+});
