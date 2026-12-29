@@ -19,6 +19,111 @@ let startOptions = null;
 let started = false;
 const listeners = new Set();
 
+let guardRestores = null;
+let appHiddenForLoad = false;
+
+function installLoadGuard() {
+  if (guardRestores) return;
+  const restores = [];
+  const err = () => Error('Your Vault could not finish opening. Reload to try again.');
+  try {
+    const storage = globalThis.localStorage;
+    if (storage) {
+      const proto = Object.getPrototypeOf(storage);
+      for (const method of ['setItem', 'removeItem', 'clear']) {
+        const orig = proto[method];
+        proto[method] = function (...args) {
+          if (this === globalThis.localStorage) throw err();
+          return orig.apply(this, args);
+        };
+        restores.push(() => { proto[method] = orig; });
+      }
+    }
+  } catch { /* Storage unavailable. */ }
+  try {
+    if (globalThis.IDBObjectStore?.prototype) {
+      for (const method of ['put', 'add', 'delete', 'clear']) {
+        const orig = globalThis.IDBObjectStore.prototype[method];
+        globalThis.IDBObjectStore.prototype[method] = function () { throw err(); };
+        restores.push(() => { globalThis.IDBObjectStore.prototype[method] = orig; });
+      }
+    }
+    if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
+      const orig = globalThis.IDBFactory.prototype.deleteDatabase;
+      globalThis.IDBFactory.prototype.deleteDatabase = function () { throw err(); };
+      restores.push(() => { globalThis.IDBFactory.prototype.deleteDatabase = orig; });
+    }
+  } catch { /* IndexedDB unavailable. */ }
+  guardRestores = restores;
+}
+
+function removeLoadGuard() {
+  if (!guardRestores) return;
+  const restores = guardRestores;
+  guardRestores = null;
+  for (let i = restores.length - 1; i >= 0; i--) {
+    try { restores[i](); } catch { /* Best effort restore. */ }
+  }
+}
+
+function hideAppWhileLoading() {
+  if (typeof document === 'undefined' || appHiddenForLoad) return;
+  appHiddenForLoad = true;
+  const apply = () => {
+    if (!appHiddenForLoad) return;
+    const main = document.querySelector('main');
+    if (main) { main.hidden = true; main.inert = true; }
+    const nav = document.querySelector('.tab-bar');
+    if (nav) { nav.hidden = true; nav.inert = true; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
+  else apply();
+}
+
+function restoreAppAfterLoad() {
+  appHiddenForLoad = false;
+  if (typeof document === 'undefined') return;
+  const apply = () => {
+    const main = document.querySelector('main');
+    if (main) { main.hidden = false; main.inert = false; }
+    const nav = document.querySelector('.tab-bar');
+    if (nav) { nav.hidden = false; nav.inert = false; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
+  else apply();
+}
+
+function showSecurityBootError() {
+  installLoadGuard();
+  hideAppWhileLoading();
+  if (typeof document === 'undefined') return;
+  const render = () => {
+    if (document.querySelector('[data-vault-boot-error]')) return;
+    const box = document.createElement('div');
+    box.id = 'vault-boot-error';
+    box.dataset.vaultBootError = '1';
+    box.className = 'vault-lock-screen surface';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-modal', 'true');
+    const h = document.createElement('h2');
+    h.textContent = "Collector's Vault";
+    const p = document.createElement('p');
+    p.textContent = 'Your Vault could not finish opening. Your watches are still saved. Reload to try again.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'vault-boot-reload';
+    btn.className = 'primary';
+    btn.textContent = 'Reload';
+    btn.addEventListener('click', () => location.reload());
+    box.append(h, p, btn);
+    document.body?.append(box);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true });
+  else render();
+}
+
+if (pendingLocked) installLoadGuard();
+
 export function isLocked() {
   return realModule ? realModule.isLocked() : pendingLocked;
 }
@@ -32,6 +137,7 @@ export function subscribe(fn) {
 export function ensureVaultSecurity() {
   if (realModule) return Promise.resolve(realModule);
   loading ??= import('./collection-store.js').then(mod => {
+    removeLoadGuard();
     realModule = mod;
     for (const fn of listeners) mod.subscribe(fn);
     listeners.clear();
@@ -39,6 +145,7 @@ export function ensureVaultSecurity() {
       started = true;
       mod.startVaultSecurity(startOptions);
     }
+    restoreAppAfterLoad();
     pendingLocked = false;
     return mod;
   }).catch(err => { loading = null; throw err; });
@@ -48,7 +155,9 @@ export function ensureVaultSecurity() {
 export function startVaultSecurity(options) {
   startOptions = options;
   if (pendingLocked) {
-    ensureVaultSecurity().catch(() => {});
+    installLoadGuard();
+    hideAppWhileLoading();
+    ensureVaultSecurity().catch(() => { showSecurityBootError(); });
   }
 }
 

@@ -1,5 +1,5 @@
 /* Wrist Check, the share card and the insurance PDF. Everything runs and stays in this browser. */
-import { localDay, maskSerial, mergeExtras, openExtras, withExtras, wearStats } from './vault-wear-log.js';
+import { localDay, maskSerial, openExtras, withExtras, wearStats } from './vault-wear-log.js';
 import { CARD_SIZES, drawShareCard } from './vault-share-card.js';
 import { insurancePdf } from './vault-insurance.js';
 import { eligiblePhoto, loadPhotoContext, loadPhotos, photoFor } from '../../watch-search/photos.js';
@@ -142,8 +142,37 @@ const eyeIcon = () => {
   return svg;
 };
 
-export function vaultExtras({ status }) {
-  const store = openExtras();
+export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
+  const storage = beforeWrite ? {
+    getItem: key => localStorage.getItem(key),
+    setItem: (key, value) => { beforeWrite(); localStorage.setItem(key, value); },
+    removeItem: key => { beforeWrite(); localStorage.removeItem(key); }
+  } : undefined;
+  const store = openExtras(storage);
+  const refusal = () => { try { beforeWrite?.(); return null; } catch (error) { return error; } };
+  const guarded = (name, ...args) => {
+    beforeWrite?.();
+    try { return store[name](...args); }
+    catch (error) { throw refusal() ?? error; }
+  };
+  const EXPORT_REFUSAL = 'Your Vault is protected. Open the app to export a backup.';
+  // Share cards, the insurance PDF and serial reveal read private data, so they refuse while the Vault is protected.
+  async function refuseOutput(message) {
+    try {
+      beforeWrite?.();
+      await waitForLock?.();
+      beforeWrite?.();
+      return false;
+    } catch (error) {
+      if (error?.protectedVault && showRefusal) showRefusal(message);
+      else status(error.message);
+      return true;
+    }
+  }
+  const report = error => {
+    if (error?.protectedVault && showRefusal) showRefusal();
+    else status(error.message);
+  };
   const section = byId('wrist-check');
   const track = name => { try { window.collectorEvent?.(name, {}); } catch { /* Counting never blocks the Vault. */ } };
   const revealed = new Set();
@@ -242,37 +271,49 @@ export function vaultExtras({ status }) {
     }));
   }
 
-  section.addEventListener('click', event => {
+  section.addEventListener('click', async event => {
     const button = event.target.closest('[data-wear]');
     if (!button) return;
     const id = button.dataset.wear;
     try {
-      const on = store.toggle(localDay(), id);
+      await waitForLock?.();
+      const on = guarded('toggle', localDay(), id);
       renderWear();
       const watch = watches.find(item => item.id === id);
       status(on ? 'Wrist Check saved: ' + nameOf(watch) + '.' : 'Removed ' + nameOf(watch) + ' from today.');
       if (on) track('wrist_check_logged');
-    } catch (error) { status(error.message); }
+    } catch (error) { report(error); }
   });
 
   const serials = byId('insurance-serials');
-  serials.addEventListener('change', event => {
+  serials.addEventListener('change', async event => {
     const input = event.target.closest('input');
     const row = input?.closest('.serial-row');
     if (!row || input.readOnly) return;
     try {
-      const saved = store.serial(row.dataset.id, input.value);
+      await waitForLock?.();
+      const saved = guarded('serial', row.dataset.id, input.value);
       revealed.delete(row.dataset.id);
       paintSerial(row, saved.serials[row.dataset.id] || '');
       status('Serial number saved on this device.');
-    } catch (error) { status(error.message); }
+    } catch (error) {
+      if (error?.protectedVault) paintSerial(row, store.load().serials[row.dataset.id] || '');
+      report(error);
+    }
   });
-  serials.addEventListener('click', event => {
+  serials.addEventListener('click', async event => {
     const eye = event.target.closest('.serial-eye');
     const row = eye?.closest('.serial-row');
     if (!row) return;
     const id = row.dataset.id;
-    if (revealed.has(id)) revealed.delete(id); else revealed.add(id);
+    if (revealed.has(id)) {
+      revealed.delete(id);
+      paintSerial(row, store.load().serials[id] || '');
+      return;
+    }
+    if (await refuseOutput()) return;
+    if (refusal()) { report(refusal()); return; }
+    revealed.add(id);
     paintSerial(row, store.load().serials[id] || '');
   });
 
@@ -305,12 +346,14 @@ export function vaultExtras({ status }) {
   }
 
   async function shareCard(size) {
+    if (await refuseOutput(EXPORT_REFUSAL)) return;
     if (!watches.length) { status('Add a watch first, then make your card.'); return; }
     const buttons = [byId('share-post'), byId('share-story')];
     buttons.forEach(button => { button.disabled = true; });
     status('Making your ' + sizes[size].toLowerCase() + ' card.');
     try {
       const { blob } = await buildCard(size);
+      if (await refuseOutput(EXPORT_REFUSAL)) return;
       const name = 'My-Vault-' + sizes[size] + '-MrTicTocTalk.png';
       lastCard = { blob, name };
       const preview = byId('share-preview');
@@ -339,9 +382,13 @@ export function vaultExtras({ status }) {
   }
   byId('share-post').addEventListener('click', () => shareCard('post'));
   byId('share-story').addEventListener('click', () => shareCard('story'));
-  byId('share-save').addEventListener('click', () => { if (lastCard) save(lastCard.blob, lastCard.name); });
+  byId('share-save').addEventListener('click', async () => {
+    if (!lastCard || await refuseOutput(EXPORT_REFUSAL)) return;
+    save(lastCard.blob, lastCard.name);
+  });
 
   byId('insurance-pdf').addEventListener('click', async () => {
+    if (await refuseOutput(EXPORT_REFUSAL)) return;
     if (!watches.length) { status('Add a watch first, then make your insurance PDF.'); return; }
     const button = byId('insurance-pdf');
     button.disabled = true;
@@ -354,6 +401,7 @@ export function vaultExtras({ status }) {
       }
       const today = localDay();
       const bytes = insurancePdf(watches, { serials: store.load().serials, photos, today });
+      if (await refuseOutput(EXPORT_REFUSAL)) return;
       save(new Blob([bytes], { type: 'application/pdf' }), 'Watch-Insurance-Record-' + today + '.pdf');
       status('Your insurance PDF is downloading. Check your Downloads folder.');
       track('insurance_pdf_created');
@@ -385,18 +433,14 @@ export function vaultExtras({ status }) {
       for (const id of ['share-section', 'insurance-section']) byId(id).hidden = !watches.length;
     },
     clear() {
-      try { store.clear(); } catch (error) { status(error.message); }
+      try { guarded('clear'); } catch (error) {
+        report(error);
+        if (error?.protectedVault) return;
+      }
       revealed.clear();
       if (watches.length) { renderWear(); renderInsurance(); }
     },
     // The one Vault backup carries the Wrist Check days and serial numbers too.
-    backupText: text => withExtras(text, store.load()),
-    importExtras(incoming, mode) {
-      if (!incoming) return;
-      store.save(mode === 'replace' ? incoming : mergeExtras(store.load(), incoming));
-      revealed.clear();
-      renderWear();
-      renderInsurance();
-    }
+    backupText: text => withExtras(text, store.load())
   };
 }
