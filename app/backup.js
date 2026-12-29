@@ -1142,7 +1142,11 @@ function referencedWatchIds(collection, prefs) {
   const c = obj(collection);
   const ids = new Set();
   for (const w of list(c.watches)) if (w?.id) ids.add(String(w.id));
-  for (const w of list(c.conflicts)) if (w?.id) ids.add(String(w.id));
+  // Conflicts are stored as [left, right] pairs of watch records with the same id.
+  for (const w of list(c.conflicts)) {
+    if (Array.isArray(w)) { for (const side of w) if (side?.id) ids.add(String(side.id)); }
+    else if (w?.id) ids.add(String(w.id));
+  }
   for (const w of list(c.held)) if (w?.id) ids.add(String(w.id));
   for (const id of Object.keys(readArchive(prefs))) if (id) ids.add(String(id));
   return ids;
