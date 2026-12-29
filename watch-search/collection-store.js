@@ -218,7 +218,7 @@ const stale = 'The collection changed in another tab. Reopen the collection or e
 
 export function parseBackup(raw) {
   if (typeof raw !== 'string' || new Blob([raw]).size > MAX_FILE) fail('Choose a JSON backup of 16 MB or less.');
-  try { return readPayload(JSON.parse(raw)); }
+  try { return { ...readPayload(JSON.parse(raw)), backed_up_on: '' }; }
   catch { fail(NOT_BACKUP); }
 }
 
@@ -342,7 +342,11 @@ export function openCollection(storage) {
     restore(incoming, mode, expected) {
       if (mode === 'replace') return write(expected, current => ({ ...incoming, held: distinct([...current.held, ...incoming.held]) }), true);
       if (mode !== 'merge') fail('Choose whether to merge or replace the collection.');
-      return write(expected, current => merge(current, incoming));
+      return write(expected, current => {
+        const next = merge(current, incoming);
+        const same = ['watches', 'conflicts', 'held'].every(key => JSON.stringify(current[key]) === JSON.stringify(next[key]));
+        return { ...next, backed_up_on: same ? current.backed_up_on : '' };
+      });
     }
   };
 }

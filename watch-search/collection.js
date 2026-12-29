@@ -123,15 +123,8 @@ async function download(state, status) {
     link?.remove();
     if (link?.href) setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
-  try {
-    const updated = await store.markBackedUp(state.revision);
-    document.dispatchEvent(new Event('collectionchange'));
-    if (status) status.textContent = 'Your backup is ready to download.';
-    return updated;
-  } catch {
-    if (status) status.textContent = 'Your backup is ready to download. The reminder could not be updated.';
-    return false;
-  }
+  if (status) status.textContent = ['Your backup is ready to download.', collectionNotice(state)].filter(Boolean).join(' ');
+  return false;
 }
 
 function saved(panel, state) {
