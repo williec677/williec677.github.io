@@ -3,10 +3,8 @@
 # Run: bash _tools/tests/test_run_latest_video_update.sh
 set -uo pipefail
 SRC="$(cd "$(dirname "$0")/../.." && pwd)"
-FEED_URL="https://www.youtube.com/feeds/videos.xml?channel_id=UCg1L8ujPIAQz4OB1pCV5erg"
 T="$(mktemp -d /tmp/lv-wrapper-test-XXXXXX)"
 trap 'rm -rf "$T"' EXIT
-curl -s "$FEED_URL" -o "$T/feed.xml" || { echo "feed download failed"; exit 1; }
 mkdir -p "$T/bin"
 cat > "$T/bin/gh" <<'PY'
 #!/usr/bin/env python3
@@ -59,12 +57,66 @@ json.dump(st, open(S, "w")); print(out); sys.exit(rc)
 PY
 chmod +x "$T/bin/gh"
 
-# Base branch = current source tree, with the data file set to an older video.
-git clone -q --bare "$SRC" "$T/remote.git"
-WORK="$T/c"; git clone -q "$T/remote.git" "$WORK"
-cd "$WORK"
-BASE_SHA="$(git rev-parse HEAD)"
-git checkout -q -b testbase "$BASE_SHA"
+# Exercise urllib without contacting YouTube, including in the fresh recheck clone.
+cat > "$T/bin/sitecustomize.py" <<'PY'
+import sys
+if sys.argv[0].endswith("update_latest_video.py"):
+    import io, os, urllib.request, urllib.error
+    from pathlib import Path
+    from test_latest_video_playlist_fallback import make, u
+
+    mode = os.environ["SCENARIO"]
+    calls = Path(os.environ["CALLS"])
+    short = ("ShortTest01", "short", "2026-12-20T16:00:00Z")
+    other = ("ShortTest02", "short", "2026-12-19T16:00:00Z")
+    long = ("mpI9U1YDYE0", "long", "2026-12-18T16:00:00Z")
+    future = ("FutureId001", "long", "2099-12-30T16:00:00Z")
+
+    def response(body, status=200, location=""):
+        stream = io.BytesIO(body)
+        stream.status = status
+        stream.headers = {"Location": location}
+        return stream
+
+    def http(req, **kwargs):
+        url = req.full_url
+        with calls.open("a") as log:
+            print(url, file=log)
+        n = calls.read_text().count(u.FEED)
+        if url == u.FEED:
+            if mode == "persistent" or (mode == "retry" and n == 1):
+                raise urllib.error.HTTPError(url, 429, "limited", {}, None)
+            return response(make([future, short, other, long]))
+        if "playlist_id=" in url:
+            if mode == "missing":
+                raise urllib.error.HTTPError(url, 404, "missing", {}, None)
+            if url.endswith(u.SHORTS_PLAYLIST):
+                return response(make([short, other], u.SHORTS_PLAYLIST))
+            if url.endswith(u.LONG_PLAYLIST):
+                entries = [short, long] if mode == "conflict" else [long]
+                return response(make(entries, u.LONG_PLAYLIST))
+        if "/shorts/" in url:
+            if url.endswith(long[0]) and mode not in ("unknown", f"unknown{n}"):
+                return response(b"", 303, "/watch?v=" + long[0])
+            return response(b"confirm you're not a bot")
+        raise AssertionError(url)
+
+    urllib.request.urlopen = http
+    urllib.request.OpenerDirector.open = lambda self, req, **kw: http(req, **kw)
+PY
+
+export PYTHONPATH="$T/bin:$SRC/_tools/tests" CALLS="$T/calls" SCENARIO=success
+unset LATEST_VIDEO_FEED LATEST_VIDEO_DRY_RUN
+python3 -c 'from test_latest_video_playlist_fallback import make; import sys; sys.stdout.buffer.write(make([("mpI9U1YDYE0", "long", "2026-12-18T16:00:00Z")]))' > "$T/feed.xml"
+git init -q --bare -b testbase "$T/remote.git"
+WORK="$T/c"
+git init -q -b testbase "$WORK"
+cd "$WORK" || exit 1
+git remote add origin "$T/remote.git"
+mkdir _tools _data
+cp "$SRC"/_tools/{update_latest_video.py,run_latest_video_update.sh} _tools/
+cp "$SRC/_data/latest_video.yml" _data/
+git add .
 sed -i "s/^id: .*/id: FxmkC8lMI2c/; s/^published: .*/published: '2026-12-12T15:30:21+00:00'/" _data/latest_video.yml
 git -c user.name=t -c user.email=t@t commit -qam "testbase older video"
 git push -q origin testbase
@@ -72,10 +124,10 @@ OLD="$(git rev-parse HEAD)"
 cd "$T"
 
 run() {
-  rm -f /tmp/latest-video-update.lock
+  : > "$T/calls"
   PATH="$T/bin:$PATH" FAKEGH_STATE="$T/state.json" FAKEGH_REMOTE="$T/remote.git" \
-  LATEST_VIDEO_REMOTE="$T/remote.git" LATEST_VIDEO_BASE_BRANCH=testbase LATEST_VIDEO_FEED="$T/feed.xml" \
-  LATEST_VIDEO_CI_TIMEOUT=60 bash "$SRC/_tools/run_latest_video_update.sh" 2>&1
+  LATEST_VIDEO_REMOTE="$T/remote.git" LATEST_VIDEO_BASE_BRANCH=testbase LATEST_VIDEO_FEED="${LATEST_VIDEO_FEED:-}" \
+  LATEST_VIDEO_CI_TIMEOUT="${LATEST_VIDEO_CI_TIMEOUT:-60}" bash "$SRC/_tools/run_latest_video_update.sh" 2>&1
 }
 state() { echo "$1" > "$T/state.json"; }
 reset_base() { git -C "$T/remote.git" update-ref refs/heads/testbase "$OLD"; }
@@ -83,9 +135,30 @@ pass=0; failn=0
 check() { if eval "$2"; then echo "ok   $1"; pass=$((pass+1)); else echo "FAIL $1"; failn=$((failn+1)); fi; }
 base_id() { git -C "$T/remote.git" show testbase:_data/latest_video.yml | awk '/^id:/{print $2}'; }
 
-state '{"prs":[],"next":1}'
+before="$(git -C "$T/remote.git" show-ref)"
+initial='{"prs":[],"next":1}'
+for scenario in unknown missing conflict unknown2 persistent local; do
+  state "$initial"
+  if [ "$scenario" = local ]; then
+    out="$(LATEST_VIDEO_FEED="$T/feed.xml" SCENARIO=unknown run)"
+  else
+    out="$(SCENARIO="$scenario" run)"
+  fi
+  rc=$?
+  check "$scenario fails once without push or PR" '[ "$rc" -ne 0 ] && [ "$(grep -c "STATUS: ERROR" <<<"$out")" = 1 ] && ! grep -Eq "NO_CHANGE|at line 1" <<<"$out" && [ "$before" = "$(git -C "$T/remote.git" show-ref)" ] && [ "$(cat "$T/state.json")" = "$initial" ]'
+  if [ "$scenario" = persistent ]; then
+    check "bounded 429 retries" 'grep -q "channel_id=.*attempt 3/3: HTTP 429" <<<"$out" && [ "$(wc -l < "$T/calls")" = 3 ]'
+  fi
+done
+out="$(LATEST_VIDEO_DRY_RUN=1 SCENARIO=unknown2 run)"; rc=$?
+check "dry run rejects unresolved second check" '[ "$rc" -ne 0 ] && grep -q "STATUS: ERROR" <<<"$out" && ! grep -q NO_CHANGE <<<"$out"'
+out="$(LATEST_VIDEO_DRY_RUN=1 SCENARIO=retry run)"; rc=$?
+check "dry run retries, skips future page and confirms both Shorts" '[ "$rc" = 0 ] && grep -q "HTTP 429" <<<"$out" && grep -q "DRY_RUN would update to mpI9U1YDYE0" <<<"$out" && ! grep -q FutureId001 "$T/calls" && [ "$(grep -c "public playlists confirm" <<<"$out")" = 4 ]'
+check "dry runs never push, create PRs or merge" '[ "$before" = "$(git -C "$T/remote.git" show-ref)" ] && [ "$(cat "$T/state.json")" = "$initial" ]'
+
+state "$initial"
 out="$(run)"; check "new branch, PR, CI, merge" 'grep -q "STATUS: MERGED" <<<"$out" && [ "$(base_id)" = mpI9U1YDYE0 ]'
-out="$(run)"; check "no change exits 0" 'grep -q "STATUS: NO_CHANGE" <<<"$out"'
+out="$(run)"; rc=$?; check "no change exits 0" '[ "$rc" = 0 ] && grep -q "STATUS: NO_CHANGE" <<<"$out"'
 
 reset_base
 cd "$WORK" && git checkout -q -B automation/latest-video-mpI9U1YDYE0 "$OLD" && sed -i 's/^title: .*/title: Stale title/' _data/latest_video.yml && git -c user.name=t -c user.email=t@t commit -qam stale && git push -q origin +automation/latest-video-mpI9U1YDYE0 && cd "$T"
@@ -125,7 +198,7 @@ ci_case() {
 import json, sys
 st = json.load(open(sys.argv[2])); st["ci_all"] = json.loads(sys.argv[1]); json.dump(st, open(sys.argv[2], "w"))
 PY
-  out="$(LATEST_VIDEO_CI_TIMEOUT=15 LATEST_VIDEO_CI_POLL=2 run)"
+  out="$(LATEST_VIDEO_CI_TIMEOUT=2 LATEST_VIDEO_CI_POLL=1 run)"
   check "$1" "$3"
 }
 ci_case "wait_ci rejects pr-checks from another app id" '{"app":{"id":9999}}' 'grep -q "STATUS: REFUSED" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
@@ -133,6 +206,11 @@ ci_case "wait_ci rejects neutral conclusion" '{"conclusion":"neutral"}' 'grep -q
 ci_case "wait_ci rejects skipped conclusion" '{"conclusion":"skipped"}' 'grep -q "STATUS: REFUSED" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
 ci_case "wait_ci rejects incomplete run" '{"status":"in_progress","conclusion":null}' 'grep -q "timeout" <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
 ci_case "wait_ci passes app 15368 success" '{"app":{"id":15368},"conclusion":"success"}' 'grep -q "STATUS: MERGED" <<<"$out" && [ "$(base_id)" = mpI9U1YDYE0 ]'
+
+reset_base
+state '{"prs":[],"next":50}'
+out="$(SCENARIO=unknown3 run)"; rc=$?
+check "unresolved fresh recheck prevents merge" '[ "$rc" -ne 0 ] && grep -q "STATUS: ERROR could not recompute" <<<"$out" && ! grep -q NO_CHANGE <<<"$out" && [ "$(base_id)" = FxmkC8lMI2c ]'
 
 echo "passed $pass, failed $failn"
 [ "$failn" -eq 0 ]

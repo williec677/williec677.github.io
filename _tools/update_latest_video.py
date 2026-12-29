@@ -25,7 +25,10 @@ Usage: update_latest_video.py [--feed FILE] [--data FILE] [--dry-run] [--expect-
 Prints changed=true|false and video_id=<id>. Exit codes: 0 ok (changed or not), 1 error.
 """
 import sys, os, re, argparse, urllib.request, urllib.error
-from datetime import datetime, timezone, timedelta
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, parse_qs, urljoin
 import xml.etree.ElementTree as ET
@@ -42,12 +45,15 @@ ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 REDIRECT_HOSTS = {"youtube.com", "www.youtube.com"}
 PAGE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com"}
 MAX_TITLE = 200
-FUTURE_SLACK = timedelta(minutes=5)
+FEED_ATTEMPTS = 3
 HEADER = (
     '# Latest long YouTube video (Shorts excluded). Shown in the "Latest long video" spots on the homepage and /links/.\n'
     "# Updated by _tools/run_latest_video_update.sh from the channel's public RSS feed.\n"
     "# The url and thumbnail are rebuilt from the id.\n"
 )
+
+SHORTS_PLAYLIST = "UUSH" + CHANNEL_ID[2:]
+LONG_PLAYLIST = "UULF" + CHANNEL_ID[2:]
 
 LONG, SHORT, UNKNOWN = "long", "short", "unknown"
 
@@ -126,6 +132,108 @@ def classify(video_id, status, location, body):
     return UNKNOWN
 
 
+def retry_delay(value, attempt):
+    delay = 2 ** (attempt - 1)
+    if value:
+        try:
+            seconds = int(value) if value.isdigit() else parsedate_to_datetime(value).timestamp() - time.time()
+            delay = max(delay, seconds)
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return min(delay, 30)
+
+
+def fetch_feed(url):
+    request = urllib.request.Request(url, headers=UA)
+    for attempt in range(1, FEED_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read()
+        except (OSError, IncompleteRead) as exc:
+            retry_after = None
+            if isinstance(exc, urllib.error.HTTPError):
+                reason = f"HTTP {exc.code}"
+                transient = exc.code in (429, 500, 502, 503, 504)
+                retry_after = (exc.headers or {}).get("Retry-After")
+                exc.close()
+            else:
+                reason = type(exc).__name__
+                transient = True
+            message = f"{url} attempt {attempt}/{FEED_ATTEMPTS}: {reason}"
+            if not transient or attempt == FEED_ATTEMPTS:
+                raise RuntimeError(message) from exc
+            delay = retry_delay(retry_after, attempt)
+            print(f"{message}, retrying in {delay:g}s", file=sys.stderr)
+            time.sleep(delay)
+
+
+def validate_channel(root, required=False):
+    if root.tag != "{%s}feed" % NS["a"]:
+        raise ValueError("invalid Atom feed")
+    for node in [root, *root.findall("a:entry", NS)]:
+        channel = node.findtext("yt:channelId", namespaces=NS)
+        if (required or channel is not None) and channel != CHANNEL_ID:
+            raise ValueError("unexpected YouTube channel")
+
+
+def playlist_ids(feed_xml, playlist):
+    """Validate a public channel playlist feed and return its video IDs."""
+    root = ET.fromstring(feed_xml)
+    validate_channel(root, required=True)
+    if root.findtext("yt:playlistId", namespaces=NS) != playlist:
+        raise ValueError("unexpected YouTube playlist feed")
+    ids = set()
+    for e in root.findall("a:entry", NS):
+        vid = (e.findtext("yt:videoId", namespaces=NS) or "").strip()
+        if not ID_RE.match(vid):
+            raise ValueError("invalid entry in YouTube playlist feed")
+        ids.add(vid)
+    return ids
+
+
+def with_playlist_fallback(feed_xml, fetch=None, get_feed=None):
+    """Confirm Shorts through public playlists when their pages lack identifying metadata.
+
+    Long videos still require the existing strict redirect to the matching watch page.
+    """
+    fetch = fetch or fetch_shorts
+    get_feed = get_feed or fetch_feed
+    root = ET.fromstring(feed_xml)
+    validate_channel(root, required=True)
+    links = {}
+    for e in root.findall("a:entry", NS):
+        vid = (e.findtext("yt:videoId", namespaces=NS) or "").strip()
+        if e.findtext("yt:channelId", namespaces=NS) == CHANNEL_ID:
+            links[vid] = [l.get("href", "") for l in e.findall("a:link", NS) if l.get("rel") == "alternate"]
+    cache = {}
+
+    def playlist(name):
+        if name not in cache:
+            try:
+                cache[name] = playlist_ids(get_feed(
+                    "https://www.youtube.com/feeds/videos.xml?playlist_id=" + name), name)
+            except Exception as e:
+                print(f"playlist fallback unavailable for {name} ({e})", file=sys.stderr)
+                cache[name] = None
+        return cache[name]
+
+    def checked(vid):
+        response = fetch(vid)
+        if classify(vid, *response) != UNKNOWN or response[0] != 200:
+            return response
+        if links.get(vid) != [f"https://www.youtube.com/shorts/{vid}"]:
+            return response
+        shorts = playlist(SHORTS_PLAYLIST)
+        longs = playlist(LONG_PLAYLIST)
+        if shorts is not None and longs is not None and vid in shorts and vid not in longs:
+            print(f"public playlists confirm Short {vid}", file=sys.stderr)
+            body = f'<link rel="canonical" href="https://www.youtube.com/shorts/{vid}">'.encode()
+            return 200, "", body
+        return response
+
+    return checked
+
+
 def parse_published(value):
     """Return an aware datetime, or None if the value is not a valid ISO 8601 timestamp with a zone."""
     if isinstance(value, datetime):
@@ -143,6 +251,7 @@ def parse_published(value):
 
 def parse_feed(feed_xml):
     root = ET.fromstring(feed_xml)
+    validate_channel(root)
     entries = []
     for e in root.findall("a:entry", NS):
         vid_el = e.find("yt:videoId", NS)
@@ -174,6 +283,9 @@ def newest_long_video(entries, fetch=fetch_shorts, now=None, log=sys.stderr):
         if pub is None:
             print(f"abort: invalid published date {x['published']!r} for {vid}", file=log)
             return None
+        if pub > now:
+            print(f"skip {vid}: published in the future ({x['published']}), probably a premiere", file=log)
+            continue
         try:
             status, location, body = fetch(vid)
         except Exception as e:
@@ -184,9 +296,6 @@ def newest_long_video(entries, fetch=fetch_shorts, now=None, log=sys.stderr):
             print(f"abort: Shorts check unclear for {vid} (status {status}); a newer entry is unresolved", file=log)
             return None
         if kind == SHORT:
-            continue
-        if pub > now + FUTURE_SLACK:
-            print(f"skip {vid}: published in the future ({x['published']}), probably a premiere", file=log)
             continue
         return x
     return None
@@ -241,11 +350,11 @@ def expected_content(feed_xml, data_path=DATA, fetch=fetch_shorts, now=None, out
     new_pub = parse_published(v["published"])
     if old_text and cur_pub is None:
         print("Current data file has no valid published date; leaving it unchanged.", file=sys.stderr)
-        return False, v["id"], old_text
+        return False, None, old_text
     if cur_pub is not None and new_pub <= cur_pub:
         print(f"Newest long video {v['id']} is not newer than the current one ({cur.get('id')}); no change.",
               file=sys.stderr)
-        return False, v["id"], old_text
+        return False, None, old_text
     return True, v["id"], new
 
 
@@ -278,10 +387,13 @@ def main(argv=None):
     if feed_file:
         with open(feed_file, "rb") as f:
             feed = f.read()
+        fetch = fetch_shorts
     else:
-        with urllib.request.urlopen(urllib.request.Request(FEED, headers=UA), timeout=30) as r:
-            feed = r.read()
-    update(feed, data_path=a.data, dry_run=a.dry_run, expect_output=a.expect_output)
+        feed = fetch_feed(FEED)
+        fetch = with_playlist_fallback(feed)
+    _, vid = update(feed, data_path=a.data, fetch=fetch, dry_run=a.dry_run, expect_output=a.expect_output)
+    if not vid:
+        raise RuntimeError("could not determine the latest long video; data left unchanged")
     return 0
 
 
