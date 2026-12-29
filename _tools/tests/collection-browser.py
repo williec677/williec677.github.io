@@ -117,9 +117,8 @@ def cross_page(context):
     assert find.evaluate('key => localStorage.getItem(key)', BACKUP_KEY) is None
     find.evaluate('() => { URL.createObjectURL = window.createBackupUrl; }')
     before = support.perform_download(find, '#vault button:text-is("Download a backup")')
-    expect(reminder).to_be_hidden()
-    assert find.evaluate('key => localStorage.getItem(key)', BACKUP_KEY)
-    vault.evaluate('key => localStorage.removeItem(key)', BACKUP_KEY)
+    expect(find.locator('#vault .vault-status')).to_have_text('Your backup is ready to download.')
+    assert find.evaluate('key => localStorage.getItem(key)', BACKUP_KEY) is None
     expect(reminder).to_be_visible()
     support.perform_download(vault, '#export-json')
     expect(vault.locator('#vault-status')).to_contain_text('ready to download')
@@ -326,7 +325,8 @@ def restoration_paths(browser, root):
         page.evaluate(quota)
     with find.expect_download():
         find.get_by_role('button', name='Download a backup').click()
-    expect(fstatus).to_contain_text('reminder could not be updated')
+    expect(fstatus).to_have_text('Your backup is ready to download.')
+    assert find.evaluate('key => localStorage.getItem(key)', BACKUP_KEY) is None
     expect(find.locator('#vault .vault-note')).to_be_visible()
 
     vault.locator('#vault-manual').click()
