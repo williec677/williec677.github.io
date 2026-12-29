@@ -41,7 +41,7 @@ export function readWishlistBackup(raw) {
   }
 }
 
-export function openWishlist(storage) {
+export function openWishlist(storage, { journaled = false } = {}) {
   function load() {
     try {
       const raw = (storage ?? localStorage).getItem(WISHLIST_KEY);
@@ -57,7 +57,7 @@ export function openWishlist(storage) {
       try {
         const destination = storage ?? localStorage;
         const text = JSON.stringify(watches);
-        if (!storage && recipient(destination) && destination.getItem('mrtictoctalk:vault-sealed:v1') &&
+        if (!journaled && recipient(destination) && destination.getItem('mrtictoctalk:vault-sealed:v1') &&
             !(await import('./collection-store.js')).usesMemory(destination)) {
           await independentWrite(destination, WISHLIST_KEY, destination.getItem(WISHLIST_KEY), text, request);
         } else destination.setItem(WISHLIST_KEY, text);

@@ -1357,8 +1357,7 @@ for (const action of ['changePassphrase','disableEncryption']) {
 test('R5 C2 interrupted disable cannot replace an encrypted edit', async t => {
   const {c,vault,idb} = await setupPhotos(t);
   await vault.enableEncryption(PASS);
-  idb.state.failWrites = 1;
-  await assert.rejects(vault.disableEncryption(PASS));
+  await interruptPhotoPublication(c,vault,idb);
   assert.ok(c.storage.m.has(COLLECTION));
   await c.db.update({...c.watch, model:'Edited'}, c.db.load().revision);
   await vault.flush();
@@ -1873,8 +1872,8 @@ test('R7-4 startup reads the persisted import photo despite an unchanged envelop
     return request;
   };
   const journal = {format:'mrtictoctalk-vault-import-journal-v2',keys:{},photos:{},
-    base:{keys:{},photos:{late:null}},writes:{keys:{},photos:{late:
-      require('node:crypto').createHash('sha256').update(photoURL('late')).digest('base64')}}};
+    operation:crypto.randomUUID(),entries:[]};
+  (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'photo','late',null,photoURL('late'));
   c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
   await a.flush();
   await save();
@@ -1891,7 +1890,7 @@ test('R7-4 startup reads the persisted import photo despite an unchanged envelop
 test('R7-5 rejected encrypted receipt stays armed across rollback quota failure', async t => {
   const c = await fixture(t);
   const {a} = await encryptedTabs(t,c);
-  const key = 'mrtictoctalk:app-receipt-cleanup:v1';
+  const key = c.backup.IMPORT_JOURNAL_KEY;
   c.onRead = async () => {
     if (!c.db.load().backed_up_on) return;
     c.onRead = null;
@@ -2337,9 +2336,13 @@ for (const quota of [false,true]) round8('R9-4 pre-verification archive and iden
   assert.equal(reminder.hidden,false);
   assert.equal(c.storage.getItem(pendingKey),null);
   c.db.markBackedUp = mark;
+  const verified = new Set();
   for (const sequence of [1,2]) {
     assert.match(await c.run('bundle'),/^Backup generated/);
-    assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).sequence,sequence);
+    verified.add(c.db.load().revision);
+    assert.equal(verified.size,sequence);
+    assert.equal(c.db.load().backed_up_on,c.shared.today());
+    assert.equal(c.backup.importJournalState(),'none');
   }
 });
 
@@ -2531,9 +2534,9 @@ round8('R10-4 unreadable original allows photo recovery after a transient rollba
   const journal = await c.backup.captureVaultSnapshot(c.latestPhotos);
   journal.keys[COLLECTION] = 'broken';
   (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'import',COLLECTION,journal.keys[COLLECTION],c.storage.getItem(COLLECTION));
-  journal.base.photos[c.id] = originalPhoto;
+  journal.photos = {...c.photos};
   c.photos[c.id] = incomingPhoto;
-  journal.writes.photos[c.id] = Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(incomingPhoto))).toString('base64');
+  (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'photo',c.id,originalPhoto,incomingPhoto);
   c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
   c.storage.failOn = key => key === COLLECTION;
   await assert.rejects(c.backup.recoverInterruptedImport(c.latestPhotos));
@@ -2602,9 +2605,13 @@ for (const blocked of [false,true]) round8('R10-5 identical save after failed un
   assert.equal(reminder.hidden,false);
   assert.equal(c.storage.getItem(pendingKey),null);
   c.db.markBackedUp = mark;
+  const verified = new Set();
   for (const sequence of [1,2]) {
     assert.match(await c.run('bundle'),/^Backup generated/);
-    assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).sequence,sequence);
+    verified.add(c.db.load().revision);
+    assert.equal(verified.size,sequence);
+    assert.equal(c.db.load().backed_up_on,c.shared.today());
+    assert.equal(c.backup.importJournalState(),'none');
   }
 });
 
@@ -3072,7 +3079,7 @@ for (const variant of ['deleted','edited','addition','legacy','fallback','confli
       const crypto = await load('app/crypto.mjs');
       const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
       const data = JSON.parse(box.text);
-      delete data.sealedIds.held;
+      delete data.observations;
       c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(data),box.iterations));
     }
     if (variant === 'addition') original.held.push(held('late',2));
@@ -3386,7 +3393,7 @@ for (const variant of ['delete','notes','unchanged']) {
     c.storage.m = interrupted;
     const output = JSON.parse(c.storage.m.get(COLLECTION));
     assert.deepEqual(output.watches.map(row=>row.model),['Digital','Second','Late']);
-    assert.ok(JSON.parse(c.storage.m.get(recoveryKey30))?.written);
+    assert.ok(JSON.parse(c.storage.m.get(recoveryKey30)).some(entry=>entry.store===COLLECTION && entry.kind==='disable'));
     if (variant === 'delete') output.watches.shift();
     if (variant === 'notes') output.watches[0].notes = 'Later';
     write(output);
@@ -3440,7 +3447,7 @@ for (const variant of ['duplicate','third','fallback','deleted','legacy']) {
       const crypto = await load('app/crypto.mjs');
       const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
       const payload = JSON.parse(box.text);
-      delete payload.sealedIds.heldSources;
+      delete payload.observations;
       c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(payload),box.iterations));
       write();
       await vault.unlock(PASS);
@@ -3552,22 +3559,16 @@ for (const variant of ['write gap','recorded','legacy']) {
     await vault.enableEncryption(PASS);
     const raw = c.storage.m;
     if (variant === 'write gap') {
-      const set = raw.set.bind(raw);
-      const mock = t.mock.method(raw,'set',(key,value) => {
-        const result = set(key,value);
-        if (key === COLLECTION) throw Error('Crash after plaintext write');
-        return result;
-      });
+      let disk;
+      const resume = stopPublication(t,c.storage,COLLECTION,'written',()=>{disk = new Map(raw);});
       await assert.rejects(vault.disableEncryption(PASS),/Crash/);
-      mock.mock.restore();
-    } else {
-      idb.state.failWrites = 1;
-      await assert.rejects(vault.disableEncryption(PASS));
-    }
-    const marker = JSON.parse(raw.get(recoveryKey30));
-    if (variant === 'write gap') assert.equal(marker.written,0);
-    else assert.ok(marker.written);
-    if (variant === 'legacy') raw.set(recoveryKey30,JSON.stringify({nonce:marker.nonce,copies:marker.copies}));
+      resume();
+      raw.clear();
+      for (const [key,value] of disk) raw.set(key,value);
+    } else await interruptPhotoPublication(c,vault,idb);
+    assert.equal(lastEntry30(raw.get(recoveryKey30)).kind,'disable');
+    assert.equal(JSON.parse(raw.get(COLLECTION)).watches.length,2);
+    if (variant === 'legacy') raw.delete(recoveryKey30);
     const plain = JSON.parse(raw.get(COLLECTION));
     plain.watches.shift();
     raw.set(COLLECTION,JSON.stringify(plain));
@@ -3837,6 +3838,17 @@ async function clearShared(storage,key) {
   await journal.independentWrite(storage,key,storage.getItem(key),null);
 }
 
+function interruptRetirement(t,storage,key) {
+  const remove = storage.removeItem.bind(storage);
+  const hook = t.mock.method(storage,'removeItem',name=>{
+    if (name===key) {
+      hook.mock.restore();
+      throw Error('Interrupted cleanup');
+    }
+    return remove(name);
+  });
+}
+
 function crashWrite15(t,storage,stop) {
   const set = storage.m.set.bind(storage.m);
   return t.mock.method(storage.m,'set',(key,value) => {
@@ -3892,12 +3904,12 @@ for (const variant of ['model','cost']) {
       c.onRead = null;
       const edit = model ? {services:[inspect12,inspect12]} : {model:'Concurrent'};
       await db.update(c.shared.vaultEdit(edit,state.watches[0]),state.revision);
-      c.storage.failOn = (name,text) => name === key && JSON.parse(text).published === 1;
+      interruptRetirement(t,c.storage,key);
       throw Error('Verification interrupted');
     };
     await importRecords(c,source,'replace',/recovery copy/i);
     c.storage.failOn = null;
-    assert.equal(JSON.parse(c.storage.getItem(key)).published,0);
+    assert.equal(restoredCollection(JSON.parse(c.storage.getItem(key))).after,c.storage.getItem(COLLECTION));
     const state = db.load();
     assert.deepEqual(state.watches[0].vault.services,[inspect12]);
     const later = c.shared.vaultEdit(model ? {model:'Later'} : {services:[changed12]},state.watches[0]);
@@ -4084,12 +4096,17 @@ for (const [finding,variant] of [[1,'revision'],[1,'same'],[4,'collection'],[4,'
     write(wish ? protectedRows : {...plain,watches:protectedRows,revision:'protected'},key);
     await vault.enableEncryption(PASS);
     if (finding !== 4) { write(retained,key); await reload(); }
-    const mock = crashWrite15(t,c.storage,(name,text) => finding === 1 ? name === key :
-      name === recoveryKey30 && JSON.parse(text).intent?.name === key);
+    let disk;
+    const mock = crashWrite15(t,c.storage,(name,text) => {
+      const entry = lastEntry30(c.storage.m.get(recoveryKey30));
+      if (disk || entry?.store!==key || (finding===1 ? name!==key : name!==recoveryKey30)) return false;
+      disk = new Map(c.storage.m);
+      return true;
+    });
     await assert.rejects(vault.disableEncryption(PASS),/Crash/);
     mock.mock.restore();
-    const marker = JSON.parse(c.storage.m.get(recoveryKey30));
-    assert.equal(marker.intent.name,key);
+    c.storage.m = disk;
+    assert.equal(lastEntry30(disk.get(recoveryKey30)).store,key);
     const copy = finding === 1 ? JSON.parse(c.storage.m.get(key)) : retained;
     if (finding === 1) rows(copy).pop();
     else if (finding === 4) rows(copy).splice(0,1,{...first,id:'added',model:'Added'});
@@ -4126,15 +4143,14 @@ for (const variant of ['missing','fields','fields only','services','append','rev
       if (state.watches[0].model !== 'Imported') return;
       c.onRead = null;
       await db.update({...state.watches[0],...(fields ? {brand:'Concurrent'} : {model:'Concurrent'})},state.revision);
-      c.storage.failOn = (name,text) => missing ?
-        name === COLLECTION && Boolean(restoredCollection(JSON.parse(c.storage.getItem(key)))) :
-        name === key && JSON.parse(text).published === 1;
+      if (missing) c.storage.failOn = name => name === COLLECTION && Boolean(restoredCollection(JSON.parse(c.storage.getItem(key))));
+      else interruptRetirement(t,c.storage,key);
       throw Error('Verification interrupted');
     };
     await importRecords(c,source,'replace',/recovery copy/i);
     c.storage.failOn = null;
     const plan = restoredCollection(JSON.parse(c.storage.getItem(key)));
-    assert.equal(c.storage.getItem(COLLECTION),landed ? plan.after : plan.before);
+    assert.equal(c.storage.getItem(COLLECTION),missing ? plan.before : plan.after);
     const state = db.load(), row = state.watches[0];
     assert.deepEqual(row.vault.services,[missing ? changed12 : inspect12]);
     const extras = [changed12,polish12];
@@ -4274,12 +4290,13 @@ for (const variant of ['delete','notes','wishlist']) {
     await vault.enableEncryption(PASS);
     write(wish ? [wanted] : plain,key);
     await reload();
-    const crash = crashWrite15(t,c.storage,name=>name === key);
+    let disk;
+    const resume = stopPublication(t,c.storage,key,'written',()=>{disk = new Map(c.storage.m);});
     await assert.rejects(vault.disableEncryption(PASS),/Crash/);
-    crash.mock.restore();
-    const marker = JSON.parse(c.storage.m.get(recoveryKey30));
-    assert.equal(marker.intent.name,key);
-    assert.equal(marker.written & (wish ? 2 : 1),0);
+    resume();
+    c.storage.m = disk;
+    assert.equal(lastEntry30(disk.get(recoveryKey30)).store,key);
+    assert.equal((wish ? JSON.parse(disk.get(key)) : JSON.parse(disk.get(key)).watches).length,2);
     if (wish) write([wanted],key);
     else {
       const db = c.shared.openCollection({getItem:name=>c.storage.m.get(name) ?? null,
@@ -4506,16 +4523,19 @@ for (const variant of ['delete','notes','wishlist','before','partial']) {
     await reload();
     const before = ['before','partial'].includes(variant);
     const raw = c.storage.m, set = raw.set.bind(raw);
-    const crash = t.mock.method(raw,'set',(name,value) => {
-      const intent = name === recoveryKey30 && JSON.parse(value).intent;
-      if (intent?.name === key && intent.published === 1) throw Error('Receipt interrupted');
-      const result = set(name,value);
-      if (before && intent?.name === key) throw Error('Intent interrupted');
-      return result;
+    let disk;
+    const crash = crashWrite15(t,c.storage,(name,value)=>{
+      if (disk) return false;
+      const entry = lastEntry30(raw.get(recoveryKey30));
+      if (entry?.store!==key || (before ? entry.kind!=='remove' : name!==key)) return false;
+      disk = new Map(raw);
+      return true;
     });
-    await assert.rejects(vault.disableEncryption(PASS),/interrupted/);
+    await assert.rejects(vault.disableEncryption(PASS),/Crash/);
     crash.mock.restore();
-    assert.equal(JSON.parse(raw.get(recoveryKey30)).intent.published,0);
+    assert.equal(lastEntry30(disk.get(recoveryKey30)).kind,before?'remove':'disable');
+    raw.clear();
+    for (const [name,value] of disk) set(name,value);
     if (wish) {
       assert.equal(JSON.parse(raw.get(key)).length,2);
       write([wanted],key);
@@ -4758,7 +4778,7 @@ round8('R18-1 empty destination after a hard stop restores the encrypted input',
   const raw = c.storage.m;
   let stopped;
   const mock = crashWrite15(t,c.storage,(name,value)=>{
-    if (name !== recoveryKey30 || !JSON.parse(value).intent?.vacant) return false;
+    if (name !== recoveryKey30 || lastEntry30(value)?.store!==COLLECTION || lastEntry30(value).kind!=='disable') return false;
     stopped = new Map(raw);
     return true;
   });
@@ -4792,7 +4812,7 @@ for (const variant of ['empty','wishlist','addition','published','quota','marker
         throw Object.assign(Error('Publication full'),{name:'QuotaExceededError'});
       }
       const result = set(name,value);
-      if (name === recoveryKey30 && JSON.parse(value).intent?.published && variant === 'published') {
+      if (name === key && lastEntry30(raw.get(recoveryKey30))?.kind==='disable' && variant === 'published') {
         stopped = new Map(raw);
         throw Error('Receipt saved');
       }
@@ -4802,9 +4822,10 @@ for (const variant of ['empty','wishlist','addition','published','quota','marker
     mock.mock.restore();
     if (['quota','marker'].includes(variant)) assert.equal(raw.get(key),JSON.stringify(plain));
     else {
-      const intent = JSON.parse(stopped.get(recoveryKey30)).intent;
-      assert.equal(intent.vacant,1);
-      assert.equal(intent.published,Number(variant === 'published'));
+      const intent = lastEntry30(stopped.get(recoveryKey30));
+      assert.equal(intent.kind,'disable');
+      assert.equal(intent.store,key);
+      assert.equal(stopped.has(key),variant==='published');
       c.storage.m = stopped;
       if (wish) {
         write([{...wanted,id:'other'}],key);
@@ -6732,8 +6753,9 @@ for (const kind of ['json','bundle','encrypted','recovery','import','held']) {
     // This sibling runs without the protected wrapper and uses the in-memory photo journal.
     delete globalThis.indexedDB;
     c.storage.m = disk;
-    const marker = JSON.parse(disk.get(recoveryKey30));
-    assert.equal(marker.intent.verified,0);
+    assert.equal(lastEntry30(disk.get(recoveryKey30)).kind,'disable');
+    assert.equal(lastEntry30(disk.get(recoveryKey30)).store,COLLECTION);
+    assert.deepEqual(JSON.parse(disk.get(COLLECTION)).held,[owner]);
     assert.deepEqual(c.db.load().watches,[c.watch]);
     if (kind === 'held') {
       assert.deepEqual(c.db.load().held,[owner]);
@@ -6756,6 +6778,25 @@ for (const kind of ['json','bundle','encrypted','recovery','import','held']) {
   });
 }
 
+async function failReadback(t, c, vault, key) {
+  const disk = c.storage.m;
+  const get = disk.get.bind(disk);
+  let operation;
+  const hook = t.mock.method(disk,'get',name=>{
+    const value = get(name);
+    const entry = lastEntry30(get(recoveryKey30));
+    if (!operation && name===key && value && entry?.store===key && entry.kind==='disable') {
+      operation = entry.operation;
+      throw Error('QuotaExceededError');
+    }
+    return value;
+  });
+  try { await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/); }
+  finally { hook.mock.restore(); }
+  assert.ok(operation);
+  return operation;
+}
+
 // A failed acknowledgement must release the new, unchanged plaintext.
 // If the tagged copy remains visible to a sibling, preserve its later edit.
 for (const wish of [false,true]) for (const action of ['cleanup','remove','edit','retry']) {
@@ -6768,13 +6809,7 @@ for (const wish of [false,true]) for (const action of ['cleanup','remove','edit'
     reopen();
     await vault.unlock(PASS);
     assert.equal(c.storage.m.has(key),false);
-    c.storage.failOn = (name,value) => {
-      if (name !== recoveryKey30) return false;
-      const intent = JSON.parse(value).intent;
-      return intent?.name === key && intent.verified === 1;
-    };
-    await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/);
-    c.storage.failOn = null;
+    await failReadback(t,c,vault,key);
     if (action === 'cleanup') {
       await vault.lock();
       assert.ok(c.storage.m.has(vault.SEALED_KEY));
@@ -6817,17 +6852,8 @@ for (const kind of ['json','bundle','encrypted']) {
     await vault.lock();
     reopen();
     await vault.unlock(PASS);
-    let nonce;
-    c.storage.failOn = (key,value) => {
-      if (key !== recoveryKey30) return false;
-      const marker = JSON.parse(value);
-      if (marker.intent?.name !== COLLECTION || !marker.intent.verified) return false;
-      nonce = marker.nonce;
-      return true;
-    };
-    await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/);
-    c.storage.failOn = null;
-    assert.ok(nonce);
+    const operation = await failReadback(t,c,vault,COLLECTION);
+    assert.ok(operation);
     reopen();
     await vault.unlock(PASS);
     await vault.disableEncryption(PASS);
@@ -6837,7 +6863,7 @@ for (const kind of ['json','bundle','encrypted']) {
     const raw = kind === 'encrypted' ? await (await load('app/crypto.mjs')).decryptBackup(text,PASS) : text;
     const out = JSON.parse(raw);
     assert.deepEqual((out.collection ?? out).watches,[c.watch]);
-    assert.ok(!raw.includes(nonce));
+    assert.ok(!raw.includes(operation));
     assert.deepEqual((out.collection ?? out).held,[]);
   });
 }
@@ -7155,22 +7181,32 @@ for (const change of ['watch','notes']) for (const restart of [false,true]) {
 for (const phase of ['matching','stale','finished']) {
   round8('R24-13 Wishlist uses only its target during '+phase+' handoff',async t => {
     const c = await fixture(t);
-    const db = (await load('app/wishlist.mjs')).openWishlist();
-    const {wishlistReceipt} = await load('app/vault-security-gate.js');
-    const current = crypto.randomUUID(), other = crypto.randomUUID();
+    const journal = await load('app/recovery-journal.mjs');
+    const {recipient,secret} = await journal.createInbox();
     const target = new MemoryStorage();
-    const prior = wishlistReceipt(other)+JSON.stringify([wanted]);
+    const db = (await load('app/wishlist.mjs')).openWishlist(target);
+    const prior = JSON.stringify([wanted]);
+    const current = JSON.stringify([{...wanted,id:'target'}]);
     c.storage.setItem(WISH,prior);
-    target.setItem(WISH,wishlistReceipt(current)+JSON.stringify([{...wanted,id:'target'}]));
-    if (phase !== 'finished') target.setItem(recoveryKey30,JSON.stringify({
-      nonce:phase === 'matching' ? current : other,intent:{name:WISH,vacant:1,verified:0}
-    }));
-    await db.merge([{...wanted,id:'extra'}],target);
+    if (phase !== 'finished') {
+      target.setItem('mrtictoctalk:vault-sealed:v1',JSON.stringify({recipient}));
+      await journal.publish(target,recipient,crypto.randomUUID(),'disable',WISH,null,
+        phase==='matching' ? current : prior);
+    }
+    target.setItem(WISH,current);
+    await db.merge([{...wanted,id:'extra'}]);
     const stored = target.getItem(WISH);
     assert.equal(stored[0],'[');
     assert.deepEqual(JSON.parse(stored).map(row=>row.id),['target','extra']);
     assert.equal(c.storage.getItem(WISH),prior);
-    assert.equal(Boolean(JSON.parse(target.getItem(recoveryKey30))?.intent.verified),phase==='matching');
+    const log = journal.inspectLog(target.getItem(recoveryKey30));
+    const [publication,edit] = await journal.decodeEntries(secret,log);
+    assert.equal(Boolean(publication && publication.after===edit.before),phase==='matching');
+    if (phase==='finished') assert.deepEqual(log,[]);
+    else {
+      assert.equal(edit.before,current);
+      assert.equal(edit.after,stored);
+    }
   });
 }
 
@@ -7616,16 +7652,17 @@ for (const stage of ['verified','strip']) {
     await reload();
     const before = c.storage.m.get(WISH);
     assert.deepEqual(JSON.parse(before),[wanted]);
-    let failed = false;
-    c.storage.failOn = (key,value)=>{
-      if (failed) return false;
-      const intent = key === recoveryKey30 && JSON.parse(value).intent;
-      failed = stage === 'verified' ? intent?.name === WISH && intent.verified === 1 :
-        key === WISH && c.storage.m.get(WISH)?.startsWith('\n') && value.startsWith('[');
-      return failed;
-    };
-    await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/);
-    c.storage.failOn = null;
+    if (stage==='verified') await failReadback(t,c,vault,WISH);
+    else {
+      let failed = false;
+      c.storage.failOn = key => {
+        if (!failed && key===WISH) return failed = true;
+        return false;
+      };
+      await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/);
+      c.storage.failOn = null;
+      assert.ok(failed);
+    }
     await vault.lock();
     assert.ok(c.storage.m.has(vault.SEALED_KEY));
     const after = c.storage.m.get(WISH);

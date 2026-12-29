@@ -53,6 +53,12 @@ export function equal(a, b) {
 // Reserve exact occurrences first, then match stable ids. Older service
 // rows have no id. Track each occurrence through successive single edits,
 // before a later insertion can make its identity ambiguous.
+function sameSource(a, b) {
+  if (!record(a?.record) || !record(b?.record) || !a.key || a.key !== b.key) return false;
+  if (a.index !== undefined || b.index !== undefined) return a.index === b.index;
+  return a.record.id != null && a.record.id === b.record.id;
+}
+
 function occurrences(source, destination) {
   const available = new Set(destination.keys());
   const pairs = new Map();
@@ -69,7 +75,7 @@ function occurrences(source, destination) {
   }
   match(equal);
   match((a,b) => a?.id != null && a.id === b?.id);
-  match((a,b) => a?.record?.id != null && a.record.id === b?.record?.id && a.key === b.key);
+  match(sameSource);
   match((a,b) => a?.date && a.date === b?.date && 'total_cents' in a && 'total_cents' in b);
   const service = row => record(row) && !row.id && 'date' in row && 'cost' in row;
   if (source.every(service) && destination.every(service)) {
@@ -118,7 +124,8 @@ export function mergeEdit(target, before, after) {
     for (const slot of next.available) {
       const row = after[slot];
       if (row?.id != null && target.some(item => item?.id === row.id)) continue;
-      if (row?.record?.id != null && target.some(item => item?.record?.id === row.record.id && item.key === row.key)) continue;
+      if (target.some(item => sameSource(row,item))) continue;
+      if (Array.isArray(row) && target.some(item => equal(item,row))) continue;
       result.set(target.length + slot, row);
     }
     // An insertion before a known occurrence retains that position even
@@ -192,7 +199,7 @@ export function inspectLog(text) {
     if (Array.isArray(entries) && entries.every((entry, i) =>
       entry?.sequence === i + 1 && typeof entry.operation === 'string' && entry.operation &&
       typeof entry.store === 'string' && entry.store &&
-      ['edit', 'remove', 'disable', 'restore', 'cleanup', 'quarantine'].includes(entry.kind) &&
+      ['edit', 'remove', 'disable', 'restore', 'cleanup', 'quarantine', 'observe'].includes(entry.kind) &&
       typeof entry.wrapped === 'string' && typeof entry.body?.iv === 'string' &&
       typeof entry.body?.data === 'string')) return entries;
   } catch { /* Retain the original bytes for repair. */ }
@@ -212,8 +219,18 @@ export async function publish(storage, key, operation, kind, store, before, afte
     throw Error('The Vault changed in another tab. Try again.');
   }
   const updated = JSON.stringify([...log, entry]);
-  storage.setItem(JOURNAL, updated);
-  if (storage.getItem(JOURNAL) !== updated || storage.getItem(store) !== before) {
+  let expected = updated;
+  try { storage.setItem(JOURNAL, updated); }
+  catch (error) {
+    // At capacity a shorter edit can still fit. Keep its encrypted
+    // write-ahead record beside the current IndexedDB checkpoint.
+    if (original !== null || kind !== 'edit' || !globalThis.indexedDB ||
+        !/quota/i.test(error.name + error.message) || storage.getItem(JOURNAL) !== null) throw error;
+    const { appendDeferredEdit } = await import('./collection-store.js');
+    if (!await appendDeferredEdit(entry)) throw error;
+    expected = null;
+  }
+  if (storage.getItem(JOURNAL) !== expected || storage.getItem(store) !== before) {
     throw Error('The Vault changed in another tab. Try again.');
   }
   if (after === null) storage.removeItem(store);

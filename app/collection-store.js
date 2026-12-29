@@ -1,4 +1,4 @@
-import { JOURNAL, inspectLog, appendEntry, equal, createInbox, decodeEntries, publish, mergeEdit } from './recovery-journal.mjs';
+import { JOURNAL, inspectLog, appendEntry, equal, createInbox, encodeEntry, decodeEntries, publish, mergeEdit } from './recovery-journal.mjs';
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
 // IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are
@@ -39,12 +39,47 @@ let inbox;
 let observations = [];
 const changes = new Map();
 const external = [];
+// Storage events from a pre-upgrade page can arrive after the explicit
+// lock has discarded its decryption key. Queue each observed transition
+// under the envelope lock ahead of the next unlock. Never overwrite a
+// writer's own journal or apply an event to a different envelope.
+const delayed = new WeakMap();
+function recordDelayed(storage, edit) {
+  const batch = delayed.get(storage);
+  if (batch) { batch.push(edit); return; }
+  const pending = [edit];
+  delayed.set(storage, pending);
+  const envelope = raw.get(SEALED_KEY);
+  sealedLock(async () => {
+    delayed.delete(storage);
+    if (storage !== storageRef || !envelope || raw.get(SEALED_KEY) !== envelope || raw.get(JOURNAL)) return;
+    const recipient = JSON.parse(envelope).recipient;
+    if (!recipient) return;
+    const last = new Map();
+    const entries = [];
+    const operation = crypto.randomUUID();
+    for (const {store,before,after} of pending) {
+      if (last.has(store) && last.get(store) !== before) return;
+      last.set(store,after);
+      appendEntry(entries, operation, 'observe', store, before, after);
+    }
+    const log = await Promise.all(entries.map(entry => encodeEntry(recipient,entry)));
+    if (storage !== storageRef || raw.get(SEALED_KEY) !== envelope || raw.get(JOURNAL)) return;
+    for (const [store,value] of last) if (raw.get(store) !== value) return;
+    raw.set(JOURNAL,JSON.stringify(log));
+  }).catch(() => {
+    delayed.delete(storage);
+    showSaveError('A separate copy could not be saved for recovery.');
+  });
+}
+
 function observe(event) {
   if (event.storageArea !== storageRef || !sharedStores.includes(event.key)) return;
   changes.set(event.key, event.newValue);
-  if ((mode === 'unlocked' || mode === 'locking') && event.oldValue !== undefined && !raw.get(JOURNAL)) {
-    external.push({ store: event.key, before: event.oldValue, after: event.newValue, kind: 'edit' });
-  }
+  if (event.oldValue === undefined || raw.get(JOURNAL)) return;
+  const edit = { store: event.key, before: event.oldValue, after: event.newValue, kind: 'edit' };
+  if (mode === 'locked') recordDelayed(storageRef, edit);
+  else if (mode === 'unlocked' || mode === 'locking') external.push(edit);
 }
 const collection = 'mrtictoctalk:collection:v1';
 const wishlist = 'mrtictoctalk:app-wishlist:v1';
@@ -135,7 +170,19 @@ function installStorage(storage) {
       }
       if (!isLocal(this) || !isPrivateKey(String(key))) return native.setItem.call(this, key, value);
       if (mode === 'locked' || mode === 'locking' || (mode === 'plain' && raw.get(SEALED_KEY))) throw lockedError();
-      if (mode === 'unlocked') { memory.set(String(key), String(value)); unsaved = true; scheduleCommit(); return; }
+      if (mode === 'unlocked') {
+        const store = String(key), before = memory.get(store) ?? null;
+        if (sharedStores.includes(store) && before !== String(value) &&
+            !observations.some(entry => entry.store === store)) {
+          // Keep the predecessor of a protected edit in the same encrypted
+          // commit. A late copy of that predecessor cannot undo the edit.
+          appendEntry(observations, crypto.randomUUID(), 'protected', store, before, String(value));
+        }
+        memory.set(store, String(value));
+        unsaved = true;
+        scheduleCommit();
+        return;
+      }
       return native.setItem.call(this, key, value);
     } },
     removeItem: { configurable: true, writable: true, value: function (key) {
@@ -587,9 +634,27 @@ function requireCurrentEnvelope() {
   if (raw.get(SEALED_KEY) !== loadedEnvelope) throw Error(changedElsewhere);
 }
 
+// The recovery bytes for the protection boundary are themselves sealed
+// envelopes. Keep them under the existing staging key so a pre-upgrade
+// tab still refuses writes during setup. No private key is stored here.
+function stageEnvelope(kind, operation, after) {
+  requireCurrentEnvelope();
+  const entries = [];
+  appendEntry(entries, operation, kind, SEALED_KEY, loadedEnvelope, after);
+  const text = JSON.stringify(entries);
+  raw.set(STAGING_KEY, text);
+  if (raw.get(STAGING_KEY) !== text) throw Error(changedElsewhere);
+  return text;
+}
+
 function saveEnvelope(envelope) {
   requireCurrentEnvelope();
-  raw.set(SEALED_KEY, envelope);
+  try { raw.set(SEALED_KEY, envelope); }
+  catch (error) {
+    // A synchronous exception can follow a successful storage mutation.
+    if (raw.get(SEALED_KEY) !== envelope) throw error;
+  }
+  if (raw.get(SEALED_KEY) !== envelope) throw Error(changedElsewhere);
   loadedEnvelope = envelope;
 }
 
@@ -635,11 +700,10 @@ async function commitMemory() {
   const check = JSON.parse(await openAtRest(key, envelope));
   if (JSON.stringify(check) !== payload) throw Error('The encrypted save could not be verified.');
   if (pendingRotation) envelope = withPendingRotation(envelope, pendingRotation);
-  raw.set(STAGING_KEY, envelope);
-  const staged = raw.get(STAGING_KEY);
-  if (staged !== envelope) throw Error(changedElsewhere);
-  JSON.parse(await openAtRest(key, staged));
-  saveEnvelope(staged);
+  const staged = stageEnvelope('save', crypto.randomUUID(), envelope);
+  JSON.parse(await openAtRest(key, JSON.parse(staged)[0].after));
+  if (raw.get(STAGING_KEY) !== staged) throw Error(changedElsewhere);
+  saveEnvelope(envelope);
   raw.remove(STAGING_KEY);
   revision += 1;
   if (!failedPhotos.length) lastWriteError = null;
@@ -760,9 +824,13 @@ async function enableUnderLock(passphrase, attempt = 0) {
       activeKey = previousKey; throw Error('Photo encryption could not be verified. Nothing was changed.');
     }
   }
+  const operation = crypto.randomUUID();
+  const expected = await Promise.all(photos.map(row => rotationPhotoDigest(operation, row.id)));
+  const committed = sealedPhotos.length ? withPendingRotation(envelope, operation, expected) : envelope;
+  let staged;
   try {
-    raw.set(STAGING_KEY, envelope);
-    JSON.parse(await openAtRest(key, raw.get(STAGING_KEY)));
+    staged = stageEnvelope('enable', operation, committed);
+    JSON.parse(await openAtRest(key, JSON.parse(staged)[0].after));
   } catch (error) {
     activeKey = previousKey;
     try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
@@ -770,12 +838,11 @@ async function enableUnderLock(passphrase, attempt = 0) {
   }
   // Write encrypted shadows before publishing the envelope. The original
   // photos remain readable through any interruption before that commit.
-  const operation = crypto.randomUUID();
   const shadows = sealedPhotos.map(row => ({ ...row, id: shadowPhotoId(operation, row.id) }));
   try {
     await applyPhotoChanges(shadows, []);
     if (_debug.simulateCrash === 'setup_shadow') throw simulatedCrash();
-    if (raw.get(STAGING_KEY) !== envelope) throw Error(changedElsewhere);
+    if (raw.get(STAGING_KEY) !== staged) throw Error(changedElsewhere);
     if (JSON.stringify(plaintextEntries()) !== JSON.stringify(entries)) {
       raw.remove(STAGING_KEY);
       activeKey = previousKey;
@@ -783,8 +850,7 @@ async function enableUnderLock(passphrase, attempt = 0) {
       if (attempt < 2) return enableUnderLock(passphrase, attempt + 1);
       throw Error('The Vault changed in another tab. Protection was not turned on.');
     }
-    const expected = await Promise.all(photos.map(row => rotationPhotoDigest(operation, row.id)));
-    saveEnvelope(shadows.length ? withPendingRotation(envelope, operation, expected) : envelope);
+    saveEnvelope(committed);
   } catch (error) {
     activeKey = previousKey;
     if (error.simulatedCrash) throw error;
@@ -840,6 +906,23 @@ async function deferReplay(payload, recovered) {
   });
 }
 
+export async function appendDeferredEdit(entry) {
+  let recorded = false;
+  await withPhotoStore('readwrite', store => {
+    const request = (native.getAll ?? store.getAll).call(store);
+    request.onsuccess = () => {
+      const rows = request.result.filter(isPhotoEntry);
+      if (!rows.some(row => row.kind === 'observe')) return;
+      // One outstanding transition per store. An ambiguous second
+      // change must wait for the earlier checkpoint to be reconciled.
+      if (rows.some(row => row.kind === 'edit' && row.entry.store === entry.store)) return;
+      (native.put ?? store.put).call(store, {id:[JOURNAL, entry.operation], kind:'edit', entry});
+      recorded = true;
+    };
+  });
+  return recorded;
+}
+
 async function resumeReplay(payload, key) {
   if (!globalThis.indexedDB) return [];
   let request;
@@ -861,6 +944,16 @@ async function resumeReplay(payload, key) {
     }
     payload.entries = [...current];
     payload.observations = saved.observations;
+  }
+  // The before bytes in an independent entry remain available even if
+  // its acknowledgement failed. Feed them into the same field merge.
+  if (payload.inbox && opened.length) {
+    for (const row of request.result.filter(row => isPhotoEntry(row) && row.kind === 'edit')) {
+      const [entry] = await decodeEntries(payload.inbox.secret, [row.entry]);
+      const checkpoint = payload.observations?.find(item => item.store === entry.store);
+      if (!checkpoint || checkpoint.before !== entry.before) continue;
+      opened.push(row.id);
+    }
   }
   return opened;
 }
@@ -1059,6 +1152,8 @@ async function replayShared(values, keys, attempt = 0) {
   }
   if (!log) entries.push(...external);
   const observed = new Map(plaintextEntries());
+  const interrupted = [];
+  const witnessedOnly = entries.length > 0 && entries.every(entry => entry.kind === 'observe');
   const retained = [];
   const unresolved = new Set();
   if (entries.some(entry => entry.kind === 'quarantine')) unresolved.add(JOURNAL);
@@ -1066,6 +1161,12 @@ async function replayShared(values, keys, attempt = 0) {
   for (const store of sharedStores) {
     const live = observed.get(store) ?? null;
     const steps = entries.filter(entry => entry.store === store);
+    const removal = steps.at(-2);
+    const publication = steps.at(-1);
+    if (live === null && publication?.kind === 'disable' && removal?.kind === 'remove' &&
+        removal.operation === publication.operation && removal.after === publication.before) {
+      interrupted.push(removal);
+    }
     // Checkpoint the input and the resulting sealed bytes together. A
     // restarted tab can replay only the suffix written since that commit.
     const checkpoint = observations.findLast(entry => entry.store === store && entry.kind === 'checkpoint');
@@ -1078,7 +1179,11 @@ async function replayShared(values, keys, attempt = 0) {
     }
     const initial = start.get(store) ?? null;
     if (initial !== live) steps.push({kind:'edit', before:initial, after:live});
-    if (!steps.length && live === null) continue;
+    if (!steps.length && live === null) {
+      const predecessor = observations.findLast(entry => entry.store === store && entry.kind === 'protected');
+      if (predecessor) retained.push(predecessor);
+      continue;
+    }
     const original = values.get(store) ?? null;
     const baseline = observations.findLast(entry => entry.store === store);
     if (original === live && !steps.length && !baseline && !live) continue;
@@ -1086,10 +1191,32 @@ async function replayShared(values, keys, attempt = 0) {
     const parse = text => text === null ? empty : JSON.parse(text);
     try {
       let state = parse(original);
+      // A legacy writer may be finishing a read that preceded protection.
+      // Until the first protected change the setup snapshot is its base.
+      // Restrict it to shared ids: missing rows in a partial store are
+      // not a deletion. A journaled writer supplies its own exact base.
+      if (!log && !baseline && external.length && revision === 1 && mode === 'locking' && original && live &&
+          (!steps.length || steps[0].before === null)) {
+        const incoming = parse(steps[0]?.after ?? live);
+        const rows = store === collection ? incoming.watches : incoming;
+        const source = store === collection ? state.watches : state;
+        const prior = new Map(source.map(row => [row.id,row]));
+        const visible = rows.filter(row => prior.has(row.id)).map(row => prior.get(row.id));
+        const before = JSON.stringify(store === collection ? { ...incoming, watches:visible } : visible);
+        if (steps.length) steps[0] = { ...steps[0], before };
+        else steps.push({ kind:'edit', before, after:live });
+      }
       if (!steps.length) {
         const copy = parse(live);
         if (baseline) {
           const prior = parse(baseline.before);
+          if (baseline.kind === 'protected') {
+            // An older copy may contain only a subset. Missing records
+            // alone cannot prove removal from the protected store.
+            const ids = new Set((store===collection ? copy.watches : copy).map(row=>row.id));
+            if (store === collection) prior.watches = prior.watches.filter(row=>ids.has(row.id));
+            else prior.splice(0,prior.length,...prior.filter(row=>ids.has(row.id)));
+          }
           const sealed = parse(baseline.after);
           const rows = value => store === collection ? [...value.watches, ...(value.held ?? []).map(item => item.record).filter(Boolean)] : value;
           const previous = new Map(rows(prior).map(row => [row.id, row]));
@@ -1109,7 +1236,7 @@ async function replayShared(values, keys, attempt = 0) {
         const entry = steps[i];
         const seen = i + 1 < steps.length ? steps[i + 1].before : live;
         if (seen === entry.before) continue;
-        if (entry.kind === 'edit') {
+        if (entry.kind === 'edit' || entry.kind === 'observe') {
           state = mergeEdit(state, parse(entry.before), parse(seen));
         } else if (seen !== entry.after && seen !== null) {
           const base = entry.kind === 'remove' ? entry.before : entry.after;
@@ -1126,7 +1253,7 @@ async function replayShared(values, keys, attempt = 0) {
           store, before:live, after:result});
       }
       if (!log && live !== null && !unresolved.has(store)) {
-        if (baseline?.before === live) retained.push(baseline);
+        if (baseline?.before === live && baseline.kind !== 'protected') retained.push(baseline);
         else {
           appendEntry(retained, crypto.randomUUID(), 'observe', store, live, result);
           changed = true;
@@ -1138,15 +1265,18 @@ async function replayShared(values, keys, attempt = 0) {
     if (unresolved.has(store) && baseline) retained.push(baseline);
   }
   if (retained.length !== observations.length) changed = true;
-  return { values, changed, log, observed, retained, unresolved };
+  return { values, changed, log, observed, retained, unresolved, witnessedOnly, interrupted };
 }
 
-async function retireShared({ log, observed, unresolved }, setup = false) {
+async function retireShared({ log, observed, unresolved, witnessedOnly, interrupted }, setup = false) {
   if (unresolved.size) {
     showSaveError('A separate copy was kept for recovery. Review it before turning off protection.');
     return;
   }
   if (raw.get(JOURNAL) !== log) return;
+  // A legacy page still owns its destination. Retire only the event
+  // observations once the protected checkpoint is durable.
+  if (witnessedOnly) { raw.remove(JOURNAL); return; }
   for (const [store, text] of observed) {
     if (!setup && !log && sharedStores.includes(store) && (observations.some(entry => entry.store === store) || memory.get(store) !== text || !observed.has(collection))) continue;
     if (raw.get(store) !== text) return;
@@ -1159,6 +1289,12 @@ async function retireShared({ log, observed, unresolved }, setup = false) {
       // The newer write owns its own durable entry. Leave the prefix intact.
       return;
     }
+  }
+  // An interrupted replacement left the prior shared input vacant.
+  // Restore exactly the bytes removed, only while that input is absent.
+  for (const entry of interrupted) {
+    if (raw.get(JOURNAL) !== log || raw.get(entry.store) !== null) return;
+    log = await publish(rawStorage, inbox.recipient, entry.operation, 'restore', entry.store, null, entry.before);
   }
   if (log && raw.get(JOURNAL) === log) raw.remove(JOURNAL);
 }
@@ -1192,6 +1328,7 @@ async function disableUnderLock() {
       if (before !== null) await write(store, before, null, 'remove');
       await write(store, null, after, 'disable');
     }
+    stageEnvelope('disable', operation, null);
     await replaceRawPhotos([...photoMemory.values()]);
     plaintextPhotos = true;
     requireCurrentEnvelope();
@@ -1200,6 +1337,7 @@ async function disableUnderLock() {
     }
     raw.remove(SEALED_KEY);
   } catch (error) {
+    raw.remove(STAGING_KEY);
     if (plaintextPhotos) {
       const current = (await readRawPhotos()).filter(row => isLivePhotoRecord(row) && !row.sealed);
       const sealed = await Promise.all(current.map(row => encryptPhotoRecord(row, activeKey)));
@@ -1306,6 +1444,7 @@ export async function changePassphrase(current, next) {
     const committedEnvelope = shadows.length ? withPendingRotation(newEnvelope, rotationId, rotatedDigests) : newEnvelope;
     try {
       JSON.parse(await openAtRest(newKey, committedEnvelope));
+      stageEnvelope('rotate', rotationId, committedEnvelope);
       saveEnvelope(committedEnvelope);
       if (raw.get(SEALED_KEY) !== committedEnvelope) throw Error('The saved Vault did not match after saving.');
     } catch (error) {
