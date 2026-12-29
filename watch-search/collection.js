@@ -1,5 +1,5 @@
 import { clearPhotoAfterIdentityEdit, savedPhoto } from './photos.js';
-import { button, DAMAGED_MSG, holdVaultLock, isDamaged, isSealed, make, setCount, showProtectedExport, showSealed, store } from './collection-actions.js';
+import { button, DAMAGED_MSG, holdVaultLock, isDamaged, isSealed, make, setCount, showProtectedExport, showSealed, store, waitForVaultLock } from './collection-actions.js';
 export { setCount };
 import { modelLabel } from './model.js';
 import { backupText, dollars, dollarsToCents, has, longDate, moneyInput, needsBackup, collectionNotice, summary, titleOf, today } from './collection-store.js';
@@ -111,9 +111,19 @@ async function download(state, status) {
     if (status) showProtectedExport(status);
     return false;
   }
+  // Wait until the app is not turning protection on, then check again right before the file is made.
+  await waitForVaultLock();
+  if (isSealed()) {
+    if (status) showProtectedExport(status);
+    return false;
+  }
   let link;
   try {
     const blob = new Blob([backupText(state, today())], { type: 'application/json' });
+    if (isSealed()) {
+      if (status) showProtectedExport(status);
+      return false;
+    }
     link = make('a');
     link.href = URL.createObjectURL(blob);
     link.download = 'my-collection-' + today() + '.json';

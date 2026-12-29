@@ -57,7 +57,10 @@ export function holdVaultLock() {
   navigator.locks.request('mrtictoctalk:vault-open', { mode: 'shared' }, () => {
     ready();
     return new Promise(() => {});
-  }).catch(ready);
+  }).catch(() => {
+    // A rejected request never held the lock. Do not treat it as held; the next action asks again.
+    if (!lockReady) { lockWait = undefined; done(false); }
+  });
 }
 export async function waitForVaultLock(timeoutMs = 1500) {
   holdVaultLock();

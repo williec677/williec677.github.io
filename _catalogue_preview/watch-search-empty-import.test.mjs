@@ -371,3 +371,85 @@ test('loading the shared helpers does not take the vault-open lock, because the 
     if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator;
   }
 });
+// Round 3 reproductions (Gemini and Muse review of 179d3e60).
+const seedWatch = { source: 'manual', brand: 'Tudor', model: 'Pelagos', reference: '25600', era: 'modern' };
+const settle = (ms = 30) => new Promise(resolve => setTimeout(resolve, ms));
+async function seeded(options) {
+  const env = await loadEnv(options);
+  const raw = (await import(new URL('../watch-search/collection-store.js', import.meta.url).href)).openCollection(env.storage);
+  await raw.add(seedWatch, raw.load().revision);
+  return env;
+}
+
+test('R3 watch-search edit and save is refused when the Vault is protected', async () => {
+  const env = await seeded();
+  try {
+    env.storage.setItem(SEALED, 'sealed');
+    const before = env.storage.snap();
+    env.collection.showCollection(env.vault, ['Tudor']);
+    const watchBtn = env.vault.querySelectorAll('button').find(b => b.textContent.includes('Pelagos'));
+    await watchBtn.fire('click');
+    const editBtn = env.vault.querySelectorAll('button').find(b => b.textContent === 'Edit');
+    assert.ok(editBtn, 'Edit button found');
+    await editBtn.fire('click');
+    const form = env.vault.querySelector('form');
+    assert.ok(form, 'edit form found');
+    for (const el of form.walk()) if (el.name === 'notes') el.value = 'Changed while protected';
+    await form.fire('submit');
+    await settle();
+    assert.equal(env.storage.snap(), before);
+    assert.ok(env.vault.textContent.includes(PROTECTED_MSG), env.vault.textContent);
+    assert.ok(env.vault.querySelectorAll('a').some(a => a.href === '/app/'));
+  } finally { env.restore(); }
+});
+
+test('R3 clearPhotoAfterIdentityEdit only edits the record in memory and never deletes a stored photo', async () => {
+  const photos = await import(new URL('../watch-search/photos.js?t=r3', import.meta.url).href);
+  const src = readFileSync(new URL('../watch-search/photos.js', import.meta.url), 'utf8');
+  const body = src.slice(src.indexOf('export function clearPhotoAfterIdentityEdit'), src.indexOf('export function catalogueSpecs'));
+  assert.ok(!/indexedDB|deletePhoto|removeItem|localStorage/.test(body), body);
+  const original = { brand: 'Tudor', model: 'Pelagos', reference: '25600', catalogue_id: 'tudor-1', photo_id: 'p1', matched_by: 'catalogue' };
+  const edited = { ...original, reference: '25600TN' };
+  photos.clearPhotoAfterIdentityEdit(edited, original);
+  assert.equal(edited.catalogue_id, null);
+  assert.equal(edited.photo_id, undefined);
+});
+
+test('R3 the app never writes through the wrapped watch-search store', async () => {
+  const { readdirSync } = await import('node:fs');
+  const appDir = new URL('../app/', import.meta.url);
+  for (const file of readdirSync(appDir).filter(name => name.endsWith('.js'))) {
+    const src = readFileSync(new URL(file, appDir), 'utf8');
+    for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*collection-actions\.js['"]/g)) {
+      const names = m[1].split(',').map(s => s.trim().split(/\s+as\s+/)[0]).filter(Boolean);
+      assert.ok(!names.includes('store'), file + ' imports the wrapped store');
+    }
+    assert.ok(!/collection-actions\.js['"]\)\s*\.then\([^)]*\bstore\b/.test(src), file);
+  }
+  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  assert.ok(app.includes('({ itemOf } = actions);'));
+});
+
+test('R3 a rejected shared lock request is not treated as holding the lock, and is retried', async () => {
+  let calls = 0;
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {
+    locks: { request: (name, options, work) => { calls += 1; return Promise.reject(new Error('rejected')); } }
+  } });
+  try {
+    const actions = await import(new URL('../watch-search/collection-actions.js?t=r3-reject', import.meta.url).href);
+    actions.holdVaultLock();
+    await settle();
+    await assert.rejects(() => actions.waitForVaultLock(30), err => err.message === BUSY_MSG);
+    await assert.rejects(() => actions.waitForVaultLock(30), err => err.message === BUSY_MSG);
+    assert.ok(calls >= 2, 'the rejected request was not retried');
+  } finally {
+    if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator;
+  }
+});
+
+test('R3 damaged storage wording that routes to the app message stays in collection-store.js', () => {
+  assert.ok(storeSrc.includes('Restore a valid backup'), 'collection-store.js no longer says Restore a valid backup, so update isDamaged');
+  const actionsSrc = readFileSync(new URL('../watch-search/collection-actions.js', import.meta.url), 'utf8');
+  assert.ok(actionsSrc.includes("msg.includes('Restore a valid backup')"));
+});
