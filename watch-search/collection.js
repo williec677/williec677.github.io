@@ -123,9 +123,7 @@ async function download(state, status) {
     link?.remove();
     if (link?.href) setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
-  // A records only JSON file is not a complete Vault backup, so it never sets the
-  // complete backup date shared with Collector's Vault. The reminder stays as it was.
-  if (status) status.textContent = 'Your backup is ready to download.';
+  if (status) status.textContent = ['Your backup is ready to download.', collectionNotice(state)].filter(Boolean).join(' ');
   return false;
 }
 
