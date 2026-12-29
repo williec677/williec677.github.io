@@ -123,7 +123,8 @@ def cross_page(context):
     expect(reminder).to_be_visible()
     support.perform_download(vault, '#export-json')
     expect(vault.locator('#vault-status')).to_contain_text('ready to download')
-    expect(reminder).to_be_hidden()
+    expect(reminder).to_be_visible()
+    assert vault.evaluate('key => localStorage.getItem(key)', BACKUP_KEY) is None
     assert saved_keys(find) == original, 'downloads must not create the shared key or change either legacy key'
     print('PASS successful and failed backup reminders and no migration on download', flush=True)
 
