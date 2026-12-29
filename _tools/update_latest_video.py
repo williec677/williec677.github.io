@@ -359,7 +359,7 @@ def expected_content(feed_xml, data_path=DATA, fetch=fetch_shorts, now=None, out
     if cur_pub is not None and new_pub <= cur_pub:
         print(f"Newest long video {v['id']} is not newer than the current one ({cur.get('id')}); no change.",
               file=sys.stderr)
-        return False, None, old_text
+        return False, v["id"], old_text
     return True, v["id"], new
 
 

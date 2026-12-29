@@ -70,6 +70,8 @@ if sys.argv[0].endswith("update_latest_video.py"):
     short = ("ShortTest01", "short", "2026-12-20T16:00:00Z")
     other = ("ShortTest02", "short", "2026-12-19T16:00:00Z")
     long = ("mpI9U1YDYE0", "long", "2026-12-18T16:00:00Z")
+    if mode == "lagging":
+        long = (long[0], "long", "2026-12-11T16:00:00Z")
     future = ("FutureId001", "long", "2099-12-30T16:00:00Z")
 
     def response(body, status=200, location=""):
@@ -137,6 +139,12 @@ base_id() { git -C "$T/remote.git" show testbase:_data/latest_video.yml | awk '/
 
 before="$(git -C "$T/remote.git" show-ref)"
 initial='{"prs":[],"next":1}'
+state "$initial"
+out="$(SCENARIO=lagging run)"; rc=$?
+check "lagging feed exits cleanly without push, PR or merge" '[ "$rc" = 0 ] &&
+  grep -q "STATUS: NO_CHANGE" <<<"$out" && grep -qx "video_id=mpI9U1YDYE0" <<<"$out" &&
+  [ "$before" = "$(git -C "$T/remote.git" show-ref)" ] && [ "$(cat "$T/state.json")" = "$initial" ]'
+
 for scenario in unknown missing conflict unknown2 persistent local; do
   state "$initial"
   if [ "$scenario" = local ]; then
