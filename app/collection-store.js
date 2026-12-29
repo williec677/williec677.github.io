@@ -823,67 +823,74 @@ async function enableEncryptionCore(passphrase) {
 
 async function enableUnderLock(passphrase) {
   if (mode !== 'plain' || raw.get(SEALED_KEY) !== null) throw Error('Passphrase protection is already on.');
-  const newSalt = randomBytes(SALT_BYTES);
-  const key = await deriveKey(passphrase, newSalt, ITERATIONS);
-  const entries = plaintextEntries();
-  const photos = await readRawPhotos();
-  const previousKey = activeKey;
-  activeKey = key;
-  let sealedPhotos;
-  try { sealedPhotos = await Promise.all(photos.filter(p => !p.sealed).map(record => encryptPhotoRecord(record))); }
-  catch (error) { activeKey = previousKey; throw error; }
-  const payload = JSON.stringify({ revision: 1, entries });
-  const envelope = await sealAtRest(key, newSalt, payload, ITERATIONS);
-  // Verify: decrypt and compare with the originals before anything is replaced.
-  const decoded = JSON.parse(await openAtRest(key, envelope));
-  if (JSON.stringify(decoded.entries) !== JSON.stringify(entries)) { activeKey = previousKey; throw Error('Encryption could not be verified. Nothing was changed.'); }
-  for (let i = 0; i < sealedPhotos.length; i++) {
-    const back = await decryptPhotoRecord(key, sealedPhotos[i]);
-    const original = photos.filter(p => !p.sealed)[i];
-    if (back.full.size !== original.full.size || back.thumb.size !== original.thumb.size) {
-      activeKey = previousKey; throw Error('Photo encryption could not be verified. Nothing was changed.');
-    }
-  }
-  try {
-    raw.set(STAGING_KEY, envelope);
-    JSON.parse(await openAtRest(key, raw.get(STAGING_KEY)));
-  } catch (error) {
-    activeKey = previousKey;
-    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
-  }
-  // Swap photos first; if this fails the committed plaintext is untouched and staging is removed.
-  const plainPhotos = photos;
-  try { if (sealedPhotos.length || photos.length) await replaceRawPhotos(sealedPhotos); }
-  catch (error) {
-    activeKey = previousKey;
-    try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not encrypt your photos. Your data is unchanged. ' + error.message);
-  }
-  try {
-    if (raw.get(STAGING_KEY) !== envelope) throw Error(changedElsewhere);
-    saveEnvelope(envelope);
-  } catch (error) {
-    activeKey = previousKey;
-    try { await replaceRawPhotos(plainPhotos); raw.remove(STAGING_KEY); } catch { /* ignore */ }
-    throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
-  }
-  raw.remove(STAGING_KEY);
-  scrubPlaintext();
-  memory = new Map(entries);
-  photoMemory.clear();
-  unsealedPhotos.clear();
-  for (const record of photos) photoMemory.set(record.id, record);
-  salt = newSalt;
-  iterations = ITERATIONS;
-  revision = 1;
+  // Take the one tab lock before anything is encrypted or written, so a refusal changes nothing.
   const tabLock = await acquireUnlockedTabLock();
   if (!tabLock.ok) throw Object.assign(Error(tabLock.message || VAULT_OPEN_IN_OTHER_TAB), { code: 'VAULT_OPEN_IN_OTHER_TAB' });
-  readOnlyNoLocks = !tabLock.supported && typeof window !== 'undefined' && typeof document !== 'undefined';
-  mode = 'unlocked';
-  unsaved = false;
-  emit();
-  return status();
+  try {
+    const newSalt = randomBytes(SALT_BYTES);
+    const key = await deriveKey(passphrase, newSalt, ITERATIONS);
+    const entries = plaintextEntries();
+    const photos = await readRawPhotos();
+    const previousKey = activeKey;
+    activeKey = key;
+    let sealedPhotos;
+    try { sealedPhotos = await Promise.all(photos.filter(p => !p.sealed).map(record => encryptPhotoRecord(record))); }
+    catch (error) { activeKey = previousKey; throw error; }
+    const payload = JSON.stringify({ revision: 1, entries });
+    const envelope = await sealAtRest(key, newSalt, payload, ITERATIONS);
+    // Verify: decrypt and compare with the originals before anything is replaced.
+    const decoded = JSON.parse(await openAtRest(key, envelope));
+    if (JSON.stringify(decoded.entries) !== JSON.stringify(entries)) { activeKey = previousKey; throw Error('Encryption could not be verified. Nothing was changed.'); }
+    for (let i = 0; i < sealedPhotos.length; i++) {
+      const back = await decryptPhotoRecord(key, sealedPhotos[i]);
+      const original = photos.filter(p => !p.sealed)[i];
+      if (back.full.size !== original.full.size || back.thumb.size !== original.thumb.size) {
+        activeKey = previousKey; throw Error('Photo encryption could not be verified. Nothing was changed.');
+      }
+    }
+    try {
+      raw.set(STAGING_KEY, envelope);
+      JSON.parse(await openAtRest(key, raw.get(STAGING_KEY)));
+    } catch (error) {
+      activeKey = previousKey;
+      try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
+      throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
+    }
+    // Swap photos first; if this fails the committed plaintext is untouched and staging is removed.
+    const plainPhotos = photos;
+    try { if (sealedPhotos.length || photos.length) await replaceRawPhotos(sealedPhotos); }
+    catch (error) {
+      activeKey = previousKey;
+      try { raw.remove(STAGING_KEY); } catch { /* ignore */ }
+      throw Error('Could not encrypt your photos. Your data is unchanged. ' + error.message);
+    }
+    try {
+      if (raw.get(STAGING_KEY) !== envelope) throw Error(changedElsewhere);
+      saveEnvelope(envelope);
+    } catch (error) {
+      activeKey = previousKey;
+      try { await replaceRawPhotos(plainPhotos); raw.remove(STAGING_KEY); } catch { /* ignore */ }
+      throw Error('Could not save the encrypted Vault. Your data is unchanged. ' + error.message);
+    }
+    raw.remove(STAGING_KEY);
+    scrubPlaintext();
+    memory = new Map(entries);
+    photoMemory.clear();
+    unsealedPhotos.clear();
+    for (const record of photos) photoMemory.set(record.id, record);
+    salt = newSalt;
+    iterations = ITERATIONS;
+    revision = 1;
+    readOnlyNoLocks = !tabLock.supported && typeof window !== 'undefined' && typeof document !== 'undefined';
+    mode = 'unlocked';
+    unsaved = false;
+    emit();
+    return status();
+  } catch (error) {
+    // Nothing was enabled, so do not keep the one tab lock held.
+    if (mode === 'plain') releaseUnlockedTabLock();
+    throw error;
+  }
 }
 
 export async function unlock(passphrase, { allowIncompletePhotoRecovery = false } = {}) {
