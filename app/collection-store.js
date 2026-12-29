@@ -1285,9 +1285,35 @@ export const DISCLOSURES = [
   'The app deletes its own stored copies, but the browser and device control low level storage, so erased data may remain in browser or device storage until it is overwritten.'
 ];
 
+// While the lock screen is shown, the rest of the page cannot be reached by keyboard, clicks or screen readers.
+const inertBehindLock = new Set();
+let lockScreenWatcher = null;
+function syncInertBehindLock() {
+  if (typeof document === 'undefined' || !document.body) return;
+  const screen = document.getElementById('vault-lock-screen');
+  if (screen) {
+    for (const el of document.body.children) {
+      if (el === screen) continue;
+      // Only elements this code made inert are restored later. Reapply if something cleared it.
+      if (inertBehindLock.has(el)) { if (!el.inert) el.inert = true; continue; }
+      if (el.inert) continue;
+      el.inert = true;
+      inertBehindLock.add(el);
+    }
+    return;
+  }
+  for (const el of inertBehindLock) el.inert = false;
+  inertBehindLock.clear();
+}
+function watchLockScreen() {
+  if (lockScreenWatcher || typeof MutationObserver === 'undefined' || !document.body) return;
+  lockScreenWatcher = new MutationObserver(() => syncInertBehindLock());
+  lockScreenWatcher.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['inert'] });
+}
+
 function lockScreen(onUnlocked) {
   let screen = document.getElementById('vault-lock-screen');
-  if (mode !== 'locked') { screen?.remove(); return; }
+  if (mode !== 'locked') { screen?.remove(); syncInertBehindLock(); return; }
   if (screen) return;
   screen = make('div', undefined, 'vault-lock-screen surface');
   screen.id = 'vault-lock-screen';
@@ -1305,7 +1331,7 @@ function lockScreen(onUnlocked) {
   anyway.type = 'button'; anyway.id = 'vault-unlock-anyway'; anyway.hidden = true;
   form.append(title, make('p', 'Enter your passphrase to open your collection on this device.'), label, input, button, message, anyway,
     make('p', DISCLOSURES[0]));
-  const finishUnlock = () => { input.value = ''; screen.remove(); onUnlocked?.(); };
+  const finishUnlock = () => { input.value = ''; screen.remove(); syncInertBehindLock(); onUnlocked?.(); };
   anyway.addEventListener('click', async () => {
     anyway.disabled = true; button.disabled = true;
     message.textContent = 'Unlocking…';
@@ -1332,6 +1358,8 @@ function lockScreen(onUnlocked) {
   });
   screen.append(form);
   document.body.append(screen);
+  watchLockScreen();
+  syncInertBehindLock();
   input.focus();
   isVaultOpenInAnotherTab().then(open => {
     if (open && screen.isConnected && !message.textContent) message.textContent = VAULT_OPEN_IN_OTHER_TAB;
