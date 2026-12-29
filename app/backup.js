@@ -1883,7 +1883,7 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
       return await recordsOnlyFallback(db, 'Full Vault bundle');
     }
     download(bundleText, 'MrTicTocTalk-Full-Vault-Bundle.json', 'application/json');
-    if (resetsBackupReminder('bundle') && !await markCompleteBackup(db, reload, latestPhotos, snapshot)) return changedMessage;
+    if (!vaultStatus().readOnly && resetsBackupReminder('bundle') && !await markCompleteBackup(db, reload, latestPhotos, snapshot)) return changedMessage;
     return 'Backup generated: your unencrypted Full Vault bundle is ready to download. Keep it private.';
   }));
 

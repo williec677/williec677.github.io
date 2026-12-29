@@ -8,7 +8,7 @@ import {
   readAtRestHeader, SALT_BYTES, sealAtRest, sealText, unlockAtRest
 } from './crypto.mjs';
 import { beginChange, endChange, noteChange, reserveBackupTracking } from './vault-backup-token.js';
-import { noteDeferredLock, setBeforeExclusive } from './vault-exclusive.js';
+import { VAULT_OPEN_IN_OTHER_TAB, acquireUnlockedTabLock, ensureV55TabLock, isVaultOpenInAnotherTab, noteDeferredLock, releaseUnlockedTabLock, setBeforeExclusive } from './vault-exclusive.js';
 
 export const FAIL_CLOSED_GUARD_SUPPORT = 2;
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
@@ -55,6 +55,7 @@ let unsaved = false;
 let dirtyData = false;
 let keyChangeInProgress = false;
 let disableInProgress = false;
+let readOnlyNoLocks = false;
 const photoMemory = new Map();
 const unsealedPhotos = new Map();
 const pendingPhotos = new Set();
@@ -69,6 +70,8 @@ const raw = {
 
 const lockedError = () => Error('Your Vault is locked. Enter your passphrase to unlock it.');
 const disablingError = () => Error('Wait for protection turn off to finish before making changes.');
+const READ_ONLY_NO_LOCKS_MESSAGE = 'This browser cannot lock Vault tabs safely, so this Vault is open for viewing and export only.';
+const readOnlyError = () => Object.assign(Error(READ_ONLY_NO_LOCKS_MESSAGE), { readOnlyNoLocks: true });
 
 function isReceiptOnlyWrite(key, prev, next) {
   if (key === 'mrtictoctalk:collection:v1:legacy-backup' || key === 'mrtictoctalk:app-import-journal:v1' ||
@@ -83,7 +86,7 @@ const emit = () => { for (const fn of listeners) { try { fn(status()); } catch {
 export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
 
 export function status() {
-  return { mode, enabled: mode !== 'plain', locked: mode === 'locked', autoLockMinutes: readSettings().autoLockMinutes,
+  return { readOnly: readOnlyNoLocks, mode, enabled: mode !== 'plain', locked: mode === 'locked', autoLockMinutes: readSettings().autoLockMinutes,
     pending: pendingCount(), lastWriteError: lastWriteError || lastPhotoError, needsResealing };
 }
 let pendingCount = () => 0;
@@ -140,6 +143,7 @@ function installStorage(storage) {
       if (mode === 'locked') throw lockedError();
       if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
       if (mode !== 'plain' && disableInProgress) throw disablingError();
+      if (mode === 'unlocked' && readOnlyNoLocks) throw readOnlyError();
       const v = String(value);
       const prev = mode === 'plain' ? native.getItem.call(this, key) : (memory.has(k) ? memory.get(k) : null);
       const track = !isReceiptOnlyWrite(k, prev, v);
@@ -155,6 +159,7 @@ function installStorage(storage) {
       if (mode === 'locked') throw lockedError();
       if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
       if (mode !== 'plain' && disableInProgress) throw disablingError();
+      if (mode === 'unlocked' && readOnlyNoLocks) throw readOnlyError();
       const track = !isReceiptOnlyWrite(k, null, null);
       if (track) beginChange();
       try {
@@ -167,6 +172,7 @@ function installStorage(storage) {
       if (mode === 'locked') throw lockedError();
       if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
       if (disableInProgress) throw disablingError();
+      if (mode === 'unlocked' && readOnlyNoLocks) throw readOnlyError();
       memory.clear();
       unsaved = true;
       dirtyData = true;
@@ -295,6 +301,7 @@ function installPhotos() {
     if (mode === 'locked') throw lockedError();
     if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
+    if (mode === 'unlocked' && readOnlyNoLocks) throw readOnlyError();
     photoMemory.set(record.id, record);
     unsealedPhotos.delete(record.id);
     unsaved = true;
@@ -352,6 +359,7 @@ function installPhotos() {
     if (mode === 'locked') throw lockedError();
     if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
+    if (mode === 'unlocked' && readOnlyNoLocks) throw readOnlyError();
     photoMemory.clear();
     unsealedPhotos.clear();
     unsaved = true;
@@ -614,6 +622,7 @@ async function finishPendingRotation(key = activeKey, { strict = false } = {}) {
 // Serialize the entire encrypted transaction, including verification and photo rotation.
 function sealedLock(work) {
   if (globalThis.navigator?.locks) return navigator.locks.request(SEALED_KEY, work);
+  if (typeof indexedDB === 'undefined') return Promise.resolve().then(work);
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(SEALED_KEY + ':lock', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('gate');
@@ -801,6 +810,7 @@ export function install(storage = globalThis.localStorage) {
     mode = 'locked';
     throw err;
   }
+  if (mode === 'locked') ensureV55TabLock().catch(() => {});
   setBeforeExclusive(() => mode === 'unlocked' ? flush() : Promise.resolve());
   return status();
 }
@@ -866,6 +876,9 @@ async function enableUnderLock(passphrase) {
   salt = newSalt;
   iterations = ITERATIONS;
   revision = 1;
+  const tabLock = await acquireUnlockedTabLock();
+  if (!tabLock.ok) throw Object.assign(Error(tabLock.message || VAULT_OPEN_IN_OTHER_TAB), { code: 'VAULT_OPEN_IN_OTHER_TAB' });
+  readOnlyNoLocks = !tabLock.supported && typeof window !== 'undefined' && typeof document !== 'undefined';
   mode = 'unlocked';
   unsaved = false;
   emit();
@@ -879,6 +892,10 @@ export async function unlock(passphrase, { allowIncompletePhotoRecovery = false 
 
 async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   if (mode !== 'locked') throw Error('The Vault is not locked.');
+  const tabLock = await acquireUnlockedTabLock();
+  if (!tabLock.ok) throw Object.assign(Error(tabLock.message || VAULT_OPEN_IN_OTHER_TAB), { code: 'VAULT_OPEN_IN_OTHER_TAB' });
+  const isReadOnly = !tabLock.supported && typeof window !== 'undefined' && typeof document !== 'undefined';
+  try {
   const envelope = raw.get(SEALED_KEY);
   const opened = await unlockAtRest(envelope, passphrase);
   const payload = JSON.parse(opened.text);
@@ -911,13 +928,15 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       incompleteRecovery = true;
     }
   }
-  if (incompleteRecovery) {
-    await deleteOrphanShadows();
-    const envelopeNow = raw.get(SEALED_KEY);
-    if (envelopeNow !== null && pendingRotationOf(envelopeNow)) saveEnvelope(withPendingRotation(envelopeNow, null));
-    pendingRotation = null;
-    pendingRotationPhotos = null;
-  } else await deleteOrphanShadows(pendingRotation);
+  if (!isReadOnly) {
+    if (incompleteRecovery) {
+      await deleteOrphanShadows();
+      const envelopeNow = raw.get(SEALED_KEY);
+      if (envelopeNow !== null && pendingRotationOf(envelopeNow)) saveEnvelope(withPendingRotation(envelopeNow, null));
+      pendingRotation = null;
+      pendingRotationPhotos = null;
+    } else await deleteOrphanShadows(pendingRotation);
+  }
   const stored = await readRawPhotos();
   const photos = incompleteRecovery ? stored.filter(isLivePhotoRecord) : await resolveLivePhotos(stored, opened.key, pendingRotation);
   unsealedPhotos.clear();
@@ -929,7 +948,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
     const plainPhoto = await decryptPhotoRecord(opened.key, record);
     decrypted.push(plainPhoto);
-    if (!record.sealed && globalThis.indexedDB) {
+    if (!isReadOnly && !record.sealed && globalThis.indexedDB) {
       try {
         await sealAndVerifyPhoto(plainPhoto, opened.key);
       } catch {
@@ -944,18 +963,26 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   salt = opened.salt;
   iterations = opened.iterations;
   revision = payload.revision ?? 0;
+  readOnlyNoLocks = isReadOnly;
   mode = 'unlocked';
-  needsResealing = unsealedPhotos.size > 0;
-  unsaved = unsealedPhotos.size > 0;
+  needsResealing = !isReadOnly && unsealedPhotos.size > 0;
+  unsaved = !isReadOnly && unsealedPhotos.size > 0;
   dirtyData = false;
   lastWriteError = null;
-  lastPhotoError = unsealedPhotos.size ? RESEAL_MESSAGE : null;
+  lastPhotoError = (!isReadOnly && unsealedPhotos.size) ? RESEAL_MESSAGE : null;
   if (needsResealing) showSaveError(RESEAL_MESSAGE);
-  scrubPlaintext();
-  reserveBackupTracking();
+  if (!isReadOnly) {
+    scrubPlaintext();
+    reserveBackupTracking();
+  }
   globalThis.__vaultLoadGuard?.release?.();
   emit();
   return status();
+  } catch (error) {
+    releaseUnlockedTabLock();
+    readOnlyNoLocks = false;
+    throw error;
+  }
 }
 
 const saveFailedMessage = error =>
@@ -987,6 +1014,8 @@ export async function lock() {
   await writes.catch(() => {});
   if (mode === 'locked' && activeKey === key) activeKey = null;
   if (mode === 'locked') globalThis.__vaultLoadGuard?.hold?.();
+  readOnlyNoLocks = false;
+  releaseUnlockedTabLock();
   emit();
   return status();
 }
@@ -1057,6 +1086,8 @@ async function disableUnderLock() {
     photoMemory.clear();
     unsealedPhotos.clear();
     mode = 'plain';
+    readOnlyNoLocks = false;
+    releaseUnlockedTabLock();
     emit();
     return status();
   } finally {
@@ -1294,6 +1325,9 @@ function lockScreen(onUnlocked) {
   screen.append(form);
   document.body.append(screen);
   input.focus();
+  isVaultOpenInAnotherTab().then(open => {
+    if (open && screen.isConnected && !message.textContent) message.textContent = VAULT_OPEN_IN_OTHER_TAB;
+  }).catch(() => {});
 }
 
 function settingsPanel() {
@@ -1437,7 +1471,23 @@ export async function startVaultSecurity({ reload } = {}) {
         emit();
       });
     });
-    const ready = async () => { await settingsPanel(); if (mode === 'locked') await showLock(); };
+    const syncReadOnlyNotice = () => {
+      if (typeof document === 'undefined') return;
+      let banner = document.getElementById('vault-readonly-notice');
+      if (mode === 'unlocked' && readOnlyNoLocks) {
+        if (!banner) {
+          banner = make('p', 'This browser cannot lock Vault tabs safely. Your Vault is open for viewing and export only.', 'notice');
+          banner.id = 'vault-readonly-notice';
+          banner.setAttribute('role', 'status');
+          document.body?.prepend(banner);
+        }
+        banner.hidden = false;
+      } else if (banner) {
+        banner.hidden = true;
+      }
+    };
+    subscribe(syncReadOnlyNotice);
+    const ready = async () => { await settingsPanel(); syncReadOnlyNotice(); if (mode === 'locked') await showLock(); };
     if (document.readyState === 'loading') {
       await new Promise((resolve, reject) => document.addEventListener('DOMContentLoaded', () => { Promise.resolve().then(() => ready()).then(resolve, reject); }, { once: true }));
     } else await ready();
@@ -1464,6 +1514,8 @@ export async function startVaultSecurity({ reload } = {}) {
         unsealedPhotos.clear();
         if (activeKey === key) activeKey = null;
         globalThis.__vaultLoadGuard?.hold?.();
+        readOnlyNoLocks = false;
+        releaseUnlockedTabLock();
         emit();
       }).catch(error => {
         if (mode !== 'locking') return;

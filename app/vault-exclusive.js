@@ -1,6 +1,9 @@
 // vault-app-file-version:54
 // One risky Vault action at a time, and only when no other Vault tab or public collection page is open.
 export const VAULT_OPEN_LOCK = 'mrtictoctalk:vault-open';
+export const VAULT_V55_TAB_LOCK = 'mrtictoctalk:vault-v55-tab';
+export const VAULT_UNLOCKED_LOCK = 'mrtictoctalk:vault-unlocked';
+export const VAULT_OPEN_IN_OTHER_TAB = 'Your Vault is open in another tab. Close it there to continue here.';
 export const SPACE_CHECK_KEY = 'mrtictoctalk:vault-space-check:v1';
 export const EXCLUSIVE_MARK_KEY = 'mrtictoctalk:vault-exclusive-active:v1';
 
@@ -18,6 +21,12 @@ const PLEASE_WAIT = 'Please wait.';
 let releaseShared = null;
 let sharedRequest = null;
 let sharedHeld = false;
+let v55TabHeld = false;
+let v55TabLockApi = null;
+let v55TabJoining = null;
+let releaseUnlocked = null;
+let unlockedRequest = null;
+let unlockedHeld = false;
 let joining = null;
 let joinFailed = false;
 let active = false;
@@ -69,7 +78,112 @@ function holdShared() {
   });
 }
 
+
+export function ensureV55TabLock() {
+  const lockApi = locks();
+  if (!lockApi?.request) return Promise.resolve();
+  if (v55TabHeld && v55TabLockApi === lockApi) return Promise.resolve();
+  v55TabHeld = false;
+  v55TabLockApi = lockApi;
+  v55TabJoining ??= new Promise(resolve => {
+    let settled = false;
+    lockApi.request(VAULT_V55_TAB_LOCK, { mode: 'shared' }, () => {
+      v55TabHeld = true;
+      if (!settled) { settled = true; resolve(); }
+      return new Promise(() => {});
+    }).catch(() => {
+      v55TabHeld = false;
+      if (!settled) { settled = true; resolve(); }
+    });
+  }).finally(() => { v55TabJoining = null; });
+  return v55TabJoining;
+}
+
+async function hasOlderAppTab(timeoutMs = 800) {
+  const lockApi = locks();
+  let v55Count = v55TabHeld ? 1 : 0;
+  let openCount = sharedHeld ? 1 : 0;
+  if (typeof lockApi?.query === 'function') {
+    try {
+      const state = await lockApi.query();
+      const held = Array.isArray(state?.held) ? state.held : [];
+      v55Count = Math.max(v55Count, held.filter(item => item?.name === VAULT_V55_TAB_LOCK).length);
+      openCount = Math.max(openCount, held.filter(item => item?.name === VAULT_OPEN_LOCK).length);
+    } catch { /* Fall back to window check. */ }
+  }
+  const sw = globalThis.navigator?.serviceWorker;
+  let hasActiveSw = Boolean(sw?.controller);
+  if (!hasActiveSw && typeof sw?.getRegistration === 'function') {
+    try {
+      const reg = await raceDeadline(sw.getRegistration(), Date.now() + 250);
+      hasActiveSw = Boolean(reg?.active);
+    } catch { /* Ignore. */ }
+  }
+  if (hasActiveSw) {
+    const windows = await otherWindows(timeoutMs);
+    if (!windows.ok) return true;
+    const allPaths = Array.isArray(windows.paths) ? windows.paths : [];
+    const totalAppWindows = allPaths.filter(p => p === '/app' || p.startsWith('/app/')).length;
+    return totalAppWindows > v55Count;
+  }
+  return openCount > v55Count;
+}
+
+export async function isVaultOpenInAnotherTab() {
+  const lockApi = locks();
+  if (!lockApi?.request) return false;
+  if (unlockedHeld) return false;
+  await ensureV55TabLock();
+  if (typeof lockApi.query === 'function') {
+    try {
+      const state = await lockApi.query();
+      const held = Array.isArray(state?.held) ? state.held : [];
+      if (held.some(item => item?.name === VAULT_UNLOCKED_LOCK)) return true;
+    } catch { /* Continue with older-tab check. */ }
+  }
+  return await hasOlderAppTab(500);
+}
+
+export async function acquireUnlockedTabLock() {
+  const lockApi = locks();
+  if (!lockApi?.request) return { ok: true, supported: false };
+  if (unlockedHeld) return { ok: true, supported: true };
+  await ensureV55TabLock();
+  if (await hasOlderAppTab(800)) {
+    return { ok: false, supported: true, reason: 'older-tab', message: VAULT_OPEN_IN_OTHER_TAB };
+  }
+  const got = await new Promise((resolve, reject) => {
+    let settled = false;
+    unlockedRequest = lockApi.request(VAULT_UNLOCKED_LOCK, { mode: 'exclusive', ifAvailable: true }, lock => {
+      if (!lock) {
+        if (!settled) { settled = true; resolve(false); }
+        return undefined;
+      }
+      unlockedHeld = true;
+      if (!settled) { settled = true; resolve(true); }
+      return new Promise(release => { releaseUnlocked = release; });
+    }).catch(error => {
+      unlockedHeld = false;
+      if (!settled) { settled = true; reject(error); }
+    });
+  });
+  if (!got) {
+    unlockedRequest = null;
+    return { ok: false, supported: true, reason: 'other-unlocked-tab', message: VAULT_OPEN_IN_OTHER_TAB };
+  }
+  return { ok: true, supported: true };
+}
+
+export function releaseUnlockedTabLock() {
+  unlockedHeld = false;
+  const release = releaseUnlocked;
+  releaseUnlocked = null;
+  release?.();
+  unlockedRequest = null;
+}
+
 export function joinVault() {
+  ensureV55TabLock();
   if (!locks()?.request) return Promise.resolve();
   if (sharedHeld) return Promise.resolve();
   joining ??= (async () => {
@@ -191,7 +305,7 @@ async function otherWindows(timeoutMs = 2000) {
     if (!seenSelf && pathname === here) { seenSelf = true; continue; }
     others.push(pathname);
   }
-  return { ok: true, others };
+  return { ok: true, others, paths: answer.paths };
 }
 
 function refusalFor(others, hasOtherAppTab = false) {
