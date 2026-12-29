@@ -110,6 +110,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
       const records = backupText(current, '');
       if (new Blob([records]).size > MAX_FILE) throw Error('The collection is larger than the 16 MB restore limit.');
       const data = JSON.stringify({ ...JSON.parse(records), ...backupPortfolio(current.watches) });
+      if (photosLockedFromInterruptedSetup()) throw Error('Your photos are locked from an interrupted passphrase setup. Restore them with that passphrase before saving a backup.');
       content = withPhotos(withExtras(data, openExtras().load()), await (await latestPhotos()).exportAll());
     } else content = vaultCSV(current);
     if (json && exportBytes(content) > maxBackupBytes) return await recordsOnlyFallback(db, 'collection records export with photos');
@@ -1365,7 +1366,21 @@ async function captureBundle(db, latestPhotos) {
   return snapshot;
 }
 
+
+function photosLockedFromInterruptedSetup() {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    if (localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null) return false;
+    const staging = localStorage.getItem('mrtictoctalk:vault-sealed-staging:v1');
+    if (staging === null) return false;
+    try { return JSON.parse(staging)?.format === 'mrtictoctalk-vault-at-rest-v1'; } catch { return false; }
+  } catch { return true; }
+}
+
 export async function buildBundle({ db, latestPhotos, snapshot }) {
+  if (photosLockedFromInterruptedSetup()) {
+    throw Error('Your photos are locked from an interrupted passphrase setup. Restore them with that passphrase before saving a backup.');
+  }
   const source = snapshot ?? await captureBundle(db, latestPhotos);
   const { current } = source;
   const { withPhotos } = await import('../assets/js/vault-photos.js');

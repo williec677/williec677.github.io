@@ -192,6 +192,7 @@ function showBootFailure() {
   if (typeof document === 'undefined') return;
   const render = () => {
     if (document.querySelector('[data-vault-boot-error]')) return;
+    document.getElementById('vault-lock-screen')?.remove();
     const main = document.querySelector('main');
     if (main) { main.hidden = true; main.inert = true; }
     const nav = document.querySelector('.tab-bar');

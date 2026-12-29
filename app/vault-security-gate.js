@@ -212,6 +212,7 @@ function showSecurityBootError() {
   if (typeof document === 'undefined') return;
   const render = () => {
     if (document.querySelector('[data-vault-boot-error]')) return;
+    document.getElementById('vault-lock-screen')?.remove();
     const box = document.createElement('div');
     box.id = 'vault-boot-error';
     box.dataset.vaultBootError = '1';

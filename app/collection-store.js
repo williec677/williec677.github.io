@@ -13,6 +13,7 @@ import { VAULT_OPEN_IN_OTHER_TAB, acquireUnlockedTabLock, ensureV55TabLock, isVa
 export const FAIL_CLOSED_GUARD_SUPPORT = 2;
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 export const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
+export const DAMAGED_SEALED_KEY = 'mrtictoctalk:vault-sealed-damaged:v1';
 export const SETTINGS_KEY = 'mrtictoctalk:vault-lock-settings:v1';
 export const ANALYTICS_OPTOUT_KEY = 'mrtictoctalk:vault-analytics-optout';
 export const PHOTO_DB = 'mrtictoctalk-vault-photos';
@@ -791,6 +792,123 @@ export function isEncrypted() {
   return value !== null && isAtRestEnvelope(value);
 }
 
+
+let stagingRecovery = null;
+let photosLockedPending = false;
+
+export function photosLockedByInterruptedSetup() {
+  if (!photosLockedPending) return false;
+  try {
+    const sealed = raw.get(SEALED_KEY);
+    const staging = raw.get(STAGING_KEY);
+    return sealed === null && staging !== null && isAtRestEnvelope(staging);
+  } catch { return true; }
+}
+
+async function stagingChangeRunningElsewhere() {
+  const api = globalThis.navigator?.locks;
+  if (!api?.query) return false;
+  try {
+    const q = await api.query();
+    const held = q.held || [];
+    if (held.some(item => item?.name === SEALED_KEY)) return true;
+    const tabs = held.filter(item => item?.name === 'mrtictoctalk:vault-open' || item?.name === 'mrtictoctalk:vault-v55-tab');
+    return tabs.length > 1;
+  } catch { return true; }
+}
+
+export async function settleStagingRecovery() {
+  if (stagingRecovery !== 'photos') return;
+  if (await stagingChangeRunningElsewhere()) { photosLockedPending = true; return; }
+  let records;
+  try { records = await readRawPhotos(); }
+  catch { photosLockedPending = true; return; }
+  if (records.some(record => record?.sealed)) {
+    photosLockedPending = true;
+    showInterruptedPhotoNotice();
+    return;
+  }
+  try { raw.remove(STAGING_KEY); } catch { photosLockedPending = true; return; }
+  stagingRecovery = null;
+  photosLockedPending = false;
+}
+
+function showInterruptedPhotoNotice() {
+  if (typeof document === 'undefined' || !document.body) return;
+  if (document.getElementById('vault-photo-restore')) return;
+  const box = make('div', undefined, 'vault-photo-restore surface');
+  box.id = 'vault-photo-restore';
+  box.setAttribute('role', 'status');
+  const text = make('p', 'Your photos are locked from an interrupted passphrase setup. Enter that passphrase to restore them.');
+  const input = make('input');
+  input.type = 'password';
+  input.id = 'vault-photo-restore-passphrase';
+  input.autocomplete = 'current-password';
+  const button = make('button', 'Restore photos', 'primary');
+  button.type = 'button';
+  const message = make('p', '', 'vault-lock-message');
+  message.setAttribute('role', 'alert');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      await restoreInterruptedPhotos(input.value);
+      box.remove();
+    } catch (error) {
+      message.textContent = error?.message ?? String(error);
+    } finally { button.disabled = false; }
+  });
+  box.append(text, input, button, message);
+  document.body.prepend(box);
+}
+
+export async function restoreInterruptedPhotos(passphrase) {
+  const staging = raw.get(STAGING_KEY);
+  if (raw.get(SEALED_KEY) !== null || staging === null || !isAtRestEnvelope(staging)) {
+    throw Error('There are no locked photos to restore.');
+  }
+  let opened;
+  try { opened = await unlockAtRest(staging, passphrase); }
+  catch (error) { throw error; }
+  const records = await readRawPhotos();
+  const restored = [];
+  for (const record of records) {
+    restored.push(record?.sealed ? await decryptPhotoRecord(opened.key, record) : record);
+  }
+  await replaceRawPhotos(restored);
+  raw.remove(STAGING_KEY);
+  stagingRecovery = null;
+  photosLockedPending = false;
+  return status();
+}
+
+async function openSealedOrStaging(passphrase) {
+  const sealed = raw.get(SEALED_KEY);
+  const staging = raw.get(STAGING_KEY);
+  const stagingValid = staging !== null && isAtRestEnvelope(staging);
+  let sealedError = null;
+  if (sealed !== null && isAtRestEnvelope(sealed)) {
+    try {
+      const opened = await unlockAtRest(sealed, passphrase);
+      return { envelope: sealed, opened, recovered: false };
+    } catch (error) { sealedError = error; }
+  }
+  if (stagingValid && (sealed === null || sealedError || !isAtRestEnvelope(sealed))) {
+    try {
+      const opened = await unlockAtRest(staging, passphrase);
+      if (sealed !== null && raw.get(DAMAGED_SEALED_KEY) === null) raw.set(DAMAGED_SEALED_KEY, sealed);
+      raw.set(SEALED_KEY, staging);
+      if (raw.get(SEALED_KEY) !== staging) throw Error('The saved Vault did not match after saving.');
+      raw.remove(STAGING_KEY);
+      return { envelope: staging, opened, recovered: true };
+    } catch (error) {
+      if (sealedError) throw sealedError;
+      throw error;
+    }
+  }
+  if (sealedError) throw sealedError;
+  throw Error('Your Vault could not be opened. Both saved copies were kept.');
+}
+
 export function install(storage = globalThis.localStorage) {
   if (installed) return status();
   installStorage(storage);
@@ -800,14 +918,33 @@ export function install(storage = globalThis.localStorage) {
   globalThis.__vaultWriteGuard?.reapply?.();
   globalThis.__vaultLoadGuard?.reapply?.();
   installed = true;
-  // Finish an interrupted enable: a staging copy without a committed copy is discarded, plaintext stays.
+  // Keep a valid staging copy until it is proven unnecessary. A sealed key that only looks valid is not proof.
   try {
     if (raw.get(SEALED_KEY) !== null && isAtRestEnvelope(raw.get(SEALED_KEY))) mode = 'locked';
-    if (mode === 'locked') {
-      raw.remove(STAGING_KEY);
+    const sealed = raw.get(SEALED_KEY);
+    const staging = raw.get(STAGING_KEY);
+    const sealedLooksValid = mode === 'locked' && sealed !== null && isAtRestEnvelope(sealed);
+    const stagingValid = staging !== null && isAtRestEnvelope(staging);
+    stagingRecovery = null;
+    photosLockedPending = false;
+    if (sealedLooksValid) {
+      mode = 'locked';
+      if (staging !== null && !stagingValid) raw.remove(STAGING_KEY);
       // If plaintext survived a crash between commit and scrub, finish the scrub now.
       scrubPlaintext();
-    } else raw.remove(STAGING_KEY);
+    } else if (sealed !== null) {
+      if (stagingValid) {
+        mode = 'locked';
+        stagingRecovery = 'damaged';
+      } else if (staging !== null && !stagingValid) {
+        raw.remove(STAGING_KEY);
+      }
+    } else if (staging !== null && !stagingValid) {
+      raw.remove(STAGING_KEY);
+    } else if (stagingValid) {
+      stagingRecovery = 'photos';
+      photosLockedPending = true;
+    }
   } catch (err) {
     // A failed sealed-key read must not leave mode 'plain' and lift the write block.
     mode = 'locked';
@@ -909,8 +1046,9 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   if (!tabLock.ok) throw Object.assign(Error(tabLock.message || VAULT_OPEN_IN_OTHER_TAB), { code: 'VAULT_OPEN_IN_OTHER_TAB' });
   const isReadOnly = !tabLock.supported && typeof window !== 'undefined' && typeof document !== 'undefined';
   try {
-  const envelope = raw.get(SEALED_KEY);
-  const opened = await unlockAtRest(envelope, passphrase);
+  const chosen = await openSealedOrStaging(passphrase);
+  const envelope = chosen.envelope;
+  const opened = chosen.opened;
   const payload = JSON.parse(opened.text);
   loadedEnvelope = envelope;
   // Startup recovery. A committed rotation named by the envelope is finished now; shadow copies that no
@@ -1001,6 +1139,10 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     scrubPlaintext();
     reserveBackupTracking();
   }
+  try {
+    const stagingLeft = raw.get(STAGING_KEY);
+    if (stagingLeft !== null && raw.get(SEALED_KEY) === envelope) raw.remove(STAGING_KEY);
+  } catch { /* Keep staging if it cannot be removed safely. */ }
   globalThis.__vaultLoadGuard?.release?.();
   emit();
   return status();
@@ -1612,6 +1754,7 @@ export async function startVaultSecurity({ reload } = {}) {
     });
     armAutoLock(showLock);
   }
+  await settleStagingRecovery();
   if (mode === 'plain') {
     let sealedValue;
     try { sealedValue = raw.get(SEALED_KEY); } catch {
