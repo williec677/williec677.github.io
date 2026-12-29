@@ -50,51 +50,70 @@ export function witnessDestination(storage, name, previous, wishlist, next) {
   const bit = wishlist ? 2 : 1;
   const rows = text => wishlist ? JSON.parse(text) : JSON.parse(text).watches;
   const intent = marker.intent;
-  const pending = intent?.name === name && intent.vacant && !intent.verified;
-  if (previous != null && ((marker.undone & bit) || (pending && !((marker.undo | marker.cleaning) & bit) &&
-      !(wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) : revision === marker.nonce)))) {
-    const prior = rows(previous);
-    if (!Array.isArray(prior)) return;
-    // An unacknowledged first add may be retried with a fresh ID.
-    // Refuse only that identical insertion into the pending handoff.
-    if (pending && intent.independent === 0 && prior.length === 1 && next) {
-      const after = rows(next);
-      const added = after.find(row => row.id !== prior[0].id);
-      if (after.length === 2 && added && after.some(row => row.id === prior[0].id) &&
-          rowIndex(marker.nonce, { ...added, id: prior[0].id }) === rowIndex(marker.nonce, prior[0])) {
-        throw Error('This watch is already saved. Check your saved watches before trying again.');
-      }
-    }
-    if (pending && wishlist && previous.startsWith(independentPrefix(marker.nonce))) intent.independent = 1;
-    const seen = new Set(marker.seen?.[bit]);
-    for (const row of prior) seen.add(rowIndex(marker.nonce, row));
-    (marker.seen ??= {})[bit] = [...seen];
-  } else if ((marker.undo & bit) && !(marker.undone & bit) &&
-      (previous == null || previous.startsWith(compensationPrefix(marker.nonce)))) {
+  const pending = intent?.name === name && intent.vacant && !intent.verified && !intent.published;
+  const independent = previous?.startsWith(independentPrefix(marker.nonce));
+  // Resolve the predecessor once under the writer lock. A published
+  // destination, an untouched original and a rebuilding store are distinct.
+  if ((marker.undo & bit) && !(marker.undone & bit)) {
+    if (previous != null && !previous.startsWith(compensationPrefix(marker.nonce))) return;
     marker.undone |= bit;
   } else if ((marker.cleaning & bit) && !(marker.cleaned & bit)) {
-    // A writer which still sees the originals cancels the pending
-    // cleanup. Only a neutral predecessor proves an independent start.
     if (wishlist ? previous === '[]\n' : revision === 'vault-cleanup') marker.cleaned |= bit;
     else marker.cleaning &= ~bit;
-  } else {
+  } else if (!((marker.undone | marker.cleaned) & bit)) {
     if (!pending) return;
     if (previous == null) {
-      // Vacancy alone is not a write. Commit this reserved bit only once
-      // setItem has returned and only for the same pending handoff.
+      // The destination carries its own receipt even if the process
+      // stops before the optional marker acknowledgement.
       const acknowledge = () => {
         try {
           if (storage.getItem(DISABLE_KEY) !== text) return;
           intent.independent = 1;
           storage.setItem(DISABLE_KEY, JSON.stringify(marker));
-        } catch { /* The destination succeeded. Recovery accepts an unacknowledged start. */ }
+        } catch { /* The tagged destination already committed. */ }
       };
-      if (wishlist) acknowledge.prefix = independentPrefix(marker.nonce);
+      acknowledge.prefix = independentPrefix(marker.nonce);
       return acknowledge;
     }
-    if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) :
-        revision === marker.nonce) intent.verified = 1;
-    else return;
+    if (wishlist ? previous.startsWith(wishlistReceipt(marker.nonce)) : revision === marker.nonce) {
+      intent.verified = 1;
+    } else if (!independent && !intent.independent && !marker.seen?.[bit]) return;
+  }
+
+  if (((marker.undone | marker.cleaned) & bit) || (pending && !intent.verified)) {
+    const prior = previous == null ? [] : rows(previous);
+    const after = rows(next);
+    if (!Array.isArray(prior) || !Array.isArray(after)) return;
+    const index = value => rowIndex(marker.nonce, value);
+    const content = row => index({ ...row, id: null });
+    // Carry the unacknowledged insertion across intervening saves. A
+    // different watch, even one added at the front, cannot retire it.
+    if (independent && !intent?.independent) marker.retry = prior.map(content);
+    if (pending && marker.retry) {
+      const ids = new Set(prior.map(row => row.id));
+      const live = new Set(prior.map(content));
+      marker.retry = marker.retry.filter(key => live.has(key));
+      if (after.some(row => !ids.has(row.id) && marker.retry.includes(content(row)))) {
+        throw Error('This watch is already saved. Check your saved watches before trying again.');
+      }
+    }
+    if (pending && independent) intent.independent = 1;
+    // The same evidence applies to the first replacement of a tagged
+    // compensation, a neutral placeholder and every subsequent write.
+    // Only index changed predecessor fields, never their plaintext.
+    const seen = new Set(marker.seen?.[bit]);
+    const copies = new Map(after.map(row => [row.id, row]));
+    for (const row of prior) {
+      seen.add(index(row));
+      const copy = copies.get(row.id);
+      if (!copy) continue;
+      for (const field of new Set([...Object.keys(row), ...Object.keys(copy)])) {
+        if (JSON.stringify(row[field]) !== JSON.stringify(copy[field])) {
+          seen.add(index([row.id, field, row[field]]));
+        }
+      }
+    }
+    (marker.seen ??= {})[bit] = [...seen];
   }
   storage.setItem(DISABLE_KEY, JSON.stringify(marker));
 }
@@ -116,7 +135,7 @@ export function withRollbackReceipt(operation) {
 }
 
 function pendingReceipt(storage, text) {
-  if (recovering || (!text?.startsWith('\n') && !text?.includes('"rollback"'))) return;
+  if (recovering || !text) return;
   try {
     const journal = JSON.parse(storage.getItem(journalKey));
     if (typeof journal?.rollbackToken !== 'string') return;
@@ -127,9 +146,17 @@ function pendingReceipt(storage, text) {
 }
 
 export function collectionRead(storage, text) {
-  if (recovering || !text?.includes('"rollback"')) return text;
+  if (recovering || !text) return text;
+  // Keep the shared store's optimistic revision identical to its serialization.
+  if (text.startsWith(' \n')) {
+    try {
+      const marker = JSON.parse(storage.getItem(DISABLE_KEY));
+      if (marker?.nonce && text.startsWith(independentPrefix(marker.nonce))) return text.trimStart();
+    } catch { /* Preserve the original bytes. */ }
+  }
   try {
     const data = JSON.parse(text);
+    if (!data?.held?.length) return text;
     const token = pendingReceipt(storage, text)?.rollbackToken;
     // Orphans can outlive their journal. Only hide single-key legacy
     // tokens, never an owner's record with an additional property.
@@ -142,23 +169,17 @@ export function collectionRead(storage, text) {
 }
 
 export function witnessRollback(storage, previous) {
-  if (!recovering && previous && !previous.startsWith('\n') && !previous.includes('"rollback"')) {
-    // Record a writer replacing the exact prepublication revision. Even
-    // a subsequent restore of matching fields cannot prove publication.
-    let pending;
-    try { pending = JSON.parse(storage.getItem(journalKey)); }
-    catch { return; } // An unreadable journal cannot attest to a revision.
-    if (pending?.rollbackToken && !pending.rollbackReceipt && !pending.published &&
-        pending.rollbackServices?.inputRevision && JSON.parse(previous).revision === pending.rollbackServices.inputRevision) {
-      pending.rollbackRejected = 1;
-      storage.setItem(journalKey, JSON.stringify(pending));
-    }
-  }
-  const journal = pendingReceipt(storage, previous);
-  if (journal && !journal.rollbackReceipt && !journal.rollbackRejected) {
-    journal.rollbackReceipt = 1;
-    storage.setItem(journalKey, JSON.stringify(journal));
-  }
+  if (recovering || !previous) return;
+  let journal, revision;
+  try {
+    journal = JSON.parse(storage.getItem(journalKey));
+    if (!journal?.rollbackToken || journal.rollbackReceipt || journal.published || journal.rollbackRejected) return;
+    revision = JSON.parse(previous).revision;
+  } catch { return; }
+  if (pendingReceipt(storage, previous)) journal.rollbackReceipt = 1;
+  else if (revision && revision === journal.rollbackServices?.inputRevision) journal.rollbackRejected = 1;
+  else return;
+  storage.setItem(journalKey, JSON.stringify(journal));
 }
 
 export function collectionBoundary(storage) {
@@ -178,7 +199,7 @@ export function collectionBoundary(storage) {
       acknowledge = witnessDestination(this, key, previous, false, value);
       witnessRollback(this, previous);
     }
-    const result = setItem.call(this, key, value);
+    const result = setItem.call(this, key, acknowledge ? acknowledge.prefix + value : value);
     acknowledge?.();
     return result;
   };

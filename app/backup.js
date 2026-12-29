@@ -991,7 +991,7 @@ function pairDatedRows(written, rows, live = null) {
             prior.some(peer => related(peer) && [...writes].some(entry => entry.row.cost === peer.row.cost));
           if (matches.length === 1 && (write.row.nextDate
               ? write.row.nextDate === matches[0].row.nextDate
-              : !matches[0].row.nextDate && (related(matches[0]) || renamedGroup)) &&
+              : related(matches[0]) || (!matches[0].row.nextDate && renamedGroup)) &&
               ![...writes].some(other => other !== write && other.row.cost === write.row.cost)) {
             pairs.push([write, matches[0]]);
           }
@@ -1190,18 +1190,12 @@ function restoredServices(snapshot, current) {
   const targets = new Map(checkpoint.restored);
   for (const id of input.keys()) if (!targets.has(id) && live.has(id)) return false;
   if (snapshot.rollbackToken && snapshot.rollbackReceipt === 0) {
-    // A standalone writer strips the prefix. Require the complete
-    // restored membership and service checkpoint apart from the single
-    // subsequent edit. A partial merge cannot certify missing rows.
-    const missing = [...targets.keys()].filter(id => !live.has(id));
-    if (missing.length > 1 || ![...input.keys()].every(id =>
-        !targets.has(id) || same(live.get(id), targets.get(id)))) return false;
-    const fields = checkpoint.fields ?? [];
-    const matched = fields.filter(([id, field, before, restored]) =>
-      watches.has(id) && !same(before, restored) && same(watches.get(id)[field] ?? null, restored));
-    const returned = [...targets.keys()].filter(id => !input.has(id) && live.has(id));
-    return missing.length ? matched.length > 0 && matched.length === fields.length :
-      matched.length > 0 || (returned.length > 0 && fields.length <= 1);
+    // A standalone writer can strip the receipt and delete any number
+    // of restored watches. A witnessed input replacement already vetoed
+    // publication above. Otherwise use surviving transitions, not counts.
+    return checkpoint.restored.some(([id]) => !input.has(id) && live.has(id)) ||
+      (checkpoint.fields ?? []).some(([id, field, before, restored]) =>
+        watches.has(id) && !same(before, restored) && same(watches.get(id)[field] ?? null, restored));
   }
   for (const [id, restored] of checkpoint.restored) {
     if (!live.has(id)) return false;

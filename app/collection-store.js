@@ -160,7 +160,7 @@ function observeStorageEvent(event) {
   if (event.storageArea !== storageRef) return;
   const history = event.key === COLLECTION && event.oldValue;
   const firstCopy = (event.key === WISHLIST || event.key === COLLECTION) && event.newValue &&
-    (mode === 'locking' || mode === 'locked') && revision === 1;
+    (mode === 'locking' || mode === 'locked' || mode === 'unlocked') && revision === 1;
   if (firstCopy || (history && (mode === 'locking' || (mode === 'locked' && raw.get(observationWatermark))))) {
     // Events from another realm may arrive after the key has been dropped.
     // Persist only envelope-bound fingerprints, never service or watch data.
@@ -169,7 +169,10 @@ function observeStorageEvent(event) {
       const rows = history ? JSON.parse(event.oldValue).watches : [];
       const base = await rotationPhotoDigest(visibilityKey, envelope);
       const seen = new Set(JSON.parse(raw.get(visibilityKey) ?? '[]'));
-      if (firstCopy) seen.add(await rotationPhotoDigest(base, event.key + event.newValue));
+      if (firstCopy) {
+        seen.add(await rotationPhotoDigest(base, event.key + event.newValue));
+        if (event.oldValue == null) seen.add(await rotationPhotoDigest(base, 'vacant:' + event.key + event.newValue));
+      }
       for (const row of rows) if (row.vault?.services?.length) {
         seen.add(await serviceFingerprint(base, row));
       }
@@ -1682,14 +1685,11 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       const prior = new Map(payload.entries).get(name), text = raw.get(name);
       if (payload.reconciled?.[name] || !prior || !text || prior === text) continue;
       const digest = await rotationPhotoDigest(base, name + text);
-      if (!JSON.parse(raw.get(visibilityKey) ?? '[]').includes(digest) || raw.get(name) !== text) continue;
-      try {
-        const rows = data => name === COLLECTION ? JSON.parse(data).watches : JSON.parse(data);
-        const ids = new Set(rows(text).map(row => row.id));
-        if (rows(prior).every(row => ids.has(row.id))) {
-          (payload.reconciled ??= {})[name] = { plain: prior, sealed: prior, pending: true, sparse: true };
-        }
-      } catch { /* Keep unreadable copies separate. */ }
+      const seen = new Set(JSON.parse(raw.get(visibilityKey) ?? '[]'));
+      if (!seen.has(digest) || raw.get(name) !== text) continue;
+      const vacant = seen.has(await rotationPhotoDigest(base, 'vacant:' + name + text));
+      (payload.reconciled ??= {})[name] = { plain: prior, sealed: prior, pending: true, sparse: true,
+        unpublished: true, independentStart: vacant };
     }
   }
   const independent = !setup && !disabling && !retryMetadata &&
@@ -1974,18 +1974,22 @@ async function discardLockedCopies(disabling, values, baselines, key) {
       raw.set(intent.name, input);
     }
   }
+  // All rebuilt destinations use the same evidence. The former input
+  // is a comparison source, never proof that a new writer saw its rows.
+  function rebuilding(name, sealed, plain, independentStart) {
+    result[name] = { plain: plain ?? emptyDestination(name), sealed, pending: true,
+      unpublished: true, independentStart, nonce, seen: marker.seen?.[bit(name)],
+      sequence: baselines?.[name]?.sequence };
+  }
   for (const [name, text] of plaintextEntries()) {
+    const seen = marker.seen?.[bit(name)];
     if (marker.undone & bit(name)) {
-      if (marker.seen?.[bit(name)] && saved.has(name)) {
-        result[name] = { plain: saved.get('before:' + name) ?? emptyDestination(name), sealed: saved.get(name),
-          pending: true, unpublished: true, seen: marker.seen[bit(name)], nonce };
-      }
+      if (seen && saved.has(name)) rebuilding(name, saved.get(name), saved.get('before:' + name), true);
       continue;
     }
     if ((marker.cleaned & bit(name)) ||
         ((marker.cleaning & bit(name)) && text !== saved.get(name))) {
-      // The writer started after recovery emptied the destination.
-      result[name] = { plain: emptyDestination(name), sealed: saved.get(name), pending: true, unpublished: true };
+      rebuilding(name, saved.get(name), null, Boolean(seen));
       continue;
     }
     if (copies.includes(await rotationPhotoDigest(nonce, JSON.stringify([name, text]))) &&
@@ -2013,9 +2017,7 @@ async function discardLockedCopies(disabling, values, baselines, key) {
           if (!published && intent.verified === 0) {
             // A separate writer may have merged a partial backup into
             // the vacant store. Shared IDs cannot prove publication.
-            result[name] = { plain: input ?? emptyDestination(name), sealed: source, pending: true, unpublished: true,
-              seen: marker.seen?.[bit(name)], nonce, independentStart: intent.independent === 1 || (name === WISHLIST && text.startsWith(independentPrefix(nonce))),
-              sequence: baselines?.[name]?.sequence };
+            rebuilding(name, source, input, intent.independent === 1 || text.startsWith(independentPrefix(nonce)));
             continue;
           }
           if (!published && intent.vacant === 1) {
@@ -2094,9 +2096,9 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     // cost alone to claim a renamed service. Dates can also be edited.
     const unmatched = pairs.filter(pair => pair.incoming === undefined && pair.target !== undefined);
     const preferences = [
+      (a, b) => label(a) === label(b) && a.date === b.date && a.cost === b.cost,
       (a, b) => a.nextDate && a.nextDate === b.nextDate && (a.date === b.date || a.cost === b.cost) &&
         label(a) === label(b),
-      (a, b) => label(a) === label(b) && a.date === b.date && a.cost === b.cost,
       (a, b) => a.nextDate && a.nextDate === b.nextDate && a.date === b.date && a.cost === b.cost &&
         !unmatched.some(other => other.incoming === undefined && label(other.item) === label(b)),
       (a, b) => label(a) === label(b) && (a.date === b.date || a.cost === b.cost),
@@ -2178,7 +2180,13 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
     if (object(copy) && object(row) && (old == null || object(old)) && (previous == null || object(previous))) {
       const result = { ...row };
       for (const key of new Set([...Object.keys(old ?? {}), ...Object.keys(copy)])) {
-        const value = edit(old?.[key], previous?.[key], copy[key], row[key], key, observed?.[key], watchId);
+        // A stale merge may be followed by a genuine edit to a different
+        // field. Only apply transitions from a witnessed protected value.
+        const independent = field === undefined && baseline?.independentStart && !visible.has(watchId);
+        const agreed = independent && witnessed.has(rowIndex(baseline.nonce, [watchId, key, previous?.[key]]));
+        if (independent && !agreed && !(baseline.sparse && empty(previous?.[key]))) continue;
+        const value = agreed && equal(previous?.[key], row[key]) ? copy[key] :
+          edit(old?.[key], previous?.[key], copy[key], row[key], key, observed?.[key], watchId);
         if (value === undefined) delete result[key];
         else Object.defineProperty(result, key, { value, enumerable: true, writable: true, configurable: true });
       }
@@ -2205,18 +2213,8 @@ async function reconcileCopy(name, prior, text, baseline, history, removing) {
       // deletion of any other watch it never saw.
       if (baseline?.unpublished && previous.has(id) && (field === 'collection' || field === 'wishlist')) {
         const original = previous.get(id);
-        if (witnessed.has(rowIndex(baseline.nonce, original))) {
-          visible.add(id);
-          old.set(id, original);
-        } else if (copy && !old.has(id)) {
-          // A first independent merge can be an older backup. Retain
-          // the protected version until a writer has seen that row.
-          if (baseline.independentStart && !equal(copy, original)) {
-            result.push(row);
-            continue;
-          }
-          old.set(id, original);
-        }
+        if (witnessed.has(rowIndex(baseline.nonce, original))) visible.add(id);
+        if (copy || visible.has(id)) old.set(id, original);
       }
       if (id != null && old.has(id) && (baseline?.independent || !equal(old.get(id), copy))) {
         const sealedBase = previous.get(id);
