@@ -15,12 +15,14 @@ export function appendEntry(entries, operation, kind, store, before, after) {
 // lifetime. Never compare an old intent directly to a later owner's save.
 export function replayStore(entries, store, current, merge) {
   let value = current;
-  const writes = entries.filter(entry => entry.store === store);
+  const writes = entries.filter(entry => entry.store === store && entry.kind !== 'photo');
   for (let i = writes.length - 1; i >= 0; --i) {
     const entry = writes[i];
     const observed = i + 1 < writes.length ? writes[i + 1].before : current;
     if (entry.kind === 'restore') {
-      if (observed === entry.after) break;
+      // Never subtract a failed import a second time from a later edit.
+      // Retry the restore only if its locked input was never replaced.
+      if (observed !== entry.before) break;
       continue;
     }
     if (entry.kind !== 'import' || observed === entry.before) continue;
@@ -41,7 +43,7 @@ export function validEntries(entries) {
 }
 
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-function equal(a, b) {
+export function equal(a, b) {
   if (a === b) return true;
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
   return Object.keys(a).length === Object.keys(b).length &&
@@ -67,6 +69,8 @@ function occurrences(source, destination) {
   }
   match(equal);
   match((a,b) => a?.id != null && a.id === b?.id);
+  match((a,b) => a?.record?.id != null && a.record.id === b?.record?.id && a.key === b.key);
+  match((a,b) => a?.date && a.date === b?.date && 'total_cents' in a && 'total_cents' in b);
   const service = row => record(row) && !row.id && 'date' in row && 'cost' in row;
   if (source.every(service) && destination.every(service)) {
     const fields = ['date', 'nextDate', 'cost', 'description'];
@@ -83,6 +87,10 @@ function occurrences(source, destination) {
 export function mergeEdit(target, before, after) {
   if (equal(before, after)) return target;
   if (equal(target, before)) return after;
+  if (before === undefined && record(target) && record(after) && after.id === target.id) {
+    // Older writers materialize empty Vault defaults while editing one field.
+    before = { id: target.id, legacyExpenses: 0, legacyName: '', services: [], warrantyDate: '', estimateDate: '' };
+  }
   if (record(before) && record(after) && record(target)) {
     const result = { ...target };
     for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
@@ -110,6 +118,7 @@ export function mergeEdit(target, before, after) {
     for (const slot of next.available) {
       const row = after[slot];
       if (row?.id != null && target.some(item => item?.id === row.id)) continue;
+      if (row?.record?.id != null && target.some(item => item?.record?.id === row.record.id && item.key === row.key)) continue;
       result.set(target.length + slot, row);
     }
     // An insertion before a known occurrence retains that position even
@@ -183,10 +192,15 @@ export async function publish(storage, key, operation, kind, store, before, afte
   if (storage.getItem(JOURNAL) !== original || storage.getItem(store) !== before) {
     throw Error('The Vault changed in another tab. Try again.');
   }
-  storage.setItem(JOURNAL, JSON.stringify([...log, entry]));
+  const updated = JSON.stringify([...log, entry]);
+  storage.setItem(JOURNAL, updated);
+  if (storage.getItem(JOURNAL) !== updated || storage.getItem(store) !== before) {
+    throw Error('The Vault changed in another tab. Try again.');
+  }
   if (after === null) storage.removeItem(store);
   else storage.setItem(store, after);
   if (storage.getItem(store) !== after) throw Error('The saved change could not be verified.');
+  return updated;
 }
 
 // A failed acknowledgement keeps the operation id for the caller's retry.
@@ -194,7 +208,7 @@ export async function publish(storage, key, operation, kind, store, before, afte
 const pending = new WeakMap();
 export async function independentWrite(storage, store, before, after, request) {
   const key = recipient(storage);
-  if (!key) return storage.setItem(store, after);
+  if (!key) return after === null ? storage.removeItem(store) : storage.setItem(store, after);
   let retries = pending.get(storage);
   if (!retries) pending.set(storage, retries = new Map());
   const signature = request && JSON.stringify([store, request]);
@@ -206,6 +220,7 @@ export async function independentWrite(storage, store, before, after, request) {
     }
   }
   if (signature) retries.set(signature, operation);
-  await publish(storage, key, operation, 'edit', store, before, after);
+  try { await publish(storage, key, operation, 'edit', store, before, after); }
+  catch (cause) { throw Error('The change could not be confirmed in storage. ' + cause.message, { cause }); }
   if (signature) retries.delete(signature);
 }
