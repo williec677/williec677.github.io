@@ -2,9 +2,12 @@ import { clearPhotoAfterIdentityEdit, savedPhoto } from './photos.js';
 import { button, make, setCount } from './collection-actions.js';
 export { setCount };
 import { modelLabel } from './model.js';
-import { backupText, dollars, dollarsToCents, has, longDate, MAX_FILE, moneyInput, needsBackup, openCollection, collectionNotice, parseBackup, summary, titleOf, today } from './collection-store.js';
+import { backupText, dollars, dollarsToCents, has, KEY, longDate, MAX_FILE, moneyInput, needsBackup, openCollection, collectionNotice, parseBackup, summary, titleOf, today } from './collection-store.js';
 
 const store = openCollection();
+const isSealed = () => localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null;
+const showSealed = el => { const a = make('a', "Open Collector's Vault"); a.href = '/app/'; el.replaceChildren('Your Vault is protected. Open the app to add or change watches. ', a); };
+navigator.locks?.request?.('mrtictoctalk:vault-open', { mode: 'shared' }, () => new Promise(() => {})).catch(() => {});
 let seq = 0;
 const allBrands = () => [...(document.getElementById('brand')?.options ?? [])].slice(1).map(option => option.value);
 const REMINDER = 'Your collection is saved only in this browser on this device. Clearing browser data or using private browsing erases it. Download a backup now and then.';
@@ -44,7 +47,6 @@ const ERAS = [['Not sure', 'unknown'], ['Modern (made recently)', 'modern'], ['V
 const CONDITION = [['Skip', ''], ['Like new'], ['Very good'], ['Good'], ['Worn'], ['Needs repair'], ['Not sure']];
 const BOX = [['Skip', ''], ['Box and papers'], ['Box only'], ['Papers only'], ['Neither'], ['Not sure']];
 
-// The form shows the watch identity and keeps every optional detail folded away.
 function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, saveLabel = 'Save', editing = false, ask = '' }) {
   const form = make('form', undefined, 'vault-form');
   form.noValidate = true;
@@ -88,7 +90,7 @@ function watchForm(item, { identity, brands = allBrands(), onSave, onCancel, sav
   const originalValues = new FormData(form);
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    // A double tap must never save twice.
+    if (isSealed()) { showSealed(status); return; }
     if (save.disabled) return;
     save.disabled = true;
     const next = { ...item };
@@ -157,8 +159,6 @@ function saved(panel, state) {
   done.focus();
 }
 
-// After a save the card says so. Add another asks first, so a second copy is never an accident.
-// A search result becomes a collection item.
 const asItem = value => value.maker ? { catalogue_id: value.id, brand: value.maker, model: modelLabel(value),
   reference: value.reference_number, era: value.historical ? 'vintage' : 'unknown', source: 'catalogue' } : value;
 
@@ -218,12 +218,10 @@ export function manualPanel(host = document.getElementById('vault'), brands = al
   heading.focus();
 }
 
-// Watches typed in by the owner say so plainly.
 export const MINE = 'Added by you. Not verified against manufacturer information.';
 const mine = item => item.catalogue_id ? [] : [make('p', MINE, 'hint vault-mine')];
 const ERA = { vintage: 'Vintage (older)', modern: 'Modern (made recently)' };
 
-// One watch, with every detail the owner saved. Edit and Delete live here, not on the dashboard.
 function watchView(host, item, brands, back, revision) {
   const heading = make('h2', titleOf(item));
   heading.tabIndex = -1;
@@ -250,6 +248,7 @@ function watchView(host, item, brands, back, revision) {
     const status = make('p', '', 'vault-status');
     status.setAttribute('role', 'status');
     const remove = button('Yes, delete', async () => {
+      if (isSealed()) { showSealed(status); return; }
       remove.disabled = true;
       try { back(await store.remove(item.id, revision), 'Watch deleted.'); }
       catch (error) { status.textContent = error.message; remove.disabled = false; }
@@ -303,7 +302,7 @@ export function showCollection(host = document.getElementById('vault'), brands =
   heading.tabIndex = -1;
   const status = make('p', '', 'vault-status');
   status.setAttribute('role', 'status');
-  const add = button('Add a Watch', () => manualPanel(host, brands, {}, true), 'primary vault-add');
+  const add = button('Add a Watch', () => { if (isSealed()) { showSealed(status); return; } manualPanel(host, brands, {}, true); }, 'primary vault-add');
   const body = make('div');
   const back = (state, note = '') => {
     if (state) document.dispatchEvent(new Event('collectionchange'));
@@ -316,7 +315,7 @@ export function showCollection(host = document.getElementById('vault'), brands =
     setCount(state);
     snapshot = state;
     reminder.hidden = !needsBackup(state);
-    status.textContent = [note, collectionNotice(state)].filter(Boolean).join(' ');
+    if (isSealed()) showSealed(status); else status.textContent = [note, collectionNotice(state)].filter(Boolean).join(' ');
     tools.hidden = false;
     add.hidden = downloadButton.disabled = !!state.error;
     updateImportButtons();
@@ -346,26 +345,38 @@ export function showCollection(host = document.getElementById('vault'), brands =
   };
   const file = make('input');
   Object.assign(file, { type: 'file', accept: '.json,application/json', hidden: true });
-  let pending;
-  const choose = mode => {
-    if (importing) return;
-    pending = { mode, revision: snapshot.revision };
-    file.click();
+
+  const hasKey = k => {
+    try {
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      return Array.isArray(v) ? v.length > 0 : !!(v && ((v.watches?.length) || (v.wear && Object.keys(v.wear).length) || (v.serials && Object.keys(v.serials).length)));
+    } catch { return true; }
   };
+  const filled = s => s.watches.length || s.error || hasKey('mrtictoctalk:app-wishlist:v1') || hasKey('mrtictoctalk:vault-extras:v1');
+  const filledMsg = 'This page can import only into an empty Vault. Nothing was changed. Keep your backup file.';
+  const mediaMsg = 'This backup includes photos or wear records that this page cannot import. Nothing was changed. Keep your backup file.';
+  let revision;
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     file.value = '';
-    if (!chosen || !pending || importing) return;
-    const { mode, revision } = pending;
-    pending = undefined;
+    if (!chosen || importing) return;
+    if (isSealed()) { showSealed(status); return; }
+    if (filled(store.load())) { status.textContent = filledMsg; return; }
     if (chosen.size > MAX_FILE) { status.textContent = 'Choose a backup file of 16 MB or less.'; return; }
-    importing = mergeButton.disabled = replaceButton.disabled = true;
+    importing = replaceButton.disabled = true;
     try {
-      const incoming = parseBackup(await chosen.text().catch(() => ''));
-      if (mode === 'replace' && !window.confirm('Replace all watches in this browser with this backup?')) return;
-      const state = await store.restore(incoming, mode, revision);
+      const raw = await chosen.text().catch(() => '');
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object' && ('vault_photos' in obj || 'vault_extras' in obj)) {
+        status.textContent = mediaMsg;
+        return;
+      }
+      const incoming = parseBackup(raw);
+      if (isSealed()) { showSealed(status); return; }
+      if (filled(store.load())) { status.textContent = filledMsg; return; }
+      const state = await store.restore(incoming, 'replace', revision);
       document.dispatchEvent(new Event('collectionchange'));
-      refresh(state, mode === 'replace' ? 'Collection restored.' : 'Backup merged into your collection.');
+      refresh(state, 'Collection restored.');
     } catch (error) { status.textContent = error.message; }
     finally { importing = false; updateImportButtons(); }
   });
@@ -375,14 +386,16 @@ export function showCollection(host = document.getElementById('vault'), brands =
       if (updated) refresh(updated, 'Your backup is ready to download.');
     } catch (error) { status.textContent = error.message; }
   }, 'quiet');
-  const mergeButton = button('Merge from a backup', () => choose('merge'), 'quiet');
-  const replaceButton = button('Restore from a backup', () => choose('replace'), 'quiet');
-  const updateImportButtons = () => {
-    mergeButton.disabled = importing || !!snapshot.error;
-    replaceButton.disabled = importing;
-  };
+  const replaceButton = button('Restore from a backup', () => {
+    if (importing) return;
+    if (isSealed()) { showSealed(status); return; }
+    if (filled(store.load())) { status.textContent = filledMsg; return; }
+    revision = snapshot.revision;
+    file.click();
+  }, 'quiet');
+  const updateImportButtons = () => { replaceButton.disabled = importing; };
   const tools = make('div', undefined, 'vault-actions');
-  tools.append(downloadButton, mergeButton, replaceButton, file);
+  tools.append(downloadButton, replaceButton, file);
   host.replaceChildren(heading, add, status, body, reminder, tools);
   const reload = (note = '') => {
     try {

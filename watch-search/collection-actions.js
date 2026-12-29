@@ -64,6 +64,7 @@ export function collectionActions(host, record, { short = false, onSave } = {}) 
   const add = button(short ? 'Add' : 'Add to My Collection', async () => {
     add.disabled = true;
     try {
+      if (localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null) { feedback.replaceChildren('Your Vault is protected. Open the app to add or change watches. ', link("Open Collector's Vault", '/app/')); return; }
       const photos = await loadPhotos().catch(() => undefined);
       const snapshot = store.load();
       if (snapshot.error) throw new Error(snapshot.error);
