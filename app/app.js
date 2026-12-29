@@ -1,4 +1,5 @@
-import { backupNeeded, noteChange, ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock, trackPhotoStore, verifiedBackupDate } from './vault-security-gate.js';
+import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
+import { backupNeeded, noteChange, trackPhotoStore, verifiedBackupDate } from './vault-backup-token.js';
 import { runExclusive } from './vault-exclusive.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {

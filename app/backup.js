@@ -3,9 +3,11 @@ import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs
 
 import { backupPortfolio, restorePortfolio, PREFS, readLocal } from './portfolio.mjs';
 import { decryptBackup, encryptBackup, isEncryptedBackup } from './crypto.mjs';
-import { RECOVERY_KEY, flush as flushEncrypted, refreshEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
+import * as encryptedStore from './collection-store.js';
+import { RECOVERY_KEY, flush as flushEncrypted, status as vaultStatus, verifyPersisted } from './collection-store.js';
+const refreshEncrypted = (...args) => encryptedStore.refreshEncrypted?.(...args);
 import { runExclusive } from './vault-exclusive.js';
-import { CHANGE_SEQ_KEY, bumpChangeSeq, readChangeSeq, readChangeToken, noteChange, backupNeeded, verifiedBackupDate, recordVerifiedBackup, adoptSavedDate, trackPhotoStore } from './vault-security-gate.js';
+import { CHANGE_SEQ_KEY, bumpChangeSeq, readChangeSeq, readChangeToken, noteChange, backupNeeded, verifiedBackupDate, recordVerifiedBackup, adoptSavedDate, trackPhotoStore } from './vault-backup-token.js';
 export { CHANGE_SEQ_KEY, bumpChangeSeq, readChangeSeq, backupNeeded, verifiedBackupDate, trackPhotoStore };
 import { backupStatusText, mergePreferences, readArchive, splitArchive } from './vault-organize.mjs';
 
@@ -181,7 +183,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
         staged?.recordIncoming?.(
           incoming.watches.map(w => w.id),
           apart.photos ? Object.keys(apart.photos) : [],
-          ['mrtictoctalk:collection:v1', 'mrtictoctalk:app-extras:v1', 'mrtictoctalk:app-portfolio:v1'],
+          ['mrtictoctalk:collection:v1', 'mrtictoctalk:vault-extras:v1', 'mrtictoctalk:app-binders:v1'],
           incoming.watches
         );
         const result = await restoreRecords(incoming, action, current);
@@ -254,7 +256,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
 // ---------- Full Vault bundle (one file for moving to vault.mrtictoctalk.com) ----------
 const FORMAT_VERSION = 2;
-const APP_VERSION = 'vault-sw-53';
+const APP_VERSION = 'vault-sw-54';
 export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
@@ -665,6 +667,21 @@ async function confirmVaultEmptyAfterUndo(latestPhotos) {
 
 
 function emptyStartHasNewerData(journal, liveCol) {
+  if (Array.isArray(journal.incomingKeys)) {
+    const incomingKeySet = new Set(journal.incomingKeys);
+    for (const extraKey of ['mrtictoctalk:app-wishlist:v1', 'mrtictoctalk:vault-extras:v1', 'mrtictoctalk:app-binders:v1']) {
+      if (incomingKeySet.has(extraKey)) continue;
+    const liveVal = localStorage.getItem(extraKey);
+    const snapVal = journal.keys?.[extraKey] ?? null;
+    if (liveVal !== null && liveVal !== snapVal) {
+      try {
+        const parsed = JSON.parse(liveVal);
+        const nonEmpty = Array.isArray(parsed) ? parsed.length > 0 : (parsed && typeof parsed === 'object' ? Object.keys(parsed).length > 0 : Boolean(parsed));
+        if (nonEmpty) return true;
+      } catch { return true; }
+    }
+    }
+  }
   if (liveCol === null || liveCol === (journal.keys?.[COL_KEY] ?? null)) return false;
   let live;
   try { live = JSON.parse(liveCol); } catch { return true; }
@@ -763,6 +780,7 @@ export async function stagedImport(latestPhotos, work, verify) {
       if (now !== (snapshot.keys?.[key] ?? null)) writtenKeys[key] = now;
     }
     let writtenPhotos = null;
+    let photoReadFailed = false;
     if (latestPhotos) {
       try {
         const nowPhotos = (await photoRecords(await latestPhotos())) ?? {};
@@ -771,16 +789,18 @@ export async function stagedImport(latestPhotos, work, verify) {
         for (const [id, data] of Object.entries(nowPhotos)) {
           if (prevPhotos[id] !== data) writtenPhotos[id] = data;
         }
-      } catch { /* Handled by empty re-read. */ }
+      } catch { photoReadFailed = true; }
     }
-    return { writtenKeys, writtenPhotos };
+    return { writtenKeys, writtenPhotos, photoReadFailed };
   };
   const rollback = async () => {
     if (snapshot.emptyStart) {
-      const { writtenKeys, writtenPhotos } = await captureOwnWrites();
+      const { writtenKeys, writtenPhotos, photoReadFailed } = await captureOwnWrites();
       await undoOwnEmptyWrites(snapshot, writtenKeys, writtenPhotos, latestPhotos);
+      if (photoReadFailed) throw Error('Photos could not be verified during rollback.');
+      const emptyAfter = await confirmVaultEmptyAfterUndo(latestPhotos);
       await clearJournal();
-      return await confirmVaultEmptyAfterUndo(latestPhotos);
+      return emptyAfter;
     }
     await restoreVaultSnapshot(snapshot, latestPhotos);
     await clearJournal();
@@ -1585,6 +1605,10 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
       noteChange();
       const reminder = byId('backup-reminder');
       if (reminder) reminder.hidden = false;
+      const allowUnencrypted = typeof window !== 'undefined' && typeof window.confirm === 'function'
+        ? window.confirm('Your encrypted Full Vault backup is over 96 MB and cannot be saved in one encrypted file.\n\nDownload an UNENCRYPTED records-only backup (no photos) instead? Choose Cancel to save nothing.')
+        : false;
+      if (!allowUnencrypted) return 'Encrypted Full Vault backup is over 96 MB and was not saved. No unencrypted file was downloaded.';
       return await recordsOnlyFallback(db, 'encrypted Full Vault backup');
     }
     download(encrypted, 'MrTicTocTalk-Full-Vault-Encrypted.cvault', 'application/json');

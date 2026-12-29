@@ -225,7 +225,7 @@ test('privacy: saved Collection and Wishlist paths never use split search shards
 
 test('service worker v43 precaches the router, keeps the full index, and caches search shards on demand', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 53;/);
+  assert.match(source, /const VERSION = 54;/);
   const handlers = new Map();
   const stores = new Map();
   const open = async name => {
@@ -255,11 +255,11 @@ test('service worker v43 precaches the router, keeps the full index, and caches 
       const url = new URL(typeof request === 'string' ? request : request.url);
       const file = path.join(root, url.pathname.slice(1));
       if (!fs.existsSync(file)) return new Response('', { status: 404 });
-      return new Response(fs.readFileSync(file), { status: 200, headers: { 'content-type': 'application/json' } });
+      return new Response(fs.readFileSync(fs.statSync(file).isDirectory() ? path.join(file, 'index.html') : file), { status: 200, headers: { 'content-type': 'application/json' } });
     }
   });
   await new Promise((resolve, reject) => handlers.get('install')({ waitUntil: task => task.then(resolve, reject) }));
-  const shell = stores.get('mrtictoctalk-vault-app-shell-53');
+  const shell = stores.get('mrtictoctalk-vault-app-shell-54');
   for (const file of ['/watch-search/data/search-router.json', '/watch-search/data/search-index.json', '/watch-search/lookup/nicknames.json']) {
     assert.ok([...shell.keys()].some(key => key.endsWith(file)), file + ' precached');
   }
@@ -372,7 +372,21 @@ for (const serviceWorkers of ['block', 'allow']) {
         assert.ok(beforePaint.includes('/watch-search/data/search-router.json'), query + ': router answered the cold search');
         const shards = beforePaint.filter(p => p.startsWith('/watch-search/data/search-shards/'));
         assert.ok(shards.length >= 1 && shards.length <= 2, query + ': 1 or 2 shards answered, got ' + shards.join(' '));
-        const ids = await page.$$eval('#results li', rows => rows.map(row => row.dataset.record));
+        // Wait for the final rendered list for the full query so a brief redraw (such as the
+        // boot-to-app handoff in app/app.js) cannot be sampled while #results is momentarily cleared.
+        const settled = await page.waitForFunction(expectedQuery => {
+          const input = document.getElementById('query');
+          const list = document.getElementById('results');
+          const status = document.getElementById('search-status');
+          if (!input || !list || input.value !== expectedQuery) return null;
+          if (list.getAttribute('aria-busy') === 'true') return null;
+          const rows = list.querySelectorAll('li');
+          if (rows.length > 0) return Array.from(rows, row => row.dataset.record);
+          const statusText = status && !status.hidden ? (status.textContent || '').trim() : '';
+          if (/no (matches|watches matched)/i.test(statusText)) return [];
+          return null;
+        }, query, { timeout: 10000 });
+        const ids = await settled.jsonValue();
         const expected = full.lookup.query(query).watches.map(record => record.id);
         assert.ok(ids.length >= 1, query + ' shows results');
         assert.deepEqual(ids, expected.slice(0, ids.length), query + ': split results match the full index order');
@@ -431,7 +445,7 @@ test('browser: saved Collection and Wishlist reloads make zero search shard requ
 
 test('SW v43 cold-boot modules are precached and layout keeps cold startup lean', () => {
   const sw = read('app/sw.js');
-  assert.match(sw, /const VERSION = 53;/);
+  assert.match(sw, /const VERSION = 54;/);
   for (const asset of ['/app/boot-app.js', '/app/split-search.mjs', '/app/vault-security-gate.js', '/app/vault-secondary.css']) {
     assert.ok(sw.includes("'" + asset + "'"), asset + ' must be in sw.js STATIC precache list');
   }
@@ -535,7 +549,7 @@ test('browser: cold-boot Manual Add and cold search Add hand off to the full app
 
 test('SW v45 preload credentials match the cold-boot fetches and the router preload is high priority', () => {
   const sw = read('app/sw.js');
-  assert.match(sw, /const VERSION = 53;/);
+  assert.match(sw, /const VERSION = 54;/);
   const boot = read('app/boot-app.js');
   const layout = read('_layouts/vault-app.html');
   // <link rel="preload" as="fetch" crossorigin> uses CORS mode with credentials 'same-origin'.

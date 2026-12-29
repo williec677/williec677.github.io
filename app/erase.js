@@ -1,7 +1,12 @@
 import { runExclusive } from './vault-exclusive.js';
-import { buildBundle, hasSessionBackup, vaultIsEmpty, verifyBackupFileForErase } from './backup.js';
+import * as backupMod from './backup.js';
+const buildBundle = (...args) => backupMod.buildBundle(...args);
+const hasSessionBackup = (...args) => Boolean(backupMod.hasSessionBackup?.(...args));
+const vaultIsEmpty = (...args) => backupMod.vaultIsEmpty(...args);
+const verifyBackupFileForErase = (...args) => backupMod.verifyBackupFileForErase(...args);
 import { status as vaultStatus } from './collection-store.js';
-import { readChangeToken, vaultHasData } from './vault-security-gate.js';
+import { isLocked } from './vault-security-gate.js';
+import { readChangeToken, vaultHasData } from './vault-backup-token.js';
 // Permanently Erase All Data for Collector's Vault (/app/).
 // Wipes every record the app can reach in this browser: current, legacy, recovery and
 // conflicting records in localStorage, sessionStorage, Vault IndexedDB databases (owner photos
@@ -11,6 +16,7 @@ import { readChangeToken, vaultHasData } from './vault-security-gate.js';
 // are outside app control.
 
 export const OPT_OUT_KEY = 'mrtictoctalk:vault-analytics-optout';
+export const ERASE_PENDING_KEY = 'mrtictoctalk:app-erase-pending:v1';
 export const KNOWN_KEYS = Object.freeze([
   'mrtictoctalk:collection:v1',
   'mrtictoctalk:collection:v1:legacy-backup',
@@ -32,7 +38,7 @@ const KNOWN_LOCK_DBS = ['mrtictoctalk:collection:v1:lock', 'mrtictoctalk:/collec
 const PHOTO_JOURNAL_DB = 'mrtictoctalk-vault-import-photos';
 const ERASED_FLAG = 'vaultErased';
 
-export const isVaultKey = key => typeof key === 'string' && key !== OPT_OUT_KEY &&
+export const isVaultKey = key => typeof key === 'string' && key !== OPT_OUT_KEY && key !== ERASE_PENDING_KEY &&
   VAULT_PREFIXES.some(prefix => key.startsWith(prefix));
 
 function wipeWebStorage(storage) {
@@ -220,6 +226,7 @@ function remaining(env) {
 
 export async function permanentlyEraseAllData(env = globalThis) {
   const report = { localStorage: [], sessionStorage: [], databases: [], caches: [], workers: 0, remaining: [] };
+  try { env.localStorage?.setItem(ERASE_PENDING_KEY, '1'); } catch { /* Storage may be read-only. */ }
   report.localStorage = wipeWebStorage(env.localStorage);
   // sessionStorage.clear() can throw after the encryption module loads, so remove session keys one by one.
   try {
@@ -256,8 +263,71 @@ export async function permanentlyEraseAllData(env = globalThis) {
   } catch { report.cachesLeft = []; }
   report.complete = report.remaining.length === 0 && report.databasesBlocked.length === 0 &&
     (report.cachesLeft ?? []).length === 0;
+  if (report.complete) {
+    try { env.localStorage?.removeItem(ERASE_PENDING_KEY); } catch { /* Best effort. */ }
+  }
   report.ok = report.complete;
   return report;
+}
+
+// Boot-time resume after an Erase All that did not finish (for example the browser closed between
+// clearing localStorage and deleting the photo database). It only removes orphaned photo databases,
+// only while holding the exclusive Vault lock, and only when no Vault data is in localStorage.
+// If any Vault data exists (a watch added later, a Wishlist, extras, binders, a sealed Vault, a
+// recovery copy), nothing is deleted and the marker is cleared. If the lock is not available, nothing
+// is deleted and the marker stays for the next open. Never throws.
+const RESUME_DATA_KEYS = [
+  'mrtictoctalk:vault-sealed:v1', 'mrtictoctalk:vault-sealed-staging:v1',
+  'mrtictoctalk:collection:v1', 'mrtictoctalk:collection:v1:legacy-backup', 'mrtictoctalk:my-collection',
+  'mrtictoctalk:/collector-vault/:v2', 'mrtictoctalk:app-before-replace:v1', 'mrtictoctalk:app-wishlist:v1',
+  'mrtictoctalk:app-binders:v1', 'mrtictoctalk:app-value-history:v1', 'mrtictoctalk:vault-extras:v1',
+  'mrtictoctalk:app-dismissed-ownership:v1', 'mrtictoctalk:app-import-journal:v1'
+];
+function resumeHasVaultData(storage) {
+  // Fails safe: unreadable storage counts as data present.
+  try {
+    for (const key of RESUME_DATA_KEYS) if (storage.getItem(key) !== null) return true;
+    for (let i = 0; i < storage.length; i++) {
+      if (storage.key(i)?.startsWith('mrtictoctalk:/collector-vault/:v1:')) return true;
+    }
+    return false;
+  } catch { return true; }
+}
+
+export async function resumeInterruptedErase(env = globalThis) {
+  const storage = env.localStorage;
+  try {
+    if (!storage || storage.getItem(ERASE_PENDING_KEY) !== '1') return { resumed: false };
+    const { runExclusive } = await import('./vault-exclusive.js');
+    return await runExclusive('recover', async () => {
+      if (storage.getItem(ERASE_PENDING_KEY) !== '1') return { resumed: false };
+      if (resumeHasVaultData(storage)) {
+        storage.removeItem(ERASE_PENDING_KEY);
+        return { resumed: true, cleaned: false, keptData: true };
+      }
+      const idb = env.indexedDB;
+      if (idb) {
+        const waitMs = Number.isFinite(env?.eraseDeleteWaitMs) && env.eraseDeleteWaitMs > 0 ? env.eraseDeleteWaitMs : DELETE_WAIT_MS;
+        for (const name of [PHOTO_DB, PHOTO_JOURNAL_DB]) {
+          // Check again right before each delete.
+          if (resumeHasVaultData(storage)) {
+            storage.removeItem(ERASE_PENDING_KEY);
+            return { resumed: true, cleaned: false, keptData: true };
+          }
+          await closeOwnConnections(env);
+          const deleted = await deleteDatabase(idb, name, waitMs);
+          const left = await countRecords(idb, name);
+          if (!deleted.ok || left.ok !== true || left.count !== 0) return { resumed: true, cleaned: false };
+        }
+      }
+      if (resumeHasVaultData(storage)) return { resumed: true, cleaned: true, keptData: true };
+      storage.removeItem(ERASE_PENDING_KEY);
+      return { resumed: true, cleaned: true };
+    });
+  } catch {
+    // Lock unavailable or cleanup failed: leave the marker for the next open. Boot continues.
+    return { resumed: false, deferred: true };
+  }
 }
 
 export function eraseFailureMessage(report) {
@@ -324,6 +394,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   const close = () => { if (!erasing) dialog.close(); };
 
   open.addEventListener('click', async () => {
+    if (isLocked()) { if (pageFeedback) pageFeedback.textContent = 'Your Vault is locked. Unlock or reload before erasing.'; return; }
     reset();
     vaultWasEmpty = await isEmptyNow();
     if (!vaultWasEmpty && backupGate) {
@@ -396,6 +467,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   input.addEventListener('input', () => { confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE'; });
 
   confirmButton.addEventListener('click', async () => {
+    if (isLocked()) { feedback.textContent = 'Your Vault is locked. Unlock or reload before erasing.'; return; }
     if (erasing || input.value.trim().toUpperCase() !== 'ERASE') return;
     if (!vaultWasEmpty && !skipBackup) {
       if (verifiedToken === null || verifiedToken !== readChangeToken()) {
@@ -409,9 +481,11 @@ export function setupErase({ db, latestPhotos, status } = {}) {
     let report;
     try {
       report = await runExclusive('erase', async () => {
-        if (!skipBackup && vaultHasData()) {
+        if (!skipBackup && !(await isEmptyNow())) {
           if (verifiedToken === null || verifiedToken !== readChangeToken()) {
-            throw Error('Your Vault changed after verification. Save a new Full Vault backup and verify it before erasing.');
+            const err = Error('Your Vault changed after verification. Save a new Full Vault backup and verify it before erasing.');
+            err.needsBackupGate = true;
+            throw err;
           }
         }
         return await permanentlyEraseAllData();
@@ -419,6 +493,14 @@ export function setupErase({ db, latestPhotos, status } = {}) {
     }
     catch (error) {
       erasing = false;
+      if (error?.needsBackupGate && backupGate) {
+        vaultWasEmpty = false;
+        backupGate.hidden = false;
+        stepOne.hidden = false;
+        stepTwo.hidden = true;
+        continueButton.disabled = true;
+        if (verifyStatus) verifyStatus.textContent = error.message;
+      }
       confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
       feedback.textContent = 'Some data could not be erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
       return;

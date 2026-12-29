@@ -345,9 +345,9 @@ test('inline CSS and boot JS stay byte identical and CSP hashes match, SW is v46
   assert.ok(csp.includes("'sha256-" + hash(boot) + "'"));
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.doesNotMatch(csp, /unsafe-inline/);
-  assert.equal(hash(boot), 'donQYOFGjM28G42qYWIaV7xG1r0kI5FKSDzi9FvImJs=');
+  assert.equal(hash(boot), '8o3LTOmdsiXXB9KBhk8t9VuD0gYnR5HVkxcK3Qxd0GE=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 53;/);
+  assert.match(read('app/sw.js'), /const VERSION = 54;/);
 });
 
 test('every service worker precache path exists', () => {

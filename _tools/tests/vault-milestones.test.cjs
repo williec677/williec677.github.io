@@ -78,7 +78,7 @@ test('service worker v22 precaches milestones and compare and removes v20 caches
   vm.runInNewContext(source, { self, URL, Request, Response,
     caches: { open: async () => ({ addAll: async requests => {
       for (const request of requests) cached.push(new URL(typeof request === 'string' ? request : request.url).pathname);
-    }, put: async () => {} }), keys: async () => keys, delete: async key => { removed.push(key); return true; } },
+    }, put: async request => { cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); } }), keys: async () => keys, delete: async key => { removed.push(key); return true; } },
     fetch: async () => new Response(index) });
   const run = name => new Promise((resolve, reject) => handlers.get(name)({ waitUntil: task => task.then(resolve, reject) }));
   await run('install');

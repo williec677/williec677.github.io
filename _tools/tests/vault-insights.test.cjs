@@ -125,7 +125,7 @@ async function worker() {
   vm.runInNewContext(source, { self: { location: { origin: 'https://mrtictoctalk.com' }, clients: { claim: async () => {} },
     addEventListener: (name, fn) => handlers.set(name, fn) }, URL, Request, Response,
     caches: { open: async () => ({ addAll: async requests => {
-      for (const request of requests) cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); }, put: async () => {} }) },
+      for (const request of requests) cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); }, put: async request => { cached.push(new URL(typeof request === 'string' ? request : request.url).pathname); } }) },
     fetch: async () => new Response(index) });
   await new Promise((resolve, reject) => handlers.get('install')({ waitUntil: task => task.then(resolve, reject) }));
   return { source, cached };

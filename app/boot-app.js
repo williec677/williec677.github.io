@@ -63,10 +63,144 @@ try {
   }
 } catch { /* The empty Vault still shows. */ }
 
+let bootGuardRestores = null;
+let bootFailureShown = false;
+function blockBootWrites() {
+  if (bootGuardRestores) return;
+  const restores = [];
+  const err = () => Error('Your Vault could not finish opening. Reload to try again.');
+  try {
+    const s = globalThis.localStorage;
+    if (s) {
+      const proto = Object.getPrototypeOf(s);
+      for (const m of ['setItem', 'removeItem', 'clear']) {
+        const orig = proto[m];
+        proto[m] = function (...args) {
+          if (this === globalThis.localStorage) throw err();
+          return orig.apply(this, args);
+        };
+        restores.push(() => { proto[m] = orig; });
+      }
+    }
+  } catch { /* Storage unavailable. */ }
+  try {
+    if (globalThis.IDBObjectStore?.prototype) {
+      for (const m of ['put', 'add', 'delete', 'clear']) {
+        const orig = globalThis.IDBObjectStore.prototype[m];
+        globalThis.IDBObjectStore.prototype[m] = function () { throw err(); };
+        restores.push(() => { globalThis.IDBObjectStore.prototype[m] = orig; });
+      }
+    }
+    if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
+      const orig = globalThis.IDBFactory.prototype.deleteDatabase;
+      globalThis.IDBFactory.prototype.deleteDatabase = function () { throw err(); };
+      restores.push(() => { globalThis.IDBFactory.prototype.deleteDatabase = orig; });
+    }
+  } catch { /* IndexedDB unavailable. */ }
+  bootGuardRestores = restores;
+}
+function removeBootWriteGuard() {
+  if (!bootGuardRestores) return;
+  const restores = bootGuardRestores;
+  bootGuardRestores = null;
+  for (let i = restores.length - 1; i >= 0; i--) {
+    try { restores[i](); } catch { /* Best effort restore. */ }
+  }
+}
+function hideBootFailure() {
+  if (!bootFailureShown) return;
+  bootFailureShown = false;
+  if (typeof document === 'undefined') return;
+  for (const el of document.querySelectorAll('[data-vault-boot-error]')) el.remove();
+  const main = document.querySelector('main');
+  if (main) { main.hidden = false; main.inert = false; }
+  const nav = document.querySelector('.tab-bar');
+  if (nav) { nav.hidden = false; nav.inert = false; }
+}
+
+function showBootFailure() {
+  bootFailureShown = true;
+  blockBootWrites();
+  if (typeof document === 'undefined') return;
+  const render = () => {
+    if (document.querySelector('[data-vault-boot-error]')) return;
+    const main = document.querySelector('main');
+    if (main) { main.hidden = true; main.inert = true; }
+    const nav = document.querySelector('.tab-bar');
+    if (nav) { nav.hidden = true; nav.inert = true; }
+    const box = document.createElement('div');
+    box.id = 'vault-boot-error';
+    box.dataset.vaultBootError = '1';
+    box.className = 'vault-lock-screen surface';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-modal', 'true');
+    const h = document.createElement('h2');
+    h.textContent = "Collector's Vault";
+    const p = document.createElement('p');
+    p.textContent = 'Your Vault could not finish opening. Your watches are still saved. Reload to try again.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'vault-boot-reload';
+    btn.className = 'primary';
+    btn.textContent = 'Reload';
+    btn.addEventListener('click', () => location.reload());
+    box.append(h, p, btn);
+    document.body?.append(box);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true });
+  else render();
+}
+
+const BOOT_RETRY_KEY = 'vaultAppRetry';
+const BOOT_RETRY_MARK = 'vaultAppRetry=1';
+function clearBootRetry() {
+  try { sessionStorage.removeItem(BOOT_RETRY_KEY); } catch { /* Optional. */ }
+  try {
+    if (typeof globalThis.name === 'string' && globalThis.name.includes(BOOT_RETRY_MARK)) {
+      globalThis.name = globalThis.name.replace(BOOT_RETRY_MARK, '').trim();
+    }
+  } catch { /* Optional. */ }
+}
+function tryAutoReloadOnce() {
+  let seen = false;
+  try { if (sessionStorage.getItem(BOOT_RETRY_KEY) === '1') seen = true; } catch { /* Fallback to window.name. */ }
+  try { if (typeof globalThis.name === 'string' && globalThis.name.includes(BOOT_RETRY_MARK)) seen = true; } catch { /* Ignore. */ }
+  if (seen) return false;
+  let stored = false;
+  try { sessionStorage.setItem(BOOT_RETRY_KEY, '1'); if (sessionStorage.getItem(BOOT_RETRY_KEY) === '1') stored = true; } catch { /* Fallback. */ }
+  try {
+    const prev = typeof globalThis.name === 'string' ? globalThis.name : '';
+    globalThis.name = prev ? prev + ' ' + BOOT_RETRY_MARK : BOOT_RETRY_MARK;
+    if (typeof globalThis.name === 'string' && globalThis.name.includes(BOOT_RETRY_MARK)) stored = true;
+  } catch { /* Ignore. */ }
+  if (!stored) return false;
+  const go = () => { try { location.reload(); } catch { /* Ignore. */ } };
+  try {
+    if (globalThis.caches?.keys) {
+      globalThis.caches.keys()
+        .then(names => Promise.all(names.filter(n => n.startsWith('mrtictoctalk-vault-app-shell-')).map(n => globalThis.caches.delete(n))))
+        .catch(() => {})
+        .finally(go);
+      return true;
+    }
+  } catch { /* Proceed to reload. */ }
+  go();
+  return true;
+}
+
+function bootVaultApp() {
 if (hasExistingVaultState()) {
+  let bootTimer = setTimeout(() => { bootTimer = null; showBootFailure(); }, 10000);
   vaultReady.then(() => import('./app.js')).then(() => {
+    if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
+    clearBootRetry();
+    removeBootWriteGuard();
+    hideBootFailure();
     document.removeEventListener('click', captureBootTab, true);
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();
+  }).catch(() => {
+    if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
+    if (!tryAutoReloadOnce()) showBootFailure();
   });
 } else {
   document.removeEventListener('click', captureBootTab, true);
@@ -447,4 +581,20 @@ if (hasExistingVaultState()) {
     else window.addEventListener('load', afterLoad, { once: true, signal });
   };
   registerSwIdle();
+}
+}
+
+// If a prior Erase All was interrupted after clearing browser storage (for example before wiping photos),
+// remove only the orphaned photo databases, under the exclusive Vault lock and only while no Vault data
+// exists, before booting the Vault UI. With no pending marker, boot runs synchronously as before.
+let eraseResumePending = false;
+try { eraseResumePending = localStorage.getItem('mrtictoctalk:app-erase-pending:v1') === '1'; } catch { /* Normal boot. */ }
+if (eraseResumePending) {
+  vaultReady
+    .then(() => import('./erase.js'))
+    .then(m => m.resumeInterruptedErase())
+    .catch(() => {})
+    .then(() => { try { bootVaultApp(); } catch (error) { console.warn('Vault boot failed:', error?.message ?? error); } });
+} else {
+  bootVaultApp();
 }

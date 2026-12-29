@@ -6,7 +6,7 @@ import {
   AT_REST_FORMAT, ITERATIONS, deriveKey, isAtRestEnvelope, openAtRest, openText, randomBytes,
   readAtRestHeader, SALT_BYTES, sealAtRest, sealText, unlockAtRest
 } from './crypto.mjs';
-import { beginChange, endChange, noteChange, reserveBackupTracking } from './vault-security-gate.js';
+import { beginChange, endChange, noteChange, reserveBackupTracking } from './vault-backup-token.js';
 import { noteDeferredLock, setBeforeExclusive } from './vault-exclusive.js';
 
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
@@ -268,6 +268,7 @@ function installPhotos() {
     if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
     photoMemory.set(record.id, record);
+    unsealedPhotos.delete(record.id);
     unsaved = true;
     dirtyData = true;
     beginChange();
@@ -288,6 +289,7 @@ function installPhotos() {
     if (disableInProgress) throw disablingError();
     const prevPhoto = photoMemory.has(id) ? photoMemory.get(id) : undefined;
     photoMemory.delete(id);
+    unsealedPhotos.delete(id);
     unsaved = true;
     dirtyData = true;
     beginChange();
@@ -323,6 +325,7 @@ function installPhotos() {
     if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
     photoMemory.clear();
+    unsealedPhotos.clear();
     unsaved = true;
     dirtyData = true;
     beginChange();
