@@ -17,7 +17,7 @@ const OTHER_STATE_KEYS = [
 
 function hasExistingVaultState() {
   try {
-    for (const k of SEALED_KEYS) if (localStorage.getItem(k)) return true;
+    for (const k of SEALED_KEYS) if (localStorage.getItem(k) !== null) return true;
     for (const k of COLLECTION_KEYS) if (localStorage.getItem(k)) return true;
     for (const k of OTHER_STATE_KEYS) if (localStorage.getItem(k)) return true;
     for (let i = 0; i < localStorage.length; i++) {
@@ -63,23 +63,58 @@ try {
   }
 } catch { /* The empty Vault still shows. */ }
 
-let bootGuardRestores = null;
 let bootFailureShown = false;
-function blockBootWrites() {
-  if (bootGuardRestores) return;
-  const restores = [];
+function getWriteGuard() {
+  if (globalThis.__vaultWriteGuard) return globalThis.__vaultWriteGuard;
+  const owners = new Set();
   const err = () => Error('Your Vault could not finish opening. Reload to try again.');
+  const mark = '__vaultLoadGuard';
+  function wrapGuarded(proto, method, block) {
+    const current = proto[method];
+    if (typeof current !== 'function' || current[mark]) return;
+    const orig = current[mark] ? current : current;
+    const wrapped = function (...args) {
+      if (block(this)) throw err();
+      return current.apply(this, args);
+    };
+    wrapped[mark] = true;
+    wrapped.__vaultLoadGuardOrig = current;
+    proto[method] = wrapped;
+  }
+  function reapply() {
+    try {
+      const storage = globalThis.localStorage;
+      if (storage) {
+        const proto = Object.getPrototypeOf(storage);
+        for (const method of ['setItem', 'removeItem', 'clear']) {
+          wrapGuarded(proto, method, target => owners.size > 0 && target === globalThis.localStorage);
+        }
+      }
+    } catch { /* Storage unavailable. */ }
+    try {
+      if (globalThis.IDBObjectStore?.prototype) {
+        for (const method of ['put', 'add', 'delete', 'clear']) {
+          wrapGuarded(globalThis.IDBObjectStore.prototype, method, () => owners.size > 0);
+        }
+      }
+      if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
+        wrapGuarded(globalThis.IDBFactory.prototype, 'deleteDatabase', () => owners.size > 0);
+      }
+    } catch { /* IndexedDB unavailable. */ }
+  }
   try {
     const s = globalThis.localStorage;
     if (s) {
       const proto = Object.getPrototypeOf(s);
       for (const m of ['setItem', 'removeItem', 'clear']) {
         const orig = proto[m];
-        proto[m] = function (...args) {
-          if (this === globalThis.localStorage) throw err();
+        const wrapped = function (...args) {
+          if (owners.size > 0 && this === globalThis.localStorage) throw err();
           return orig.apply(this, args);
         };
-        restores.push(() => { proto[m] = orig; });
+        wrapped[mark] = true;
+        wrapped.__vaultLoadGuardOrig = orig;
+        proto[m] = wrapped;
       }
     }
   } catch { /* Storage unavailable. */ }
@@ -87,30 +122,43 @@ function blockBootWrites() {
     if (globalThis.IDBObjectStore?.prototype) {
       for (const m of ['put', 'add', 'delete', 'clear']) {
         const orig = globalThis.IDBObjectStore.prototype[m];
-        globalThis.IDBObjectStore.prototype[m] = function () { throw err(); };
-        restores.push(() => { globalThis.IDBObjectStore.prototype[m] = orig; });
+        const wrapped = function (...args) {
+          if (owners.size > 0) throw err();
+          return orig.apply(this, args);
+        };
+        wrapped[mark] = true;
+        wrapped.__vaultLoadGuardOrig = orig;
+        globalThis.IDBObjectStore.prototype[m] = wrapped;
       }
     }
     if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
       const orig = globalThis.IDBFactory.prototype.deleteDatabase;
-      globalThis.IDBFactory.prototype.deleteDatabase = function () { throw err(); };
-      restores.push(() => { globalThis.IDBFactory.prototype.deleteDatabase = orig; });
+      const wrapped = function (...args) {
+        if (owners.size > 0) throw err();
+        return orig.apply(this, args);
+      };
+      wrapped[mark] = true;
+      wrapped.__vaultLoadGuardOrig = orig;
+      globalThis.IDBFactory.prototype.deleteDatabase = wrapped;
     }
   } catch { /* IndexedDB unavailable. */ }
-  bootGuardRestores = restores;
+  const guard = {
+    owners,
+    acquire(id) { owners.add(id); reapply(); },
+    release(id) { owners.delete(id); },
+    active() { return owners.size > 0; },
+    reapply() { reapply(); }
+  };
+  globalThis.__vaultWriteGuard = guard;
+  return guard;
 }
-function removeBootWriteGuard() {
-  if (!bootGuardRestores) return;
-  const restores = bootGuardRestores;
-  bootGuardRestores = null;
-  for (let i = restores.length - 1; i >= 0; i--) {
-    try { restores[i](); } catch { /* Best effort restore. */ }
-  }
-}
+function blockBootWrites() { getWriteGuard().acquire('boot'); }
+function removeBootWriteGuard() { getWriteGuard().release('boot'); }
 function hideBootFailure() {
   if (!bootFailureShown) return;
   bootFailureShown = false;
   if (typeof document === 'undefined') return;
+  if (getWriteGuard().active()) return;
   for (const el of document.querySelectorAll('[data-vault-boot-error]')) el.remove();
   const main = document.querySelector('main');
   if (main) { main.hidden = false; main.inert = false; }
@@ -151,8 +199,8 @@ function showBootFailure() {
   else render();
 }
 
-const BOOT_RETRY_KEY = 'vaultAppRetry';
-const BOOT_RETRY_MARK = 'vaultAppRetry=1';
+const BOOT_RETRY_KEY = 'vaultBootRetry';
+const BOOT_RETRY_MARK = 'vaultBootRetry=1';
 function clearBootRetry() {
   try { sessionStorage.removeItem(BOOT_RETRY_KEY); } catch { /* Optional. */ }
   try {
@@ -161,6 +209,57 @@ function clearBootRetry() {
     }
   } catch { /* Optional. */ }
 }
+
+// A failed load must never delete the saved app files. Fresh copies are downloaded past the
+// service worker (?v=VERSION bypasses it) and hash checked; only when every one is complete and
+// matches is the saved copy replaced. Any failure, partial response or hang leaves it untouched.
+const SHELL_REFRESH_TIMEOUT_MS = 6000;
+async function refreshShellFromNetwork() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (!globalThis.caches?.open || !globalThis.crypto?.subtle) return;
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer = null;
+  const timeout = new Promise(resolve => { timer = setTimeout(() => { try { controller?.abort(); } catch {} resolve(null); }, SHELL_REFRESH_TIMEOUT_MS); });
+  try {
+    await Promise.race([refreshShellOnce(controller?.signal), timeout]);
+  } catch { /* Keep the saved copy. */ }
+  finally { if (timer !== null) clearTimeout(timer); }
+}
+async function refreshShellOnce(signal) {
+  const opts = { cache: 'reload', credentials: 'omit', signal };
+  const swRes = await fetch('/app/sw.js', opts);
+  if (!swRes.ok) return;
+  const swText = await swRes.text();
+  const version = /const VERSION = (\d+);/.exec(swText)?.[1];
+  const hashBlock = /const PRECACHE_HASHES = \{([\s\S]*?)\};/.exec(swText)?.[1];
+  if (!version || !hashBlock) return;
+  const hashes = [...hashBlock.matchAll(/'([^']+)'\s*:\s*'([0-9a-f]{64})'/g)].map(m => [m[1], m[2]]);
+  if (!hashes.length) return;
+  const shellName = 'mrtictoctalk-vault-app-shell-' + version;
+  if (!(await caches.keys()).includes(shellName)) return;
+  const hex = async buf => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf)), b => b.toString(16).padStart(2, '0')).join('');
+  const verified = await Promise.all(hashes.map(async ([file, expected]) => {
+    const res = await fetch(file + '?v=' + version, opts);
+    if (!res.ok) throw Error('refresh failed: ' + file);
+    const buf = await res.arrayBuffer();
+    if (await hex(buf) !== expected) throw Error('refresh hash mismatch: ' + file);
+    return [file, new Response(buf, { status: 200, headers: { 'content-type': res.headers.get('content-type') || 'application/octet-stream' } })];
+  }));
+  const home = await fetch('/app/?v=' + version, opts);
+  if (!home.ok) return;
+  const homeText = await home.text();
+  if (!homeText.includes('data-vault-shell="' + version + '"')) return;
+  const obs = await fetch('/app/observations.json?v=' + version, opts);
+  if (!obs.ok) return;
+  const obsText = await obs.text();
+  JSON.parse(obsText);
+  // Every fresh file is complete and verified: now replace the saved copies.
+  const cache = await caches.open(shellName);
+  for (const [file, res] of verified) await cache.put(file, res);
+  await cache.put('/app/', new Response(homeText, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } }));
+  await cache.put('/app/observations.json', new Response(obsText, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' } }));
+}
+
 function tryAutoReloadOnce() {
   let seen = false;
   try { if (sessionStorage.getItem(BOOT_RETRY_KEY) === '1') seen = true; } catch { /* Fallback to window.name. */ }
@@ -177,10 +276,7 @@ function tryAutoReloadOnce() {
   const go = () => { try { location.reload(); } catch { /* Ignore. */ } };
   try {
     if (globalThis.caches?.keys) {
-      globalThis.caches.keys()
-        .then(names => Promise.all(names.filter(n => n.startsWith('mrtictoctalk-vault-app-shell-')).map(n => globalThis.caches.delete(n))))
-        .catch(() => {})
-        .finally(go);
+      refreshShellFromNetwork().catch(() => {}).finally(go);
       return true;
     }
   } catch { /* Proceed to reload. */ }
@@ -190,11 +286,15 @@ function tryAutoReloadOnce() {
 
 function bootVaultApp() {
 if (hasExistingVaultState()) {
+  // Fail closed before app.js and lock setup: a sealed Vault is write blocked immediately.
+  try {
+    if (SEALED_KEYS.some(k => localStorage.getItem(k) !== null)) blockBootWrites();
+  } catch { blockBootWrites(); }
   let bootTimer = setTimeout(() => { bootTimer = null; showBootFailure(); }, 10000);
   vaultReady.then(() => import('./app.js')).then(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
-    clearBootRetry();
     removeBootWriteGuard();
+    if (!getWriteGuard().active()) clearBootRetry();
     hideBootFailure();
     document.removeEventListener('click', captureBootTab, true);
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();

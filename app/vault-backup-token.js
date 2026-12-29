@@ -316,7 +316,9 @@ function installChangeTracking() {
     if (!storage) return;
     const proto = Object.getPrototypeOf(storage);
     if (proto.__vaultChangeTracking) return;
-    const setItem = proto.setItem, removeItem = proto.removeItem, clear = proto.clear, getItem = proto.getItem;
+    const underneath = fn => (typeof fn === 'function' && fn.__vaultLoadGuard && fn.__vaultLoadGuardOrig)
+      ? underneath(fn.__vaultLoadGuardOrig) : fn;
+    const setItem = underneath(proto.setItem), removeItem = underneath(proto.removeItem), clear = underneath(proto.clear), getItem = underneath(proto.getItem);
     proto.setItem = function (key, value) {
       const k = String(key);
       if (this !== globalThis.localStorage || !trackedKey(k)) return setItem.call(this, key, value);

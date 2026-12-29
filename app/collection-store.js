@@ -696,6 +696,7 @@ export function install(storage = globalThis.localStorage) {
   installPhotos();
   // installStorage and installPhotos replace prototype methods, so put the load guard back on top
   // before anything else can run. The guard stays active until a successful unlock or a plain Vault.
+  globalThis.__vaultWriteGuard?.reapply?.();
   globalThis.__vaultLoadGuard?.reapply?.();
   installed = true;
   // Finish an interrupted enable: a staging copy without a committed copy is discarded, plaintext stays.
@@ -706,7 +707,11 @@ export function install(storage = globalThis.localStorage) {
       // If plaintext survived a crash between commit and scrub, finish the scrub now.
       scrubPlaintext();
     } else raw.remove(STAGING_KEY);
-  } catch { /* storage unavailable; the app reports it */ }
+  } catch (err) {
+    // A failed sealed-key read must not leave mode 'plain' and lift the write block.
+    mode = 'locked';
+    throw err;
+  }
   setBeforeExclusive(() => mode === 'unlocked' ? flush() : Promise.resolve());
   return status();
 }
@@ -1321,7 +1326,7 @@ function armAutoLock(onLocked) {
 
 // Called by app.js before the app reads storage.
 export async function startVaultSecurity({ reload } = {}) {
-  install();
+  await install();
   const showLock = () => lockScreen(() => {
     window.dispatchEvent(new CustomEvent('vault-unlocked'));
     reload?.();
@@ -1335,12 +1340,10 @@ export async function startVaultSecurity({ reload } = {}) {
         emit();
       });
     });
-    const ready = () => { settingsPanel(); if (mode === 'locked') showLock(); };
+    const ready = async () => { await settingsPanel(); if (mode === 'locked') await showLock(); };
     if (document.readyState === 'loading') {
-      await new Promise((resolve, reject) => document.addEventListener('DOMContentLoaded', () => {
-        try { ready(); resolve(); } catch (err) { reject(err); }
-      }, { once: true }));
-    } else ready();
+      await new Promise((resolve, reject) => document.addEventListener('DOMContentLoaded', () => { Promise.resolve().then(() => ready()).then(resolve, reject); }, { once: true }));
+    } else await ready();
     const activity = () => armAutoLock(showLock);
     for (const event of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(event, activity, { passive: true });
     // Drop the key when the page is hidden, closed or frozen.
