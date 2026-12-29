@@ -592,6 +592,14 @@ function kickCollectionPhotos() {
 }
 function queueCollectionPhoto(slot, watch) {
   if (!slot || privateDataHidden() || collectionPhotoHydrated.has(slot) || collectionPhotoQueued.has(slot)) return;
+  if (photos?.thumb(watch.id)) {
+    const fig = photoOf(watch, { privateView: false });
+    const img = fig.querySelector?.('img');
+    if (img) img.decoding = 'async';
+    slot.replaceChildren(fig);
+    collectionPhotoHydrated.add(slot);
+    return;
+  }
   collectionPhotoQueued.add(slot);
   collectionPhotoQueue.push({ slot, watch });
   kickCollectionPhotos();

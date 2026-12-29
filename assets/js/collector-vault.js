@@ -189,9 +189,21 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
   const project = state => ({ ...state, shared: state.watches, watches: state.watches.map(item => ({ ...toVault(item), catalogue_id: item.catalogue_id, added_on: item.added_on })) });
 
   function render() {
-    VaultRegister.render(snapshot.watches, catalog, vault.dataset.base);
-    byId('vault-add-title').textContent = snapshot.watches.length ? 'Add a watch' : 'Add your first watch';
-    CollectorCharts.vault(byId('vault-charts'), snapshot.watches);
+    const protectedVault = isProtected();
+    VaultRegister.render(protectedVault ? [] : snapshot.watches, catalog, vault.dataset.base);
+    if (protectedVault) {
+      const countEl = byId('watch-count');
+      if (countEl) countEl.textContent = 'Protected';
+      const emptyEl = byId('vault-empty');
+      if (emptyEl) emptyEl.hidden = true;
+      const listEl = byId('vault-list');
+      if (listEl) listEl.hidden = true;
+    } else {
+      const listEl = byId('vault-list');
+      if (listEl) listEl.hidden = false;
+    }
+    byId('vault-add-title').textContent = protectedVault ? 'Your Vault is protected' : (snapshot.watches.length ? 'Add a watch' : 'Add your first watch');
+    CollectorCharts.vault(byId('vault-charts'), protectedVault ? [] : snapshot.watches);
     extras.update(snapshot.error ? [] : snapshot.watches);
     const select = service.elements.watchId;
     const previous = select.value;
