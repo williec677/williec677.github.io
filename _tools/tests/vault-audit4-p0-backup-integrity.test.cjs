@@ -3790,7 +3790,15 @@ for (const variant of ['current','bare token']) {
       const crypto = await load('app/crypto.mjs');
       const box = await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS);
       const payload = JSON.parse(box.text);
-      payload.reconciled[COLLECTION].conflictRows = [JSON.stringify(['held','dup'])];
+      // Earlier observations identified the conflicting record by ID
+      // alone. Remove slot identity from both sides of its baseline.
+      const observation = payload.observations.findLast(row=>row.store===COLLECTION);
+      for (const field of ['before','after']) {
+        const copy = JSON.parse(observation[field]);
+        assert.equal(copy.held[0].record.id,'dup');
+        delete copy.held[0].index;
+        observation[field] = JSON.stringify(copy);
+      }
       c.storage.m.set(vault.SEALED_KEY,await crypto.sealAtRest(box.key,box.salt,JSON.stringify(payload),box.iterations));
     }
     plain.held[0].record.model = 'Other again';
@@ -5936,8 +5944,15 @@ for (const action of ['delete restored watch', 're-add service', 're-edit notes'
     stop.mock.restore();
     assert.ok(disk);
     c.storage.m = disk;
-    assert.notEqual(restoredCollection(JSON.parse(c.storage.getItem(key))).after,c.storage.getItem(COLLECTION));
+    // The hook stops immediately after the exact restore bytes land.
+    // The discarded input must be gone, including the imported note.
+    const restore = restoredCollection(JSON.parse(c.storage.getItem(key)));
+    assert.notEqual(restore.before,c.storage.getItem(COLLECTION));
+    assert.equal(restore.after,c.storage.getItem(COLLECTION));
     const state = db.load();
+    assert.equal(state.watches[0].notes,'Original');
+    assert.deepEqual(state.watches[0].vault.services,[check]);
+    assert.equal(state.watches[0].brand,'Concurrent');
     if (second) await db.remove(second.id,state.revision);
     else await db.update(c.shared.vaultEdit(action === 're-edit notes' ? {notes:'Imported'} :
       {services:[check,crown]},state.watches[0]),state.revision);
