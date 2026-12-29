@@ -290,7 +290,7 @@ export function valueCategories(watches, prices) {
 }
 
 export function backupStatusText(backedUpOn, watchCount) {
-  if (backedUpOn) return 'Last complete backup: ' + backedUpOn + '.';
+  if (backedUpOn) return 'Last complete Vault backup: ' + backedUpOn + '.';
   return watchCount ? 'No complete backup recorded yet. Export an encrypted Full Vault backup from More.' : 'No watches saved yet.';
 }
 

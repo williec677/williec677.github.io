@@ -46,6 +46,12 @@ class StaticBuild(SimpleHTTPRequestHandler):
             super().do_GET()
 
 
+def isolate_external_resources(context, origin):
+    context.route(re.compile(r'^https?://(?!' + re.escape(urlsplit(origin).netloc) + r'/)'), lambda route:
+                  route.fulfill(body='', content_type='text/javascript') if route.request.resource_type == 'script'
+                  else route.fulfill(status=204, body=''))
+
+
 def mobile(chromium, width, height, origin, user_agent=CHROME):
     profile = TemporaryDirectory(dir=StaticBuild.workspace, ignore_cleanup_errors=True)
     context = chromium.launch_persistent_context(profile.name, executable_path=shutil.which('chromium'),
@@ -53,9 +59,7 @@ def mobile(chromium, width, height, origin, user_agent=CHROME):
                                                  has_touch=True, user_agent=user_agent, accept_downloads=True,
                                                  args=['--bypass-app-banner-engagement-checks'])
     context.on('close', lambda _: profile.cleanup())
-    context.route(re.compile(r'^https?://(?!' + re.escape(urlsplit(origin).netloc) + r'/)'), lambda route:
-                  route.fulfill(body='', content_type='text/javascript') if route.request.resource_type == 'script'
-                  else route.fulfill(status=204, body=''))
+    isolate_external_resources(context, origin)
     return context
 
 
@@ -66,7 +70,7 @@ def check_layout(page, width, height):
         .map(node => { const rect = node.getBoundingClientRect(); return Math.min(rect.width, rect.height); })
     ]""")
     assert measured[:2] == [width, width], measured
-    assert page.locator('nav').bounding_box()['y'] + page.locator('nav').bounding_box()['height'] <= height
+    assert page.locator('nav.tab-bar').bounding_box()['y'] + page.locator('nav.tab-bar').bounding_box()['height'] <= height
 
 
 def capture(page, output, name):
@@ -74,11 +78,24 @@ def capture(page, output, name):
         page.screenshot(path=str(output / (name + '.jpg')), quality=88, animations='disabled')
 
 
+def wait_for_controller(page):
+    # Playwright's string polling uses eval, which the app CSP disallows.
+    page.evaluate("""() => new Promise((resolve, reject) => {
+        const worker = navigator.serviceWorker;
+        if (worker.controller) return resolve();
+        const timer = setTimeout(() => reject(Error('No service worker controller')), 30000);
+        worker.addEventListener('controllerchange', () => {
+            clearTimeout(timer);
+            resolve();
+        }, {once: true});
+    })""")
+
+
 def goto_app(page, origin):
     response = page.goto(origin + '/app/')
     assert response.ok
     expect(page.get_by_role('heading', name='Home', exact=True)).to_be_visible()
-    page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
+    wait_for_controller(page)
     assert page.evaluate('isSecureContext')
     assert page.evaluate('navigator.serviceWorker.controller.scriptURL') == origin + '/app/sw.js'
     expect(page.locator('meta[name=robots]')).to_have_attribute('content', 'index, follow')
@@ -372,7 +389,7 @@ def main_flow(browser, origin, width, height, output):
     page.evaluate("delete navigator.share")
     page.locator('#share-card summary').click()
     tab(page, 'More')
-    backup = save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+    backup = save_download(page, page.get_by_role('button', name='Export Collection Records Only'))
     csv = save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
     wanted = save_download(page, page.get_by_role('button', name='Export Wishlist (JSON)'))
     data = json.loads(backup)
@@ -927,6 +944,7 @@ def milestones_and_compare(chromium, origin, width, height):
         profile = TemporaryDirectory(dir=StaticBuild.workspace, ignore_cleanup_errors=True)
         context = chromium.launch_persistent_context(profile.name, executable_path=shutil.which('chromium'),
                                                      viewport={'width': width, 'height': height}, accept_downloads=True)
+        isolate_external_resources(context, origin)
         context.on('close', lambda _: profile.cleanup())
     else:
         context = mobile(chromium, width, height, origin)
@@ -1039,10 +1057,21 @@ def milestones_and_compare(chromium, origin, width, height):
         expect(dialog.locator('.compare-row').nth(1)).to_contain_text(REF)
         page.locator('#close-compare').click()
 
-        # Backup export unlocks Vault Backed Up; lazy Backup, Discovery and Wishlist modules still work.
+        # Only a verified Full Vault export unlocks Vault Backed Up.
         tab(page, 'More')
-        save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+        records = save_download(page, page.get_by_role('button', name='Export Collection Records Only'))
         assert '/app/backup.js' in loaded
+        assert json.loads(records)['backed_up_on'] == ''
+        tab(page, 'Home')
+        expect(badge('backed-up')).to_have_attribute('data-unlocked', 'false')
+        tab(page, 'More')
+        restore(page, 'records.json', records)
+        expect(page.locator('#backup-reminder')).to_be_visible()
+        tab(page, 'Home')
+        expect(badge('backed-up')).to_have_attribute('data-unlocked', 'false')
+        tab(page, 'More')
+        save_download(page, page.locator('#export-bundle'))
+        expect(page.locator('.bundle-feedback')).to_contain_text('Backup generated')
         tab(page, 'Home')
         expect(badge('backed-up')).to_have_attribute('data-unlocked', 'true')
         tab(page, 'Add')
@@ -1069,7 +1098,7 @@ def insights_and_offline(chromium, origin, width, height):
         page.on('request', lambda request: loaded.append(urlsplit(request.url).path))
         goto_app(page, origin)
         expect(page.locator('#onboarding')).to_be_visible()
-        page.wait_for_function('Boolean(navigator.serviceWorker.controller)')
+        wait_for_controller(page)
         page.wait_for_timeout(800)
         assert '/app/insights.js' not in loaded, loaded
         assert page.locator('#insights').count() == 0
@@ -1155,6 +1184,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     parser.add_argument('--screens', type=Path)
+    parser.add_argument('--milestones-only', action='store_true', help='Run the mobile and desktop badge and Compare flows')
     args = parser.parse_args()
     if args.screens:
         args.screens.mkdir(parents=True, exist_ok=True)
@@ -1163,6 +1193,11 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         origin = 'http://127.0.0.1:' + str(server.server_port)
         with sync_playwright() as playwright:
+            if args.milestones_only:
+                for width, height in [(390, 844), (1280, 800)]:
+                    milestones_and_compare(playwright.chromium, origin, width, height)
+                    print(f'{width} × {height}: milestones and Compare passed', flush=True)
+                return
             desktop = playwright.chromium.launch(executable_path=shutil.which('chromium'))
             summary_and_targets(desktop, origin)
             desktop.close()

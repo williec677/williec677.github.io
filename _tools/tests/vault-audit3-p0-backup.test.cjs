@@ -331,7 +331,7 @@ test('TEST 19: encrypted generation updates date, partial exports excluded, warn
   await task;
   assert.match(dom.text(), /^Backup generated: your encrypted Full Vault backup/m);
   assert.ok(ctx.db.load().backed_up_on);
-  assert.equal(dom.get('bundle-backup-status').textContent, 'Last complete backup: ' + ctx.db.load().backed_up_on + '.');
+  assert.equal(dom.get('bundle-backup-status').textContent, 'Last complete Vault backup: ' + ctx.db.load().backed_up_on + '.');
   for (const kind of ['wishlist', 'csv']) assert.equal(ctx.backup.resetsBackupReminder(kind), false);
   assert.match(read('app/backup.js'), /'Backup restored: ' \+ where/);
   assert.match(read('app/backup.js'), /Restore verification report/);

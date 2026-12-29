@@ -211,12 +211,13 @@ description: Track your watch collection, compare verified prices with Wishlist 
       <h2>Backups</h2>
       <p>Recommended: use Export Encrypted Full Vault Backup below to back up or move your entire collection in one file that only opens with your passphrase.</p>
       <p>Advanced options: the JSON, spreadsheet (CSV), Wishlist and standard Full Vault Bundle exports are not encrypted. Before any of them downloads, you will see a privacy warning. They may contain serial numbers, purchase information, photos and collection values, and downloaded files sit outside the app, so the app cannot encrypt or delete them.</p>
-      <p>Collection and Wishlist backups are separate. Exporting only a Wishlist or a spreadsheet does not reset the backup reminder.</p>
+      <p>Exporting only collection records, a Wishlist or a spreadsheet does not reset the backup reminder.</p>
       <p id="backup-reminder" hidden>Your collection is due for a backup.</p>
       <div id="recommended-backup-anchor"></div>
-      <p id="unencrypted-export-warning" class="privacy-warning" role="note">Privacy warning: the JSON backup, spreadsheet (CSV) and Wishlist exports below are not encrypted. They may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private, or use the encrypted Full Vault backup instead.</p>
+      <p id="unencrypted-export-warning" class="privacy-warning" role="note">Privacy warning: the collection records (JSON), spreadsheet (CSV) and Wishlist exports below are not encrypted. They may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private, or use the encrypted Full Vault backup instead.</p>
+      <p id="collection-records-export-warning">This export contains individual collection records and selected supporting information. It does not preserve every Vault setting, archive classification or Wishlist entry. Use a Full Vault backup to transfer your entire collection.</p>
       <div class="actions">
-        <button id="export-json" type="button" class="secondary">Export backup (JSON, unencrypted)</button>
+        <button id="export-json" type="button" class="secondary" aria-describedby="collection-records-export-warning unencrypted-export-warning">Export Collection Records Only</button>
         <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV, unencrypted)</button>
         <button id="export-wishlist" type="button" class="secondary">Export Wishlist (JSON, unencrypted)</button>
       </div>
