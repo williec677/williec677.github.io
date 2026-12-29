@@ -1431,6 +1431,7 @@ async function disableUnderLock() {
     }
   }
   const operation = crypto.randomUUID();
+  const priorLog = raw.get(JOURNAL);
   const undo = [];
   let plaintextPhotos = false;
   const write = (store, before, after, kind) =>
@@ -1459,9 +1460,36 @@ async function disableUnderLock() {
       await applyPhotoChanges(sealed, [], false, (existing, proposed) =>
         proposed.filter((row, i) => equal(existing.find(item => item.id === row.id), current[i])));
     }
-    for (const {store, before, after} of undo.reverse()) {
+    // Free newly created outputs before restoring a removed input.
+    // Its previous space may otherwise be occupied by a sibling store.
+    let reusedInverse = false;
+    for (const {store, before, after} of undo.reverse().sort((a,b) => Number(a.before !== null) - Number(b.before !== null))) {
       const live = raw.get(store);
-      if (live !== before && (live === after || live === null)) await write(store, live, before, 'restore');
+      if (live === before || (live !== after && live !== null)) continue;
+      try { await write(store, live, before, 'restore'); }
+      catch (failure) {
+        // A full store may not fit a second copy of the undo bytes.
+        // The original write-ahead entry already has the exact inverse.
+        // Only replay it while we still own the last journal entry.
+        const log = inspectLog(raw.get(JOURNAL));
+        if (raw.get(store) !== live || !/quota/i.test(error.name + error.message) || log?.at(-1)?.operation !== operation ||
+            !log.some(row => row.operation === operation && row.store === store)) throw failure;
+        reusedInverse = true;
+        if (before === null) raw.remove(store);
+        else raw.set(store, before);
+        if (raw.get(store) !== before) throw failure;
+      }
+    }
+    if (reusedInverse && undo.every(({store,before}) => raw.get(store) === before)) {
+      // All destinations are back at their locked inputs. Retire only
+      // this suffix, never another writer's entries.
+      const log = inspectLog(raw.get(JOURNAL));
+      const prefix = inspectLog(priorLog);
+      if (prefix && log && equal(log.slice(0,prefix.length),prefix) &&
+          log.slice(prefix.length).every(row => row.operation === operation)) {
+        if (priorLog === null) raw.remove(JOURNAL);
+        else raw.set(JOURNAL, priorLog);
+      }
     }
     throw error;
   }

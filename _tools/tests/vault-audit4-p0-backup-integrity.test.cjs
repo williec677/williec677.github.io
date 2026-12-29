@@ -7445,6 +7445,26 @@ for (const key of [COLLECTION,WISH]) for (const stage of ['verified','strip','pu
   });
 }
 
+// Exercise the original total capacity first. The encrypted journal can
+// now fill that space before the extras write. For the later interruption,
+// freeze capacity when the extras intent lands, including every encrypted
+// entry. This also prevents compensation from allocating any extra space.
+async function checkTightCapacity(c,vault,key) {
+  const before = c.storage.m.get(key);
+  const sealed = c.storage.m.get(vault.SEALED_KEY);
+  const usage = () => [...c.storage.m].reduce((n,[k,v])=>n+k.length+v.length,0);
+  const limit = usage()+3100;
+  c.storage.failOn = (name,value) => {
+    const old = c.storage.m.has(name) ? name.length+c.storage.m.get(name).length : 0;
+    return usage()-old+name.length+value.length>limit;
+  };
+  try { await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/); }
+  finally { c.storage.failOn = null; }
+  assert.equal(c.storage.m.get(vault.SEALED_KEY),sealed);
+  assert.equal(c.storage.m.get(key),before);
+  assert.ok(usage()<=limit);
+}
+
 // The destination exists but contains only the first row. Run out of
 // space later, on a different key, using a measured localStorage limit.
 for (const key of [WISH,COLLECTION]) {
@@ -7473,13 +7493,21 @@ for (const key of [WISH,COLLECTION]) {
     await reload();
     const before = c.storage.m.get(key);
     assert.ok(before && !before.includes(extra));
+    await checkTightCapacity(c,vault,key);
     const usage = () => [...c.storage.m].reduce((n,[k,v])=>n+k.length+v.length,0);
-    const limit = usage()+3100;
-    let refused;
+    let limit, refused, snapshot;
     c.storage.failOn = (name,value) => {
+      if (name==='mrtictoctalk:vault-extras:v1' && limit===undefined) {
+        assert.ok(JSON.parse(c.storage.m.get(recoveryKey30)).some(entry=>entry.kind==='disable' && entry.store===key));
+        limit = usage();
+      }
+      if (limit===undefined) return false;
       const old = c.storage.m.has(name) ? name.length+c.storage.m.get(name).length : 0;
       const full = usage()-old+name.length+value.length>limit;
-      if (full) refused = name;
+      if (full) refused ??= name;
+      if (refused && !snapshot && name===recoveryKey30 && lastEntry30(value)?.kind==='restore') {
+        snapshot = new Map(c.storage.m);
+      }
       return full;
     };
     await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/);
@@ -7906,27 +7934,30 @@ for (const key of [COLLECTION,WISH]) for (const mode of ['retry','save then reop
     await reload();
     const rows = () => wish ? JSON.parse(c.storage.getItem(WISH)) : c.db.load().watches;
     assert.deepEqual(rows().map(r=>r.model),['Digital','Second']);
+    await checkTightCapacity(c,vault,key);
     const usage = () => [...c.storage.m].reduce((n,[k,v])=>n+k.length+v.length,0);
-    const limit = usage()+3100;
-    let refused,snapshot;
-    const remove = c.storage.m.delete.bind(c.storage.m);
-    const hook = t.mock.method(c.storage.m,'delete',name=>{
-      if (stopped && refused && name===recoveryKey30) snapshot = new Map(c.storage.m);
-      return remove(name);
-    });
-    c.storage.failOn = (name,value)=>{
+    let limit, refused, snapshot;
+    c.storage.failOn = (name,value) => {
+      if (name==='mrtictoctalk:vault-extras:v1' && limit===undefined) {
+        assert.ok(JSON.parse(c.storage.m.get(recoveryKey30)).some(entry=>entry.kind==='disable' && entry.store===key));
+        limit = usage();
+      }
+      if (limit===undefined) return false;
       const old = c.storage.m.has(name) ? name.length+c.storage.m.get(name).length : 0;
-      if (usage()-old+name.length+value.length<=limit) return false;
-      refused = name;
-      return true;
+      const full = usage()-old+name.length+value.length>limit;
+      if (full) refused ??= name;
+      if (refused && !snapshot && name===recoveryKey30 && lastEntry30(value)?.kind==='restore') {
+        snapshot = new Map(c.storage.m);
+      }
+      return full;
     };
     await assert.rejects(vault.disableEncryption(PASS),/QuotaExceededError/);
     c.storage.failOn = null;
-    hook.mock.restore();
     assert.equal(refused,'mrtictoctalk:vault-extras:v1');
     if (stopped) {
-      // Restore the exact state just before marker retirement.
-      if (snapshot) c.storage.m = snapshot;
+      // Stop at the first compensating journal write.
+      assert.ok(snapshot);
+      c.storage.m = snapshot;
       reopen();
       await vault.unlock(PASS);
     } else if (mode === 'save then reopen') {
