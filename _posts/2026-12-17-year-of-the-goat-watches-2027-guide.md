@@ -21,7 +21,7 @@ ig_caption: "Chinese New Year 2027 is the Year of the Goat, and watch brands cam
 ---
 Chinese New Year arrives on **February 6, 2027**, kicking off the **Year of the Goat**, and watchmakers came ready to play. Plenty of lunar calendar releases feel slapped together with a quick dial print, yet the **Year of the Goat watches for 2027** actually deliver at every single price point. We are looking at a spread from a **$120 USD** wearable art piece you can grab today all the way to a **28 piece** Swiss showstopper built from jade and mother of pearl for more than **$100,000 USD**.
 
-Whether you were born in a Goat year, collect Chinese New Year watches, or just love a bold limited edition, this guide puts all four major releases side by side. Every reference number, caliber, size, limitation number, and brand price below has been verified. Swatch and CIGA Design publish official US dollar prices on their websites, while Longines and Breguet have only posted European retail prices so far, so those dollar figures are converted from euros and marked with "about" until US boutiques confirm local pricing.
+Whether you were born in a Goat year, collect Chinese New Year watches, or just love a bold limited edition, this guide puts the major releases side by side. Every reference number, caliber, size, limitation number, and brand price below has been verified. Swatch and CIGA Design publish official US dollar prices on their websites, while Longines and Breguet have only posted European retail prices so far, so those dollar figures are converted from euros and marked with "about" until US boutiques confirm local pricing.
 
 ## Quick comparison: Chinese New Year watches 2027
 
@@ -30,6 +30,7 @@ Whether you were born in a Goat year, collect Chinese New Year watches, or just 
 * **Longines Master Collection 41 mm (L2.950.4.69.2):** 41 mm steel, automatic L888.5 (72 hours), 2,500 pieces, **about $3,158 USD (EUR 2,950)**
 * **Longines Master Collection 30 mm (L2.449.4.89.2):** 30 mm steel, automatic L592.5 (45 hours), 1,500 pieces, **about $3,318 USD (EUR 3,100)**
 * **Breguet Classique 7155 (7155BH/55/996 08):** 38 mm 18k Breguet gold, ultra thin automatic 502.3 (45 hours), 28 pieces, **about $105,200 USD (EUR 97,000)**
+* **Blancpain Villeret Calendrier Chinois Traditionnel 2027 (0888 3446B 55B):** 45.2 mm platinum, automatic calibre 3638 (seven day power reserve), 50 pieces, **about $93,660 USD (CHF 81,000)**
 
 ## 1. Swatch SOARING GOAT SUOZ377: the $120 USD art watch
 
@@ -113,11 +114,18 @@ Inside the **38 mm wide, 7.5 mm thick 18k Breguet gold case** beats the ultra th
 
 {% include ebay-shop.html lead="Looking for a classic Breguet dress watch at a fraction of six figures?" q="breguet+classique" label="Breguet Classique" q2="breguet+classique+7147" label2="Breguet Classique 7147" %}
 
+## 5. Blancpain Villeret Calendrier Chinois Traditionnel 2027: the Fire Goat grand complication
+
+The newest arrival is also the most complicated. Blancpain's **Villeret Calendrier Chinois Traditionnel 2027 (Ref. 0888 3446B 55B)** celebrates the Year of the Fire Goat with a coppery brown gradient lacquered dial, a 22K red gold rotor engraved with a goat carrying grain, and the calibre 3638 that tracks the traditional Chinese calendar alongside the Gregorian date and the moon phase. It comes in a 45.2 mm platinum case, is limited to **50 pieces**, and costs **about $93,660 USD (CHF 81,000)**, the official Blancpain price excluding taxes.
+
+**The takeaway:** This is the connoisseur's Goat, a true grand complication for collectors who want the calendar itself, not just the animal on the dial. Get every detail in our [Blancpain Fire Goat Chinese calendar 2027 roundup](https://mrtictoctalk.com/blancpain-fire-goat-chinese-calendar-2027-benrus-z-branch-wmt-no-war-isotope-dead-money-dritle-news/).
+
 ## Which 2027 Year of the Goat watch should you pick?
 
 * **Best under $150:** The **Swatch SOARING GOAT SUOZ377** ($120 USD) is in stock now and makes a joyful gift.
 * **Best conversation starter:** The **CIGA Design Regulator Tourbillon** ($2,699 USD) delivers spinning tourbillon theater for less than many steel three hand watches. Keep a {% include aff.html network="amazon" url="https://www.amazon.com/s?k=watch+loupe+10x" text="10x watch loupe" %} handy so friends can inspect those gilded goats up close.
 * **Best everyday Swiss watch:** The **Longines Master Collection 41 mm burgundy dial** at about $3,158 USD (EUR 2,950) gives you a 72 hour movement and a subtle tribute you can wear every week of the year.
+* **Best grand complication:** The **Blancpain Villeret Calendrier Chinois Traditionnel 2027** at about $93,660 USD (CHF 81,000) tracks the full traditional Chinese calendar, limited to 50 platinum pieces.
 * **Best collector trophy:** The **Breguet Classique 7155** at about $105,200 USD (EUR 97,000) is rare hand craft at its peak. If you collect gold dress watches with 19 mm lugs, our [19 mm strap guide](https://mrtictoctalk.com/lug-width/19mm/) and [Watch Strap Finder](https://mrtictoctalk.com/strap-finder/) make sizing a spare strap easy.
 
 Gifting a watch for Lunar New Year? A {% include aff.html network="amazon" url="https://www.amazon.com/s?k=watch+gift+box+single" text="single watch gift box" %} upgrades the presentation, and you can browse {% include aff.html network="ebay" url="https://www.ebay.com/sch/i.html?_nkw=chinese+new+year+limited+edition+watch" text="past Chinese New Year limited edition watches on eBay" customid="year-of-the-goat-watches-2027-guide" %} to see how earlier zodiac editions trade today.
