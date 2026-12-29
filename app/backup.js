@@ -15,13 +15,12 @@ const maxBackupBytes = 96 * 1024 * 1024;
 const COLLECTION = 'mrtictoctalk:collection:v1';
 const locked = (key, work) => (vaultStore.default ?? globalThis.VaultStore).locked(key, async () => work());
 
-// Historical exports could include a bare UUID receipt in held. Never
+// Historical exports could include a bare receipt in held. Never
 // remove an owner record with an extra field, even one named rollback.
 function ownerRecords(data) {
   if (!Array.isArray(data?.held)) return data;
   const held = data.held.filter(row => !(row && Object.keys(row).length === 1 &&
-    typeof row.rollback === 'string' &&
-    /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(row.rollback)));
+    typeof row.rollback === 'string' && row.rollback.length > 0));
   return held.length === data.held.length ? data : { ...data, held };
 }
 
@@ -29,6 +28,38 @@ function ownerCopy(text) {
   const data = jsonOr(text, null);
   const cleaned = ownerRecords(data);
   return data === cleaned ? text : JSON.stringify(cleaned);
+}
+
+// Read the historical receipt once. No new writes use its marker format.
+async function migrateClosedReceipt() {
+  const raw = rawJournal();
+  const old = jsonOr(raw, null);
+  if (!old?.token || old.token !== old.closedToken || old.format || !Number.isInteger(old.sequence) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(old.date) || typeof old.previous !== 'string') return;
+  await locked(COLLECTION, () => {
+    if (rawJournal() !== raw) return;
+    const live = localStorage.getItem(COLLECTION);
+    if (live === null) {
+      localStorage.removeItem(IMPORT_JOURNAL_KEY);
+      return;
+    }
+    const data = jsonOr(live, null);
+    if (!data?.watches || data.backed_up_on !== old.date) return;
+    const operation = crypto.randomUUID(), entries = [];
+    const before = JSON.stringify({...data,revision:crypto.randomUUID(),backed_up_on:old.previous});
+    appendEntry(entries, operation, 'receipt', COLLECTION, before, live);
+    localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify({
+      format:'mrtictoctalk-vault-import-journal-v2', operation, entries
+    }));
+  });
+}
+
+async function cleanOrphanReceipts() {
+  await locked(COLLECTION, () => {
+    const text = localStorage.getItem(COLLECTION);
+    const clean = ownerCopy(text);
+    if (text !== clean && localStorage.getItem(COLLECTION) === text) localStorage.setItem(COLLECTION, clean);
+  });
 }
 
 function cleanRecoveryCopy() {
@@ -525,10 +556,36 @@ async function finishReceipt(entry, undo) {
   if (!entry || pendingReceipt()?.operation !== entry.operation) return;
   await locked(COLLECTION, async () => {
     if (pendingReceipt()?.operation !== entry.operation) return;
-    if (undo && localStorage.getItem(COLLECTION) === entry.after) {
+    const live = localStorage.getItem(COLLECTION);
+    const current = jsonOr(live, null);
+    const candidate = jsonOr(entry.after, null);
+    const previous = jsonOr(entry.before, null)?.backed_up_on ?? '';
+    if (undo && live === entry.after) {
+      // Record the locked input before attempting a rollback. If this
+      // write is blocked and another revision appears later, we cannot
+      // prove the later receipt belongs to the interrupted export.
+      const journal = readJournal();
+      if (journal.entries.at(-1).kind !== 'restore') {
+        appendEntry(journal.entries, entry.operation, 'restore', COLLECTION, live, entry.before);
+        localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(journal));
+      }
       if (entry.before === null) localStorage.removeItem(COLLECTION);
       else localStorage.setItem(COLLECTION, entry.before);
       if (localStorage.getItem(COLLECTION) !== entry.before) throw Error('The backup date could not be restored.');
+    } else if (undo && live !== entry.before && current?.backed_up_on &&
+               current.backed_up_on === candidate?.backed_up_on && current.backed_up_on !== previous) {
+      const journal = readJournal();
+      const read = journal.entries[1];
+      // A different revision already present at the first verification
+      // read could be another receipt. Keep it pending for a fresh export.
+      if (read?.before !== entry.after ||
+          journal.entries.some(row => row.kind === 'restore' && row.before === entry.after)) return;
+      const after = JSON.stringify({ ...current, revision:crypto.randomUUID(), backed_up_on:previous });
+      appendEntry(journal.entries, entry.operation, 'restore', COLLECTION, live, after);
+      localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(journal));
+      if (localStorage.getItem(COLLECTION) !== live) throw Error('The collection changed during recovery.');
+      localStorage.setItem(COLLECTION, after);
+      if (localStorage.getItem(COLLECTION) !== after) throw Error('The backup date could not be restored.');
     }
     await flushEncrypted();
     if (pendingReceipt()?.operation === entry.operation) localStorage.removeItem(IMPORT_JOURNAL_KEY);
@@ -539,13 +596,23 @@ async function finishReceipt(entry, undo) {
 async function markCompleteBackup(db, reload, latestPhotos, start, unchanged = true) {
   if (importing()) return false;
   const revision = await matchingRevision(db, latestPhotos, start);
-  if (!unchanged || revision === null || vaultStatus().locked || rawJournal() !== null) return false;
+  if (!unchanged || revision === null || vaultStatus().locked) return false;
+  const previousReceipt = pendingReceipt();
+  if (previousReceipt && previousReceipt.after !== revision) {
+    await finishReceipt(previousReceipt, false);
+  }
+  if (rawJournal() !== null) return false;
   const receipt = { operation: crypto.randomUUID(), calls: 0 };
   receipts.set(db, receipt);
   let saved, verificationStart, confirmed = false;
   try {
     saved = await db.markBackedUp(revision) ?? db.load();
     verificationStart = db.load().revision;
+    const journal = readJournal();
+    if (journal?.operation === receipt.operation && receipt.entry) {
+      appendEntry(journal.entries, receipt.operation, 'edit', COLLECTION, verificationStart, verificationStart);
+      localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(journal));
+    }
     confirmed = await locked('mrtictoctalk-vault-photos', async () => {
       if (await matchingRevision(db, latestPhotos, start) !== verificationStart) return false;
       return await matchingRevision(db, latestPhotos, start) === verificationStart;
@@ -836,8 +903,12 @@ export const CORRUPT_JOURNAL_MESSAGE =
 export async function cleanupOrphanPhotoCopies() {
   try {
     await refreshEncrypted();
+    await migrateClosedReceipt();
     await finishReceipt(pendingReceipt(), true);
-    if (rawJournal() === null) cleanRecoveryCopy();
+    if (rawJournal() === null) {
+      await cleanOrphanReceipts();
+      cleanRecoveryCopy();
+    }
     if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) return false;
   } catch { return false; }
   if (!globalThis.indexedDB) { memoryPhotoCopies = null; return false; }
@@ -854,6 +925,7 @@ export async function cleanupOrphanPhotoCopies() {
 export async function discardImportJournal() {
   const journal = readJournal();
   const before = rawJournal();
+  await cleanOrphanReceipts();
   cleanRecoveryCopy();
   localStorage.removeItem(IMPORT_JOURNAL_KEY);
   if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) throw Error('The recovery record could not be discarded. Nothing was changed.');
@@ -902,8 +974,10 @@ export function recoverInterruptedImport(latestPhotos) {
 
 async function recoverUnderLock(latestPhotos) {
   await finishReceipt(pendingReceipt(), true);
+  if (pendingReceipt()) throw Error('The backup date could not be confirmed.');
   const journal = readJournal();
   if (!journal) {
+    await cleanOrphanReceipts();
     // A damaged journal is reported, never silently ignored, and its photo recovery copy is kept.
     if (rawJournal() !== null) throw Error(CORRUPT_JOURNAL_MESSAGE);
     cleanRecoveryCopy();

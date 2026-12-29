@@ -1034,6 +1034,41 @@ async function retireReplay(opened) {
   }
 }
 
+// Compare the actual blobs, including replacements of identical size.
+// Keep the transaction active while Blob.arrayBuffer resolves. Only the
+// request callback may enqueue the atomic photo and journal writes.
+async function sealCurrentPhotos(snapshot, key) {
+  const plain = snapshot.filter(row => isLivePhotoRecord(row) && !row.sealed);
+  const encrypted = await Promise.all(plain.map(row => encryptPhotoRecord(row, key)));
+  let id, failure;
+  await withPhotoStore('readwrite', store => {
+    const read = native.getAll.call(store);
+    read.onsuccess = () => {
+      const live = read.result.filter(row => !isPhotoEntry(row) && isLivePhotoRecord(row) && !row.sealed);
+      if (live.length !== plain.length) return;
+      let matches;
+      Promise.all(live.map(async row => {
+        const original = plain.find(item => item.id === row.id);
+        if (!original || !equal(original, row)) return false;
+        for (const field of ['full','thumb']) {
+          const a = new Uint8Array(await original[field].arrayBuffer());
+          const b = new Uint8Array(await row[field].arrayBuffer());
+          if (a.length !== b.length || a.some((value,index) => value !== b[index])) return false;
+        }
+        return true;
+      })).then(results => { matches = results.every(Boolean); }, error => { failure = error; });
+      const check = () => {
+        if (failure || matches === false) return;
+        if (matches) id = mutatePhotos(store, encrypted, []);
+        else native.getAll.call(store).onsuccess = check;
+      };
+      check();
+    };
+  });
+  if (failure) throw failure;
+  if (id) await retirePhotos([id]);
+}
+
 export async function unlock(passphrase, { allowIncompletePhotoRecovery = false } = {}) {
   if (mode === 'locking') await writes.catch(() => {});
   return sealedLock(() => unlockUnderLock(passphrase, allowIncompletePhotoRecovery));
@@ -1079,7 +1114,12 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     pendingRotation = null;
     pendingRotationPhotos = null;
   } else await deleteOrphanShadows(pendingRotation);
-  const stored = await readRawPhotos();
+  let stored = await readRawPhotos();
+  for (let attempt = 0; stored.some(row => isLivePhotoRecord(row) && !row.sealed); attempt++) {
+    if (attempt === 3) throw Error('Photos changed in another tab. Unlock to finish protection.');
+    await sealCurrentPhotos(stored, opened.key);
+    stored = await readRawPhotos();
+  }
   const photos = incompleteRecovery ? stored.filter(isLivePhotoRecord) : await resolveLivePhotos(stored, opened.key, pendingRotation);
   const decrypted = [];
   for (const record of photos) {
@@ -1088,11 +1128,6 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       continue;
     }
     decrypted.push(await decryptPhotoRecord(opened.key, record));
-  }
-  const unsealed = decrypted.filter(row => !photos.find(item => item.id === row.id)?.sealed);
-  if (unsealed.length) {
-    const encrypted = await Promise.all(unsealed.map(row => encryptPhotoRecord(row, opened.key)));
-    await applyPhotoChanges(encrypted, []);
   }
   const deferred = await resumeReplay(payload, opened.key);
   observations = payload.observations ?? [];

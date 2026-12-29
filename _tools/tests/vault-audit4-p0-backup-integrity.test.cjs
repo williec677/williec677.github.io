@@ -1035,7 +1035,6 @@ for (const kind of ['bundle','encrypted']) {
 // Round 4. Interrupt at the storage boundary, including before a promise
 // resolves, so these tests also exercise recovery with no caller bookkeeping.
 const markerKey = 'mrtictoctalk:app-import-state:v1';
-const ledgerKey = 'mrtictoctalk:app-receipts:v1';
 const pendingKey = 'mrtictoctalk:app-import-journal:v1';
 const originalPhoto = 'data:image/jpeg;base64,/9j/AA==';
 const incomingPhoto = 'data:image/jpeg;base64,/9j/2Q==';
@@ -2217,7 +2216,7 @@ for (const scenario of ['deleted rows','Wishlist conflict','rewritten disable','
     if (scenario === 'rewritten disable') {
       idb.state.failWrites = 1;
       await assert.rejects(vault.disableEncryption(PASS));
-      assert.ok(c.storage.m.has('mrtictoctalk:vault-disabling:v1'));
+      assert.ok(JSON.parse(c.storage.m.get(recoveryKey30)).some(entry=>entry.kind==='disable' && entry.store===COLLECTION));
       plain = JSON.stringify({...JSON.parse(plain),revision:'rewritten'});
       c.storage.m.set(COLLECTION,plain);
       await vault.lock();
@@ -2382,13 +2381,23 @@ for (const action of ['replace','delete','unchanged','continuous']) {
     const {c,vault,idb,reopen} = await setupPhotos(t);
     await vault.enableEncryption(PASS);
     const remove = c.storage.m.delete.bind(c.storage.m);
+    let disk, photos;
     const stop = t.mock.method(c.storage.m,'delete',key => {
-      if (key === vault.SEALED_KEY) throw Error('Interrupted disable');
+      if (key === vault.SEALED_KEY) {
+        disk = new Map(c.storage.m);
+        photos = new Map(idb.records);
+        throw Error('Interrupted disable');
+      }
       return remove(key);
     });
     await assert.rejects(vault.disableEncryption(PASS),/Interrupted disable/);
     stop.mock.restore();
-    assert.ok(c.storage.m.has('mrtictoctalk:vault-disabling:v1'));
+    // A killed tab cannot execute the catch block's compensating writes.
+    assert.ok(disk?.has(vault.SEALED_KEY) && photos?.size);
+    c.storage.m = disk;
+    idb.records.clear();
+    for (const [id,row] of photos) idb.records.set(id,row);
+    assert.ok(JSON.parse(c.storage.m.get(recoveryKey30)).some(entry=>entry.kind==='disable' && entry.store===COLLECTION));
     assert.ok(!idb.records.get('first').sealed);
     reopen();
     let writes = 0;
@@ -2654,7 +2663,12 @@ round8('R10-5 an ambiguous same-day revision stays unconfirmed until a verified 
   assert.match(c.get('bundle-backup-status').textContent,/could not be confirmed/);
   c.db.markBackedUp = mark;
   assert.match(await c.run('bundle'),/^Backup generated/);
-  assert.equal(JSON.parse(c.storage.getItem(ledgerKey)).token,JSON.parse(later.revision).revision);
+  const verified = c.db.load();
+  assert.notEqual(verified.revision,later.revision);
+  assert.deepEqual(verified.watches,later.watches);
+  assert.equal(verified.backed_up_on,c.shared.today());
+  assert.equal(c.shared.needsBackup(verified),false);
+  assert.doesNotMatch(c.get('bundle-backup-status').textContent,/could not be confirmed/);
   assert.equal(c.storage.getItem(pendingKey),null);
 });
 
@@ -2715,7 +2729,7 @@ for (const scenario of ['unlocked','locked','late write','deleted','mixed','retr
     if (scenario === 'retry') {
       idb.state.failWrites = 1;
       await assert.rejects(vault.disableEncryption(PASS));
-      assert.ok(c.storage.m.has('mrtictoctalk:vault-disabling:v1'));
+      assert.ok(JSON.parse(c.storage.m.get(recoveryKey30)).some(entry=>entry.kind==='disable' && entry.store===COLLECTION));
     }
     await vault.disableEncryption(PASS);
     assert.equal(vault.status().mode,'plain');
