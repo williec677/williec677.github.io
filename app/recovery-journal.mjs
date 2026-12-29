@@ -259,9 +259,28 @@ export async function publish(storage, key, operation, kind, store, before, afte
   return updated;
 }
 
-// A failed acknowledgement keeps the operation id for the caller's retry.
-// Request arguments exclude generated record ids and calendar defaults.
+// Session storage keeps only journal operation IDs. A reload loses the
+// in-memory request text, so an ambiguous retry must wait for unlock.
+// Other tabs and stores have independent operation lists.
 const pending = new WeakMap();
+function pendingOperations(store, log) {
+  const key = JOURNAL + ':operations:' + store;
+  const session = globalThis.sessionStorage;
+  const ids = JSON.parse(session?.getItem(key) ?? '[]');
+  if (!Array.isArray(ids)) throw Error('Unlock the Vault to recover pending additions.');
+  const live = new Set(log.filter(entry => entry.store === store).map(entry => entry.operation));
+  const operations = new Set(ids.filter(id => live.has(id)));
+  const save = () => {
+    if (!session) return;
+    if (operations.size) {
+      const bytes = JSON.stringify([...operations]);
+      session.setItem(key, bytes);
+      if (session.getItem(key) !== bytes) throw Error('The addition could not be recorded.');
+    } else session.removeItem(key);
+  };
+  return { operations, save };
+}
+
 export async function independentWrite(storage, store, before, after, request) {
   const key = recipient(storage);
   if (!key) return after === null ? storage.removeItem(store) : storage.setItem(store, after);
@@ -269,14 +288,24 @@ export async function independentWrite(storage, store, before, after, request) {
   if (!retries) pending.set(storage, retries = new Map());
   const signature = request && JSON.stringify([store, request]);
   const operation = retries.get(signature) ?? crypto.randomUUID();
-  if (signature && retries.has(signature)) {
+  let durable;
+  if (signature) {
     const log = inspectLog(storage.getItem(JOURNAL)) ?? [];
-    if (log.some(entry => entry.operation === operation && entry.store === store)) {
+    durable = pendingOperations(store, log);
+    const known = new Set(retries.values());
+    if ([...durable.operations].some(id => !known.has(id)) ||
+        log.some(entry => entry.operation === operation && entry.store === store)) {
       throw Error('This addition is awaiting recovery.');
     }
+    durable.operations.add(operation);
+    durable.save();
+    retries.set(signature, operation);
   }
-  if (signature) retries.set(signature, operation);
   try { await publish(storage, key, operation, 'edit', store, before, after); }
   catch (cause) { throw Error('The change could not be confirmed in storage. ' + cause.message, { cause }); }
-  if (signature) retries.delete(signature);
+  if (signature) {
+    durable.operations.delete(operation);
+    durable.save();
+    retries.delete(signature);
+  }
 }

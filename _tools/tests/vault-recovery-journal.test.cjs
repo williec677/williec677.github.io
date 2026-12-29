@@ -133,3 +133,25 @@ test('A repair preserves a malformed journal without exposing the damaged bytes'
   assert.equal(db.getItem(store), '[]');
   assert.ok(!db.getItem(journal.JOURNAL).includes('private predecessor'));
 });
+
+for (const destination of [store, wish]) test('reload keeps unacknowledged operation for ' + destination, async t => {
+  const previous = globalThis.sessionStorage;
+  const session = globalThis.sessionStorage = storage();
+  t.after(() => { if (previous) globalThis.sessionStorage = previous; else delete globalThis.sessionStorage; });
+  const disk = storage();
+  const request = {model:'Private watch'};
+  disk.fail = destination;
+  await assert.rejects(journal.independentWrite(disk, destination, null, 'first', request), /confirmed/);
+  disk.fail = null;
+  const [first] = await disk.entries();
+  await journal.independentWrite(disk, destination, 'first', 'both', {model:'Sibling'});
+  const restarted = await import('../../app/recovery-journal.mjs?reload=' + crypto.randomUUID());
+  await assert.rejects(restarted.independentWrite(disk, destination, 'both', 'duplicate', request), /awaiting recovery/);
+  assert.equal(disk.getItem(destination), 'both');
+  assert.deepEqual((await disk.entries()).map(row => row.before), [null, 'first']);
+  assert.equal((await disk.entries())[0].operation,first.operation);
+  assert.ok(!session.getItem(journal.JOURNAL + ':operations:' + destination).includes(request.model));
+  disk.removeItem(journal.JOURNAL);
+  await restarted.independentWrite(disk, destination, 'both', 'next', {model:'Another'});
+  assert.equal(disk.getItem(destination), 'next');
+});
