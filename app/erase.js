@@ -6,6 +6,8 @@
 // Downloaded backup files outside the app, and low-level browser/OS flash storage reclamation,
 // are outside app control.
 
+import { isLocked } from './vault-security-gate.js';
+
 export const OPT_OUT_KEY = 'mrtictoctalk:vault-analytics-optout';
 export const KNOWN_KEYS = Object.freeze([
   'mrtictoctalk:collection:v1',
@@ -271,7 +273,7 @@ export function setupErase({ status } = {}) {
     feedback.textContent = '';
   };
   const close = () => { if (!erasing) dialog.close(); };
-  open.addEventListener('click', () => { reset(); dialog.showModal(); byId('erase-cancel').focus(); });
+  open.addEventListener('click', () => { if (isLocked()) { if (pageFeedback) pageFeedback.textContent = 'Your Vault is locked. Unlock or reload before erasing.'; return; } reset(); dialog.showModal(); byId('erase-cancel').focus(); });
   byId('erase-continue').addEventListener('click', () => {
     stepOne.hidden = true;
     stepTwo.hidden = false;
@@ -284,6 +286,7 @@ export function setupErase({ status } = {}) {
   input.addEventListener('input', () => { confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE'; });
 
   confirmButton.addEventListener('click', async () => {
+    if (isLocked()) { feedback.textContent = 'Your Vault is locked. Unlock or reload before erasing.'; return; }
     if (erasing || input.value.trim().toUpperCase() !== 'ERASE') return;
     erasing = true;
     confirmButton.disabled = true;
