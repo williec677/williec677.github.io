@@ -984,8 +984,12 @@ async function recoverUnderLock(latestPhotos) {
     await clearPhotoCopies();
     return false;
   }
-  await restoreVaultSnapshot(journal, latestPhotos);
+  const kept = await restoreVaultSnapshot(journal, latestPhotos);
   await clearJournal();
+  const feedback = byId('backup-feedback');
+  if (feedback && !kept && journal.entries?.some(entry => entry.kind === 'import')) {
+    feedback.textContent = 'Your original records and photos were restored unchanged.';
+  }
   return true;
 }
 

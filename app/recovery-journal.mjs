@@ -93,6 +93,10 @@ function occurrences(source, destination) {
 export function mergeEdit(target, before, after) {
   if (equal(before, after)) return target;
   if (equal(target, before)) return after;
+  if (target === undefined && record(before) && record(after) &&
+      Array.isArray(before.services) && Array.isArray(after.services)) {
+    target = { id:after.id, services:[] };
+  }
   if (before === undefined && record(target) && record(after) && after.id === target.id) {
     // Older writers materialize empty Vault defaults while editing one field.
     before = { id: target.id, legacyExpenses: 0, legacyName: '', services: [], warrantyDate: '', estimateDate: '' };
@@ -244,11 +248,11 @@ export async function publish(storage, key, operation, kind, store, before, afte
   catch (error) {
     // At capacity a shorter edit can still fit. Keep its encrypted
     // write-ahead record beside the current IndexedDB checkpoint.
-    if (original !== null || kind !== 'edit' || !globalThis.indexedDB ||
-        !/quota/i.test(error.name + error.message) || storage.getItem(JOURNAL) !== null) throw error;
+    if (kind !== 'edit' || !globalThis.indexedDB ||
+        !/quota/i.test(error.name + error.message) || storage.getItem(JOURNAL) !== original) throw error;
     const { appendDeferredEdit } = await import('./collection-store.js');
     if (!await appendDeferredEdit(entry)) throw error;
-    expected = null;
+    expected = original;
   }
   if (storage.getItem(JOURNAL) !== expected || storage.getItem(store) !== before) {
     throw Error('The Vault changed in another tab. Try again.');

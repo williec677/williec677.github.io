@@ -177,6 +177,14 @@ function installStorage(storage) {
           // Keep the predecessor of a protected edit in the same encrypted
           // commit. A late copy of that predecessor cannot undo the edit.
           appendEntry(observations, crypto.randomUUID(), 'protected', store, before, String(value));
+        } else if (sharedStores.includes(store) && before && before !== String(value)) {
+          try {
+            const rows = text => store === collection ? JSON.parse(text).watches : JSON.parse(text);
+            const ids = new Set(rows(String(value)).map(row => row.id));
+            if (rows(before).some(row => !ids.has(row.id))) {
+              appendEntry(observations, crypto.randomUUID(), 'delete', store, before, String(value));
+            }
+          } catch { /* A malformed predecessor must not block a repair. */ }
         }
         memory.set(store, String(value));
         unsaved = true;
@@ -1005,12 +1013,18 @@ async function resumeReplay(payload, key, rotating = false) {
     // Match each input independently instead of rejecting the entire row.
     const current = new Map(payload.entries);
     for (const entry of saved.entries) {
-      if ((current.get(entry.store) ?? null) === entry.before) current.set(entry.store, entry.after);
+      const actual = current.get(entry.store) ?? null;
+      if (actual === entry.before) current.set(entry.store, entry.after);
+      else if (actual && entry.before && entry.after && actual !== entry.after && entry.before !== entry.after) {
+        const merged = mergeEdit(JSON.parse(actual), JSON.parse(entry.before), JSON.parse(entry.after));
+        current.set(entry.store, JSON.stringify(merged));
+      }
     }
     payload.entries = [...current];
     for (const observation of saved.observations ?? []) {
       const source = saved.entries.find(item => item.store === observation.store);
-      if (!source || current.get(source.store) !== source.after) continue;
+      if (!source) continue;
+      if (current.get(source.store) !== source.after && source.before === source.after) continue;
       payload.observations = [...(payload.observations ?? []).filter(item => item.store !== source.store), observation];
     }
   }
@@ -1018,7 +1032,10 @@ async function resumeReplay(payload, key, rotating = false) {
   // its acknowledgement failed. Feed them into the same field merge.
   if (payload.inbox && opened.length) {
     for (const row of request.result.filter(row => isPhotoEntry(row) && row.kind === 'edit')) {
-      const [entry] = await decodeEntries(payload.inbox.secret, [row.entry]);
+      const log = inspectLog(raw.get(JOURNAL)) ?? [];
+      const prefix = log.slice(0, row.entry.sequence - 1);
+      if (prefix.length !== row.entry.sequence - 1) continue;
+      const entry = (await decodeEntries(payload.inbox.secret, [...prefix,row.entry])).at(-1);
       const checkpoint = payload.observations?.find(item => item.store === entry.store);
       if (!checkpoint || checkpoint.before !== entry.before) continue;
       opened.push(row.id);
@@ -1129,8 +1146,21 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
     decrypted.push(await decryptPhotoRecord(opened.key, record));
   }
+  const committed = new Map(payload.entries);
+  const committedObservations = payload.observations ?? [];
   const deferred = await resumeReplay(payload, opened.key);
   observations = payload.observations ?? [];
+  if (!payload.inbox && !observations.length) {
+    // Pre-journal envelopes cannot attest which retained rows were
+    // deleted. Preserve both copies until there is an explicit decision.
+    const sealed = new Map(payload.entries);
+    for (const store of sharedStores) {
+      const live = raw.get(store);
+      if (live !== null && sealed.has(store) && live !== sealed.get(store)) {
+        appendEntry(observations,crypto.randomUUID(),'quarantine',store,live,sealed.get(store));
+      }
+    }
+  }
   inbox = payload.inbox ?? await createInbox();
   const recovered = await replayShared(new Map(payload.entries), inbox);
   observations = recovered.retained;
@@ -1153,6 +1183,10 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
           try { await deferReplay(payload, recovered); }
           catch { /* The original envelope and the shared copy still exist. */ }
         }
+        // Keep edits to the sealed copy independent of the pending
+        // merge. A later save must not certify an uncommitted addition.
+        memory = committed;
+        observations = committedObservations;
         showSaveError('Storage is full. The separate copy was kept for recovery. Free space before continuing.');
         emit();
         return status();
@@ -1165,6 +1199,8 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
   }
   await retireReplay(deferred);
+  if (recovered.log && recovered.retained.some(entry => entry.store === JOURNAL && entry.before === recovered.log) &&
+      raw.get(JOURNAL) === recovered.log) raw.remove(JOURNAL);
   if (!recovered.log && [...recovered.observed.keys()].some(store => sharedStores.includes(store))) {
     showSaveError('A separate copy was kept for recovery.');
   }
@@ -1197,8 +1233,11 @@ export async function lock() {
         // Include writes made while the last photo transaction was draining.
         if (globalThis.indexedDB) await readRawPhotos();
         const saved = memory, previous = observations;
-        const recovered = await replayShared(new Map(memory), inbox);
-        if (!recovered.changed) return;
+        const pending = { entries:[...memory], revision, inbox, observations };
+        const resumed = await resumeReplay(pending, activeKey);
+        observations = pending.observations;
+        const recovered = await replayShared(new Map(pending.entries), inbox);
+        if (!recovered.changed && !resumed.length && !resumed.session) return;
         memory = recovered.values;
         observations = recovered.retained;
         try { await commitMemory(); }
@@ -1243,6 +1282,33 @@ export async function disableEncryption(passphrase) {
 
 // An independent first write to an empty destination is a partial copy.
 // Only subsequent changes to that copy can delete or replace sealed fields.
+// Old collection writers materialize defaults on unrelated saves.
+// Compare their two inputs using the same representation, without
+// replacing the protected history with an unverified first copy.
+function normalizeRetained(prior, copy, protectedRows, firstRead) {
+  const previous = new Map(prior.watches.map(row => [row.id,row]));
+  const protectedById = new Map(protectedRows.map(row => [row.id,row]));
+  for (const row of copy.watches) {
+    const before = previous.get(row.id);
+    const sealed = protectedById.get(row.id);
+    if (!before || !sealed) continue;
+    if (!row.vault && before.vault) row.vault = { ...before.vault };
+    if (!row.vault) continue;
+    if (firstRead && !before.vault) {
+      // No historical baseline for this nested object. The raw copy
+      // itself is retained as the predecessor for subsequent edits.
+      before.vault = row.vault;
+      continue;
+    }
+    if (!before.vault) continue;
+    for (const vault of [before.vault, row.vault]) {
+      vault.legacyExpenses ??= 0;
+      if (Array.isArray(vault.services)) for (const service of vault.services) service.nextDate ??= '';
+    }
+    if (!Object.hasOwn(row.vault, 'services')) row.vault.services = before.vault.services;
+  }
+}
+
 async function replayShared(values, keys, attempt = 0) {
   const log = raw.get(JOURNAL);
   const start = new Map(plaintextEntries());
@@ -1252,9 +1318,11 @@ async function replayShared(values, keys, attempt = 0) {
     if (!encoded) throw Error('Invalid journal');
     entries = await decodeEntries(keys.secret, encoded);
   } catch {
-    // Keep the sealed data available. Neither unreadable evidence nor
-    // its associated plaintext can safely be reclaimed.
-    return { values, log, observed:start, changed:false, retained:observations, unresolved:new Set([JOURNAL]) };
+    // Quarantine the exact bytes inside the encrypted envelope. Do not
+    // touch any plaintext destination whose ancestry cannot be verified.
+    const retained = [...observations];
+    appendEntry(retained, crypto.randomUUID(), 'quarantine', JOURNAL, log, null);
+    return { values, log, observed:start, changed:true, retained, unresolved:new Set([JOURNAL]) };
   }
   if (raw.get(JOURNAL) !== log) {
     // A newer sibling entry supersedes the read made before decryption.
@@ -1265,9 +1333,14 @@ async function replayShared(values, keys, attempt = 0) {
   const observed = new Map(plaintextEntries());
   const interrupted = [];
   const witnessedOnly = entries.length > 0 && entries.every(entry => entry.kind === 'observe');
-  const retained = [];
-  const unresolved = new Set();
+  const retained = observations.filter(entry => entry.store === JOURNAL);
+  const unresolved = new Set(retained.length ? [JOURNAL] : []);
   if (entries.some(entry => entry.kind === 'quarantine')) unresolved.add(JOURNAL);
+  if (!log && [...observed].some(([store,text]) => !sharedStores.includes(store) &&
+      values.has(store) && values.get(store) !== text)) {
+    unresolved.add(JOURNAL);
+    return { values, changed:false, log, observed, retained:observations, unresolved, witnessedOnly, interrupted };
+  }
   let changed = false;
   for (const store of sharedStores) {
     const live = observed.get(store) ?? null;
@@ -1296,7 +1369,20 @@ async function replayShared(values, keys, attempt = 0) {
       continue;
     }
     const original = values.get(store) ?? null;
-    const baseline = observations.findLast(entry => entry.store === store);
+    const history = observations.filter(entry => entry.store === store);
+    const baseline = history.findLast(entry => entry.kind !== 'delete');
+    if (!steps.length && live !== null && baseline?.kind === 'quarantine') {
+      unresolved.add(store);
+      retained.push(...history);
+      continue;
+    }
+    if (!steps.length && live !== null && (baseline?.kind === 'observe' && baseline.before === live ||
+        history.some(entry => entry.kind === 'delete') &&
+        history.some(entry => entry.kind === 'observe' && entry.before === live))) {
+      retained.push(...history);
+      continue;
+    }
+    if (!log) retained.push(...history.filter(entry => entry !== baseline || entry.kind === 'observe'));
     if (original === live && !steps.length && !baseline && !live) continue;
     const empty = store === collection ? { watches: [], conflicts: [], held: [] } : [];
     const parse = text => text === null ? empty : JSON.parse(text);
@@ -1312,13 +1398,25 @@ async function replayShared(values, keys, attempt = 0) {
         const rows = store === collection ? incoming.watches : incoming;
         const source = store === collection ? state.watches : state;
         const prior = new Map(source.map(row => [row.id,row]));
-        const visible = rows.filter(row => prior.has(row.id)).map(row => prior.get(row.id));
+        const visible = rows.filter(row => prior.has(row.id)).map(row => {
+          const original = prior.get(row.id);
+          if (store !== collection || !original.vault || row.vault) return original;
+          const { vault, ...shared } = original;
+          return shared;
+        });
         const before = JSON.stringify(store === collection ? { ...incoming, watches:visible } : visible);
         if (steps.length) steps[0] = { ...steps[0], before };
         else steps.push({ kind:'edit', before, after:live });
       }
       if (!steps.length) {
         const copy = parse(live);
+        for (const entry of history.filter(entry => entry.kind === 'delete')) {
+          const list = data => store === collection ? data.watches : data;
+          const surviving = new Set(list(parse(entry.after)).map(row => row.id));
+          const deleted = new Set(list(parse(entry.before)).filter(row => !surviving.has(row.id)).map(row => row.id));
+          const rows = list(copy);
+          for (let i=rows.length-1; i>=0; i--) if (deleted.has(rows[i].id)) rows.splice(i,1);
+        }
         if (baseline) {
           const prior = parse(baseline.before);
           if (baseline.kind === 'protected') {
@@ -1328,6 +1426,7 @@ async function replayShared(values, keys, attempt = 0) {
             if (store === collection) prior.watches = prior.watches.filter(row=>ids.has(row.id));
             else prior.splice(0,prior.length,...prior.filter(row=>ids.has(row.id)));
           }
+          if (store === collection) normalizeRetained(prior, copy, state.watches, baseline.kind === 'protected');
           const sealed = parse(baseline.after);
           const rows = value => store === collection ? [...value.watches, ...(value.held ?? []).map(item => item.record).filter(Boolean)] : value;
           const previous = new Map(rows(prior).map(row => [row.id, row]));
@@ -1340,11 +1439,24 @@ async function replayShared(values, keys, attempt = 0) {
             if (baseline.kind === 'protected' && store === collection &&
                 prior.revision === copy.revision && !equal(previous.get(row.id), row)) unresolved.add(store);
             if (!equal(base.get(row.id), row)) unresolved.add(store);
+            const old = previous.get(row.id), incoming = current.get(row.id);
+            const checkpoint = base.get(row.id);
+            if (incoming && checkpoint && Object.keys(incoming).some(field =>
+                !equal(incoming[field],old[field]) && !equal(row[field],old[field]) &&
+                !equal(incoming[field],row[field]) && !equal(checkpoint[field],old[field]) &&
+                field !== 'vault' && baseline.kind !== 'protected' && state.watches?.includes(row))) unresolved.add(store);
           }
           if (!unresolved.has(store)) state = mergeEdit(state, prior, copy);
         } else {
-          state = original === null ? copy : mergeEdit(state, empty, copy);
-          if (store === collection && original !== null) state.revision = parse(original).revision;
+          const heldCollision = store === collection && state.held?.some(old =>
+            copy.held?.some(item => item?.key && item.key === old?.key &&
+              item.index === old.index && !equal(old,item)));
+          if (heldCollision && !copy.watches.some(row => !state.watches.some(item => item.id === row.id))) {
+            unresolved.add(store);
+          } else {
+            state = original === null ? copy : mergeEdit(state, empty, copy);
+            if (store === collection && original !== null) state.revision = parse(original).revision;
+          }
         }
       }
       for (let i = 0; i < steps.length; ++i) {
@@ -1377,7 +1489,7 @@ async function replayShared(values, keys, attempt = 0) {
     } catch {
       unresolved.add(store);
     }
-    if (unresolved.has(store) && baseline) retained.push(baseline);
+    if (unresolved.has(store) && baseline && !retained.includes(baseline)) retained.push(baseline);
   }
   if (retained.length !== observations.length) changed = true;
   return { values, changed, log, observed, retained, unresolved, witnessedOnly, interrupted };
@@ -1418,7 +1530,11 @@ async function disableUnderLock() {
   requireCurrentEnvelope();
   await finishPendingRotation();
   await verifyPhotoSnapshot();
-  const recovered = await replayShared(new Map(memory), inbox);
+  const pending = { entries:[...memory], revision, inbox, observations };
+  const resumed = await resumeReplay(pending, activeKey);
+  observations = pending.observations;
+  const recovered = await replayShared(new Map(pending.entries), inbox);
+  if (resumed.length || resumed.session) recovered.changed = true;
   if (recovered.unresolved.size) throw Error('A separate copy needs recovery before protection can be turned off.');
   observations = recovered.retained;
   if (recovered.changed) {

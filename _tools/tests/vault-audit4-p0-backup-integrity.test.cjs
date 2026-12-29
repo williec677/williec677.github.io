@@ -2466,9 +2466,11 @@ for (const scenario of ['shared row','only row','rotation','older envelope']) {
         pass += ' new';
         await vault.changePassphrase(PASS,pass);
         const payload = JSON.parse((await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),pass)).text);
-        assert.ok(payload.sealedIds.collection.includes(c.id));
-        assert.ok(payload.sealedIds.wishlist.includes(wanted.id));
-        assert.ok(payload.quarantinedCollection.length && payload.handledWishlist.length);
+        const entries = new Map(payload.entries);
+        assert.ok(!JSON.parse(entries.get(COLLECTION)).watches.some(row=>row.id===c.id));
+        assert.ok(!JSON.parse(entries.get(WISH)).some(row=>row.id===wanted.id));
+        assert.ok(payload.observations.some(entry=>entry.store===COLLECTION && entry.before===collection));
+        assert.ok(payload.observations.some(entry=>entry.store===WISH && entry.before===wish));
       }
       await vault.lock();
     }
@@ -2503,7 +2505,9 @@ for (const key of [WISH,COLLECTION]) round8('R10-2 remembers the oldest of nine 
   assert.deepEqual(rows.map(row => row.id),[key === WISH ? base.id : c.id]);
   const crypto = await load('app/crypto.mjs');
   const payload = JSON.parse((await crypto.unlockAtRest(c.storage.m.get(vault.SEALED_KEY),PASS)).text);
-  assert.equal(payload[key === WISH ? 'handledWishlist' : 'quarantinedCollection'].length,9);
+  const history = payload.observations.filter(entry=>entry.store===key && entry.kind==='observe');
+  assert.equal(new Set(history.map(entry=>entry.before)).size,9);
+  assert.ok(history.some(entry=>entry.before===oldest));
 });
 
 for (const variant of ['first','second','addition']) round8('R10-3 same date service edits: ' + variant, async t => {
@@ -3482,18 +3486,28 @@ for (const variant of ['rotate','unchanged','unreadable','legacy','marker quota'
     await interruptPhotoPublication(c,vault,idb);
     const raw = c.storage.m;
     const marker = JSON.parse(raw.get(recoveryKey30));
-    assert.ok(marker.written && marker.output && raw.has(vault.SEALED_KEY));
+    const output = marker.find(entry=>entry.kind==='disable' && entry.store===COLLECTION);
+    const previousEnvelope = raw.get(vault.SEALED_KEY);
+    assert.ok(output?.body?.data && previousEnvelope);
+    assert.deepEqual(JSON.parse(raw.get(COLLECTION)).watches,[c.watch]);
     const next = PASS+' rotated';
     if (variant === 'rotate') {
       await vault.changePassphrase(PASS,next);
-      assert.notDeepEqual(JSON.parse(raw.get(recoveryKey30)).output,marker.output);
+      assert.notEqual(raw.get(vault.SEALED_KEY),previousEnvelope);
+      const crypto = await load('app/crypto.mjs');
+      const rotated = await crypto.unlockAtRest(raw.get(vault.SEALED_KEY),next);
+      const {decodeEntries} = await load('app/recovery-journal.mjs');
+      const decoded = await decodeEntries(JSON.parse(rotated.text).inbox.secret,JSON.parse(raw.get(recoveryKey30)));
+      assert.equal(decoded[output.sequence-1].after,raw.get(COLLECTION));
     } else if (variant === 'marker quota') {
-      c.storage.failOn = key=>key === recoveryKey30;
+      c.storage.failOn = key=>key === vault.STAGING_KEY;
       await assert.rejects(vault.changePassphrase(PASS,next),/unchanged/i);
+      assert.equal(raw.get(vault.SEALED_KEY),previousEnvelope);
+      assert.deepEqual(JSON.parse(raw.get(recoveryKey30)),marker);
       c.storage.failOn = null;
     } else if (variant === 'legacy' || variant === 'unreadable') {
-      if (variant === 'legacy') delete marker.output;
-      else marker.output.data = 'invalid';
+      if (variant === 'legacy') delete output.body;
+      else output.body.data = 'invalid';
       raw.set(recoveryKey30,JSON.stringify(marker));
     }
     await vault.lock();
@@ -4101,8 +4115,11 @@ round8('R15-11 deferred copy survives initial disable marker',async t => {
   await assert.rejects(vault.disableEncryption(PASS),/Crash/);
   mock.mock.restore();
   const marker = JSON.parse(c.storage.m.get(recoveryKey30));
-  assert.equal(marker.written,0);
-  assert.ok(!marker.intent);
+  assert.equal(marker.length,1);
+  assert.equal(marker[0].kind,'remove');
+  assert.equal(marker[0].store,COLLECTION);
+  assert.deepEqual(JSON.parse(c.storage.m.get(COLLECTION)).watches,[c.watch]);
+  assert.ok(!marker.some(entry=>entry.kind==='disable'));
   await vault.lock();
   reopen();
   edit();
