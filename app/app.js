@@ -1,4 +1,4 @@
-import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
+import { bumpChangeSeq, ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock, trackPhotoStore } from './vault-security-gate.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {
   readArchive, recordArchiveEvent, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
@@ -20,6 +20,7 @@ function savePreference(key, value) {
     const current = readLocal(PREFS, {});
     current[key] = value;
     localStorage.setItem(PREFS, JSON.stringify(current));
+    bumpChangeSeq();
   } catch { /* Preferences remain in memory if storage is full. */ }
 }
 
@@ -48,7 +49,12 @@ function ensureStore() {
   if (db) return Promise.resolve(db);
   storeRequest ??= import('../watch-search/collection-store.js').then(mod => {
     ({ collectionNotice, dollarsToCents, longDate, moneyInput, needsBackup, newId, openCollection, today, vaultEdit } = mod);
-    db = openCollection();
+    const baseDb = openCollection();
+    db = { ...baseDb };
+    for (const name of ['add', 'update', 'remove', 'restore', 'clear']) {
+      if (typeof baseDb[name] !== 'function') continue;
+      db[name] = async (...args) => { const res = await baseDb[name](...args); bumpChangeSeq(); return res; };
+    }
     return db;
   }).catch(err => { storeRequest = undefined; throw err; });
   return storeRequest;
@@ -519,6 +525,7 @@ function binderData() {
 
 function saveBinders(data) {
   localStorage.setItem(BINDERS, JSON.stringify(data));
+  bumpChangeSeq();
 }
 
 // Phase 2 archive: archived watches stay saved but are left out of active counts, values and lists.
@@ -545,6 +552,7 @@ function saveArchive(next, id, event) {
   current.archived = next;
   current.archive_status_history = recordArchiveEvent(current.archive_status_history, id, event);
   localStorage.setItem(PREFS, JSON.stringify(current));
+  bumpChangeSeq();
 }
 
 function ownedEntries({ values } = collectionValue(activeWatches(), prices)) {
@@ -1218,7 +1226,7 @@ async function latestPhotos() {
   if (!photoRefresh) {
     photoRefresh = (async () => {
       const { openPhotoStore } = await import('../assets/js/vault-photos.js');
-      const next = openPhotoStore();
+      const next = trackPhotoStore(openPhotoStore());
       await next.init();
       const previous = photos;
       photos = next;
@@ -1298,6 +1306,7 @@ async function cleanDeletedWatch(id) {
       delete prefs.archived?.[id];
       delete prefs.archive_status_history?.[id];
       localStorage.setItem(PREFS, JSON.stringify(prefs));
+      bumpChangeSeq();
     }
   } catch { complete = false; }
   try { saveBinders(binderData()); }
@@ -2235,6 +2244,7 @@ byId('clear-history').addEventListener('click', () => {
   if (!window.confirm('Clear saved collection value history?')) return;
   try {
     localStorage.removeItem(HISTORY);
+    bumpChangeSeq();
     render();
     status('Value history cleared.');
   } catch { status('Value history could not be cleared.'); }

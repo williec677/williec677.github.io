@@ -6,6 +6,7 @@ import {
   AT_REST_FORMAT, ITERATIONS, deriveKey, isAtRestEnvelope, openAtRest, openText, randomBytes,
   readAtRestHeader, SALT_BYTES, sealAtRest, sealText, unlockAtRest
 } from './crypto.mjs';
+import { CHANGE_SEQ_KEY } from './vault-security-gate.js';
 
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 export const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
@@ -46,6 +47,7 @@ let lastWriteError = null;
 // True while in-memory changes (records or photos) are not yet confirmed saved in encrypted storage.
 let unsaved = false;
 let keyChangeInProgress = false;
+let disableInProgress = false;
 const photoMemory = new Map();
 const pendingPhotos = new Set();
 const listeners = new Set();
@@ -58,6 +60,23 @@ const raw = {
 };
 
 const lockedError = () => Error('Your Vault is locked. Enter your passphrase to unlock it.');
+const disablingError = () => Error('Wait for protection turn off to finish before making changes.');
+
+function bumpRawChangeSeq() {
+  try {
+    const num = Number(raw.get(CHANGE_SEQ_KEY));
+    raw.set(CHANGE_SEQ_KEY, String((Number.isSafeInteger(num) && num >= 0 ? num : 0) + 1));
+  } catch { /* Storage unavailable; never fail a save over the change counter. */ }
+}
+
+function isReceiptOnlyWrite(key, prev, next) {
+  if (key === 'mrtictoctalk:collection:v1:legacy-backup' || key === 'mrtictoctalk:app-import-journal:v1') return true;
+  if (key !== 'mrtictoctalk:collection:v1' || prev == null) return false;
+  try {
+    const a = JSON.parse(prev), b = JSON.parse(next);
+    return JSON.stringify([a.watches, a.conflicts, a.held]) === JSON.stringify([b.watches, b.conflicts, b.held]);
+  } catch { return false; }
+}
 const emit = () => { for (const fn of listeners) { try { fn(status()); } catch { /* listener errors never block storage */ } } };
 export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
 
@@ -97,23 +116,34 @@ function installStorage(storage) {
       return native.getItem.call(this, key);
     } },
     setItem: { configurable: true, writable: true, value: function (key, value) {
-      if (!isLocal(this) || !isPrivateKey(String(key))) return native.setItem.call(this, key, value);
+      const k = String(key);
+      if (!isLocal(this) || !isPrivateKey(k)) return native.setItem.call(this, key, value);
       if (mode === 'locked') throw lockedError();
-      if (mode === 'unlocked' || mode === 'locking') { memory.set(String(key), String(value)); unsaved = true; scheduleCommit(); return; }
-      return native.setItem.call(this, key, value);
+      if (mode !== 'plain' && disableInProgress) throw disablingError();
+      const v = String(value);
+      const prev = mode === 'plain' ? native.getItem.call(this, key) : (memory.has(k) ? memory.get(k) : null);
+      if (mode === 'unlocked' || mode === 'locking') { memory.set(k, v); unsaved = true; scheduleCommit(); }
+      else native.setItem.call(this, key, value);
+      if (!isReceiptOnlyWrite(k, prev, v)) bumpRawChangeSeq();
     } },
     removeItem: { configurable: true, writable: true, value: function (key) {
-      if (!isLocal(this) || !isPrivateKey(String(key))) return native.removeItem.call(this, key);
+      const k = String(key);
+      if (!isLocal(this) || !isPrivateKey(k)) return native.removeItem.call(this, key);
       if (mode === 'locked') throw lockedError();
-      if (mode === 'unlocked' || mode === 'locking') { if (memory.delete(String(key))) { unsaved = true; scheduleCommit(); } return; }
-      return native.removeItem.call(this, key);
+      if (mode !== 'plain' && disableInProgress) throw disablingError();
+      let changed = true;
+      if (mode === 'unlocked' || mode === 'locking') { changed = memory.delete(k); if (changed) { unsaved = true; scheduleCommit(); } }
+      else native.removeItem.call(this, key);
+      if (changed && k !== 'mrtictoctalk:collection:v1:legacy-backup' && k !== 'mrtictoctalk:app-import-journal:v1') bumpRawChangeSeq();
     } },
     clear: { configurable: true, writable: true, value: function () {
-      if (!isLocal(this) || mode === 'plain') return native.clear.call(this);
+      if (!isLocal(this) || mode === 'plain') { const r = native.clear.call(this); if (isLocal(this)) bumpRawChangeSeq(); return r; }
       if (mode === 'locked') throw lockedError();
+      if (disableInProgress) throw disablingError();
       memory.clear();
       unsaved = true;
       scheduleCommit();
+      bumpRawChangeSeq();
     } }
   });
 }
@@ -218,10 +248,13 @@ function installPhotos() {
     } });
   };
   proto.put = function (record, ...rest) {
-    if (!isPhotoStore(this) || mode === 'plain' || record?.sealed) return native.put.call(this, record, ...rest);
+    if (!isPhotoStore(this) || record?.sealed) return native.put.call(this, record, ...rest);
+    if (mode === 'plain') { const req = native.put.call(this, record, ...rest); bumpRawChangeSeq(); return req; }
     if (mode === 'locked') throw lockedError();
+    if (disableInProgress) throw disablingError();
     photoMemory.set(record.id, record);
     unsaved = true;
+    bumpRawChangeSeq();
     const key = activeKey;
     queuePhotoWrite(async () => {
       const sealed = await encryptPhotoRecord(record);
@@ -232,10 +265,13 @@ function installPhotos() {
     return native.getAll.call(this);
   };
   proto.delete = function (id) {
-    if (!isPhotoStore(this) || mode === 'plain') return native.delete.call(this, id);
+    if (!isPhotoStore(this)) return native.delete.call(this, id);
+    if (mode === 'plain') { const req = native.delete.call(this, id); bumpRawChangeSeq(); return req; }
     if (mode === 'locked') throw lockedError();
+    if (disableInProgress) throw disablingError();
     photoMemory.delete(id);
     unsaved = true;
+    bumpRawChangeSeq();
     queuePhotoWrite(async () => {
       // A pending shadow copy must not bring a deleted photo back during promotion.
       if (pendingRotation && globalThis.indexedDB) {
@@ -257,10 +293,13 @@ function installPhotos() {
     return native.getAll.call(this);
   };
   proto.clear = function () {
-    if (!isPhotoStore(this) || mode === 'plain') return native.clear.call(this);
+    if (!isPhotoStore(this)) return native.clear.call(this);
+    if (mode === 'plain') { const req = native.clear.call(this); bumpRawChangeSeq(); return req; }
     if (mode === 'locked') throw lockedError();
+    if (disableInProgress) throw disablingError();
     photoMemory.clear();
     unsaved = true;
+    bumpRawChangeSeq();
     queuePhotoWrite(async () => {
       if (pendingRotation && globalThis.indexedDB) { pendingRotation = null; }
       await replaceRawPhotos([]);
@@ -759,6 +798,7 @@ const saveFailedMessage = error =>
 export async function lock() {
   if (mode !== 'unlocked') return status();
   if (keyChangeInProgress) throw Error('Wait for the passphrase change to finish before locking.');
+  if (disableInProgress) throw Error('Wait for protection turn off to finish before locking.');
   mode = 'locking';
   try {
     // Save first. If the encrypted save fails, keep the session and all unsaved changes in memory.
@@ -781,6 +821,7 @@ export async function lock() {
 
 // Turns protection off after checking the passphrase, restoring plaintext storage.
 export async function disableEncryption(passphrase) {
+  if (disableInProgress) throw Error('Protection is already being turned off.');
   if (mode === 'locked') await unlock(passphrase);
   if (mode !== 'unlocked') throw Error('Passphrase protection is not on.');
   const header = readAtRestHeader(raw.get(SEALED_KEY));
@@ -799,20 +840,30 @@ async function disableUnderLock() {
   if (mode !== 'unlocked' || !activeKey) {
     throw Error('Passphrase protection is still on because the Vault was locked before it could be turned off. Unlock the Vault and try again.');
   }
-  const entries = [...memory.entries()];
-  const photos = [...photoMemory.values()];
-  for (const [key, value] of entries) raw.set(key, value);
-  await replaceRawPhotos(photos);
-  requireCurrentEnvelope();
-  raw.remove(SEALED_KEY);
-  loadedEnvelope = null;
-  raw.remove(STAGING_KEY);
-  activeKey = null;
-  memory = new Map();
-  photoMemory.clear();
-  mode = 'plain';
-  emit();
-  return status();
+  disableInProgress = true;
+  try {
+    const entries = [...memory.entries()];
+    const photos = [...photoMemory.values()];
+    for (const [key, value] of entries) raw.set(key, value);
+    try {
+      await replaceRawPhotos(photos);
+      requireCurrentEnvelope();
+    } catch (error) {
+      scrubPlaintext();
+      throw error;
+    }
+    raw.remove(SEALED_KEY);
+    loadedEnvelope = null;
+    raw.remove(STAGING_KEY);
+    activeKey = null;
+    memory = new Map();
+    photoMemory.clear();
+    mode = 'plain';
+    emit();
+    return status();
+  } finally {
+    disableInProgress = false;
+  }
 }
 
 const simulatedCrash = () => Object.assign(Error('Simulated crash'), { simulatedCrash: true });
@@ -944,7 +995,7 @@ export async function verifyPersisted() {
 }
 
 export const hasUnsavedChanges = () => mode !== 'plain' && mode !== 'locked' &&
-  Boolean(unsaved || pendingCommits || pendingPhotos.size || lastWriteError || keyChangeInProgress);
+  Boolean(unsaved || pendingCommits || pendingPhotos.size || lastWriteError || keyChangeInProgress || disableInProgress);
 
 // Test hooks (no secrets are exposed).
 export const _debug = {
@@ -965,7 +1016,7 @@ export const _debug = {
       for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = native[name];
     }
     loadedEnvelope = null; pendingCommits = 0;
-    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; disableInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 
@@ -1187,7 +1238,7 @@ export async function startVaultSecurity({ reload } = {}) {
     for (const event of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(event, activity, { passive: true });
     // Drop the key when the page is hidden, closed or frozen.
     window.addEventListener('pagehide', () => {
-      if (mode !== 'unlocked' || keyChangeInProgress) return;
+      if (mode !== 'unlocked' || keyChangeInProgress || disableInProgress) return;
       mode = 'locking';
       // Drop the key and decrypted copies only after the last encrypted save is confirmed.
       // If the save fails, keep the session and unsaved changes so a restored page loses nothing.
@@ -1207,7 +1258,7 @@ export async function startVaultSecurity({ reload } = {}) {
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         // Save pending changes as soon as the page is hidden (app switch, tab switch, screen lock).
-        if ((mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress) {
+        if ((mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress && !disableInProgress) {
           flush().catch(error => showSaveError('Your latest Vault changes could not be saved securely: ' + error.message));
         }
         return;

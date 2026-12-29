@@ -51,3 +51,36 @@ export function startVaultSecurity(options) {
     ensureVaultSecurity().catch(() => {});
   }
 }
+
+export const CHANGE_SEQ_KEY = 'mrtictoctalk:app-change-seq:v1';
+
+export function readChangeSeq(storage = globalThis.localStorage) {
+  try {
+    const num = Number(storage?.getItem?.(CHANGE_SEQ_KEY));
+    return Number.isSafeInteger(num) && num >= 0 ? num : 0;
+  } catch { return 0; }
+}
+
+export function bumpChangeSeq(storage = globalThis.localStorage) {
+  try {
+    if (!storage?.setItem) return 0;
+    const next = readChangeSeq(storage) + 1;
+    storage.setItem(CHANGE_SEQ_KEY, String(next));
+    return next;
+  } catch { return 0; }
+}
+
+export function trackPhotoStore(store, storage = globalThis.localStorage) {
+  if (!store || store._tracksChangeSeq) return store;
+  for (const method of ['set', 'remove']) {
+    if (typeof store[method] !== 'function') continue;
+    const original = store[method].bind(store);
+    store[method] = async (...args) => {
+      const result = await original(...args);
+      bumpChangeSeq(storage);
+      return result;
+    };
+  }
+  store._tracksChangeSeq = true;
+  return store;
+}

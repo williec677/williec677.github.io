@@ -412,7 +412,8 @@ async function populatedTarget() {
 }
 
 function recordState(ctx) {
-  const entries = [...ctx.storage.m.entries()].filter(([key]) => key !== ctx.backup.IMPORT_JOURNAL_KEY).sort();
+  const bookkeeping = new Set([ctx.backup.IMPORT_JOURNAL_KEY, ctx.backup.CHANGE_SEQ_KEY, 'mrtictoctalk:app-export-status:v1']);
+  const entries = [...ctx.storage.m.entries()].filter(([key]) => !bookkeeping.has(key)).sort();
   return JSON.stringify({entries, photos: Object.entries(ctx.photos.out).sort()});
 }
 
@@ -420,12 +421,14 @@ test('a verification mismatch rolls back every mutated record and photo to the p
   const {bundle} = await sourceBundle();
   const target = await populatedTarget();
   const before = recordState(target);
+  const seqBefore = target.backup.readChangeSeq();
   await assert.rejects(target.backup.stagedImport(
     target.latestPhotos,
     () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
     async () => ({status: 'MISMATCH'})
   ), /did not match the backup.*restored unchanged/);
   assert.equal(recordState(target), before);
+  assert.ok(target.backup.readChangeSeq() >= seqBefore);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(target.db.load().watches.length, 1);
 });
@@ -434,12 +437,14 @@ test('a verification callback that throws rolls back every mutated record and ph
   const {bundle} = await sourceBundle();
   const target = await populatedTarget();
   const before = recordState(target);
+  const seqBefore = target.backup.readChangeSeq();
   await assert.rejects(target.backup.stagedImport(
     target.latestPhotos,
     () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
     async () => { throw Error('verification crashed'); }
   ), /verification crashed.*restored unchanged/);
   assert.equal(recordState(target), before);
+  assert.ok(target.backup.readChangeSeq() >= seqBefore);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
 });
 
@@ -548,6 +553,7 @@ test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and
   // 3a. Photo-save failure rolls back all 40 original photos and records.
   const {ctx: c2, databases: d2} = await bigPhotoFixture();
   const before2 = recordState(c2);
+  const seqBefore2 = c2.backup.readChangeSeq();
   const photos2 = {...c2.photos.out};
   const realSet = (await c2.latestPhotos()).set;
   let writes = 0;
@@ -562,18 +568,21 @@ test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and
   assert.deepEqual(c2.photos.out, photos2);
   assert.equal(Object.keys(c2.photos.out).length, 40);
   assert.equal(recordState(c2), before2);
+  assert.ok(c2.backup.readChangeSeq() >= seqBefore2);
   assert.equal(c2.storage.getItem(c2.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(journalCopies(d2), 0);
 
   // 3b. Verification failure rolls back all 40 original photos and records.
   const {ctx: c3, databases: d3} = await bigPhotoFixture();
   const before3 = recordState(c3);
+  const seqBefore3 = c3.backup.readChangeSeq();
   const photos3 = {...c3.photos.out};
   await assert.rejects(c3.backup.stagedImport(c3.latestPhotos,
     () => c3.backup.importBundle(bundle, {db: c3.db, latestPhotos: c3.latestPhotos}),
     async () => ({status: 'MISMATCH'})), /restored unchanged/);
   assert.deepEqual(c3.photos.out, photos3);
   assert.equal(recordState(c3), before3);
+  assert.ok(c3.backup.readChangeSeq() >= seqBefore3);
   assert.equal(journalCopies(d3), 0);
 
   // Wishlist imports also succeed with a large photo collection.
@@ -587,6 +596,7 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   const {bundle} = await sourceBundle();
   const {ctx, databases} = await bigPhotoFixture();
   const before = recordState(ctx);
+  const seqBefore = ctx.backup.readChangeSeq();
   const photos = {...ctx.photos.out};
   const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
@@ -596,6 +606,7 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   assert.equal(await ctx.backup.recoverInterruptedImport(ctx.latestPhotos), true);
   assert.deepEqual(ctx.photos.out, photos);
   assert.equal(recordState(ctx), before);
+  assert.ok(ctx.backup.readChangeSeq() >= seqBefore);
   assert.equal(journalCopies(databases), 0);
   delete globalThis.indexedDB;
 });
