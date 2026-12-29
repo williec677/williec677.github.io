@@ -3646,7 +3646,12 @@ for (const variant of ['renamed','reverse','addition']) {
   });
 }
 
-const deferred14 = '__rot__:reconciliation';
+const deferred14 = recoveryKey30;
+function checkpoint14(location) {
+  const bytes = location.get(deferred14);
+  if (bytes) return JSON.parse(bytes).find(row => row.kind === 'observe' && row.store === deferred14);
+  return [...location.values()].find(row => row.kind === 'observe' && row.id?.[0] === deferred14);
+}
 async function deferredCopy14(t,store) {
   const ctx = await retained13(t);
   const {c,vault,idb,plain,write} = ctx;
@@ -3664,8 +3669,8 @@ async function deferredCopy14(t,store) {
   await vault.unlock(PASS);
   assert.equal(c.storage.m.get(vault.SEALED_KEY),original);
   const location = store === 'session' ? session.m : store === 'local' ? c.storage.m : idb.records;
-  assert.ok(location.has(deferred14));
-  assert.ok(!JSON.stringify(location.get(deferred14)).includes('Sealed edit'));
+  assert.ok(checkpoint14(location));
+  assert.ok(!JSON.stringify(checkpoint14(location)).includes('Sealed edit'));
   const restoreSpace = () => { idb.state.failWrites = 0; c.storage.failOn = null; };
   const edit = () => { plain.watches[0].notes = 'New notes'; write(); };
   const check = () => {
@@ -3675,6 +3680,26 @@ async function deferredCopy14(t,store) {
   };
   return {...ctx,session,restoreSpace,edit,check};
 }
+
+for (const crash of [false,true]) round8('Deferred checkpoint survives passphrase rotation crash='+crash, async t => {
+  const {c,vault,idb,reopen,restoreSpace,edit,check} = await deferredCopy14(t,'indexeddb');
+  restoreSpace();
+  const next = PASS+' next';
+  if (crash) {
+    vault._debug.simulateCrash = 'phase2';
+    await assert.rejects(vault.changePassphrase(PASS,next),/Simulated crash/);
+  } else {
+    await vault.changePassphrase(PASS,next);
+    await vault.lock();
+  }
+  edit();
+  reopen();
+  await vault.unlock(next);
+  check();
+  assert.ok(!checkpoint14(idb.records));
+  await vault.disableEncryption(next);
+  check();
+});
 
 round8('R14-8 deferred copy survives an unrelated encrypted commit by another tab',async t => {
   const {c,vault,reopen,restoreSpace,edit,check} = await deferredCopy14(t,'indexeddb');
@@ -3762,13 +3787,13 @@ for (const store of ['indexeddb','local','session']) {
       await assert.rejects(vault.disableEncryption(PASS));
       assert.ok(c.storage.m.has(vault.SEALED_KEY));
       const location = store === 'session' ? session.m : store === 'local' ? c.storage.m : idb.records;
-      assert.ok(location.has(deferred14));
+      assert.ok(checkpoint14(location));
       return;
     }
     await vault.disableEncryption(PASS);
     assert.equal(vault.status().mode,'plain');
     assert.equal(c.db.load().watches[0].model,'Sealed edit');
-    for (const data of [idb.records,c.storage.m,session.m]) assert.ok(!data.has(deferred14));
+    for (const data of [idb.records,c.storage.m,session.m]) assert.ok(!checkpoint14(data));
   });
 }
 
@@ -3778,13 +3803,18 @@ round8('R14-11 plain startup cleans stale observations without touching collecti
   const session = globalThis.sessionStorage = new MemoryStorage();
   t.after(()=>{ if (previous) globalThis.sessionStorage = previous; else delete globalThis.sessionStorage; });
   const original = c.storage.m.get(COLLECTION);
-  c.storage.m.set(deferred14,'{}');
-  session.setItem(deferred14,'{}');
-  idb.records.set(deferred14,{id:deferred14});
+  const {createInbox,encodeEntry} = await load('app/recovery-journal.mjs');
+  const {recipient} = await createInbox();
+  const operation = crypto.randomUUID();
+  const entry = await encodeEntry(recipient,{operation,sequence:1,kind:'observe',store:deferred14,before:null,after:'{}'});
+  const id = [deferred14,operation];
+  c.storage.m.set(deferred14,JSON.stringify([entry]));
+  session.setItem(deferred14,JSON.stringify([entry]));
+  idb.records.set(id,{id,kind:'observe',operation,entry});
   reopen();
   await navigator.locks.request('mrtictoctalk:vault-sealed:v1',async ()=>{});
   assert.equal(c.storage.m.get(COLLECTION),original);
-  for (const data of [idb.records,c.storage.m,session.m]) assert.ok(!data.has(deferred14));
+  for (const data of [idb.records,c.storage.m,session.m]) assert.ok(!checkpoint14(data));
 });
 
 // Freeze the durable image before compensation runs. A publication has
@@ -4006,7 +4036,7 @@ for (const finding of [8,10]) {
     c.storage.failOn = key => key === vault.SEALED_KEY || key === deferred14;
     await vault.unlock(PASS);
     await vault.lock();
-    assert.ok(idb.records.has(deferred14));
+    assert.ok(checkpoint14(idb.records));
     if (finding === 10) assert.ok(session.m.has(deferred14));
     else {
       const crypto = await load('app/crypto.mjs');
@@ -4069,12 +4099,12 @@ round8('R15-11 deferred copy survives initial disable marker',async t => {
 
 round8('R15-10 stale observation from a previous protection key is ignored',async t => {
   const {c,vault,idb,restoreSpace,edit} = await deferredCopy14(t,'indexeddb');
-  const stale = idb.records.get(deferred14);
+  const stale = checkpoint14(idb.records);
   restoreSpace();
   await vault.disableEncryption(PASS);
   await vault.enableEncryption(PASS+' new');
   await vault.lock();
-  idb.records.set(deferred14,stale);
+  idb.records.set(stale.id,stale);
   edit();
   await vault.unlock(PASS+' new');
   assert.equal(c.db.load().watches[0].notes,c.watch.notes);
@@ -4214,7 +4244,7 @@ for (const store of ['indexeddb','local']) {
     if (store === 'local') idb.state.failWrites = 10;
     c.storage.failOn = name=>name === a.SEALED_KEY;
     await a.unlock(PASS);
-    assert.ok((store === 'local' ? c.storage.m : idb.records).has(deferred14));
+    assert.ok(checkpoint14(store === 'local' ? c.storage.m : idb.records));
     c.storage.failOn = null;
     idb.state.failWrites = 0;
     await a.lock();
@@ -4263,7 +4293,7 @@ round8('R16-13 older durable observation cannot replace lost session',async t =>
   c.storage.failOn = key => key === vault.SEALED_KEY || key === deferred14;
   await vault.unlock(PASS);
   await vault.lock();
-  assert.ok(idb.records.has(deferred14));
+  assert.ok(checkpoint14(idb.records));
   idb.state.failWrites = 10;
   write(both);
   await vault.unlock(PASS);
@@ -4496,7 +4526,7 @@ for (const variant of ['stale lock','after cleanup']) {
     write(both);
     await vault.unlock(PASS);
     if (variant === 'stale lock') {
-      assert.ok(idb.records.has(deferred14));
+      assert.ok(checkpoint14(idb.records));
       session.m.set(deferred14,stale);
     }
     await vault.lock();

@@ -768,6 +768,27 @@ export function isEncrypted() {
   return value !== null && isAtRestEnvelope(value);
 }
 
+async function retirePlainCheckpoints(storage) {
+  if (storage !== storageRef || mode !== 'plain' || raw.get(SEALED_KEY) !== null) return;
+  for (const destination of [rawStorage, sessionJournal()]) {
+    if (!destination) continue;
+    const rows = inspectLog(destination.getItem(JOURNAL));
+    if (rows?.length && rows.every(row => row.kind === 'observe' && row.store === JOURNAL)) {
+      destination.removeItem(JOURNAL);
+    }
+  }
+  if (!globalThis.indexedDB) return;
+  await withPhotoStore('readwrite', store => {
+    const read = native.getAll.call(store);
+    read.onsuccess = () => {
+      if (storage !== storageRef || mode !== 'plain' || raw.get(SEALED_KEY) !== null) return;
+      for (const row of read.result) {
+        if (isPhotoEntry(row) && row.kind === 'observe') native.delete.call(store, row.id);
+      }
+    };
+  });
+}
+
 export function install(storage = globalThis.localStorage) {
   if (installed) return status();
   installStorage(storage);
@@ -781,6 +802,9 @@ export function install(storage = globalThis.localStorage) {
       raw.remove(STAGING_KEY);
       // Unlock authenticates and reconciles surviving copies before cleanup.
     } else if (!isAtRestEnvelope(raw.get(STAGING_KEY))) raw.remove(STAGING_KEY);
+    if (mode === 'plain' && !raw.get(STAGING_KEY) && (raw.get(JOURNAL) || sessionJournal()?.getItem(JOURNAL))) {
+      sealedLock(() => retirePlainCheckpoints(storage)).catch(() => {});
+    }
   } catch { /* storage unavailable; the app reports it */ }
   return status();
 }
@@ -889,8 +913,11 @@ async function enableUnderLock(passphrase, attempt = 0) {
 // If localStorage is full, keep the encrypted reconciliation in the same
 // journal namespace in IndexedDB. Its revision ties it to the precise
 // envelope read on unlock. A newer envelope supersedes this checkpoint.
+function sessionJournal() {
+  try { return globalThis.sessionStorage; } catch { return null; }
+}
+
 async function deferReplay(payload, recovered) {
-  if (!globalThis.indexedDB) return;
   const operation = crypto.randomUUID();
   const entries = [];
   for (const [store, after] of recovered.values) {
@@ -898,12 +925,33 @@ async function deferReplay(payload, recovered) {
     const before = new Map(payload.entries).get(store) ?? null;
     appendEntry(entries, operation, 'restore', store, before, after);
   }
-  const body = await sealText(activeKey, JSON.stringify({
-    revision, entries, observations:recovered.retained
-  }), JOURNAL + operation);
-  await withPhotoStore('readwrite', store => {
-    native.put.call(store, {id:[JOURNAL, operation], operation, kind:'observe', body});
-  });
+  // The inbox is inside the passphrase envelope and survives key rotation.
+  // Thus a crash after the envelope swap cannot strand a checkpoint.
+  const checkpoint = { operation, store:JOURNAL, kind:'observe', sequence:1,
+    before:null, after:JSON.stringify({ revision, entries, observations:recovered.retained }) };
+  const entry = await encodeEntry(inbox.recipient, checkpoint);
+  if (globalThis.indexedDB) {
+    try {
+      await withPhotoStore('readwrite', store => {
+        native.put.call(store, {id:[JOURNAL, operation], operation, kind:'observe', entry});
+      });
+      return;
+    } catch { /* Try the same encrypted journal in Web Storage. */ }
+  }
+  for (const storage of [rawStorage, sessionJournal()]) {
+    if (!storage) continue;
+    try {
+      const original = storage.getItem(JOURNAL);
+      const log = inspectLog(original);
+      if (!log) continue;
+      const next = log.length ? await encodeEntry(inbox.recipient, { ...checkpoint, sequence:log.length+1 }) : entry;
+      if (storage.getItem(JOURNAL) !== original) continue;
+      const bytes = JSON.stringify([...log, next]);
+      storage.setItem(JOURNAL, bytes);
+      if (storage.getItem(JOURNAL) === bytes) return;
+    } catch { /* Keep both original copies if every destination is full. */ }
+  }
+  throw Error('Storage is full. Recovery could not be recorded.');
 }
 
 export async function appendDeferredEdit(entry) {
@@ -923,27 +971,48 @@ export async function appendDeferredEdit(entry) {
   return recorded;
 }
 
-async function resumeReplay(payload, key) {
-  if (!globalThis.indexedDB) return [];
-  let request;
-  await withPhotoStore('readonly', store => { request = native.getAll.call(store); });
+async function resumeReplay(payload, key, rotating = false) {
+  let request = { result:[] };
+  if (globalThis.indexedDB) await withPhotoStore('readonly', store => { request = native.getAll.call(store); });
   const rows = request.result.filter(row => isPhotoEntry(row) && row.kind === 'observe');
+  for (const storage of [rawStorage, sessionJournal()]) {
+    if (!storage) continue;
+    const bytes = storage.getItem(JOURNAL);
+    const log = inspectLog(bytes);
+    if (!log?.some(entry => entry.store === JOURNAL && entry.kind === 'observe')) continue;
+    const entries = await decodeEntries(payload.inbox.secret, log);
+    for (const entry of entries) {
+      if (entry.store === JOURNAL && entry.kind === 'observe') rows.push({ checkpoint:entry.after, storage, bytes });
+    }
+  }
   const opened = [];
   for (const row of rows) {
     let saved;
-    try { saved = JSON.parse(await openText(key, row.body, JOURNAL + row.operation)); }
+    try {
+      const bytes = row.checkpoint ?? (row.entry
+        ? (await decodeEntries(payload.inbox.secret, [row.entry]))[0].after
+        : await openText(key, row.body, JOURNAL + row.operation));
+      saved = JSON.parse(bytes);
+    }
     catch {
+      if (rotating) throw Error('Finish recovery before changing the passphrase.');
       showSaveError('An earlier recovery entry could not be opened. Its data has been kept.');
       continue;
     }
-    opened.push(row.id);
-    if (saved.revision !== (payload.revision ?? 0)) continue;
+    if (row.id) opened.push(row.id);
+    else if (row.storage !== rawStorage) opened.session = row.bytes;
+    // A sibling may have advanced the envelope for a different store.
+    // Match each input independently instead of rejecting the entire row.
     const current = new Map(payload.entries);
     for (const entry of saved.entries) {
       if ((current.get(entry.store) ?? null) === entry.before) current.set(entry.store, entry.after);
     }
     payload.entries = [...current];
-    payload.observations = saved.observations;
+    for (const observation of saved.observations ?? []) {
+      const source = saved.entries.find(item => item.store === observation.store);
+      if (!source || current.get(source.store) !== source.after) continue;
+      payload.observations = [...(payload.observations ?? []).filter(item => item.store !== source.store), observation];
+    }
   }
   // The before bytes in an independent entry remain available even if
   // its acknowledgement failed. Feed them into the same field merge.
@@ -956,6 +1025,13 @@ async function resumeReplay(payload, key) {
     }
   }
   return opened;
+}
+
+async function retireReplay(opened) {
+  await retirePhotos(opened);
+  if (opened.session && globalThis.sessionStorage?.getItem(JOURNAL) === opened.session) {
+    globalThis.sessionStorage.removeItem(JOURNAL);
+  }
 }
 
 export async function unlock(passphrase, { allowIncompletePhotoRecovery = false } = {}) {
@@ -1038,7 +1114,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     catch (error) {
       if (/quota/i.test(error.message) || error.name === 'QuotaExceededError') {
         // Do not reclaim a single source byte until the Vault is durable.
-        if (!deferred.length) {
+        if (!deferred.length || recovered.changed) {
           try { await deferReplay(payload, recovered); }
           catch { /* The original envelope and the shared copy still exist. */ }
         }
@@ -1053,7 +1129,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       throw error;
     }
   }
-  await retirePhotos(deferred);
+  await retireReplay(deferred);
   if (!recovered.log && [...recovered.observed.keys()].some(store => sharedStores.includes(store))) {
     showSaveError('A separate copy was kept for recovery.');
   }
@@ -1224,6 +1300,10 @@ async function replayShared(values, keys, attempt = 0) {
           const base = new Map(rows(sealed).map(row => [row.id, row]));
           for (const row of rows(state)) {
             if (!previous.has(row.id) || equal(previous.get(row.id), current.get(row.id))) continue;
+            // A divergent copy carrying the very same revision as the
+            // protected predecessor has no trustworthy intervening read.
+            if (baseline.kind === 'protected' && store === collection &&
+                prior.revision === copy.revision && !equal(previous.get(row.id), row)) unresolved.add(store);
             if (!equal(base.get(row.id), row)) unresolved.add(store);
           }
           if (!unresolved.has(store)) state = mergeEdit(state, prior, copy);
@@ -1351,6 +1431,7 @@ async function disableUnderLock() {
     throw error;
   }
   raw.remove(JOURNAL);
+  try { sessionJournal()?.removeItem(JOURNAL); } catch { /* Retry on plain startup. */ }
   observations = [];
   inbox = null;
   loadedEnvelope = null;
@@ -1390,6 +1471,8 @@ export async function changePassphrase(current, next) {
     await finishPendingRotation();
     if (pendingRotation) throw Error('Could not change the passphrase because an earlier passphrase change is still finishing. Your current passphrase and all of your data are unchanged.');
     await deleteOrphanShadows();
+    const reconciled = { revision, entries:[...memory], inbox, observations };
+    const deferred = await resumeReplay(reconciled, activeKey, true);
     const oldEnvelope = raw.get(SEALED_KEY);
     const newSalt = randomBytes(SALT_BYTES);
     const newKey = await deriveKey(next, newSalt, ITERATIONS);
@@ -1398,10 +1481,10 @@ export async function changePassphrase(current, next) {
     // Prepare the new-key collection envelope and every new-key photo in memory, and verify each one.
     let newEnvelope, newPhotos;
     try {
-      const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()], inbox, observations });
+      const payload = JSON.stringify({ ...reconciled, revision: revision + 1 });
       newEnvelope = address(await sealAtRest(newKey, newSalt, payload, ITERATIONS), inbox);
       const check = JSON.parse(await openAtRest(newKey, newEnvelope));
-      if (check.revision !== revision + 1 || JSON.stringify(check.entries) !== JSON.stringify([...memory.entries()])) {
+      if (check.revision !== revision + 1 || JSON.stringify(check.entries) !== JSON.stringify(reconciled.entries)) {
         throw Error('The re-encrypted Vault could not be verified.');
       }
       newPhotos = [];
@@ -1456,9 +1539,13 @@ export async function changePassphrase(current, next) {
         (restored ? unchanged : ' Your data could not be restored automatically. Do not clear browser data; restore from a Full Vault bundle.') + ' ' + error.message);
     }
     activeKey = newKey; salt = newSalt; iterations = ITERATIONS;
+    memory = new Map(reconciled.entries);
+    observations = reconciled.observations;
     revision += 1;
     if (shadows.length) { pendingRotation = rotationId; pendingRotationPhotos = rotatedDigests; }
     if (_debug.simulateCrash === 'phase2') throw simulatedCrash();
+    try { await retireReplay(deferred); }
+    catch { showSaveError('Recovery cleanup will retry on unlock.'); }
 
     // Phase 3: promote the shadow copies. If this fails, the new passphrase is already active and
     // startup recovery (or the next save) finishes the promotion, so this is not reported as a failure.
