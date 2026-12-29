@@ -2725,7 +2725,7 @@ function showRecoveryProblem(messageText) {
     }
   }, 'secondary');
   const discard = button('Discard broken recovery record', async () => {
-    if (!window.confirm('Discard the broken recovery record? Your current Vault records and photos stay exactly as they are now. Only the unfinished import recovery record is removed.')) return;
+    if (!window.confirm('Discard the broken recovery record? The records and photos from before the interrupted import will not come back. Your current Vault records and photos stay as they are now.')) return;
     try {
       const backupModule = await import('./backup.js');
       await runExclusive('recover', () => backupModule.discardImportJournal());
@@ -2752,19 +2752,21 @@ async function recoverInterruptedImportIfNeeded() {
       await cleanupOrphanPhotoCopies().catch(() => {});
       return;
     }
-    const { recovered, notice } = await runExclusive('recover', async () => {
-      const { recoverInterruptedImport, consumeRecoveryNotice } = await import('./backup.js');
-      const ok = await recoverInterruptedImport(latestPhotos);
-      return { recovered: ok, notice: consumeRecoveryNotice() };
+    const recovery = await runExclusive('recover', async () => {
+      const { recoverInterruptedImport, consumeRecoveryNotice, lastRecoveryOutcome } = await import('./backup.js');
+      const restored = await recoverInterruptedImport(latestPhotos);
+      return { restored, notice: consumeRecoveryNotice(), outcome: lastRecoveryOutcome() };
     });
-    if (recovered) {
+    if (recovery.restored) {
       reloadCollection();
       latestPhotos().catch(() => {});
       byId('status').textContent = 'An earlier import did not finish. Your records and photos from before that import were restored.';
-    } else if (notice) {
+    } else if (recovery.outcome === 'kept-newer' || recovery.notice) {
       reloadCollection();
       latestPhotos().catch(() => {});
-      byId('status').textContent = notice;
+      byId('status').textContent = recovery.outcome === 'kept-newer'
+        ? 'An earlier import did not finish, and changes were added afterward, so the imported watches were kept. The import may be incomplete. To restore cleanly, save a backup of anything you added if needed, use Erase All, and then import your original backup file.'
+        : recovery.notice;
     }
     byId('recovery-problem')?.remove();
   } catch (error) {

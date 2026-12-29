@@ -286,6 +286,9 @@ const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
 // ---------- Phase 1 audit (Dec 26, 2026): backup privacy, per-record verification, interrupted import recovery ----------
 
 export const IMPORT_JOURNAL_KEY = 'mrtictoctalk:app-import-journal:v1';
+const SPACE_CHECK_KEY = 'mrtictoctalk:vault-space-check:v1';
+let recoveryOutcome = null;
+export const lastRecoveryOutcome = () => recoveryOutcome;
 const HISTORY_KEY = 'mrtictoctalk:app-value-history:v1';
 const BINDERS_KEY = 'mrtictoctalk:app-binders:v1';
 const EXTRAS_KEY = 'mrtictoctalk:vault-extras:v1';
@@ -968,6 +971,7 @@ const COL_KEY = 'mrtictoctalk:collection:v1';
 
 export async function recoverInterruptedImport(latestPhotos) {
   recoveryNotice = null;
+  recoveryOutcome = null;
   const journal = readJournal();
   if (!journal) {
     // A damaged journal is reported, never silently ignored, and its photo recovery copy is kept.
@@ -982,6 +986,7 @@ export async function recoverInterruptedImport(latestPhotos) {
     if (newer) {
       recoveryNotice = PARTIAL_IMPORT_KEPT_MESSAGE;
       await clearJournal();
+      recoveryOutcome = 'kept-newer';
       return false;
     }
     await restoreVaultSnapshot(journal, latestPhotos);
@@ -993,6 +998,7 @@ export async function recoverInterruptedImport(latestPhotos) {
     noteChange();
     try { await flushEncrypted(); } catch { /* Reported on next read. */ }
     await clearJournal();
+    recoveryOutcome = 'restored';
     return true;
   }
   // Old journals from an earlier version (v1/v2, such as live v52 or v53) must never overwrite a
@@ -1000,6 +1006,7 @@ export async function recoverInterruptedImport(latestPhotos) {
   // Tell the person plainly that part of the interrupted import may remain.
   if (liveCol !== snapCol) {
     recoveryNotice = PARTIAL_IMPORT_KEPT_MESSAGE;
+    recoveryOutcome = 'kept-newer';
     await clearJournal();
     return false;
   }
@@ -1131,10 +1138,30 @@ const same = (a, b) => stable(a) === stable(b);
 const list = value => (Array.isArray(value) ? value : []);
 const obj = value => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
 
+function referencedWatchIds(collection, prefs) {
+  const c = obj(collection);
+  const ids = new Set();
+  for (const w of list(c.watches)) if (w?.id) ids.add(String(w.id));
+  for (const w of list(c.conflicts)) if (w?.id) ids.add(String(w.id));
+  for (const w of list(c.held)) if (w?.id) ids.add(String(w.id));
+  for (const id of Object.keys(readArchive(prefs))) if (id) ids.add(String(id));
+  return ids;
+}
+
+function attachedPhotos(collection, prefs) {
+  const photos = obj(obj(collection).vault_photos?.photos);
+  const refs = referencedWatchIds(collection, prefs);
+  const kept = {};
+  for (const [id, value] of Object.entries(photos)) {
+    if (refs.has(String(id))) kept[id] = value;
+  }
+  return kept;
+}
+
 export function vaultIsEmpty(bundle) {
   const c = obj(bundle?.collection);
   return !list(c.watches).length && !list(c.conflicts).length && !list(c.held).length &&
-    !Object.keys(obj(c.vault_photos?.photos)).length && !list(bundle?.wishlist).length &&
+    !Object.keys(attachedPhotos(c, bundle?.prefs)).length && !list(bundle?.wishlist).length &&
     !Object.keys(obj(c.vault_extras?.serials)).length && !Object.keys(obj(c.vault_extras?.wear)).length &&
     !list(c.binders?.binders).length && !list(c.value_history).length &&
     !Object.keys(readArchive(bundle?.prefs)).length;
@@ -1341,7 +1368,12 @@ export async function buildBundle({ db, latestPhotos, snapshot }) {
   const { withExtras, openExtras } = await import('../assets/js/vault-wear-log.js');
   const records = backupText(current, source.date);
   const data = JSON.stringify({ ...JSON.parse(records), ...source.portfolio });
-  const collection = JSON.parse(withPhotos(withExtras(data, openExtras(source).load()), source.photos));
+  const refs = referencedWatchIds(current, source.read(PREFS, {}));
+  const exportPhotos = {};
+  for (const [id, value] of Object.entries(obj(source.photos))) {
+    if (refs.has(String(id))) exportPhotos[id] = value;
+  }
+  const collection = JSON.parse(withPhotos(withExtras(data, openExtras(source).load()), exportPhotos));
   const wishlist = source.read(WISHLIST_KEY, []);
   if (!Array.isArray(wishlist)) throw Error('Stored Wishlist data is damaged and cannot be read.');
   const bundle = {
@@ -1372,7 +1404,7 @@ export function countBundle(bundle) {
     watch_records: watches.length,
     active_watches: activeWatches.length,
     archived_watches: archivedWatches.length,
-    owner_photos: Object.keys(c.vault_photos?.photos ?? {}).length,
+    owner_photos: Object.keys(attachedPhotos(c, bundle.prefs)).length,
     wishlist: Array.isArray(bundle.wishlist) ? bundle.wishlist.length : 0,
     wrist_check_days: Object.keys(wear).length,
     wrist_check_entries: Object.values(wear).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0),
@@ -1591,6 +1623,31 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
     }
   }
   if (apart.skipped) throw Error('This Full Vault bundle contains photos that could not be read. Nothing was changed.');
+  if (mode === 'empty') {
+    const incomingTextSize = apart.rest.length
+      + JSON.stringify(bundle.wishlist ?? []).length
+      + JSON.stringify(bundle.prefs ?? {}).length
+      + (typeof bundle.recovery_copy === 'string' ? bundle.recovery_copy.length : 0);
+    const probeLength = Math.max(1024, vaultStatus().enabled ? Math.ceil(incomingTextSize * 1.5) : incomingTextSize);
+    try {
+      localStorage.setItem(SPACE_CHECK_KEY, 'x'.repeat(probeLength));
+      localStorage.removeItem(SPACE_CHECK_KEY);
+    } catch {
+      try { localStorage.removeItem(SPACE_CHECK_KEY); } catch { /* Ignore. */ }
+      throw Error('Not enough browser storage space is free to import this Full Vault backup. Nothing was changed. Free up space and try again.');
+    }
+    if (bundlePhotos.length && typeof navigator !== 'undefined' && typeof navigator.storage?.estimate === 'function') {
+      try {
+        const est = await navigator.storage.estimate();
+        const photoBytes = bundlePhotos.reduce((sum, [, blob]) => sum + (blob?.size ?? 0), 0);
+        if (est && typeof est.quota === 'number' && typeof est.usage === 'number' && est.quota > 0 && (est.quota - est.usage) < photoBytes) {
+          throw Error('Not enough browser storage space is free to import the photos in this Full Vault backup. Nothing was changed. Free up space and try again.');
+        }
+      } catch (err) {
+        if (/not enough browser storage space/i.test(String(err?.message || ''))) throw err;
+      }
+    }
+  }
   const current = db.load();
   const beforePhotos = staged?.photos ?? null;
   onValidated?.();
