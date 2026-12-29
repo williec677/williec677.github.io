@@ -1179,11 +1179,30 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   unsaved = false;
   lastWriteError = null;
   if (recovered.changed || !payload.inbox || deferred.length) {
-    try { await commitMemory(); }
+    try {
+      try { await commitMemory(); }
+      catch (error) {
+        if (payload.inbox || !/quota/i.test(error.name + error.message)) throw error;
+        // A legacy Vault has no durable inbox yet. Reclaim only exact
+        // redundant copies backed by the authenticated original envelope.
+        requireCurrentEnvelope();
+        const stage = raw.get(STAGING_KEY);
+        if (stage && JSON.parse(stage)?.[0]?.before === envelope) raw.remove(STAGING_KEY);
+        if (raw.get(JOURNAL) === null) {
+          for (const store of sharedStores) {
+            const text = committed.get(store);
+            if (!text || text !== raw.get(store)) continue;
+            await publish(rawStorage, inbox.recipient, crypto.randomUUID(), 'cleanup', store, text, null);
+            if (raw.get(store) === null) raw.remove(JOURNAL);
+          }
+        }
+        await commitMemory();
+      }
+    }
     catch (error) {
       if (/quota/i.test(error.message) || error.name === 'QuotaExceededError') {
         // Do not reclaim a single source byte until the Vault is durable.
-        if (!deferred.length || recovered.changed) {
+        if (payload.inbox && (!deferred.length || recovered.changed)) {
           try { await deferReplay(payload, recovered); }
           catch { /* The original envelope and the shared copy still exist. */ }
         }
@@ -1380,7 +1399,12 @@ async function replayShared(values, keys, attempt = 0, initialRead = null) {
     const original = values.get(store) ?? null;
     const history = observations.filter(entry => entry.store === store);
     const baseline = history.findLast(entry => entry.kind !== 'delete');
-    if (live !== null && baseline?.kind === 'quarantine') {
+    // Late storage events can supply the complete history that was
+    // missing at lock. Only accept an authenticated, contiguous chain
+    // ending at the quarantined bytes.
+    const witnessed = steps.length && steps.at(-1).after === live &&
+      steps.every((step,i) => step.kind === 'observe' && (!i || step.before === steps[i-1].after));
+    if (live !== null && baseline?.kind === 'quarantine' && !witnessed) {
       unresolved.add(store);
       retained.push(...history);
       continue;

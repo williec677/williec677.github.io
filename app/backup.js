@@ -146,6 +146,9 @@ async function replayImport(snapshot) {
           target = { ...previous, watches: legacy.watches, held: legacy.held, conflicts: legacy.conflicts, backed_up_on: legacy.backed_up_on };
         }
         if (store === COLLECTION && target?.watches && previous?.watches) {
+          // A nullable historical held list must not invalidate every
+          // watch when replay combines it with a later revision.
+          if (target.held === null) target.held = [];
           const prior = new Map(target.watches.map(row => [row.id, row]));
           for (const row of previous.watches) {
             const match = prior.get(row.id);
