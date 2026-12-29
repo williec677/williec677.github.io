@@ -173,11 +173,8 @@ searchable: true
       <p class="backup-warning"><strong>Keep your backup private.</strong> A JSON backup also holds your Wrist Check days, serial numbers and owner photos, along with purchase prices and notes. Store it somewhere only you can open.</p>
       <p id="photo-note"></p>
       <p id="photo-warning" class="backup-warning" hidden><strong>Your backup is getting large.</strong> Photos make the file bigger. Save it somewhere with room, or delete photos you do not need.</p>
-      <p>Use JSON to restore your collection, Wrist Check days, serial numbers and owner photos. Older backups still work. Use CSV for a spreadsheet. Merge adds watches and preserves conflicting versions in JSON backups. Replace restores the backup as the entire collection.</p>
-      <div class="product-controls"><label>JSON backup<input id="import-file" type="file" accept=".json,application/json"></label>
-        <label>Import method<select id="import-mode"><option value="merge">Merge with collection</option><option value="replace">Replace collection</option></select></label>
-        <button type="button" id="import-apply">Import backup</button>
-      </div>
+      <p>Use JSON to save a copy of your collection, Wrist Check days, serial numbers and owner photos. Use CSV for a spreadsheet.</p>
+      <p id="import-paused">Import is paused for now. Keep your backup file.</p>
       <button type="button" id="clear-vault">Clear all Vault data</button>
     </div>
     <label class="share-toggle usage-toggle"><input type="checkbox" id="usage-counts" checked> Allow anonymous usage counts (no watch details, no names)</label>

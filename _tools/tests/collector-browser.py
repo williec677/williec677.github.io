@@ -417,16 +417,10 @@ def check_vault(browser, build):
     confirm_next(page, True)
     page.locator('#clear-vault').click()
     expect(page.locator('#watch-count')).to_have_text('0')
-    upload = page.locator('#import-file')
-    upload.set_input_files({'name':'watch-backup.json','mimeType':'application/json','buffer':json_bytes})
-    page.locator('#import-mode').select_option('merge')
-    page.locator('#import-apply').click()
-    expect(page.locator('#watch-count')).to_have_text('2')
-    expect(page.locator('#collection-value')).to_contain_text('8,123.45')
-    upload.set_input_files({'name':'damaged.json','mimeType':'application/json','buffer':b'broken JSON'})
-    if page.locator('#import-apply').is_enabled():
-        page.locator('#import-apply').click()
-    expect(page.locator('#watch-count')).to_have_text('2')
+    expect(page.locator('#import-file')).to_have_count(0)
+    expect(page.locator('#import-mode')).to_have_count(0)
+    expect(page.locator('#import-apply')).to_have_count(0)
+    expect(page.locator('#import-paused')).to_contain_text('Import is paused for now. Keep your backup file.')
     expect(page.locator('#vault-newsletter')).to_have_count(0)
     expect(page.locator('#vault-newsletter-disclosure summary')).to_be_visible()
     frame = page.locator('#collector-metrics')
@@ -434,7 +428,7 @@ def check_vault(browser, build):
     expect(frame).to_have_attribute('referrerpolicy', 'no-referrer')
     expect(page.locator('script[src*="googletagmanager.com"]')).to_have_count(0)
     for name in ('collector_vault_view', 'vault_watch_add', 'vault_watch_edit', 'vault_watch_delete',
-                 'vault_service_add', 'vault_import', 'vault_export', 'vault_market_research_click',
+                 'vault_service_add', 'vault_export', 'vault_market_research_click',
                  'ownership_calculator_click', 'vault_chart_view'):
         assert build.event_count(name) > 0, (name, Counter(n for n, _ in build.events))
     assert build.event_count('newsletter_signup') == 0

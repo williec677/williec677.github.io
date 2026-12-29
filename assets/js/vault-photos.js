@@ -80,7 +80,7 @@ export function createPhotoStore(adapter) {
     cache.set(record.id, { thumbUrl: URL.createObjectURL(record.thumb), fullUrl: URL.createObjectURL(record.full), width: record.width, height: record.height,
       bytes: record.full.size + record.thumb.size, fullBytes: record.full.size, full: record.full });
   };
-  const guard = async task => { try { return await task(); } catch (error) { throw Error(error?.message?.startsWith('Photos') ? error.message : unavailable); } };
+  const guard = async task => { try { return await task(); } catch (error) { if (error?.protectedVault) throw error; throw Error(error?.message?.startsWith('Photos') ? error.message : unavailable); } };
   return {
     async init() {
       const records = await guard(() => adapter.getAll());
@@ -146,7 +146,7 @@ export function closePhotoDatabase() {
   openPhotoConnections.clear();
 }
 
-function idbAdapter() {
+function idbAdapter(beforeWrite) {
   const open = () => new Promise((resolve, reject) => {
     if (!globalThis.indexedDB) { reject(Error(unavailable)); return; }
     const request = indexedDB.open('mrtictoctalk-vault-photos', 1);
@@ -166,6 +166,7 @@ function idbAdapter() {
   const run = async (mode, work) => {
     opened ??= open().catch(error => { opened = undefined; throw error; });
     const db = await opened;
+    if (mode === 'readwrite') beforeWrite?.();
     return new Promise((resolve, reject) => {
       const tx = db.transaction('photos', mode);
       const result = work(tx.objectStore('photos'));
@@ -181,7 +182,7 @@ function idbAdapter() {
   };
 }
 
-export const openPhotoStore = () => createPhotoStore(idbAdapter());
+export const openPhotoStore = beforeWrite => createPhotoStore(idbAdapter(beforeWrite));
 
 async function decode(blob) {
   if (globalThis.createImageBitmap) {
