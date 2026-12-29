@@ -2059,6 +2059,7 @@ addForm.addEventListener('input', () => {
 });
 addForm.addEventListener('submit', async event => {
   event.preventDefault();
+  if (isLocked()) { message(byId('add-error'), 'Your Vault is locked. Reload to try again.'); return; }
   const submit = byId('save-watch');
   if (submit.disabled) return;
   submit.disabled = byId('cancel-add').disabled = true;

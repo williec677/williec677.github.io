@@ -33,8 +33,67 @@ function hasExistingVaultState() {
   return false;
 }
 
+function blockBootWrites() {
+  const err = () => Error('Your Vault could not finish opening. Reload to try again.');
+  try {
+    const s = globalThis.localStorage;
+    if (s) {
+      const proto = Object.getPrototypeOf(s);
+      for (const m of ['setItem', 'removeItem', 'clear']) {
+        const orig = proto[m];
+        proto[m] = function (...args) {
+          if (this === globalThis.localStorage) throw err();
+          return orig.apply(this, args);
+        };
+      }
+    }
+  } catch { /* Storage unavailable. */ }
+  try {
+    if (globalThis.IDBObjectStore?.prototype) {
+      for (const m of ['put', 'add', 'delete', 'clear']) {
+        globalThis.IDBObjectStore.prototype[m] = function () { throw err(); };
+      }
+    }
+    if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
+      globalThis.IDBFactory.prototype.deleteDatabase = function () { throw err(); };
+    }
+  } catch { /* IndexedDB unavailable. */ }
+}
+
+function showBootFailure() {
+  blockBootWrites();
+  if (typeof document === 'undefined') return;
+  const render = () => {
+    if (document.querySelector('[data-vault-boot-error]')) return;
+    const main = document.querySelector('main');
+    if (main) { main.hidden = true; main.inert = true; }
+    const nav = document.querySelector('.tab-bar');
+    if (nav) { nav.hidden = true; nav.inert = true; }
+    const box = document.createElement('div');
+    box.id = 'vault-boot-error';
+    box.dataset.vaultBootError = '1';
+    box.className = 'vault-lock-screen surface';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-modal', 'true');
+    const h = document.createElement('h2');
+    h.textContent = "Collector's Vault";
+    const p = document.createElement('p');
+    p.textContent = 'Your Vault could not finish opening. Your watches are still saved. Reload to try again.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'vault-boot-reload';
+    btn.className = 'primary';
+    btn.textContent = 'Reload';
+    btn.addEventListener('click', () => location.reload());
+    box.append(h, p, btn);
+    document.body?.append(box);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true });
+  else render();
+}
+
 if (hasExistingVaultState()) {
-  import('./app.js');
+  import('./app.js').catch(showBootFailure);
 } else {
   const byId = id => document.getElementById(id);
   const make = (tag, text, className) => {

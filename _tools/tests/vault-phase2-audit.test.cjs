@@ -384,9 +384,9 @@ test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v52 an
   const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(layout)[1];
   assert.ok(csp.includes("'sha256-" + hash(boot) + "'"));
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
-  assert.equal(hash(boot), 'aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk=');
+  assert.equal(hash(boot), 'pEgsbNcDkl11yDok+L6xfcu8WXBeBiQbOjY4+eDnBnk=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 52;/);
+  assert.match(read('app/sw.js'), /const VERSION = 53;/);
   assert.match(read('app/sw.js'), /'\/app\/vault-organize\.mjs'/);
 });
 
