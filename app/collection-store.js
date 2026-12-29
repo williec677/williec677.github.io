@@ -1241,7 +1241,9 @@ export async function lock() {
         const resumed = await resumeReplay(pending, activeKey);
         observations = pending.observations;
         const recovered = await replayShared(new Map(pending.entries), inbox);
-        if (!recovered.changed && !resumed.length && !resumed.session) return;
+        // Durable IndexedDB rows already survive the lock. Avoid a redundant
+        // envelope revision that would invalidate a sibling's rotation.
+        if (!recovered.changed && !resumed.session) return;
         memory = recovered.values;
         observations = recovered.retained;
         try { await commitMemory(); }
