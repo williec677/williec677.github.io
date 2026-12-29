@@ -13,11 +13,12 @@ O = "B8u0G48c2a8"
 F = "FutureId001"
 BLOCKED = (200, "", b'<html><link rel="canonical" href="undefined"></html>')
 
-def make(entries, playlist=None, channel=None):
+def make(entries, playlist=None, channel=None, root_channel=None):
     channel = channel or u.CHANNEL_ID
-    meta = f"<yt:channelId>{channel}</yt:channelId>"
+    root_channel = root_channel or (channel if playlist else "g1L8ujPIAQz4OB1pCV5erg")
+    meta = f"<yt:channelId>{root_channel}</yt:channelId>"
     if playlist:
-        meta = f"<yt:playlistId>{playlist}</yt:playlistId><yt:channelId>{channel}</yt:channelId>"
+        meta = f"<yt:playlistId>{playlist}</yt:playlistId>{meta}"
     body = ""
     for vid, kind, date in entries:
         link = f"https://www.youtube.com/shorts/{vid}" if kind == "short" else f"https://www.youtube.com/watch?v={vid}"
@@ -70,6 +71,26 @@ class PlaylistFallbackTests(unittest.TestCase):
         self.assertEqual(u.newest_long_video(entries, page, before)["id"], L)
         self.assertEqual(self.calls, [L])
         self.assertEqual(u.newest_long_video(entries, page, release)["id"], F)
+
+    def test_channel_feed_accepts_both_root_formats(self):
+        for root in ("g1L8ujPIAQz4OB1pCV5erg", u.CHANNEL_ID):
+            with self.subTest(root=root):
+                feed = make([OLD, LONG], root_channel=root)
+                fetch = u.with_playlist_fallback(feed, lambda vid: (303, "/watch?v=" + vid, b""))
+                changed, vid, _ = u.expected_content(feed, self.data, fetch=fetch, now=NOW)
+                self.assertEqual((changed, vid), (True, L))
+
+    def test_wrong_root_rejected_even_with_valid_entries(self):
+        for root in ("UCother", "other"):
+            with self.subTest(root=root), self.assertRaisesRegex(ValueError, "unexpected YouTube channel"):
+                u.with_playlist_fallback(make([LONG], root_channel=root))
+
+    def test_entries_and_playlist_roots_require_full_channel_id(self):
+        bare = u.CHANNEL_ID[2:]
+        with self.assertRaises(ValueError):
+            u.with_playlist_fallback(make([LONG], channel=bare))
+        with self.assertRaises(ValueError):
+            u.playlist_ids(make([SHORT], u.SHORTS_PLAYLIST, root_channel=bare), u.SHORTS_PLAYLIST)
 
     def test_invalid_channel_or_malformed_feed(self):
         for feed in (make([LONG], channel="other"), b"<feed>"):

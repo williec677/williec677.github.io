@@ -170,7 +170,12 @@ def fetch_feed(url):
 def validate_channel(root, required=False):
     if root.tag != "{%s}feed" % NS["a"]:
         raise ValueError("invalid Atom feed")
-    for node in [root, *root.findall("a:entry", NS)]:
+    # YouTube omits UC at the channel feed root, but not on entries or playlists.
+    root_id = root.findtext("yt:channelId", namespaces=NS)
+    allowed = (CHANNEL_ID,) if root.find("yt:playlistId", NS) is not None else (CHANNEL_ID, CHANNEL_ID[2:])
+    if (required or root_id is not None) and root_id not in allowed:
+        raise ValueError("unexpected YouTube channel")
+    for node in root.findall("a:entry", NS):
         channel = node.findtext("yt:channelId", namespaces=NS)
         if (required or channel is not None) and channel != CHANNEL_ID:
             raise ValueError("unexpected YouTube channel")
