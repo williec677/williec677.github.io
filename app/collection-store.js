@@ -1496,10 +1496,9 @@ async function replayShared(values, keys, attempt = 0, initialRead = null) {
           // an existing note or target was edited last. Keep both stores
           // accessible instead of publishing over the independent copy.
           const existing = new Map((store === collection ? state.watches : state).map(row => [row.id,row]));
-          // With no retained predecessor, a replacement revision with
-          // no shared IDs cannot distinguish deletion from partial input.
-          if (store === collection && existing.size && (state.revision !== copy.revision || !copy.watches.length) &&
-              !copy.watches.some(row => existing.has(row.id))) {
+          // An empty copy without a predecessor cannot establish a
+          // deletion. Nonempty copies can contain independent additions.
+          if (store === collection && existing.size && !copy.watches.length) {
             missingBase = true;
             continue;
           }
