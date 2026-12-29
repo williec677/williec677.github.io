@@ -1158,6 +1158,7 @@ function warmCollection() {
 }
 
 function reloadCollection() {
+  if (isLocked()) return;
   if (!storeReady()) {
     if (!hasStoredCollection() && !isLocked()) {
       state = { watches: [], conflicts: [], error: null };
