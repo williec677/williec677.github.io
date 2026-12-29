@@ -371,13 +371,19 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
           }
         }
         const result = await restoreRecords(incoming, action, live, storage);
-        const done = await reconcileImportDate(openCollection(storage), current, result);
+        let done = await reconcileImportDate(openCollection(storage), current, result);
         for (const [id, photo] of prepared) await importPhoto(photoStore, id, photo, apart.photos[id]);
         if (extras) {
           const store = openExtras(storage);
           store.save(mergeExtras(store.load(), extras));
         }
-        if (portfolio) restoreCurrentPortfolio(portfolio, db, storage);
+        // Photo processing yields to sibling edits, including new binder assignments.
+        if (portfolio && prepared.length) {
+          const latest = db.load();
+          if (latest.error) throw Error(latest.error);
+          if (latest.revision !== done.revision) done = latest;
+        }
+        if (portfolio) restorePortfolio(portfolio, done.watches, storage);
         const actual = await photoRecords(await latestPhotos());
         for (const [id] of prepared) {
           if (actual?.[id] !== apart.photos[id]) throw Error('The imported photo could not be verified.');
