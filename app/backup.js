@@ -106,6 +106,10 @@ async function replayImport(snapshot) {
         kept = true;
         if (live === null || written === null) return live;
         let target = JSON.parse(original), previous = JSON.parse(written);
+        // A missing store represents an empty portfolio or preferences document.
+        if (target === null && store === PREFS) target = {};
+        if (target === null && store === HISTORY_KEY) target = [];
+        if (target === null && store === BINDERS_KEY) target = { binders: [], assign: {} };
         if (target === null && store === COLLECTION) {
           const legacy = openCollection({ ...journalStorage(), getItem: key => journal.keys[key] ?? null }).load();
           target = { ...previous, watches: legacy.watches, held: legacy.held, conflicts: legacy.conflicts, backed_up_on: legacy.backed_up_on };
@@ -342,7 +346,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
           const store = openExtras(storage);
           store.save(mergeExtras(store.load(), extras));
         }
-        if (portfolio) restorePortfolio(portfolio, done.watches, storage);
+        if (portfolio) restoreCurrentPortfolio(portfolio, db, storage);
         const actual = await photoRecords(await latestPhotos());
         for (const [id] of prepared) {
           if (actual?.[id] !== apart.photos[id]) throw Error('The imported photo could not be verified.');
@@ -496,6 +500,13 @@ async function restoreDate(db, previous, expected) {
       if (attempt >= 2) throw error;
     }
   }
+}
+
+// Photo work can yield to another tab that adds a watch and assigns it.
+function restoreCurrentPortfolio(portfolio, db, storage) {
+  const current = db.load();
+  if (current.error) throw Error(current.error);
+  restorePortfolio(portfolio, current.watches, storage);
 }
 
 async function reconcileImportDate(db, before, after) {
@@ -1461,7 +1472,7 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
     }
   }
   if (extras) { const store = openExtras(storage); store.save(mergeExtras(store.load(), extras)); }
-  if (portfolio) restorePortfolio(portfolio, restored.watches, storage);
+  if (portfolio) restoreCurrentPortfolio(portfolio, db, storage);
   if (Array.isArray(bundle.wishlist) && bundle.wishlist.length) {
     await openWishlist(storage, { journaled: true }).merge(bundle.wishlist);
     reloadWishlist?.();

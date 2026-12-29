@@ -108,6 +108,26 @@ export function mergeEdit(target, before, after) {
           { value, enumerable: true, configurable: true, writable: true });
       }
     }
+    // A new archive decision can repeat the previous date and reason.
+    // Its history event and current status describe one owner action.
+    if (record(after.archive_status_history)) {
+      for (const [id, events] of Object.entries(after.archive_status_history)) {
+        const previous = before.archive_status_history?.[id];
+        if (!Array.isArray(events) || !events.length || equal(Array.isArray(previous) ? previous.at(-1) : undefined, events.at(-1))) continue;
+        if (Object.hasOwn(after.archived ?? {}, id)) {
+          result.archived = { ...result.archived, [id]: after.archived[id] };
+        }
+      }
+    }
+    // A later assignment makes its binder part of the independent edit.
+    if (Array.isArray(result.binders) && Array.isArray(after.binders) && record(result.assign)) {
+      const required = new Set(Object.values(result.assign));
+      for (const binder of after.binders) {
+        if (required.has(binder?.id) && !result.binders.some(row => row?.id === binder.id)) {
+          result.binders = [...result.binders, binder];
+        }
+      }
+    }
     return result;
   }
   if (Array.isArray(before) && Array.isArray(after) && Array.isArray(target)) {
