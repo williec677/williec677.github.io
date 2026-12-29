@@ -2273,3 +2273,12 @@ Window checked: ~2026-12-28 6:20 PM ET through ~2026-12-29 8:15 AM ET. Published
 | 2026-12-29 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
 
 Window checked: ~2026-12-29 8:15 AM ET through ~2026-12-29 12:15 PM ET. Published: none.
+
+## Check run 2026-12-29 ~6:16 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-29 | CHECK RUN: ~6:16 PM ET. Window ~2026-12-29 12:15 PM ET through ~2026-12-29 6:16 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, WatchPro USA via web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice RSS; r/Watches (403 direct, web search); microbrand Kickstarter web search; X (searchNews). | RSS, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-29 | Hodinkee Year In Review #4 (VC Overseas Dual Time Cardinal Points, 1:00 PM ET) & Gatherings: Blancpain Carrousel Incline evening on 57th Street (3:00 PM ET, model covered Nov 24); WatchAdvice Longines Master Collection CNY Goat editions (covered Dec 16); W&W Pantone 2027 Aqua Splash watch list; Technobaboy Seiko Transformers 40th (covered Dec 22); WatchPro USA Rolex Jan 1 2027 steel hike story updated Dec 29 with no new official list (rumor covered Dec 24); TOLEM TLM-01 Kickstarter (launched ~Dec 16, campaign already funded; not new in this window); MBWW Santurce Pitirre True GMT review (already logged). | RSS, web search, X | Skipped: year end recap, event recap, already covered, list feature, not new |
+
+Window checked: ~2026-12-29 12:15 PM ET through ~2026-12-29 6:16 PM ET. Published: none.
