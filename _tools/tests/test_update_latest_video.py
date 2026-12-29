@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Tests for _tools/update_latest_video.py. Run: python3 -m unittest _tools/tests/test_update_latest_video.py"""
 import os, sys, tempfile, unittest
+import subprocess
+from pathlib import Path
 import yaml
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -179,19 +181,62 @@ class RollbackGuardTests(UpdateTests):
         self.assertFalse(changed)
         self.assertEqual(open(self.data).read(), before)
 
+    def check_cli(self, vid, title, published, *, blocked=False, error=False):
+        data = Path(self.data)
+        before = data.read_bytes()
+        xml = data.with_name("feed.xml")
+        xml.write_bytes(feed([(vid, title, published)]))
+        # Mock the Shorts page at the HTTP boundary in the actual CLI process.
+        data.with_name("sitecustomize.py").write_text("""
+import io, os, urllib.request
+def page(self, request, **kwargs):
+    result = io.BytesIO(b"")
+    result.status = int(os.environ["PAGE_STATUS"])
+    result.headers = {"Location": "/watch?v=" + request.full_url.split("/")[-1]}
+    return result
+urllib.request.OpenerDirector.open = page
+""")
+        result = subprocess.run(
+            [sys.executable, u.__file__, "--feed", xml, "--data", data],
+            env=dict(os.environ, PYTHONPATH=self.dir, PAGE_STATUS="200" if blocked else "303"),
+            text=True, capture_output=True, timeout=10)
+        self.assertEqual(data.read_bytes(), before)
+        if error:
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("could not determine the latest long video", result.stderr)
+            self.assertNotIn("video_id=", result.stdout)
+        else:
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.splitlines(), ["changed=false", f"video_id={vid}"])
+
+    def test_cli_current(self):
+        self.check_cli(L2, "Old long video", "2026-12-12T15:30:21+00:00")
+
+    def test_cli_lagging_feed(self):
+        self.check_cli(L1, "Earlier upload", "2026-12-11T15:30:21+00:00")
+
+    def test_cli_unresolved(self):
+        self.check_cli(L1, "Unknown", "2026-12-13T15:30:21+00:00", blocked=True, error=True)
+
+    def test_cli_invalid_saved_date(self):
+        Path(self.data).write_text(f"id: {L2}\npublished: invalid\n")
+        self.check_cli(L1, "Long video", "2026-12-13T15:30:21+00:00", error=True)
+
     def test_older_candidate_never_replaces_newer_current(self):
         with open(self.data, "w") as f:
             f.write(u.render({"id": L1, "title": "Titanium", "published": "2026-12-17T22:00:12+00:00"}))
         before = open(self.data).read()
         # L1 vanished from the feed; the newest long left is the older L2.
-        changed, _, _ = self.run_now([(L2, "Old long video", "2026-12-12T15:30:21+00:00")], {L2: long_redirect(L2)})
+        changed, resolved, _ = self.run_now([(L2, "Old long video", "2026-12-12T15:30:21+00:00")], {L2: long_redirect(L2)})
         self.assertFalse(changed)
+        self.assertEqual(resolved, L2)
         self.assertEqual(open(self.data).read(), before)
 
     def test_same_published_different_id_is_not_written(self):
         before = open(self.data).read()
-        changed, _, _ = self.run_now([(L1, "Same time", "2026-12-12T15:30:21+00:00")], {L1: long_redirect(L1)})
+        changed, resolved, _ = self.run_now([(L1, "Same time", "2026-12-12T15:30:21+00:00")], {L1: long_redirect(L1)})
         self.assertFalse(changed)
+        self.assertEqual(resolved, L1)
         self.assertEqual(open(self.data).read(), before)
 
     def test_same_id_title_refresh_allowed(self):
