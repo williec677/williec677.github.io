@@ -4,6 +4,7 @@ const buildBundle = (...args) => backupMod.buildBundle(...args);
 const hasSessionBackup = (...args) => Boolean(backupMod.hasSessionBackup?.(...args));
 const vaultIsEmpty = (...args) => backupMod.vaultIsEmpty(...args);
 const verifyBackupFileForErase = (...args) => backupMod.verifyBackupFileForErase(...args);
+const vaultStillMatchesBackup = (...args) => backupMod.vaultStillMatchesBackup(...args);
 import { status as vaultStatus } from './collection-store.js';
 import { isLocked } from './vault-security-gate.js';
 import { readChangeToken, vaultHasData } from './vault-backup-token.js';
@@ -237,11 +238,18 @@ export async function permanentlyEraseAllData(env = globalThis) {
       for (const key of keys) session.removeItem(key);
     }
   } catch { /* Verified below when readable. */ }
+  const leftAfterFirstPass = new Set(remaining(env));
   report.databases = await wipeIndexedDB(env.indexedDB, env);
   try { report.caches = await wipeCaches(env.caches); } catch { /* Cache storage may be unavailable. */ }
   try { report.workers = await unregisterWorkers(env.navigator?.serviceWorker); } catch { /* Optional. */ }
-  // Second pass: another open tab may have written while the first pass ran.
-  wipeWebStorage(env.localStorage);
+  // Check whether another tab (for example an older cached public page that does not take the
+  // shared Vault lock) wrote Vault data while IndexedDB or caches were being cleared. Never
+  // silently delete that new data; report it so the person sees that Erase All did not finish.
+  // Clearing IndexedDB object stores can recreate this tab's own backup tracking token. Remove only
+  // that token, never Vault data keys, so a concurrent write from an older cached public page is
+  // detected and kept rather than silently deleted.
+  try { env.localStorage?.removeItem('mrtictoctalk:bt:v1'); } catch { /* Reported below. */ }
+  report.concurrentWrite = remaining(env).filter(item => !leftAfterFirstPass.has(item));
   if (env.indexedDB && report.databases.length) {
     for (const item of report.databases) {
       if (!item.ok) continue;
@@ -340,7 +348,8 @@ export function eraseFailureMessage(report) {
   if (blocked.length) parts.push('the Vault database ' + blocked.join(', ') + ' could not be deleted because it is still open');
   if (errored.length) parts.push('the Vault database ' + errored.join(', ') + ' could not be deleted because the browser reported an error');
   if (unverified.length) parts.push('the Vault database ' + unverified.join(', ') + ' could not be checked to confirm it is empty');
-  if ((report?.remaining ?? []).length) parts.push('some saved Vault records are still stored');
+  if ((report?.concurrentWrite ?? []).length) parts.push('another tab saved Vault data while Erase All was running (that new data was kept)');
+  else if ((report?.remaining ?? []).length) parts.push('some saved Vault records are still stored');
   if ((report?.cachesLeft ?? []).length) parts.push('some saved Vault offline files are still stored');
   const detail = parts.length ? ': ' + parts.join('; ') : '';
   return 'Erase did not finish' + detail + '. Nothing was marked as erased. Close every other Collector\'s Vault tab or window, then try again.';
@@ -367,6 +376,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   let erasing = false;
   let vaultWasEmpty = true;
   let verifiedToken = null;
+  let verifiedBundle = null;
   let skipBackup = false;
 
   const isEmptyNow = async () => {
@@ -389,6 +399,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
     confirmButton.disabled = true;
     feedback.textContent = '';
     verifiedToken = null;
+    verifiedBundle = null;
     skipBackup = false;
   };
   const close = () => { if (!erasing) dialog.close(); };
@@ -413,6 +424,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   const runVerify = async () => {
     if (erasing || !backupFile) return;
     verifiedToken = null;
+    verifiedBundle = null;
     continueButton.disabled = true;
     const chosen = backupFile.files[0];
     if (!chosen) {
@@ -426,6 +438,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
       if (verifyStatus) verifyStatus.textContent = result.message;
       if (result.ok) {
         verifiedToken = result.changeToken;
+        verifiedBundle = result.bundle ?? null;
         continueButton.disabled = false;
       }
     } catch (error) {
@@ -437,10 +450,28 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   if (backupFile) backupFile.addEventListener('change', runVerify);
   if (verifyButton && backupFile) verifyButton.addEventListener('click', runVerify);
 
-  continueButton.addEventListener('click', () => {
-    if (!vaultWasEmpty && (verifiedToken === null || verifiedToken !== readChangeToken())) {
-      if (verifyStatus) verifyStatus.textContent = 'Your Vault changed since verification. Save a new Full Vault backup and verify it first.';
-      continueButton.disabled = true;
+  const OUT_OF_DATE = 'Your Vault changed after verification, or no longer matches the backup. Nothing was erased. Save a new Full Vault backup and verify it before erasing.';
+  const backupOutOfDate = async () => {
+    if (skipBackup) return false;
+    // A Vault that was empty when the dialog opened needs no backup, unless data has appeared since.
+    if (vaultWasEmpty && await isEmptyNow()) return false;
+    return verifiedToken === null || verifiedToken !== readChangeToken() || !(await vaultStillMatchesBackup(verifiedBundle, { db, latestPhotos }));
+  };
+  const showOutOfDate = () => {
+    verifiedToken = null;
+    verifiedBundle = null;
+    vaultWasEmpty = false;
+    if (backupGate) backupGate.hidden = false;
+    stepOne.hidden = false;
+    stepTwo.hidden = true;
+    continueButton.disabled = true;
+    if (verifyStatus) verifyStatus.textContent = OUT_OF_DATE;
+    feedback.textContent = OUT_OF_DATE;
+  };
+
+  continueButton.addEventListener('click', async () => {
+    if (!vaultWasEmpty && (verifiedToken === null || verifiedToken !== readChangeToken() || !(await vaultStillMatchesBackup(verifiedBundle, { db, latestPhotos })))) {
+      showOutOfDate();
       return;
     }
     skipBackup = false;
@@ -469,11 +500,9 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   confirmButton.addEventListener('click', async () => {
     if (isLocked()) { feedback.textContent = 'Your Vault is locked. Unlock or reload before erasing.'; return; }
     if (erasing || input.value.trim().toUpperCase() !== 'ERASE') return;
-    if (!vaultWasEmpty && !skipBackup) {
-      if (verifiedToken === null || verifiedToken !== readChangeToken()) {
-        feedback.textContent = 'Your Vault changed after verification. Save a new Full Vault backup and verify it before erasing.';
-        return;
-      }
+    if (await backupOutOfDate()) {
+      showOutOfDate();
+      return;
     }
     erasing = true;
     confirmButton.disabled = true;
@@ -481,12 +510,12 @@ export function setupErase({ db, latestPhotos, status } = {}) {
     let report;
     try {
       report = await runExclusive('erase', async () => {
-        if (!skipBackup && !(await isEmptyNow())) {
-          if (verifiedToken === null || verifiedToken !== readChangeToken()) {
-            const err = Error('Your Vault changed after verification. Save a new Full Vault backup and verify it before erasing.');
-            err.needsBackupGate = true;
-            throw err;
-          }
+        // Inside the exclusive Vault lock, which public collection pages wait for, so no page that takes
+        // that lock can save between this comparison and the first deletion.
+        if (await backupOutOfDate()) {
+          const err = Error(OUT_OF_DATE);
+          err.needsBackupGate = true;
+          throw err;
         }
         return await permanentlyEraseAllData();
       });
@@ -502,13 +531,19 @@ export function setupErase({ db, latestPhotos, status } = {}) {
         if (verifyStatus) verifyStatus.textContent = error.message;
       }
       confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
-      feedback.textContent = 'Some data could not be erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
+      feedback.textContent = error?.needsBackupGate ? OUT_OF_DATE : 'Some data could not be erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
       return;
     }
     if (!report.complete) {
       erasing = false;
       confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
       feedback.textContent = eraseFailureMessage(report);
+      return;
+    }
+    if (vaultHasData()) {
+      erasing = false;
+      confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
+      feedback.textContent = 'Erase All finished, but new Vault data was saved on this device right after. Nothing new was erased; check your collection and save a backup if you want to keep it.';
       return;
     }
     try { sessionStorage.setItem(ERASED_FLAG, '1'); } catch { /* The reload still shows an empty Vault. */ }
@@ -520,7 +555,9 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   try {
     if (sessionStorage.getItem(ERASED_FLAG) === '1') {
       sessionStorage.removeItem(ERASED_FLAG);
-      const text = 'All Collector\'s Vault data on this device was permanently erased. Downloaded backup files outside the app were not changed.';
+      const text = vaultHasData()
+        ? 'Erase All finished, but new Vault data was saved on this device right after. Nothing new was erased; check your collection and save a backup if you want to keep it.'
+        : 'All Collector\'s Vault data on this device was permanently erased. Downloaded backup files outside the app were not changed.';
       if (pageFeedback) pageFeedback.textContent = text;
       status?.(text);
     }

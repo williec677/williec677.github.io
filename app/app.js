@@ -1,5 +1,5 @@
 import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
-import { backupNeeded, noteChange, trackPhotoStore, verifiedBackupDate } from './vault-backup-token.js';
+import { backupNeeded, noteChange, trackPhotoStore, vaultHasData, verifiedBackupDate } from './vault-backup-token.js';
 import { runExclusive } from './vault-exclusive.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {
@@ -2512,6 +2512,13 @@ history.replaceState({ vaultTab: initialTab, vaultIndex: 0 }, '');
 showTab(initialTab, { focus: false });
 updateOnline();
 reloadCollection();
+if (vaultHasData()) {
+  const afterErase = 'Erase All finished, but new Vault data was saved on this device right after. Nothing new was erased; check your collection and save a backup if you want to keep it.';
+  for (const id of ['erase-feedback', 'status']) {
+    const node = document.getElementById(id);
+    if (node?.textContent?.includes('permanently erased')) node.textContent = afterErase;
+  }
+}
 if (handedOff && initialTab === 'add' && query.value.trim()) {
   search({ immediate: true });
 }
@@ -2743,14 +2750,19 @@ async function recoverInterruptedImportIfNeeded() {
       await cleanupOrphanPhotoCopies().catch(() => {});
       return;
     }
-    const recovered = await runExclusive('recover', async () => {
-      const { recoverInterruptedImport } = await import('./backup.js');
-      return recoverInterruptedImport(latestPhotos);
+    const { recovered, notice } = await runExclusive('recover', async () => {
+      const { recoverInterruptedImport, consumeRecoveryNotice } = await import('./backup.js');
+      const ok = await recoverInterruptedImport(latestPhotos);
+      return { recovered: ok, notice: consumeRecoveryNotice() };
     });
     if (recovered) {
       reloadCollection();
       latestPhotos().catch(() => {});
       byId('status').textContent = 'An earlier import did not finish. Your records and photos from before that import were restored.';
+    } else if (notice) {
+      reloadCollection();
+      latestPhotos().catch(() => {});
+      byId('status').textContent = notice;
     }
     byId('recovery-problem')?.remove();
   } catch (error) {

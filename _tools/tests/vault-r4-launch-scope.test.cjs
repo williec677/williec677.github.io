@@ -297,17 +297,22 @@ test('early review #1: crash mid-import persists written keys/photos in journal 
   };
   try {
     // Simulate a non-bundle Wishlist import into an empty Vault that crashes mid-way before clearJournal().
+    const importedWish = JSON.stringify([{ id: 'w1', brand: 'Rolex', model: 'Sub' }]);
     const journal = {
       format: 'mrtictoctalk-vault-import-journal-v3',
       emptyStart: true,
       started_at: '2026-12-29T00:00:00.000Z',
       keys: { 'mrtictoctalk:collection:v1': null, 'mrtictoctalk:app-wishlist:v1': null },
       incomingKeys: ['mrtictoctalk:app-wishlist:v1'],
+      intendedKeys: { 'mrtictoctalk:app-wishlist:v1': [`${importedWish.length}:${require('node:crypto').createHash('sha256').update(importedWish, 'utf8').digest('hex')}`] },
+      intendedPhotos: {},
+      writtenKeys: {},
+      writtenPhotos: {},
       photoIds: [],
       photoStore: 'none',
     };
     localStorage.setItem(backup.IMPORT_JOURNAL_KEY, JSON.stringify(journal));
-    localStorage.setItem('mrtictoctalk:app-wishlist:v1', JSON.stringify([{ id: 'w1', brand: 'Rolex', model: 'Sub' }]));
+    localStorage.setItem('mrtictoctalk:app-wishlist:v1', importedWish);
     await backup.recoverInterruptedImport();
     assert.equal(localStorage.getItem(backup.IMPORT_JOURNAL_KEY), null);
     assert.equal(localStorage.getItem('mrtictoctalk:app-wishlist:v1'), null, 'partial Wishlist import must be undone');
