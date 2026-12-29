@@ -322,6 +322,7 @@ function installPhotos() {
     if (mode === 'locked') throw lockedError();
     if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
+    if (mode === 'unlocked' && readOnlyNoLocks) throw readOnlyError();
     const prevPhoto = photoMemory.has(id) ? photoMemory.get(id) : undefined;
     photoMemory.delete(id);
     unsealedPhotos.delete(id);
