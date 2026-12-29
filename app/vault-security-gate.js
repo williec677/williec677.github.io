@@ -4,6 +4,14 @@
 const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
 
+function readSealedState() {
+  try {
+    return localStorage.getItem(SEALED_KEY) === null ? 'none' : 'present';
+  } catch {
+    return 'unreadable';
+  }
+}
+
 function hasSealedVault() {
   try {
     return Boolean(localStorage.getItem(SEALED_KEY) || localStorage.getItem(STAGING_KEY));
@@ -17,54 +25,61 @@ let loading = null;
 let pendingLocked = hasSealedVault();
 let startOptions = null;
 let started = false;
+let startFailed = false;
 const listeners = new Set();
 
-let guardRestores = null;
+let guardActive = false;
 let appHiddenForLoad = false;
+const guardMark = '__vaultLoadGuard';
 
-function installLoadGuard() {
-  if (guardRestores) return;
-  const restores = [];
-  const err = () => Error('Your Vault could not finish opening. Reload to try again.');
+function wrapGuarded(proto, method, block) {
+  const current = proto[method];
+  if (typeof current !== 'function' || current[guardMark]) return;
+  const wrapped = function (...args) {
+    if (block(this)) throw Error('Your Vault could not finish opening. Reload to try again.');
+    return current.apply(this, args);
+  };
+  wrapped[guardMark] = true;
+  wrapped.__vaultLoadGuardOrig = current;
+  proto[method] = wrapped;
+}
+
+function reapplyLoadGuard() {
   try {
     const storage = globalThis.localStorage;
     if (storage) {
       const proto = Object.getPrototypeOf(storage);
       for (const method of ['setItem', 'removeItem', 'clear']) {
-        const orig = proto[method];
-        proto[method] = function (...args) {
-          if (this === globalThis.localStorage) throw err();
-          return orig.apply(this, args);
-        };
-        restores.push(() => { proto[method] = orig; });
+        wrapGuarded(proto, method, target => guardActive && target === globalThis.localStorage);
       }
     }
   } catch { /* Storage unavailable. */ }
   try {
     if (globalThis.IDBObjectStore?.prototype) {
       for (const method of ['put', 'add', 'delete', 'clear']) {
-        const orig = globalThis.IDBObjectStore.prototype[method];
-        globalThis.IDBObjectStore.prototype[method] = function () { throw err(); };
-        restores.push(() => { globalThis.IDBObjectStore.prototype[method] = orig; });
+        wrapGuarded(globalThis.IDBObjectStore.prototype, method, () => guardActive);
       }
     }
     if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
-      const orig = globalThis.IDBFactory.prototype.deleteDatabase;
-      globalThis.IDBFactory.prototype.deleteDatabase = function () { throw err(); };
-      restores.push(() => { globalThis.IDBFactory.prototype.deleteDatabase = orig; });
+      wrapGuarded(globalThis.IDBFactory.prototype, 'deleteDatabase', () => guardActive);
     }
   } catch { /* IndexedDB unavailable. */ }
-  guardRestores = restores;
+}
+
+function installLoadGuard() {
+  guardActive = true;
+  reapplyLoadGuard();
 }
 
 function removeLoadGuard() {
-  if (!guardRestores) return;
-  const restores = guardRestores;
-  guardRestores = null;
-  for (let i = restores.length - 1; i >= 0; i--) {
-    try { restores[i](); } catch { /* Best effort restore. */ }
-  }
+  guardActive = false;
 }
+
+globalThis.__vaultLoadGuard = {
+  hold() { installLoadGuard(); },
+  release() { removeLoadGuard(); },
+  reapply() { if (guardActive) reapplyLoadGuard(); }
+};
 
 function hideAppWhileLoading() {
   if (typeof document === 'undefined' || appHiddenForLoad) return;
@@ -135,19 +150,44 @@ export function subscribe(fn) {
 }
 
 export function ensureVaultSecurity() {
+  if (startFailed) return Promise.reject(Error('Your Vault could not finish opening. Reload to try again.'));
   if (realModule) return Promise.resolve(realModule);
-  loading ??= import('./collection-store.js').then(mod => {
-    removeLoadGuard();
-    realModule = mod;
-    for (const fn of listeners) mod.subscribe(fn);
-    listeners.clear();
-    if (startOptions && !started) {
-      started = true;
-      mod.startVaultSecurity(startOptions);
+  loading ??= import('./collection-store.js').then(async mod => {
+    const failErr = () => Error('Your Vault could not finish opening. Reload to try again.');
+    try {
+      const guardAware = Boolean(mod.FAIL_CLOSED_GUARD_SUPPORT);
+      if (!started) {
+        if (!startOptions) {
+          if (readSealedState() !== 'none') throw failErr();
+        } else {
+          started = true;
+          // Older cached collection-store.js builds do not know about the load guard wrapper and
+          // never call release() on unlock, so drop the wrapper right before starting an older store.
+          if (!guardAware) removeLoadGuard();
+          await mod.startVaultSecurity(startOptions);
+        }
+      }
+      const sealedState = readSealedState();
+      if (sealedState !== 'none' && !mod.isLocked()) throw failErr();
+      // Lift the write block only when the sealed key was read and is absent, or when an older store
+      // without the fail-closed marker has finished starting cleanly.
+      if (sealedState === 'none' && !mod.isLocked()) removeLoadGuard();
+      realModule = mod;
+      for (const fn of listeners) mod.subscribe(fn);
+      listeners.clear();
+      restoreAppAfterLoad();
+      pendingLocked = false;
+      return mod;
+    } catch (err) {
+      startFailed = true;
+      started = false;
+      realModule = null;
+      pendingLocked = true;
+      installLoadGuard();
+      hideAppWhileLoading();
+      showSecurityBootError();
+      throw err;
     }
-    restoreAppAfterLoad();
-    pendingLocked = false;
-    return mod;
   }).catch(err => { loading = null; throw err; });
   return loading;
 }
