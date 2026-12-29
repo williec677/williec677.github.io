@@ -54,6 +54,8 @@ let lastPhotoError = null;
 let unsaved = false;
 let dirtyData = false;
 let keyChangeInProgress = false;
+let unlockInProgress = false;
+let lockRequestedDuringUnlock = false;
 let disableInProgress = false;
 let readOnlyNoLocks = false;
 const photoMemory = new Map();
@@ -899,6 +901,9 @@ export async function unlock(passphrase, { allowIncompletePhotoRecovery = false 
 }
 
 async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
+  unlockInProgress = true;
+  lockRequestedDuringUnlock = false;
+  try {
   if (mode !== 'locked') throw Error('The Vault is not locked.');
   const tabLock = await acquireUnlockedTabLock();
   if (!tabLock.ok) throw Object.assign(Error(tabLock.message || VAULT_OPEN_IN_OTHER_TAB), { code: 'VAULT_OPEN_IN_OTHER_TAB' });
@@ -964,6 +969,19 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       }
     }
   }
+  if (lockRequestedDuringUnlock || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) {
+    memory = new Map();
+    photoMemory.clear();
+    activeKey = null;
+    salt = null;
+    mode = 'locked';
+    unsaved = false;
+    dirtyData = false;
+    readOnlyNoLocks = false;
+    releaseUnlockedTabLock();
+    emit();
+    return status();
+  }
   memory = new Map(payload.entries);
   photoMemory.clear();
   for (const record of decrypted) photoMemory.set(record.id, record);
@@ -990,6 +1008,10 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     releaseUnlockedTabLock();
     readOnlyNoLocks = false;
     throw error;
+  }
+  } finally {
+    unlockInProgress = false;
+    lockRequestedDuringUnlock = false;
   }
 }
 
@@ -1331,11 +1353,20 @@ function lockScreen(onUnlocked) {
   anyway.type = 'button'; anyway.id = 'vault-unlock-anyway'; anyway.hidden = true;
   form.append(title, make('p', 'Enter your passphrase to open your collection on this device.'), label, input, button, message, anyway,
     make('p', DISCLOSURES[0]));
-  const finishUnlock = () => { input.value = ''; screen.remove(); syncInertBehindLock(); onUnlocked?.(); };
+  const finishUnlock = result => {
+    input.value = '';
+    if (result?.locked || mode !== 'unlocked') {
+      message.textContent = 'Locked because this page was hidden while unlocking. Enter your passphrase to unlock.';
+      return;
+    }
+    screen.remove();
+    syncInertBehindLock();
+    onUnlocked?.();
+  };
   anyway.addEventListener('click', async () => {
     anyway.disabled = true; button.disabled = true;
     message.textContent = 'Unlocking…';
-    try { await unlock(input.value, { allowIncompletePhotoRecovery: true }); finishUnlock(); }
+    try { const res = await unlock(input.value, { allowIncompletePhotoRecovery: true }); finishUnlock(res); }
     catch (error) {
       message.textContent = error.message;
       if (error?.code !== 'PHOTO_RECOVERY_INCOMPLETE') anyway.hidden = true;
@@ -1347,8 +1378,8 @@ function lockScreen(onUnlocked) {
     button.disabled = true;
     message.textContent = 'Unlocking…';
     try {
-      await unlock(input.value);
-      finishUnlock();
+      const res = await unlock(input.value);
+      finishUnlock(res);
     } catch (error) {
       message.textContent = error.message;
       anyway.hidden = error?.code !== 'PHOTO_RECOVERY_INCOMPLETE';
@@ -1535,6 +1566,7 @@ export async function startVaultSecurity({ reload } = {}) {
     });
     window.addEventListener('pagehide', () => {
       if (noteDeferredLock()) return;
+      if (unlockInProgress) { lockRequestedDuringUnlock = true; return; }
       if (mode !== 'unlocked' || keyChangeInProgress || disableInProgress) return;
       mode = 'locking';
       // Drop the key and decrypted copies only after the last encrypted save is confirmed.
@@ -1562,6 +1594,7 @@ export async function startVaultSecurity({ reload } = {}) {
     });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
+        if (unlockInProgress) lockRequestedDuringUnlock = true;
         // Save pending changes as soon as the page is hidden (app switch, tab switch, screen lock).
         if ((mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress && !disableInProgress) {
           flush().catch(error => showSaveError('Your latest Vault changes could not be saved securely: ' + error.message));
