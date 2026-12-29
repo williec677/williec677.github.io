@@ -278,7 +278,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
 // ---------- Full Vault bundle (one file for moving to vault.mrtictoctalk.com) ----------
 const FORMAT_VERSION = 2;
-const APP_VERSION = 'vault-sw-54';
+const APP_VERSION = 'vault-sw-55';
 export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
