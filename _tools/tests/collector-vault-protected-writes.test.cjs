@@ -60,7 +60,7 @@ class Element {
   focus() {} click() { this.clicked = (this.clicked || 0) + 1; } reset() {} remove() {}
 }
 
-async function harness({ protectedAtStart = false, empty = false } = {}) {
+async function harness({ protectedAtStart = false, empty = false, lockMode = 'grant' } = {}) {
   const saved = new Map();
   const setGlobal = (name, value) => {
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -80,13 +80,15 @@ async function harness({ protectedAtStart = false, empty = false } = {}) {
   };
   const state = { beforeLock: null, beforePhotoOpen: null, beforePrepare: null, confirmAction: null, photoWrites: 0 };
   const navigator = {
-    locks: { request: async (name, a, b) => {
-      const fn = typeof a === 'function' ? a : b;
-      if (name === 'mrtictoctalk:vault-open') return new Promise(() => {});
-      await Promise.resolve();
-      if (state.beforeLock) { const hook = state.beforeLock; state.beforeLock = null; hook(); }
-      return fn();
-    } },
+    ...(lockMode === 'none' ? {} : {
+      locks: { request: async (name, a, b) => {
+        const fn = typeof a === 'function' ? a : b;
+        if (name === 'mrtictoctalk:vault-open') return lockMode === 'hang' ? new Promise(() => {}) : Promise.resolve().then(() => fn());
+        await Promise.resolve();
+        if (state.beforeLock) { const hook = state.beforeLock; state.beforeLock = null; hook(); }
+        return fn();
+      } }
+    }),
     storage: { persist: async () => true }
   };
   const indexedDB = {
@@ -105,7 +107,8 @@ async function harness({ protectedAtStart = false, empty = false } = {}) {
                 getAll: () => ({ result: [...saved.values()] }),
                 put: record => op(() => { saved.set(record.id, record); return record.id; }),
                 delete: id => op(() => { saved.delete(id); }),
-                clear: () => op(() => { saved.clear(); })
+                clear: () => op(() => { saved.clear(); }),
+                get: () => { const r = {}; setTimeout(() => r.onsuccess?.(), 0); return r; }
               };
             };
             setTimeout(() => tx.oncomplete?.(), 0);
@@ -120,7 +123,6 @@ async function harness({ protectedAtStart = false, empty = false } = {}) {
   const elements = new Map();
   const byId = id => { if (!elements.has(id)) elements.set(id, new Element()); return elements.get(id); };
   byId('vault-catalog').textContent = '{}';
-  byId('import-mode').value = 'merge';
   const document = new Element('document');
   document.getElementById = byId;
   document.querySelector = selector => byId(selector);
@@ -243,8 +245,7 @@ async function harness({ protectedAtStart = false, empty = false } = {}) {
       f.elements.cost.value = '100'; f.elements.description.value = 'Full service'; f.elements.nextDate.value = '';
       await f.fire('submit'); await tick(); await tick();
     },
-    clear: async () => { await byId('clear-vault').fire('click'); await tick(); await tick(); },
-    import: async () => { byId('import-file').files = [backup()]; await byId('import-apply').fire('click'); await tick(); await tick(); }
+    clear: async () => { await byId('clear-vault').fire('click'); await tick(); await tick(); }
   };
   return { run, state, storage, saved, snap, protect, byId, id, get extras() { return extras; }, wear };
 }
@@ -256,9 +257,9 @@ function assertProtected(h) {
 }
 
 for (const when of ['opened protected', 'protected after loading']) {
-  for (const name of ['find and add', 'photo add', 'photo delete', 'wear', 'serial', 'serial removal', 'manual add', 'edit', 'delete watch', 'service', 'clear', 'import']) {
+  for (const name of ['find and add', 'photo add', 'photo delete', 'wear', 'serial', 'serial removal', 'manual add', 'edit', 'delete watch', 'service', 'clear']) {
     test(name + ': ' + when + ' leaves storage unchanged and shows the app link', async () => {
-      const h = await harness({ protectedAtStart: when === 'opened protected', empty: name === 'import' });
+      const h = await harness({ protectedAtStart: when === 'opened protected' });
       if (name === 'photo add') {
         // Open the picker on an unprotected page, then return to the intended protected state.
         const wasProtected = h.storage.getItem(SEALED) !== null;
@@ -287,9 +288,7 @@ const races = [
   ['photo deletion IndexedDB opening', 'photo delete', h => { h.state.beforePhotoOpen = h.protect; }, false],
   ['photo deletion confirmation', 'photo delete', h => { h.state.confirmAction = h.protect; }, false],
   ['collection lock before find and add', 'find and add', h => { h.state.beforeLock = h.protect; }, false],
-  ['collection lock before edit', 'edit', h => { h.state.beforeLock = h.protect; }, false],
-  ['collection lock before import', 'import', h => { h.state.beforeLock = h.protect; }, true],
-  ['import file reading', 'import', h => { h.state.beforeFileRead = h.protect; }, true]
+  ['collection lock before edit', 'edit', h => { h.state.beforeLock = h.protect; }, false]
 ];
 for (const [label, name, arm, empty] of races) {
   test('protection enabled during ' + label + ' prevents the write', async () => {
@@ -305,30 +304,19 @@ for (const [label, name, arm, empty] of races) {
   });
 }
 
-test('protection enabled while creating an imported thumbnail leaves existing imported photos unchanged', async () => {
-  const h = await harness({ empty: true });
-  h.state.beforeThumb = h.protect;
-  await h.run.import();
-  assert.equal(h.saved.size, 0);
-  assertProtected(h);
-});
-
-test('clearing and importing Wrist Check data on a protected Vault writes nothing', async () => {
+test('clearing Wrist Check data on a protected Vault writes nothing and importExtras is absent', async () => {
   const h = await harness({ protectedAtStart: true });
   const before = h.snap();
   h.byId('vault-status').replaceChildren();
   h.extras.clear();
   assert.equal(h.snap(), before);
   assertProtected(h);
-  try { h.extras.importExtras({ format: h.wear.EXTRAS_FORMAT, version: 1, wear: {}, serials: { [h.id]: 'X1' } }, 'replace'); } catch (error) {
-    assert.equal(error.protectedVault, true);
-  }
-  assert.equal(h.snap(), before);
+  assert.equal('importExtras' in h.extras, false);
 });
 
-for (const name of ['find and add', 'photo add', 'photo delete', 'wear', 'serial', 'manual add', 'edit', 'delete watch', 'service', 'clear', 'import']) {
+for (const name of ['find and add', 'photo add', 'photo delete', 'wear', 'serial', 'manual add', 'edit', 'delete watch', 'service', 'clear']) {
   test(name + ': unprotected Vault still saves normally', async () => {
-    const h = await harness({ empty: name === 'import' });
+    const h = await harness();
     const before = h.snap();
     await h.run[name]();
     assert.notEqual(h.snap(), before, h.byId('vault-status').textContent);
@@ -347,4 +335,61 @@ test('default shared stores used by the app still write to a protected Vault', a
   const db = collection.openCollection();
   await db.add({ source: 'manual', brand: 'Omega', model: 'Seamaster', era: 'modern' }, db.load().revision);
   assert.equal(db.load().watches.length, 2);
+});
+
+test('mrtictoctalk:vault-sealed-staging:v1 blocks writes just like vault-sealed:v1', async () => {
+  const h = await harness();
+  h.storage.setItem('mrtictoctalk:vault-sealed-staging:v1', 'staging');
+  const before = h.snap();
+  h.byId('vault-status').replaceChildren();
+  await h.run['find and add']();
+  assert.equal(h.snap(), before);
+  assertProtected(h);
+});
+
+test('export JSON and CSV refuse on a protected Vault without creating a download', async () => {
+  const h = await harness({ protectedAtStart: true });
+  let created = 0;
+  const orig = globalThis.URL.createObjectURL;
+  globalThis.URL.createObjectURL = () => { created += 1; return 'blob:x'; };
+  try {
+    for (const btnId of ['export-json', 'export-csv']) {
+      h.byId('vault-status').replaceChildren();
+      await h.byId(btnId).fire('click');
+      await tick();
+      assert.equal(created, 0);
+      assert.ok(h.byId('vault-status').textContent.includes('Your Vault is protected. Open the app to export a backup.'));
+      assert.ok(h.byId('vault-status').children.some(c => c && c.href === '/app/'));
+    }
+  } finally {
+    globalThis.URL.createObjectURL = orig;
+  }
+});
+
+test('damaged storage tells the owner to open the app to recover instead of restoring here', async () => {
+  const h = await harness();
+  h.storage.setItem(KEY, '{broken');
+  await h.byId('vault-status').replaceChildren();
+  await globalThis.window.listeners?.get('storage')?.[0]?.({ key: KEY });
+  // Trigger reload via collectionchange event on document
+  const reloadListeners = globalThis.document.listeners?.get('collectionchange') || [];
+  for (const fn of reloadListeners) fn();
+  await tick();
+  const notice = h.byId('vault-status');
+  assert.ok(notice.textContent.includes('Open the app to recover it.'), notice.textContent);
+  assert.ok(!notice.textContent.includes('Restore a valid backup'));
+  assert.ok(notice.children.some(c => c && c.href === '/app/'));
+});
+
+test('writes wait for shared lock without hanging and keep working without Web Locks', async () => {
+  const hung = await harness({ lockMode: 'hang' });
+  const before = hung.snap();
+  await hung.run['find and add']();
+  assert.equal(hung.snap(), before);
+  assert.equal(hung.state.easyError?.message, 'Another tab is finishing a change. Wait a moment and try again.');
+
+  const noLocks = await harness({ lockMode: 'none' });
+  const before2 = noLocks.snap();
+  await noLocks.run['manual add']();
+  assert.notEqual(noLocks.snap(), before2);
 });

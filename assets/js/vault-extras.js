@@ -1,5 +1,5 @@
 /* Wrist Check, the share card and the insurance PDF. Everything runs and stays in this browser. */
-import { localDay, maskSerial, mergeExtras, openExtras, withExtras, wearStats } from './vault-wear-log.js';
+import { localDay, maskSerial, openExtras, withExtras, wearStats } from './vault-wear-log.js';
 import { CARD_SIZES, drawShareCard } from './vault-share-card.js';
 import { insurancePdf } from './vault-insurance.js';
 import { eligiblePhoto, loadPhotoContext, loadPhotos, photoFor } from '../../watch-search/photos.js';
@@ -142,7 +142,7 @@ const eyeIcon = () => {
   return svg;
 };
 
-export function vaultExtras({ status, beforeWrite, showRefusal }) {
+export function vaultExtras({ status, beforeWrite, showRefusal, waitForLock }) {
   const storage = beforeWrite ? {
     getItem: key => localStorage.getItem(key),
     setItem: (key, value) => { beforeWrite(); localStorage.setItem(key, value); },
@@ -257,11 +257,12 @@ export function vaultExtras({ status, beforeWrite, showRefusal }) {
     }));
   }
 
-  section.addEventListener('click', event => {
+  section.addEventListener('click', async event => {
     const button = event.target.closest('[data-wear]');
     if (!button) return;
     const id = button.dataset.wear;
     try {
+      await waitForLock?.();
       const on = guarded('toggle', localDay(), id);
       renderWear();
       const watch = watches.find(item => item.id === id);
@@ -271,11 +272,12 @@ export function vaultExtras({ status, beforeWrite, showRefusal }) {
   });
 
   const serials = byId('insurance-serials');
-  serials.addEventListener('change', event => {
+  serials.addEventListener('change', async event => {
     const input = event.target.closest('input');
     const row = input?.closest('.serial-row');
     if (!row || input.readOnly) return;
     try {
+      await waitForLock?.();
       const saved = guarded('serial', row.dataset.id, input.value);
       revealed.delete(row.dataset.id);
       paintSerial(row, saved.serials[row.dataset.id] || '');
@@ -411,13 +413,6 @@ export function vaultExtras({ status, beforeWrite, showRefusal }) {
       if (watches.length) { renderWear(); renderInsurance(); }
     },
     // The one Vault backup carries the Wrist Check days and serial numbers too.
-    backupText: text => withExtras(text, store.load()),
-    importExtras(incoming, mode) {
-      if (!incoming) return;
-      guarded('save', mode === 'replace' ? incoming : mergeExtras(store.load(), incoming));
-      revealed.clear();
-      renderWear();
-      renderInsurance();
-    }
+    backupText: text => withExtras(text, store.load())
   };
 }

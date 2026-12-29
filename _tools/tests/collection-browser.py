@@ -176,41 +176,23 @@ def cross_page(context):
     print('PASS each page can delete and legacy records stay deleted through reload', flush=True)
 
     find.locator('#mine').click()
-    fail_before = saved_keys(find)
-    import_find(find, b'invalid JSON')
-    expect(find.locator('#vault .vault-status')).to_contain_text('Nothing was changed')
-    import_vault(vault, b'invalid JSON')
-    expect(vault.locator('#vault-status')).to_contain_text('Nothing was changed')
-    assert saved_keys(find) == fail_before
-    import_find(find, OLD_VAULT)
-    assert_count(find, vault, 3)
-    import_find(find, OLD_FIND)
-    assert_count(find, vault, 4)
-    import_vault(vault, OLD_VAULT, replace=True)
-    assert_count(find, vault, 1)
-    import_vault(vault, OLD_FIND)
-    assert_count(find, vault, 2)
-
-    raw = saved_keys(find)
-    import_find(find, before, replace=True, confirmed=False)
-    assert_count(find, vault, 2)
-    assert saved_keys(find) == raw
+    for page in (find, vault):
+        expect(page.locator('#import-file, #import-mode, #import-apply')).to_have_count(0)
+        expect(page.get_by_role('button', name='Restore from a backup')).to_have_count(0)
+        expect(page.get_by_role('button', name='Merge from a backup')).to_have_count(0)
+    expect(find.locator('#vault')).to_contain_text('Import is paused for now. Keep your backup file.')
+    expect(vault.locator('#import-paused')).to_contain_text('Import is paused for now. Keep your backup file.')
     from_vault = support.perform_download(vault, '#export-json')
     expect(vault.locator('#vault-status')).to_contain_text('ready to download')
-    import_find(find, from_vault, replace=True)
-    expect(find.locator('#vault .vault-status')).to_contain_text('Collection restored')
     from_find = support.perform_download(find, '#vault button:text-is("Download a backup")')
     expect(find.locator('#vault .vault-status')).to_contain_text('ready to download')
-    import_vault(vault, from_find, replace=True)
-    expect(vault.locator('#vault-status')).to_contain_text('Backup imported')
-    assert_count(find, vault, 2)
     assert json.loads(from_find)['watches'] == json.loads(from_vault)['watches']
-    print('PASS both historical formats in both interfaces, invalid files, cancellation and cross-page unified round-trips', flush=True)
+    print('PASS paused import controls and cross-page backup export parity', flush=True)
 
     vault.locator('#vault-manual').click()
     for width in (320, 390, 1440):
         measure(find, width, ['#query', '#mine', '#vault .vault-add'], ['.find > p', '#vault .vault-add'])
-        measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#import-mode', '#watch-entry [name=brand]', '#vault summary'], ['.product-note', '#watch-entry label', '.desk-hero p:not(.desk-eyebrow)'])
+        measure(vault, width, ['#watch-entry button[type=submit]', '#export-json', '#watch-entry [name=brand]', '#vault summary'], ['.product-note', '#watch-entry label', '.desk-hero p:not(.desk-eyebrow)'])
     print('PASS rendered mobile at 320 and 390 px and desktop at 1440 px', flush=True)
     return saved_keys(find)
 
@@ -312,7 +294,6 @@ def restoration_paths(browser, root):
     entry = vault.locator('#watch-entry')
     save = entry.locator('button[type=submit]')
     notes = entry.locator('[name=notes]')
-    restore = vault.locator('#import-apply')
     before = saved_keys(vault)
 
     quota = '''() => {
@@ -349,13 +330,7 @@ def restoration_paths(browser, root):
         control.click()
         expect(vstatus).to_contain_text('Your change was not saved')
         expect(control).to_be_enabled()
-    import_vault(vault, OLD_VAULT, replace=True)
-    expect(vstatus).to_contain_text('Your change was not saved')
-    expect(restore).to_be_enabled()
     expect(notes).to_have_value('Unsaved edit')
-    import_find(find, OLD_FIND, replace=True)
-    expect(fstatus).to_contain_text('Your change was not saved')
-    expect(find.get_by_role('button', name='Restore from a backup')).to_be_enabled()
     assert saved_keys(vault) == before
 
     for page in (vault, find):
@@ -368,68 +343,18 @@ def restoration_paths(browser, root):
     assert_count(find, vault, 3)
     assert sum(w['model'] == 'One double-click save' for w in json.loads(saved_keys(vault)[0])['watches']) == 1
 
-    # Hold file reading open so a second restore click and an edit can race with it.
-    vault.evaluate('''() => {
-      window.confirm = () => { window.prompts = (window.prompts || 0) + 1; return true; };
-      const read = File.prototype.text;
-      File.prototype.text = function () {
-        return new Promise(resolve => { window.resumeRestore = () => resolve(read.call(this)); });
-      };
-    }''')
-    vault.locator('#import-mode').select_option('replace')
-    vault.locator('#import-file').set_input_files(file_data([]))
-    restore.evaluate('(button) => { button.click(); button.click(); }')
-    expect(restore).to_be_disabled()
-    vault.wait_for_function('typeof window.resumeRestore === "function"')
-    find.locator('#vault').get_by_role('button', name=re.compile('Earlier Find')).click()
-    find.get_by_role('button', name='Edit', exact=True).click()
-    find.locator('#vault [name=notes]').fill('Newer edit during restore')
-    find.get_by_role('button', name='Save changes').click()
-    expect(fstatus).to_contain_text('Changes saved')
-    vault.evaluate('window.resumeRestore()')
-    expect(vstatus).to_contain_text('changed in another tab')
-    expect(restore).to_be_enabled()
-    assert vault.evaluate('window.prompts') == 1
-    assert 'Newer edit during restore' in saved_keys(vault)[0]
-    assert_count(find, vault, 3)
+
 
     # A draft for a deleted watch must never attach to the first remaining watch.
     service = vault.locator('#service-entry')
-    service.locator('[name=watchId]').select_option('old-vault')
-    service.locator('[name=description]').fill('Unsaved service draft')
-    service.locator('[name=date]').fill('2025-01-01')
-    service.locator('[name=cost]').fill('20')
-    import_find(find, OLD_FIND, replace=True)
-    assert_count(find, vault, 1)
-    persisted = saved_keys(vault)
-    service.locator('button[type=submit]').click()
-    expect(vstatus).to_contain_text('watch was removed')
-    expect(service.locator('[name=description]')).to_have_value('Unsaved service draft')
-    assert saved_keys(vault) == persisted
-
-    # Exercise explicit recovery from a damaged shared key through each interface.
-    for page, restore_backup, status, success in [
-        (find, import_find, fstatus, 'Collection restored'),
-        (vault, import_vault, vstatus, 'Backup imported'),
-    ]:
+    # Damaged shared key directs the owner to /app/ while import is paused on public pages.
+    for page, status in [(find, fstatus), (vault, vstatus)]:
         page.evaluate('key => localStorage.setItem(key, "{damaged")', KEY)
         page.reload()
         if page == find:
             page.locator('#mine').click()
-        expect(status).to_contain_text('original data is preserved')
-        restore_backup(page, OLD_VAULT, replace=True, confirmed=False)
+        expect(status).to_contain_text('Open the app to recover it.')
         assert saved_keys(page)[0] == '{damaged'
-        restore_backup(page, OLD_VAULT, replace=True)
-        expect(status).to_contain_text(success)
-        recovered = json.loads(saved_keys(page)[0])
-        assert recovered['held'] == [{'key': KEY, 'raw': '{damaged'}]
-        assert [w['id'] for w in recovered['watches']] == ['old-vault']
-        assert saved_keys(page)[1:] == before[1:]
-
-    import_vault(vault, [], replace=True)
-    expect(vstatus).to_contain_text('Backup imported')
-    assert_count(find, vault, 0)
-    assert json.loads(saved_keys(vault)[0])['held']
     assert PRIVATE not in str(site.requests + site.events)
     assert not site.errors, site.errors
     print('PASS quota failures and draft retry, double clicks, stale restore, service target, and damaged and empty replacement', flush=True)
