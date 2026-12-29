@@ -298,10 +298,8 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       let message = 'Your export is ready to download.';
       if (format === 'json' && content.length > LARGE_BACKUP_BYTES) message += ' This backup is large (about ' + megabytes(content.length) + ') because it holds photos. Keep it somewhere with room.';
-      if (format === 'json') {
-        try { snapshot = project(await db.markBackedUp(state.revision)); }
-        catch { message += ' The reminder could not be updated.'; }
-      }
+      // A JSON export here holds records, photos and Wrist Check data, not the whole Vault,
+      // so it never sets the complete backup date shared with the Collector's Vault app.
       status([message, collectionNotice(snapshot)].filter(Boolean).join(' '));
       track('vault_export', {export_format:format});
     } catch (error) { fail(error); }

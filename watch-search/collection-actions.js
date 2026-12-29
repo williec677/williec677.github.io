@@ -22,7 +22,78 @@ export function link(label, href, className) {
   return control;
 }
 
-const store = openCollection();
+const SEALED_KEYS = ['mrtictoctalk:vault-sealed:v1', 'mrtictoctalk:vault-sealed-staging:v1'];
+const PROTECTED_MSG = 'Your Vault is protected. Open the app to add or change watches.';
+const PROTECTED_EXPORT_MSG = 'Your Vault is protected. Open the app to export a backup.';
+export const DAMAGED_MSG = 'Saved collection data could not be read. The original data is preserved. Open the app to recover it.';
+export const isDamaged = msg => typeof msg === 'string' && msg.includes('Restore a valid backup');
+const BUSY_MSG = 'Another tab is finishing a change. Wait a moment and try again.';
+
+export const isSealed = () => {
+  try { return SEALED_KEYS.some(key => localStorage.getItem(key) !== null); }
+  catch { return false; }
+};
+export const showSealed = (el, msg = PROTECTED_MSG) => {
+  el.replaceChildren(msg + ' ', link("Open Collector's Vault", '/app/'));
+};
+export const showProtectedExport = el => showSealed(el, PROTECTED_EXPORT_MSG);
+const protectedError = () => Object.assign(Error(PROTECTED_MSG), { protectedVault: true });
+export const beforeWrite = () => { if (isSealed()) throw protectedError(); };
+
+// The app imports the small helpers in this file, so loading it must not take the lock.
+// Only pages that show collection controls hold it, from holdVaultLock().
+let lockReady = false;
+let lockWait;
+export function holdVaultLock() {
+  if (lockWait) return;
+  if (!globalThis.navigator?.locks?.request) {
+    lockReady = true;
+    lockWait = Promise.resolve(true);
+    return;
+  }
+  let done;
+  lockWait = new Promise(resolve => { done = resolve; });
+  const ready = () => { lockReady = true; done(true); };
+  navigator.locks.request('mrtictoctalk:vault-open', { mode: 'shared' }, () => {
+    ready();
+    return new Promise(() => {});
+  }).catch(() => {
+    // A rejected request never held the lock. Do not treat it as held; the next action asks again.
+    if (!lockReady) { lockWait = undefined; done(false); }
+  });
+}
+export async function waitForVaultLock(timeoutMs = 1500) {
+  holdVaultLock();
+  if (lockReady) return;
+  let timer;
+  const ok = await Promise.race([
+    lockWait,
+    new Promise(resolve => { timer = setTimeout(() => resolve(false), timeoutMs); })
+  ]);
+  clearTimeout(timer);
+  if (!ok && !lockReady) throw Error(BUSY_MSG);
+}
+
+const pageStorage = {
+  get length() { return localStorage.length; },
+  key: index => localStorage.key(index),
+  getItem: key => localStorage.getItem(key),
+  setItem: (key, value) => { beforeWrite(); localStorage.setItem(key, value); },
+  removeItem: key => { beforeWrite(); localStorage.removeItem(key); }
+};
+const rawStore = openCollection(pageStorage);
+export const store = { load: rawStore.load };
+for (const name of ['add', 'update', 'remove', 'clear']) {
+  store[name] = async (...args) => {
+    await waitForVaultLock();
+    beforeWrite();
+    try { return await rawStore[name](...args); }
+    catch (error) {
+      if (error?.message === 'Your change was not saved. Allow site storage or free up browser space, then try again.') beforeWrite();
+      throw error;
+    }
+  };
+}
 
 const counter = () => document.getElementById('mine');
 export function setCount(state) {
@@ -57,6 +128,7 @@ function viewCollection() {
 }
 
 export function collectionActions(host, record, { short = false, onSave } = {}) {
+  holdVaultLock();
   const item = itemOf(record);
   const actions = make('div', undefined, 'watch-add-actions');
   const feedback = make('p', '', 'watch-feedback');
@@ -64,7 +136,10 @@ export function collectionActions(host, record, { short = false, onSave } = {}) 
   const add = button(short ? 'Add' : 'Add to My Collection', async () => {
     add.disabled = true;
     try {
+      await waitForVaultLock();
+      if (isSealed()) { showSealed(feedback); return; }
       const photos = await loadPhotos().catch(() => undefined);
+      if (isSealed()) { showSealed(feedback); return; }
       const snapshot = store.load();
       if (snapshot.error) throw new Error(snapshot.error);
       const state = has(snapshot, item.catalogue_id) ? snapshot : await store.add(itemOf(record, photos), snapshot.revision);
@@ -74,7 +149,8 @@ export function collectionActions(host, record, { short = false, onSave } = {}) 
       view.focus({ preventScroll: true });
     } catch (error) {
       update();
-      feedback.textContent = error.message;
+      if (error?.protectedVault) showSealed(feedback);
+      else feedback.textContent = error.message;
     } finally {
       add.disabled = false;
     }

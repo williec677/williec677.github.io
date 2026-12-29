@@ -1,7 +1,6 @@
 import * as vaultModule from '../assets/js/vault-store.js';
 const Vault = vaultModule.default ?? globalThis.VaultStore;
 
-// My Collection lives only in this browser. Nothing here makes a network request.
 export const KEY = 'mrtictoctalk:collection:v1';
 export const FIND_KEY = 'mrtictoctalk:my-collection';
 export const VAULT_KEY = 'mrtictoctalk:/collector-vault/:v2';
@@ -12,7 +11,6 @@ const UNIFIED_FORMAT = 'mrtictoctalk.collection';
 const VAULT_FORMAT = 'mrtictoctalk.collector-vault';
 export const ERAS = ['modern', 'vintage', 'unknown'];
 export const UNIDENTIFIED = 'Unidentified watch';
-// Text limits match the site's Collector Vault so every Vault record fits.
 const TEXT = { brand: 120, model: 160, reference: 120, condition: 120, box_papers: 120, notes: 5000 };
 const DATES = ['purchase_date', 'last_service', 'next_service'];
 const MONEY = ['purchase', 'estimate'];
@@ -29,7 +27,6 @@ const clean = (value, max, field) => {
   const text = value;
   return text.length > max ? fail('Keep ' + field + ' under ' + max + ' characters.') : text;
 };
-// A date from a date picker is a calendar day, read as year, month and day. It never goes through a time zone.
 const parts = value => /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').map(Number) : null;
 const real = value => { const p = typeof value === 'string' && parts(value); const d = p && new Date(value + 'T00:00:00Z'); return !!d && Number.isFinite(+d) && d.toISOString().startsWith(value + 'T'); };
 const dayNumber = value => Date.parse(value + 'T00:00:00Z') / 864e5;
@@ -52,7 +49,6 @@ export function moneyInput(amount) {
 }
 export const newId = () => globalThis.crypto?.randomUUID?.() ??
   Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
-// Today is the local calendar day, never the UTC day.
 export const today = (now = new Date()) => [now.getFullYear(), now.getMonth() + 1, now.getDate()]
   .map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
 
@@ -87,7 +83,6 @@ export function watch(value) {
 
 export const titleOf = item => [item.brand, item.model, item.reference].filter(Boolean).join(' ') || UNIDENTIFIED;
 
-// A record from the site's Collector Vault keeps every original field under `vault`.
 export function fromVault(record) {
   Vault.record(record, true);
   return watch({
@@ -170,7 +165,6 @@ function readPayload(data, onDamage) {
 const empty = (watches = []) => ({ watches, held: [], conflicts: [], backed_up_on: '' });
 const distinct = values => [...new Map(values.map(value => [encode(stable(value)), value])).values()];
 
-// Ownership IDs identify individual watches across formats.
 function merge(current, incoming) {
   const watches = new Map(current.watches.map(item => [item.id, item]));
   const conflicts = [...current.conflicts, ...incoming.conflicts];
@@ -218,7 +212,7 @@ const stale = 'The collection changed in another tab. Reopen the collection or e
 
 export function parseBackup(raw) {
   if (typeof raw !== 'string' || new Blob([raw]).size > MAX_FILE) fail('Choose a JSON backup of 16 MB or less.');
-  try { return readPayload(JSON.parse(raw)); }
+  try { return { ...readPayload(JSON.parse(raw)), backed_up_on: '' }; }
   catch { fail(NOT_BACKUP); }
 }
 
@@ -342,7 +336,11 @@ export function openCollection(storage) {
     restore(incoming, mode, expected) {
       if (mode === 'replace') return write(expected, current => ({ ...incoming, held: distinct([...current.held, ...incoming.held]) }), true);
       if (mode !== 'merge') fail('Choose whether to merge or replace the collection.');
-      return write(expected, current => merge(current, incoming));
+      return write(expected, current => {
+        const next = merge(current, incoming);
+        const same = ['watches', 'conflicts', 'held'].every(key => JSON.stringify(current[key]) === JSON.stringify(next[key]));
+        return { ...next, backed_up_on: same ? current.backed_up_on : '' };
+      });
     }
   };
 }
@@ -359,8 +357,6 @@ export function vaultEdit(value, original) {
   const previous = toVault(original);
   const changes = Object.fromEntries(Object.entries(value).filter(([field, input]) =>
     field !== 'id' && !equal(input, previous[field])));
-  // An existing Find a Watch record can have an incomplete identity and free-form notes.
-  // Validate the Vault metadata separately from the common fields.
   const validated = Vault.record({
     ...changes, id, legacyName, legacyExpenses,
     estimateDate: value.estimateDate ?? estimateDate, warrantyDate: value.warrantyDate ?? warrantyDate,
@@ -398,7 +394,6 @@ export const has = (state, id) => !!id && state.watches.some(w => w.catalogue_id
 export const needsBackup = (state, now = today()) => state.watches.length > 0 &&
   (!state.backed_up_on || (dayNumber(now) - dayNumber(state.backed_up_on)) > 30);
 
-// Dashboard numbers come only from what the owner typed. Nothing is looked up or guessed.
 export const SOON = 90;
 export function summary(state, now = today()) {
   const total = field => {

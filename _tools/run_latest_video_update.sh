@@ -30,9 +30,10 @@ CI_TIMEOUT="${LATEST_VIDEO_CI_TIMEOUT:-1200}"
 MERGEABLE_TIMEOUT="${LATEST_VIDEO_MERGEABLE_TIMEOUT:-300}"
 
 status() { echo "STATUS: $*"; }
-fail() { status "ERROR $*"; exit 1; }
+REPORTED=0
+fail() { REPORTED=1; status "ERROR $*"; exit 1; }
 refuse() { status "REFUSED $*"; exit 2; }
-trap 'rc=$?; if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then echo "STATUS: ERROR unexpected failure (exit $rc) at line $LINENO"; fi; [ -n "${TMP:-}" ] && rm -rf "$TMP"' EXIT
+trap 'rc=$?; if [ $rc -ne 0 ] && [ $rc -ne 2 ] && [ "$REPORTED" -eq 0 ]; then echo "STATUS: ERROR unexpected failure (exit $rc) (see preceding command output)"; fi; [ -n "${TMP:-}" ] && rm -rf "$TMP"' EXIT
 
 exec 9>"/tmp/latest-video-update.lock"
 flock -n 9 || { status "SKIPPED another update is running"; exit 0; }
@@ -52,15 +53,17 @@ feed_args=()
 # Expected content = what the updater produces on this fresh base checkout.
 python3 _tools/update_latest_video.py "${feed_args[@]}" --expect-output "$TMP/expected.yml" >"$TMP/expect.out" \
   || fail "updater failed on $BASE"
-vid="$(grep -E '^video_id=' "$TMP/expect.out" | tail -n1 | cut -d= -f2 || true)"
+vid="$(sed -n 's/^video_id=//p' "$TMP/expect.out")"
+[[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || fail "could not determine the latest long video"
 out="$(python3 _tools/update_latest_video.py "${feed_args[@]}")" || fail "updater failed"
 printf '%s\n' "$out"
-if ! grep -qx 'changed=true' <<<"$out"; then
-  status "NO_CHANGE latest long video is current${vid:+ ($vid)}"
+[ "$(sed -n 's/^video_id=//p' <<<"$out")" = "$vid" ] || fail "updater did not confirm expected video $vid"
+if grep -qx 'changed=false' <<<"$out"; then
+  cmp -s "$DATA" "$TMP/expected.yml" || fail "current data differs from expected content"
+  status "NO_CHANGE latest long video is current ($vid)"
   exit 0
 fi
-vid="$(grep -E '^video_id=' <<<"$out" | tail -n1 | cut -d= -f2)"
-[[ "$vid" =~ ^[A-Za-z0-9_-]{11}$ ]] || fail "bad video id '$vid'"
+grep -qx 'changed=true' <<<"$out" || fail "missing updater change status"
 cmp -s "$DATA" "$TMP/expected.yml" || fail "updater output differs from expected content"
 git checkout -q -- "$DATA"   # keep the tree clean; the expected content is kept in $TMP/expected.yml
 [ -z "$(git status --porcelain)" ] || fail "unexpected local changes"
