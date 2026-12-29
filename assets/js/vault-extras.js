@@ -142,8 +142,23 @@ const eyeIcon = () => {
   return svg;
 };
 
-export function vaultExtras({ status }) {
-  const store = openExtras();
+export function vaultExtras({ status, beforeWrite, showRefusal }) {
+  const storage = beforeWrite ? {
+    getItem: key => localStorage.getItem(key),
+    setItem: (key, value) => { beforeWrite(); localStorage.setItem(key, value); },
+    removeItem: key => { beforeWrite(); localStorage.removeItem(key); }
+  } : undefined;
+  const store = openExtras(storage);
+  const refusal = () => { try { beforeWrite?.(); return null; } catch (error) { return error; } };
+  const guarded = (name, ...args) => {
+    beforeWrite?.();
+    try { return store[name](...args); }
+    catch (error) { throw refusal() ?? error; }
+  };
+  const report = error => {
+    if (error?.protectedVault && showRefusal) showRefusal();
+    else status(error.message);
+  };
   const section = byId('wrist-check');
   const track = name => { try { window.collectorEvent?.(name, {}); } catch { /* Counting never blocks the Vault. */ } };
   const revealed = new Set();
@@ -247,12 +262,12 @@ export function vaultExtras({ status }) {
     if (!button) return;
     const id = button.dataset.wear;
     try {
-      const on = store.toggle(localDay(), id);
+      const on = guarded('toggle', localDay(), id);
       renderWear();
       const watch = watches.find(item => item.id === id);
       status(on ? 'Wrist Check saved: ' + nameOf(watch) + '.' : 'Removed ' + nameOf(watch) + ' from today.');
       if (on) track('wrist_check_logged');
-    } catch (error) { status(error.message); }
+    } catch (error) { report(error); }
   });
 
   const serials = byId('insurance-serials');
@@ -261,11 +276,14 @@ export function vaultExtras({ status }) {
     const row = input?.closest('.serial-row');
     if (!row || input.readOnly) return;
     try {
-      const saved = store.serial(row.dataset.id, input.value);
+      const saved = guarded('serial', row.dataset.id, input.value);
       revealed.delete(row.dataset.id);
       paintSerial(row, saved.serials[row.dataset.id] || '');
       status('Serial number saved on this device.');
-    } catch (error) { status(error.message); }
+    } catch (error) {
+      if (error?.protectedVault) paintSerial(row, store.load().serials[row.dataset.id] || '');
+      report(error);
+    }
   });
   serials.addEventListener('click', event => {
     const eye = event.target.closest('.serial-eye');
@@ -385,7 +403,10 @@ export function vaultExtras({ status }) {
       for (const id of ['share-section', 'insurance-section']) byId(id).hidden = !watches.length;
     },
     clear() {
-      try { store.clear(); } catch (error) { status(error.message); }
+      try { guarded('clear'); } catch (error) {
+        report(error);
+        if (error?.protectedVault) return;
+      }
       revealed.clear();
       if (watches.length) { renderWear(); renderInsurance(); }
     },
@@ -393,7 +414,7 @@ export function vaultExtras({ status }) {
     backupText: text => withExtras(text, store.load()),
     importExtras(incoming, mode) {
       if (!incoming) return;
-      store.save(mode === 'replace' ? incoming : mergeExtras(store.load(), incoming));
+      guarded('save', mode === 'replace' ? incoming : mergeExtras(store.load(), incoming));
       revealed.clear();
       renderWear();
       renderInsurance();

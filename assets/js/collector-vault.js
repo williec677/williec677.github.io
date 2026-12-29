@@ -13,12 +13,53 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
   const form = byId('watch-entry');
   const service = byId('service-entry');
   const catalog = JSON.parse(byId('vault-catalog').textContent);
-  const db = openCollection();
+  const protectedError = () => Object.assign(Error('Your Vault is protected. Open the app to add or change watches.'), { protectedVault: true });
+  const beforeWrite = () => {
+    let sealed = false;
+    try { sealed = localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null; } catch { sealed = false; }
+    if (sealed) throw protectedError();
+  };
+  // The shared collection store writes only after acquiring its lock. Check protection at that final write.
+  const pageStorage = {
+    get length() { return localStorage.length; },
+    key: index => localStorage.key(index),
+    getItem: key => localStorage.getItem(key),
+    setItem: (key, value) => { beforeWrite(); localStorage.setItem(key, value); },
+    removeItem: key => { beforeWrite(); localStorage.removeItem(key); }
+  };
+  const rawDb = openCollection(pageStorage);
+  const db = { ...rawDb };
+  for (const name of ['add', 'update', 'remove', 'clear', 'restore']) {
+    db[name] = async (...args) => {
+      beforeWrite();
+      try { return await rawDb[name](...args); }
+      catch (error) {
+        if (error?.message === 'Your change was not saved. Allow site storage or free up browser space, then try again.' ||
+            error?.message === 'The backup reminder could not be updated in browser storage.') beforeWrite();
+        throw error;
+      }
+    };
+  }
+  navigator.locks?.request?.('mrtictoctalk:vault-open', { mode: 'shared' }, () => new Promise(() => {})).catch(() => {});
   const track = (name, values) => window.collectorEvent?.(name, values);
+  const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
+  const PROTECTED_MSG = 'Your Vault is protected. Open the app to add or change watches.';
+  const FILLED_IMPORT_MSG = 'This page can import only into an empty Vault. Nothing was changed. Keep your backup file.';
+  const isProtected = () => {
+    try { return localStorage.getItem(SEALED_KEY) !== null; } catch { return false; }
+  };
   const status = message => {
     const notice = byId('vault-status');
     notice.classList.remove('vault-toast');
     notice.textContent = message;
+  };
+  const showProtected = () => {
+    const notice = byId('vault-status');
+    notice.classList.remove('vault-toast');
+    const a = document.createElement('a');
+    a.href = '/app/';
+    a.textContent = "Open Collector's Vault";
+    notice.replaceChildren(PROTECTED_MSG + ' ', a);
   };
   const textFields = ['brand','model','reference','purchaseDate','estimateDate','condition','boxPapers','warrantyDate','lastService','nextService','notes'];
   const moneyFields = ['purchase','valuation'];
@@ -52,9 +93,11 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
     brandField.focus();
   }
   async function saveEasy(item, title) {
+    if (isProtected()) { showProtected(); throw protectedError(); }
     if (busy || !snapshot || snapshot.error) throw Error('The collection is unavailable. Try again.');
     busy = true;
     try {
+      beforeWrite();
       snapshot = project(await db.add(item, snapshot.revision));
       render();
       status('Added: ' + title);
@@ -65,6 +108,7 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
       search.input.focus({ preventScroll: true });
     } catch (error) {
       reload();
+      if (error?.protectedVault) showProtected();
       throw error;
     } finally { busy = false; }
   }
@@ -75,9 +119,9 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
     search.input.focus({ preventScroll: true });
   });
   const label = watch => [watch.brand, watch.model].filter(Boolean).join(' ');
-  const extras = vaultExtras({ status });
+  const extras = vaultExtras({ status, beforeWrite, showRefusal: showProtected });
   // Owner photos live in IndexedDB on this device. The register, Wrist Check, cards and PDF read them through this object.
-  const photos = openPhotoStore();
+  const photos = openPhotoStore(beforeWrite);
   window.VaultOwnerPhotos = photos;
   const photoInput = byId('owner-photo-input');
   let photoTarget = null;
@@ -97,9 +141,12 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
     const target = photoTarget;
     photoInput.value = '';
     if (!file || !target) return;
+    if (isProtected()) { showProtected(); return; }
     status('Saving your photo.');
     try {
-      await photos.set(target, await preparePhoto(file));
+      const prepared = await preparePhoto(file);
+      beforeWrite();
+      await photos.set(target, prepared);
       navigator.storage?.persist?.().catch(() => {});
       status('Photo saved on this device. It is never uploaded.');
     } catch (error) { fail(error); }
@@ -130,7 +177,7 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
     try {
       snapshot = project(db.load());
       render();
-      status(collectionNotice(snapshot));
+      if (isProtected()) showProtected(); else status(collectionNotice(snapshot));
     } catch (error) {
       status(error.message);
       if (!snapshot) form.hidden = service.hidden = byId('backup-controls').hidden = true;
@@ -147,15 +194,19 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
     byId('entry-title').textContent = 'Add a watch';
   }
   function fail(error) {
-    status(error.message || 'This action could not be completed.');
+    if (error?.protectedVault) showProtected();
+    else status(error.message || 'This action could not be completed.');
     byId('vault-status').focus();
   }
   // Preserve form edits and the revision at which an edit started until the write succeeds.
   async function commit(change, message, event, params, complete) {
+    if (isProtected()) { showProtected(); return false; }
     if (busy) return;
     busy = true;
     try {
+      beforeWrite();
       snapshot = project(await change());
+      beforeWrite();
       complete?.();
       render();
       status([message, collectionNotice(snapshot)].filter(Boolean).join(' '));
@@ -175,6 +226,7 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (isProtected()) { showProtected(); return; }
     const brand = brandField.value;
     const originalEdit = editing;
     await loadBrands();
@@ -229,11 +281,14 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
         form.elements.brand.focus();
         break;
       case 'photo-add':
+        if (isProtected()) { showProtected(); break; }
         photoTarget = watch.id;
         photoInput.click();
         break;
       case 'photo-delete':
+        if (isProtected()) { showProtected(); break; }
         if (confirm('Delete your photo of this watch from this device?')) {
+          if (isProtected()) { showProtected(); break; }
           photos.remove(watch.id).then(() => status('Photo deleted.')).catch(fail);
         }
         break;
@@ -306,22 +361,52 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
   }
   byId('export-json').addEventListener('click', () => download('json'));
   byId('export-csv').addEventListener('click', () => download('csv'));
+  const hasStoredRecords = key => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (Array.isArray(data)) return data.length > 0;
+      if (data && typeof data === 'object') {
+        if (Array.isArray(data.watches) && data.watches.length > 0) return true;
+        if (Array.isArray(data.items) && data.items.length > 0) return true;
+        if (data.wear && typeof data.wear === 'object' && Object.keys(data.wear).length > 0) return true;
+        if (data.serials && typeof data.serials === 'object' && Object.keys(data.serials).length > 0) return true;
+      }
+    } catch { return true; }
+    return false;
+  };
+  const isFilledVault = async () => {
+    const current = db.load();
+    if (current.error || current.watches.length > 0) return true;
+    if (hasStoredRecords('mrtictoctalk:app-wishlist:v1') || hasStoredRecords('mrtictoctalk:vault-extras:v1')) return true;
+    try {
+      const saved = await photos.exportAll();
+      if (saved && Object.keys(saved).length > 0) return true;
+    } catch { return true; }
+    return false;
+  };
   importButton.addEventListener('click', async () => {
     if (busy || importing) return;
+    if (isProtected()) { showProtected(); return; }
+    if (await isFilledVault()) { status(FILLED_IMPORT_MSG); return; }
     const file = importFile.files[0];
     if (!file) { status('Choose a JSON backup first.'); return; }
     const revision = snapshot.revision;
-    const mode = byId('import-mode').value;
+    const mode = 'replace';
     importing = importButton.disabled = true;
     try {
       if (file.size > 96 * 1024 * 1024) throw Error('Choose a JSON backup of 96 MB or less.');
       const apart = splitPhotos(await file.text().catch(() => ''));
       const { main, extras: backupExtras } = splitBackup(apart.rest);
       const records = parseBackup(main);
-      if (mode === 'replace' && !confirm('Replace all watches in this browser with this backup?')) return;
-      const done = await commit(() => db.restore(records, mode, revision), 'Backup imported.', 'vault_import', {import_status:mode},
-        () => { reset(); importFile.value = ''; extras.importExtras(backupExtras, mode); });
+      const filled = await isFilledVault();
+      if (isProtected()) { showProtected(); return; }
+      if (filled) { status(FILLED_IMPORT_MSG); return; }
+      const done = await commit(() => { beforeWrite(); return db.restore(records, mode, revision); }, 'Backup imported.', 'vault_import', {import_status:mode},
+        () => { beforeWrite(); reset(); importFile.value = ''; extras.importExtras(backupExtras, mode); });
       if (done && apart.photos) {
+        beforeWrite();
         const result = await photos.importAll(apart.photos, mode, new Set(snapshot.watches.map(w => w.id)), thumbFromBlob);
         status('Backup imported. ' + result.added + (result.added === 1 ? ' photo' : ' photos') + ' restored.' + (result.skipped ? ' ' + result.skipped + ' skipped.' : ''));
       }
@@ -332,8 +417,9 @@ import { backupText, collectionNotice, dollarsToCents, moneyInput, openCollectio
     }
   });
   byId('clear-vault').addEventListener('click', () => {
+    if (isProtected()) { showProtected(); return; }
     if (confirm('Clear all watches and service records from this browser? Export a JSON backup first to keep a copy.')) {
-      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, () => { reset(); extras.clear(); photos.clear().catch(() => {}); });
+      commit(() => db.clear(snapshot.revision), 'Vault cleared.', null, null, () => { reset(); beforeWrite(); extras.clear(); photos.clear().catch(fail); });
     }
   });
   window.addEventListener('storage', event => {
