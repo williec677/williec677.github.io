@@ -205,7 +205,7 @@ for (const kind of ['bundle','encrypted']) {
     c.mutate = () => mutate(name.startsWith('18') ? other : c);
     assert.equal(await c.run(kind), changed);
     assert.equal(c.files.length, 1);
-    assert.equal(c.reads, kind === 'encrypted' ? 3 : 2);
+    assert.equal(c.reads, kind === 'encrypted' ? 5 : 3);
     due(c);
     if (name === '07 archive' || name === '06 edit') {
       const raw = await c.files[0].text();
@@ -484,4 +484,323 @@ test('failed receipt rollback keeps the reminder visible after retries', async t
   assert.equal(await c.run('bundle'), changed);
   assert.equal(restore.mock.callCount(), 3);
   assert.equal(reminder.hidden, false);
+});
+
+// Another tab tries to unlock. Delay only the completion of that decrypt
+// so the first tab's Turn Off request queues, then use Lock Vault.
+test('Split review a queued Turn Off must not empty the Vault when locked', async t => {
+  const c = await fixture(t);
+  const {a,b} = await encryptedTabs(t,c);
+  const watches = c.db.load().watches;
+  await b.lock();
+  const started = Promise.withResolvers(), release = Promise.withResolvers();
+  const decrypt = crypto.subtle.decrypt.bind(crypto.subtle);
+  const slow = t.mock.method(crypto.subtle,'decrypt', async (...args)=>{
+    slow.mock.restore();
+    started.resolve();
+    await release.promise;
+    return decrypt(...args);
+  });
+  const sibling = assert.rejects(b.unlock('mistyped passphrase'), /passphrase/i);
+  await started.promise;
+  let done = false;
+  const disabling = a.disableEncryption(PASS).catch(()=>{ /* Cancellation is safe. */ }).finally(()=>{ done = true; });
+  const limit = Date.now() + 10_000;
+  try {
+    while (!done && !(await navigator.locks.query()).pending.some(lock=>lock.name===a.SEALED_KEY)) {
+      assert.ok(Date.now() < limit, 'Timed out waiting for Turn Off to queue');
+      await require('node:timers/promises').setTimeout(2);
+    }
+    if (!done) await a.lock();
+  } finally { release.resolve(); }
+  await Promise.all([sibling,disabling]);
+  a._debug.reset(c.storage);
+  a.install(c.storage);
+  if (a.status().locked) await a.unlock(PASS);
+  assert.deepEqual(c.db.load().watches,watches);
+});
+
+function useAsyncLockCallbacks(t) {
+  // Return a rejected promise for a stale revision even on Node versions
+  // where a synchronously throwing lock callback can strand the next request.
+  const request = navigator.locks.request.bind(navigator.locks);
+  t.mock.method(navigator.locks, 'request', (name, work) => request(name, async lock => work(lock)));
+}
+
+test('Split review a date reset that loses three revision races must preserve the other tab’s watch', async t => {
+  const c = await fixture(t);
+  await c.db.markBackedUp(c.db.load().revision);
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches.push({...c.watch, id:'imported', model:'Import'});
+  const other = c.shared.openCollection(c.storage);
+  useAsyncLockCallbacks(t);
+  const restore = c.db.restore;
+  let saved, edits = 0;
+  c.db.restore = async (data,mode,expected) => {
+    if (mode === 'merge') {
+      const result = await restore(data,mode,expected);
+      const state = await other.add({...item,model:'Other tab'},other.load().revision);
+      saved = state.watches.at(-1);
+      return result;
+    }
+    if (saved && edits < 3) {
+      await other.update({...saved, notes:'Sibling edit ' + ++edits},other.load().revision);
+    }
+    return restore(data,mode,expected);
+  };
+  globalThis.window = {confirm:()=>true};
+  c.get('restore-mode').value = 'merge';
+  c.get('backup-file').files = [new Blob([JSON.stringify(source)])];
+  try {
+    await c.get('backup-import').submitHandler({preventDefault(){}});
+    const limit = Date.now() + 10_000;
+    while (c.get('backup-feedback').textContent === 'Working on your backup…') {
+      assert.ok(Date.now() < limit, 'Timed out waiting for import');
+      await require('node:timers/promises').setTimeout(1);
+    }
+  } finally { delete globalThis.window; }
+  assert.ok(saved,c.get('backup-feedback').textContent);
+  assert.ok(other.load().watches.some(row => row.id === saved.id),c.get('backup-feedback').textContent);
+});
+
+for (const kind of ['bundle','encrypted']) for (const mode of ['replace','merge']) {
+  test('Split review '+kind+' does not restore a date invalidated by a concurrent records '+mode,async t=>{
+    const c = await fixture(t);
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate()-1);
+    await c.db.restore({...c.db.load(),backed_up_on:c.shared.today(yesterday)},'replace',c.db.load().revision);
+    const source = (await c.backup.buildBundle(c)).collection;
+    source.watches.push({...c.watch,id:'other',model:'Other'});
+    c.elements.splice(c.elements.indexOf(c.get('bundle-tools')));
+    let imported;
+    const latestPhotos = async ()=>({
+      exportAll: async ()=>{
+        if (!imported && c.db.load().backed_up_on===c.shared.today()) {
+          await importRecords(c,source,mode);
+          imported = c.db.load();
+        }
+        return {};
+      }
+    });
+    c.backup.setupBundleTools({...c,latestPhotos});
+    assert.equal(await c.run(kind),changed);
+    assert.equal(imported.watches.length,2);
+    assert.equal(imported.backed_up_on,'');
+    assert.deepEqual(c.db.load().watches,imported.watches);
+    due(c);
+  });
+}
+
+for (const kind of ['bundle','encrypted']) {
+  test('Split review '+kind+' photo replacement during the final read must invalidate the receipt',async t=>{
+    const c = await fixture(t);
+    const {createPhotoStore,jpegFromDataUrl} = await load('assets/js/vault-photos.js');
+    const records = new Map();
+    const adapter = {
+      getAll: async ()=>[...records.values()],
+      put: async row=>records.set(row.id,row)
+    };
+    const sibling = createPhotoStore(adapter);
+    const save = data=>{
+      const full = jpegFromDataUrl(data);
+      return sibling.set(c.id,{full,thumb:full,width:1,height:1});
+    };
+    const first = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==';
+    const later = first.replace('AD8AVN//2Q==','AD8ASt//2Q==');
+    await save(first);
+    // Configure the same export buttons with a new photo cache on each call,
+    // just like latestPhotos() in app.js. Ignore the thumbnail object URLs.
+    c.files.length = 0;
+    t.mock.method(URL,'createObjectURL',blob=>{
+      if (blob.type==='application/json') c.files.push(blob);
+      return 'blob:test';
+    });
+    c.elements.splice(c.elements.indexOf(c.get('bundle-tools')));
+    let replaced = false;
+    const latestPhotos = async ()=>{
+      const reader = createPhotoStore(adapter);
+      await reader.init();
+      return reader;
+    };
+    c.backup.setupBundleTools({...c,latestPhotos});
+    const read = Blob.prototype.arrayBuffer;
+    t.mock.method(Blob.prototype,'arrayBuffer',async function(){
+      const bytes = await read.call(this);
+      if (!replaced && this.type==='image/jpeg' && c.db.load().backed_up_on) {
+        replaced = true;
+        await save(later);
+      }
+      return bytes;
+    });
+    const answer = await c.run(kind);
+    assert.ok(replaced);
+    assert.deepEqual(await (await latestPhotos()).exportAll(),{[c.id]:later});
+    const raw = await c.files[0].text();
+    const bundle = JSON.parse(kind==='encrypted' ? await (await load('app/crypto.mjs')).decryptBackup(raw,PASS) : raw);
+    assert.equal(bundle.collection.vault_photos.photos[c.id],first);
+    assert.deepEqual([answer,c.db.load().backed_up_on],[changed,'']);
+  });
+}
+
+test('Split review A a failed undo must leave a durable reminder after reopening', async t => {
+  const c = await fixture(t);
+  const mark = c.db.markBackedUp;
+  useAsyncLockCallbacks(t);
+  const other = c.shared.openCollection(c.storage);
+  const restore = c.db.restore;
+  let edits = 0;
+  c.db.restore = async (...args) => {
+    if (edits < 3) await other.update({...c.watch, notes:'Other tab ' + ++edits},other.load().revision);
+    return restore(...args);
+  };
+  c.db.markBackedUp = async revision => {
+    await mark(revision);
+    setArchive(c, {[c.id]:sold});
+  };
+  assert.equal(await c.run('bundle'), changed);
+  assert.equal(edits, 3);
+  const reopened = c.shared.openCollection(c.storage).load();
+  assert.deepEqual([reopened.backed_up_on,c.shared.needsBackup(reopened)],['',true]);
+});
+
+test('Split review B a receipt that lands before rejection must not hide a Wishlist change', async t => {
+  const c = await fixture(t);
+  const mark = c.db.markBackedUp;
+  c.db.markBackedUp = async revision => {
+    await mark(revision);
+    c.storage.setItem(WISH, JSON.stringify([wanted]));
+    throw Error('Receipt acknowledgement failed');
+  };
+  assert.equal(await c.run('bundle'), changed);
+  const reopened = c.shared.openCollection(c.storage).load();
+  assert.deepEqual([reopened.backed_up_on,c.shared.needsBackup(reopened)],['',true]);
+});
+
+test('Gap C supporting data only imports flag a new complete backup without changing records', async t => {
+  const c = await fixture(t);
+  await c.db.markBackedUp(c.db.load().revision);
+  assert.equal(c.backup.backupNeeded(), false);
+
+  // Wishlist only import changes supporting data while leaving watches and backed_up_on intact.
+  globalThis.window = { confirm: () => true };
+  const { wishlistBackup } = await load('app/wishlist.mjs');
+  c.get('backup-file').files = [new Blob([wishlistBackup([wanted])])];
+  try {
+    await c.get('backup-import').submitHandler({ preventDefault() {} });
+  } finally { delete globalThis.window; }
+  assert.match(c.get('backup-feedback').textContent, /Wishlist imported/);
+  assert.equal(c.db.load().backed_up_on, c.shared.today());
+  assert.equal(c.backup.backupNeeded(), true);
+  const stored = JSON.parse(c.storage.getItem(STATUS));
+  assert.deepEqual(Object.keys(stored), ['backup_needed']);
+  assert.equal(stored.backup_needed, true);
+
+  // Partial exports must not clear the flag.
+  await c.run('json');
+  await c.run('csv');
+  await c.run('wishlist');
+  assert.equal(c.backup.backupNeeded(), true);
+
+  // A bundle import that changes only supporting data (value history) also sets the flag.
+  const bundle = await c.backup.buildBundle(c);
+  assert.equal(await c.run('bundle'), 'Backup generated: your unencrypted Full Vault bundle is ready to download. Keep it private.');
+  assert.equal(c.backup.backupNeeded(), false);
+  bundle.collection.value_history = [{ date: '2026-12-01', total_cents: 10000, count: 1 }];
+  await c.backup.importBundle(bundle, { db: c.db, latestPhotos: c.latestPhotos, reloadWishlist() {} });
+  assert.equal(c.db.load().backed_up_on, c.shared.today());
+  assert.equal(c.backup.backupNeeded(), true);
+
+  // A records JSON import that changes only supporting data (value history) also sets the flag.
+  assert.equal(await c.run('bundle'), 'Backup generated: your unencrypted Full Vault bundle is ready to download. Keep it private.');
+  assert.equal(c.backup.backupNeeded(), false);
+  const recordsOnly = { ...(await c.backup.buildBundle(c)).collection, value_history: [{ date: '2026-12-02', total_cents: 12000, count: 1 }] };
+  await importRecords(c, recordsOnly, 'merge');
+  assert.equal(c.db.load().backed_up_on, c.shared.today());
+  assert.equal(c.backup.backupNeeded(), true);
+});
+
+test('failed import date reset keeps imported and sibling watches and persists reminder across reload', async t => {
+  const c = await fixture(t);
+  await c.db.markBackedUp(c.db.load().revision);
+  const source = (await c.backup.buildBundle(c)).collection;
+  source.watches.push({ ...c.watch, id: 'imported-reload', model: 'Imported' });
+  const other = c.shared.openCollection(c.storage);
+  const restore = c.db.restore;
+  let saved;
+  c.db.restore = async (data, mode, expected) => {
+    if (mode === 'merge') {
+      const result = await restore(data, mode, expected);
+      const state = await other.add({ ...item, model: 'Sibling watch' }, other.load().revision);
+      saved = state.watches.at(-1);
+      return result;
+    }
+    throw Error('Storage busy');
+  };
+  await importRecords(c, source, 'merge');
+  const reopened = c.shared.openCollection(c.storage).load();
+  assert.ok(reopened.watches.some(row => row.id === 'imported-reload'));
+  assert.ok(reopened.watches.some(row => row.id === saved.id));
+  assert.equal(reopened.backed_up_on, c.shared.today());
+  assert.equal(c.backup.backupNeeded(), true);
+  // app/app.js reminder honours backup_needed even when backed_up_on is today.
+  assert.match(read('app/app.js'), /EXPORT_STATUS = 'mrtictoctalk:app-export-status:v1'/);
+  assert.match(read('app/app.js'), /readLocal\(EXPORT_STATUS, \{\}\)\?\.backup_needed === true/);
+});
+
+test('verified Full Vault and encrypted backups clear backup_needed, while changed backups keep it', async t => {
+  const c = await fixture(t);
+  const reminder = Object.assign(document.createElement('p'), { id: 'backup-reminder', hidden: true });
+  const mark = c.db.markBackedUp;
+  c.db.markBackedUp = async revision => {
+    await mark(revision);
+    setArchive(c, { [c.id]: sold });
+  };
+  const restore = t.mock.method(c.db, 'restore', async () => { throw Error('Storage busy'); });
+  assert.equal(await c.run('bundle'), changed);
+  assert.equal(restore.mock.callCount(), 3);
+  assert.equal(reminder.hidden, false);
+  assert.equal(c.backup.backupNeeded(), true);
+
+  // Restore real methods. A changed export must not clear backup_needed.
+  restore.mock.restore();
+  c.db.markBackedUp = mark;
+  c.reads = 0;
+  c.mutate = () => c.storage.setItem(WISH, JSON.stringify([wanted]));
+  assert.equal(await c.run('bundle'), changed);
+  assert.equal(c.backup.backupNeeded(), true);
+
+  // A verified unencrypted Full Vault backup clears backup_needed.
+  c.mutate = null;
+  assert.equal(await c.run('bundle'), 'Backup generated: your unencrypted Full Vault bundle is ready to download. Keep it private.');
+  assert.equal(c.backup.backupNeeded(), false);
+
+  // Set it again and verify an encrypted Full Vault backup clears it too.
+  c.storage.setItem(STATUS, JSON.stringify({ backup_needed: true }));
+  assert.equal(c.backup.backupNeeded(), true);
+  assert.equal(await c.run('encrypted'), 'Backup generated: your encrypted Full Vault backup is ready. It cannot be opened without the passphrase, and a lost passphrase cannot be recovered.');
+  assert.equal(c.backup.backupNeeded(), false);
+});
+
+test('Erase All clears backup_needed and unavailable status storage never loses data', async t => {
+  const c = await fixture(t);
+  await c.db.markBackedUp(c.db.load().revision);
+  c.storage.setItem(STATUS, JSON.stringify({ json: c.shared.today(), backup_needed: true }));
+  assert.equal(c.backup.backupNeeded(), true);
+  const { permanentlyEraseAllData } = await load('app/erase.js');
+  await permanentlyEraseAllData({ localStorage: c.storage });
+  assert.equal(c.storage.getItem(STATUS), null);
+  assert.equal(c.backup.backupNeeded(), false);
+
+  // If EXPORT_STATUS writes fail, a Wishlist import still succeeds and preserves data.
+  const c2 = await fixture(t);
+  await c2.db.markBackedUp(c2.db.load().revision);
+  c2.storage.failOn = key => key === STATUS;
+  globalThis.window = { confirm: () => true };
+  const { wishlistBackup } = await load('app/wishlist.mjs');
+  c2.get('backup-file').files = [new Blob([wishlistBackup([wanted])])];
+  try {
+    await c2.get('backup-import').submitHandler({ preventDefault() {} });
+  } finally { delete globalThis.window; }
+  assert.match(c2.get('backup-feedback').textContent, /Wishlist imported/);
+  assert.equal(JSON.parse(c2.storage.getItem(WISH)).length, 1);
 });

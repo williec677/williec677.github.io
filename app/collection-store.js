@@ -793,6 +793,12 @@ export async function disableEncryption(passphrase) {
 async function disableUnderLock() {
   requireCurrentEnvelope();
   await finishPendingRotation();
+  // Lock Vault, including auto lock, can run while this request waits for the lock.
+  // Locking clears the in memory records, so turning protection off now would save an empty
+  // Vault over the stored copy. Stop before anything is written and keep protection on.
+  if (mode !== 'unlocked' || !activeKey) {
+    throw Error('Passphrase protection is still on because the Vault was locked before it could be turned off. Unlock the Vault and try again.');
+  }
   const entries = [...memory.entries()];
   const photos = [...photoMemory.values()];
   for (const [key, value] of entries) raw.set(key, value);

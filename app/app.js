@@ -8,6 +8,7 @@ import {
 const BINDERS = 'mrtictoctalk:app-binders:v1';
 const HISTORY = 'mrtictoctalk:app-value-history:v1';
 const PREFS = 'mrtictoctalk:app-prefs:v1';
+const EXPORT_STATUS = 'mrtictoctalk:app-export-status:v1';
 function readLocal(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -1135,7 +1136,7 @@ function render() {
   refreshInsights();
   if (view && !photoBusy) renderView();
   if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
-  byId('backup-reminder').hidden = !(needsBackup && needsBackup(state));
+  byId('backup-reminder').hidden = !((needsBackup && needsBackup(state)) || (state.watches.length > 0 && readLocal(EXPORT_STATUS, {})?.backup_needed === true));
   refreshBackupControls();
 }
 
