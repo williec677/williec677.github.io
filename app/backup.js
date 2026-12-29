@@ -981,14 +981,9 @@ async function runImport(latestPhotos, work, verify) {
   if (verificationFailed(check)) {
     await fail('The imported records did not match the backup.', check);
   }
-  const mutated = readJournal()?.entries?.length !== 0;
-  try { await clearJournal(); }
-  catch (error) {
-    // Nothing to undo for an empty operation. Never retry a failed
-    // retirement by running rollback against an already verified copy.
-    if (!mutated) throw error;
-    await fail(error.message);
-  }
+  // Verification committed the import. A retirement error must leave the
+  // recovery copies available and must never start a second rollback.
+  await clearJournal();
   return { result, check, rolledBack: false };
 }
 
