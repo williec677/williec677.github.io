@@ -119,6 +119,8 @@ async function hasOlderAppTab(timeoutMs = 800) {
       hasActiveSw = Boolean(reg?.active);
     } catch { /* Ignore. */ }
   }
+  // This page runs v55, so count it even when its own v55 tab lock request was rejected.
+  if (!v55TabHeld) { v55Count += 1; openCount += sharedHeld ? 0 : 1; }
   if (hasActiveSw) {
     const windows = await otherWindows(timeoutMs);
     if (!windows.ok) return true;
