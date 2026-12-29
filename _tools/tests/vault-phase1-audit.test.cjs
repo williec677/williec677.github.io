@@ -242,7 +242,8 @@ test('an import that fails part way restores every original record and photo ass
     await target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos});
     throw Error('simulated storage failure');
   }), /original records and photos were restored unchanged/);
-  for (const [key, value] of beforeStorage) assert.equal(target.storage.getItem(key), value, key);
+  for (const [key, value] of beforeStorage) if (key !== target.backup.CHANGE_SEQ_KEY) assert.equal(target.storage.getItem(key), value, key);
+  assert.equal(typeof target.storage.getItem(target.backup.CHANGE_SEQ_KEY), "string");
   assert.deepEqual(target.photos.out, beforePhotos);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(target.db.load().watches.length, 1);
@@ -250,21 +251,28 @@ test('an import that fails part way restores every original record and photo ass
 
 test('an import interrupted by browser closure is rolled back the next time the app opens', async () => {
   const {bundle} = await sourceBundle();
+  // Empty-Vault import interrupted mid-way rolls back to empty.
+  const emptyTarget = await fixture();
+  const emptySnap = await emptyTarget.backup.captureVaultSnapshot(emptyTarget.latestPhotos);
+  emptySnap.incomingWatchIds = bundle.collection.watches.map(w => w.id);
+  emptyTarget.storage.setItem(emptyTarget.backup.IMPORT_JOURNAL_KEY, JSON.stringify(emptySnap));
+  await emptyTarget.backup.importBundle(bundle, {db: emptyTarget.db, latestPhotos: emptyTarget.latestPhotos});
+  assert.equal(emptyTarget.db.load().watches.length, 2);
+  assert.equal(await emptyTarget.backup.recoverInterruptedImport(emptyTarget.latestPhotos), true);
+  assert.equal(emptyTarget.db.load().watches.length, 0);
+  assert.equal(await emptyTarget.backup.recoverInterruptedImport(emptyTarget.latestPhotos), false);
+
+  // Old journal from an earlier version never overwrites a collection that gained newer watches.
   const target = await fixture(async ctx => {
     const id = await addWatch(ctx, {brand: 'Seiko', model: '5 Sports', reference: 'SRPD'});
     ctx.photos.out[id] = 'my-photo';
   });
-  const beforeStorage = new Map(target.storage.m);
-  const beforePhotos = {...target.photos.out};
-  // Simulate a crash: snapshot journal written, import partly applied, then the page disappears before cleanup.
   const snapshot = await target.backup.captureVaultSnapshot(target.latestPhotos);
   target.storage.setItem(target.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos});
-  assert.notEqual(target.db.load().watches.length, 1);
-  assert.equal(await target.backup.recoverInterruptedImport(target.latestPhotos), true);
-  for (const [key, value] of beforeStorage) assert.equal(target.storage.getItem(key), value, key);
-  assert.deepEqual(target.photos.out, beforePhotos);
+  await addWatch(target, {brand: 'Omega', model: 'TabBSaved', reference: '310'});
   assert.equal(await target.backup.recoverInterruptedImport(target.latestPhotos), false);
+  assert.equal(target.db.load().watches.length, 2);
+  assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.match(read('app/app.js'), /recoverInterruptedImportIfNeeded\(\)/);
   assert.match(read('app/collection-store.js'), /'mrtictoctalk:app-import-journal:v1'/);
 });
@@ -337,7 +345,7 @@ test('inline CSS and boot JS stay byte identical and CSP hashes match, SW is v46
   assert.ok(csp.includes("'sha256-" + hash(boot) + "'"));
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.doesNotMatch(csp, /unsafe-inline/);
-  assert.equal(hash(boot), 'aYQAnIyQU1m7ODzzMXQ7P0oFUFSqiDYcVPQnIWaVsmk=');
+  assert.equal(hash(boot), 'donQYOFGjM28G42qYWIaV7xG1r0kI5FKSDzi9FvImJs=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
   assert.match(read('app/sw.js'), /const VERSION = 53;/);
 });
@@ -428,7 +436,7 @@ test('a verification mismatch rolls back every mutated record and photo to the p
     async () => ({status: 'MISMATCH'})
   ), /did not match the backup.*restored unchanged/);
   assert.equal(recordState(target), before);
-  assert.ok(target.backup.readChangeSeq() >= seqBefore);
+  assert.notEqual(target.backup.readChangeSeq(), seqBefore);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(target.db.load().watches.length, 1);
 });
@@ -444,7 +452,7 @@ test('a verification callback that throws rolls back every mutated record and ph
     async () => { throw Error('verification crashed'); }
   ), /verification crashed.*restored unchanged/);
   assert.equal(recordState(target), before);
-  assert.ok(target.backup.readChangeSeq() >= seqBefore);
+  assert.notEqual(target.backup.readChangeSeq(), seqBefore);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
 });
 
@@ -568,7 +576,7 @@ test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and
   assert.deepEqual(c2.photos.out, photos2);
   assert.equal(Object.keys(c2.photos.out).length, 40);
   assert.equal(recordState(c2), before2);
-  assert.ok(c2.backup.readChangeSeq() >= seqBefore2);
+  assert.notEqual(c2.backup.readChangeSeq(), seqBefore2);
   assert.equal(c2.storage.getItem(c2.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(journalCopies(d2), 0);
 
@@ -582,7 +590,7 @@ test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and
     async () => ({status: 'MISMATCH'})), /restored unchanged/);
   assert.deepEqual(c3.photos.out, photos3);
   assert.equal(recordState(c3), before3);
-  assert.ok(c3.backup.readChangeSeq() >= seqBefore3);
+  assert.notEqual(c3.backup.readChangeSeq(), seqBefore3);
   assert.equal(journalCopies(d3), 0);
 
   // Wishlist imports also succeed with a large photo collection.
@@ -600,13 +608,12 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   const photos = {...ctx.photos.out};
   const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
   const firstId = Object.keys(photos)[0];
   delete ctx.photos.out[firstId];
   assert.equal(await ctx.backup.recoverInterruptedImport(ctx.latestPhotos), true);
   assert.deepEqual(ctx.photos.out, photos);
   assert.equal(recordState(ctx), before);
-  assert.ok(ctx.backup.readChangeSeq() >= seqBefore);
+  assert.notEqual(ctx.backup.readChangeSeq(), seqBefore);
   assert.equal(journalCopies(databases), 0);
   delete globalThis.indexedDB;
 });
@@ -690,7 +697,6 @@ test('recovery fails explicitly and keeps the journal when the expected IndexedD
   const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
   assert.equal(snapshot.photoStore, 'indexeddb');
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
   databases.get('mrtictoctalk-vault-import-photos').stores.get('copies').clear();
   await assert.rejects(ctx.backup.recoverInterruptedImport(ctx.latestPhotos), /photo recovery copy.*missing or unreadable/);
   assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
@@ -711,7 +717,7 @@ test('with passphrase protection, a failed encrypted flush while clearing the jo
   try {
     // Turn on passphrase protection without the photo database, then restore the journal IndexedDB mock.
     delete globalThis.indexedDB;
-    await store.enableEncryption('correct horse battery staple');
+    await store._debug.enableEncryptionCore('correct horse battery staple');
     await store.flush();
     globalThis.indexedDB = journalIndexedDB;
     assert.equal(store.status().mode, 'unlocked');

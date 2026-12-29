@@ -190,17 +190,19 @@ test('browser: delayed observations update Home and Wishlist, and never reveal a
     assert.equal(shardRequests.filter(url => url.includes('/watch-search/data/brands/')).length, 0);
     await context.close();
 
-    const locked = await browser.newContext({ serviceWorkers: 'block' });
+    const locked = await browser.newContext({ serviceWorkers: 'allow' });
     const lockedPage = await locked.newPage();
     lockedPage.on('dialog', dialog => dialog.accept());
     delayObs = 0;
     await lockedPage.goto(origin + '/app/');
     await seed(lockedPage);
     await lockedPage.click('.tab-bar [data-open="more"]');
-    await lockedPage.fill('#vault-passphrase', 'correct horse battery');
-    await lockedPage.fill('#vault-passphrase-confirm', 'correct horse battery');
-    await lockedPage.click('button:has-text("Turn on passphrase protection")');
-    await lockedPage.waitForTimeout(1200);
+    await lockedPage.evaluate(async () => {
+      const mod = await import('/app/collection-store.js');
+      await mod._debug.enableEncryptionCore('correct horse battery');
+      await mod.flush();
+    });
+    await lockedPage.waitForTimeout(400);
     delayObs = 4500;
     await lockedPage.reload();
     await lockedPage.waitForSelector('#vault-lock-screen');
@@ -209,7 +211,7 @@ test('browser: delayed observations update Home and Wishlist, and never reveal a
     assert.equal(await lockedPage.evaluate(() => document.body.innerText.includes('Lady Premier')), false);
     await locked.close();
 
-    const erased = await browser.newContext({ serviceWorkers: 'block' });
+    const erased = await browser.newContext({ serviceWorkers: 'allow' });
     const erasedPage = await erased.newPage();
     erasedPage.on('dialog', dialog => dialog.accept());
     delayObs = 0;
@@ -220,7 +222,7 @@ test('browser: delayed observations update Home and Wishlist, and never reveal a
     await erasedPage.waitForTimeout(700);
     await erasedPage.click('.tab-bar [data-open="more"]');
     await erasedPage.click('#erase-all');
-    await erasedPage.click('#erase-continue');
+    await erasedPage.click('#erase-without-backup');
     await erasedPage.fill('#erase-confirm-text', 'ERASE');
     await erasedPage.click('#erase-confirm');
     await erasedPage.waitForTimeout(6500);

@@ -85,10 +85,12 @@ test('wrong passphrase and tampered ciphertext or auth tag are rejected cleanly'
 test('enabling encryption scrubs plaintext, legacy and recovery copies, preserves analytics opt-out, never stores the passphrase', async () => {
   const {storage, store} = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const keys = [...storage.m.keys()].sort();
-  assert.deepEqual(keys, ['mrtictoctalk:vault-analytics-optout', store.SEALED_KEY].sort());
+  // The backup tracking record holds no private data and may or may not exist here: this fixture seeds
+  // storage directly and resets the storage hooks, so it is allowed but not required.
+  assert.deepEqual(keys.filter(key => key !== 'mrtictoctalk:bt:v1'), ['mrtictoctalk:vault-analytics-optout', store.SEALED_KEY].sort());
   const dump = storage.dump();
   for (const secret of ['LEGACY-FIND-SECRET', 'LEGACY-VAULT-SECRET', 'LEGACY-V1-SECRET', 'RECOVERY-SECRET', 'WISHLIST-SECRET', 'EXTRAS-SECRET', 'BINDERS-SECRET', PASS]) {
     assert.ok(!dump.includes(secret), secret + ' must not remain in plaintext');
@@ -101,7 +103,7 @@ test('enabling encryption scrubs plaintext, legacy and recovery copies, preserve
 test('every encrypted write uses a new IV and keeps data readable', async () => {
   const {storage, store} = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const ivs = new Set([JSON.parse(storage.m.get(store.SEALED_KEY)).iv]);
   for (let i = 0; i < 4; i++) {
@@ -116,7 +118,7 @@ test('every encrypted write uses a new IV and keeps data readable', async () => 
 test('failed or interrupted encrypted write leaves the previous committed data intact', async () => {
   const {storage, store} = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const committed = storage.m.get(store.SEALED_KEY);
   storage.failOn = key => key === store.SEALED_KEY;
@@ -139,7 +141,7 @@ test('enabling encryption that cannot write leaves plaintext data unchanged', as
   seedPrivate(storage);
   const before = storage.dump();
   storage.failOn = key => key === store.STAGING_KEY;
-  await assert.rejects(store.enableEncryption(PASS), /unchanged/);
+  await assert.rejects(store._debug.enableEncryptionCore(PASS), /unchanged/);
   storage.failOn = null;
   assert.equal(storage.dump(), before);
   assert.equal(store.status().mode, 'plain');
@@ -148,7 +150,7 @@ test('enabling encryption that cannot write leaves plaintext data unchanged', as
 test('lock drops the key and decrypted records from memory; wrong passphrase does not corrupt data', async () => {
   const {storage, store} = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.lock();
   assert.equal(store._debug.hasActiveKey(), false);
   assert.equal(store._debug.memorySize(), 0);
@@ -164,16 +166,16 @@ test('lock drops the key and decrypted records from memory; wrong passphrase doe
   assert.equal(store._debug.hasActiveKey(), true);
 });
 
-test('turning protection off restores plaintext only after the correct passphrase', async () => {
+test('turning protection off is paused and leaves an already-protected Vault intact', async () => {
   const {storage, store} = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
-  await assert.rejects(store.disableEncryption('wrong passphrase!'));
+  await store._debug.enableEncryptionCore(PASS);
+  const sealedBefore = storage.m.get(store.SEALED_KEY);
+  await assert.rejects(store.disableEncryption('wrong passphrase!'), /Passphrase protection is paused/);
+  await assert.rejects(store.disableEncryption(PASS), /Passphrase protection is paused/);
   assert.equal(store.status().mode, 'unlocked');
-  await store.disableEncryption(PASS);
-  assert.equal(store.status().mode, 'plain');
+  assert.equal(storage.m.get(store.SEALED_KEY), sealedBefore);
   assert.equal(storage.getItem('mrtictoctalk:app-before-replace:v1'), 'RECOVERY-SECRET');
-  assert.equal(storage.m.has(store.SEALED_KEY), false);
 });
 
 // ---------- unified bundle ----------
@@ -325,10 +327,10 @@ test('changePassphrase re-encrypts collection and photos together; success lets 
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   assert.ok([...idb.records.values()].every(r => r.sealed), 'photos encrypted on enable');
-  await store.changePassphrase(PASS, 'a brand new passphrase');
+  await store._debug.changePassphraseCore(PASS, 'a brand new passphrase');
   await store.lock();
   await assert.rejects(store.unlock(PASS), /Wrong passphrase/);
   await store.unlock('a brand new passphrase');
@@ -340,12 +342,12 @@ test('changePassphrase failure during photo re-encryption keeps the original key
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const envelopeBefore = storage.m.get(store.SEALED_KEY);
   const photosBefore = JSON.stringify([...idb.records.values()]);
   idb.state.failWrites = 1; // the atomic photo replacement fails (quota error)
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /unchanged/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /unchanged/);
   assert.equal(storage.m.get(store.SEALED_KEY), envelopeBefore, 'collection envelope unchanged');
   assert.equal(JSON.stringify([...idb.records.values()]), photosBefore, 'photo blobs unchanged');
   assert.equal(store.status().mode, 'unlocked');
@@ -362,12 +364,12 @@ test('changePassphrase failure while committing the new collection envelope roll
   const idb = installFakeIndexedDB({ photos: [photo('w1')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const envelopeBefore = storage.m.get(store.SEALED_KEY);
   const photosBefore = JSON.stringify([...idb.records.values()]);
   storage.failOn = key => key === store.SEALED_KEY;
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /unchanged/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /unchanged/);
   storage.failOn = null;
   assert.equal(storage.m.get(store.SEALED_KEY), envelopeBefore);
   assert.equal(storage.m.has(store.STAGING_KEY), false);
@@ -382,7 +384,7 @@ test('lock() when the encrypted save fails reports the error and keeps the sessi
   installFakeIndexedDB({ photos: [] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const committed = storage.m.get(store.SEALED_KEY);
   storage.failOn = key => key === store.SEALED_KEY;
@@ -421,7 +423,7 @@ test('importBundle when the encrypted save fails never produces a PASS migration
   store.install(storage);
   const shared = await load('watch-search/collection-store.js');
   const backup = await load('app/backup.js');
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const db = shared.openCollection(storage);
   const latestPhotos = async () => ({ exportAll: async () => ({}), set: async () => {} });
@@ -444,7 +446,7 @@ test('migration report still says PASS after a confirmed encrypted save and read
   store.install(storage);
   const shared = await load('watch-search/collection-store.js');
   const backup = await load('app/backup.js');
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const db = shared.openCollection(storage);
   const latestPhotos = async () => ({ exportAll: async () => ({}), set: async () => {} });
@@ -461,7 +463,7 @@ test('PBKDF2-SHA256 uses at least 600,000 iterations and envelopes store version
   assert.ok(box.iterations >= 600000);
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   const sealed = JSON.parse(storage.m.get(store.SEALED_KEY));
   assert.equal(sealed.version, 1);
   assert.ok(sealed.iterations >= 600000);
@@ -510,12 +512,12 @@ test('crash after staging shadow photos but before the localStorage commit keeps
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const envelopeBefore = storage.m.get(store.SEALED_KEY);
   const liveBefore = JSON.stringify(liveRecords(idb));
   store._debug.simulateCrash = 'phase1';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   // The process is killed here: no catch or rollback runs, storage is exactly as the crash left it.
   assert.equal(storage.m.get(store.SEALED_KEY), envelopeBefore, 'old envelope still committed');
   assert.equal(JSON.stringify(liveRecords(idb)), liveBefore, 'live photos untouched under the old key');
@@ -539,11 +541,11 @@ test('crash after the localStorage commit but before photo promotion makes the n
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const liveBefore = JSON.stringify(liveRecords(idb));
   store._debug.simulateCrash = 'phase2';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   const committed = JSON.parse(storage.m.get(store.SEALED_KEY));
   assert.equal(typeof committed.pendingPhotoRotation, 'string', 'committed envelope names the pending rotation');
   assert.equal(JSON.stringify(liveRecords(idb)), liveBefore, 'live photos not yet promoted');
@@ -576,10 +578,10 @@ test('a photo read that happens while a committed rotation is not yet promoted f
   const idb = installFakeIndexedDB({ photos: [photo('w1')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   store._debug.simulateCrash = 'phase2';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   store._debug.reset(storage);
   store.install(storage);
   idb.state.failWrites = 1; // promotion transaction fails on this start
@@ -599,11 +601,11 @@ test('crash right after the IndexedDB promotion commits but before pendingPhotoR
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const liveBefore = JSON.stringify(liveRecords(idb));
   store._debug.simulateCrash = 'phase3_after_promote';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   const committed = JSON.parse(storage.m.get(store.SEALED_KEY));
   assert.equal(typeof committed.pendingPhotoRotation, 'string', 'marker still set after the promotion committed');
   assert.equal(committed.pendingPhotoRotationPhotos.length, 2, 'expected photo list recorded');
@@ -626,7 +628,7 @@ test('crash right after the IndexedDB promotion commits but before pendingPhotoR
 
 async function crashAfterPromotion(idb, storage, store) {
   store._debug.simulateCrash = 'phase3_after_promote';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   store._debug.reset(storage);
   store.install(storage);
 }
@@ -635,7 +637,7 @@ test('after a crash following promotion, a missing expected live photo keeps pen
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   await crashAfterPromotion(idb, storage, store);
   idb.records.delete('w2'); // an expected live photo is gone and no shadow copy remains
@@ -647,7 +649,7 @@ test('after a crash following promotion, an expected live photo that cannot be d
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const oldBlobs = new Map(liveRecords(idb).map(r => [r.id, structuredClone(r)]));
   await crashAfterPromotion(idb, storage, store);
@@ -660,10 +662,10 @@ test('Path A: a normal save while pendingPhotoRotation is still pending succeeds
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   store._debug.simulateCrash = 'phase2';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   store._debug.reset(storage);
   store.install(storage);
   idb.state.failWrites = 1; // promotion cannot run on this start, shadow copies remain readable
@@ -695,7 +697,7 @@ test('Path B: unlock rejects and stays locked when pendingPhotoRotation is set a
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   await crashAfterPromotion(idb, storage, store);
   idb.records.delete('w2');
@@ -711,7 +713,7 @@ test('Path B: unlock rejects and stays locked when pendingPhotoRotation is set a
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const oldBlobs = new Map(liveRecords(idb).map(r => [r.id, structuredClone(r)]));
   await crashAfterPromotion(idb, storage, store);
@@ -726,10 +728,10 @@ test('Perplexity (a): photo recovery fails once transiently and then succeeds on
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   store._debug.simulateCrash = 'phase2';
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Simulated crash/);
+  await assert.rejects(store._debug.changePassphraseCore(PASS, 'a brand new passphrase'), /Simulated crash/);
   store._debug.reset(storage);
   store.install(storage);
   idb.state.failWrites = 1; // transient IndexedDB failure during the first recovery attempt
@@ -750,7 +752,7 @@ test('Perplexity (b): permanently missing expected photo fails default unlock wi
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   await crashAfterPromotion(idb, storage, store);
   idb.records.delete('w2'); // evicted by the browser, permanently gone
@@ -777,7 +779,7 @@ test('Perplexity (b2): Unlock anyway keeps readable photos and drops an old-key 
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   const oldBlobs = new Map(liveRecords(idb).map(r => [r.id, structuredClone(r)]));
   await crashAfterPromotion(idb, storage, store);
@@ -793,7 +795,7 @@ test('Perplexity (c): wrong passphrase with pendingPhotoRotation set and a missi
   const idb = installFakeIndexedDB({ photos: [photo('w1'), photo('w2')] });
   const { storage, store } = await freshStore();
   seedPrivate(storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   await crashAfterPromotion(idb, storage, store);
   idb.records.delete('w2');

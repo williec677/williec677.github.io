@@ -33,9 +33,43 @@ function hasExistingVaultState() {
   return false;
 }
 
+let pendingTab = null;
+const captureBootTab = event => {
+  const control = event.target?.closest?.('[data-open]');
+  if (control?.dataset?.open) pendingTab = control.dataset.open;
+};
+document.addEventListener('click', captureBootTab, true);
+
+const vaultReady = import('./vault-exclusive.js').then(async mod => {
+  await mod.joinVault();
+  mod.removeLeftoverSpaceCheck();
+}).catch(error => {
+  console.warn('Vault tab coordination could not start:', error?.message ?? error);
+});
+
+// After Erase All the Vault is empty, so the full app may not load on this reload.
+// Show the erase result here once, so the person always sees that everything was erased.
+try {
+  if (sessionStorage.getItem('vaultErased') === '1') {
+    sessionStorage.removeItem('vaultErased');
+    const text = "All Collector's Vault data on this device was permanently erased. Downloaded backup files outside the app were not changed.";
+    const show = () => {
+      const status = document.getElementById('status');
+      if (status) status.textContent = text;
+      const feedback = document.getElementById('erase-feedback');
+      if (feedback) feedback.textContent = text;
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, { once: true }); else show();
+  }
+} catch { /* The empty Vault still shows. */ }
+
 if (hasExistingVaultState()) {
-  import('./app.js');
+  vaultReady.then(() => import('./app.js')).then(() => {
+    document.removeEventListener('click', captureBootTab, true);
+    if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();
+  });
 } else {
+  document.removeEventListener('click', captureBootTab, true);
   const byId = id => document.getElementById(id);
   const make = (tag, text, className) => {
     const el = document.createElement(tag);

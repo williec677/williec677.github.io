@@ -150,9 +150,15 @@ with sync_playwright() as p:
     visible_click(page, '[data-open="more"]')
     page.wait_for_timeout(800)
     page.click("#erase-all")
+    try:
+        page.wait_for_selector("#erase-dialog[open]", timeout=10000)
+    except Exception:
+        pass
     if not page.locator("#erase-dialog[open]").count():
         problems.append("erase dialog did not open")
-    page.click("#erase-continue")
+    # A filled Vault keeps Continue disabled until a Full Vault backup is verified.
+    # This privacy check erases through the explicit "Erase without a backup" choice.
+    page.click("#erase-without-backup")
     if not page.is_disabled("#erase-confirm"):
         problems.append("final erase button enabled before typing ERASE")
     page.fill("#erase-confirm-text", "erase")

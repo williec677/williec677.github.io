@@ -11,7 +11,6 @@ const idPattern = /^[a-zA-Z0-9_-]{1,128}$/;
 const dataPrefix = 'data:image/jpeg;base64,';
 const base64 = /^[A-Za-z0-9+/]+={0,2}$/;
 const maxPhotoBytes = 2 * 1024 * 1024;
-const maxPhotos = 500;
 const unreadable = 'This backup has photos that could not be read, so nothing was imported.';
 const unavailable = 'Photos cannot be saved in this browser. Private browsing can block it. Your other records are fine.';
 
@@ -60,7 +59,6 @@ export function splitPhotos(raw) {
   const photos = {};
   let skipped = 0;
   for (const [id, value] of Object.entries(part.photos)) {
-    if (Object.keys(photos).length >= maxPhotos) { skipped += 1; continue; }
     if (idPattern.test(id) && jpegFromDataUrl(value)) photos[id] = value; else skipped += 1;
   }
   return { rest: JSON.stringify(rest), photos, skipped };

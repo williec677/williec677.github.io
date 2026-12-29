@@ -1,3 +1,7 @@
+import { runExclusive } from './vault-exclusive.js';
+import { buildBundle, hasSessionBackup, vaultIsEmpty, verifyBackupFileForErase } from './backup.js';
+import { status as vaultStatus } from './collection-store.js';
+import { readChangeToken, vaultHasData } from './vault-security-gate.js';
 // Permanently Erase All Data for Collector's Vault (/app/).
 // Wipes every record the app can reach in this browser: current, legacy, recovery and
 // conflicting records in localStorage, sessionStorage, Vault IndexedDB databases (owner photos
@@ -43,6 +47,8 @@ function wipeWebStorage(storage) {
     if (key === OPT_OUT_KEY) continue;
     try { if (storage.getItem(key) !== null) removed.push(key); storage.removeItem(key); } catch { /* Reported by the verification pass. */ }
   }
+  // Removing other Vault keys can recreate the backup tracking record. Remove it last.
+  try { storage.removeItem('mrtictoctalk:bt:v1'); } catch { /* Reported by the verification pass. */ }
   return removed;
 }
 
@@ -215,12 +221,32 @@ function remaining(env) {
 export async function permanentlyEraseAllData(env = globalThis) {
   const report = { localStorage: [], sessionStorage: [], databases: [], caches: [], workers: 0, remaining: [] };
   report.localStorage = wipeWebStorage(env.localStorage);
-  try { env.sessionStorage?.clear(); } catch { /* Verified below when readable. */ }
+  // sessionStorage.clear() can throw after the encryption module loads, so remove session keys one by one.
+  try {
+    const session = env.sessionStorage;
+    if (session) {
+      const keys = [];
+      for (let i = 0; i < session.length; i++) keys.push(session.key(i));
+      for (const key of keys) session.removeItem(key);
+    }
+  } catch { /* Verified below when readable. */ }
   report.databases = await wipeIndexedDB(env.indexedDB, env);
   try { report.caches = await wipeCaches(env.caches); } catch { /* Cache storage may be unavailable. */ }
   try { report.workers = await unregisterWorkers(env.navigator?.serviceWorker); } catch { /* Optional. */ }
   // Second pass: another open tab may have written while the first pass ran.
   wipeWebStorage(env.localStorage);
+  if (env.indexedDB && report.databases.length) {
+    for (const item of report.databases) {
+      if (!item.ok) continue;
+      const recheck = await countRecords(env.indexedDB, item.name);
+      if (recheck.ok !== true || recheck.count !== 0) {
+        item.ok = false;
+        item.verified = recheck.ok === true;
+        item.left = recheck.ok ? recheck.count : null;
+        item.failure = 'unverified';
+      }
+    }
+  }
   report.remaining = remaining(env);
   report.databasesBlocked = report.databases.filter(db => !db.ok).map(db => db.name);
   report.databaseFailures = report.databases.filter(db => !db.ok)
@@ -250,33 +276,119 @@ export function eraseFailureMessage(report) {
   return 'Erase did not finish' + detail + '. Nothing was marked as erased. Close every other Collector\'s Vault tab or window, then try again.';
 }
 
-export function setupErase({ status } = {}) {
+export function setupErase({ db, latestPhotos, status } = {}) {
   const byId = id => document.getElementById(id);
   const open = byId('erase-all');
   const dialog = byId('erase-dialog');
   if (!open || !dialog) return;
   const stepOne = byId('erase-step-one');
   const stepTwo = byId('erase-step-two');
+  const continueButton = byId('erase-continue');
+  const backupGate = byId('erase-backup-gate');
+  const backupFile = byId('erase-backup-file');
+  const verifyButton = byId('erase-verify-button');
+  const verifyStatus = byId('erase-verify-status');
+  const withoutBackup = byId('erase-without-backup');
+  const noBackupWarning = byId('erase-no-backup-warning');
   const input = byId('erase-confirm-text');
   const confirmButton = byId('erase-confirm');
   const feedback = byId('erase-dialog-feedback');
   const pageFeedback = byId('erase-feedback');
   let erasing = false;
+  let vaultWasEmpty = true;
+  let verifiedToken = null;
+  let skipBackup = false;
+
+  const isEmptyNow = async () => {
+    if (!db || !latestPhotos) return true;
+    try {
+      if (vaultStatus().locked) return false;
+      return vaultIsEmpty(await buildBundle({ db, latestPhotos }));
+    } catch { return false; }
+  };
 
   const reset = () => {
     stepOne.hidden = false;
     stepTwo.hidden = true;
+    if (backupGate) backupGate.hidden = true;
+    if (backupFile) backupFile.value = '';
+    if (verifyStatus) verifyStatus.textContent = '';
+    if (noBackupWarning) noBackupWarning.hidden = true;
+    continueButton.disabled = false;
     input.value = '';
     confirmButton.disabled = true;
     feedback.textContent = '';
+    verifiedToken = null;
+    skipBackup = false;
   };
   const close = () => { if (!erasing) dialog.close(); };
-  open.addEventListener('click', () => { reset(); dialog.showModal(); byId('erase-cancel').focus(); });
-  byId('erase-continue').addEventListener('click', () => {
+
+  open.addEventListener('click', async () => {
+    reset();
+    vaultWasEmpty = await isEmptyNow();
+    if (!vaultWasEmpty && backupGate) {
+      backupGate.hidden = false;
+      continueButton.disabled = true;
+      if (verifyStatus) {
+        verifyStatus.textContent = hasSessionBackup()
+          ? 'Choose the Full Vault backup you saved in this session to verify it before erasing.'
+          : 'Save a Full Vault backup in this session first, then choose that saved file below to verify it before erasing.';
+      }
+    }
+    dialog.showModal();
+    byId('erase-cancel').focus();
+  });
+
+  const runVerify = async () => {
+    if (erasing || !backupFile) return;
+    verifiedToken = null;
+    continueButton.disabled = true;
+    const chosen = backupFile.files[0];
+    if (!chosen) {
+      if (verifyStatus) verifyStatus.textContent = 'Choose the Full Vault backup file you saved.';
+      return;
+    }
+    if (verifyButton) verifyButton.disabled = true;
+    if (verifyStatus) verifyStatus.textContent = 'Checking your backup file…';
+    try {
+      const result = await verifyBackupFileForErase(chosen, { db, latestPhotos });
+      if (verifyStatus) verifyStatus.textContent = result.message;
+      if (result.ok) {
+        verifiedToken = result.changeToken;
+        continueButton.disabled = false;
+      }
+    } catch (error) {
+      if (verifyStatus) verifyStatus.textContent = error?.message ?? 'This backup could not be verified.';
+    } finally {
+      if (verifyButton) verifyButton.disabled = false;
+    }
+  };
+  if (backupFile) backupFile.addEventListener('change', runVerify);
+  if (verifyButton && backupFile) verifyButton.addEventListener('click', runVerify);
+
+  continueButton.addEventListener('click', () => {
+    if (!vaultWasEmpty && (verifiedToken === null || verifiedToken !== readChangeToken())) {
+      if (verifyStatus) verifyStatus.textContent = 'Your Vault changed since verification. Save a new Full Vault backup and verify it first.';
+      continueButton.disabled = true;
+      return;
+    }
+    skipBackup = false;
+    if (noBackupWarning) noBackupWarning.hidden = true;
     stepOne.hidden = true;
     stepTwo.hidden = false;
     input.focus();
   });
+
+  if (withoutBackup) {
+    withoutBackup.addEventListener('click', () => {
+      skipBackup = true;
+      if (noBackupWarning) noBackupWarning.hidden = false;
+      stepOne.hidden = true;
+      stepTwo.hidden = false;
+      input.focus();
+    });
+  }
+
   byId('erase-cancel').addEventListener('click', close);
   byId('erase-cancel-two').addEventListener('click', close);
   dialog.addEventListener('cancel', event => { if (erasing) event.preventDefault(); });
@@ -285,18 +397,35 @@ export function setupErase({ status } = {}) {
 
   confirmButton.addEventListener('click', async () => {
     if (erasing || input.value.trim().toUpperCase() !== 'ERASE') return;
+    if (!vaultWasEmpty && !skipBackup) {
+      if (verifiedToken === null || verifiedToken !== readChangeToken()) {
+        feedback.textContent = 'Your Vault changed after verification. Save a new Full Vault backup and verify it before erasing.';
+        return;
+      }
+    }
     erasing = true;
     confirmButton.disabled = true;
     feedback.textContent = 'Erasing all Vault data on this device…';
     let report;
-    try { report = await permanentlyEraseAllData(); }
+    try {
+      report = await runExclusive('erase', async () => {
+        if (!skipBackup && vaultHasData()) {
+          if (verifiedToken === null || verifiedToken !== readChangeToken()) {
+            throw Error('Your Vault changed after verification. Save a new Full Vault backup and verify it before erasing.');
+          }
+        }
+        return await permanentlyEraseAllData();
+      });
+    }
     catch (error) {
       erasing = false;
+      confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
       feedback.textContent = 'Some data could not be erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
       return;
     }
     if (!report.complete) {
       erasing = false;
+      confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
       feedback.textContent = eraseFailureMessage(report);
       return;
     }

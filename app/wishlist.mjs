@@ -1,6 +1,5 @@
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
-import { bumpChangeSeq } from './vault-security-gate.js';
 
 const Vault = vaultModule.default ?? globalThis.VaultStore;
 export const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
@@ -56,7 +55,6 @@ export function openWishlist() {
       const watches = change(load());
       try {
         localStorage.setItem(WISHLIST_KEY, JSON.stringify(watches));
-        bumpChangeSeq();
       } catch {
         throw Error('Your wishlist could not be saved. Check that browser storage is available and try again.');
       }

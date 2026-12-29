@@ -6,7 +6,8 @@ import {
   AT_REST_FORMAT, ITERATIONS, deriveKey, isAtRestEnvelope, openAtRest, openText, randomBytes,
   readAtRestHeader, SALT_BYTES, sealAtRest, sealText, unlockAtRest
 } from './crypto.mjs';
-import { CHANGE_SEQ_KEY } from './vault-security-gate.js';
+import { beginChange, endChange, noteChange, reserveBackupTracking } from './vault-security-gate.js';
+import { noteDeferredLock, setBeforeExclusive } from './vault-exclusive.js';
 
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 export const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
@@ -30,6 +31,7 @@ export const isPrivateKey = key => typeof key === 'string' &&
   (PRIVATE_KEYS.includes(key) || key.startsWith(LEGACY_PREFIX));
 
 const native = {};
+const nativePhotos = {};
 let installed = false;
 let storageRef = null;
 // plain | locked | unlocked
@@ -44,11 +46,14 @@ let pendingCommits = 0;
 const changedElsewhere = 'Your Vault changed in another tab. Keep a copy of any unsaved changes, then reload this tab.';
 let writes = Promise.resolve();
 let lastWriteError = null;
+let lastPhotoError = null;
 // True while in-memory changes (records or photos) are not yet confirmed saved in encrypted storage.
 let unsaved = false;
+let dirtyData = false;
 let keyChangeInProgress = false;
 let disableInProgress = false;
 const photoMemory = new Map();
+const unsealedPhotos = new Map();
 const pendingPhotos = new Set();
 const listeners = new Set();
 
@@ -62,15 +67,9 @@ const raw = {
 const lockedError = () => Error('Your Vault is locked. Enter your passphrase to unlock it.');
 const disablingError = () => Error('Wait for protection turn off to finish before making changes.');
 
-function bumpRawChangeSeq() {
-  try {
-    const num = Number(raw.get(CHANGE_SEQ_KEY));
-    raw.set(CHANGE_SEQ_KEY, String((Number.isSafeInteger(num) && num >= 0 ? num : 0) + 1));
-  } catch { /* Storage unavailable; never fail a save over the change counter. */ }
-}
-
 function isReceiptOnlyWrite(key, prev, next) {
-  if (key === 'mrtictoctalk:collection:v1:legacy-backup' || key === 'mrtictoctalk:app-import-journal:v1') return true;
+  if (key === 'mrtictoctalk:collection:v1:legacy-backup' || key === 'mrtictoctalk:app-import-journal:v1' ||
+      key === 'mrtictoctalk:app-value-history:v1') return true;
   if (key !== 'mrtictoctalk:collection:v1' || prev == null) return false;
   try {
     const a = JSON.parse(prev), b = JSON.parse(next);
@@ -82,7 +81,7 @@ export const subscribe = fn => { listeners.add(fn); return () => listeners.delet
 
 export function status() {
   return { mode, enabled: mode !== 'plain', locked: mode === 'locked', autoLockMinutes: readSettings().autoLockMinutes,
-    pending: pendingCount(), lastWriteError };
+    pending: pendingCount(), lastWriteError: lastWriteError || lastPhotoError };
 }
 let pendingCount = () => 0;
 
@@ -119,31 +118,40 @@ function installStorage(storage) {
       const k = String(key);
       if (!isLocal(this) || !isPrivateKey(k)) return native.setItem.call(this, key, value);
       if (mode === 'locked') throw lockedError();
+      if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
       if (mode !== 'plain' && disableInProgress) throw disablingError();
       const v = String(value);
       const prev = mode === 'plain' ? native.getItem.call(this, key) : (memory.has(k) ? memory.get(k) : null);
-      if (mode === 'unlocked' || mode === 'locking') { memory.set(k, v); unsaved = true; scheduleCommit(); }
-      else native.setItem.call(this, key, value);
-      if (!isReceiptOnlyWrite(k, prev, v)) bumpRawChangeSeq();
+      const track = !isReceiptOnlyWrite(k, prev, v);
+      if (track) beginChange();
+      try {
+        if (mode === 'unlocked' || mode === 'locking') { memory.set(k, v); unsaved = true; scheduleCommit(); }
+        else native.setItem.call(this, key, value);
+      } finally { if (track) endChange(); }
     } },
     removeItem: { configurable: true, writable: true, value: function (key) {
       const k = String(key);
       if (!isLocal(this) || !isPrivateKey(k)) return native.removeItem.call(this, key);
       if (mode === 'locked') throw lockedError();
+      if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
       if (mode !== 'plain' && disableInProgress) throw disablingError();
-      let changed = true;
-      if (mode === 'unlocked' || mode === 'locking') { changed = memory.delete(k); if (changed) { unsaved = true; scheduleCommit(); } }
-      else native.removeItem.call(this, key);
-      if (changed && k !== 'mrtictoctalk:collection:v1:legacy-backup' && k !== 'mrtictoctalk:app-import-journal:v1') bumpRawChangeSeq();
+      const track = !isReceiptOnlyWrite(k, null, null);
+      if (track) beginChange();
+      try {
+        if (mode === 'unlocked' || mode === 'locking') { const changed = memory.delete(k); if (changed) { unsaved = true; if (track) dirtyData = true; scheduleCommit(); } }
+        else native.removeItem.call(this, key);
+      } finally { if (track) endChange(); }
     } },
     clear: { configurable: true, writable: true, value: function () {
-      if (!isLocal(this) || mode === 'plain') { const r = native.clear.call(this); if (isLocal(this)) bumpRawChangeSeq(); return r; }
+      if (!isLocal(this) || mode === 'plain') { const r = native.clear.call(this); if (isLocal(this)) noteChange(); return r; }
       if (mode === 'locked') throw lockedError();
+      if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
       if (disableInProgress) throw disablingError();
       memory.clear();
       unsaved = true;
+      dirtyData = true;
       scheduleCommit();
-      bumpRawChangeSeq();
+      noteChange();
     } }
   });
 }
@@ -197,7 +205,7 @@ async function readRawPhotos() {
   try {
     return await new Promise((resolve, reject) => {
       const tx = db.transaction('photos', 'readonly');
-      const req = native.getAll.call(tx.objectStore('photos'));
+      const req = (nativePhotos.getAll ?? tx.objectStore('photos').getAll).call(tx.objectStore('photos'));
       tx.oncomplete = () => resolve(req.result ?? []);
       tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
     });
@@ -212,12 +220,17 @@ async function replaceRawPhotos(records) {
     await new Promise((resolve, reject) => {
       const tx = db.transaction('photos', 'readwrite');
       const store = tx.objectStore('photos');
-      native.clear.call(store);
-      for (const record of records) native.put.call(store, record);
+      nativePhotos.clear.call(store);
+      for (const record of records) nativePhotos.put.call(store, record);
       tx.oncomplete = () => resolve();
       tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
     });
   } finally { db.close(); }
+}
+
+function afterTransaction(store, done) {
+  try { store.transaction.addEventListener('complete', done, { once: true }); store.transaction.addEventListener('abort', done, { once: true }); }
+  catch { done(); }
 }
 
 function queuePhotoWrite(work) {
@@ -226,20 +239,21 @@ function queuePhotoWrite(work) {
     await work();
     await commitMemory();
   }));
+  task.then(endChange, endChange);
   pendingPhotos.add(task);
-  writes = task.catch(error => { lastWriteError = error.message; emit(); });
-  task.then(() => { if (!lastWriteError && pendingPhotos.size <= 1) unsaved = false; }, () => {}).finally(() => pendingPhotos.delete(task)).catch(() => {});
+  writes = task.catch(error => { lastPhotoError = error.message; emit(); });
+  task.then(() => { if (pendingPhotos.size <= 1) { lastPhotoError = null; if (!lastWriteError) unsaved = false; } }, () => {}).finally(() => pendingPhotos.delete(task)).catch(() => {});
   return task;
 }
 
 function installPhotos() {
   if (!globalThis.IDBObjectStore) return;
   const proto = IDBObjectStore.prototype;
-  for (const name of ['getAll', 'put', 'delete', 'clear']) native[name] = proto[name];
+  for (const name of ['getAll', 'put', 'delete', 'clear']) nativePhotos[name] = proto[name];
   proto.getAll = function (...args) {
-    if (!isPhotoStore(this) || mode === 'plain') return native.getAll.apply(this, args);
+    if (!isPhotoStore(this) || mode === 'plain') return nativePhotos.getAll.apply(this, args);
     if (mode === 'locked') throw lockedError();
-    const request = native.getAll.apply(this, args);
+    const request = nativePhotos.getAll.apply(this, args);
     const snapshot = [...photoMemory.values()];
     return new Proxy(request, { get(target, prop) {
       if (prop === 'result') return snapshot;
@@ -248,13 +262,15 @@ function installPhotos() {
     } });
   };
   proto.put = function (record, ...rest) {
-    if (!isPhotoStore(this) || record?.sealed) return native.put.call(this, record, ...rest);
-    if (mode === 'plain') { const req = native.put.call(this, record, ...rest); bumpRawChangeSeq(); return req; }
+    if (!isPhotoStore(this) || record?.sealed) return nativePhotos.put.call(this, record, ...rest);
+    if (mode === 'plain') { beginChange(); try { const req = nativePhotos.put.call(this, record, ...rest); afterTransaction(this, endChange); return req; } catch (error) { endChange(); throw error; } }
     if (mode === 'locked') throw lockedError();
+    if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
     photoMemory.set(record.id, record);
     unsaved = true;
-    bumpRawChangeSeq();
+    dirtyData = true;
+    beginChange();
     const key = activeKey;
     queuePhotoWrite(async () => {
       const sealed = await encryptPhotoRecord(record);
@@ -262,16 +278,19 @@ function installPhotos() {
       if (pendingRotation) await finishPendingRotation(key);
       await writePhotoRecord(sealed);
     });
-    return native.getAll.call(this);
+    return nativePhotos.getAll.call(this);
   };
   proto.delete = function (id) {
-    if (!isPhotoStore(this)) return native.delete.call(this, id);
-    if (mode === 'plain') { const req = native.delete.call(this, id); bumpRawChangeSeq(); return req; }
+    if (!isPhotoStore(this)) return nativePhotos.delete.call(this, id);
+    if (mode === 'plain') { beginChange(); try { const req = nativePhotos.delete.call(this, id); afterTransaction(this, endChange); return req; } catch (error) { endChange(); throw error; } }
     if (mode === 'locked') throw lockedError();
+    if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
+    const prevPhoto = photoMemory.has(id) ? photoMemory.get(id) : undefined;
     photoMemory.delete(id);
     unsaved = true;
-    bumpRawChangeSeq();
+    dirtyData = true;
+    beginChange();
     queuePhotoWrite(async () => {
       // A pending shadow copy must not bring a deleted photo back during promotion.
       if (pendingRotation && globalThis.indexedDB) {
@@ -288,18 +307,25 @@ function installPhotos() {
         }
         await finishPendingRotation();
       }
-      await deletePhotoRecord(id);
+      try {
+        await deletePhotoRecord(id);
+      } catch (error) {
+        if (prevPhoto !== undefined) photoMemory.set(id, prevPhoto);
+        throw error;
+      }
     });
-    return native.getAll.call(this);
+    return nativePhotos.getAll.call(this);
   };
   proto.clear = function () {
-    if (!isPhotoStore(this)) return native.clear.call(this);
-    if (mode === 'plain') { const req = native.clear.call(this); bumpRawChangeSeq(); return req; }
+    if (!isPhotoStore(this)) return nativePhotos.clear.call(this);
+    if (mode === 'plain') { beginChange(); try { const req = nativePhotos.clear.call(this); afterTransaction(this, endChange); return req; } catch (error) { endChange(); throw error; } }
     if (mode === 'locked') throw lockedError();
+    if (mode === 'locking') throw Error('The Vault is locking. Wait a moment and unlock to make changes.');
     if (disableInProgress) throw disablingError();
     photoMemory.clear();
     unsaved = true;
-    bumpRawChangeSeq();
+    dirtyData = true;
+    beginChange();
     queuePhotoWrite(async () => {
       if (pendingRotation && globalThis.indexedDB) { pendingRotation = null; }
       await replaceRawPhotos([]);
@@ -307,7 +333,7 @@ function installPhotos() {
       if (envelope !== null && pendingRotationOf(envelope)) saveEnvelope(withPendingRotation(envelope, null));
       pendingRotationPhotos = null;
     });
-    return native.getAll.call(this);
+    return nativePhotos.getAll.call(this);
   };
 }
 
@@ -322,8 +348,8 @@ async function withPhotoStore(modeName, work) {
     });
   } finally { db.close(); }
 }
-const writePhotoRecord = record => withPhotoStore('readwrite', store => native.put.call(store, record));
-const deletePhotoRecord = id => withPhotoStore('readwrite', store => native.delete.call(store, id));
+const writePhotoRecord = record => withPhotoStore('readwrite', store => nativePhotos.put.call(store, record));
+const deletePhotoRecord = id => withPhotoStore('readwrite', store => nativePhotos.delete.call(store, id));
 
 // ---------- crash-safe photo key rotation (shadow keys + startup recovery) ----------
 // Changing the passphrase never overwrites live photo records before the new envelope is committed.
@@ -408,8 +434,8 @@ async function resolveLivePhotos(records, key, rotationId) {
 async function applyPhotoChanges(puts, deletes) {
   if (!puts.length && !deletes.length) return;
   await withPhotoStore('readwrite', store => {
-    for (const record of puts) native.put.call(store, record);
-    for (const id of deletes) native.delete.call(store, id);
+    for (const record of puts) nativePhotos.put.call(store, record);
+    for (const id of deletes) nativePhotos.delete.call(store, id);
   });
 }
 
@@ -556,6 +582,20 @@ export async function refreshEncrypted() {
 
 // ---------- encrypted commit ----------
 async function commitMemory() {
+  if (unsealedPhotos.size && globalThis.indexedDB && mode === 'unlocked' && activeKey) {
+    for (const [id, plainPhoto] of [...unsealedPhotos.entries()]) {
+      try {
+        const sealedPhoto = await encryptPhotoRecord(plainPhoto, activeKey);
+        await writePhotoRecord(sealedPhoto);
+        unsealedPhotos.delete(id);
+      } catch {
+        lastPhotoError = 'A watch photo could not be sealed yet. Keep this tab open and save again.';
+      }
+    }
+    if (!unsealedPhotos.size && lastPhotoError === 'A watch photo could not be sealed yet. Keep this tab open and save again.') {
+      lastPhotoError = null;
+    }
+  }
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   requireCurrentEnvelope();
   const key = activeKey;
@@ -573,7 +613,8 @@ async function commitMemory() {
   raw.remove(STAGING_KEY);
   revision += 1;
   lastWriteError = null;
-  if (!pendingPhotos.size) unsaved = false;
+  if (dirtyData) { dirtyData = false; noteChange(); }
+  if (!pendingPhotos.size && !lastPhotoError) unsaved = false;
 }
 
 function scheduleCommit() {
@@ -596,7 +637,7 @@ export async function flush() {
   }
   let previous;
   do { previous = writes; await previous.catch(() => {}); } while (previous !== writes);
-  if (lastWriteError && activeKey && (mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress) {
+  if ((lastWriteError || lastPhotoError) && activeKey && (mode === 'unlocked' || mode === 'locking') && !keyChangeInProgress) {
     // An earlier save failed. Retry it now from the current in-memory data (records and every photo)
     // so a temporary problem such as full storage does not block saving forever.
     const retry = writes.catch(() => {}).then(() => sealedLock(async () => {
@@ -610,10 +651,11 @@ export async function flush() {
       await commitMemory();
     }));
     writes = retry.catch(error => { lastWriteError = error.message; emit(); });
-    try { await retry; lastWriteError = null; unsaved = false; }
+    try { await retry; lastWriteError = null; lastPhotoError = null; unsaved = false; }
     catch (error) { lastWriteError = error.message; }
   }
-  if (lastWriteError) throw Error(lastWriteError);
+  const err = lastWriteError || lastPhotoError;
+  if (err) throw Error(err);
 }
 pendingCount = () => pendingPhotos.size;
 
@@ -652,10 +694,11 @@ export function install(storage = globalThis.localStorage) {
       scrubPlaintext();
     } else raw.remove(STAGING_KEY);
   } catch { /* storage unavailable; the app reports it */ }
+  setBeforeExclusive(() => mode === 'unlocked' ? flush() : Promise.resolve());
   return status();
 }
 
-export async function enableEncryption(passphrase) {
+async function enableEncryptionCore(passphrase) {
   if (!installed) install();
   return sealedLock(() => enableUnderLock(passphrase));
 }
@@ -774,7 +817,16 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       try { await deletePhotoRecord(record.id); } catch { /* unreadable copy stays unused */ }
       continue;
     }
-    decrypted.push(await decryptPhotoRecord(opened.key, record));
+    const plainPhoto = await decryptPhotoRecord(opened.key, record);
+    decrypted.push(plainPhoto);
+    if (!record.sealed && globalThis.indexedDB) {
+      try {
+        const sealedPhoto = await encryptPhotoRecord(plainPhoto, opened.key);
+        await writePhotoRecord(sealedPhoto);
+      } catch {
+        unsealedPhotos.set(plainPhoto.id, plainPhoto);
+      }
+    }
   }
   memory = new Map(payload.entries);
   photoMemory.clear();
@@ -784,9 +836,12 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   iterations = opened.iterations;
   revision = payload.revision ?? 0;
   mode = 'unlocked';
-  unsaved = false;
+  unsaved = unsealedPhotos.size > 0;
+  dirtyData = false;
   lastWriteError = null;
+  lastPhotoError = unsealedPhotos.size ? 'A watch photo could not be sealed yet. Keep this tab open and save again.' : null;
   scrubPlaintext();
+  reserveBackupTracking();
   emit();
   return status();
 }
@@ -797,6 +852,7 @@ const saveFailedMessage = error =>
 
 export async function lock() {
   if (mode !== 'unlocked') return status();
+  if (noteDeferredLock()) return status();
   if (keyChangeInProgress) throw Error('Wait for the passphrase change to finish before locking.');
   if (disableInProgress) throw Error('Wait for protection turn off to finish before locking.');
   mode = 'locking';
@@ -820,7 +876,7 @@ export async function lock() {
 }
 
 // Turns protection off after checking the passphrase, restoring plaintext storage.
-export async function disableEncryption(passphrase) {
+async function disableEncryptionCore(passphrase) {
   if (disableInProgress) throw Error('Protection is already being turned off.');
   if (mode === 'locked') await unlock(passphrase);
   if (mode !== 'unlocked') throw Error('Passphrase protection is not on.');
@@ -841,16 +897,41 @@ async function disableUnderLock() {
     throw Error('Passphrase protection is still on because the Vault was locked before it could be turned off. Unlock the Vault and try again.');
   }
   disableInProgress = true;
+  // Plaintext copies written by this run. Cleanup after a failure removes a copy only while it is still
+  // exactly what this run wrote, so a save confirmed by another tab in the meantime survives.
+  const written = new Map();
+  const removeOwnCopies = () => {
+    for (const [key, value] of written) {
+      try { if (raw.get(key) === value) raw.remove(key); } catch { /* Left for the next startup scrub. */ }
+    }
+  };
   try {
     const entries = [...memory.entries()];
     const photos = [...photoMemory.values()];
-    for (const [key, value] of entries) raw.set(key, value);
     try {
+      for (const [key, value] of entries) {
+        raw.set(key, value);
+        written.set(key, String(value));
+      }
       await replaceRawPhotos(photos);
       requireCurrentEnvelope();
     } catch (error) {
-      scrubPlaintext();
+      removeOwnCopies();
       throw error;
+    }
+    // Another tab may have opened the app and scrubbed the plaintext copies, or saved over them, while the
+    // photo step was pending. Removing the envelope then would lose data, so keep it and report failure.
+    let photosIntact = true;
+    if (globalThis.indexedDB) {
+      const stored = await readRawPhotos();
+      const live = stored.filter(record => !record?.sealed);
+      photosIntact = live.length === photos.length && photos.every(record => live.some(item => item.id === record.id));
+    }
+    // Key check is synchronous and runs last, right before the envelope is removed.
+    const intact = entries.every(([key, value]) => raw.get(key) === String(value));
+    if (!intact || !photosIntact || mode !== 'unlocked' || !activeKey) {
+      removeOwnCopies();
+      throw Error('Passphrase protection is still on because the Vault changed while it was being turned off. Your data is unchanged. Reload and try again.');
     }
     raw.remove(SEALED_KEY);
     loadedEnvelope = null;
@@ -868,7 +949,7 @@ async function disableUnderLock() {
 
 const simulatedCrash = () => Object.assign(Error('Simulated crash'), { simulatedCrash: true });
 
-export async function changePassphrase(current, next) {
+async function changePassphraseCore(current, next) {
   if (mode !== 'unlocked') throw Error('Unlock the Vault first.');
   if (keyChangeInProgress) throw Error('A passphrase change is already in progress.');
   const header = readAtRestHeader(raw.get(SEALED_KEY));
@@ -995,7 +1076,7 @@ export async function verifyPersisted() {
 }
 
 export const hasUnsavedChanges = () => mode !== 'plain' && mode !== 'locked' &&
-  Boolean(unsaved || pendingCommits || pendingPhotos.size || lastWriteError || keyChangeInProgress || disableInProgress);
+  Boolean(unsaved || pendingCommits || pendingPhotos.size || lastWriteError || lastPhotoError || keyChangeInProgress || disableInProgress);
 
 // Test hooks (no secrets are exposed).
 export const _debug = {
@@ -1003,6 +1084,8 @@ export const _debug = {
   memorySize: () => memory.size,
   photoCount: () => photoMemory.size,
   rawKeys: () => raw.keys(),
+  enableEncryptionCore,
+  changePassphraseCore,
   rawGet: key => raw.get(key),
   // Test hook: 'phase1' stops right after the shadow photo writes, 'phase2' right after the envelope commit.
   simulateCrash: null,
@@ -1012,11 +1095,11 @@ export const _debug = {
       const proto = Object.getPrototypeOf(storage);
       for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) proto[name] = native[name];
     }
-    if (installed && globalThis.IDBObjectStore && native.getAll) {
-      for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = native[name];
+    if (installed && globalThis.IDBObjectStore && nativePhotos.getAll) {
+      for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = nativePhotos[name];
     }
     loadedEnvelope = null; pendingCommits = 0;
-    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; unsaved = false; keyChangeInProgress = false; disableInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; lastPhotoError = null; unsaved = false; keyChangeInProgress = false; disableInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
 };
 export { AT_REST_FORMAT };
 
@@ -1102,6 +1185,8 @@ function settingsPanel() {
   const box = make('div', undefined, 'vault-security'); box.id = 'vault-security';
   const heading = make('h3', 'Vault lock and encryption');
   const state = make('p'); state.id = 'vault-security-state'; state.setAttribute('role', 'status');
+  const pausedNote = make('p', PAUSED_PROTECTION_MESSAGE); pausedNote.id = 'vault-security-paused';
+  const exitNote = make('p', 'To move to an unprotected Vault, save a Full Vault backup, use Erase All, then import that backup.'); exitNote.id = 'vault-security-exit-note';
   const field = (id, text) => {
     const label = make('label', text); label.htmlFor = id;
     const input = make('input'); input.type = 'password'; input.id = id; input.autocomplete = 'new-password';
@@ -1137,19 +1222,21 @@ function settingsPanel() {
   const feedback = make('p'); feedback.setAttribute('role', 'status');
   const notes = make('ul');
   for (const text of DISCLOSURES) notes.append(make('li', text));
-  box.append(heading, state, passLabel, pass, confirmLabel, confirm, enable, lockNow, disable, changeBox, autoLabel, auto, feedback, notes);
+  box.append(heading, state, pausedNote, exitNote, passLabel, pass, confirmLabel, confirm, enable, lockNow, disable, changeBox, autoLabel, auto, feedback, notes);
   settings.append(box);
 
   const refresh = () => {
     const s = status();
     state.textContent = s.mode === 'plain' ? 'Passphrase protection is off. Your Vault is stored without encryption on this device.'
       : s.locked ? 'Your Vault is locked and encrypted.' : 'Passphrase protection is on. Your Vault is encrypted on this device.';
-    enable.hidden = s.mode !== 'plain';
-    confirmLabel.hidden = confirm.hidden = s.mode !== 'plain';
-    passLabel.hidden = pass.hidden = s.mode === 'locked';
-    disable.hidden = s.mode !== 'unlocked';
+    enable.hidden = enable.disabled = true;
+    confirmLabel.hidden = confirm.hidden = true;
+    passLabel.hidden = pass.hidden = true;
+    disable.hidden = disable.disabled = true;
+    changeBox.hidden = true;
+    exitNote.hidden = s.mode === 'plain';
     lockNow.hidden = s.mode !== 'unlocked';
-    changeBox.hidden = s.mode !== 'unlocked';
+    autoLabel.hidden = auto.hidden = s.mode === 'plain';
     auto.disabled = s.mode === 'plain';
     auto.value = String(s.autoLockMinutes);
     if (s.lastWriteError) feedback.textContent = 'A recent encrypted save failed: ' + s.lastWriteError;
@@ -1211,6 +1298,7 @@ function armAutoLock(onLocked) {
   const minutes = readSettings().autoLockMinutes;
   if (!minutes) return;
   timer = setTimeout(async () => {
+    if (noteDeferredLock()) return;
     try { await lock(); onLocked(); }
     catch (error) { showSaveError(error.message); armAutoLock(onLocked); }
   }, minutes * 60000);
@@ -1237,7 +1325,11 @@ export async function startVaultSecurity({ reload } = {}) {
     const activity = () => armAutoLock(showLock);
     for (const event of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(event, activity, { passive: true });
     // Drop the key when the page is hidden, closed or frozen.
+    window.addEventListener('vault-exclusive-ended', () => {
+      if (mode === 'unlocked') lock().then(() => { if (mode === 'locked') showLock(); }).catch(error => showSaveError(error.message));
+    });
     window.addEventListener('pagehide', () => {
+      if (noteDeferredLock()) return;
       if (mode !== 'unlocked' || keyChangeInProgress || disableInProgress) return;
       mode = 'locking';
       // Drop the key and decrypted copies only after the last encrypted save is confirmed.
@@ -1278,3 +1370,8 @@ export async function startVaultSecurity({ reload } = {}) {
 }
 
 export const isLocked = () => mode === 'locked';
+
+export const PAUSED_PROTECTION_MESSAGE = 'Passphrase protection is paused while we improve it. You can still save an encrypted backup.';
+export async function enableEncryption() { throw Error(PAUSED_PROTECTION_MESSAGE); }
+export async function disableEncryption() { throw Error(PAUSED_PROTECTION_MESSAGE); }
+export async function changePassphrase() { throw Error(PAUSED_PROTECTION_MESSAGE); }
