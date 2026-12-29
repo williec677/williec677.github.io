@@ -1,4 +1,4 @@
-import { JOURNAL, appendEntry, equal, createInbox, decodeEntries, publish, mergeEdit } from './recovery-journal.mjs';
+import { JOURNAL, inspectLog, appendEntry, equal, createInbox, decodeEntries, publish, mergeEdit } from './recovery-journal.mjs';
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
 // IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are
@@ -42,7 +42,7 @@ const external = [];
 function observe(event) {
   if (event.storageArea !== storageRef || !sharedStores.includes(event.key)) return;
   changes.set(event.key, event.newValue);
-  if (mode === 'unlocked' && event.oldValue !== undefined && !raw.get(JOURNAL)) {
+  if ((mode === 'unlocked' || mode === 'locking') && event.oldValue !== undefined && !raw.get(JOURNAL)) {
     external.push({ store: event.key, before: event.oldValue, after: event.newValue, kind: 'edit' });
   }
 }
@@ -235,7 +235,7 @@ async function readRawPhotos() {
       const req = native.getAll.call(tx.objectStore('photos'));
       tx.oncomplete = () => {
         const rows = req.result ?? [];
-        const committed = rows.filter(isPhotoEntry).map(row => row.id);
+        const committed = rows.filter(row => isPhotoEntry(row) && row.kind === 'photo').map(row => row.id);
         retirePhotos(committed).then(() => resolve(rows.filter(row => !isPhotoEntry(row))), reject);
       };
       tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
@@ -820,6 +820,51 @@ async function enableUnderLock(passphrase, attempt = 0) {
   return status();
 }
 
+// If localStorage is full, keep the encrypted reconciliation in the same
+// journal namespace in IndexedDB. Its revision ties it to the precise
+// envelope read on unlock. A newer envelope supersedes this checkpoint.
+async function deferReplay(payload, recovered) {
+  if (!globalThis.indexedDB) return;
+  const operation = crypto.randomUUID();
+  const entries = [];
+  for (const [store, after] of recovered.values) {
+    if (!sharedStores.includes(store)) continue;
+    const before = new Map(payload.entries).get(store) ?? null;
+    appendEntry(entries, operation, 'restore', store, before, after);
+  }
+  const body = await sealText(activeKey, JSON.stringify({
+    revision, entries, observations:recovered.retained
+  }), JOURNAL + operation);
+  await withPhotoStore('readwrite', store => {
+    native.put.call(store, {id:[JOURNAL, operation], operation, kind:'observe', body});
+  });
+}
+
+async function resumeReplay(payload, key) {
+  if (!globalThis.indexedDB) return [];
+  let request;
+  await withPhotoStore('readonly', store => { request = native.getAll.call(store); });
+  const rows = request.result.filter(row => isPhotoEntry(row) && row.kind === 'observe');
+  const opened = [];
+  for (const row of rows) {
+    let saved;
+    try { saved = JSON.parse(await openText(key, row.body, JOURNAL + row.operation)); }
+    catch {
+      showSaveError('An earlier recovery entry could not be opened. Its data has been kept.');
+      continue;
+    }
+    opened.push(row.id);
+    if (saved.revision !== (payload.revision ?? 0)) continue;
+    const current = new Map(payload.entries);
+    for (const entry of saved.entries) {
+      if ((current.get(entry.store) ?? null) === entry.before) current.set(entry.store, entry.after);
+    }
+    payload.entries = [...current];
+    payload.observations = saved.observations;
+  }
+  return opened;
+}
+
 export async function unlock(passphrase, { allowIncompletePhotoRecovery = false } = {}) {
   if (mode === 'locking') await writes.catch(() => {});
   return sealedLock(() => unlockUnderLock(passphrase, allowIncompletePhotoRecovery));
@@ -880,6 +925,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     const encrypted = await Promise.all(unsealed.map(row => encryptPhotoRecord(row, opened.key)));
     await applyPhotoChanges(encrypted, []);
   }
+  const deferred = await resumeReplay(payload, opened.key);
   observations = payload.observations ?? [];
   inbox = payload.inbox ?? await createInbox();
   const recovered = await replayShared(new Map(payload.entries), inbox);
@@ -894,9 +940,19 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   mode = 'unlocked';
   unsaved = false;
   lastWriteError = null;
-  if (recovered.changed || !payload.inbox) {
+  if (recovered.changed || !payload.inbox || deferred.length) {
     try { await commitMemory(); }
     catch (error) {
+      if (/quota/i.test(error.message) || error.name === 'QuotaExceededError') {
+        // Do not reclaim a single source byte until the Vault is durable.
+        if (!deferred.length) {
+          try { await deferReplay(payload, recovered); }
+          catch { /* The original envelope and the shared copy still exist. */ }
+        }
+        showSaveError('Storage is full. The separate copy was kept for recovery. Free space before continuing.');
+        emit();
+        return status();
+      }
       mode = 'locked';
       memory.clear();
       activeKey = inbox = null;
@@ -904,6 +960,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
       throw error;
     }
   }
+  await retirePhotos(deferred);
   if (!recovered.log && [...recovered.observed.keys()].some(store => sharedStores.includes(store))) {
     showSaveError('A separate copy was kept for recovery.');
   }
@@ -985,7 +1042,16 @@ export async function disableEncryption(passphrase) {
 async function replayShared(values, keys, attempt = 0) {
   const log = raw.get(JOURNAL);
   const start = new Map(plaintextEntries());
-  const entries = await decodeEntries(keys.secret, JSON.parse(log ?? '[]'));
+  let entries;
+  try {
+    const encoded = inspectLog(log);
+    if (!encoded) throw Error('Invalid journal');
+    entries = await decodeEntries(keys.secret, encoded);
+  } catch {
+    // Keep the sealed data available. Neither unreadable evidence nor
+    // its associated plaintext can safely be reclaimed.
+    return { values, log, observed:start, changed:false, retained:observations, unresolved:new Set([JOURNAL]) };
+  }
   if (raw.get(JOURNAL) !== log) {
     // A newer sibling entry supersedes the read made before decryption.
     if (attempt < 3) return replayShared(values, keys, attempt + 1);
@@ -995,6 +1061,7 @@ async function replayShared(values, keys, attempt = 0) {
   const observed = new Map(plaintextEntries());
   const retained = [];
   const unresolved = new Set();
+  if (entries.some(entry => entry.kind === 'quarantine')) unresolved.add(JOURNAL);
   let changed = false;
   for (const store of sharedStores) {
     const live = observed.get(store) ?? null;

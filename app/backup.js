@@ -15,6 +15,28 @@ const maxBackupBytes = 96 * 1024 * 1024;
 const COLLECTION = 'mrtictoctalk:collection:v1';
 const locked = (key, work) => (vaultStore.default ?? globalThis.VaultStore).locked(key, async () => work());
 
+// Historical exports could include a bare UUID receipt in held. Never
+// remove an owner record with an extra field, even one named rollback.
+function ownerRecords(data) {
+  if (!Array.isArray(data?.held)) return data;
+  const held = data.held.filter(row => !(row && Object.keys(row).length === 1 &&
+    typeof row.rollback === 'string' &&
+    /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(row.rollback)));
+  return held.length === data.held.length ? data : { ...data, held };
+}
+
+function ownerCopy(text) {
+  const data = jsonOr(text, null);
+  const cleaned = ownerRecords(data);
+  return data === cleaned ? text : JSON.stringify(cleaned);
+}
+
+function cleanRecoveryCopy() {
+  const text = localStorage.getItem(RECOVERY_KEY);
+  const cleaned = ownerCopy(text);
+  if (text !== cleaned && localStorage.getItem(RECOVERY_KEY) === text) localStorage.setItem(RECOVERY_KEY, cleaned);
+}
+
 const receipts = new WeakMap();
 function journalStorage(operation, owner) {
   return {
@@ -47,7 +69,7 @@ function journalStorage(operation, owner) {
 export function openBackupCollection() {
   const result = {};
   const normal = openCollection(journalStorage(null, result));
-  result.load = normal.load;
+  result.load = () => ownerRecords(normal.load());
   for (const method of Object.keys(normal)) {
     if (method === 'load') continue;
     result[method] = async (...args) => {
@@ -80,7 +102,7 @@ async function replayImport(snapshot) {
       const journal = readJournal();
       if (journal?.operation !== snapshot.operation) throw Error(CORRUPT_JOURNAL_MESSAGE);
       const current = localStorage.getItem(store);
-      const restored = replayStore(journal.entries, store, current, (original, written, live, steps) => {
+      let restored = replayStore(journal.entries, store, current, (original, written, live, steps) => {
         kept = true;
         if (live === null || written === null) return live;
         let target = JSON.parse(original), previous = JSON.parse(written);
@@ -111,6 +133,7 @@ async function replayImport(snapshot) {
         }
         return target === null ? null : JSON.stringify(target);
       });
+      if (store === COLLECTION || store === RECOVERY_KEY) restored = ownerCopy(restored);
       if (current === restored) return;
       appendEntry(journal.entries, snapshot.operation, 'restore', store, current, restored);
       localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(journal));
@@ -129,6 +152,27 @@ async function replayImport(snapshot) {
         }
         throw error;
       }
+    });
+  }
+  if (stores.has(COLLECTION) || stores.has(BINDERS_KEY)) {
+    await locked(BINDERS_KEY, () => {
+      const collection = openCollection().load();
+      const before = localStorage.getItem(BINDERS_KEY);
+      const data = jsonOr(before, null);
+      if (collection.error || !Array.isArray(data?.binders) || !data.assign ||
+          Array.isArray(data.assign) || typeof data.assign !== 'object') return;
+      const watches = new Set(collection.watches.map(row => row.id));
+      const binders = new Set(data.binders.map(row => row?.id));
+      const assign = Object.fromEntries(Object.entries(data.assign).filter(([id, binder]) =>
+        watches.has(id) && binders.has(binder)));
+      if (same(assign, data.assign)) return;
+      const journal = readJournal();
+      if (journal?.operation !== snapshot.operation) throw Error(CORRUPT_JOURNAL_MESSAGE);
+      const after = JSON.stringify({ ...data, assign });
+      appendEntry(journal.entries, snapshot.operation, 'restore', BINDERS_KEY, before, after);
+      localStorage.setItem(IMPORT_JOURNAL_KEY, JSON.stringify(journal));
+      localStorage.setItem(BINDERS_KEY, after);
+      if (localStorage.getItem(BINDERS_KEY) !== after) throw Error('Could not verify binder assignments.');
     });
   }
   return kept;
@@ -171,7 +215,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
   try { recovery.hidden = !localStorage.getItem(recoveryKey); }
   catch { /* The collection store reports unavailable storage. */ }
   recovery.addEventListener('click', () => operation(() => {
-    const raw = localStorage.getItem(recoveryKey);
+    const raw = ownerCopy(localStorage.getItem(recoveryKey));
     parseBackup(raw);
     download(raw, 'Vault-recovery.json', 'application/json');
     return 'Backup generated: your recovery copy is ready.';
@@ -242,7 +286,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
     const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
     const apart = splitPhotos(raw);
     const { main, extras, portfolio } = splitBackup(apart.rest);
-    const incoming = { ...parseBackup(main), backed_up_on: '' };
+    const incoming = { ...ownerRecords(parseBackup(main)), backed_up_on: '' };
     if (rawJournal() !== null) await recoverInterruptedImport(latestPhotos);
     const current = db.load();
     const recovering = Boolean(current.error);
@@ -763,6 +807,7 @@ export async function cleanupOrphanPhotoCopies() {
   try {
     await refreshEncrypted();
     await finishReceipt(pendingReceipt(), true);
+    if (rawJournal() === null) cleanRecoveryCopy();
     if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) return false;
   } catch { return false; }
   if (!globalThis.indexedDB) { memoryPhotoCopies = null; return false; }
@@ -779,6 +824,7 @@ export async function cleanupOrphanPhotoCopies() {
 export async function discardImportJournal() {
   const journal = readJournal();
   const before = rawJournal();
+  cleanRecoveryCopy();
   localStorage.removeItem(IMPORT_JOURNAL_KEY);
   if (localStorage.getItem(IMPORT_JOURNAL_KEY) !== null) throw Error('The recovery record could not be discarded. Nothing was changed.');
   try { await flushEncrypted(); }
@@ -830,6 +876,7 @@ async function recoverUnderLock(latestPhotos) {
   if (!journal) {
     // A damaged journal is reported, never silently ignored, and its photo recovery copy is kept.
     if (rawJournal() !== null) throw Error(CORRUPT_JOURNAL_MESSAGE);
+    cleanRecoveryCopy();
     await clearPhotoCopies();
     return false;
   }
@@ -1130,7 +1177,7 @@ export async function buildBundle({ db, latestPhotos, snapshot }) {
     collection,
     wishlist: Array.isArray(wishlist) ? wishlist : [],
     prefs: source.read(PREFS, {}),
-    recovery_copy: source.getItem(RECOVERY_KEY),
+    recovery_copy: ownerCopy(source.getItem(RECOVERY_KEY)),
     dismissed_ownership: source.getItem(DISMISSED_KEY)
   };
   bundle.counts = countBundle(bundle);
@@ -1278,6 +1325,13 @@ export function restoreQuestion(before, bundle, mode) {
 
 // Check the source independently of merged totals, while the rollback journal is still live.
 export async function restoreVerifiedBundle(bundle, before, { db, latestPhotos, reloadWishlist }) {
+  const collection = ownerRecords(bundle.collection);
+  if (collection !== bundle.collection) {
+    // Validate the declared source count against the file before migration.
+    const declared = bundle.counts?.held_records;
+    if (declared !== undefined && declared !== bundle.collection.held.length) throw Error('Held record totals did not match.');
+    bundle = { ...bundle, collection, counts: { ...bundle.counts, held_records: collection.held.length } };
+  }
   const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
   let normalized, source;
   const { check } = await stagedImport(latestPhotos, () => importBundle(bundle, {
@@ -1349,7 +1403,7 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
   const { mergeExtras, openExtras, splitBackup } = await import('../assets/js/vault-wear-log.js');
   const apart = splitPhotos(JSON.stringify(bundle.collection));
   const { main, extras, portfolio } = splitBackup(apart.rest);
-  const incoming = { ...parseBackup(main), backed_up_on: '' };
+  const incoming = { ...ownerRecords(parseBackup(main)), backed_up_on: '' };
   // Validate every photo in the bundle before anything is written.
   const bundlePhotos = [];
   if (apart.photos) {
@@ -1393,7 +1447,7 @@ export async function importBundle(bundle, { db, latestPhotos, reloadWishlist, m
     storage.setItem(PREFS, JSON.stringify(nextPrefs));
   }
   if (typeof bundle.recovery_copy === 'string' && localStorage.getItem(RECOVERY_KEY) === null) {
-    storage.setItem(RECOVERY_KEY, bundle.recovery_copy);
+    storage.setItem(RECOVERY_KEY, ownerCopy(bundle.recovery_copy));
   }
   if (typeof bundle.dismissed_ownership === 'string' && localStorage.getItem(DISMISSED_KEY) === null) {
     storage.setItem(DISMISSED_KEY, bundle.dismissed_ownership);
@@ -1652,7 +1706,14 @@ export function setupBundleTools({ db, latestPhotos, reload, reloadWishlist }) {
     const bundle = readBundle(raw);
     if (!bundle) throw Error('Choose a Full Vault bundle. Use Import backup above for older backup files.');
     const before = await buildBundle({ db, latestPhotos });
-    const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
+    const collection = ownerRecords(bundle.collection);
+  if (collection !== bundle.collection) {
+    // Validate the declared source count against the file before migration.
+    const declared = bundle.counts?.held_records;
+    if (declared !== undefined && declared !== bundle.collection.held.length) throw Error('Held record totals did not match.');
+    bundle = { ...bundle, collection, counts: { ...bundle.counts, held_records: collection.held.length } };
+  }
+  const mode = vaultIsEmpty(before) ? 'empty' : 'merge';
     if (!window.confirm(restoreQuestion(before, bundle, mode))) return 'Import cancelled.';
     let result;
     try {

@@ -2278,13 +2278,13 @@ for (const scenario of ['deleted binder','collection only','existing orphan','nu
     // Replay the precise tracked writes of an interrupted Replace, including
     // older journals with a null collection base and no legacy field.
     await assert.rejects(c.backup.stagedImport(c.latestPhotos,async journal => {
-      journal.base.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+      assert.equal(journal.keys[COLLECTION],c.storage.getItem(COLLECTION));
       await c.db.restore({...c.db.load(),watches:[{...c.watch,id:'incoming'}]},'replace',c.db.load().revision);
-      journal.writes.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+      (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'import',COLLECTION,journal.keys[COLLECTION],c.storage.getItem(COLLECTION));
       if (scenario !== 'collection only') {
-        journal.base.keys[bindersKey] = c.storage.getItem(bindersKey);
+        const binders = c.storage.getItem(bindersKey);
         save({binders:[binder],assign:{}});
-        journal.writes.keys[bindersKey] = c.storage.getItem(bindersKey);
+        (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'import',bindersKey,binders,c.storage.getItem(bindersKey));
       }
       c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
     },() => {
@@ -2529,8 +2529,8 @@ round8('R10-4 unreadable original allows photo recovery after a transient rollba
   c.storage.setItem(bindersKey,saved);
   c.photos[c.id] = originalPhoto;
   const journal = await c.backup.captureVaultSnapshot(c.latestPhotos);
-  journal.base.keys[COLLECTION] = journal.keys[COLLECTION] = 'broken';
-  journal.writes.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+  journal.keys[COLLECTION] = 'broken';
+  (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'import',COLLECTION,journal.keys[COLLECTION],c.storage.getItem(COLLECTION));
   journal.base.photos[c.id] = originalPhoto;
   c.photos[c.id] = incomingPhoto;
   journal.writes.photos[c.id] = Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(incomingPhoto))).toString('base64');
@@ -2552,9 +2552,8 @@ for (const saved of ['{bad','null','{}','{"binders":[]}','{"binders":[],"assign"
     const c = await fixture(t);
     c.storage.setItem(bindersKey,saved);
     const journal = await c.backup.captureVaultSnapshot(c.latestPhotos);
-    journal.base.keys[COLLECTION] = journal.keys[COLLECTION];
     await addWatch(c,{...item,model:'Imported'});
-    journal.writes.keys[COLLECTION] = c.storage.getItem(COLLECTION);
+    (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'import',COLLECTION,journal.keys[COLLECTION],c.storage.getItem(COLLECTION));
     c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
     await c.backup.recoverInterruptedImport(c.latestPhotos);
     assert.equal(c.storage.getItem(bindersKey),saved);
@@ -4134,7 +4133,8 @@ for (const variant of ['missing','fields','fields only','services','append','rev
     };
     await importRecords(c,source,'replace',/recovery copy/i);
     c.storage.failOn = null;
-    assert.equal(JSON.parse(c.storage.getItem(key)).published,0);
+    const plan = restoredCollection(JSON.parse(c.storage.getItem(key)));
+    assert.equal(c.storage.getItem(COLLECTION),landed ? plan.after : plan.before);
     const state = db.load(), row = state.watches[0];
     assert.deepEqual(row.vault.services,[missing ? changed12 : inspect12]);
     const extras = [changed12,polish12];
@@ -4322,13 +4322,22 @@ for (const [finding,variant] of [[2,'two'],[2,'notes'],[2,'rename'],[2,'fields']
       if (finding === 5 ? !state.watches[0].vault.services.length : state.watches[0].model !== 'Imported') return;
       c.onRead = null;
       await db.update({...state.watches[0],brand:'Concurrent'},state.revision);
-      c.storage.failOn = (name,text) => landed ? name === key && JSON.parse(text).published === 1 :
-        name === COLLECTION && Boolean(restoredCollection(JSON.parse(c.storage.getItem(key))));
+      if (landed) {
+        const remove = c.storage.removeItem.bind(c.storage);
+        const hook = t.mock.method(c.storage,'removeItem',name=>{
+          if (name===key) {
+            hook.mock.restore();
+            throw Error('Interrupted cleanup');
+          }
+          return remove(name);
+        });
+      } else c.storage.failOn = name=>name===COLLECTION && Boolean(restoredCollection(JSON.parse(c.storage.getItem(key))));
       throw Error('Interrupted verification');
     };
     await importRecords(c,source,'replace',/recovery copy/i);
     c.storage.failOn = null;
-    assert.equal(JSON.parse(c.storage.getItem(key)).published,0);
+    const plan = restoredCollection(JSON.parse(c.storage.getItem(key)));
+    assert.equal(c.storage.getItem(COLLECTION),landed ? plan.after : plan.before);
     const state = db.load(), row = state.watches[0];
     assert.deepEqual(row.vault.services,landed ? originalServices : services);
     if (variant === 'deleted') await db.remove(second.id,state.revision);
@@ -4562,9 +4571,8 @@ for (const [finding,variant] of [[2,'field'],[2,'services'],[2,'missing'],[2,'la
         const edit = variant === 'model' ? {services:[imported,imported]} : {brand:'Concurrent'};
         await db.update(c.shared.vaultEdit(edit,row),state.revision);
       }
-      if (finding === 4 && !failed) interruptCleanup = true;
-      else c.storage.failOn = (name,text) => failed ? name === COLLECTION :
-        name === key && JSON.parse(text).rollbackReceipt === 1;
+      if (!failed) interruptCleanup = true;
+      else c.storage.failOn = name => name===COLLECTION;
       throw Error('Verification interrupted');
     };
     await importRecords(c,source,'replace',/recovery copy/i);
@@ -4572,10 +4580,11 @@ for (const [finding,variant] of [[2,'field'],[2,'services'],[2,'missing'],[2,'la
     interruptCleanup = false;
     const journal = JSON.parse(c.storage.getItem(key));
     assert.ok(journal);
-    if (finding !== 4) assert.equal(journal.rollbackReceipt,0);
-    if (finding === 2 && failed) {
-      delete journal.rollbackReceipt;
-      delete journal.rollbackRejected;
+    const plan = restoredCollection(journal);
+    assert.equal(c.storage.getItem(COLLECTION),failed ? plan.before : plan.after);
+    if (finding===2 && failed) {
+      // Simulate a crash before the failed write was read back.
+      journal.entries = journal.entries.slice(0,plan.sequence);
       c.storage.setItem(key,JSON.stringify(journal));
     }
     if (finding === 4 && !failed) assert.equal(c.storage.getItem(COLLECTION),prior);
@@ -4835,24 +4844,27 @@ for (const [finding,variant] of [[2,'correct'],[2,'unchanged'],[2,'empty'],[3,'p
       if (state.watches.length !== 1 || !require('node:util').isDeepStrictEqual(state.watches[0].vault.services,imported)) return;
       c.onRead = null;
       await db.update({...state.watches[0],brand:'Concurrent'},state.revision);
-      c.storage.failOn = (name,text) => landed ? name === key && JSON.parse(text).rollbackReceipt === 1 :
-        name === COLLECTION && Boolean(restoredCollection(JSON.parse(c.storage.getItem(key))));
+      if (landed) {
+        const remove = c.storage.removeItem.bind(c.storage);
+        const hook = t.mock.method(c.storage,'removeItem',name=>{
+          if (name===key) {
+            hook.mock.restore();
+            throw Error('Interrupted cleanup');
+          }
+          return remove(name);
+        });
+      } else c.storage.failOn = name=>name===COLLECTION && Boolean(restoredCollection(JSON.parse(c.storage.getItem(key))));
       throw Error('Verification interrupted');
     };
     await importRecords(c,source,'replace',/recovery copy/i);
     c.storage.failOn = null;
     const journal = JSON.parse(c.storage.getItem(key));
-    assert.equal(journal.rollbackReceipt,0);
-    if (finding === 2 || finding === 3) {
-      // Stop at the checkpoint, or retain only Round 16 journal fields.
-      journal.rollbackRejected = 0;
-      if (finding === 3) {
-        journal.published = 0;
-        delete journal.rollbackReceipt;
-        delete journal.rollbackRejected;
-      }
+    const plan = restoredCollection(journal);
+    assert.equal(c.storage.getItem(COLLECTION),landed ? plan.after : plan.before);
+    if (finding===2 || finding===3) {
+      journal.entries = journal.entries.slice(0,plan.sequence);
       c.storage.setItem(key,JSON.stringify(journal));
-    } else if (!landed) assert.equal(journal.rollbackRejected,1);
+    } else if (!landed) assert.equal(journal.entries.at(-1).after,plan.before);
     const state = db.load();
     if (variant === 'delete') await db.remove(second.id,state.revision);
     const later = finding === 3 ? {services:[{...state.watches[0].vault.services[0],description:'Checked'}]} :
@@ -5057,12 +5069,16 @@ for (const [boundary,edit] of [
     };
     // Capture exactly what was durable at the target write, before any catch or finally block runs.
     let disk;
-    const stop = crashWrite15(t,c.storage,(name,value)=>{
-      const journal = JSON.parse(c.storage.getItem(key));
-      if (!journal?.rollbackRevision) return false;
-      if (boundary === 'after write') {
-        if (name !== COLLECTION || JSON.parse(value).revision !== journal.rollbackRevision) return false;
-      } else if (name !== key || journal.rollbackReceipt !== (pending ? 0 : 1)) return false;
+    const remove = c.storage.m.delete.bind(c.storage.m);
+    const stop = boundary==='after receipt' ? t.mock.method(c.storage.m,'delete',name=>{
+      if (name===key && restoredCollection(JSON.parse(c.storage.getItem(key)))) {
+        disk = new Map(c.storage.m);
+        throw Error('Interrupted cleanup');
+      }
+      return remove(name);
+    }) : crashWrite15(t,c.storage,(name,value)=>{
+      const plan = restoredCollection(JSON.parse(c.storage.getItem(key)));
+      if (!plan || (pending ? name!==key : name!==COLLECTION || plan.after!==value)) return false;
       disk = new Map(c.storage.m);
       return true;
     });
@@ -5071,9 +5087,10 @@ for (const [boundary,edit] of [
     assert.ok(disk);
     c.storage.m = disk;
     const journal = JSON.parse(c.storage.getItem(key)), state = db.load();
-    assert.equal(journal.rollbackReceipt,boundary === 'after receipt' ? 1 : 0);
-    assert.equal(journal.published,0);
-    assert.equal(JSON.parse(state.revision).revision,pending ? journal.rollbackServices.inputRevision : journal.rollbackRevision);
+    const plan = restoredCollection(journal);
+    assert.equal(plan.operation,journal.operation);
+    assert.equal(c.backup.importJournalState(),'active');
+    assert.equal(state.revision,pending ? plan.before : plan.after);
     assert.deepEqual(state.watches[0],{...(pending ? imported : original),brand:'Concurrent'});
     if (second) assert.deepEqual(state.watches[1],second);
     const later = {
@@ -5321,7 +5338,8 @@ for (const outcome of ['unrecorded rejection','rejected','landed']) {
     assert.ok(stopped);
     if (outcome !== 'rejected') c.storage.m = stopped;
     const journal = JSON.parse(c.storage.getItem(key));
-    assert.equal(journal.rollbackRejected,Number(outcome === 'rejected'));
+    assert.equal(journal.entries.at(-1).kind,outcome==='rejected' ? 'edit' : 'restore');
+    assert.equal(c.storage.getItem(COLLECTION),outcome==='landed' ? restoredCollection(journal).after : restoredCollection(journal).before);
     const state = db.load();
     if (outcome === 'landed') {
       assert.equal(state.watches.length,1);
@@ -6274,8 +6292,7 @@ for (const where of ['collection','recovery copy']) {
     await c.db.update({...state.watches[0],notes:'Imported'},state.revision);
     c.storage.setItem(recovery,JSON.stringify(backup));
     for (const key of [COLLECTION,recovery]) {
-      journal.base.keys[key] = journal.keys[key];
-      journal.writes.keys[key] = c.storage.getItem(key);
+      (await load('app/recovery-journal.mjs')).appendEntry(journal.entries,journal.operation,'import',key,journal.keys[key],c.storage.getItem(key));
     }
     c.storage.setItem(c.backup.IMPORT_JOURNAL_KEY,JSON.stringify(journal));
     assert.equal(c.backup.importJournalState(),'active');
@@ -8415,7 +8432,7 @@ round8('R26 review punctuation on a service location does not retain the failed 
 
 for (const scenario of ['marker','publication','cleanup']) {
   round8('R27-9 malformed '+scenario+' is never a witness',async t=>{
-    const {witnessDestination} = await load('app/vault-security-gate.js');
+    const {inspectLog} = await load('app/recovery-journal.mjs');
     const storage = new MemoryStorage();
     const marker = scenario === 'marker' ? '{bad' : JSON.stringify({
       nonce:'nonce', cleaning:Number(scenario === 'cleanup'),
@@ -8423,11 +8440,12 @@ for (const scenario of ['marker','publication','cleanup']) {
     });
     storage.setItem(recoveryKey30,marker);
     storage.m.set(COLLECTION,'{bad');
-    witnessDestination(storage,COLLECTION,storage.getItem(COLLECTION),false);
+    assert.equal(inspectLog(storage.getItem(recoveryKey30)),null);
     assert.equal(storage.getItem(recoveryKey30),marker);
     assert.equal(storage.getItem(COLLECTION),'{bad');
     if (scenario === 'marker') {
-      witnessDestination(storage,WISH,null,true);
+      assert.equal(inspectLog(storage.getItem(recoveryKey30)),null);
+      assert.equal(storage.getItem(WISH),null);
       assert.equal(storage.getItem(recoveryKey30),marker);
     }
   });
@@ -8439,7 +8457,8 @@ round8('R27-1 distinct storage handle witnesses a published Collection before re
   storage.m = c.storage.m;
   const db = c.shared.openCollection(storage);
   await db.remove(second.id,db.load().revision);
-  assert.equal(JSON.parse(storage.getItem(recoveryKey30)).intent.verified,1);
+  assert.equal(lastEntry30(storage.getItem(recoveryKey30)).store,COLLECTION);
+  assert.ok(!db.load().watches.some(row=>row.id===second.id));
   const expected = db.load().watches;
   reopen();
   await vault.unlock(PASS);
@@ -8532,7 +8551,7 @@ for (const legacy of [false,true]) {
     const key = c.backup.IMPORT_JOURNAL_KEY;
     if (legacy) {
       const raw = JSON.parse(c.storage.m.get(COLLECTION));
-      raw.held = [{rollback:journal.rollbackToken}];
+      raw.held = [{rollback:restoredCollection(journal).operation}];
       c.storage.m.set(COLLECTION,JSON.stringify(raw));
     }
     const db = c.shared.openCollection();
@@ -8554,7 +8573,7 @@ for (const legacy of [false,true]) {
       const set = c.storage.m.set.bind(c.storage.m);
       t.mock.method(c.storage.m,'set',(name,value)=>{
         if (name===COLLECTION && JSON.parse(value).watches.length===1) {
-          witnessed ||= JSON.parse(c.storage.m.get(key) ?? 'null')?.rollbackReceipt===1;
+          witnessed ||= restoredCollection(JSON.parse(c.storage.m.get(key) ?? 'null'))?.operation===journal.operation;
         }
         return set(name,value);
       });

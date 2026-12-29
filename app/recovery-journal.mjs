@@ -185,9 +185,28 @@ export async function decodeEntries(secret, log) {
   }));
 }
 
+export function inspectLog(text) {
+  if (text === null) return [];
+  try {
+    const entries = JSON.parse(text);
+    if (Array.isArray(entries) && entries.every((entry, i) =>
+      entry?.sequence === i + 1 && typeof entry.operation === 'string' && entry.operation &&
+      typeof entry.store === 'string' && entry.store &&
+      ['edit', 'remove', 'disable', 'restore', 'cleanup', 'quarantine'].includes(entry.kind) &&
+      typeof entry.wrapped === 'string' && typeof entry.body?.iv === 'string' &&
+      typeof entry.body?.data === 'string')) return entries;
+  } catch { /* Retain the original bytes for repair. */ }
+  return null;
+}
+
 export async function publish(storage, key, operation, kind, store, before, after) {
   const original = storage.getItem(JOURNAL);
-  const log = JSON.parse(original ?? '[]');
+  let log = inspectLog(original);
+  if (!log) {
+    log = [await encodeEntry(key, { operation:crypto.randomUUID(), kind:'quarantine',
+      sequence:1, store:JOURNAL, before:original, after:null })];
+    console.warn('A damaged Vault journal was preserved for recovery.');
+  }
   const entry = await encodeEntry(key, { operation, store, kind, before, after, sequence: log.length + 1 });
   if (storage.getItem(JOURNAL) !== original || storage.getItem(store) !== before) {
     throw Error('The Vault changed in another tab. Try again.');
@@ -214,7 +233,7 @@ export async function independentWrite(storage, store, before, after, request) {
   const signature = request && JSON.stringify([store, request]);
   const operation = retries.get(signature) ?? crypto.randomUUID();
   if (signature && retries.has(signature)) {
-    const log = JSON.parse(storage.getItem(JOURNAL) ?? '[]');
+    const log = inspectLog(storage.getItem(JOURNAL)) ?? [];
     if (log.some(entry => entry.operation === operation && entry.store === store)) {
       throw Error('This addition is awaiting recovery.');
     }

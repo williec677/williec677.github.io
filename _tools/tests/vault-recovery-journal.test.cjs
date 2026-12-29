@@ -113,9 +113,23 @@ test('Muse 30: protected journal metadata contains no plaintext, digest or publi
   const text = JSON.stringify([{ model: 'Private model', notes: 'low entropy' }]);
   await journal.independentWrite(db, store, null, text, first);
   const encoded = db.getItem(journal.JOURNAL);
-  assert.doesNotMatch(encoded, /Private model|low entropy|nonce|digest|retry|seen|3500/);
+  const metadata = JSON.parse(encoded).map(({body,wrapped,...header})=>header);
+  assert.doesNotMatch(JSON.stringify(metadata), /Private model|low entropy|nonce|digest|retry|seen/);
+  assert.doesNotMatch(encoded, /Private model|low entropy|"target":3500/);
   const [entry] = JSON.parse(encoded);
   assert.deepEqual(Object.keys(entry).sort(), ['body','kind','operation','sequence','store','wrapped']);
   assert.equal((await db.entries())[0].after, text);
   await assert.rejects(journal.decodeEntries(keys.secret, [{...entry, store: wish}]));
+});
+
+test('A repair preserves a malformed journal without exposing the damaged bytes', async () => {
+  const db = storage();
+  db.setItem(journal.JOURNAL, '{private predecessor');
+  await journal.independentWrite(db, store, null, '[]', null);
+  const [damaged, edit] = await db.entries();
+  assert.equal(damaged.kind, 'quarantine');
+  assert.equal(damaged.before, '{private predecessor');
+  assert.equal(edit.sequence, 2);
+  assert.equal(db.getItem(store), '[]');
+  assert.ok(!db.getItem(journal.JOURNAL).includes('private predecessor'));
 });
