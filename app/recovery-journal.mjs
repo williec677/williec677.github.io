@@ -59,6 +59,7 @@ function sameSource(a, b) {
   return a.record.id != null && a.record.id === b.record.id;
 }
 
+const service = row => record(row) && !row.id && 'date' in row && 'cost' in row;
 function occurrences(source, destination) {
   const available = new Set(destination.keys());
   const pairs = new Map();
@@ -77,10 +78,14 @@ function occurrences(source, destination) {
   match((a,b) => a?.id != null && a.id === b?.id);
   match(sameSource);
   match((a,b) => a?.date && a.date === b?.date && 'total_cents' in a && 'total_cents' in b);
-  const service = row => record(row) && !row.id && 'date' in row && 'cost' in row;
   if (source.every(service) && destination.every(service)) {
     const fields = ['date', 'nextDate', 'cost', 'description'];
     match((a,b) => fields.filter(key => a[key] === b[key]).length === 3);
+    // A revision may change both price and next appointment. Resolve
+    // equivalent groups by occurrence, after reserving exact matches.
+    if (source.length === destination.length) {
+      match((a,b) => a.date === b.date && a.description === b.description);
+    }
     if (available.size === 1 && source.length - pairs.size === 1) {
       match((a,b) => a.cost === b.cost && a.date === b.date);
     }
@@ -151,6 +156,14 @@ export function mergeEdit(target, before, after) {
       if (target.some(item => sameSource(row,item))) continue;
       if (Array.isArray(row) && target.some(item => equal(item,row))) continue;
       result.set(target.length + slot, row);
+    }
+    // When the original occurrences are identical, preserve the order
+    // in which their independent corrections were saved. Do not use an
+    // exact match as an anchor to move a corrected duplicate past it.
+    if (target.length > 1 && target.every(row => service(row) && equal(row,target[0])) &&
+        before.length === target.length && prior.pairs.size === before.length &&
+        next.pairs.size === before.length && after.length === before.length) {
+      return [...next.pairs].sort((a,b) => a[1]-b[1]).map(([index]) => result.get(prior.pairs.get(index)));
     }
     // An insertion before a known occurrence retains that position even
     // when the sealed copy has additional predecessors.

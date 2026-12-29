@@ -1192,8 +1192,9 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
           for (const store of sharedStores) {
             const text = committed.get(store);
             if (!text || text !== raw.get(store)) continue;
-            await publish(rawStorage, inbox.recipient, crypto.randomUUID(), 'cleanup', store, text, null);
-            if (raw.get(store) === null) raw.remove(JOURNAL);
+            if (raw.get(JOURNAL) !== null) break;
+            const cleanup = await publish(rawStorage, inbox.recipient, crypto.randomUUID(), 'cleanup', store, text, null);
+            if (raw.get(store) === null && raw.get(JOURNAL) === cleanup) raw.remove(JOURNAL);
           }
         }
         await commitMemory();
@@ -1369,6 +1370,7 @@ async function replayShared(values, keys, attempt = 0, initialRead = null) {
     unresolved.add(JOURNAL);
     return { values, changed:false, log, observed, retained:observations, unresolved, witnessedOnly, interrupted };
   }
+  let missingBase = false;
   let changed = false;
   for (const store of sharedStores) {
     const live = observed.get(store) ?? null;
@@ -1494,6 +1496,13 @@ async function replayShared(values, keys, attempt = 0, initialRead = null) {
           // an existing note or target was edited last. Keep both stores
           // accessible instead of publishing over the independent copy.
           const existing = new Map((store === collection ? state.watches : state).map(row => [row.id,row]));
+          // With no retained predecessor, a replacement revision with
+          // no shared IDs cannot distinguish deletion from partial input.
+          if (store === collection && existing.size && (state.revision !== copy.revision || !copy.watches.length) &&
+              !copy.watches.some(row => existing.has(row.id))) {
+            missingBase = true;
+            continue;
+          }
           const field = store === collection ? 'notes' : 'target';
           const divergent = (store === collection ? copy.watches : copy).some(row =>
             existing.has(row.id) && row[field] != null && row[field] !== existing.get(row.id)[field]);
@@ -1519,6 +1528,21 @@ async function replayShared(values, keys, attempt = 0, initialRead = null) {
           if (heldCollision && !copy.watches.some(row => !state.watches.some(item => item.id === row.id))) {
             unresolved.add(store);
           } else {
+            // On the same revision, edits to a unique conflict alternative
+            // replace its prior value. Other revisions can carry independent
+            // alternatives for the same watch, so retain those separately.
+            if (store === collection && state.revision && state.revision === copy.revision &&
+                Array.isArray(state.conflicts) && Array.isArray(copy.conflicts)) {
+              const samePair = (a,b) => Array.isArray(a) && Array.isArray(b) && equal(a[0],b[0]) &&
+                a[1]?.id && a[1].id === b[1]?.id && equal({...a[1],notes:null},{...b[1],notes:null});
+              const matched = state.conflicts.filter(pair =>
+                state.conflicts.filter(row => samePair(pair,row)).length === 1 &&
+                copy.conflicts.filter(row => samePair(pair,row)).length === 1);
+              for (const pair of matched) {
+                const slot = state.conflicts.indexOf(pair);
+                state.conflicts[slot] = copy.conflicts.find(row => samePair(pair,row));
+              }
+            }
             state = original === null ? copy : mergeEdit(state, empty, copy);
             if (store === collection && original !== null) state.revision = parse(original).revision;
           }
@@ -1570,6 +1594,7 @@ async function replayShared(values, keys, attempt = 0, initialRead = null) {
     }
     if (unresolved.has(store) && baseline && !retained.includes(baseline)) retained.push(baseline);
   }
+  if (missingBase) throw Error('Collection recovery needs a matching copy. Both versions have been kept.');
   if (retained.length !== observations.length) changed = true;
   return { values, changed, log, observed, retained, unresolved, witnessedOnly, interrupted };
 }
