@@ -1369,7 +1369,16 @@ test('1f review: a quota error copying the second private key must not leave a p
   c.storage.setItem(WISH, JSON.stringify([wanted]));
   const a = await load('app/collection-store.js');
   a.install(c.storage);
-  t.after(() => a._debug.reset(c.storage));
+  const guardBefore = new Set(globalThis.__vaultWriteGuard?.owners ?? []);
+  t.after(() => {
+    a._debug.reset(c.storage);
+    // This test ends locked. Restore only the guard state that later, separate tests started with.
+    const guard = globalThis.__vaultWriteGuard;
+    if (guard) {
+      for (const owner of [...guard.owners]) if (!guardBefore.has(owner)) guard.release(owner);
+      for (const owner of guardBefore) if (!guard.owners.has(owner)) guard.acquire(owner);
+    }
+  });
   await a._debug.enableEncryptionCore(PASS);
   c.storage.failOn = key => key === WISH;
   await assert.rejects(a.disableEncryption(PASS), /Passphrase protection is paused/);
