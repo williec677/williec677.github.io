@@ -71,12 +71,16 @@ async function openEraseDialog({ verify }) {
   await db.add({ brand: 'Omega', model: 'Speedmaster', reference: '310' }, db.load().revision);
 
   let slowPhase = false;
-  const latestPhotos = async () => ({
-    exportAll: async () => {
-      if (slowPhase) await new Promise(r => setTimeout(r, 40));
-      return {};
-    }
-  });
+  let failExport = false;
+  const latestPhotos = async () => {
+    if (failExport) throw new Error('photo store busy');
+    return {
+      exportAll: async () => {
+        if (slowPhase) await new Promise(r => setTimeout(r, 40));
+        return {};
+      }
+    };
+  };
   const bundleObj = await backup.buildBundle({ db, latestPhotos });
   const file = new Blob([JSON.stringify(bundleObj)], { type: 'application/json' });
   const dom = mockDOM();
@@ -91,7 +95,11 @@ async function openEraseDialog({ verify }) {
   }
   dom.get('erase-confirm-text').value = 'ERASE';
   await dom.get('erase-confirm-text').trigger('input');
-  return { dom, storage, setSlow(v) { slowPhase = v; } };
+  return {
+    dom, storage,
+    setSlow(v) { slowPhase = v; },
+    setFailExport(v) { failExport = v; }
+  };
 }
 
 test('double click on the final Erase button starts only one erase run', async () => {
@@ -123,10 +131,39 @@ test('an out-of-date backup check resets the erase flag and button', async () =>
   assert.equal(storage.getItem('mrtictoctalk:collection:v1') !== null, true, 'out-of-date erase must not delete data');
   assert.equal(globalThis.__replaceCalls, 0);
   assert.equal(dom.get('erase-confirm').disabled, false, 'button is enabled again after the out-of-date early return');
-  // A later click must be able to run, which proves the erase flag was reset.
-  const before = dom.get('erase-dialog-feedback').textContent;
+
+  // Clear feedback and click again: if the erase flag were stuck true, the handler would return early
+  // without rewriting feedback, and a subsequent erase-without-backup click would also be ignored.
+  dom.get('erase-dialog-feedback').textContent = '';
+  dom.get('erase-verify-status').textContent = '';
   await dom.get('erase-confirm').trigger('click');
   assert.equal(storage.getItem('mrtictoctalk:collection:v1') !== null, true);
-  assert.notEqual(dom.get('erase-dialog-feedback').textContent, '');
-  assert.equal(typeof before, 'string');
+  assert.match(dom.get('erase-dialog-feedback').textContent, /nothing was erased/i, 'second click ran and rewrote the out-of-date message');
+  assert.match(dom.get('erase-verify-status').textContent, /nothing was erased/i, 'second click ran showOutOfDate()');
+
+  // Switching to erase-without-backup and clicking confirm must now complete the erase.
+  await dom.get('erase-without-backup').trigger('click');
+  await dom.get('erase-confirm').trigger('click');
+  assert.equal(globalThis.__replaceCalls, 1, 'erase ran after out-of-date reset, proving erasing flag was reset');
+  assert.equal(storage.getItem('mrtictoctalk:collection:v1'), null, 'erase completed');
+});
+
+test('a failed backup check says nothing was erased and resets the erase flag and button', async () => {
+  const eraseSrc = require('node:fs').readFileSync(path.join(root, 'app/erase.js'), 'utf8');
+  assert.match(eraseSrc, /Could not verify your backup, so nothing was erased:/, 'backupOutOfDate catch wording must say nothing was erased');
+
+  const { dom, storage, setFailExport } = await openEraseDialog({ verify: true });
+  setFailExport(true);
+  await dom.get('erase-confirm').trigger('click');
+  assert.equal(storage.getItem('mrtictoctalk:collection:v1') !== null, true, 'failed backup check must not delete data');
+  assert.equal(globalThis.__replaceCalls, 0);
+  assert.equal(dom.get('erase-confirm').disabled, false, 'button is enabled again after a failed backup check');
+  assert.match(dom.get('erase-dialog-feedback').textContent, /nothing was erased/i, 'feedback must say nothing was erased');
+
+  // Switching to erase-without-backup and clicking confirm must now complete the erase, proving erasing was reset.
+  setFailExport(false);
+  await dom.get('erase-without-backup').trigger('click');
+  await dom.get('erase-confirm').trigger('click');
+  assert.equal(globalThis.__replaceCalls, 1, 'later click completed erase, proving erasing flag was reset');
+  assert.equal(storage.getItem('mrtictoctalk:collection:v1'), null, 'erase completed on retry');
 });

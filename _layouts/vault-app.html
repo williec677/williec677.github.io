@@ -9,7 +9,7 @@
   frame-ancestors 'none' cannot be set in a <meta> policy and will be enforced with X-Frame-Options /
   frame-ancestors through Cloudflare HTTP response headers.
   {%- endcomment -%}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3eFtoJbw3SIcH7l17U/t/3C44OkEyBqYzcr+rgGz7EY='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VcMtolzma9T2ccu0nvfb5xKwXlVTCSXg/sNG4I53Otg='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171c20">
@@ -679,49 +679,7 @@ function getWriteGuard() {
       }
     } catch { /* IndexedDB unavailable. */ }
   }
-  try {
-    const s = globalThis.localStorage;
-    if (s) {
-      const proto = Object.getPrototypeOf(s);
-      for (const m of ['setItem', 'removeItem', 'clear']) {
-        const orig = proto[m];
-        const wrapped = function (...args) {
-          if (owners.size > 0 && this === globalThis.localStorage && !(bypassCaptured && wrapped.allowBypass)) throw err();
-          return orig.apply(this, args);
-        };
-        wrapped[mark] = true;
-        wrapped.allowBypass = true;
-        wrapped.__vaultLoadGuardOrig = orig;
-        proto[m] = wrapped;
-      }
-    }
-  } catch { /* Storage unavailable. */ }
-  try {
-    if (globalThis.IDBObjectStore?.prototype) {
-      for (const m of ['put', 'add', 'delete', 'clear']) {
-        const orig = globalThis.IDBObjectStore.prototype[m];
-        const wrapped = function (...args) {
-          if (owners.size > 0 && !(bypassCaptured && wrapped.allowBypass)) throw err();
-          return orig.apply(this, args);
-        };
-        wrapped[mark] = true;
-        wrapped.allowBypass = true;
-        wrapped.__vaultLoadGuardOrig = orig;
-        globalThis.IDBObjectStore.prototype[m] = wrapped;
-      }
-    }
-    if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
-      const orig = globalThis.IDBFactory.prototype.deleteDatabase;
-      const wrapped = function (...args) {
-        if (owners.size > 0) throw err();
-        return orig.apply(this, args);
-      };
-      wrapped[mark] = true;
-      wrapped.allowBypass = false;
-      wrapped.__vaultLoadGuardOrig = orig;
-      globalThis.IDBFactory.prototype.deleteDatabase = wrapped;
-    }
-  } catch { /* IndexedDB unavailable. */ }
+  reapply();
   const guard = {
     owners,
     acquire(id) { owners.add(id); reapply(); },
@@ -808,9 +766,10 @@ function clearBootRetry() {
   } catch { /* Optional. */ }
 }
 
-// A failed load must never delete the saved app files. Fresh copies are downloaded past the
-// service worker (?v=VERSION bypasses it) and hash checked; only when every one is complete and
-// matches is the saved copy replaced. Any failure, partial response or hang leaves it untouched.
+// Fresh copies are downloaded past the service worker (?v=VERSION bypasses it) and hash checked;
+// a failed download, hash mismatch or timeout before writing leaves the saved app files untouched.
+// If a cache write fails partway, earlier copies are restored; only if restoring also fails is
+// that version's saved shell cache deleted so a mixed set cannot load.
 const SHELL_REFRESH_TIMEOUT_MS = 6000;
 async function refreshShellFromNetwork() {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
@@ -920,11 +879,13 @@ if (hasExistingVaultState()) {
   try {
     if (SEALED_KEYS.some(k => localStorage.getItem(k) !== null)) blockBootWrites();
   } catch { blockBootWrites(); }
+  globalThis.__vaultAppBooted = false;
   let bootTimer = setTimeout(() => { bootTimer = null; showBootFailure(); }, 10000);
   vaultReady.then(() => import('./app.js')).then(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
+    globalThis.__vaultAppBooted = true;
     removeBootWriteGuard();
-    if (!getWriteGuard().active()) clearBootRetry();
+    if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) clearBootRetry();
     hideBootFailure();
     document.removeEventListener('click', captureBootTab, true);
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();

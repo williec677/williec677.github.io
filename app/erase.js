@@ -509,7 +509,7 @@ export function setupErase({ db, latestPhotos, status } = {}) {
     } catch (error) {
       erasing = false;
       confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
-      feedback.textContent = 'Some data could not be erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
+      feedback.textContent = 'Could not verify your backup, so nothing was erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
       return;
     }
     if (outOfDate) {

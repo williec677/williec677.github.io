@@ -105,49 +105,7 @@ function getWriteGuard() {
       }
     } catch { /* IndexedDB unavailable. */ }
   }
-  try {
-    const s = globalThis.localStorage;
-    if (s) {
-      const proto = Object.getPrototypeOf(s);
-      for (const m of ['setItem', 'removeItem', 'clear']) {
-        const orig = proto[m];
-        const wrapped = function (...args) {
-          if (owners.size > 0 && this === globalThis.localStorage && !(bypassCaptured && wrapped.allowBypass)) throw err();
-          return orig.apply(this, args);
-        };
-        wrapped[mark] = true;
-        wrapped.allowBypass = true;
-        wrapped.__vaultLoadGuardOrig = orig;
-        proto[m] = wrapped;
-      }
-    }
-  } catch { /* Storage unavailable. */ }
-  try {
-    if (globalThis.IDBObjectStore?.prototype) {
-      for (const m of ['put', 'add', 'delete', 'clear']) {
-        const orig = globalThis.IDBObjectStore.prototype[m];
-        const wrapped = function (...args) {
-          if (owners.size > 0 && !(bypassCaptured && wrapped.allowBypass)) throw err();
-          return orig.apply(this, args);
-        };
-        wrapped[mark] = true;
-        wrapped.allowBypass = true;
-        wrapped.__vaultLoadGuardOrig = orig;
-        globalThis.IDBObjectStore.prototype[m] = wrapped;
-      }
-    }
-    if (globalThis.IDBFactory?.prototype?.deleteDatabase) {
-      const orig = globalThis.IDBFactory.prototype.deleteDatabase;
-      const wrapped = function (...args) {
-        if (owners.size > 0) throw err();
-        return orig.apply(this, args);
-      };
-      wrapped[mark] = true;
-      wrapped.allowBypass = false;
-      wrapped.__vaultLoadGuardOrig = orig;
-      globalThis.IDBFactory.prototype.deleteDatabase = wrapped;
-    }
-  } catch { /* IndexedDB unavailable. */ }
+  reapply();
   const guard = {
     owners,
     acquire(id) { owners.add(id); reapply(); },
@@ -234,9 +192,10 @@ function clearBootRetry() {
   } catch { /* Optional. */ }
 }
 
-// A failed load must never delete the saved app files. Fresh copies are downloaded past the
-// service worker (?v=VERSION bypasses it) and hash checked; only when every one is complete and
-// matches is the saved copy replaced. Any failure, partial response or hang leaves it untouched.
+// Fresh copies are downloaded past the service worker (?v=VERSION bypasses it) and hash checked;
+// a failed download, hash mismatch or timeout before writing leaves the saved app files untouched.
+// If a cache write fails partway, earlier copies are restored; only if restoring also fails is
+// that version's saved shell cache deleted so a mixed set cannot load.
 const SHELL_REFRESH_TIMEOUT_MS = 6000;
 async function refreshShellFromNetwork() {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
@@ -346,11 +305,13 @@ if (hasExistingVaultState()) {
   try {
     if (SEALED_KEYS.some(k => localStorage.getItem(k) !== null)) blockBootWrites();
   } catch { blockBootWrites(); }
+  globalThis.__vaultAppBooted = false;
   let bootTimer = setTimeout(() => { bootTimer = null; showBootFailure(); }, 10000);
   vaultReady.then(() => import('./app.js')).then(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
+    globalThis.__vaultAppBooted = true;
     removeBootWriteGuard();
-    if (!getWriteGuard().active()) clearBootRetry();
+    if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) clearBootRetry();
     hideBootFailure();
     document.removeEventListener('click', captureBootTab, true);
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();
