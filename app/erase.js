@@ -8,6 +8,7 @@ const vaultStillMatchesBackup = (...args) => backupMod.vaultStillMatchesBackup(.
 import { status as vaultStatus } from './collection-store.js';
 import { isLocked } from './vault-security-gate.js';
 import { readChangeToken, vaultHasData } from './vault-backup-token.js';
+import { readArchive } from './vault-organize.mjs';
 // Permanently Erase All Data for Collector's Vault (/app/).
 // Wipes every record the app can reach in this browser: current, legacy, recovery and
 // conflicting records in localStorage, sessionStorage, Vault IndexedDB databases (owner photos
@@ -298,6 +299,8 @@ function resumeHasVaultData(storage) {
     for (let i = 0; i < storage.length; i++) {
       if (storage.key(i)?.startsWith('mrtictoctalk:/collector-vault/:v1:')) return true;
     }
+    const prefsRaw = storage.getItem('mrtictoctalk:app-prefs:v1');
+    if (prefsRaw !== null && Object.keys(readArchive(JSON.parse(prefsRaw))).length) return true;
     return false;
   } catch { return true; }
 }

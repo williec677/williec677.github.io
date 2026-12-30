@@ -136,11 +136,11 @@ function getWriteGuard() {
 }
 function blockBootWrites() { getWriteGuard().acquire('boot'); }
 function removeBootWriteGuard() { getWriteGuard().release('boot'); }
-function hideBootFailure() {
-  if (!bootFailureShown) return;
+function hideBootFailure(force = false) {
+  if (!bootFailureShown || globalThis.__vaultAppBootFailed) return;
+  if (!force && getWriteGuard().active()) return;
   bootFailureShown = false;
   if (typeof document === 'undefined') return;
-  if (getWriteGuard().active()) return;
   for (const el of document.querySelectorAll('[data-vault-boot-error]')) el.remove();
   const main = document.querySelector('main');
   if (main) { main.hidden = false; main.inert = false; }
@@ -321,15 +321,15 @@ if (hasExistingVaultState()) {
           const m = typeof mod.status === 'function' ? mod.status().mode : null;
           let plain = false;
           try { plain = m === 'plain' && SEALED_KEYS.every(k => localStorage.getItem(k) === null); } catch { plain = false; }
-          if (!mod.isLocked() && (m === 'unlocked' || plain)) removeBootWriteGuard();
+          if (!mod.isLocked() && (m === 'unlocked' || plain)) { removeBootWriteGuard(); hideBootFailure(); }
           else blockBootWrites();
         };
         if (typeof mod.subscribe === 'function') mod.subscribe(sync);
         sync();
+        hideBootFailure(true);
       }).catch(() => { blockBootWrites(); showBootFailure(); });
     }
-    if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) clearBootRetry();
-    hideBootFailure();
+    if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) { clearBootRetry(); hideBootFailure(true); }
     document.removeEventListener('click', captureBootTab, true);
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();
   }).catch(() => {

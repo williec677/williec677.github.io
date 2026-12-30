@@ -316,9 +316,7 @@ function installChangeTracking() {
     if (!storage) return;
     const proto = Object.getPrototypeOf(storage);
     if (proto.__vaultChangeTracking) return;
-    const underneath = fn => (typeof fn === 'function' && fn.__vaultLoadGuard && fn.__vaultLoadGuardOrig)
-      ? underneath(fn.__vaultLoadGuardOrig) : fn;
-    const setItem = underneath(proto.setItem), removeItem = underneath(proto.removeItem), clear = underneath(proto.clear), getItem = underneath(proto.getItem);
+    const setItem = proto.setItem, removeItem = proto.removeItem, clear = proto.clear, getItem = proto.getItem;
     proto.setItem = function (key, value) {
       const k = String(key);
       if (this !== globalThis.localStorage || !trackedKey(k)) return setItem.call(this, key, value);
@@ -342,6 +340,9 @@ function installChangeTracking() {
       if (this === globalThis.localStorage) noteChange();
       return result;
     };
+    proto.setItem.__vaultChangeTrackingOrig = setItem;
+    proto.removeItem.__vaultChangeTrackingOrig = removeItem;
+    proto.clear.__vaultChangeTrackingOrig = clear;
     proto.__vaultChangeTracking = true;
   } catch { /* Storage unavailable. */ }
 }

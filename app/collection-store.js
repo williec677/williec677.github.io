@@ -9,7 +9,7 @@ import {
 import { beginChange, endChange, noteChange, reserveBackupTracking } from './vault-backup-token.js';
 import { noteDeferredLock, setBeforeExclusive } from './vault-exclusive.js';
 
-export const FAIL_CLOSED_GUARD_SUPPORT = true;
+export const FAIL_CLOSED_GUARD_SUPPORT = 2;
 export const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 export const STAGING_KEY = 'mrtictoctalk:vault-sealed-staging:v1';
 export const SETTINGS_KEY = 'mrtictoctalk:vault-lock-settings:v1';
@@ -32,6 +32,7 @@ export const isPrivateKey = key => typeof key === 'string' &&
   (PRIVATE_KEYS.includes(key) || key.startsWith(LEGACY_PREFIX));
 
 const native = {};
+const rawNative = {};
 const nativePhotos = {};
 let installed = false;
 let storageRef = null;
@@ -59,10 +60,10 @@ const pendingPhotos = new Set();
 const listeners = new Set();
 
 const raw = {
-  get: key => native.getItem.call(storageRef, key),
-  set: (key, value) => native.setItem.call(storageRef, key, String(value)),
-  remove: key => native.removeItem.call(storageRef, key),
-  keys: () => Array.from({ length: native.length.call(storageRef) }, (_, i) => native.key.call(storageRef, i))
+  get: key => rawNative.getItem.call(storageRef, key),
+  set: (key, value) => rawNative.setItem.call(storageRef, key, String(value)),
+  remove: key => rawNative.removeItem.call(storageRef, key),
+  keys: () => Array.from({ length: rawNative.length.call(storageRef) }, (_, i) => rawNative.key.call(storageRef, i))
 };
 
 const lockedError = () => Error('Your Vault is locked. Enter your passphrase to unlock it.');
@@ -109,8 +110,21 @@ function installStorage(storage) {
   // encrypted saves after unlock are not sent back through the guard.
   const underneath = fn => (typeof fn === 'function' && fn.__vaultLoadGuard && fn.__vaultLoadGuardOrig)
     ? underneath(fn.__vaultLoadGuardOrig) : fn;
-  for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) native[name] = underneath(proto[name]);
+  const unwrapAll = fn => {
+    let cur = fn;
+    while (typeof cur === 'function') {
+      if (cur.__vaultLoadGuard && cur.__vaultLoadGuardOrig) cur = cur.__vaultLoadGuardOrig;
+      else if (cur.__vaultChangeTrackingOrig) cur = cur.__vaultChangeTrackingOrig;
+      else break;
+    }
+    return cur;
+  };
+  for (const name of ['getItem', 'setItem', 'removeItem', 'key', 'clear']) {
+    native[name] = underneath(proto[name]);
+    rawNative[name] = unwrapAll(proto[name]);
+  }
   native.length = Object.getOwnPropertyDescriptor(proto, 'length').get;
+  rawNative.length = native.length;
   const isLocal = target => target === storageRef;
   Object.defineProperties(proto, {
     getItem: { configurable: true, writable: true, value: function (key) {
@@ -584,6 +598,7 @@ export async function refreshEncrypted() {
     pendingRotation = rotation;
     pendingRotationPhotos = rotation ? pendingRotationPhotosOf(envelope) : null;
     photoMemory.clear();
+    unsealedPhotos.clear();
     for (const photo of photos) photoMemory.set(photo.id, photo);
     emit();
     return true;
@@ -772,6 +787,7 @@ async function enableUnderLock(passphrase) {
   scrubPlaintext();
   memory = new Map(entries);
   photoMemory.clear();
+  unsealedPhotos.clear();
   for (const record of photos) photoMemory.set(record.id, record);
   salt = newSalt;
   iterations = ITERATIONS;
@@ -808,6 +824,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
         pendingRotationPhotos = null;
         memory = new Map();
         photoMemory.clear();
+        unsealedPhotos.clear();
         if (error?.photoRotationIncomplete) {
           throw Object.assign(Error('One or more of your owner photos is missing or cannot be decrypted after a passphrase change, ' +
             'for example because the browser cleared stored photos. Your watches are safe. You can try again, or choose Unlock anyway to open your watches and keep every photo that can still be read.'), {
@@ -829,6 +846,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   } else await deleteOrphanShadows(pendingRotation);
   const stored = await readRawPhotos();
   const photos = incompleteRecovery ? stored.filter(isLivePhotoRecord) : await resolveLivePhotos(stored, opened.key, pendingRotation);
+  unsealedPhotos.clear();
   const decrypted = [];
   for (const record of photos) {
     if (incompleteRecovery && !(await canDecryptPhoto(opened.key, record, record.id))) {
@@ -886,6 +904,7 @@ export async function lock() {
   const key = activeKey;
   memory = new Map();
   photoMemory.clear();
+  unsealedPhotos.clear();
   salt = null;
   mode = 'locked';
   await writes.catch(() => {});
@@ -959,6 +978,7 @@ async function disableUnderLock() {
     activeKey = null;
     memory = new Map();
     photoMemory.clear();
+    unsealedPhotos.clear();
     mode = 'plain';
     emit();
     return status();
@@ -1119,7 +1139,7 @@ export const _debug = {
       for (const name of ['getAll', 'put', 'delete', 'clear']) IDBObjectStore.prototype[name] = nativePhotos[name];
     }
     loadedEnvelope = null; pendingCommits = 0;
-    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; lastPhotoError = null; unsaved = false; keyChangeInProgress = false; disableInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); }
+    installed = false; mode = 'plain'; pendingRotation = null; pendingRotationPhotos = null; _debug.simulateCrash = null; lastWriteError = null; lastPhotoError = null; unsaved = false; keyChangeInProgress = false; disableInProgress = false; writes = Promise.resolve(); activeKey = null; memory = new Map(); photoMemory.clear(); unsealedPhotos.clear(); }
 };
 export { AT_REST_FORMAT };
 
@@ -1360,6 +1380,7 @@ export async function startVaultSecurity({ reload } = {}) {
       flush().then(() => {
         if (mode !== 'locking') return;
         memory = new Map(); photoMemory.clear(); salt = null; mode = 'locked';
+        unsealedPhotos.clear();
         if (activeKey === key) activeKey = null;
         globalThis.__vaultLoadGuard?.hold?.();
         emit();
