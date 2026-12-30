@@ -2295,3 +2295,13 @@ Window checked: ~2026-12-29 12:15 PM ET through ~2026-12-29 6:16 PM ET. Publishe
 | 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
 
 Window checked: ~2026-12-29 6:16 PM ET through ~2026-12-30 8:30 AM ET. Published: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/
+
+## Check run 2026-12-30 ~12:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-30 | CHECK RUN: ~12:20 PM ET. Window ~2026-12-30 8:30 AM ET through ~2026-12-30 12:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Quill & Pad, Deployant RSS; WatchPro, WatchTime and r/Watches (403), montre24 feed (404, news page fetched); web search; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-30 | Hodinkee Year In Review #3 (Rexhep Rexhepi RRCHF), Monochrome Best Calendar Watches of 2026 recap; montre24 Dec 30 rewrites: Orient Kamasu four US dial colors (skipped Dec 28), Seiko 5 Sports HDB020K1 Mountain Bike GMT (skipped Dec 28, announced ~Dec 23, Asia only), Casio WS-1900H-2AV (UK GBP 45, launched ~Dec 22), Citizen Collection PC1015-67Y and PR1046-57Y sakura limited editions (announced ~Dec 28, Japan only, JPY 73,700, on sale Jan 14 2027); Rolex 2027 list chatter (rumor already covered Dec 24). | RSS, montre24, stupidDOPE, Gizmochina, web search | Skipped: year end recaps, older releases with delayed writeups, Japan or UK only minor releases, rumor already covered |
+| 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-30 8:30 AM ET through ~2026-12-30 12:20 PM ET. Published: none.
