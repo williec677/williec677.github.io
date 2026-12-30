@@ -898,7 +898,7 @@ async function openSealedOrStaging(passphrase) {
       if (sealed !== null && raw.get(DAMAGED_SEALED_KEY) === null) raw.set(DAMAGED_SEALED_KEY, sealed);
       raw.set(SEALED_KEY, staging);
       if (raw.get(SEALED_KEY) !== staging) throw Error('The saved Vault did not match after saving.');
-      raw.remove(STAGING_KEY);
+      // Keep the staging copy until a later startup proves the saved sealed key itself opens.
       return { envelope: staging, opened, recovered: true };
     } catch (error) {
       if (sealedError) throw sealedError;
@@ -1099,7 +1099,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     }
     const plainPhoto = await decryptPhotoRecord(opened.key, record);
     decrypted.push(plainPhoto);
-    if (!isReadOnly && !record.sealed && globalThis.indexedDB) {
+    if (!isReadOnly && !chosen.recovered && !record.sealed && globalThis.indexedDB) {
       try {
         await sealAndVerifyPhoto(plainPhoto, opened.key);
       } catch {
@@ -1141,7 +1141,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   }
   try {
     const stagingLeft = raw.get(STAGING_KEY);
-    if (stagingLeft !== null && raw.get(SEALED_KEY) === envelope) raw.remove(STAGING_KEY);
+    if (!chosen.recovered && stagingLeft !== null && raw.get(SEALED_KEY) === envelope) raw.remove(STAGING_KEY);
   } catch { /* Keep staging if it cannot be removed safely. */ }
   globalThis.__vaultLoadGuard?.release?.();
   emit();

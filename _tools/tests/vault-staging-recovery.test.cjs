@@ -186,8 +186,17 @@ test('Case A: damaged sealed key with a valid staging copy stays locked, keeps s
   await store.unlock(PASS);
   assert.equal(store.status().mode, 'unlocked');
   assert.equal(storage.m.get(DAMAGED), '{"corrupted":true', 'damaged text kept separately');
-  assert.equal(storage.m.has(STAGING), false);
+  assert.equal(storage.m.get(SEALED), good, 'staging promoted to sealed key');
+  assert.equal(storage.m.get(STAGING), good, 'staging kept until a later startup proves the sealed key opens');
   assert.match(storage.getItem(COL), /Speedmaster/);
+
+  // A later startup opens the promoted sealed key directly, then removes the staging copy.
+  store = await fresh(storage, db);
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(storage.m.get(STAGING), good);
+  await store.unlock(PASS);
+  assert.equal(store.status().mode, 'unlocked');
+  assert.equal(storage.m.has(STAGING), false, 'staging removed only after sealed key opened on a later startup');
 });
 
 test('locked startup keeps a valid staging copy until the sealed key opens with the passphrase', async () => {
