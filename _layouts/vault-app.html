@@ -9,7 +9,7 @@
   frame-ancestors 'none' cannot be set in a <meta> policy and will be enforced with X-Frame-Options /
   frame-ancestors through Cloudflare HTTP response headers.
   {%- endcomment -%}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uzwHKV08pirZezcwVwI9GioHatbAe89WUEWOOq/5wmc='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-i6Go6o/+ERey4FnPHirvOCvttWZku3L+U73mCVNMk6s='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171c20">
@@ -884,7 +884,24 @@ if (hasExistingVaultState()) {
   vaultReady.then(() => import('./app.js')).then(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
     globalThis.__vaultAppBooted = true;
-    removeBootWriteGuard();
+    const guard = getWriteGuard();
+    if (!guard.owners.has('boot') || guard.owners.has('gate')) {
+      removeBootWriteGuard();
+    } else {
+      // An older cached gate did not take guard ownership. Keep blocking writes until the Vault is
+      // proven unlocked or plain, and fail closed if the gate cannot finish.
+      import('./vault-security-gate.js').then(g => g.ensureVaultSecurity()).then(mod => {
+        const sync = () => {
+          const m = typeof mod.status === 'function' ? mod.status().mode : null;
+          let plain = false;
+          try { plain = m === 'plain' && SEALED_KEYS.every(k => localStorage.getItem(k) === null); } catch { plain = false; }
+          if (!mod.isLocked() && (m === 'unlocked' || plain)) removeBootWriteGuard();
+          else blockBootWrites();
+        };
+        if (typeof mod.subscribe === 'function') mod.subscribe(sync);
+        sync();
+      }).catch(() => { blockBootWrites(); showBootFailure(); });
+    }
     if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) clearBootRetry();
     hideBootFailure();
     document.removeEventListener('click', captureBootTab, true);

@@ -310,7 +310,24 @@ if (hasExistingVaultState()) {
   vaultReady.then(() => import('./app.js')).then(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
     globalThis.__vaultAppBooted = true;
-    removeBootWriteGuard();
+    const guard = getWriteGuard();
+    if (!guard.owners.has('boot') || guard.owners.has('gate')) {
+      removeBootWriteGuard();
+    } else {
+      // An older cached gate did not take guard ownership. Keep blocking writes until the Vault is
+      // proven unlocked or plain, and fail closed if the gate cannot finish.
+      import('./vault-security-gate.js').then(g => g.ensureVaultSecurity()).then(mod => {
+        const sync = () => {
+          const m = typeof mod.status === 'function' ? mod.status().mode : null;
+          let plain = false;
+          try { plain = m === 'plain' && SEALED_KEYS.every(k => localStorage.getItem(k) === null); } catch { plain = false; }
+          if (!mod.isLocked() && (m === 'unlocked' || plain)) removeBootWriteGuard();
+          else blockBootWrites();
+        };
+        if (typeof mod.subscribe === 'function') mod.subscribe(sync);
+        sync();
+      }).catch(() => { blockBootWrites(); showBootFailure(); });
+    }
     if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) clearBootRetry();
     hideBootFailure();
     document.removeEventListener('click', captureBootTab, true);

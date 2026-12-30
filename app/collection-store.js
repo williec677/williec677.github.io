@@ -592,6 +592,8 @@ export async function refreshEncrypted() {
 
 // ---------- encrypted commit ----------
 async function commitMemory() {
+  if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
+  requireCurrentEnvelope();
   if (unsealedPhotos.size && globalThis.indexedDB && mode === 'unlocked' && activeKey) {
     for (const [id, plainPhoto] of [...unsealedPhotos.entries()]) {
       try {
@@ -606,8 +608,6 @@ async function commitMemory() {
       lastPhotoError = null;
     }
   }
-  if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
-  requireCurrentEnvelope();
   const key = activeKey;
   const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
   let envelope = await sealAtRest(key, salt, payload, iterations);
