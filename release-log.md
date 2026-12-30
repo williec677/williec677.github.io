@@ -2305,3 +2305,13 @@ Window checked: ~2026-12-29 6:16 PM ET through ~2026-12-30 8:30 AM ET. Published
 | 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
 
 Window checked: ~2026-12-30 8:30 AM ET through ~2026-12-30 12:20 PM ET. Published: none.
+
+## Check run 2026-12-30 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-30 | CHECK RUN: ~6:20 PM ET. Window ~2026-12-30 12:20 PM ET through ~2026-12-30 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, G-Central, Quill & Pad, Deployant, Horbiter, WatchAdvice RSS; aBlogtoWatch (522), WatchPro and r/Watches (403), montre24 feed (404, news page fetched); web search; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-30 | Hodinkee Year In Review #2 (Rolex Perpetual Padellone) and essay on the brand of the year; Worn & Wound My Year in Watches; WatchAdvice Blancpain Villeret Calendrier Chinois Year of the Fire Goat (already covered Dec 27); montre24 Dec 30 rewrites: RZE Seeker Archive Black ($299 USD per rzewatches.com, part of the Seeker lineup launched Nov 2026 and logged Nov 19), Enoksen Fly E03/L 38 mm Dirty Dozen ($450 per montre24; listed on Chronoscout by Dec 19, not a new launch); Rolex 2027 list chatter (rumor already covered Dec 24). | RSS, montre24, rzewatches.com, Chronoscout, web search | Skipped: year end recaps/essays, already covered, existing models with delayed writeups, rumor already covered |
+| 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-30 12:20 PM ET through ~2026-12-30 6:20 PM ET. Published: none.
