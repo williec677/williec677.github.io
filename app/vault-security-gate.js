@@ -192,6 +192,14 @@ function restoreAppAfterLoad() {
   else apply();
 }
 
+// app.js failed and its automatic reload is used up. Keep that error screen, and move it to the
+// end of the page so it stays above a lock screen that was added after it.
+function keepBootFailureOnTop() {
+  if (typeof document === 'undefined') return;
+  const box = document.getElementById('vault-boot-error');
+  if (box) document.body?.append(box);
+}
+
 function hideSecurityBootError() {
   if (typeof document === 'undefined') return;
   for (const el of document.querySelectorAll('[data-vault-boot-error]')) el.remove();
@@ -380,8 +388,9 @@ export function ensureVaultSecurity() {
       watchLockState(mod);
       if (olderStoreLockProtectionActive(mod)) getWriteGuard().allowOlderStoreWrites?.();
       globalThis.__vaultSecurityReady = true;
-      if (globalThis.__vaultAppBooted !== false) clearBootRetry();
-      hideSecurityBootError();
+      if (globalThis.__vaultAppBooted === true) clearBootRetry();
+      if (globalThis.__vaultAppBootFailed) keepBootFailureOnTop();
+      else hideSecurityBootError();
       restoreAppAfterLoad();
       pendingLocked = false;
       return mod;

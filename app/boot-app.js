@@ -317,7 +317,12 @@ if (hasExistingVaultState()) {
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();
   }).catch(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
-    if (!tryAutoReloadOnce()) showBootFailure();
+    if (!tryAutoReloadOnce()) {
+      // app.js failed and the one automatic reload is already used. Remember that, so the
+      // security gate does not remove this error screen when it finishes afterwards.
+      globalThis.__vaultAppBootFailed = true;
+      showBootFailure();
+    }
   });
 } else {
   document.removeEventListener('click', captureBootTab, true);
