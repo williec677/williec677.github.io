@@ -67,6 +67,8 @@ let bootFailureShown = false;
 function getWriteGuard() {
   if (globalThis.__vaultWriteGuard) return globalThis.__vaultWriteGuard;
   const owners = new Set();
+  let bypassCaptured = false;
+  let outerPhase = false;
   const err = () => Error('Your Vault could not finish opening. Reload to try again.');
   const mark = '__vaultLoadGuard';
   function wrapGuarded(proto, method, block) {
@@ -74,10 +76,11 @@ function getWriteGuard() {
     if (typeof current !== 'function' || current[mark]) return;
     const orig = current[mark] ? current : current;
     const wrapped = function (...args) {
-      if (block(this)) throw err();
+      if (block(this) && !(bypassCaptured && wrapped.allowBypass)) throw err();
       return current.apply(this, args);
     };
     wrapped[mark] = true;
+    wrapped.allowBypass = !outerPhase && method !== 'deleteDatabase';
     wrapped.__vaultLoadGuardOrig = current;
     proto[method] = wrapped;
   }
@@ -109,10 +112,11 @@ function getWriteGuard() {
       for (const m of ['setItem', 'removeItem', 'clear']) {
         const orig = proto[m];
         const wrapped = function (...args) {
-          if (owners.size > 0 && this === globalThis.localStorage) throw err();
+          if (owners.size > 0 && this === globalThis.localStorage && !(bypassCaptured && wrapped.allowBypass)) throw err();
           return orig.apply(this, args);
         };
         wrapped[mark] = true;
+        wrapped.allowBypass = true;
         wrapped.__vaultLoadGuardOrig = orig;
         proto[m] = wrapped;
       }
@@ -123,10 +127,11 @@ function getWriteGuard() {
       for (const m of ['put', 'add', 'delete', 'clear']) {
         const orig = globalThis.IDBObjectStore.prototype[m];
         const wrapped = function (...args) {
-          if (owners.size > 0) throw err();
+          if (owners.size > 0 && !(bypassCaptured && wrapped.allowBypass)) throw err();
           return orig.apply(this, args);
         };
         wrapped[mark] = true;
+        wrapped.allowBypass = true;
         wrapped.__vaultLoadGuardOrig = orig;
         globalThis.IDBObjectStore.prototype[m] = wrapped;
       }
@@ -138,6 +143,7 @@ function getWriteGuard() {
         return orig.apply(this, args);
       };
       wrapped[mark] = true;
+      wrapped.allowBypass = false;
       wrapped.__vaultLoadGuardOrig = orig;
       globalThis.IDBFactory.prototype.deleteDatabase = wrapped;
     }
@@ -145,6 +151,24 @@ function getWriteGuard() {
   const guard = {
     owners,
     acquire(id) { owners.add(id); reapply(); },
+    allowOlderStoreWrites() {
+      bypassCaptured = true;
+      outerPhase = true;
+      const tighten = (proto, method) => {
+        const fn = proto?.[method];
+        if (typeof fn === 'function' && fn[mark] && method !== 'deleteDatabase') fn.allowBypass = false;
+      };
+      try {
+        const proto = Object.getPrototypeOf(globalThis.localStorage);
+        for (const method of ['setItem', 'removeItem', 'clear']) tighten(proto, method);
+      } catch { /* Storage unavailable. */ }
+      try {
+        if (globalThis.IDBObjectStore?.prototype) {
+          for (const method of ['put', 'add', 'delete', 'clear']) tighten(globalThis.IDBObjectStore.prototype, method);
+        }
+      } catch { /* IndexedDB unavailable. */ }
+      reapply();
+    },
     release(id) { owners.delete(id); },
     active() { return owners.size > 0; },
     reapply() { reapply(); }
@@ -219,45 +243,77 @@ async function refreshShellFromNetwork() {
   if (!globalThis.caches?.open || !globalThis.crypto?.subtle) return;
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   let timer = null;
-  const timeout = new Promise(resolve => { timer = setTimeout(() => { try { controller?.abort(); } catch {} resolve(null); }, SHELL_REFRESH_TIMEOUT_MS); });
+  let timedOut = false;
+  const timeout = new Promise(resolve => { timer = setTimeout(() => { timedOut = true; try { controller?.abort(); } catch {} resolve(null); }, SHELL_REFRESH_TIMEOUT_MS); });
+  let fetched = null;
   try {
-    await Promise.race([refreshShellOnce(controller?.signal), timeout]);
-  } catch { /* Keep the saved copy. */ }
-  finally { if (timer !== null) clearTimeout(timer); }
+    // The timeout only covers downloading and checking. A timeout here changes nothing.
+    const pending = refreshShellOnce(controller?.signal);
+    pending.catch(() => {});
+    fetched = await Promise.race([pending, timeout]);
+  } catch { fetched = null; /* Keep the saved copy. */ }
+  finally { if (timer !== null) { clearTimeout(timer); timer = null; } }
+  if (timedOut || !fetched) return;
+  // Every file is fetched and checked. Finish the cache writes before the caller reloads.
+  try { await writeVerifiedShell(fetched); } catch { /* The earlier saved copies were put back. */ }
 }
 async function refreshShellOnce(signal) {
   const opts = { cache: 'reload', credentials: 'omit', signal };
   const swRes = await fetch('/app/sw.js', opts);
-  if (!swRes.ok) return;
+  if (!swRes.ok) return null;
   const swText = await swRes.text();
   const version = /const VERSION = (\d+);/.exec(swText)?.[1];
   const hashBlock = /const PRECACHE_HASHES = \{([\s\S]*?)\};/.exec(swText)?.[1];
-  if (!version || !hashBlock) return;
+  if (!version || !hashBlock) return null;
   const hashes = [...hashBlock.matchAll(/'([^']+)'\s*:\s*'([0-9a-f]{64})'/g)].map(m => [m[1], m[2]]);
-  if (!hashes.length) return;
+  if (!hashes.length) return null;
   const shellName = 'mrtictoctalk-vault-app-shell-' + version;
-  if (!(await caches.keys()).includes(shellName)) return;
+  if (!(await caches.keys()).includes(shellName)) return null;
   const hex = async buf => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf)), b => b.toString(16).padStart(2, '0')).join('');
   const verified = await Promise.all(hashes.map(async ([file, expected]) => {
     const res = await fetch(file + '?v=' + version, opts);
     if (!res.ok) throw Error('refresh failed: ' + file);
     const buf = await res.arrayBuffer();
     if (await hex(buf) !== expected) throw Error('refresh hash mismatch: ' + file);
-    return [file, new Response(buf, { status: 200, headers: { 'content-type': res.headers.get('content-type') || 'application/octet-stream' } })];
+    return [file, buf, res.headers.get('content-type') || 'application/octet-stream'];
   }));
   const home = await fetch('/app/?v=' + version, opts);
-  if (!home.ok) return;
+  if (!home.ok) return null;
   const homeText = await home.text();
-  if (!homeText.includes('data-vault-shell="' + version + '"')) return;
+  if (!homeText.includes('data-vault-shell="' + version + '"')) return null;
   const obs = await fetch('/app/observations.json?v=' + version, opts);
-  if (!obs.ok) return;
+  if (!obs.ok) return null;
   const obsText = await obs.text();
   JSON.parse(obsText);
-  // Every fresh file is complete and verified: now replace the saved copies.
+  return { shellName, verified, homeText, obsText };
+}
+async function writeVerifiedShell({ shellName, verified, homeText, obsText }) {
   const cache = await caches.open(shellName);
-  for (const [file, res] of verified) await cache.put(file, res);
-  await cache.put('/app/', new Response(homeText, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } }));
-  await cache.put('/app/observations.json', new Response(obsText, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' } }));
+  const entries = [
+    ...verified.map(([file, buf, type]) => [file, buf, type]),
+    ['/app/', ((u) => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength))(new TextEncoder().encode(homeText)), 'text/html; charset=utf-8'],
+    ['/app/observations.json', ((u) => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength))(new TextEncoder().encode(obsText)), 'application/json; charset=utf-8']
+  ];
+  const previous = [];
+  for (const [file] of entries) {
+    const old = await cache.match(file);
+    previous.push([file, old ? await old.arrayBuffer() : null, old?.headers.get('content-type') || 'application/octet-stream']);
+  }
+  try {
+    for (const [file, buf, type] of entries) await cache.put(file, new Response(buf, { status: 200, headers: { 'content-type': type } }));
+  } catch (error) {
+    // A write failed partway: put every earlier copy back so no mixed set is left to load.
+    try {
+      for (const [file, buf, type] of previous) {
+        if (buf === null) await cache.delete(file);
+        else await cache.put(file, new Response(buf, { status: 200, headers: { 'content-type': type } }));
+      }
+    } catch {
+      // If even the restore fails, drop this saved shell so the mixed set cannot be loaded.
+      try { await caches.delete(shellName); } catch { /* Nothing more can be done here. */ }
+    }
+    throw error;
+  }
 }
 
 function tryAutoReloadOnce() {

@@ -500,12 +500,24 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   confirmButton.addEventListener('click', async () => {
     if (isLocked()) { feedback.textContent = 'Your Vault is locked. Unlock or reload before erasing.'; return; }
     if (erasing || input.value.trim().toUpperCase() !== 'ERASE') return;
-    if (await backupOutOfDate()) {
+    // Block a second click before the first await, so a double click cannot start two erase runs.
+    erasing = true;
+    confirmButton.disabled = true;
+    let outOfDate;
+    try {
+      outOfDate = await backupOutOfDate();
+    } catch (error) {
+      erasing = false;
+      confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
+      feedback.textContent = 'Some data could not be erased: ' + (error?.message ?? 'unknown error') + '. Close other Vault tabs and try again.';
+      return;
+    }
+    if (outOfDate) {
+      erasing = false;
+      confirmButton.disabled = input.value.trim().toUpperCase() !== 'ERASE';
       showOutOfDate();
       return;
     }
-    erasing = true;
-    confirmButton.disabled = true;
     feedback.textContent = 'Erasing all Vault data on this device…';
     let report;
     try {
