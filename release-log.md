@@ -2282,3 +2282,16 @@ Window checked: ~2026-12-29 8:15 AM ET through ~2026-12-29 12:15 PM ET. Publishe
 | 2026-12-29 | Hodinkee Year In Review #4 (VC Overseas Dual Time Cardinal Points, 1:00 PM ET) & Gatherings: Blancpain Carrousel Incline evening on 57th Street (3:00 PM ET, model covered Nov 24); WatchAdvice Longines Master Collection CNY Goat editions (covered Dec 16); W&W Pantone 2027 Aqua Splash watch list; Technobaboy Seiko Transformers 40th (covered Dec 22); WatchPro USA Rolex Jan 1 2027 steel hike story updated Dec 29 with no new official list (rumor covered Dec 24); TOLEM TLM-01 Kickstarter (launched ~Dec 16, campaign already funded; not new in this window); MBWW Santurce Pitirre True GMT review (already logged). | RSS, web search, X | Skipped: year end recap, event recap, already covered, list feature, not new |
 
 Window checked: ~2026-12-29 12:15 PM ET through ~2026-12-29 6:16 PM ET. Published: none.
+
+## Check run 2026-12-30 ~8:30 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-30 | CHECK RUN: ~8:30 AM ET. Window ~2026-12-29 6:16 PM ET through ~2026-12-30 8:30 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, G-Central, WatchAdvice, Quill & Pad, Deployant RSS, montre24, web search. | RSS, montre24, web search | 1 post published |
+| 2026-12-30 | Nodus Deep Random Rob Edition DEEP-RR-V2 (lead): orange dial, 38 mm steel case, 42 mm bezel, 500 m, NH38 no date automatic, crown at 3 o'clock, 100 pieces, $650 USD official Nodus price, in stock | noduswatches.com, montre24, Caseback Chron | Covered: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/ (PR #243, merge 6c37cf0, build 52761333987 passed, live 200) |
+| 2026-12-30 | Citizen Terra Force CA4787-51L blue, plus CA4786-54A white and CA4788-59E black with green bezel ($595 USD each), CA4789-56E gold tone ($650 USD); 42 mm, B620 Eco-Drive, sapphire, 100 m, orderable from Citizen US | citizenwatch.com US, The Gadgeteer, Notebookcheck | Covered: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/ |
+| 2026-12-30 | UNDONE Atlassian Williams F1 Team x Initial D x UNDONE Project D Automatic COL-WIL-IND ($690 USD on undone.com) | undone.com, Watch LIFE NEWS (Oct 7, 2026) | Skipped: older release; went on sale in Japan in October 2026, although the current undone.com listing was published Dec 26, 2026 ET |
+| 2026-12-30 | Favre Leuba Sea Sky Revival Green (Fratello hands on Dec 30; brand launched it Oct 17, 2025), Monochrome Best Accessible Watches of 2026 recap, Fratello Mary Rose diver's Rolex MilSub story, SJX Auguste Grether tourbillon history, aBlogtoWatch year in review, montre24 small items (Nixoid Matrix Red, Oxtak, Watchdives WD1995, Boderry Voyager C72, Prevail Heavy Utility shell), Watchvice/Uhrenkosmos 2027 Rolex list chatter (rumor already covered Dec 24; official lists Jan 1) | RSS, montre24, web search | Skipped: not new / recaps / features / minor or unverified |
+| 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-29 6:16 PM ET through ~2026-12-30 8:30 AM ET. Published: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/
