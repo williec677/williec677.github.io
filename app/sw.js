@@ -59,7 +59,7 @@ const PRECACHE_HASHES = {
   '/app/crypto.mjs': 'eb8dd853a29bdac5fc5f1ad92c0c39a437280f63e76b944bcf0eadd0ab37d01f',
   '/app/vault-security-gate.js': '174582ad7ba850437dd1bb7b50c59c35f0dd7e46df31758e4a44e536e2fca47d',
   '/app/vault-backup-token.js': '28773f51aa0e9defac07c0f6e19316ed666f1b26a67c6bcd9521ee4e8f1aff1d',
-  '/app/collection-store.js': '8e8e0db761300903650c8fabf76090ccdc610e657e659c482ae2252cc3944d54',
+  '/app/collection-store.js': 'ce0d6ac16c1e80bed58da32c9d39e30e1b36857d9414a19b6a0429170faeaaf3',
   '/app/vault-exclusive.js': 'd38dee762611a08e891ffad2ffff31c7b2458f3e9e0303c594bb126ecd267e97',
   '/app/wrist.js': '3aac2a03d022506d687e28408da83b8e499d2930f828208b82c129249429b8d3',
   '/app/milestones.js': '020695692a43e07de782ef2a9a786199ce9b6bcac7876355cb3744fca4e2e172',

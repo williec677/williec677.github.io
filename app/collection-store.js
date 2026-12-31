@@ -1449,7 +1449,7 @@ export async function startVaultSecurity({ reload } = {}) {
         if (activeKey === key) activeKey = null;
         globalThis.__vaultLoadGuard?.hold?.();
         emit();
-      }, error => {
+      }).catch(error => {
         if (mode !== 'locking') return;
         mode = 'unlocked';
         showSaveError(saveFailedMessage(error));

@@ -428,3 +428,94 @@ test('browser: a legacy plain photo that cannot be resealed keeps the Vault in n
     srv.server.close();
   }
 });
+
+// ---------- pagehide: a reseal failure must be handled like lock() ----------
+test('browser: a reseal failure during pagehide returns the Vault to unlocked and shows the same error as lock', { timeout: 120000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  const expected = 'Your Vault was NOT locked because your latest changes could not be saved securely: A watch photo could not be sealed yet. Keep this tab open and save again. Your Vault is still open with your changes. Free up storage or fix the problem, then lock again.';
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await seedSealed(ctx, origin, srv);
+    const helper = await ctx.newPage();
+    await helper.goto(origin + '/__helper');
+    const addPlain = id => helper.evaluate(async pid => {
+      const db = await new Promise((res, rej) => {
+        const r = indexedDB.open('mrtictoctalk-vault-photos', 1);
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('photos')) r.result.createObjectStore('photos', { keyPath: 'id' }); };
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+      await new Promise((res, rej) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put({ id: pid, full: new Blob([new Uint8Array([1, 2, 3, 4])], { type: 'image/jpeg' }), thumb: new Blob([new Uint8Array([5, 6])], { type: 'image/jpeg' }), sealed: false });
+        tx.oncomplete = () => { db.close(); res(); }; tx.onerror = () => { db.close(); rej(tx.error); };
+      });
+    }, id);
+    const rawPhotos = () => helper.evaluate(async () => {
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      return new Promise((res, rej) => { const q = db.transaction('photos', 'readonly').objectStore('photos').getAll(); q.onsuccess = () => { db.close(); res(q.result.map(x => ({ id: x.id, sealed: Boolean(x.sealed) }))); }; q.onerror = () => { db.close(); rej(q.error); }; });
+    });
+
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__failPagehidePhoto = true;
+      window.__pagehideRejections = [];
+      window.addEventListener('unhandledrejection', e => { window.__pagehideRejections.push(String(e.reason?.message ?? e.reason)); });
+      const origPut = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (val, ...rest) {
+        if (window.__failPagehidePhoto && val && val.id === 'w_pagehide' && val.sealed) throw new DOMException('Simulated quota error', 'QuotaExceededError');
+        return origPut.call(this, val, ...rest);
+      };
+    });
+    await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
+    await page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      await cs.unlock('correct horse battery');
+      await cs.flush();
+    });
+    // A plain photo arrives from another tab after unlock, so flush() succeeds and the
+    // pagehide reseal check itself is what fails.
+    await addPlain('w_pagehide');
+
+    const hide = () => page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      const deadline = Date.now() + 1500;
+      while (cs.status().mode === 'locking' && Date.now() < deadline) await new Promise(r => setTimeout(r, 50));
+      await new Promise(r => setTimeout(r, 100));
+      return {
+        mode: cs.status().mode,
+        error: document.getElementById('vault-save-error')?.textContent ?? null,
+        rejections: [...window.__pagehideRejections]
+      };
+    });
+
+    const failed = await hide();
+    console.log('PAGEHIDE ' + JSON.stringify(failed));
+    assert.equal(failed.mode, 'unlocked', 'pagehide reseal failure must return the Vault to unlocked, not leave it at locking: ' + JSON.stringify(failed));
+    assert.equal(failed.error, expected, 'pagehide reseal failure must show the same error as lock()');
+    assert.deepEqual(failed.rejections, [], 'no unhandled rejection');
+    assert.deepEqual(await rawPhotos(), [{ id: 'w_pagehide', sealed: false }], 'plain photo is kept and the Vault is not locked');
+
+    const lockError = await page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      try { await cs.lock(); return null; } catch (e) { return String(e.message); }
+    });
+    assert.equal(lockError, failed.error, 'lock() reports the same message and still refuses to lock');
+
+    // Once resealing works, pagehide seals the photo and locks.
+    await page.evaluate(() => { window.__failPagehidePhoto = false; });
+    const recovered = await hide();
+    assert.equal(recovered.mode, 'locked', 'pagehide locks after every plain photo is sealed');
+    assert.deepEqual(await rawPhotos(), [{ id: 'w_pagehide', sealed: true }]);
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});
