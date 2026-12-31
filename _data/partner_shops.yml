@@ -91,6 +91,50 @@
   short: "Japanese watch parts"
   blurb: "Japanese watch parts for repairs and mods."
 
+- id: olto-8
+  name: "OLTO-8 Watches"
+  group: watches
+  kind: link
+  active: true
+  url: "https://olto-8.com/mrtictoctalk"
+  blurb: "Independent mechanical watches."
+- id: volt-weiss
+  name: "Völt & Weiss"
+  group: accessories
+  kind: link
+  active: true
+  url: "https://voltweiss.com/ref/mrtictoctalk/"
+  blurb: "Luxury watch winders. Referrals receive a 10% discount on their purchases."
+- id: jack-turner
+  name: "Jack Turner Watches"
+  group: watches
+  kind: link
+  active: true
+  url: "https://www.jackturnerwatches.com?sca_ref=13018030.RUHtGONpN2"
+  blurb: "Swiss automatic watches from an independent American watchmaker."
+- id: oysters-jubilee
+  name: "Oysters Jubilee"
+  group: straps
+  kind: link
+  active: true
+  url: "https://www.oystersjubilee.com?sca_ref=13026933.2SO2m7DgZmXC5Rq3"
+  blurb: "Replacement Oyster and Jubilee style watch bracelets and end links."
+- id: olevs
+  name: "OLEVS"
+  group: watches
+  kind: link
+  active: true
+  url: "https://olevsstore.com/aff/13/"
+  blurb: "Watches and smart wearables."
+- id: kompas
+  name: "KOMPAS"
+  group: watches
+  kind: link
+  active: true
+  url: "https://www.kompaswatches.com/?ref=MRTICTOCTALK"
+  code: "MRTICTOCTALK"
+  blurb: "Automatic field watches designed in Great Britain. Coupon code MRTICTOCTALK."
+
 # ---- Pending or inactive programs (December 2026). Do NOT activate before approval. ----
 # Blurbs below are reader facing so they are ready the day a program is approved and a link is pasted in.
 # MEZZAR is skipped and stays inactive (not promoted).
