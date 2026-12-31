@@ -679,9 +679,6 @@ export async function refreshEncrypted() {
 async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   requireCurrentEnvelope();
-  if ((unsealedPhotos.size || needsResealing) && globalThis.indexedDB && (mode === 'unlocked' || mode === 'locking') && activeKey) {
-    if (!(await resealAllPlainPhotos(activeKey))) throw Error(RESEAL_MESSAGE);
-  }
   const key = activeKey;
   const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
   let envelope = await sealAtRest(key, salt, payload, iterations);
@@ -699,6 +696,14 @@ async function commitMemory() {
   lastWriteError = null;
   if (dirtyData) { dirtyData = false; noteChange(); }
   if (!pendingPhotos.size && !lastPhotoError) unsaved = false;
+  // The encrypted collection is already saved. A reseal failure is reported, but it must not
+  // undo that save or leave later watch and Wishlist edits only in memory.
+  if ((unsealedPhotos.size || needsResealing) && globalThis.indexedDB && (mode === 'unlocked' || mode === 'locking') && activeKey) {
+    if (!(await resealAllPlainPhotos(activeKey))) {
+      markNeedsResealing();
+      showSaveError(RESEAL_MESSAGE);
+    }
+  }
 }
 
 function scheduleCommit() {
@@ -727,12 +732,22 @@ export async function flush() {
     const retry = writes.catch(() => {}).then(() => sealedLock(async () => {
       requireCurrentEnvelope();
       await finishPendingRotation();
+      let photoRewriteError = null;
       if (globalThis.indexedDB) {
-        const sealed = [];
-        for (const record of photoMemory.values()) sealed.push(await encryptPhotoRecord(record));
-        await replaceRawPhotos(sealed);
+        try {
+          const sealed = [];
+          for (const record of photoMemory.values()) sealed.push(await encryptPhotoRecord(record));
+          await replaceRawPhotos(sealed);
+        } catch (error) {
+          // Keep going so the encrypted collection is still saved. The photo failure is reported after.
+          photoRewriteError = error;
+        }
       }
       await commitMemory();
+      if (photoRewriteError) {
+        if (needsResealing || unsealedPhotos.size) throw Error(RESEAL_MESSAGE);
+        throw photoRewriteError;
+      }
     }));
     writes = retry.catch(error => { lastWriteError = error.message; emit(); });
     try { await retry; lastWriteError = null; if (!needsResealing && !unsealedPhotos.size) { lastPhotoError = null; unsaved = false; } }
@@ -935,6 +950,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   dirtyData = false;
   lastWriteError = null;
   lastPhotoError = unsealedPhotos.size ? RESEAL_MESSAGE : null;
+  if (needsResealing) showSaveError(RESEAL_MESSAGE);
   scrubPlaintext();
   reserveBackupTracking();
   globalThis.__vaultLoadGuard?.release?.();

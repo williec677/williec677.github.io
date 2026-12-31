@@ -808,9 +808,9 @@ if (hasExistingVaultState()) {
 async function startVaultBoot() {
   let matches = 'match';
   try { matches = await appFilesMatchOwnVersion(); } catch { matches = 'unreadable'; }
-  if (matches === 'mismatch') { await refuseMixedAppFiles(); return; }
-  // A file that could not be read is left to the normal boot failure, retry and late recovery path.
-  if (matches === 'unreadable') globalThis.__vaultVersionCheckIncomplete = true;
+  // A mismatch, or a file whose version could not be read, fails closed the same way: writes stay
+  // blocked, no data is deleted, the saved copies refresh once, and otherwise the error screen shows.
+  if (matches === 'mismatch' || matches === 'unreadable') { await refuseMixedAppFiles(); return; }
   startVaultCoordination();
   if (eraseMarkerPresent()) {
     vaultReady

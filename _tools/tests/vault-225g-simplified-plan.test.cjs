@@ -519,3 +519,172 @@ test('browser: a reseal failure during pagehide returns the Vault to unlocked an
     srv.server.close();
   }
 });
+
+// ---------- Claude HOLD 1: a reseal failure must not stop the encrypted collection save ----------
+test('browser: with a reseal failure forced, a watch edit survives reload, the Vault is not locked, and the reseal error is shown', { timeout: 180000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await seedSealed(ctx, origin, srv);
+    const helper = await ctx.newPage();
+    await helper.goto(origin + '/__helper');
+    await helper.evaluate(async () => {
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('photos')) r.result.createObjectStore('photos', { keyPath: 'id' }); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      await new Promise((res, rej) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put({ id: 'w_reload', full: new Blob([new Uint8Array([1, 2, 3, 4])], { type: 'image/jpeg' }), thumb: new Blob([new Uint8Array([5, 6])], { type: 'image/jpeg' }), sealed: false });
+        tx.oncomplete = () => { db.close(); res(); }; tx.onerror = () => { db.close(); rej(tx.error); };
+      });
+    });
+    const openUnlocked = async () => {
+      const page = await ctx.newPage();
+      await page.addInitScript(() => {
+        const origPut = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function (val, ...rest) {
+          if (val && val.id === 'w_reload' && val.sealed) throw new DOMException('Simulated quota error', 'QuotaExceededError');
+          return origPut.call(this, val, ...rest);
+        };
+      });
+      await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
+      await page.evaluate(async () => {
+        const cs = await import('/app/collection-store.js');
+        await cs.unlock('correct horse battery');
+      });
+      return page;
+    };
+    const page = await openUnlocked();
+    const edited = await page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      const before = cs.status();
+      const raw = JSON.parse(localStorage.getItem('mrtictoctalk:collection:v1') || '{}');
+      raw.watches.push({ id: 'w_edit', brand: 'Tudor', model: 'Black Bay' });
+      localStorage.setItem('mrtictoctalk:collection:v1', JSON.stringify(raw));
+      let flush = 'ok';
+      try { await cs.flush(); } catch (e) { flush = String(e.message); }
+      return { before, flush, after: cs.status() };
+    });
+    console.log('RELOAD_EDIT ' + JSON.stringify(edited));
+    assert.equal(edited.after.needsResealing, true, 'reseal failure is still reported');
+    await page.close();
+
+    const page2 = await openUnlocked();
+    const after = await page2.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      const raw = JSON.parse(localStorage.getItem('mrtictoctalk:collection:v1') || '{}');
+      return {
+        ids: (raw.watches || []).map(w => w.id),
+        mode: cs.status().mode,
+        needsResealing: cs.status().needsResealing,
+        error: document.getElementById('vault-save-error')?.textContent ?? null,
+        body: document.body.innerText
+      };
+    });
+    console.log('RELOAD_AFTER ' + JSON.stringify({ ...after, body: after.body.slice(0, 400) }));
+    assert.ok(after.ids.includes('w_edit'), 'the watch edit must survive reload: ' + JSON.stringify(after.ids));
+    assert.notEqual(after.mode, 'locked', 'the Vault does not report locked');
+    assert.equal(after.mode, 'unlocked');
+    assert.equal(after.needsResealing, true, 'the reloaded Vault still needs resealing');
+    const shown = String(after.error || '') + '\n' + after.body;
+    assert.ok(shown.includes('A watch photo could not be sealed yet'), 'the reseal error is shown after reload');
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});
+
+// ---------- Claude HOLD 2: an unreadable version check must fail closed ----------
+test('browser: if the version check cannot read one app file, the app never boots, writes stay blocked and data stays intact', { timeout: 180000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await seedSealed(ctx, origin, srv);
+    const h = await ctx.newPage();
+    await h.goto(origin + '/__helper');
+    const before = await snapshotStorage(h);
+    await h.close();
+    const page = await ctx.newPage();
+    let loads = 0;
+    page.on('load', () => { loads++; });
+    // Only the version check's fetch fails. A later module import of the same file would succeed,
+    // which is exactly the gap where a stale file could run.
+    await page.route('**/app/vault-security-gate.js*', async route => {
+      if (route.request().resourceType() === 'fetch') await route.fulfill({ status: 500, body: 'unavailable' });
+      else await route.continue();
+    });
+    await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-vault-boot-error]', { timeout: 40000 }).catch(() => {});
+    await page.waitForTimeout(1000);
+    const state = await page.evaluate(() => ({
+      error: Boolean(document.querySelector('[data-vault-boot-error]')),
+      lockShown: Boolean(document.querySelector('#vault-lock-screen:not([hidden])')),
+      appBooted: globalThis.__vaultAppBooted === true,
+      incomplete: globalThis.__vaultVersionCheckIncomplete === true
+    }));
+    const probe = await probe8(page);
+    console.log('UNREADABLE ' + JSON.stringify({ state, probe, loads }));
+    assert.equal(state.appBooted, false, 'app must not boot when a version check read fails');
+    assert.equal(state.lockShown, false, 'no lock screen when a version check read fails');
+    assert.equal(state.error, true, 'error screen after the one refresh');
+    assert.equal(state.incomplete, false, 'unused incomplete flag is removed');
+    assert.deepEqual(probe.allowed, [], 'writes stay blocked');
+    assert.equal(probe.sealedIntact, true, 'sealed key intact');
+    assert.ok(loads <= 2, 'at most one automatic reload, saw ' + loads);
+    const after = await snapshotStorage(page);
+    assert.equal(after.ls['mrtictoctalk:vault-sealed:v1'], before.ls['mrtictoctalk:vault-sealed:v1'], 'sealed data kept');
+    assert.deepEqual(after.photos, before.photos, 'photos kept');
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});
+
+test('browser: a normal offline start still opens when the service worker cache serves every file', { timeout: 180000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'allow' });
+    await seedSealed(ctx, origin, srv);
+    const page = await ctx.newPage();
+    await page.goto(origin + '/app/', { waitUntil: 'load' });
+    await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.ready)?.active), null, { timeout: 30000 });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 20000 });
+    await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
+    await ctx.setOffline(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const opened = await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 20000 }).then(() => true).catch(() => false);
+    const state = await page.evaluate(() => ({
+      controlled: Boolean(navigator.serviceWorker.controller),
+      error: Boolean(document.querySelector('[data-vault-boot-error]')),
+      appBooted: globalThis.__vaultAppBooted === true
+    }));
+    const probe = await probe8(page);
+    console.log('OFFLINE ' + JSON.stringify({ opened, state, probe }));
+    assert.equal(state.controlled, true, 'offline page is served by the service worker');
+    assert.equal(opened, true, 'offline start shows the lock screen');
+    assert.equal(state.error, false, 'offline start shows no boot error');
+    assert.deepEqual(probe.allowed, [], 'offline locked writes stay blocked');
+    await page.fill('#vault-lock-screen input[type="password"]', 'correct horse battery');
+    await page.click('#vault-lock-screen button[type="submit"]');
+    const unlocked = await page.waitForFunction(() => !document.querySelector('#vault-lock-screen:not([hidden])'), null, { timeout: 15000 }).then(() => true).catch(() => false);
+    assert.equal(unlocked, true, 'offline unlock works');
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});

@@ -193,7 +193,9 @@ test('browser: old v52 vault-security-gate.js mixed with v54 app.js boots cleanl
       setFailCounts({ '/app/app.js': 1 });
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#vault-lock-screen', { timeout: 10000 });
-      assert.equal(getHits('/app/app.js'), 2, 'app.js should fail once then succeed after 1 automatic reload');
+      // The version check reads app.js once per load, and a failed read now fails closed and uses the one
+      // automatic reload. So app.js is requested 3 times: the failed check, then the check and the import after the reload.
+      assert.equal(getHits('/app/app.js'), 3, 'app.js should fail once in the version check, then succeed after 1 automatic reload');
       const sealedAfter = await page.evaluate(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1'));
       assert.equal(sealedAfter, sealedBefore, 'auto-reload must never touch sealed Vault bytes');
       await ctx.close();
@@ -399,10 +401,14 @@ test('PR242-2 & PR242-3: startVaultSecurity throw auto-reloads at most once (Chr
       await ctx.close();
     }
 
-    // PR242-3: after #vault-boot-error is shown on a failed load, a later successful ensureVaultSecurity() removes error and shows lock screen
+    // PR242-3: collection-store.js answers 500, so the version check cannot read it. That now fails closed
+    // like a mismatch: the error screen stays, writes stay blocked, and a later ensureVaultSecurity() in the
+    // same page must not boot the app, because the versions were never confirmed. Once the file is readable
+    // again, a manual reload opens the lock screen. Data stays intact throughout.
     const ctx3 = await browser.newContext({ serviceWorkers: 'block' });
     const page3 = await ctx3.newPage();
     await seedVault(page3, baseUrl, true);
+    const sealedBefore3 = await page3.evaluate(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1'));
     let allowLoad = false;
     await ctx3.route('**/app/collection-store.js*', async route => {
       if (!allowLoad) {
@@ -416,10 +422,18 @@ test('PR242-2 & PR242-3: startVaultSecurity throw auto-reloads at most once (Chr
     allowLoad = true;
     await page3.evaluate(async () => {
       const gate = await import('/app/vault-security-gate.js');
-      await gate.ensureVaultSecurity();
+      try { await gate.ensureVaultSecurity(); } catch { /* refused startup stays refused */ }
     });
+    await page3.waitForTimeout(800);
+    assert.equal(await page3.evaluate(() => globalThis.__vaultAppBooted === true), false, engName + ': app must not boot after an unreadable version check');
+    assert.equal(await page3.locator('#vault-lock-screen:not([hidden])').count(), 0, engName + ': no lock screen after an unreadable version check');
+    assert.equal(await page3.locator('#vault-boot-error:not([hidden])').isVisible(), true, engName + ': boot error stays visible');
+    const blocked3 = await page3.evaluate(() => { try { localStorage.setItem('mrtictoctalk:collection:v1', '[]'); return false; } catch { return true; } });
+    assert.equal(blocked3, true, engName + ': writes stay blocked after an unreadable version check');
+    assert.equal(await page3.evaluate(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1')), sealedBefore3, engName + ': sealed data kept');
+    await page3.reload({ waitUntil: 'load' });
     await page3.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 10000 });
-    assert.equal(await page3.locator('[data-vault-boot-error]').count(), 0, engName + ': boot error must disappear on late load');
+    assert.equal(await page3.locator('[data-vault-boot-error]').count(), 0, engName + ': manual reload opens the Vault once the file is readable');
     await ctx3.close();
   }
 
