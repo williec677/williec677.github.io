@@ -2335,3 +2335,13 @@ Window checked: ~2026-12-30 6:20 PM ET through ~2026-12-31 8:25 AM ET. Published
 | 2026-12-31 | Midday check: Hodinkee 'Watch I Wore Most In 2026' video and #1 story of 2026 recap; Monochrome best vintage inspired 2026 recap; WatchTime Dec 31 rewrites of Stowa Marine Blue Lume (covered Nov 18), Chronoswiss ReSec Final Edition (covered Nov 19), Bell & Ross BR-05 Moonphase (covered Nov 25); Xeric Volta (old campaign, fulfilling); X year end favorites chatter | RSS, web search, X | Skipped: recaps or already covered |
 
 Window checked: ~2026-12-31 8:25 AM ET through ~12:25 PM ET. Published: Abingdon Co. EarthLight.
+
+
+## Check run 2026-12-31 ~6:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-31 | CHECK RUN: ~6:25 PM ET (New Year's Eve evening). Window ~2026-12-31 12:25 PM ET through ~2026-12-31 6:25 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice via RSS; WatchPro USA (fetch failed), WatchTime (403), r/Watches (403), web search for new launches and Rolex 2027 pricing. | RSS, web search | CHECKED |
+| 2026-12-31 | Worn & Wound Our Favorite Watches of 2026 (2:00 PM ET, year end list); WatchAdvice first luxury watch buying guide (2:30 PM ET) and A. Lange & Sohne 1815 Rattrapante Perpetual Calendar review (4:07 PM ET, existing model). No new launches, official Rolex 2027 price lists or other news; Watchvice 2027 Germany list leak already covered Dec 27. | worn & wound, watchadvice.com.au | SKIPPED |
+
+Window checked: ~2026-12-31 12:25 PM ET through ~2026-12-31 6:25 PM ET. Published: none.
