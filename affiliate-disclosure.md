@@ -4,7 +4,7 @@ title: Affiliate Disclosure
 permalink: /affiliate-disclosure/
 description: "How the MrTicTocTalk Journal earns money from affiliate links."
 ---
-_Last updated: December 23, 2026_
+_Last updated: December 31, 2026_
 
 Some posts on this site contain affiliate links. I earn a commission if you buy through them, at no extra cost to you. It helps keep the Journal free.
 
@@ -22,6 +22,12 @@ Some posts on this site contain affiliate links. I earn a commission if you buy 
 * **Ferro & Company Watches.** Links to ferrowatches.com carry my referral code, and MRTICTOCTALK is my coupon code there for 10% off. I earn a commission on purchases made through those links or with that code.
 * **Suitisbest.** Links to suitisbest.com carry my referral code, and mrtictoctalk is my coupon code there. I earn a commission on purchases made through those links or with that code.
 * **Japan Watch Parts.** Links to japanwatchparts.co.uk carry my referral code. I earn a commission on purchases made through those links.
+* **OLTO-8 Watches.** Links to olto-8.com carry my referral code. I earn a commission on purchases made through those links.
+* **Völt & Weiss.** Links to voltweiss.com carry my referral code. Referrals receive a 10% discount on their purchases. I earn a commission on purchases made through those links.
+* **Jack Turner Watches.** Links to jackturnerwatches.com carry my referral code. I earn a commission on purchases made through those links.
+* **Oysters Jubilee.** Links to oystersjubilee.com carry my referral code. I earn a commission on purchases made through those links.
+* **OLEVS.** Links to olevsstore.com carry my referral code. I earn a commission on purchases made through those links.
+* **KOMPAS.** Links to kompaswatches.com carry my referral code, and MRTICTOCTALK is my coupon code there. I earn a commission on purchases made through those links or with that code.
 
 The same partner links can appear in Collector's Vault at mrtictoctalk.com/app/, in the Partner shops section.
 

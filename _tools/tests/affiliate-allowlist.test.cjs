@@ -38,6 +38,12 @@ const PARTNERS = {
   ferro: { host: 'www.ferrowatches.com', param: 'ref', value: 'mrtictoctalk' },
   suitisbest: { host: 'suitisbest.com', param: 'referral_code', value: 'C0XTRADCGTLS' },
   'japan-watch-parts': { host: 'www.japanwatchparts.co.uk', param: 'ref', value: 'mrtictoctalk' },
+  'olto-8': { host: 'olto-8.com', param: null, value: null, exact: 'https://olto-8.com/mrtictoctalk' },
+  'volt-weiss': { host: 'voltweiss.com', param: null, value: null, exact: 'https://voltweiss.com/ref/mrtictoctalk/' },
+  'jack-turner': { host: 'www.jackturnerwatches.com', param: 'sca_ref', value: '13018030.RUHtGONpN2' },
+  'oysters-jubilee': { host: 'www.oystersjubilee.com', param: 'sca_ref', value: '13026933.2SO2m7DgZmXC5Rq3' },
+  'olevs': { host: 'olevsstore.com', param: null, value: null, exact: 'https://olevsstore.com/aff/13/' },
+  'kompas': { host: 'www.kompaswatches.com', param: 'ref', value: 'MRTICTOCTALK' },
 };
 const PARTNER_HOSTS = new Set(Object.values(PARTNERS).map(p => p.host));
 const SPONSORED_HOSTS = new Set([...PARTNER_HOSTS, 'www.amazon.com', 'amazon.com', 'www.ebay.com', 'ebay.com']);
@@ -118,8 +124,12 @@ test('partner shops: every active entry is on the approved allowlist with its ex
       let u;
       try { u = new URL(url); } catch { problems.push(s.id + ': URL does not parse'); continue; }
       if (u.hostname.toLowerCase() !== rule.host) problems.push(s.id + ': host ' + u.hostname + ' is not approved host ' + rule.host);
-      const values = u.searchParams.getAll(rule.param);
-      if (values.length !== 1 || values[0] !== rule.value) problems.push(s.id + ': ' + rule.param + ' must be exactly the approved code');
+      if (rule.exact) {
+        if (url !== rule.exact) problems.push(s.id + ': URL must be exactly the approved referral link');
+      } else {
+        const values = u.searchParams.getAll(rule.param);
+        if (values.length !== 1 || values[0] !== rule.value) problems.push(s.id + ': ' + rule.param + ' must be exactly the approved code');
+      }
       for (const p of REFERRAL_PARAMS) {
         if (p !== rule.param && u.searchParams.has(p)) problems.push(s.id + ': unexpected tracking parameter ' + p);
       }
@@ -147,7 +157,7 @@ test('partner referral links anywhere in site source point at approved hosts wit
       if (!raw.startsWith('https://')) problems.push(r + ': partner link not https: ' + raw);
       let u;
       try { u = new URL(raw); } catch { continue; }
-      if (u.searchParams.has(rule.param) && u.searchParams.get(rule.param) !== rule.value) {
+      if (rule.param && u.searchParams.has(rule.param) && u.searchParams.get(rule.param) !== rule.value) {
         problems.push(r + ': partner link has a changed ' + rule.param + ' code: ' + raw);
       }
     }
@@ -227,7 +237,7 @@ function checkSponsored(base, label, problems) {
       if (host && PARTNER_HOSTS.has(host)) {
         const rule = Object.values(PARTNERS).find(p => p.host === host);
         const u = new URL(a.href);
-        if (u.searchParams.get(rule.param) !== rule.value) problems.push(r + ': partner link missing or changed referral code: ' + a.href);
+        if (rule.exact ? decodeEntities(a.href) !== rule.exact : u.searchParams.get(rule.param) !== rule.value) problems.push(r + ': partner link missing or changed referral code: ' + a.href);
       }
     }
   }
