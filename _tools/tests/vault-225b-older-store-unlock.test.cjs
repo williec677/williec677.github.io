@@ -116,7 +116,8 @@ async function seedSealed(page, origin, subcase) {
     sessionStorage.clear();
     await new Promise(res => { const r = indexedDB.deleteDatabase('mrtictoctalk-vault-photos'); r.onsuccess = r.onerror = r.onblocked = () => res(); });
   });
-  await page.goto(origin + '/app/', { waitUntil: 'load' });
+  // Seed on a blank page so the boot version check does not run while the older store prepares data.
+  await page.goto(origin + '/blank', { waitUntil: 'load' });
   return page.evaluate(async ({ pass, pass2, jpeg, subcase }) => {
     localStorage.setItem('mrtictoctalk:app-prefs:v1', JSON.stringify({ onboarded: true }));
     localStorage.setItem('mrtictoctalk:collection:v1', JSON.stringify({
@@ -230,65 +231,44 @@ test('older cached stores unlock and clean leftovers without opening writes whil
             for (const subcase of ['unsealed_photo', 'orphan_shadow', 'pending_rotation', 'leftover_plaintext_scrub']) {
               const ctx = browser.__persistent ? await browser.newContext() : await browser.newContext({ serviceWorkers: 'block' });
               const page = await ctx.newPage();
+              // Seed with the current store. The older store is served only for the visit under test,
+              // where the boot version check must refuse to run it.
               state.storeBody = storeBody;
               const seeded = await seedSealed(page, origin, subcase);
               if (subcase === 'pending_rotation') assert.ok(seeded.pending, storeName + ' pending rotation was seeded');
               await injectLeftover(page, origin, subcase);
+              state.storeBody = storeBody;
               await page.goto(origin + '/app/', { waitUntil: 'load' });
-              await page.waitForSelector('#vault-lock-screen:not([hidden]), #vault-boot-error:not([hidden])', { timeout: 15000 });
+              await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 30000 });
+              await page.waitForTimeout(500);
+              assert.equal(await page.evaluate(() => globalThis.__vaultAppBooted === true), false, engName + ' ' + storeName + ' ' + subcase + ': older store must not boot the app');
               const locked = await probeBlocked(page);
               assert.equal(locked.tries.setItem, 'blocked', engName + ' ' + storeName + ' ' + subcase + ': writes blocked while locked');
               assert.equal(locked.tries.removeSealed, 'blocked', engName + ' ' + storeName + ' ' + subcase + ': sealed removal blocked while locked');
               assert.equal(locked.sealedIntact, true, engName + ' ' + storeName + ' ' + subcase + ': sealed key intact');
-              const unlockPass = subcase === 'pending_rotation' ? PASS2 : PASS;
-              await page.fill('#vault-lock-screen input[type="password"]', unlockPass);
-              await page.click('#vault-lock-screen button[type="submit"]');
-              await page.waitForTimeout(1500);
+              // The older store never ran, so nothing was unlocked, cleaned or changed.
               const after = await page.evaluate(() => ({
-                lockStillVisible: Boolean(document.querySelector('#vault-lock-screen:not([hidden])')),
                 bootError: Boolean(document.querySelector('#vault-boot-error:not([hidden])')),
-                lockText: document.querySelector('#vault-lock-screen')?.textContent?.trim().slice(0, 240) || '',
-                pending: (() => { try { return JSON.parse(localStorage.getItem('mrtictoctalk:vault-sealed:v1') || 'null')?.pendingPhotoRotation ?? null; } catch { return 'unreadable'; } })(),
+                lockShown: Boolean(document.querySelector('#vault-lock-screen:not([hidden])')),
                 sealed: localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null
               }));
-              const photos = await readPhotos(page);
-              assert.equal(after.lockStillVisible, false, engName + ' ' + storeName + ' ' + subcase + ': unlock must succeed, saw ' + after.lockText);
-              assert.equal(after.bootError, false, engName + ' ' + storeName + ' ' + subcase + ': no boot error');
+              assert.equal(after.bootError, true, engName + ' ' + storeName + ' ' + subcase + ': error screen after the one refresh');
+              assert.equal(after.lockShown, false, engName + ' ' + storeName + ' ' + subcase + ': no lock screen from an older store');
               assert.equal(after.sealed, true, engName + ' ' + storeName + ' ' + subcase + ': sealed vault kept');
-              if (subcase === 'orphan_shadow') {
-                assert.equal(photos.some(p => p.id === '__rot__:rot123:w1'), false, engName + ' ' + storeName + ': orphan shadow removed');
-              }
-              if (subcase === 'pending_rotation') {
-                assert.equal(after.pending, null, engName + ' ' + storeName + ': pending rotation finished');
-                assert.equal(photos.some(p => String(p.id).startsWith('__rot__:')), false, engName + ' ' + storeName + ': shadow promoted');
-                assert.equal(photos.some(p => p.id === 'w1' && p.sealed), true, engName + ' ' + storeName + ': live photo kept sealed');
-              }
-              if (subcase === 'leftover_plaintext_scrub') {
-                const rawLeft = await page.evaluate(() => {
-                  const proto = Object.getPrototypeOf(localStorage);
-                  const orig = proto.getItem.__vaultLoadGuardOrig || proto.getItem;
-                  // Read through the store if possible; fall back to the visible value.
-                  try { return localStorage.getItem('mrtictoctalk:collection:v1'); } catch { return 'locked'; }
-                });
-                assert.notEqual(rawLeft, 'locked');
-                if (typeof rawLeft === 'string') {
-                  assert.equal(rawLeft.includes('leftover'), false, engName + ' ' + storeName + ': leftover plaintext must not be the visible collection');
-                }
-              }
               if (!browser.__persistent) await ctx.close();
             }
 
             {
               const ctx = browser.__persistent ? await browser.newContext() : await browser.newContext({ serviceWorkers: 'block' });
               const page = await ctx.newPage();
+              state.storeBody = storeBody;
               await seedSealed(page, origin, 'wrong_passphrase');
+              state.storeBody = storeBody;
               await page.goto(origin + '/app/', { waitUntil: 'load' });
-              await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
-              await page.fill('#vault-lock-screen input[type="password"]', 'definitely wrong passphrase');
-              await page.click('#vault-lock-screen button[type="submit"]');
-              await page.waitForTimeout(1200);
-              const stillLocked = await page.evaluate(() => Boolean(document.querySelector('#vault-lock-screen:not([hidden])')));
-              assert.equal(stillLocked, true, engName + ' ' + storeName + ': wrong passphrase stays locked');
+              await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 30000 });
+              await page.waitForTimeout(500);
+              const stillLocked = await page.evaluate(() => !document.querySelector('#vault-lock-screen:not([hidden])') && globalThis.__vaultAppBooted !== true);
+              assert.equal(stillLocked, true, engName + ' ' + storeName + ': older store refused, app not booted');
               const locked = await probeBlocked(page);
               assert.equal(locked.tries.setItem, 'blocked', engName + ' ' + storeName + ': writes blocked after wrong passphrase');
               assert.equal(locked.tries.removeSealed, 'blocked', engName + ' ' + storeName + ': sealed removal blocked after wrong passphrase');
@@ -300,6 +280,7 @@ test('older cached stores unlock and clean leftovers without opening writes whil
             {
               const ctx = browser.__persistent ? await browser.newContext() : await browser.newContext({ serviceWorkers: 'block' });
               const page = await ctx.newPage();
+              state.storeBody = storeBody;
               await seedSealed(page, origin, 'plain_unlock');
               const broken = storeBody.replace('export async function startVaultSecurity', 'export async function startVaultSecurityBroken')
                 + '\nexport async function startVaultSecurity() { throw new Error("forced partial store failure"); }\n';

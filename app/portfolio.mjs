@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import { today } from '../watch-search/collection-store.js';
 import { formatValue } from './values.mjs';
 

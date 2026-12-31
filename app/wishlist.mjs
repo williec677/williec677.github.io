@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import * as vaultModule from '../assets/js/vault-store.js';
 import { newId } from '../watch-search/collection-store.js';
 

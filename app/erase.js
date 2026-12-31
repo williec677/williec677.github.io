@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import { runExclusive } from './vault-exclusive.js';
 import * as backupMod from './backup.js';
 const buildBundle = (...args) => backupMod.buildBundle(...args);
@@ -305,7 +306,49 @@ function resumeHasVaultData(storage) {
   } catch { return true; }
 }
 
+// The boot write block is already in place while an interrupted erase resumes. The resume cleanup is
+// the Vault's own work, so it calls the browser methods underneath the guard. Outside callers still
+// go through the guard and stay blocked.
+function underneathGuard(fn) {
+  let cur = fn;
+  while (typeof cur === 'function') {
+    if (cur.__vaultLoadGuard && cur.__vaultLoadGuardOrig) cur = cur.__vaultLoadGuardOrig;
+    else if (cur.__vaultChangeTrackingOrig) cur = cur.__vaultChangeTrackingOrig;
+    else break;
+  }
+  return cur;
+}
+function internalResumeEnv(env) {
+  const storage = env.localStorage;
+  const idb = env.indexedDB;
+  let ownStorage = storage;
+  let ownIdb = idb;
+  try {
+    if (storage) {
+      const proto = Object.getPrototypeOf(storage);
+      const remove = underneathGuard(proto.removeItem);
+      ownStorage = typeof remove !== 'function' ? storage : new Proxy(storage, { get(target, prop) {
+        if (prop === 'removeItem') return key => remove.call(target, key);
+        const value = Reflect.get(target, prop, target);
+        return typeof value === 'function' ? value.bind(target) : value;
+      } });
+    }
+  } catch { ownStorage = storage; }
+  try {
+    if (idb) {
+      const del = underneathGuard(Object.getPrototypeOf(idb).deleteDatabase);
+      ownIdb = typeof del !== 'function' ? idb : new Proxy(idb, { get(target, prop) {
+        if (prop === 'deleteDatabase') return (...args) => del.apply(target, args);
+        const value = Reflect.get(target, prop, target);
+        return typeof value === 'function' ? value.bind(target) : value;
+      } });
+    }
+  } catch { ownIdb = idb; }
+  return { ...env, localStorage: ownStorage, indexedDB: ownIdb, closeVaultConnections: env.closeVaultConnections?.bind?.(env) };
+}
+
 export async function resumeInterruptedErase(env = globalThis) {
+  env = internalResumeEnv(env);
   const storage = env.localStorage;
   try {
     if (!storage || storage.getItem(ERASE_PENDING_KEY) !== '1') return { resumed: false };

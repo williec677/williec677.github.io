@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 /* Owner photos. Each watch can have one photo of the owner's own watch, kept in this browser (IndexedDB).
    Photos are compressed on the phone and never uploaded. */
 export const PHOTO_FIELD = 'vault_photos';

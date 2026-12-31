@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 // One risky Vault action at a time, and only when no other Vault tab or public collection page is open.
 export const VAULT_OPEN_LOCK = 'mrtictoctalk:vault-open';
 export const SPACE_CHECK_KEY = 'mrtictoctalk:vault-space-check:v1';

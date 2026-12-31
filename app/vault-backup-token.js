@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 // Backup change token tracking for Collector's Vault (new filename for v54+ so older caches cannot cause link errors).
 const SEALED_KEY = 'mrtictoctalk:vault-sealed:v1';
 

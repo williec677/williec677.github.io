@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import './vault-backup-token.js';
 export * from './vault-backup-token.js';
 
@@ -145,7 +146,7 @@ function confirmedPlain(mod) {
 // wrappers are then allowed to pass the older store's own writes through, while a new outer guard
 // stays on top so outside writes, including removing the sealed key, stay blocked while locked.
 function olderStoreLockProtectionActive(mod) {
-  if (mod.FAIL_CLOSED_GUARD_SUPPORT === 2) return false;
+  if (Number(mod.FAIL_CLOSED_GUARD_SUPPORT) >= 2) return false;
   if (typeof mod.isLocked !== 'function' || !mod.isLocked()) return false;
   try {
     localStorage.getItem('mrtictoctalk:collection:v1');

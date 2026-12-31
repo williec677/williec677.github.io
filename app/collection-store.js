@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
 // IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are
@@ -83,7 +84,7 @@ export const subscribe = fn => { listeners.add(fn); return () => listeners.delet
 
 export function status() {
   return { mode, enabled: mode !== 'plain', locked: mode === 'locked', autoLockMinutes: readSettings().autoLockMinutes,
-    pending: pendingCount(), lastWriteError: lastWriteError || lastPhotoError };
+    pending: pendingCount(), lastWriteError: lastWriteError || lastPhotoError, needsResealing };
 }
 let pendingCount = () => 0;
 
@@ -239,10 +240,16 @@ async function replaceRawPhotos(records) {
     await new Promise((resolve, reject) => {
       const tx = db.transaction('photos', 'readwrite');
       const store = tx.objectStore('photos');
-      nativePhotos.clear.call(store);
-      for (const record of records) nativePhotos.put.call(store, record);
       tx.oncomplete = () => resolve();
       tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+      try {
+        nativePhotos.clear.call(store);
+        for (const record of records) nativePhotos.put.call(store, record);
+      } catch (error) {
+        // A failed write after the clear must abort, or the cleared photos would be committed as lost.
+        try { tx.abort(); } catch { /* Already finished. */ }
+        reject(error);
+      }
     });
   } finally { db.close(); }
 }
@@ -261,7 +268,7 @@ function queuePhotoWrite(work) {
   task.then(endChange, endChange);
   pendingPhotos.add(task);
   writes = task.catch(error => { lastPhotoError = error.message; emit(); });
-  task.then(() => { if (pendingPhotos.size <= 1) { lastPhotoError = null; if (!lastWriteError) unsaved = false; } }, () => {}).finally(() => pendingPhotos.delete(task)).catch(() => {});
+  task.then(() => { if (pendingPhotos.size <= 1 && !needsResealing && !unsealedPhotos.size) { lastPhotoError = null; if (!lastWriteError) unsaved = false; } }, () => {}).finally(() => pendingPhotos.delete(task)).catch(() => {});
   return task;
 }
 
@@ -374,6 +381,69 @@ async function withPhotoStore(modeName, work) {
 }
 const writePhotoRecord = record => withPhotoStore('readwrite', store => nativePhotos.put.call(store, record));
 const deletePhotoRecord = id => withPhotoStore('readwrite', store => nativePhotos.delete.call(store, id));
+
+// All or nothing resealing. A legacy plain photo is sealed, then read back and decrypted to prove the
+// sealed copy is on disk. While any plain photo is still owed a reseal, the Vault needs resealing:
+// the failure flag stays set and lock cannot report success.
+const RESEAL_MESSAGE = 'A watch photo could not be sealed yet. Keep this tab open and save again.';
+let needsResealing = false;
+async function readPhotoRecord(id) {
+  const db = await openPhotoDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('photos', 'readonly');
+      const req = tx.objectStore('photos').get(id);
+      tx.oncomplete = () => resolve(req.result ?? null);
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+    });
+  } finally { db.close(); }
+}
+async function sealAndVerifyPhoto(plainPhoto, key) {
+  const sealedPhoto = await encryptPhotoRecord(plainPhoto, key);
+  await writePhotoRecord(sealedPhoto);
+  const back = await readPhotoRecord(plainPhoto.id);
+  if (!back?.sealed) throw Error(RESEAL_MESSAGE);
+  await decryptPhotoRecord(key, back);
+  return sealedPhoto;
+}
+async function plainPhotosOnDisk() {
+  if (!globalThis.indexedDB) return [];
+  const stored = await readRawPhotos();
+  return stored.filter(record => isLivePhotoRecord(record) && !record.sealed);
+}
+function markNeedsResealing() {
+  needsResealing = true;
+  unsaved = true;
+  lastPhotoError = RESEAL_MESSAGE;
+}
+function clearResealingIfDone() {
+  if (unsealedPhotos.size) { markNeedsResealing(); return false; }
+  needsResealing = false;
+  if (lastPhotoError === RESEAL_MESSAGE) lastPhotoError = null;
+  return true;
+}
+// Seals every plain photo still on disk or remembered from a failed reseal. Returns true only when none remain.
+async function resealAllPlainPhotos(key = activeKey) {
+  if (!key || !globalThis.indexedDB) return !needsResealing && !unsealedPhotos.size;
+  const todo = new Map(unsealedPhotos);
+  try {
+    for (const record of await plainPhotosOnDisk()) {
+      if (!todo.has(record.id)) todo.set(record.id, await decryptPhotoRecord(key, record));
+    }
+  } catch { markNeedsResealing(); return false; }
+  for (const [id, plainPhoto] of [...todo.entries()]) {
+    try {
+      await sealAndVerifyPhoto(plainPhoto, key);
+      unsealedPhotos.delete(id);
+    } catch {
+      unsealedPhotos.set(id, plainPhoto);
+    }
+  }
+  let left = unsealedPhotos.size;
+  try { left += (await plainPhotosOnDisk()).length; } catch { left += 1; }
+  if (left) { markNeedsResealing(); return false; }
+  return clearResealingIfDone();
+}
 
 // ---------- crash-safe photo key rotation (shadow keys + startup recovery) ----------
 // Changing the passphrase never overwrites live photo records before the new envelope is committed.
@@ -609,19 +679,8 @@ export async function refreshEncrypted() {
 async function commitMemory() {
   if (!activeKey || !(mode === 'unlocked' || mode === 'locking')) return;
   requireCurrentEnvelope();
-  if (unsealedPhotos.size && globalThis.indexedDB && mode === 'unlocked' && activeKey) {
-    for (const [id, plainPhoto] of [...unsealedPhotos.entries()]) {
-      try {
-        const sealedPhoto = await encryptPhotoRecord(plainPhoto, activeKey);
-        await writePhotoRecord(sealedPhoto);
-        unsealedPhotos.delete(id);
-      } catch {
-        lastPhotoError = 'A watch photo could not be sealed yet. Keep this tab open and save again.';
-      }
-    }
-    if (!unsealedPhotos.size && lastPhotoError === 'A watch photo could not be sealed yet. Keep this tab open and save again.') {
-      lastPhotoError = null;
-    }
+  if ((unsealedPhotos.size || needsResealing) && globalThis.indexedDB && (mode === 'unlocked' || mode === 'locking') && activeKey) {
+    if (!(await resealAllPlainPhotos(activeKey))) throw Error(RESEAL_MESSAGE);
   }
   const key = activeKey;
   const payload = JSON.stringify({ revision: revision + 1, entries: [...memory.entries()] });
@@ -676,7 +735,7 @@ export async function flush() {
       await commitMemory();
     }));
     writes = retry.catch(error => { lastWriteError = error.message; emit(); });
-    try { await retry; lastWriteError = null; lastPhotoError = null; unsaved = false; }
+    try { await retry; lastWriteError = null; if (!needsResealing && !unsealedPhotos.size) { lastPhotoError = null; unsaved = false; } }
     catch (error) { lastWriteError = error.message; }
   }
   const err = lastWriteError || lastPhotoError;
@@ -857,8 +916,7 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
     decrypted.push(plainPhoto);
     if (!record.sealed && globalThis.indexedDB) {
       try {
-        const sealedPhoto = await encryptPhotoRecord(plainPhoto, opened.key);
-        await writePhotoRecord(sealedPhoto);
+        await sealAndVerifyPhoto(plainPhoto, opened.key);
       } catch {
         unsealedPhotos.set(plainPhoto.id, plainPhoto);
       }
@@ -872,10 +930,11 @@ async function unlockUnderLock(passphrase, allowIncompletePhotoRecovery) {
   iterations = opened.iterations;
   revision = payload.revision ?? 0;
   mode = 'unlocked';
+  needsResealing = unsealedPhotos.size > 0;
   unsaved = unsealedPhotos.size > 0;
   dirtyData = false;
   lastWriteError = null;
-  lastPhotoError = unsealedPhotos.size ? 'A watch photo could not be sealed yet. Keep this tab open and save again.' : null;
+  lastPhotoError = unsealedPhotos.size ? RESEAL_MESSAGE : null;
   scrubPlaintext();
   reserveBackupTracking();
   globalThis.__vaultLoadGuard?.release?.();
@@ -896,6 +955,8 @@ export async function lock() {
   try {
     // Save first. If the encrypted save fails, keep the session and all unsaved changes in memory.
     await flush();
+    if (activeKey && globalThis.indexedDB && !(await resealAllPlainPhotos(activeKey))) throw Error(RESEAL_MESSAGE);
+    if (needsResealing || unsealedPhotos.size) throw Error(RESEAL_MESSAGE);
   } catch (error) {
     if (mode === 'locking') mode = 'unlocked';
     emit();
@@ -1377,7 +1438,11 @@ export async function startVaultSecurity({ reload } = {}) {
       // Drop the key and decrypted copies only after the last encrypted save is confirmed.
       // If the save fails, keep the session and unsaved changes so a restored page loses nothing.
       const key = activeKey;
-      flush().then(() => {
+      flush().then(async () => {
+        if (mode !== 'locking') return;
+        // Never finish locking while a plain photo is still on disk.
+        if (activeKey && globalThis.indexedDB && !(await resealAllPlainPhotos(activeKey))) throw Error(RESEAL_MESSAGE);
+        if (needsResealing || unsealedPhotos.size) throw Error(RESEAL_MESSAGE);
         if (mode !== 'locking') return;
         memory = new Map(); photoMemory.clear(); salt = null; mode = 'locked';
         unsealedPhotos.clear();

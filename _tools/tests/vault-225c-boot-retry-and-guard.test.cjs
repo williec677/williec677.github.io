@@ -248,15 +248,15 @@ test('browser: older stores and permissive store keep all outside localStorage a
 
       setOverrides({ '/app/collection-store.js': src });
       await page.goto(origin + '/app/', { waitUntil: 'load' });
-      await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
+      // An older or unknown store is refused by the boot version check. Writes must stay blocked.
+      await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 30000 });
       await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(() => globalThis.__vaultAppBooted === true), false, name + ' must not boot the app');
 
       const before = await probe(page);
       assert.deepEqual(before.ops, expected, name + ' before passphrase');
       assert.equal(before.sealedIntact, true, name + ' sealed intact before passphrase');
 
-      await page.fill('#vault-lock-screen input[type="password"]', 'wrong passphrase');
-      await page.click('#vault-lock-screen button[type="submit"]');
       await page.waitForTimeout(600);
       const wrong = await probe(page);
       assert.deepEqual(wrong.ops, expected, name + ' after wrong passphrase');

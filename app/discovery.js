@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import { make } from '../watch-search/collection-actions.js';
 import { exactRecord } from '../watch-search/photos.js';
 function fastExactRecord(watch, catalogue) {

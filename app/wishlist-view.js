@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import { targetHits } from './prices.mjs';
 import { caption } from './discovery.js';
 import { dollarsToCents, moneyInput } from '../watch-search/collection-store.js';

@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 /* One-tap Compare from an owned or Wishlist watch. Opens the existing Watch Compare dialog with that
    watch in the first column and lets the collector pick another watch from the catalogue. */
 

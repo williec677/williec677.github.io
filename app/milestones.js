@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 /* Pokemon-style Collector Badges. Loaded only after the collector has an owned watch or a Wishlist
    watch, so it adds nothing to an empty first visit. Every badge uses saved collection, Wishlist,
    Wrist Check and backup state only. */

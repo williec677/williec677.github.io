@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
 import { backupNeeded, noteChange, trackPhotoStore, vaultHasData, verifiedBackupDate } from './vault-backup-token.js';
 import { runExclusive } from './vault-exclusive.js';

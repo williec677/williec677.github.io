@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 // Collector's Vault fast catalogue search.
 //
 // The Add tab used to download all 150 brand shards (about 7.1 MB of JSON) and rebuild the lookup engine

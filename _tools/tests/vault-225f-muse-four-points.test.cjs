@@ -8,8 +8,9 @@ const { pathToFileURL } = require('node:url');
 
 const ROOT = path.resolve(__dirname, '../..');
 const PW_PATH = '/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs';
-const V52_GATE_PATH = '/workspace/vault-security-audit/sv4_225/r225_final/sites/v52/app/vault-security-gate.js';
-const HAS_BROWSER = fs.existsSync(PW_PATH) && fs.existsSync('/usr/bin/google-chrome');
+const V52_GATE_PATH = path.join(ROOT, '_tools/tests/fixtures/vault-older/v52-vault-security-gate.js');
+const CHROME_PATH = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean).find(file => fs.existsSync(file));
+const HAS_BROWSER = fs.existsSync(PW_PATH) && Boolean(CHROME_PATH);
 const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png', '.webmanifest':'application/manifest+json' };
 
 function renderHtml() {
@@ -159,7 +160,7 @@ test('Points 1, 2, and 4 (browser): guard wrap, unsealedPhotos clear, slow-but-s
   const srv = startServer();
   await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
   const origin = 'http://127.0.0.1:' + srv.server.address().port;
-  const browser = await chromium.launch({ headless: true, executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ headless: true, executablePath: CHROME_PATH, args: ['--no-sandbox'] });
 
   async function seedSealed(ctx) {
     srv.setOverrides({});
@@ -328,12 +329,12 @@ test('Points 1, 2, and 4 (browser): guard wrap, unsealedPhotos clear, slow-but-s
     });
 
     // Point 4: slow-but-successful startup (>10s) must remove #vault-boot-error when startup finishes (older gate)
-    await t.test('Point 4: slow-but-successful startup (>10s) with older gate clears #vault-boot-error', async () => {
-      const v52Gate = fs.readFileSync(V52_GATE_PATH);
+    await t.test('Point 4: slow-but-successful startup (>10s) clears #vault-boot-error', async () => {
+      // Matching files only: an older gate is now refused by the boot version check (see vault-225g test).
       const ctx = await browser.newContext({ serviceWorkers: 'block' });
       await seedSealed(ctx);
       const page = await ctx.newPage();
-      srv.setOverrides({ '/app/vault-security-gate.js': v52Gate });
+      srv.setOverrides({});
       srv.setDelays({ '/app/app.js': 10600 });
       await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
 

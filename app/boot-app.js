@@ -33,6 +33,40 @@ function hasExistingVaultState() {
   return false;
 }
 
+// TOP_WRITE_BLOCK: one synchronous write block before any async step, erase resume included.
+// It is held until the store reports unlocked or plain, or until startup ends on a Vault with no sealed copy.
+let bootTopTimer = null;
+function sealedCopyPresent() {
+  try { return SEALED_KEYS.some(k => localStorage.getItem(k) !== null); } catch { return true; }
+}
+function eraseMarkerPresent() {
+  try { return localStorage.getItem('mrtictoctalk:app-erase-pending:v1') === '1'; } catch { return false; }
+}
+const bootBlockedAtTop = sealedCopyPresent();
+if (bootBlockedAtTop) {
+  blockBootWrites();
+  bootTopTimer = setTimeout(() => { bootTopTimer = null; showBootFailure(); }, 10000);
+  // Keep the app hidden from the first moment, including while the version check and erase resume run.
+  if (typeof document !== 'undefined') {
+    const hideNow = () => {
+      if (globalThis.__vaultSecurityReady || !getWriteGuard().owners.has('boot')) return;
+      const main = document.querySelector('main');
+      if (main) { main.hidden = true; main.inert = true; }
+      const nav = document.querySelector('.tab-bar');
+      if (nav) { nav.hidden = true; nav.inert = true; }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideNow, { once: true });
+    else hideNow();
+  }
+}
+function releaseBootBlockIfPlain() {
+  if (sealedCopyPresent()) return false;
+  removeBootWriteGuard();
+  if (bootTopTimer !== null) { clearTimeout(bootTopTimer); bootTopTimer = null; }
+  hideBootFailure(true);
+  return true;
+}
+
 let pendingTab = null;
 const captureBootTab = event => {
   const control = event.target?.closest?.('[data-open]');
@@ -40,12 +74,16 @@ const captureBootTab = event => {
 };
 document.addEventListener('click', captureBootTab, true);
 
-const vaultReady = import('./vault-exclusive.js').then(async mod => {
-  await mod.joinVault();
-  mod.removeLeftoverSpaceCheck();
-}).catch(error => {
-  console.warn('Vault tab coordination could not start:', error?.message ?? error);
-});
+let vaultReadyResolve;
+const vaultReady = new Promise(resolve => { vaultReadyResolve = resolve; });
+function startVaultCoordination() {
+  import('./vault-exclusive.js').then(async mod => {
+    await mod.joinVault();
+    mod.removeLeftoverSpaceCheck();
+  }).catch(error => {
+    console.warn('Vault tab coordination could not start:', error?.message ?? error);
+  }).then(() => vaultReadyResolve());
+}
 
 // After Erase All the Vault is empty, so the full app may not load on this reload.
 // Show the erase result here once, so the person always sees that everything was erased.
@@ -275,6 +313,50 @@ async function writeVerifiedShell({ shellName, verified, homeText, obsText }) {
   }
 }
 
+// Every app file carries the shell version it belongs to. Before any app file is imported, the boot
+// script reads each one and checks that version. Files from different versions never run together.
+const VAULT_FILE_VERSION_MARK = 'vault-app-file-version:';
+const VERSIONED_APP_FILES = [
+  '/app/app.js', '/app/backup.js', '/app/catalogue-search.mjs', '/app/collection-store.js', '/app/compare.js',
+  '/app/crypto.mjs', '/app/discovery.js', '/app/erase.js', '/app/insights.js', '/app/install.js',
+  '/app/milestones.js', '/app/portfolio.mjs', '/app/price-search.mjs', '/app/prices.mjs', '/app/split-search.mjs',
+  '/app/values.mjs', '/app/vault-backup-token.js', '/app/vault-exclusive.js', '/app/vault-organize.mjs',
+  '/app/vault-security-gate.js', '/app/wishlist-view.js', '/app/wishlist.mjs', '/app/wrist.js',
+  '/watch-search/collection-store.js', '/assets/js/vault-photos.js', '/assets/js/vault-store.js', '/assets/js/vault-wear-log.js'
+];
+function ownShellVersion() {
+  try { return document?.documentElement?.getAttribute?.('data-vault-shell') || null; } catch { return null; }
+}
+async function appFilesMatchOwnVersion() {
+  const own = ownShellVersion();
+  if (!own) return true; // Not the Vault page shell.
+  if (typeof fetch !== 'function') return false;
+  const wanted = '// ' + VAULT_FILE_VERSION_MARK + own;
+  const results = await Promise.all(VERSIONED_APP_FILES.map(async file => {
+    try {
+      const res = await fetch(file, { credentials: 'same-origin' });
+      // A file that cannot be read stops startup here, before any app file runs, and uses the one retry.
+      if (!res.ok) return 'unreadable';
+      const text = await res.text();
+      const found = text.split('\n').slice(0, 3).map(line => line.trim()).find(line => line.startsWith('// ' + VAULT_FILE_VERSION_MARK));
+      return found === wanted;
+    } catch { return 'unreadable'; }
+  }));
+  if (results.some(r => r === false)) return 'mismatch';
+  if (results.some(r => r === 'unreadable')) return 'unreadable';
+  return 'match';
+}
+async function refuseMixedAppFiles() {
+  blockBootWrites();
+  globalThis.__vaultAppBootFailed = true;
+  if (tryAutoReloadOnce()) {
+    // The one refresh of the saved copies is under way. If the reload never happens, show the error.
+    setTimeout(() => showBootFailure(), 15000);
+    return;
+  }
+  showBootFailure();
+}
+
 function tryAutoReloadOnce() {
   let seen = false;
   try { if (sessionStorage.getItem(BOOT_RETRY_KEY) === '1') seen = true; } catch { /* Fallback to window.name. */ }
@@ -306,29 +388,25 @@ if (hasExistingVaultState()) {
     if (SEALED_KEYS.some(k => localStorage.getItem(k) !== null)) blockBootWrites();
   } catch { blockBootWrites(); }
   globalThis.__vaultAppBooted = false;
-  let bootTimer = setTimeout(() => { bootTimer = null; showBootFailure(); }, 10000);
+  let bootTimer = bootTopTimer !== null ? bootTopTimer : (bootBlockedAtTop ? null : setTimeout(() => { bootTimer = null; showBootFailure(); }, 10000));
+  bootTopTimer = null;
   vaultReady.then(() => import('./app.js')).then(() => {
     if (bootTimer !== null) { clearTimeout(bootTimer); bootTimer = null; }
     globalThis.__vaultAppBooted = true;
-    const guard = getWriteGuard();
-    if (!guard.owners.has('boot') || guard.owners.has('gate')) {
-      removeBootWriteGuard();
-    } else {
-      // An older cached gate did not take guard ownership. Keep blocking writes until the Vault is
-      // proven unlocked or plain, and fail closed if the gate cannot finish.
-      import('./vault-security-gate.js').then(g => g.ensureVaultSecurity()).then(mod => {
-        const sync = () => {
-          const m = typeof mod.status === 'function' ? mod.status().mode : null;
-          let plain = false;
-          try { plain = m === 'plain' && SEALED_KEYS.every(k => localStorage.getItem(k) === null); } catch { plain = false; }
-          if (!mod.isLocked() && (m === 'unlocked' || plain)) { removeBootWriteGuard(); hideBootFailure(); }
-          else blockBootWrites();
-        };
-        if (typeof mod.subscribe === 'function') mod.subscribe(sync);
-        sync();
-        hideBootFailure(true);
-      }).catch(() => { blockBootWrites(); showBootFailure(); });
-    }
+    // One owner model: the boot block stays until the store reports unlocked or plain.
+    // Every app file was version checked, so the gate and store are this same version.
+    import('./vault-security-gate.js').then(g => {
+      const sync = () => {
+        const unlocked = !g.isLocked() && (globalThis.__vaultSecurityReady === true || !sealedCopyPresent());
+        if (unlocked) {
+          removeBootWriteGuard();
+          if (bootTopTimer !== null) { clearTimeout(bootTopTimer); bootTopTimer = null; }
+          hideBootFailure();
+        } else blockBootWrites();
+      };
+      if (typeof g.subscribe === 'function') g.subscribe(sync);
+      sync();
+    }).catch(() => { blockBootWrites(); showBootFailure(); });
     if (globalThis.__vaultSecurityReady || !getWriteGuard().active()) { clearBootRetry(); hideBootFailure(true); }
     document.removeEventListener('click', captureBootTab, true);
     if (pendingTab) document.querySelector(`nav.tab-bar button[data-open="${pendingTab}"], [data-open="${pendingTab}"]`)?.click();
@@ -342,6 +420,7 @@ if (hasExistingVaultState()) {
     }
   });
 } else {
+  releaseBootBlockIfPlain();
   document.removeEventListener('click', captureBootTab, true);
   const byId = id => document.getElementById(id);
   const make = (tag, text, className) => {
@@ -726,14 +805,21 @@ if (hasExistingVaultState()) {
 // If a prior Erase All was interrupted after clearing browser storage (for example before wiping photos),
 // remove only the orphaned photo databases, under the exclusive Vault lock and only while no Vault data
 // exists, before booting the Vault UI. With no pending marker, boot runs synchronously as before.
-let eraseResumePending = false;
-try { eraseResumePending = localStorage.getItem('mrtictoctalk:app-erase-pending:v1') === '1'; } catch { /* Normal boot. */ }
-if (eraseResumePending) {
-  vaultReady
-    .then(() => import('./erase.js'))
-    .then(m => m.resumeInterruptedErase())
-    .catch(() => {})
-    .then(() => { try { bootVaultApp(); } catch (error) { console.warn('Vault boot failed:', error?.message ?? error); } });
-} else {
-  bootVaultApp();
+async function startVaultBoot() {
+  let matches = 'match';
+  try { matches = await appFilesMatchOwnVersion(); } catch { matches = 'unreadable'; }
+  if (matches === 'mismatch') { await refuseMixedAppFiles(); return; }
+  // A file that could not be read is left to the normal boot failure, retry and late recovery path.
+  if (matches === 'unreadable') globalThis.__vaultVersionCheckIncomplete = true;
+  startVaultCoordination();
+  if (eraseMarkerPresent()) {
+    vaultReady
+      .then(() => import('./erase.js'))
+      .then(m => m.resumeInterruptedErase())
+      .catch(() => {})
+      .then(() => { try { bootVaultApp(); } catch (error) { console.warn('Vault boot failed:', error?.message ?? error); } });
+  } else {
+    bootVaultApp();
+  }
 }
+startVaultBoot();

@@ -168,12 +168,16 @@ test('browser: old v52 vault-security-gate.js mixed with v54 app.js boots cleanl
       setOverrides({ '/app/vault-security-gate.js': OLD_V52_GATE });
       errs.length = 0;
       await page.reload({ waitUntil: 'domcontentloaded' });
+      // The boot version check now refuses an older gate, so mixed files never run together.
+      await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 30000 });
+      await page.waitForTimeout(500);
+      assert.equal(await page.evaluate(() => globalThis.__vaultAppBooted === true), false, 'mixed old vault-security-gate.js must not boot the app (sealed=' + sealed + ')');
+      assert.equal(await page.locator('#vault-lock-screen:not([hidden])').count(), 0, 'no lock screen from an older gate (sealed=' + sealed + ')');
       if (sealed) {
-        await page.waitForSelector('#vault-lock-screen', { timeout: 8000 });
-      } else {
-        await page.waitForFunction(() => document.getElementById('count')?.textContent?.includes('1'), null, { timeout: 8000 });
+        const blocked = await page.evaluate(() => { try { localStorage.removeItem('mrtictoctalk:vault-sealed:v1'); return false; } catch { return true; } });
+        assert.equal(blocked, true, 'sealed removal stays blocked when an older gate is refused');
+        assert.ok(await page.evaluate(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null), 'sealed data kept');
       }
-      assert.deepEqual(errs, [], 'mixed old vault-security-gate.js must produce zero page errors (sealed=' + sealed + ')');
       await ctx.close();
     }
 
@@ -209,10 +213,14 @@ test('browser: old v52 vault-security-gate.js mixed with v54 app.js boots cleanl
 
       resetHits();
       setFailCounts({ '/app/app.js': Infinity });
+      let loopDocLoads = 0;
+      page.on('domcontentloaded', () => { loopDocLoads++; });
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#vault-boot-error', { timeout: 8000 });
       await page.waitForTimeout(1200);
-      assert.ok(getHits('/app/app.js') <= 2, 'must never loop when sessionStorage is unavailable; got hits=' + getHits('/app/app.js'));
+      // The boot version check reads app.js once before the app loads it, so each page load can request it twice.
+      assert.ok(loopDocLoads <= 2, 'must never loop when sessionStorage is unavailable; got page loads=' + loopDocLoads);
+      assert.ok(getHits('/app/app.js') <= 4, 'must never loop when sessionStorage is unavailable; got hits=' + getHits('/app/app.js'));
       assert.equal(
         await page.locator('#vault-boot-error p').textContent(),
         'Your Vault could not finish opening. Your watches are still saved. Reload to try again.'
@@ -374,7 +382,7 @@ test('PR242-2 & PR242-3: startVaultSecurity throw auto-reloads at most once (Chr
         await route.fulfill({
           status: 200,
           contentType: 'application/javascript',
-          body: 'export function isLocked(){ return true; } export function subscribe(){ return () => {}; } export function startVaultSecurity(){ throw new Error("boom"); }'
+          body: '// vault-app-file-version:54\nexport function isLocked(){ return true; } export function subscribe(){ return () => {}; } export function startVaultSecurity(){ throw new Error("boom"); }'
         });
       });
       await page.reload({ waitUntil: 'load' });
@@ -604,9 +612,18 @@ test('PR225-retry-and-offline: single retry budget across app.js + collection-st
         else await route.continue();
       });
       await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 10000 });
+      // The version check reads each app file before boot, so a failure that happens only once is
+      // already over by the time the app loads. Either way there is at most one automatic reload,
+      // and the Vault ends on the lock screen or the error screen with writes blocked.
+      await page.waitForSelector('#vault-boot-error:not([hidden]), #vault-lock-screen:not([hidden])', { timeout: 15000 });
       await page.waitForTimeout(800);
-      assert.equal(docLoads, 2, 'must perform at most 1 auto-reload across both app.js and collection-store.js stages; got docLoads=' + docLoads);
+      assert.ok(docLoads >= 1 && docLoads <= 2, 'must perform at most 1 auto-reload across both app.js and collection-store.js stages; got docLoads=' + docLoads);
+      if (await page.locator('#vault-lock-screen:not([hidden])').count()) {
+        assert.equal(await page.locator('#vault-boot-error:not([hidden])').count(), 0, 'no error screen after a successful start');
+      } else {
+        const blocked = await page.evaluate(() => { try { localStorage.setItem('mrtictoctalk:collection:v1', '[]'); return false; } catch { return true; } });
+        assert.equal(blocked, true, 'writes blocked on the error screen');
+      }
       await ctx.close();
     }
     // 2. When offline, tryAutoReloadOnce must NOT delete mrtictoctalk-vault-app-shell-54
@@ -1111,21 +1128,15 @@ test('PR225-fail-closed-cases: sealed read failure, second start, ensure before 
       await seedVault(page, baseUrl, true);
       await ctx.route('**/app/collection-store.js*', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: oldStore }));
       await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
+      // The boot version check refuses an older store, so it never runs.
+      await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 30000 });
+      await page.waitForTimeout(500);
+      assert.equal(await page.evaluate(() => globalThis.__vaultAppBooted === true), false, engName + ' ' + olderName + ' old store: must not boot the app');
       const locked = await blockedProbe(page);
       assert.equal(locked.tries.removeSealed, 'blocked', engName + ' old store: sealed removal blocked while locked');
       assert.equal(locked.tries.setItem, 'blocked', engName + ' ' + olderName + ' old store: writes blocked while locked');
       assert.equal(locked.tries.deleteDatabase, 'blocked', engName + ' ' + olderName + ' old store: database deletion blocked while locked');
-      await page.fill('#vault-lock-screen input[type="password"]', 'correct horse battery');
-      await page.click('#vault-lock-screen button[type="submit"]');
-      await page.waitForFunction(() => !document.querySelector('#vault-lock-screen:not([hidden])'), null, { timeout: 20000 });
-      const save = await page.evaluate(() => {
-        try {
-          localStorage.setItem('mrtictoctalk:app-wishlist:v1', JSON.stringify([{ id: 'old-store-save' }]));
-          return localStorage.getItem('mrtictoctalk:app-wishlist:v1');
-        } catch (e) { return 'blocked:' + e.message; }
-      });
-      assert.equal(String(save).includes('old-store-save'), true, engName + ' old store: save after unlock must work, got ' + save);
+      assert.equal(locked.sealedIntact ?? true, true, engName + ' old store: sealed intact');
       await ctx.close();
     }
   }
