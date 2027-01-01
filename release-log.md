@@ -2356,3 +2356,15 @@ Window checked: ~2026-12-31 12:25 PM ET through ~2026-12-31 6:25 PM ET. Publishe
 | 2027-01-01 | Monochrome best high end horology of 2026 recap; Fratello Top 5 of 2026 and Graham Blyth Explorer 1016 story; aBlogtoWatch Nordic Marine Instruments LUNØR giveaway; Time+Tide most worn 2026. | RSS | Skipped: recaps, features, giveaway |
 
 Window checked: ~2026-12-31 6:25 PM ET through ~2027-01-01 8:20 AM ET. Published: Rolex 2027 official US prices.
+
+
+## Check run 2027-01-01 ~12:18 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2027-01-01 | CHECK RUN: ~12:18 PM ET (New Year's Day midday). Window ~2027-01-01 8:20 AM ET through ~2027-01-01 12:18 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Deployant RSS; WatchTime and r/Watches RSS (403); WatchPro USA (fetch error); web search. | RSS, web search | Check |
+| 2027-01-01 | Kuoe Kyoto Funade 90-014: first Kuoe with a Swiss Sellita SW261-1 M hand wound movement; 8 refs (ivory, salmon, tuxedo black, tuxedo brown; 35mm and 39mm, 10.2mm thick, 100m); brand USD price $1,150 each; sales open Jan 4 2027 11:00 AM JST (Jan 3 9 PM ET). | Fratello hands on (Jan 1); kuoe-en.com product page | Covered: /kuoe-funade-90-014-swiss-sellita-hand-wound-watch-news/ (PR #252, merge 45e48c6) |
+| 2027-01-01 | Tudor 2027 price increase: Grey Market Magazine (Luxury Bazaar, Powerfunk) reports CHF list prices up about 3.3% on average, cheapest 1926 CHF 1,950 to 2,100; Tudor removed visible prices from its site. | luxurybazaar.com/grey-market | Held: single source, CHF only; follow up for a second source and US prices before covering |
+| 2027-01-01 | Monochrome team favourite releases of 2026. | RSS | Skipped: recap |
+
+Window checked: ~2027-01-01 8:20 AM ET through ~2027-01-01 12:18 PM ET. Published: Kuoe Funade 90-014.
