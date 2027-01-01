@@ -1462,6 +1462,11 @@ function syncInertBehindLock() {
   if (screen) {
     for (const el of document.body.children) {
       if (el === screen) continue;
+      // The boot error screen must stay usable above the lock screen, so Reload can be reached.
+      if (el.id === 'vault-boot-error' || el.hasAttribute('data-vault-boot-error')) {
+        if (inertBehindLock.has(el)) { el.inert = false; inertBehindLock.delete(el); }
+        continue;
+      }
       // Only elements this code made inert are restored later. Reapply if something cleared it.
       if (inertBehindLock.has(el)) { if (!el.inert) el.inert = true; continue; }
       if (el.inert) continue;

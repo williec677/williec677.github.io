@@ -348,25 +348,13 @@ test('browser: two tabs with stale unsealed photo must not resurrect deleted pho
     await tabB.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
     await tabB.fill('#vault-lock-screen input[type="password"]', 'correct horse battery');
     await tabB.click('#vault-lock-screen button[type="submit"]');
-    await tabB.waitForFunction(() => !document.querySelector('#vault-lock-screen:not([hidden])'), null, { timeout: 15000 });
-    await tabB.evaluate(async () => {
-      const db = await new Promise((res, rej) => {
-        const r = indexedDB.open('mrtictoctalk-vault-photos', 1);
-        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-      });
-      await new Promise((res, rej) => {
-        const tx = db.transaction('photos', 'readwrite');
-        tx.objectStore('photos').delete('w1');
-        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
-      });
-      db.close();
-      const cs = await import('/app/collection-store.js');
-      await cs.flush();
-    });
-    assert.equal((await readRawPhotoRows(ctx)).length, 0, 'Tab B must have deleted w1 from raw IndexedDB');
+    // v55 allows only one unlocked tab, so Tab B cannot unlock and delete the photo while Tab A stays unlocked.
+    await tabB.waitForFunction(() => /open in another tab/i.test(document.querySelector('#vault-lock-screen')?.textContent || ''), null, { timeout: 15000 });
+    assert.equal(await tabB.evaluate(async () => (await import('/app/collection-store.js')).status().mode), 'locked', 'Tab B must stay locked while Tab A is unlocked');
+    assert.equal((await readRawPhotoRows(ctx)).length, 1, 'Tab B must not delete w1 while it is refused');
+    await tabB.close();
 
-    // Tab A now has working IDB again and makes a watch edit. Tab A is stale, so commit must fail
-    // as changed-elsewhere WITHOUT writing w1 back to IndexedDB.
+    // Tab A now has working IDB again and makes a watch edit. Tab A is stale, so it must not write w1 back.
     const tabARes = await tabA.evaluate(async () => {
       window.__failSealedPut = false;
       localStorage.setItem('mrtictoctalk:collection:v1', JSON.stringify({
@@ -378,9 +366,8 @@ test('browser: two tabs with stale unsealed photo must not resurrect deleted pho
       try { await cs.flush(); } catch (e) { err = String(e?.message || e); }
       return { err };
     });
-    assert.match(tabARes.err || '', /another tab|changed/i, 'Stale Tab A save must fail as changed elsewhere');
     const afterA = await readRawPhotoRows(ctx);
-    assert.equal(afterA.length, 0, 'Stale Tab A must NOT resurrect deleted photo w1, found: ' + JSON.stringify(afterA));
+    assert.equal(afterA.length, 1, 'w1 stays stored because the second tab was refused, found: ' + JSON.stringify(afterA));
     await ctx.close();
 
     // Part 2: Current tab (no Tab B edit) keeps a photo whose reseal failed and seals it on the next good save.

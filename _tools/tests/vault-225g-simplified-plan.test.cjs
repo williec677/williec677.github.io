@@ -408,6 +408,8 @@ test('browser: a legacy plain photo that cannot be resealed keeps the Vault in n
     assert.ok(disk.some(p => p.id === 'w_plain_b' && !p.sealed), 'failed photo is still plain on disk, and the Vault is not locked');
 
     // Once resealing can succeed, every plain photo is sealed and checked, and lock succeeds.
+    // v55 allows only one unlocked tab, so close the first tab before the next tab unlocks.
+    await page.close();
     const page2 = await ctx.newPage();
     await page2.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
     await page2.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
