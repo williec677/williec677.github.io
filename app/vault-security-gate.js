@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 import './vault-backup-token.js';
 export * from './vault-backup-token.js';
 

@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
 // IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are
@@ -813,6 +813,10 @@ async function stagingChangeRunningElsewhere() {
     const held = q.held || [];
     if (held.some(item => item?.name === SEALED_KEY)) return true;
     const tabs = held.filter(item => item?.name === 'mrtictoctalk:vault-open' || item?.name === 'mrtictoctalk:vault-v55-tab');
+    // This one page holds both mrtictoctalk:vault-open and mrtictoctalk:vault-v55-tab, so count pages, not lock entries.
+    if (tabs.length && tabs.every(item => typeof item.clientId === 'string' && item.clientId)) {
+      return new Set(tabs.map(item => item.clientId)).size > 1;
+    }
     return tabs.length > 1;
   } catch { return true; }
 }

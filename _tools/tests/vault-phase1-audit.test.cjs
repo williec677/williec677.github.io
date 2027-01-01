@@ -345,7 +345,7 @@ test('inline CSS and boot JS stay byte identical and CSP hashes match, SW is v46
   assert.ok(csp.includes("'sha256-" + hash(boot) + "'"));
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.doesNotMatch(csp, /unsafe-inline/);
-  assert.equal(hash(boot), 'wVvdkUgsxZ6HAQdQXoUbT2qdjtskYYrYk8famLC+8Pc=');
+  assert.equal(hash(boot), 'klqF/5oLGRsyBIrolBk10CixgBdabLqenYE2/8RO43k=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
   assert.match(read('app/sw.js'), /const VERSION = 55;/);
 });

@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 /* Collection Snapshot: verified Official US MSRP value and simple collection insights.
    Loaded only after the collector owns at least one watch, so it adds nothing to an empty first visit.
    Values come only from the verified official US MSRP index for exact matched variants. Personal

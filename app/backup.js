@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 import { backupText, collectionNotice, MAX_FILE, openCollection, parseBackup, today, vaultCSV } from '../watch-search/collection-store.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
 

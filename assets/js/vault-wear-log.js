@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 /* Wrist Check days and optional serial numbers. Saved only in this browser under their own key,
    and carried inside the main Vault JSON backup as "vault_extras". */
 export const EXTRAS_KEY = 'mrtictoctalk:vault-extras:v1';
