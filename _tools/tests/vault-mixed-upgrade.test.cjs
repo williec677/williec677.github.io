@@ -282,10 +282,10 @@ test('sw precache busts CDN edge cache with ?v=VERSION while storing under canon
       if (url.pathname === '/watch-search/data/index.json') {
         return new Response(JSON.stringify({ brands: [{ name: 'Rolex', files: ['rolex-1.json'] }] }), { status: 200 });
       }
-      // Simulate Cloudflare edge returning stale v52 body when requested WITHOUT ?v=54,
-      // and fresh v54 body when requested WITH ?v=54.
+      // Simulate Cloudflare edge returning stale v52 body when requested WITHOUT ?v=55,
+      // and fresh v54 body when requested WITH ?v=55.
       if (url.pathname === '/app/vault-security-gate.js') {
-        const body = url.search === '?v=54' ? '// fresh-v54' : '// stale-v52-edge';
+        const body = url.search === '?v=55' ? '// fresh-v54' : '// stale-v52-edge';
         return new Response(body, { status: 200 });
       }
       return new Response('// ok', { status: 200 });
@@ -295,12 +295,12 @@ test('sw precache busts CDN edge cache with ?v=VERSION while storing under canon
   let waitPromise;
   listeners.get('install')({ waitUntil(p) { waitPromise = p; } });
   await waitPromise;
-  const shell = stores.get('mrtictoctalk-vault-app-shell-54');
+  const shell = stores.get('mrtictoctalk-vault-app-shell-55');
   assert.ok(shell, 'shell-54 cache must exist');
   const cachedGate = shell.get('/app/vault-security-gate.js');
   assert.ok(cachedGate, 'canonical /app/vault-security-gate.js key must be stored');
   assert.equal(await cachedGate.text(), '// fresh-v54', 'precache must bypass stale unversioned CDN edge copy');
-  assert.ok(requestedUrls.includes('/app/vault-security-gate.js?v=54'), 'precache must request ?v=54');
+  assert.ok(requestedUrls.includes('/app/vault-security-gate.js?v=55'), 'precache must request ?v=55');
 });
 
 
@@ -476,7 +476,7 @@ test('PR225-active-sw: active service worker serving broken collection-store.js 
     assert.equal(controlled, true, 'page must be controlled by the active Service Worker');
     // Replace collection-store.js inside the active SW cache with a throwing module so the SW itself serves the broken file
     await page.evaluate(async () => {
-      const cache = await caches.open('mrtictoctalk-vault-app-shell-54');
+      const cache = await caches.open('mrtictoctalk-vault-app-shell-55');
       await cache.put('/app/collection-store.js', new Response(
         'export function isLocked(){ return true; } export function subscribe(){ return () => {}; } export function startVaultSecurity(){ throw new Error("sw-boom"); }',
         { status: 200, headers: { 'content-type': 'text/javascript; charset=utf-8' } }
@@ -640,13 +640,13 @@ test('PR225-retry-and-offline: single retry budget across app.js + collection-st
       }
       await ctx.close();
     }
-    // 2. When offline, tryAutoReloadOnce must NOT delete mrtictoctalk-vault-app-shell-54
+    // 2. When offline, tryAutoReloadOnce must NOT delete mrtictoctalk-vault-app-shell-55
     {
       const ctx = await browser.newContext({ serviceWorkers: 'block' });
       const page = await ctx.newPage();
       await seedVault(page, baseUrl, true);
       await page.evaluate(async () => {
-        const c = await caches.open('mrtictoctalk-vault-app-shell-54');
+        const c = await caches.open('mrtictoctalk-vault-app-shell-55');
         await c.put('/app/', new Response('cached-shell'));
       });
       await page.addInitScript(() => {
@@ -656,7 +656,7 @@ test('PR225-retry-and-offline: single retry budget across app.js + collection-st
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#vault-boot-error:not([hidden])', { timeout: 10000 });
       const keys = await page.evaluate(() => caches.keys());
-      assert.ok(keys.includes('mrtictoctalk-vault-app-shell-54'), 'offline boot failure must preserve installed v54 shell cache');
+      assert.ok(keys.includes('mrtictoctalk-vault-app-shell-55'), 'offline boot failure must preserve installed v54 shell cache');
       await ctx.close();
     }
   } finally {
@@ -667,7 +667,7 @@ test('PR225-retry-and-offline: single retry budget across app.js + collection-st
 
 async function shellSnapshot(page) {
   return page.evaluate(async () => {
-    const name = 'mrtictoctalk-vault-app-shell-54';
+    const name = 'mrtictoctalk-vault-app-shell-55';
     const keys = await caches.keys();
     if (!keys.includes(name)) return { present: false, entries: 0, digest: '' };
     const cache = await caches.open(name);
@@ -777,7 +777,7 @@ test('PR225-broken-cache: a genuinely broken cached file is replaced only by ver
     await page.waitForSelector('#vault-lock-screen', { timeout: 15000 });
     assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), true);
     await page.evaluate(async () => {
-      const cache = await caches.open('mrtictoctalk-vault-app-shell-54');
+      const cache = await caches.open('mrtictoctalk-vault-app-shell-55');
       await cache.put('/app/collection-store.js', new Response('export function isLocked(){ return true; } export function subscribe(){ return () => {}; } export function startVaultSecurity(){ throw new Error("broken cached file"); }', { status: 200, headers: { 'content-type': 'text/javascript; charset=utf-8' } }));
     });
     let docLoads = 0;
@@ -787,7 +787,7 @@ test('PR225-broken-cache: a genuinely broken cached file is replaced only by ver
     await page.waitForTimeout(1000);
     assert.ok(docLoads >= 1 && docLoads <= 2, 'broken cached file must recover with at most one automatic reload, docLoads=' + docLoads);
     const restored = await page.evaluate(async () => {
-      const cache = await caches.open('mrtictoctalk-vault-app-shell-54');
+      const cache = await caches.open('mrtictoctalk-vault-app-shell-55');
       const res = await cache.match('/app/collection-store.js');
       return res ? await res.text() : '';
     });
@@ -1258,16 +1258,16 @@ test('sw precache rejects stale edge copy (single file, multiple files, and stal
   for (const file of staticFiles) {
     const res = await runInstall(new Set([file]));
     assert.ok(res.err, 'install must fail when ' + file + ' is stale');
-    assert.equal(res.stores.has('mrtictoctalk-vault-app-shell-54'), false, 'shell-54 must not be created when ' + file + ' is stale');
+    assert.equal(res.stores.has('mrtictoctalk-vault-app-shell-55'), false, 'shell-54 must not be created when ' + file + ' is stale');
   }
 
   const multi = await runInstall(new Set(['/app/', '/app/app.js', '/app/vault-security-gate.js']));
   assert.ok(multi.err, 'install must fail when several files are stale');
-  assert.equal(multi.stores.has('mrtictoctalk-vault-app-shell-54'), false, 'shell-54 must not be created when several files are stale');
+  assert.equal(multi.stores.has('mrtictoctalk-vault-app-shell-55'), false, 'shell-54 must not be created when several files are stale');
 
   const ok = await runInstall(new Set());
   assert.equal(ok.err, null, 'install must succeed once all fresh files arrive');
-  const shell = ok.stores.get('mrtictoctalk-vault-app-shell-54');
+  const shell = ok.stores.get('mrtictoctalk-vault-app-shell-55');
   assert.ok(shell, 'shell-54 must exist after fresh install');
   for (const file of staticFiles) assert.ok(shell.has(file), file + ' must be stored in shell-54');
 });

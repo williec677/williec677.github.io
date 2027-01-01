@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 import { runExclusive } from './vault-exclusive.js';
 import * as backupMod from './backup.js';
 const buildBundle = (...args) => backupMod.buildBundle(...args);
@@ -496,6 +496,30 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   if (backupFile) backupFile.addEventListener('change', runVerify);
   if (verifyButton && backupFile) verifyButton.addEventListener('click', runVerify);
 
+  const snapshotPrivateStorage = () => {
+    const snap = new Map();
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key) snap.set(key, localStorage.getItem(key));
+      }
+    } catch { return null; }
+    return snap;
+  };
+  const privateStorageChanged = before => {
+    if (!before) return true;
+    try {
+      const seen = new Set();
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        seen.add(key);
+        if (!before.has(key) || before.get(key) !== localStorage.getItem(key)) return true;
+      }
+      for (const key of before.keys()) if (!seen.has(key)) return true;
+    } catch { return true; }
+    return false;
+  };
   const OUT_OF_DATE = 'Your Vault changed after verification, or no longer matches the backup. Nothing was erased. Save a new Full Vault backup and verify it before erasing.';
   const backupOutOfDate = async () => {
     if (skipBackup) return false;
@@ -570,7 +594,14 @@ export function setupErase({ db, latestPhotos, status } = {}) {
       report = await runExclusive('erase', async () => {
         // Inside the exclusive Vault lock, which public collection pages wait for, so no page that takes
         // that lock can save between this comparison and the first deletion.
+        const beforePhotoRead = snapshotPrivateStorage();
         if (await backupOutOfDate()) {
+          const err = Error(OUT_OF_DATE);
+          err.needsBackupGate = true;
+          throw err;
+        }
+        // A write from an older tab can land while the photo export inside the backup check is awaited.
+        if (privateStorageChanged(beforePhotoRead)) {
           const err = Error(OUT_OF_DATE);
           err.needsBackupGate = true;
           throw err;

@@ -337,6 +337,16 @@ test('async startVaultSecurity failures stay blocked with the error screen and R
           assert.notEqual(patched, realStore, name + ' patch must change collection-store.js');
           const ctx = await browser.newContext({ serviceWorkers: 'block' });
           const page = await ctx.newPage();
+          // Record when the error screen first appears on each document, and every main frame navigation.
+          const timeline = [];
+          page.on('console', m => { if (m.text() === 'BOOTERR_SEEN') timeline.push({ t: Date.now(), type: 'error' }); });
+          page.on('request', q => { if (q.isNavigationRequest() && q.frame() === page.mainFrame()) timeline.push({ t: Date.now(), type: 'nav' }); });
+          await page.addInitScript(() => {
+            let told = false;
+            setInterval(() => {
+              if (!told && document.getElementById('vault-boot-error')) { told = true; console.log('BOOTERR_SEEN'); }
+            }, 5);
+          });
           setFaults({});
           await page.goto(origin + '/app/', { waitUntil: 'load' });
           await page.evaluate(async () => {
@@ -353,6 +363,14 @@ test('async startVaultSecurity failures stay blocked with the error screen and R
           });
           await ctx.route('**/app/collection-store.js*', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: patched }));
           await page.reload({ waitUntil: 'load' });
+          await page.waitForSelector('#vault-boot-error', { timeout: 8000 });
+          // The error screen must be the final state. The one automatic reload has to happen before it
+          // appears, never after, or the Reload button is wiped away by a navigation.
+          await page.waitForTimeout(1500);
+          const firstError = timeline.find(e => e.type === 'error');
+          assert.ok(firstError, name + ': error screen appearance was recorded');
+          const navAfterError = timeline.filter(e => e.type === 'nav' && e.t > firstError.t);
+          assert.equal(navAfterError.length, 0, name + ': no navigation after the error screen appears');
           await page.waitForSelector('#vault-boot-error', { timeout: 8000 });
           const result = await probeBlocked(page);
           assert.equal(result.bootError, true, engineName + ' ' + name + ': error screen');

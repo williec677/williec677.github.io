@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-vault-shell="54">
+<html lang="en" data-vault-shell="55">
 <head>
   <meta charset="utf-8">
   {%- comment -%}
@@ -9,7 +9,7 @@
   frame-ancestors 'none' cannot be set in a <meta> policy and will be enforced with X-Frame-Options /
   frame-ancestors through Cloudflare HTTP response headers.
   {%- endcomment -%}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wVvdkUgsxZ6HAQdQXoUbT2qdjtskYYrYk8famLC+8Pc='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-klqF/5oLGRsyBIrolBk10CixgBdabLqenYE2/8RO43k='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171c20">
@@ -766,6 +766,7 @@ function showBootFailure() {
   if (typeof document === 'undefined') return;
   const render = () => {
     if (document.querySelector('[data-vault-boot-error]')) return;
+    document.getElementById('vault-lock-screen')?.remove();
     const main = document.querySelector('main');
     if (main) { main.hidden = true; main.inert = true; }
     const nav = document.querySelector('.tab-bar');

@@ -1,4 +1,4 @@
-// vault-app-file-version:54
+// vault-app-file-version:55
 // Local helpers keep the cold startup free of the catalogue lookup and search modules.
 const make = (tag, text, className) => {
   const element = document.createElement(tag);

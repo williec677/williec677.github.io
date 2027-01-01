@@ -533,7 +533,7 @@ test('Section 18: interrupted import rollback restores pre-import watches, photo
 
 test('Section 18: SW v53 activate deletes v50, v51 and v52 shell and photo caches while keeping v53 caches', async () => {
   const swSource = read('app/sw.js');
-  assert.match(swSource, /const VERSION = 54;/);
+  assert.match(swSource, /const VERSION = 55;/);
   const cacheNames = new Set([
     'mrtictoctalk-vault-app-shell-48',
     'mrtictoctalk-vault-app-shell-49',
@@ -545,8 +545,8 @@ test('Section 18: SW v53 activate deletes v50, v51 and v52 shell and photo cache
     'mrtictoctalk-vault-app-photos-52',
     'mrtictoctalk-vault-app-shell-50',
     'mrtictoctalk-vault-app-photos-50',
-    'mrtictoctalk-vault-app-shell-54',
-    'mrtictoctalk-vault-app-photos-54',
+    'mrtictoctalk-vault-app-shell-55',
+    'mrtictoctalk-vault-app-photos-55',
     'unrelated-cache-1'
   ]);
   const listeners = {};
@@ -580,8 +580,8 @@ test('Section 18: SW v53 activate deletes v50, v51 and v52 shell and photo cache
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-52'), false, 'v52 photos deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-50'), false, 'v50 shell deleted so cached v50 split-search.mjs is refreshed');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-50'), false, 'v50 photos deleted');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-54'), true, 'v53 shell preserved');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-54'), true, 'v53 photos preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-55'), true, 'v53 shell preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-55'), true, 'v53 photos preserved');
   assert.equal(cacheNames.has('unrelated-cache-1'), true, 'unrelated cache untouched');
 });
 
