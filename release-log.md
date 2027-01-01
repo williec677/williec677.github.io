@@ -2368,3 +2368,18 @@ Window checked: ~2026-12-31 6:25 PM ET through ~2027-01-01 8:20 AM ET. Published
 | 2027-01-01 | Monochrome team favourite releases of 2026. | RSS | Skipped: recap |
 
 Window checked: ~2027-01-01 8:20 AM ET through ~2027-01-01 12:18 PM ET. Published: Kuoe Funade 90-014.
+
+## Check run 2027-01-01 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2027-01-01 | CHECK RUN: ~6:20 PM ET (New Year's Day evening). Window ~2027-01-01 12:18 PM ET through ~2027-01-01 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Deployant RSS; WatchPro (403); montre24 (404); web search. | RSS, web search | 1 post published |
+| 2027-01-01 | Tudor and Audemars Piguet 2027 price increases: Grey Market Magazine reports Tudor Swiss prices up about 3.3% across 216 watches; Italian Watch Spotter reports Tudor Italian prices up 2.1% across 20 models; WatchPro reports Audemars Piguet up 3.4% on average across five US Royal Oaks and 3.0% across six UK watches. Other brands in WatchPro's survey had no confirmed increases. | luxurybazaar.com/grey-market, italianwatchspotter.com, WatchPro US and UK, tudorwatch.com, audemarspiguet.com | Covered: https://mrtictoctalk.com/tudor-audemars-piguet-price-increase-2027-news/ (PR #254, merged e193992, Pages passed, live 200) |
+| 2027-01-01 | Tudor 2027 price increase held follow up from the ~12:18 PM ET check. | luxurybazaar.com/grey-market, italianwatchspotter.com | Resolved: second source found; covered in https://mrtictoctalk.com/tudor-audemars-piguet-price-increase-2027-news/ |
+| 2027-01-01 | Worn & Wound eBay Finds vintage. | Worn & Wound | Skipped: shopping feature |
+| 2027-01-01 | WatchAdvice Seiko Presage Cocktail Time Frozen Banana Daiquiri. | WatchAdvice | Skipped: older 2025 model repost |
+| 2027-01-01 | WatchAdvice Bell & Ross BR-03 Astro Moon. | WatchAdvice | Skipped: covered Dec 10 |
+| 2027-01-01 | SJX Road to Astron Chapter 1. | SJX | Skipped: history feature |
+| 2027-01-01 | Gizmochina Seiko January 2027 watches with turquoise dial 5 Sports (HDB014K1, HDA001K1, Presage HCB013J1, HFK001P1, HFK002P1). | gizmochina.com | Skipped: HDB014, HDA001 and HCB013J1 covered Dec 9 in seiko-presage-japanese-garden-hcb012j1-hcb013j1-seiko-5-sports-snxs-hdb014-hda001-turquoise-news; HFK001P / HFK002P logged Dec 13 as Japan only |
+
+Window checked: ~2027-01-01 12:18 PM ET through ~2027-01-01 6:20 PM ET. Published: Tudor and Audemars Piguet 2027 price increases.
