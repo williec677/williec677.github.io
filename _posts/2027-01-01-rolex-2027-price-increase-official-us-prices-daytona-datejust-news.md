@@ -21,6 +21,14 @@ Happy New Year, and welcome to the most expensive morning of the year to want a 
 
 This is no longer a rumor. In December we covered [WatchPro's report of a 10% to 15% US increase on steel Rolex watches](/rolex-2027-us-steel-price-increase-rumor-daytona-news/) and then the [43 page Watchvice price list leak out of Germany](/rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news/). Both pointed the same way: steel up hard, gold frozen. This morning we went straight to the source and checked the new prices ourselves on [rolex.com's US site](https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0002). That is exactly what happened.
 
+Watch the full breakdown:
+
+<div id="video" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;">
+  <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/jp_AZ3m5PfM" title="Rolex Price Increase 2027: Steel Buyers Got Hit Hardest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+You'll find our grading of every leak in [Rolex 2027 price leaks graded](/rolex-2027-price-leaks-graded/).
+
 ## The New Rolex US Prices for 2027
 
 Every "2027" figure below is the official US retail price shown on rolex.com when we checked it on the morning of January 1, 2027. US prices exclude sales tax. The "December 2026" column is the previous US list price as recorded from rolex.com by the pre owned dealer [Jonathan's Fine Jewelers](https://www.jfjco.com/rolex-price-list/) on December 5, 2026, and where WatchPro published the same watch in its [January 1 price survey](https://usa.watchpro.com/rolex-raises-us-steel-watch-prices-by-up-to-15-as-2027-begins/), the two match.
