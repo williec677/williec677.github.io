@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 import { formatValue } from './values.mjs';
 import { exactRecord } from '../watch-search/photos.js';
 

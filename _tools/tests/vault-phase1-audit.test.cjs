@@ -88,20 +88,21 @@ const failed = report => report.rows.filter(r => r.status !== 'PASS').map(r => r
 // ---------- P0.02, Findings 01 and 02 ----------
 test('backup reminder resets only for complete backups, never for Wishlist or CSV exports', async () => {
   const {backup} = await fixture();
-  assert.equal(backup.resetsBackupReminder('json'), true);
+  assert.equal(backup.resetsBackupReminder('json'), false);
   assert.equal(backup.resetsBackupReminder('bundle'), true);
   assert.equal(backup.resetsBackupReminder('encrypted'), true);
   assert.equal(backup.resetsBackupReminder('csv'), false);
   assert.equal(backup.resetsBackupReminder('wishlist'), false);
   const source = read('app/backup.js');
   const csvBranch = source.slice(source.indexOf('async function exportCollection'), source.indexOf('async function restoreRecords'));
-  assert.match(csvBranch, /if \(!json \|\| !resetsBackupReminder\('json'\)\) return/);
+  assert.doesNotMatch(csvBranch, /markBackedUp|markCompleteBackup/);
+  assert.match(csvBranch, /recordExport\(format\)/);
   const wishlistHandler = source.slice(source.indexOf("byId('export-wishlist')"), source.indexOf('const showClear'));
   assert.doesNotMatch(wishlistHandler, /markBackedUp|markCompleteBackup/);
   const bundleHandler = source.slice(source.indexOf("exportBundle.addEventListener"), source.indexOf("exportEncrypted.addEventListener"));
-  assert.match(bundleHandler, /markCompleteBackup\(db, reload\)/);
+  assert.match(bundleHandler, /markCompleteBackup\(db, reload, latestPhotos, snapshot/);
   const encryptedHandler = source.slice(source.indexOf("exportEncrypted.addEventListener"), source.indexOf("importButton.addEventListener"));
-  assert.match(encryptedHandler, /markCompleteBackup\(db, reload\)/);
+  assert.match(encryptedHandler, /markCompleteBackup\(db, reload, latestPhotos, snapshot/);
   assert.match(encryptedHandler, /\.cvault'/);
 });
 
@@ -113,7 +114,8 @@ test('every unencrypted export is labelled and has a privacy warning before down
     assert.ok(warning[1].includes(phrase), phrase);
   }
   assert.ok(html.indexOf('id="unencrypted-export-warning"') < html.indexOf('id="export-json"'), 'warning appears before the export buttons');
-  for (const id of ['export-json', 'export-csv', 'export-wishlist']) {
+  assert.match(html, /id="export-json"[^>]*aria-describedby="collection-records-export-warning unencrypted-export-warning">Export Collection Records Only/);
+  for (const id of ['export-csv', 'export-wishlist']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*>[^<]*unencrypted'), id + ' labelled unencrypted');
   }
   assert.match(html, /id="recovery"[^>]*aria-describedby="unencrypted-export-warning"/);
@@ -240,7 +242,8 @@ test('an import that fails part way restores every original record and photo ass
     await target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos});
     throw Error('simulated storage failure');
   }), /original records and photos were restored unchanged/);
-  for (const [key, value] of beforeStorage) assert.equal(target.storage.getItem(key), value, key);
+  for (const [key, value] of beforeStorage) if (key !== target.backup.CHANGE_SEQ_KEY) assert.equal(target.storage.getItem(key), value, key);
+  assert.equal(typeof target.storage.getItem(target.backup.CHANGE_SEQ_KEY), "string");
   assert.deepEqual(target.photos.out, beforePhotos);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(target.db.load().watches.length, 1);
@@ -248,21 +251,28 @@ test('an import that fails part way restores every original record and photo ass
 
 test('an import interrupted by browser closure is rolled back the next time the app opens', async () => {
   const {bundle} = await sourceBundle();
+  // Empty-Vault import interrupted mid-way rolls back to empty.
+  const emptyTarget = await fixture();
+  const emptySnap = await emptyTarget.backup.captureVaultSnapshot(emptyTarget.latestPhotos);
+  emptySnap.incomingWatchIds = bundle.collection.watches.map(w => w.id);
+  emptyTarget.storage.setItem(emptyTarget.backup.IMPORT_JOURNAL_KEY, JSON.stringify(emptySnap));
+  await emptyTarget.backup.importBundle(bundle, {db: emptyTarget.db, latestPhotos: emptyTarget.latestPhotos});
+  assert.equal(emptyTarget.db.load().watches.length, 2);
+  assert.equal(await emptyTarget.backup.recoverInterruptedImport(emptyTarget.latestPhotos), true);
+  assert.equal(emptyTarget.db.load().watches.length, 0);
+  assert.equal(await emptyTarget.backup.recoverInterruptedImport(emptyTarget.latestPhotos), false);
+
+  // Old journal from an earlier version never overwrites a collection that gained newer watches.
   const target = await fixture(async ctx => {
     const id = await addWatch(ctx, {brand: 'Seiko', model: '5 Sports', reference: 'SRPD'});
     ctx.photos.out[id] = 'my-photo';
   });
-  const beforeStorage = new Map(target.storage.m);
-  const beforePhotos = {...target.photos.out};
-  // Simulate a crash: snapshot journal written, import partly applied, then the page disappears before cleanup.
   const snapshot = await target.backup.captureVaultSnapshot(target.latestPhotos);
   target.storage.setItem(target.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos});
-  assert.notEqual(target.db.load().watches.length, 1);
-  assert.equal(await target.backup.recoverInterruptedImport(target.latestPhotos), true);
-  for (const [key, value] of beforeStorage) assert.equal(target.storage.getItem(key), value, key);
-  assert.deepEqual(target.photos.out, beforePhotos);
+  await addWatch(target, {brand: 'Omega', model: 'TabBSaved', reference: '310'});
   assert.equal(await target.backup.recoverInterruptedImport(target.latestPhotos), false);
+  assert.equal(target.db.load().watches.length, 2);
+  assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.match(read('app/app.js'), /recoverInterruptedImportIfNeeded\(\)/);
   assert.match(read('app/collection-store.js'), /'mrtictoctalk:app-import-journal:v1'/);
 });
@@ -335,9 +345,9 @@ test('inline CSS and boot JS stay byte identical and CSP hashes match, SW is v46
   assert.ok(csp.includes("'sha256-" + hash(boot) + "'"));
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
   assert.doesNotMatch(csp, /unsafe-inline/);
-  assert.equal(hash(boot), 'pEgsbNcDkl11yDok+L6xfcu8WXBeBiQbOjY4+eDnBnk=');
+  assert.equal(hash(boot), 'wVvdkUgsxZ6HAQdQXoUbT2qdjtskYYrYk8famLC+8Pc=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 53;/);
+  assert.match(read('app/sw.js'), /const VERSION = 54;/);
 });
 
 test('every service worker precache path exists', () => {
@@ -410,7 +420,8 @@ async function populatedTarget() {
 }
 
 function recordState(ctx) {
-  const entries = [...ctx.storage.m.entries()].filter(([key]) => key !== ctx.backup.IMPORT_JOURNAL_KEY).sort();
+  const bookkeeping = new Set([ctx.backup.IMPORT_JOURNAL_KEY, ctx.backup.CHANGE_SEQ_KEY, 'mrtictoctalk:app-export-status:v1']);
+  const entries = [...ctx.storage.m.entries()].filter(([key]) => !bookkeeping.has(key)).sort();
   return JSON.stringify({entries, photos: Object.entries(ctx.photos.out).sort()});
 }
 
@@ -418,12 +429,14 @@ test('a verification mismatch rolls back every mutated record and photo to the p
   const {bundle} = await sourceBundle();
   const target = await populatedTarget();
   const before = recordState(target);
+  const seqBefore = target.backup.readChangeSeq();
   await assert.rejects(target.backup.stagedImport(
     target.latestPhotos,
     () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
     async () => ({status: 'MISMATCH'})
   ), /did not match the backup.*restored unchanged/);
   assert.equal(recordState(target), before);
+  assert.notEqual(target.backup.readChangeSeq(), seqBefore);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(target.db.load().watches.length, 1);
 });
@@ -432,12 +445,14 @@ test('a verification callback that throws rolls back every mutated record and ph
   const {bundle} = await sourceBundle();
   const target = await populatedTarget();
   const before = recordState(target);
+  const seqBefore = target.backup.readChangeSeq();
   await assert.rejects(target.backup.stagedImport(
     target.latestPhotos,
     () => target.backup.importBundle(bundle, {db: target.db, latestPhotos: target.latestPhotos}),
     async () => { throw Error('verification crashed'); }
   ), /verification crashed.*restored unchanged/);
   assert.equal(recordState(target), before);
+  assert.notEqual(target.backup.readChangeSeq(), seqBefore);
   assert.equal(target.storage.getItem(target.backup.IMPORT_JOURNAL_KEY), null);
 });
 
@@ -546,6 +561,7 @@ test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and
   // 3a. Photo-save failure rolls back all 40 original photos and records.
   const {ctx: c2, databases: d2} = await bigPhotoFixture();
   const before2 = recordState(c2);
+  const seqBefore2 = c2.backup.readChangeSeq();
   const photos2 = {...c2.photos.out};
   const realSet = (await c2.latestPhotos()).set;
   let writes = 0;
@@ -560,18 +576,21 @@ test('40 photos of about 200 KB do not overflow the 5 MB localStorage quota, and
   assert.deepEqual(c2.photos.out, photos2);
   assert.equal(Object.keys(c2.photos.out).length, 40);
   assert.equal(recordState(c2), before2);
+  assert.notEqual(c2.backup.readChangeSeq(), seqBefore2);
   assert.equal(c2.storage.getItem(c2.backup.IMPORT_JOURNAL_KEY), null);
   assert.equal(journalCopies(d2), 0);
 
   // 3b. Verification failure rolls back all 40 original photos and records.
   const {ctx: c3, databases: d3} = await bigPhotoFixture();
   const before3 = recordState(c3);
+  const seqBefore3 = c3.backup.readChangeSeq();
   const photos3 = {...c3.photos.out};
   await assert.rejects(c3.backup.stagedImport(c3.latestPhotos,
     () => c3.backup.importBundle(bundle, {db: c3.db, latestPhotos: c3.latestPhotos}),
     async () => ({status: 'MISMATCH'})), /restored unchanged/);
   assert.deepEqual(c3.photos.out, photos3);
   assert.equal(recordState(c3), before3);
+  assert.notEqual(c3.backup.readChangeSeq(), seqBefore3);
   assert.equal(journalCopies(d3), 0);
 
   // Wishlist imports also succeed with a large photo collection.
@@ -585,15 +604,16 @@ test('crash recovery after reload restores photos from the IndexedDB copies', as
   const {bundle} = await sourceBundle();
   const {ctx, databases} = await bigPhotoFixture();
   const before = recordState(ctx);
+  const seqBefore = ctx.backup.readChangeSeq();
   const photos = {...ctx.photos.out};
   const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
   const firstId = Object.keys(photos)[0];
   delete ctx.photos.out[firstId];
   assert.equal(await ctx.backup.recoverInterruptedImport(ctx.latestPhotos), true);
   assert.deepEqual(ctx.photos.out, photos);
   assert.equal(recordState(ctx), before);
+  assert.notEqual(ctx.backup.readChangeSeq(), seqBefore);
   assert.equal(journalCopies(databases), 0);
   delete globalThis.indexedDB;
 });
@@ -677,7 +697,6 @@ test('recovery fails explicitly and keeps the journal when the expected IndexedD
   const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
   assert.equal(snapshot.photoStore, 'indexeddb');
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await ctx.backup.importBundle(bundle, {db: ctx.db, latestPhotos: ctx.latestPhotos});
   databases.get('mrtictoctalk-vault-import-photos').stores.get('copies').clear();
   await assert.rejects(ctx.backup.recoverInterruptedImport(ctx.latestPhotos), /photo recovery copy.*missing or unreadable/);
   assert.notEqual(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
@@ -698,7 +717,7 @@ test('with passphrase protection, a failed encrypted flush while clearing the jo
   try {
     // Turn on passphrase protection without the photo database, then restore the journal IndexedDB mock.
     delete globalThis.indexedDB;
-    await store.enableEncryption('correct horse battery staple');
+    await store._debug.enableEncryptionCore('correct horse battery staple');
     await store.flush();
     globalThis.indexedDB = journalIndexedDB;
     assert.equal(store.status().mode, 'unlocked');

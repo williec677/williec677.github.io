@@ -50,7 +50,7 @@ function worker() {
   const origin = 'https://example.test';
   const cache = {
     addAll: async requests => cached.push(...requests.map(request => new URL(request.url).pathname)),
-    put: async key => cached.push(key),
+    put: async key => cached.push(new URL(typeof key === 'string' ? key : key.url, origin).pathname),
     match: async key => cached.includes(key) && new Response('cached')
   };
   const self = { location: { origin }, clients: { claim: async () => lifecycle.push('claim') },
@@ -285,7 +285,7 @@ test('Built Vault has one public canonical, matching structured data and one sit
 
 test('Vault worker v23 caches validated photo shard JSON on fetch for offline use', async () => {
   const source = read('app/sw.js');
-  assert.match(source, /const VERSION = 53;/);
+  assert.match(source, /const VERSION = 54;/);
   const shard = JSON.stringify({ format: 'mrtictoctalk.watch-photos-shard', version: 1, brand: 'rolex', photos: {} });
   const cache = new Map();
   const handlers = new Map();

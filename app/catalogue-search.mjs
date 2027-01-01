@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 // Collector's Vault full compact catalogue search loader.
 // Shared lookup and cold split-search engine live in ./split-search.mjs so cold first-visit search
 // downloads only the split path.

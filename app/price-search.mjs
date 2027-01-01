@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 // Builds the Google Shopping search behind "See current prices" so it targets the
 // exact watch on the card: the reference number is required as an exact phrase,
 // and the dial and metal of that configuration are added when they are known.

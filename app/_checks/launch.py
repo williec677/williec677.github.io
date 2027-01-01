@@ -312,7 +312,7 @@ def backups(browser, origin, output):
         editor.get_by_label('Target price (USD, optional)').fill('4000.25')
         editor.get_by_role('button', name='Save watch').click()
         tab(page, 'More')
-        owned = phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)'))
+        owned = phase.save_download(page, page.get_by_role('button', name='Export Collection Records Only'))
         wanted = phase.save_download(page, page.get_by_role('button', name='Export Wishlist (JSON)'))
         csv = phase.save_download(page, page.get_by_role('button', name='Export spreadsheet (CSV)'))
         assert REF.encode() in csv and b'Speedmaster' not in owned and b'Speedmaster' in wanted
@@ -358,7 +358,7 @@ def backups(browser, origin, output):
         expect(page.locator('#wanted-watches')).to_contain_text('$4,000.25')
         expect(page.locator('#wanted-watches')).to_contain_text('Roadster')
         tab(page, 'More')
-        restored = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        restored = json.loads(phase.save_download(page, page.get_by_role('button', name='Export Collection Records Only')))
         for field in ('watches', 'vault_extras', 'vault_photos'):
             assert collection[field] == restored[field], field
         page.evaluate("localStorage.setItem('mrtictoctalk:collection:v1', '{broken')")
@@ -499,7 +499,7 @@ def offline_owned_edit_delete(browser, origin, _):
         expect(editor.get_by_label('Notes', exact=True)).to_have_value(fields['Notes'])
         editor.get_by_role('button', name='Cancel').click()
         tab(page, 'More')
-        before = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        before = json.loads(phase.save_download(page, page.get_by_role('button', name='Export Collection Records Only')))
         assert before['watches'][0]['purchase_date'] == '2025-02-03'
         assert before['watches'][0]['catalogue_id'] is None
         assert 'collection' not in before['watches'][0]
@@ -514,7 +514,7 @@ def offline_owned_edit_delete(browser, origin, _):
         expect(page.locator('#watches li')).to_have_count(0)
         expect(page.locator('#total')).to_have_text('No value yet')
         tab(page, 'More')
-        after = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        after = json.loads(phase.save_download(page, page.get_by_role('button', name='Export Collection Records Only')))
         assert after['watches'] == [] and 'vault_extras' not in after
 
 
@@ -629,7 +629,7 @@ def ownership_conflict_dismissal(browser, origin, _):
         # Confirm a subsequent render processed the stored dismissal before creating a new conflict.
         page.wait_for_function("Boolean(localStorage.getItem('mrtictoctalk:app-dismissed-ownership:v1'))")
         tab(page, 'More')
-        data = json.loads(phase.save_download(page, page.get_by_role('button', name='Export backup (JSON)')))
+        data = json.loads(phase.save_download(page, page.get_by_role('button', name='Export Collection Records Only')))
         assert [watch['purchase'] for watch in data['conflicts'][0]] == [950000, 910000]
         tab(page, 'Collection')
         expect(notice).to_be_hidden()

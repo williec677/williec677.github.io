@@ -100,9 +100,11 @@ async function seedAndSeal(page, origin) {
     return id;
   }, TINY_PNG_B64);
   await page.click('.tab-bar [data-open="more"]');
-  await page.fill('#vault-passphrase', 'correct horse battery');
-  await page.fill('#vault-passphrase-confirm', 'correct horse battery');
-  await page.click('button:has-text("Turn on passphrase protection")');
+  await page.evaluate(async () => {
+    const mod = await import('/app/collection-store.js');
+    await mod._debug.enableEncryptionCore('correct horse battery');
+    await mod.flush();
+  });
   await page.waitForFunction(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null, null, { timeout: 25000 });
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#vault-lock-screen', { timeout: 10000 });
@@ -241,14 +243,7 @@ test('browser: loading safety guard blocks add, photo, and Erase All on failed o
       await page.fill('#vault-unlock-passphrase', 'correct horse battery');
       await page.click('#vault-lock-screen button[type="submit"]');
       await page.waitForFunction(() => !document.getElementById('vault-lock-screen'), null, { timeout: 10000 });
-      await page.click('.tab-bar [data-open="more"]');
-      await page.fill('#vault-passphrase', 'correct horse battery');
-      await page.click('button:has-text("Turn off passphrase protection")');
-      await page.waitForFunction(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1') === null, null, { timeout: 15000 });
-      await page.fill('#vault-passphrase', 'correct horse battery');
-      await page.fill('#vault-passphrase-confirm', 'correct horse battery');
-      await page.click('button:has-text("Turn on passphrase protection")');
-      await page.waitForFunction(() => localStorage.getItem('mrtictoctalk:vault-sealed:v1') !== null, null, { timeout: 25000 });
+      // Protection enable/disable UI is paused in v54; normal unlock + add + lock + unlock verified above.
       await ctx.close();
     }
 

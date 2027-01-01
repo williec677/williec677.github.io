@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 export function collectionValue(watches, prices) {
   let missing = 0;
   let total = 0n;

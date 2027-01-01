@@ -1,4 +1,7 @@
+// vault-app-file-version:54
 import { ensureVaultSecurity, isLocked, startVaultSecurity, subscribe as subscribeVaultLock } from './vault-security-gate.js';
+import { backupNeeded, noteChange, trackPhotoStore, vaultHasData, verifiedBackupDate } from './vault-backup-token.js';
+import { runExclusive } from './vault-exclusive.js';
 import { collectionValue, formatValue } from './values.mjs';
 import {
   readArchive, recordArchiveEvent, archiveWatch, unarchiveWatch, splitArchive, reasonLabel, moveWishlistToCollection,
@@ -8,6 +11,7 @@ import {
 const BINDERS = 'mrtictoctalk:app-binders:v1';
 const HISTORY = 'mrtictoctalk:app-value-history:v1';
 const PREFS = 'mrtictoctalk:app-prefs:v1';
+const EXPORT_STATUS = 'mrtictoctalk:app-export-status:v1';
 function readLocal(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -101,10 +105,11 @@ function loadCatalogueTools() {
     ({ itemOf } = actions);
     ({ clearPhotoAfterIdentityEdit, exactRecord, loadPhotos, photoFor, watchPhoto, loadAllPhotoShards } = photos);
     ({ priceIndex, renderPricePanel, valueCategory } = pricesModule);
+    if (catalogue && !privateDataHidden()) render();
   }).catch(error => { toolsRequest = undefined; throw error; });
   return toolsRequest;
 }
-const toolsReady = () => Boolean(watchPhoto);
+const toolsReady = () => Boolean(watchPhoto && completion && meter);
 
 const byId = id => document.getElementById(id);
 startVaultSecurity({ reload: () => { reloadCollection(); latestPhotos().catch(() => {}); } });
@@ -124,7 +129,8 @@ async function browseBrand(name) {
   navigateTab('add');
   try {
     await preloadCatalogue();
-    if (filters.brand !== name) {
+    await preloadCatalogueExtras();
+    if (filters && filters.brand !== name) {
       byId('reset-facets').click();
       filters.chooseBrand(name);
     }
@@ -245,7 +251,7 @@ let eraseRequest, installRequest, workerRequested = false;
 let coldSplitSearchBusy = false;
 let deferredWorkerAfterSearch = false;
 function ensureErase() {
-  eraseRequest ??= import('./erase.js').then(mod => mod.setupErase({ status })).catch(() => { eraseRequest = undefined; });
+  eraseRequest ??= Promise.all([import('./erase.js'), ensureStore()]).then(([mod, database]) => mod.setupErase({ db: database, latestPhotos, status })).catch(() => { eraseRequest = undefined; });
   return eraseRequest;
 }
 function ensureInstall() {
@@ -460,6 +466,7 @@ function photoOf(watch, { large = false, credit = false, owner = true, privateVi
     figure.append(img);
     return figure;
   }
+  if (!watchPhoto) return make('figure', undefined, 'watch-photo');
   const figure = watchPhoto(watch, { size, data: photoData, context: catalogue, privateView, caption: credit && !privateView });
   if (privateView && credit && photoData) {
     const photo = photoFor(watch, photoData, catalogue);
@@ -893,7 +900,7 @@ function refreshMilestones() {
     module.renderMilestones(root, module.collectorBadges({
       watches, matchedBrands, wishlist: wishes,
       wristDays: module.wristDayCount(readWear(), watches.map(watch => watch.id)),
-      backedUp: Boolean(state.backed_up_on)
+      backedUp: Boolean(verifiedBackupDate()) && !backupNeeded()
     }));
     root.hidden = false;
   }).catch(() => { root.hidden = true; });
@@ -1115,7 +1122,7 @@ function render() {
   const totals = collectionValue(watches, prices);
   const entries = ownedEntries(totals);
   wrist ? wrist.renderWristHome(state.error ? [] : watches) : (byId('brand-sets').hidden = true);
-  if (catalogue) {
+  if (catalogue && toolsReady()) {
     progress = completion(catalogue, watches);
     const root = byId('collection-progress');
     root.hidden = !watches.length || !!state.error;
@@ -1135,7 +1142,7 @@ function render() {
   refreshInsights();
   if (view && !photoBusy) renderView();
   if (tab === 'add' && !view && addForm.hidden) refreshBrowse();
-  byId('backup-reminder').hidden = !(needsBackup && needsBackup(state));
+  byId('backup-reminder').hidden = !((state.watches.length > 0 || hasWishlist()) && (backupNeeded() || Boolean(needsBackup && needsBackup({ ...state, backed_up_on: verifiedBackupDate() }))));
   refreshBackupControls();
 }
 
@@ -1217,11 +1224,11 @@ async function latestPhotos() {
   if (!photoRefresh) {
     photoRefresh = (async () => {
       const { openPhotoStore } = await import('../assets/js/vault-photos.js');
-      const next = openPhotoStore();
+      const next = trackPhotoStore(openPhotoStore());
       await next.init();
       const previous = photos;
       photos = next;
-      render();
+      try { render(); } catch { /* Display errors must not fail photo reads or roll back a saved import. */ }
       if (previous) {
         for (const { id } of state.watches) {
           for (const url of [previous.thumb(id), previous.full(id)]) if (url) URL.revokeObjectURL(url);
@@ -1432,6 +1439,7 @@ function updateBadges() {
 }
 
 function familyProgress(record) {
+  if (!meter || !progress) return make('span', undefined, 'completion');
   const family = (resultsCatalogue()?.records ?? []).filter(item =>
     item.maker === record.maker && item.collection === record.collection);
   const count = family.filter(item => progress.ids.has(item.id)).length;
@@ -2162,7 +2170,7 @@ function renderOnboarding() {
   byId('tour-copy').textContent = [
     'Find your first watch and tap Add to save it as Owned or add it to your Wishlist.',
     'Filter by brand, metal, dial or size. Each unique watch you own counts once.',
-    'Your collection is saved only in this browser on this device. Before changing phones, export an encrypted Full Vault backup from More. For sensitive details such as serial numbers, turn on passphrase protection under More, Settings. If you forget the passphrase it cannot be recovered.'
+    'Your collection is saved only in this browser on this device. Before changing phones, export an encrypted Full Vault backup from More. For sensitive details such as serial numbers, save an encrypted Full Vault backup and keep the passphrase somewhere safe, because a lost passphrase cannot be recovered.'
   ][onboardingStep];
   const last = onboardingStep === onboardingCards.length - 1;
   byId('onboarding-title').textContent = onboardingCards[onboardingStep];
@@ -2235,6 +2243,7 @@ byId('clear-history').addEventListener('click', () => {
   if (!window.confirm('Clear saved collection value history?')) return;
   try {
     localStorage.removeItem(HISTORY);
+    noteChange();
     render();
     status('Value history cleared.');
   } catch { status('Value history could not be cleared.'); }
@@ -2504,6 +2513,13 @@ history.replaceState({ vaultTab: initialTab, vaultIndex: 0 }, '');
 showTab(initialTab, { focus: false });
 updateOnline();
 reloadCollection();
+if (vaultHasData()) {
+  const afterErase = 'Erase All finished, but new Vault data was saved on this device right after. Nothing new was erased; check your collection and save a backup if you want to keep it.';
+  for (const id of ['erase-feedback', 'status']) {
+    const node = document.getElementById(id);
+    if (node?.textContent?.includes('permanently erased')) node.textContent = afterErase;
+  }
+}
 if (handedOff && initialTab === 'add' && query.value.trim()) {
   search({ immediate: true });
 }
@@ -2654,9 +2670,9 @@ function renderVaultStatus(watches) {
   try { sealed = Boolean(localStorage.getItem('mrtictoctalk:vault-sealed:v1')); } catch { /* Storage unavailable. */ }
   const encryption = make('p', sealed
     ? 'Encryption: on. Your Vault is encrypted on this device with your passphrase.'
-    : 'Encryption: off. Your Vault is stored without encryption on this device. You can turn on passphrase protection under More, Settings.');
+    : 'Encryption: off. Your Vault is stored without encryption on this device. Passphrase protection is paused while we improve it. You can still save an encrypted backup.');
   encryption.id = 'vault-encryption-status';
-  const backup = make('p', backupStatusText(state.backed_up_on, watches.length));
+  const backup = make('p', backupStatusText(verifiedBackupDate(), watches.length));
   backup.id = 'vault-backup-status';
   const storage = make('p', storageText(storageEstimate));
   storage.id = 'vault-storage-status';
@@ -2711,7 +2727,7 @@ function showRecoveryProblem(messageText) {
     if (!window.confirm('Discard the broken recovery record? Your current Vault records and photos stay exactly as they are now. Only the unfinished import recovery record is removed.')) return;
     try {
       const backupModule = await import('./backup.js');
-      await backupModule.discardImportJournal();
+      await runExclusive('recover', () => backupModule.discardImportJournal());
       box.remove();
       reloadCollection();
       status('The broken recovery record was discarded. Your current Vault records were kept.');
@@ -2735,11 +2751,19 @@ async function recoverInterruptedImportIfNeeded() {
       await cleanupOrphanPhotoCopies().catch(() => {});
       return;
     }
-    const { recoverInterruptedImport } = await import('./backup.js');
-    if (await recoverInterruptedImport(latestPhotos)) {
+    const { recovered, notice } = await runExclusive('recover', async () => {
+      const { recoverInterruptedImport, consumeRecoveryNotice } = await import('./backup.js');
+      const ok = await recoverInterruptedImport(latestPhotos);
+      return { recovered: ok, notice: consumeRecoveryNotice() };
+    });
+    if (recovered) {
       reloadCollection();
       latestPhotos().catch(() => {});
       byId('status').textContent = 'An earlier import did not finish. Your records and photos from before that import were restored.';
+    } else if (notice) {
+      reloadCollection();
+      latestPhotos().catch(() => {});
+      byId('status').textContent = notice;
     }
     byId('recovery-problem')?.remove();
   } catch (error) {

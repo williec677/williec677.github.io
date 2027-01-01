@@ -1,3 +1,4 @@
+// vault-app-file-version:54
 /* One-tap Compare from an owned or Wishlist watch. Opens the existing Watch Compare dialog with that
    watch in the first column and lets the collector pick another watch from the catalogue. */
 
@@ -72,11 +73,12 @@ export function setupCardCompare({
       control.type = 'button';
       control.addEventListener('click', async () => {
         const catalogueNow = loadCatalogue.catalogue();
+        let selected = record;
         if (record.compact && catalogueNow?.hydrate) {
-          try { record = await catalogueNow.hydrate(record); }
+          try { selected = await catalogueNow.hydrate(record); }
           catch { note.textContent = 'Watch details could not be loaded. Try again.'; return; }
         }
-        chosen = [...chosen, record].slice(-2);
+        chosen = [...chosen, selected].slice(-2);
         input.value = '';
         results.replaceChildren();
         note.textContent = chosen.length < 2 ? 'Pick another watch to compare up to 3.' : '';

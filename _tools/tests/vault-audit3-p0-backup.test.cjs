@@ -1,3 +1,5 @@
+const { installSwStub } = require('./helpers/sw-stub.cjs');
+installSwStub();
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -160,8 +162,13 @@ for (const [num, sealed, merge] of [['01', false, false], ['02', true, false], [
     const bundle = ctx.backup.readBundle(sealed ? await ctx.cryptoMod.decryptBackup(encrypted, PASS) : raw);
     assert.deepEqual(bundle, historical());
     assert.equal(Object.keys(bundle.counts).length, 17);
+    if (merge) {
+      await assert.rejects(runVerifiedImport(ctx, bundle), /Your Vault already has items/);
+      assert.deepEqual(ctx.db.load().watches, [saved]);
+      return;
+    }
     const { verified, after } = await runVerifiedImport(ctx, bundle);
-    assert.equal(verified.mode, merge ? 'merge' : 'empty');
+    assert.equal(verified.mode, 'empty');
     assert.deepEqual(verified.derivedKeys, ctx.backup.ACTIVE_COUNT_KEYS);
     assert.equal(after.counts.watch_records, merge ? 3 : 2);
     if (merge) assert.deepEqual(after.collection.watches.find(w => w.id === saved.id), saved);
@@ -186,7 +193,7 @@ test('TEST 05: absent totals derive, literal zero mismatches roll back, correct 
   for (const key of ['active_watches', 'active_purchase_total_cents']) {
     const damaged = { ...b, counts: { ...b.counts, [key]: 0 } };
     assert.equal(ctx.backup.compareCounts(ctx.backup.normalizeBackupCounts(damaged).counts, normalized.counts).status, 'MISMATCH');
-    await assert.rejects(runVerifiedImport(ctx, damaged), /did not match.*restored unchanged/);
+    await assert.rejects(runVerifiedImport(ctx, damaged), /did not match.*Your Vault is still empty\./);
     assert.equal(ctx.db.load().watches.length, 0);
     assert.deepEqual(ctx.photos.out, {});
   }
@@ -200,12 +207,12 @@ test('TEST 06: truncated envelope, bad photos, tampered and invalid counts leave
   await assert.rejects(ctx.cryptoMod.decryptBackup(encrypted.slice(0, -40), PASS));
   const damaged = historical();
   damaged.collection.vault_photos.photos[id] = 'broken';
-  await assert.rejects(runVerifiedImport(ctx, damaged), /photo.*restored unchanged/i);
+  await assert.rejects(runVerifiedImport(ctx, damaged), /Your Vault already has items/);
   for (const value of [0, '2', null, NaN, -1, Infinity]) {
     const b = historical();
     b.counts.watch_records = value;
     if (value !== 0) assert.deepEqual(ctx.backup.normalizeBackupCounts(b).invalidKeys, ['watch_records']);
-    await assert.rejects(runVerifiedImport(ctx, b), /did not match.*restored unchanged/);
+    await assert.rejects(runVerifiedImport(ctx, b), /Your Vault already has items/);
     assert.deepEqual(ctx.db.load().watches, [saved]);
     assert.deepEqual(ctx.photos.out, { [saved.id]: JPEG_DATA_URL });
     assert.deepEqual(getArchive(ctx), {});
@@ -223,16 +230,10 @@ test('TEST 07: unarchived watch stays active after older merge and report lists 
   const ctx = await fixture();
   await runVerifiedImport(ctx, historical());
   activate(ctx);
-  const { verified, after } = await runVerifiedImport(ctx, historical());
-  assert.equal(after.counts.active_watches, 2);
-  assert.equal(verified.archiveSummary.archiveConflicts.length, 1);
-  assert.deepEqual(verified.archiveSummary.classificationChanges, [
-    { id, before: 'active', incoming: 'archived', result: 'active', decidedBy: 'current' }
-  ]);
-  const dom = mockDOM();
-  ctx.backup.renderReport(document.body, verified);
-  assert.match(dom.text(), /Archive classification changes: 1 \(kept active: 1, archived: 0\)/);
-  assert.ok(dom.text().includes(id + ': active'));
+  const beforeWatches = ctx.db.load().watches;
+  await assert.rejects(runVerifiedImport(ctx, historical()), /Your Vault already has items/);
+  assert.deepEqual(ctx.db.load().watches, beforeWatches);
+  assert.deepEqual(getArchive(ctx), {});
 });
 
 test('TEST 08: all archive reasons, absent decisions, same-day ties and newer active decisions', async () => {
@@ -242,23 +243,11 @@ test('TEST 08: all archive reasons, absent decisions, same-day ties and newer ac
     old.prefs.archived[id].reason = reason;
     const plain = historical();
     plain.prefs.archived = {};
-    const { after } = await runVerifiedImport(ctx, plain);
-    assert.match(ctx.backup.restoreQuestion(after, old, 'merge'), /1 watch\(es\) would change/);
-    await runVerifiedImport(ctx, old);
-    await runVerifiedImport(ctx, plain);
+    const { after } = await runVerifiedImport(ctx, old);
     assert.equal(getArchive(ctx)[id].reason, reason);
-    const tie = { ...active, at: archived.at };
-    const newer = { ...plain, prefs: { archived: {}, archive_status_history: { [id]: [tie] } } };
-    newer.counts = ctx.backup.countBundle(newer);
-    const { verified } = await runVerifiedImport(ctx, newer);
-    assert.equal(verified.archiveSummary.archiveConflicts.length, 1);
+    assert.match(ctx.backup.restoreQuestion(plain, old, 'merge'), /1 watch\(es\) would change/);
+    await assert.rejects(runVerifiedImport(ctx, plain), /Your Vault already has items/);
     assert.equal(getArchive(ctx)[id].reason, reason);
-    // Only two explicit timestamps can establish that activation came later.
-    ctx.storage.setItem(PREFS, JSON.stringify({ archived: old.prefs.archived,
-      archive_status_history: { [id]: [{ ...archived, reason }] } }));
-    newer.prefs.archive_status_history[id].push(active);
-    await runVerifiedImport(ctx, newer);
-    assert.deepEqual(getArchive(ctx), {});
   }
 });
 
@@ -272,8 +261,8 @@ test('TEST 09: encrypted history round trip preserves prices, services, photos a
   assert.equal(JSON.parse(sealed).backup_format_version, undefined);
   const ctx = await fixture();
   const incoming = ctx.backup.readBundle(await ctx.cryptoMod.decryptBackup(sealed, PASS));
-  await runVerifiedImport(ctx, incoming);
-  const { after } = await runVerifiedImport(ctx, ctx.backup.readBundle(await ctx.cryptoMod.decryptBackup(encrypted, PASS)));
+  const { after } = await runVerifiedImport(ctx, incoming);
+  await assert.rejects(runVerifiedImport(ctx, ctx.backup.readBundle(await ctx.cryptoMod.decryptBackup(encrypted, PASS))), /Your Vault already has items/);
   assert.deepEqual(after.prefs, b.prefs);
   assert.deepEqual(after.collection.watches, historical().collection.watches);
   assert.deepEqual(after.collection.vault_photos, historical().collection.vault_photos);
@@ -294,17 +283,16 @@ test('TEST 17: fresh origin restores all historical records', async () => {
 
 test('TEST 18: interrupted historical import rolls back on startup', async () => {
   const ctx = await fixture();
-  const saved = await addWatch(ctx, { brand: 'Casio', model: 'Digital', reference: 'F91' });
-  ctx.photos.out[saved.id] = JPEG_DATA_URL;
-  setArchive(ctx, { [saved.id]: archived });
+  const b = historical();
   const snapshot = await ctx.backup.captureVaultSnapshot(ctx.latestPhotos);
+  snapshot.incomingWatchIds = b.collection.watches.map(w => w.id);
   ctx.storage.setItem(ctx.backup.IMPORT_JOURNAL_KEY, JSON.stringify(snapshot));
-  await ctx.backup.importBundle(historical(), ctx);
-  assert.equal(ctx.db.load().watches.length, 3);
+  await ctx.backup.importBundle(b, ctx);
+  assert.equal(ctx.db.load().watches.length, 2);
   await ctx.backup.recoverInterruptedImport(ctx.latestPhotos);
-  assert.deepEqual(ctx.db.load().watches, [saved]);
-  assert.deepEqual(ctx.photos.out, { [saved.id]: JPEG_DATA_URL });
-  assert.deepEqual(Object.keys(getArchive(ctx)), [saved.id]);
+  assert.deepEqual(ctx.db.load().watches, []);
+  assert.deepEqual(ctx.photos.out, {});
+  assert.deepEqual(getArchive(ctx), {});
   assert.deepEqual((await ctx.backup.buildBundle(ctx)).wishlist, []);
   assert.equal(ctx.storage.getItem(ctx.backup.IMPORT_JOURNAL_KEY), null);
 });
@@ -331,20 +319,21 @@ test('TEST 19: encrypted generation updates date, partial exports excluded, warn
   await task;
   assert.match(dom.text(), /^Backup generated: your encrypted Full Vault backup/m);
   assert.ok(ctx.db.load().backed_up_on);
-  assert.equal(dom.get('bundle-backup-status').textContent, 'Last complete backup: ' + ctx.db.load().backed_up_on + '.');
+  assert.equal(dom.get('bundle-backup-status').textContent, 'Last complete Vault backup: ' + ctx.db.load().backed_up_on + '.');
   for (const kind of ['wishlist', 'csv']) assert.equal(ctx.backup.resetsBackupReminder(kind), false);
   assert.match(read('app/backup.js'), /'Backup restored: ' \+ where/);
   assert.match(read('app/backup.js'), /Restore verification report/);
 });
 
-test('TEST 20: repeated legacy restore has no duplicates or flips', async () => {
+test('TEST 20: repeated legacy restore into populated Vault is refused with state unchanged', async () => {
   const ctx = await fixture();
   const first = await runVerifiedImport(ctx, historical());
-  const second = await runVerifiedImport(ctx, historical());
-  assert.deepEqual(second.after.counts, first.after.counts);
-  assert.deepEqual(second.after.prefs, first.after.prefs);
-  assert.deepEqual(second.after.collection.watches, first.after.collection.watches);
-  assert.deepEqual(second.after.wishlist, first.after.wishlist);
+  await assert.rejects(runVerifiedImport(ctx, historical()), /Your Vault already has items/);
+  const after = await ctx.backup.buildBundle(ctx);
+  assert.deepEqual(after.counts, first.after.counts);
+  assert.deepEqual(after.prefs, first.after.prefs);
+  assert.deepEqual(after.collection.watches, first.after.collection.watches);
+  assert.deepEqual(after.wishlist, first.after.wishlist);
 });
 
 test('Archive history validates, deduplicates, caps and orders decisions by UTC timestamp', async () => {
@@ -367,19 +356,22 @@ test('Archive history validates, deduplicates, caps and orders decisions by UTC 
   }
 });
 
-test('Current merge rejects a false active total even when the merged total would match it', async () => {
-  const ctx = await fixture();
-  await addWatch(ctx, { brand: 'Casio', model: 'Digital', reference: 'F91' });
+test('Current import rejects a false active total on empty Vault and refuses populated Vault', async () => {
+  const emptyCtx = await fixture();
   const b = historical();
-  b.counts = { ...ctx.backup.countBundle(b), active_watches: 2 };
+  b.counts = { ...emptyCtx.backup.countBundle(b), active_watches: 2 };
   b.backup_format_version = 2;
-  await assert.rejects(runVerifiedImport(ctx, b), error => {
+  await assert.rejects(runVerifiedImport(emptyCtx, b), error => {
     assert.equal(error.rolledBack, true);
     assert.equal(error.verification.status, 'MISMATCH');
     assert.equal(error.verification.rows.find(r => r.key === 'active_watches').status, 'MISMATCH');
     return true;
   });
-  assert.equal(ctx.db.load().watches.length, 1);
+  assert.equal(emptyCtx.db.load().watches.length, 0);
+  const popCtx = await fixture();
+  await addWatch(popCtx, { brand: 'Casio', model: 'Digital', reference: 'F91' });
+  await assert.rejects(runVerifiedImport(popCtx, b), /Your Vault already has items/);
+  assert.equal(popCtx.db.load().watches.length, 1);
 });
 
 test('Bundle tools show restored mode and verification, then report a rolled-back mismatch', async () => {
@@ -398,13 +390,22 @@ test('Bundle tools show restored mode and verification, then report a rolled-bac
     file.files = [{ name: 'vault.json', text: async () => JSON.stringify(b) }];
     await button.clickHandler();
     assert.match(dom.text(), /Backup restored: Imported into an empty Vault\. PASS:/);
+    file.files = [{ name: 'vault.json', text: async () => JSON.stringify(b) }];
     await button.clickHandler();
-    assert.match(dom.text(), /Backup restored: Merged into your existing Vault\. PASS:/);
-    b.counts.active_watches = 0;
-    await button.clickHandler();
-    assert.match(dom.text(), /MISMATCH: some counts differ/);
-    assert.match(dom.text(), /original records and photos were restored unchanged/);
+    assert.match(dom.text(), /Your Vault already has items/);
     assert.equal(ctx.db.load().watches.length, 2);
+    const ctx2 = await fixture();
+    const dom2 = mockDOM();
+    document.body.id = 'recommended-backup-anchor';
+    ctx2.backup.setupBundleTools(ctx2);
+    const btn2 = dom2.elements.find(el => el.textContent === 'Import Full Vault Bundle');
+    const file2 = dom2.get('bundle-file');
+    b.counts.active_watches = 0;
+    file2.files = [{ name: 'vault.json', text: async () => JSON.stringify(b) }];
+    await btn2.clickHandler();
+    assert.match(dom2.text(), /MISMATCH: some counts differ/);
+    assert.match(dom2.text(), /Your Vault is still empty\./);
+    assert.equal(ctx2.db.load().watches.length, 0);
   } finally {
     globalThis.window = previous;
   }
@@ -421,8 +422,15 @@ for (const sealed of [false, true]) for (const populated of [false, true]) {
     assert.deepEqual(bundle, JSON.parse(json));
     assert.deepEqual(Object.keys(bundle.counts), Object.keys(historical().counts));
     assert.ok(Object.values(bundle.counts).every(n => n === 0));
+    if (populated) {
+      await assert.rejects(runVerifiedImport(ctx, bundle), /Your Vault already has items/);
+      const unchanged = await ctx.backup.buildBundle(ctx);
+      assert.deepEqual(unchanged.counts, before.counts);
+      assert.deepEqual(unchanged.collection.watches, before.collection.watches);
+      return;
+    }
     const { verified, after } = await runVerifiedImport(ctx, bundle);
-    assert.equal(verified.mode, populated ? 'merge' : 'empty');
+    assert.equal(verified.mode, 'empty');
     assert.deepEqual(verified.derivedKeys, ctx.backup.ACTIVE_COUNT_KEYS);
     assert.deepEqual(after.counts, before.counts);
     assert.deepEqual(after.collection.watches, before.collection.watches);
@@ -446,30 +454,13 @@ test('Verified repeated mixed-precision imports preserve local status, totals an
       const incoming = localActive ? legacy : explicit;
       const { after: before } = await runVerifiedImport(ctx, local);
       assert.doesNotMatch(ctx.backup.restoreQuestion(before, incoming, 'merge'), /would change/);
-      let previous;
       for (let n = 0; n < 3; n++) {
-        const { verified, after } = await runVerifiedImport(ctx, incoming);
-        assert.deepEqual(after.prefs.archived, local.prefs.archived);
-        assert.deepEqual(after.prefs.archive_status_history, explicit.prefs.archive_status_history);
-        if (previous) assert.deepEqual(after.prefs, previous);
-        previous = after.prefs;
-        for (const key of ctx.backup.ACTIVE_COUNT_KEYS) assert.equal(after.counts[key], before.counts[key]);
+        await assert.rejects(runVerifiedImport(ctx, incoming), /Your Vault already has items/);
+        const after = await ctx.backup.buildBundle(ctx);
+        assert.deepEqual(after.prefs, before.prefs);
         assert.deepEqual(after.collection.watches, before.collection.watches);
         assert.deepEqual(after.collection.vault_photos, before.collection.vault_photos);
-        const summary = verified.archiveSummary;
-        assert.equal(summary.archiveConflicts.length, 1);
-        assert.equal(summary.classificationChanges.length, 1);
-        assert.equal(summary.classificationChanges[0].result, localActive ? 'active' : 'archived');
-        const dom = mockDOM();
-        ctx.backup.renderReport(document.body, verified);
-        assert.ok(dom.text().includes(id + ' (date only vs timestamp, kept local'));
-        installMockCanvasDocument();
       }
-      const saved = await ctx.backup.buildBundle(ctx);
-      const fresh = await fixture();
-      await runVerifiedImport(fresh, saved);
-      const { after } = await runVerifiedImport(fresh, incoming);
-      assert.deepEqual(after.prefs, previous);
     }
   }
 });

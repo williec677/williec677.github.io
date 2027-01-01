@@ -105,19 +105,21 @@ async function encryptedStore() {
   store.install(storage);
   storage.setItem('mrtictoctalk:collection:v1', JSON.stringify({format: 'mrtictoctalk.collection', version: 1, revision: 'r1', watches: [], conflicts: [], held: []}));
   storage.setItem(WISHLIST, JSON.stringify([{id: 'wish1', brand: 'Tudor', model: 'Black Bay', reference: '', target: null}]));
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   return {storage, store};
 }
 
-test('change passphrase UI is offered in Vault security settings with current, new and confirm fields', () => {
+test('passphrase protection turn-on, turn-off and change passphrase are paused in UI and code', async () => {
   const source = read('app/collection-store.js');
-  assert.match(source, /Change passphrase/);
-  for (const id of ['vault-current-passphrase', 'vault-new-passphrase', 'vault-new-passphrase-confirm']) {
-    assert.ok(source.includes("'" + id + "'"), id);
-  }
-  assert.match(source, /await changePassphrase\(curPass\.value, newPass\.value\)/);
-  assert.match(source, /changeBox\.hidden = s\.mode !== 'unlocked'/);
+  assert.match(source, /Passphrase protection is paused while we improve it\. You can still save an encrypted backup\./);
+  assert.match(source, /enable\.hidden = enable\.disabled = true;/);
+  assert.match(source, /disable\.hidden = disable\.disabled = true;/);
+  assert.match(source, /changeBox\.hidden = true;/);
+  const store = await load('app/collection-store.js');
+  await assert.rejects(store.enableEncryption(PASS), /Passphrase protection is paused/);
+  await assert.rejects(store.disableEncryption(PASS), /Passphrase protection is paused/);
+  await assert.rejects(store.changePassphrase(PASS, 'new passphrase'), /Passphrase protection is paused/);
 });
 
 test('change passphrase validation rejects missing, short, mismatched and unchanged passphrases', async () => {
@@ -129,38 +131,16 @@ test('change passphrase validation rejects missing, short, mismatched and unchan
   assert.equal(validatePassphraseChange({current: PASS, next: 'new passphrase', confirm: 'new passphrase'}), '');
 });
 
-test('change passphrase succeeds and only the new passphrase opens the Vault with all data intact', async () => {
+test('already-protected Vault keeps unlock, lock, normal reads and writes while changePassphrase is paused', async () => {
   const {storage, store} = await encryptedStore();
-  await store.changePassphrase(PASS, 'a brand new passphrase');
-  await store.verifyPersisted();
+  const before = storage.getItem(store.SEALED_KEY);
+  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /Passphrase protection is paused/);
+  assert.equal(storage.getItem(store.SEALED_KEY), before);
   await store.lock();
-  await assert.rejects(store.unlock(PASS), /Wrong passphrase/);
-  await store.unlock('a brand new passphrase');
+  await assert.rejects(store.unlock('wrong passphrase'), /Wrong passphrase/);
+  await store.unlock(PASS);
   assert.equal(JSON.parse(storage.getItem(WISHLIST))[0].id, 'wish1');
   assert.ok(!storage.getItem(store.SEALED_KEY).includes('wish1'), 'stored Vault stays encrypted');
-});
-
-test('wrong current passphrase leaves the passphrase and all data unchanged', async () => {
-  const {storage, store} = await encryptedStore();
-  const before = storage.getItem(store.SEALED_KEY);
-  await assert.rejects(store.changePassphrase('not the passphrase', 'a brand new passphrase'), /Wrong passphrase/);
-  assert.equal(storage.getItem(store.SEALED_KEY), before);
-  await store.lock();
-  await store.unlock(PASS);
-  assert.equal(JSON.parse(storage.getItem(WISHLIST))[0].id, 'wish1');
-});
-
-test('change passphrase rolls back when the new encrypted Vault cannot be saved', async () => {
-  const {storage, store} = await encryptedStore();
-  const before = storage.getItem(store.SEALED_KEY);
-  storage.failOn = key => key === store.SEALED_KEY;
-  await assert.rejects(store.changePassphrase(PASS, 'a brand new passphrase'), /unchanged/);
-  storage.failOn = null;
-  assert.equal(storage.getItem(store.SEALED_KEY), before);
-  await store.lock();
-  await assert.rejects(store.unlock('a brand new passphrase'), /Wrong passphrase/);
-  await store.unlock(PASS);
-  assert.equal(JSON.parse(storage.getItem(WISHLIST))[0].id, 'wish1');
 });
 
 // ---------- Wishlist to Collection ----------
@@ -237,7 +217,9 @@ test('archive state is stored in preferences so watch records and backups keep t
   assert.match(read('app/index.html'), /id="show-archived"/);
   assert.match(app, /'Unarchive'/);
   assert.match(app, /'Archive'/);
-  assert.match(read('app/backup.js'), /prefs: readLocal\(PREFS, \{\}\)/);
+  const backup = read('app/backup.js');
+  assert.match(backup, /values\.set\(key, localStorage\.getItem\(key\)\)/);
+  assert.match(backup, /prefs: source\.read\(PREFS, \{\}\)/);
 });
 
 test('value breakdown separates purchase cost, estimates, verified prices and service expenses with counts', async () => {
@@ -328,7 +310,7 @@ test('a failed encrypted save right after writing the import journal stops the i
   const store = await load('app/collection-store.js');
   store._debug.reset(ctx.storage);
   store.install(ctx.storage);
-  await store.enableEncryption(PASS);
+  await store._debug.enableEncryptionCore(PASS);
   await store.flush();
   // Make the encrypted commit fail once the journal has been written.
   const sealedKey = store.SEALED_KEY;
@@ -348,13 +330,13 @@ test('a failed encrypted save right after writing the import journal stops the i
 
 test('Vault status shows encryption, backup date and storage use, and onboarding explains local storage and encryption', async () => {
   const {backupStatusText, storageText} = await load('app/vault-organize.mjs');
-  assert.match(backupStatusText('2026-12-20', 3), /Last complete backup: 2026-12-20/);
+  assert.match(backupStatusText('2026-12-20', 3), /Last complete Vault backup: 2026-12-20/);
   assert.match(backupStatusText('', 3), /No complete backup recorded yet/);
   assert.match(storageText({usage: 2.5 * 1024 * 1024, quota: 100 * 1024 * 1024}), /2\.5 MB of about 100 MB/);
   assert.match(storageText(null), /not available/);
   const app = read('app/app.js');
   assert.match(app, /Encryption: off/);
-  assert.match(app, /turn on passphrase protection under More, Settings/);
+  assert.match(app, /Passphrase protection is paused while we improve it/);
   assert.match(app, /saved only in this browser on this device/);
 });
 
@@ -374,7 +356,7 @@ test('Phase 1 sharing and export privacy defaults are unchanged', () => {
   assert.match(html, /Export Encrypted Full Vault Backup|encrypted Full Vault backup/);
 });
 
-test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v52 and precaches the Phase 2 module', () => {
+test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v53 and precaches the Phase 2 module', () => {
   const layout = read('_layouts/vault-app.html');
   assert.ok(layout.includes('<script type="module">' + read('app/boot-app.js') + '<\/script>'));
   assert.ok(layout.includes('<style>' + read('app/app.css') + '</style>'));
@@ -384,9 +366,9 @@ test('inline CSS and boot JS stay byte identical, CSP hashes match, SW is v52 an
   const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(layout)[1];
   assert.ok(csp.includes("'sha256-" + hash(boot) + "'"));
   assert.ok(csp.includes("'sha256-" + hash(css) + "'"));
-  assert.equal(hash(boot), 'pEgsbNcDkl11yDok+L6xfcu8WXBeBiQbOjY4+eDnBnk=');
+  assert.equal(hash(boot), 'wVvdkUgsxZ6HAQdQXoUbT2qdjtskYYrYk8famLC+8Pc=');
   assert.equal(hash(css), 'tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI=');
-  assert.match(read('app/sw.js'), /const VERSION = 53;/);
+  assert.match(read('app/sw.js'), /const VERSION = 54;/);
   assert.match(read('app/sw.js'), /'\/app\/vault-organize\.mjs'/);
 });
 

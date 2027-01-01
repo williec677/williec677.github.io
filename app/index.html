@@ -211,12 +211,13 @@ description: Track your watch collection, compare verified prices with Wishlist 
       <h2>Backups</h2>
       <p>Recommended: use Export Encrypted Full Vault Backup below to back up or move your entire collection in one file that only opens with your passphrase.</p>
       <p>Advanced options: the JSON, spreadsheet (CSV), Wishlist and standard Full Vault Bundle exports are not encrypted. Before any of them downloads, you will see a privacy warning. They may contain serial numbers, purchase information, photos and collection values, and downloaded files sit outside the app, so the app cannot encrypt or delete them.</p>
-      <p>Collection and Wishlist backups are separate. Exporting only a Wishlist or a spreadsheet does not reset the backup reminder.</p>
+      <p>Exporting only collection records, a Wishlist or a spreadsheet does not reset the backup reminder.</p>
       <p id="backup-reminder" hidden>Your collection is due for a backup.</p>
       <div id="recommended-backup-anchor"></div>
-      <p id="unencrypted-export-warning" class="privacy-warning" role="note">Privacy warning: the JSON backup, spreadsheet (CSV) and Wishlist exports below are not encrypted. They may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private, or use the encrypted Full Vault backup instead.</p>
+      <p id="unencrypted-export-warning" class="privacy-warning" role="note">Privacy warning: the collection records (JSON), spreadsheet (CSV) and Wishlist exports below are not encrypted. They may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private, or use the encrypted Full Vault backup instead.</p>
+      <p id="collection-records-export-warning">This export contains individual collection records and selected supporting information. It does not preserve every Vault setting, archive classification or Wishlist entry. Use a Full Vault backup to transfer your entire collection.</p>
       <div class="actions">
-        <button id="export-json" type="button" class="secondary">Export backup (JSON, unencrypted)</button>
+        <button id="export-json" type="button" class="secondary" aria-describedby="collection-records-export-warning unencrypted-export-warning">Export Collection Records Only</button>
         <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV, unencrypted)</button>
         <button id="export-wishlist" type="button" class="secondary">Export Wishlist (JSON, unencrypted)</button>
       </div>
@@ -229,7 +230,7 @@ description: Track your watch collection, compare verified prices with Wishlist 
           </select>
         </label>
         <label for="backup-file">Restore a JSON backup</label>
-        <p id="backup-help">Merge keeps saved details and records conflicts. Replace saves a recovery copy of your current watch records. Wishlist imports always merge and keep saved matches.</p>
+        <p id="backup-help">Imports only run into an empty Vault. To restore a backup when your Vault already has items, save a Full Vault backup of what is here, use Erase All, then import.</p>
         <input id="backup-file" type="file" accept=".json,application/json" aria-describedby="backup-help" required>
         <div class="actions">
           <button id="import-backup" type="submit" class="primary">Import backup</button>
@@ -314,11 +315,26 @@ description: Track your watch collection, compare verified prices with Wishlist 
   <p>Downloaded backup files outside the app cannot be erased automatically. The app wipes all accessible plaintext records, legacy keys, IndexedDB databases and caches; low-level browser or operating system flash storage reclamation is outside app control.</p>
   <p>Export a backup first if you want to keep your collection.</p>
   <p>Close other Collector's Vault tabs or windows first, so another open tab cannot save data again.</p>
-  <div id="erase-step-one" class="actions">
-    <button type="button" id="erase-continue" class="danger">Continue</button>
-    <button type="button" id="erase-cancel" class="secondary">Cancel</button>
+  <div id="erase-step-one">
+    <div id="erase-backup-gate" hidden>
+      <p>Before erasing a Vault with saved items, save a Full Vault backup in this session and choose that saved file below so the app can verify every record and photo matches.</p>
+      <label for="erase-backup-file">Choose your saved Full Vault backup to verify</label>
+      <input id="erase-backup-file" type="file" accept=".json,.cvault,application/json">
+      <div class="actions">
+        <button type="button" id="erase-verify-button" class="secondary">Verify backup file</button>
+      </div>
+      <p id="erase-verify-status" role="status"></p>
+      <div class="actions">
+        <button type="button" id="erase-without-backup" class="secondary">Erase without a backup</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="erase-continue" class="danger">Continue</button>
+      <button type="button" id="erase-cancel" class="secondary">Cancel</button>
+    </div>
   </div>
   <div id="erase-step-two" hidden>
+    <p id="erase-no-backup-warning" role="alert" hidden>Erase everything without a backup. This cannot be undone.</p>
     <label for="erase-confirm-text">Type ERASE to confirm</label>
     <input id="erase-confirm-text" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="actions">
