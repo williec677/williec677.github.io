@@ -2,7 +2,7 @@
 layout: post
 title: "Rolex 2027 Price Increase Is Official: Steel Daytona Now $19,100 USD, Datejust Up 15%, Gold Holds Flat"
 seo_title: "Rolex 2027 Price Increase: Official US Prices for Daytona, Submariner, GMT, Datejust"
-description: "Rolex raised its official US prices on January 1, 2027. The steel Daytona 126500LN is now $19,100 USD (up 13%), the Submariner 124060 is $11,150 USD and the Datejust 36 on Jubilee jumps 15.6%, while gold and platinum stay put. Every key new price, checked on rolex.com."
+description: "The new official Rolex US prices showed on rolex.com on New Year's Eve (December 31, 2026). The steel Daytona 126500LN is now $19,100 USD (up 13%), the Submariner 124060 is $11,150 USD and the Datejust 36 on Jubilee jumps 15.6%, while gold stays put. The platinum Daytona 126506 is unchanged at $84,600 USD, while the steel and platinum Yacht Master 126622 rose 6.1% to $14,000 USD. Every key new price, checked on rolex.com."
 date: 2027-01-01 08:00:00 -0500
 category_label: News
 cluster: news
@@ -14,12 +14,12 @@ related_urls:
   - /how-new-rolexes-hit-the-grey-market/
   - /rolex-sea-dweller-vs-submariner/
   - /rolex-service-prices-official-price-list/
-ig_caption: "IT'S OFFICIAL. Rolex just reset its US prices for 2027 and steel took the hit. The steel Daytona 126500LN went from $16,900 USD to $19,100 USD overnight, up 13%. The no date Submariner is now $11,150 USD, the Batman GMT on Jubilee is $13,400 USD, and the steel Datejust 36 on Jubilee jumped 15.6% to $9,650 USD. Meanwhile the gold Day Date 40 and the platinum Daytona did not move a dollar. The leak and the rumor were right. Every key new price is live now on mrtictoctalk.com. #rolex #rolexdaytona #rolexprices #rolex2027 #rolexsubmariner #watchnews #luxurywatches #mrtictoctalk YouTube @MrTicTocTalk · Instagram @mrtictoctalk · TikTok @mr.tictoctalk · X @MrTicTocTalk · Facebook MrTicTocTalk"
+ig_caption: "IT'S OFFICIAL. Rolex just reset its US prices for 2027 and steel took the hit. The steel Daytona 126500LN went from $16,900 USD to $19,100 USD, up 13%, and the new official prices showed on rolex.com on New Year's Eve (December 31, 2026). The no date Submariner is now $11,150 USD, the Batman GMT on Jubilee is $13,400 USD, and the steel Datejust 36 on Jubilee jumped 15.6% to $9,650 USD. Meanwhile the gold Day Date 40 did not move a dollar. The platinum Daytona 126506 is unchanged at $84,600 USD, while the steel and platinum Yacht Master 126622 rose 6.1% to $14,000 USD. WatchPro's $19,100 USD Daytona figure held, but 3 of its 5 claims missed (the claims are graded in our Rolex 2027 price leaks guide on mrtictoctalk.com). Every key new price is live now on mrtictoctalk.com. #rolex #rolexdaytona #rolexprices #rolex2027 #rolexsubmariner #watchnews #luxurywatches #mrtictoctalk YouTube @MrTicTocTalk · Instagram @mrtictoctalk · TikTok @mr.tictoctalk · X @MrTicTocTalk · Facebook MrTicTocTalk"
 ---
 
-Happy New Year, and welcome to the most expensive morning of the year to want a steel Rolex. Rolex updated its official US website overnight, and the numbers we have been chasing since Christmas Eve are now real. **The steel Cosmograph Daytona 126500LN is $19,100 USD.** A week ago it was $16,900.
+Happy New Year, and welcome to the most expensive morning of the year to want a steel Rolex. The new prices showed on rolex.com's official US site on New Year's Eve (December 31, 2026), and the numbers we have been chasing since Christmas Eve are now real. **The steel Cosmograph Daytona 126500LN is $19,100 USD.** A week ago it was $16,900.
 
-This is no longer a rumor. In December we covered [WatchPro's report of a 10% to 15% US increase on steel Rolex watches](/rolex-2027-us-steel-price-increase-rumor-daytona-news/) and then the [43 page Watchvice price list leak out of Germany](/rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news/). Both pointed the same way: steel up hard, gold frozen. This morning we went straight to the source and checked the new prices ourselves on [rolex.com's US site](https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0002). That is exactly what happened.
+This is no longer a rumor. In December we covered [WatchPro's report of a 10% to 15% US increase on steel Rolex watches](/rolex-2027-us-steel-price-increase-rumor-daytona-news/) and then the [43 page Watchvice price list leak out of Germany](/rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news/). Both pointed the same way: steel up hard, gold frozen. The new official prices showed on New Year's Eve (December 31, 2026) on [rolex.com's US site](https://www.rolex.com/en-us/watches/cosmograph-daytona/m126500ln-0002). WatchPro's $19,100 USD Daytona figure held, but 3 of its 5 claims missed (the claims are graded in [Rolex 2027 price leaks graded](/rolex-2027-price-leaks-graded/)).
 
 Watch the full breakdown:
 
@@ -31,7 +31,7 @@ You'll find our grading of every leak in [Rolex 2027 price leaks graded](/rolex-
 
 ## The New Rolex US Prices for 2027
 
-Every "2027" figure below is the official US retail price shown on rolex.com when we checked it on the morning of January 1, 2027. US prices exclude sales tax. The "December 2026" column is the previous US list price as recorded from rolex.com by the pre owned dealer [Jonathan's Fine Jewelers](https://www.jfjco.com/rolex-price-list/) on December 5, 2026, and where WatchPro published the same watch in its [January 1 price survey](https://usa.watchpro.com/rolex-raises-us-steel-watch-prices-by-up-to-15-as-2027-begins/), the two match.
+Every "2027" figure below is the official US retail price; these new prices showed on rolex.com on New Year's Eve (December 31, 2026). US prices exclude sales tax. The "December 2026" column is the previous US list price as recorded from rolex.com by the pre owned dealer [Jonathan's Fine Jewelers](https://www.jfjco.com/rolex-price-list/) on December 5, 2026, and where WatchPro published the same watch in its [January 1 price survey](https://usa.watchpro.com/rolex-raises-us-steel-watch-prices-by-up-to-15-as-2027-begins/), the two match.
 
 | Model | Reference | December 2026 US price | 2027 US price (rolex.com) | Change |
 |---|---|---|---|---|
@@ -82,9 +82,9 @@ The watches with the longest waitlists took big, round hits:
 
 If you were debating a Sub against its deeper diving big brother, the math changed. The Sea Dweller 126600 got the smallest increase of any steel watch we checked, just 2.7% to $14,950 USD. The gap between a Submariner Date and a Sea Dweller shrank from $3,200 to $2,550. Our [Sea Dweller vs Submariner comparison](/rolex-sea-dweller-vs-submariner/) breaks down whether the bigger watch is worth it.
 
-## Gold and Platinum: Not a Dollar
+## Gold and the Platinum Daytona Hold, While the Yacht Master Rises
 
-Here is the flip side, and it matches both the WatchPro rumor and the German leak. The **yellow gold Day Date 40 228238 stays at $50,400 USD**, the **platinum Daytona 126506 stays at $84,600 USD**, and the **steel and yellow gold Submariner Date 126613LB stays at $19,450 USD**. WatchPro reports the four precious metal references in its own basket (an Everose Yacht Master, a white gold Day Date, a white gold Daytona and a yellow gold Submariner) are all unchanged from their second half of 2026 benchmarks.
+Here is the flip side, and it matches the German leak. WatchPro's $19,100 USD Daytona figure held, but 3 of its 5 claims missed (the claims are graded in [Rolex 2027 price leaks graded](/rolex-2027-price-leaks-graded/)). The **yellow gold Day Date 40 228238 stays at $50,400 USD**, the **platinum Daytona 126506 stays at $84,600 USD**, and the **steel and yellow gold Submariner Date 126613LB stays at $19,450 USD**. The platinum Daytona 126506 is unchanged at $84,600 USD, while the steel and platinum Yacht Master 126622 rose 6.1% to $14,000 USD. WatchPro reports the four precious metal references in its own basket (an Everose Yacht Master, a white gold Day Date, a white gold Daytona and a yellow gold Submariner) are all unchanged from their second half of 2026 benchmarks.
 
 That does not mean gold is "cheap." Rolex pushed gold prices up more than once in 2026, and WatchPro's longer view shows the white gold Day Date rising from $40,350 USD in January 2022 to $54,200 USD today, up 34.3%. But for 2027, at least so far, steel is where Rolex took its increase.
 
@@ -92,7 +92,7 @@ White gold Rolesor is the exception to the freeze. The steel and white gold Land
 
 ## It Is Not Just the US
 
-Rolex's other official sites moved the same direction this morning:
+The new US prices showed on rolex.com on New Year's Eve (December 31, 2026), and Rolex's other official sites moved the same direction:
 
 * **Germany:** rolex.com now shows the Daytona 126500LN at about $19,370 USD (€18,300), up from about $17,150 USD (€16,200), and the Datejust 36 126200 at about $9,790 USD (€9,250). Both match the Watchvice leak we reported on December 27 exactly.
 * **United Kingdom:** the Daytona is about $20,140 USD (£15,850), up 12.8% according to WatchPro, and the Jubilee GMT Master II is about $14,230 USD (£11,200), up 11.4%. UK prices include VAT, so they are not directly comparable to US prices.
@@ -106,7 +106,7 @@ Rolex was not alone. WatchPro's survey found Audemars Piguet's Royal Oak prices 
 
 ## What Is Confirmed and What Is Not
 
-* **Confirmed:** The new US prices in the table above, shown on rolex.com on January 1, 2027. The new German prices for the Daytona and Datejust 36, shown on rolex.com's German site. The UK Daytona price of £15,850, shown on rolex.com's UK site.
+* **Confirmed:** The new US prices in the table above, which showed on rolex.com on New Year's Eve (December 31, 2026). The new German prices for the Daytona and Datejust 36, shown on rolex.com's German site. The UK Daytona price of £15,850, shown on rolex.com's UK site.
 * **Reported by others:** The Audemars Piguet increases and WatchPro's ten brand survey. The South Korean figures from Maeil Business Newspaper.
 * **Not known:** Whether other brands follow this month, and whether Rolex makes another mid year change. In 2026 it did one on June 1 that touched gold and two tone models only.
 
@@ -122,10 +122,10 @@ Also remember the price tag is not the whole cost of ownership. Rolex publishes 
 
 ## The Bottom Line
 
-* **The news:** Rolex raised its official US prices on January 1, 2027, focused on steel. The steel Daytona 126500LN went from $16,900 USD to $19,100 USD.
+* **The news:** The new official Rolex US prices, focused on steel, showed on rolex.com on New Year's Eve (December 31, 2026). The steel Daytona 126500LN went from $16,900 USD to $19,100 USD.
 * **The biggest jumps:** The steel Datejust on Jubilee, up 15.3% to 15.6%. The Sea Dweller got the smallest steel increase at 2.7%.
-* **What stayed flat:** Yellow gold, platinum and the steel and yellow gold Submariner Date.
-* **The scorecard:** WatchPro's December rumor and the Watchvice German leak both got it right.
+* **What stayed flat:** Yellow gold and the steel and yellow gold Submariner Date. The platinum Daytona 126506 is unchanged at $84,600 USD, while the steel and platinum Yacht Master 126622 rose 6.1% to $14,000 USD.
+* **The scorecard:** WatchPro's $19,100 USD Daytona figure held, but 3 of its 5 claims missed (the claims are graded in [Rolex 2027 price leaks graded](/rolex-2027-price-leaks-graded/)). The Watchvice German leak got it right.
 
 So what do you think? Is a $19,100 USD steel Daytona still worth the wait, or does the Datejust jump sting more? Let us know in the comments.
 
