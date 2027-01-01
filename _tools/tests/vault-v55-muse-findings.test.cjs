@@ -77,7 +77,7 @@ for (const mode of ['legacy-v1-with-photo', 'legacy-v2', 'non-empty-v3']) {
 test('Finding 2: a foreign Wishlist write during an empty Vault import is not adopted and survives recovery', async () => {
   globalThis.localStorage = new MemStorage();
   globalThis.indexedDB = undefined;
-  const v53Wishlist = (await loadFrom('/tmp/v55_cmp_v53', 'app/wishlist.mjs')).openWishlist();
+  const v53Wishlist = (await loadFrom(path.join(root, '_tools/tests/fixtures/vault-older/v53'), 'app/wishlist.mjs')).openWishlist();
   const shared = await load('watch-search/collection-store.js');
   const backup = await load('app/backup.js');
   const db = shared.openCollection(localStorage);
@@ -158,7 +158,7 @@ test('Finding 3: a watch saved during the async photo read before Erase All is n
   const shared = await load('watch-search/collection-store.js');
   const backup = await load('app/backup.js');
   const erase = await load('app/erase.js');
-  const v53Shared = await loadFrom('/tmp/v55_cmp_v53', 'watch-search/collection-store.js');
+  const v53Shared = await loadFrom(path.join(root, '_tools/tests/fixtures/vault-older/v53'), 'watch-search/collection-store.js');
   const db = shared.openCollection(storage);
   await db.add({ brand: 'Omega', model: 'Original', reference: '310' }, db.load().revision);
   let confirmPhase = false;
