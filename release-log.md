@@ -2345,3 +2345,14 @@ Window checked: ~2026-12-31 8:25 AM ET through ~12:25 PM ET. Published: Abingdon
 | 2026-12-31 | Worn & Wound Our Favorite Watches of 2026 (2:00 PM ET, year end list); WatchAdvice first luxury watch buying guide (2:30 PM ET) and A. Lange & Sohne 1815 Rattrapante Perpetual Calendar review (4:07 PM ET, existing model). No new launches, official Rolex 2027 price lists or other news; Watchvice 2027 Germany list leak already covered Dec 27. | worn & wound, watchadvice.com.au | SKIPPED |
 
 Window checked: ~2026-12-31 12:25 PM ET through ~2026-12-31 6:25 PM ET. Published: none.
+
+
+## Check run 2027-01-01 ~8:20 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2027-01-01 | CHECK RUN: ~8:20 AM ET (New Year's Day). Window ~2026-12-31 6:25 PM ET through ~2027-01-01 8:20 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution (no items), Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Quill & Pad RSS; WatchTime (403); WatchPro USA; web search (incl. r/Watches, YouTube). | RSS, web fetch, web search | 1 post published |
+| 2027-01-01 | Rolex official 2027 US price increase live on rolex.com: Daytona 126500LN $16,900 to $19,100 USD (+13.0%), Submariner 124060 $11,150 USD, 126610LN $12,400, 126610LV $13,000, GMT 126710BLNR Jubilee $13,400 / Oyster $13,000, Datejust 36 126200 Jubilee $9,650 (+15.6%), Datejust 41 Oyster $10,100 / Jubilee $10,550, OP 28/34/36/41 $6,600/$7,050/$7,400/$7,700, Sea Dweller $14,950 (+2.7%); gold and platinum unchanged (228238 $50,400, 126506 $84,600, 126613LB $19,450). Germany Daytona €18,300 and DJ36 €9,250 match Watchvice leak; UK Daytona £15,850. AP Royal Oak up avg 3.4% per WatchPro (not confirmed on AP site). | rolex.com US/DE/UK, WatchPro USA Jan 1, JFJCO Dec 5 list, MK (Korea), Wristler | Covered: rolex-2027-price-increase-official-us-prices-daytona-datejust-news (PR #247, merged f8c1f55, Pages passed, live 200) |
+| 2027-01-01 | Monochrome best high end horology of 2026 recap; Fratello Top 5 of 2026 and Graham Blyth Explorer 1016 story; aBlogtoWatch Nordic Marine Instruments LUNØR giveaway; Time+Tide most worn 2026. | RSS | Skipped: recaps, features, giveaway |
+
+Window checked: ~2026-12-31 6:25 PM ET through ~2027-01-01 8:20 AM ET. Published: Rolex 2027 official US prices.
