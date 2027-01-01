@@ -1,6 +1,8 @@
 'use strict';
 // Claude HOLD on v55: staging must never replace an intact saved Vault, restore must not lose photo changes,
 // and turning protection on must be refused while interrupted setup photos are still locked.
+// The fake photo store fires each read request's success event while its transaction is still active,
+// as real IndexedDB does, so the restore test exercises the single transaction update used in browsers.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -23,7 +25,7 @@ class MemoryStorage {
 }
 class FakePhotoStore {
   constructor(db, tx) { this.name = 'photos'; this.transaction = tx; this.db = db; }
-  getAll() { const request = {}; this.transaction.ops.push(() => { request.result = [...this.db.records.values()]; }); this.transaction.schedule(); return request; }
+  getAll() { const request = {}; this.transaction.ops.push(() => { request.result = [...this.db.records.values()]; request.onsuccess?.(); }); this.transaction.schedule(); return request; }
   put(record) { const db = this.db; this.transaction.ops.push(() => { db.records.set(record.id, record); }); this.transaction.schedule(); return {}; }
   delete(id) { const db = this.db; this.transaction.ops.push(() => { db.records.delete(id); }); this.transaction.schedule(); return {}; }
   clear() { const db = this.db; this.transaction.ops.push(() => { db.records.clear(); }); this.transaction.schedule(); return {}; }
