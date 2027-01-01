@@ -9,7 +9,7 @@
   frame-ancestors 'none' cannot be set in a <meta> policy and will be enforced with X-Frame-Options /
   frame-ancestors through Cloudflare HTTP response headers.
   {%- endcomment -%}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DKx1UvZulpKB6S9d4vNG8dZaKZrx0eYcLyvUxxa+LUM='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wVvdkUgsxZ6HAQdQXoUbT2qdjtskYYrYk8famLC+8Pc='; style-src 'self' 'sha256-EaD5b1qpPrFOTO2z1yNgSSSjPF7idxNHjO0hkizyFX8=' 'sha256-tP1VGahCc+gmxVA+xmi4uGEtreLDlOOHpqeoXuvp1aI='; img-src 'self' blob: data: https://mrtictoctalk.com https://cdn.jsdelivr.net; font-src 'self'; connect-src 'self' https://mrtictoctalk.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171c20">
@@ -901,6 +901,15 @@ const VERSIONED_APP_FILES = [
 function ownShellVersion() {
   try { return document?.documentElement?.getAttribute?.('data-vault-shell') || null; } catch { return null; }
 }
+// watch-search/collection-store.js is shared with Find a Watch and must not carry a Vault version marker.
+// Its bytes are checked against the SHA-256 pinned here for this shell version. The service worker pins the same bytes.
+const HASH_CHECKED_APP_FILES = {
+  '/watch-search/collection-store.js': 'e1336411586b0acd1f19ef3f13257e2eab29f394c86427f4896e278c41aba208'
+};
+async function sha256Hex(buffer) {
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
 async function appFilesMatchOwnVersion() {
   const own = ownShellVersion();
   if (!own) return true; // Not the Vault page shell.
@@ -911,6 +920,9 @@ async function appFilesMatchOwnVersion() {
       const res = await fetch(file, { credentials: 'same-origin' });
       // A file that cannot be read stops startup here, before any app file runs, and uses the one retry.
       if (!res.ok) return 'unreadable';
+      if (Object.prototype.hasOwnProperty.call(HASH_CHECKED_APP_FILES, file)) {
+        return (await sha256Hex(await res.arrayBuffer())) === HASH_CHECKED_APP_FILES[file];
+      }
       const text = await res.text();
       const found = text.split('\n').slice(0, 3).map(line => line.trim()).find(line => line.startsWith('// ' + VAULT_FILE_VERSION_MARK));
       return found === wanted;

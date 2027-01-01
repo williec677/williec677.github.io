@@ -1,4 +1,3 @@
-// vault-app-file-version:54
 import * as vaultModule from '../assets/js/vault-store.js';
 const Vault = vaultModule.default ?? globalThis.VaultStore;
 

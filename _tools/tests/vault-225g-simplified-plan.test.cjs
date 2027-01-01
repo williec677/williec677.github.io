@@ -688,3 +688,224 @@ test('browser: a normal offline start still opens when the service worker cache 
     srv.server.close();
   }
 });
+
+// ---------- watch-search stays unchanged: the shared store is checked by the service worker hash ----------
+test('browser: watch-search/collection-store.js carries no Vault version marker, and a normal start still opens the lock screen', { timeout: 120000 }, async t => {
+  const source = read('watch-search/collection-store.js');
+  assert.equal(source.includes('vault-app-file-version'), false, 'watch-search/collection-store.js must stay unchanged by the Vault version marker');
+  const base = gitFile('e55841cb1d3e4e7f99a43ec404630534bb2fdcd3', 'watch-search/collection-store.js');
+  assert.ok(base && Buffer.compare(base, Buffer.from(source)) === 0, 'watch-search/collection-store.js must match e55841cb');
+  const crypto = require('node:crypto');
+  const digest = crypto.createHash('sha256').update(source).digest('hex');
+  const boot = read('app/boot-app.js');
+  const sw = read('app/sw.js');
+  assert.ok(boot.includes("'/watch-search/collection-store.js': '" + digest + "'"), 'boot pins the shared store SHA-256');
+  assert.ok(sw.includes("'/watch-search/collection-store.js': '" + digest + "'"), 'service worker pins the same shared store SHA-256');
+  assert.equal(read('_layouts/vault-app.html').includes(boot.trim()), true, 'inline boot copy matches app/boot-app.js');
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await seedSealed(ctx, origin, srv);
+    const page = await ctx.newPage();
+    await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
+    const opened = await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 }).then(() => true).catch(() => false);
+    const state = await page.evaluate(() => ({ booted: globalThis.__vaultAppBooted === true, error: Boolean(document.querySelector('[data-vault-boot-error]')) }));
+    console.log('SHARED_OK ' + JSON.stringify({ opened, state }));
+    assert.equal(opened, true, 'normal start opens the lock screen without a marker on the shared store');
+    assert.equal(state.error, false);
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});
+
+test('browser: a changed watch-search/collection-store.js is refused even if it carries the current version marker', { timeout: 180000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    await seedSealed(ctx, origin, srv);
+    const h = await ctx.newPage();
+    await h.goto(origin + '/__helper');
+    const before = await snapshotStorage(h);
+    await h.close();
+    const changed = '// vault-app-file-version:54\n' + read('watch-search/collection-store.js') + '\n// changed copy\n';
+    srv.setOverrides({ '/watch-search/collection-store.js': changed });
+    const page = await ctx.newPage();
+    await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-vault-boot-error]', { timeout: 40000 }).catch(() => {});
+    await page.waitForTimeout(800);
+    const state = await page.evaluate(() => ({
+      error: Boolean(document.querySelector('[data-vault-boot-error]')),
+      lockShown: Boolean(document.querySelector('#vault-lock-screen:not([hidden])')),
+      booted: globalThis.__vaultAppBooted === true
+    }));
+    const probe = await probe8(page);
+    console.log('SHARED_CHANGED ' + JSON.stringify({ state, probe }));
+    assert.equal(state.booted, false, 'a changed shared store must not boot the app');
+    assert.equal(state.lockShown, false, 'no lock screen for a changed shared store');
+    assert.equal(state.error, true, 'error screen after the one refresh');
+    assert.deepEqual(probe.allowed, [], 'writes stay blocked');
+    assert.equal(probe.sealedIntact, true, 'sealed key intact');
+    const after = await snapshotStorage(page);
+    assert.equal(after.ls['mrtictoctalk:vault-sealed:v1'], before.ls['mrtictoctalk:vault-sealed:v1'], 'sealed data kept');
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});
+
+// ---------- Claude non-blocking: delete or replace a photo whose reseal failed ----------
+async function failedResealSetup(ctx, origin, srv, id) {
+  await seedSealed(ctx, origin, srv);
+  const helper = await ctx.newPage();
+  await helper.goto(origin + '/__helper');
+  await helper.evaluate(async pid => {
+    const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('photos')) r.result.createObjectStore('photos', { keyPath: 'id' }); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    await new Promise((res, rej) => {
+      const tx = db.transaction('photos', 'readwrite');
+      tx.objectStore('photos').put({ id: pid, full: new Blob([new Uint8Array([1, 2, 3, 4])], { type: 'image/jpeg' }), thumb: new Blob([new Uint8Array([5, 6])], { type: 'image/jpeg' }), sealed: false });
+      tx.oncomplete = () => { db.close(); res(); }; tx.onerror = () => { db.close(); rej(tx.error); };
+    });
+  }, id);
+  const rawPhotos = () => helper.evaluate(async () => {
+    const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    return new Promise((res, rej) => {
+      const q = db.transaction('photos', 'readonly').objectStore('photos').getAll();
+      q.onsuccess = async () => {
+        const out = [];
+        for (const x of q.result) out.push({ id: x.id, sealed: Boolean(x.sealed), size: x.full && x.full.size ? x.full.size : (x.data ? String(x.data).length : 0) });
+        db.close(); res(out);
+      };
+      q.onerror = () => { db.close(); rej(q.error); };
+    });
+  });
+  const page = await ctx.newPage();
+  await page.addInitScript(pid => {
+    window.__failReseal = true;
+    const origPut = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (val, ...rest) {
+      if (window.__failReseal && val && val.id === pid && val.sealed) throw new DOMException('Simulated quota error', 'QuotaExceededError');
+      return origPut.call(this, val, ...rest);
+    };
+  }, id);
+  await page.goto(origin + '/app/', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
+  const unlocked = await page.evaluate(async () => {
+    const cs = await import('/app/collection-store.js');
+    await cs.unlock('correct horse battery');
+    return cs.status();
+  });
+  return { helper, page, rawPhotos, unlocked };
+}
+
+async function photoOp(page, op, id) {
+  return page.evaluate(async ({ op, id }) => {
+    const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    await new Promise((res, rej) => {
+      const tx = db.transaction('photos', 'readwrite');
+      const store = tx.objectStore('photos');
+      if (op === 'delete') store.delete(id);
+      else store.put({ id, full: new Blob([new Uint8Array([9, 9, 9, 9, 9, 9, 9, 9])], { type: 'image/jpeg' }), thumb: new Blob([new Uint8Array([8, 8, 8])], { type: 'image/jpeg' }) });
+      tx.oncomplete = () => { db.close(); res(); };
+      tx.onerror = () => { db.close(); rej(tx.error); };
+      tx.onabort = () => { db.close(); rej(tx.error); };
+    });
+    const cs = await import('/app/collection-store.js');
+    let flush = 'ok';
+    try { await cs.flush(); } catch (e) { flush = String(e.message); }
+    return { flush, status: cs.status() };
+  }, { op, id });
+}
+
+test('browser: deleting a photo whose reseal failed clears it, and a later retry does not restore it', { timeout: 180000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const s = await failedResealSetup(ctx, origin, srv, 'w_del');
+    assert.equal(s.unlocked.needsResealing, true, 'reseal failed before delete');
+    const deleted = await photoOp(s.page, 'delete', 'w_del');
+    await s.page.evaluate(() => { window.__failReseal = false; });
+    const retry = await s.page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      let flush = 'ok';
+      try { await cs.flush(); } catch (e) { flush = String(e.message); }
+      let lock = 'ok';
+      try { await cs.lock(); } catch (e) { lock = String(e.message); }
+      return { flush, lock, status: cs.status() };
+    });
+    const disk = await s.rawPhotos();
+    console.log('DEL_FAILED_RESEAL ' + JSON.stringify({ deleted, retry, disk }));
+    assert.equal(disk.some(p => p.id === 'w_del'), false, 'deleted photo must not come back after retry: ' + JSON.stringify(disk));
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});
+
+test('browser: replacing a photo whose reseal failed keeps the replacement, and a later retry does not overwrite it', { timeout: 180000 }, async t => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const srv = createServer();
+  await new Promise(r => srv.server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + srv.server.address().port;
+  try {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const s = await failedResealSetup(ctx, origin, srv, 'w_rep');
+    assert.equal(s.unlocked.needsResealing, true, 'reseal failed before replace');
+    // The replacement is written as a sealed record, so let sealed writes succeed before replacing.
+    await s.page.evaluate(() => { window.__failReseal = false; });
+    const replaced = await photoOp(s.page, 'replace', 'w_rep');
+    const afterReplace = await s.rawPhotos();
+    await s.page.evaluate(() => { window.__failReseal = false; });
+    const retry = await s.page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      let flush = 'ok';
+      try { await cs.flush(); } catch (e) { flush = String(e.message); }
+      return { flush, status: cs.status() };
+    });
+    const disk = await s.page.evaluate(async () => {
+      const cs = await import('/app/collection-store.js');
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      const rec = await new Promise((res, rej) => { const q = db.transaction('photos', 'readonly').objectStore('photos').get('w_rep'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      db.close();
+      return { present: Boolean(rec), sealed: Boolean(rec?.sealed) };
+    });
+    console.log('REP_FAILED_RESEAL ' + JSON.stringify({ replaced, afterReplace, retry, disk }));
+    assert.equal(disk.present, true, 'replacement stays');
+    const seen = await s.page.evaluate(async () => {
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('mrtictoctalk-vault-photos', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      const rows = await new Promise((res, rej) => {
+        const tx = db.transaction('photos', 'readonly');
+        const q = tx.objectStore('photos').getAll();
+        tx.oncomplete = () => { db.close(); res(q.result); };
+        tx.onerror = () => { db.close(); rej(tx.error); };
+      });
+      const rec = [...rows].find(x => x.id === 'w_rep');
+      if (!rec || !rec.full) return { missing: true, ids: [...rows].map(x => x.id) };
+      const first = [...new Uint8Array(await rec.full.arrayBuffer())];
+      return { size: rec.full.size, first };
+    });
+    console.log('REP_BYTES ' + JSON.stringify(seen));
+    assert.equal(seen.size, 8, 'retry must keep the replacement photo, not restore the old 4 byte photo: ' + JSON.stringify(seen));
+    assert.deepEqual(seen.first, [9, 9, 9, 9, 9, 9, 9, 9], 'replacement bytes stay after retry');
+    await ctx.close();
+  } finally {
+    await browser.close();
+    srv.server.close();
+  }
+});

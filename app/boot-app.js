@@ -327,6 +327,15 @@ const VERSIONED_APP_FILES = [
 function ownShellVersion() {
   try { return document?.documentElement?.getAttribute?.('data-vault-shell') || null; } catch { return null; }
 }
+// watch-search/collection-store.js is shared with Find a Watch and must not carry a Vault version marker.
+// Its bytes are checked against the SHA-256 pinned here for this shell version. The service worker pins the same bytes.
+const HASH_CHECKED_APP_FILES = {
+  '/watch-search/collection-store.js': 'e1336411586b0acd1f19ef3f13257e2eab29f394c86427f4896e278c41aba208'
+};
+async function sha256Hex(buffer) {
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
 async function appFilesMatchOwnVersion() {
   const own = ownShellVersion();
   if (!own) return true; // Not the Vault page shell.
@@ -337,6 +346,9 @@ async function appFilesMatchOwnVersion() {
       const res = await fetch(file, { credentials: 'same-origin' });
       // A file that cannot be read stops startup here, before any app file runs, and uses the one retry.
       if (!res.ok) return 'unreadable';
+      if (Object.prototype.hasOwnProperty.call(HASH_CHECKED_APP_FILES, file)) {
+        return (await sha256Hex(await res.arrayBuffer())) === HASH_CHECKED_APP_FILES[file];
+      }
       const text = await res.text();
       const found = text.split('\n').slice(0, 3).map(line => line.trim()).find(line => line.startsWith('// ' + VAULT_FILE_VERSION_MARK));
       return found === wanted;
