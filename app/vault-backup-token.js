@@ -94,7 +94,7 @@ function diskRemove(key) {
 // change it). Detects public-page adds, edits, deletes and restores even when only one page is open at a time.
 function collectionFingerprint() {
   try {
-    if (diskGet(SEALED_KEY)) return NO_FP;
+    if (diskGet(SEALED_KEY) !== null) return NO_FP;
     const raw = diskGet('mrtictoctalk:collection:v1');
     if (raw === undefined) return null;
     if (raw === null) return fnv1a('empty');
@@ -130,7 +130,7 @@ function legacyBackupNeeded() {
 
 function savedDate() {
   try {
-    if (diskGet(SEALED_KEY)) return null;
+    if (diskGet(SEALED_KEY) !== null) return null;
     for (const key of COLLECTION_KEYS) {
       const raw = diskGet(key);
       if (!raw) continue;
@@ -250,7 +250,7 @@ export function backupNeeded() {
   }
   // If plain collection cleared backed_up_on (for example a public-page restore), backup is needed.
   try {
-    if (!diskGet(SEALED_KEY)) {
+    if (diskGet(SEALED_KEY) === null) {
       const raw = diskGet('mrtictoctalk:collection:v1');
       if (raw) {
         const parsed = JSON.parse(raw);

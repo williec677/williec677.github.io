@@ -856,10 +856,15 @@ async function recordJournalWrites(latestPhotos, snapshot) {
     const journal = JSON.parse(raw);
     if (!journal.writtenKeys || typeof journal.writtenKeys !== 'object' || Array.isArray(journal.writtenKeys)) return;
     const written = {};
-    for (const key of snapshotKeys()) {
+    const intended = journal.intendedKeys && typeof journal.intendedKeys === 'object' && !Array.isArray(journal.intendedKeys)
+      ? journal.intendedKeys : null;
+    // Record only keys this importer meant to write. Diffing all of localStorage would adopt a foreign write
+    // from an older tab that does not take the Vault lock.
+    const keysToRecord = intended ? Object.keys(intended) : snapshotKeys();
+    for (const key of keysToRecord) {
       if (key === IMPORT_JOURNAL_KEY) continue;
       const now = localStorage.getItem(key);
-      if (now !== (journal.keys?.[key] ?? null)) written[key] = await valueMark(now, key);
+      if (intended || now !== (journal.keys?.[key] ?? null)) written[key] = await valueMark(now, key);
     }
     journal.writtenKeys = written;
     if (latestPhotos) {
@@ -868,9 +873,12 @@ async function recordJournalWrites(latestPhotos, snapshot) {
         const prevPhotos = snapshot?._photos ?? null;
         const snapIds = new Set(journal.photoIds ?? []);
         const writtenPhotos = {};
+        const intendedPhotos = journal.intendedPhotos && typeof journal.intendedPhotos === 'object' && !Array.isArray(journal.intendedPhotos)
+          ? journal.intendedPhotos : null;
         for (const [id, data] of Object.entries(nowPhotos)) {
+          if (intendedPhotos && !(id in intendedPhotos)) continue;
           const unchanged = prevPhotos ? await samePhoto(prevPhotos[id], data) : snapIds.has(id);
-          if (!unchanged) writtenPhotos[id] = await photoMark(data);
+          if (intendedPhotos || !unchanged) writtenPhotos[id] = await photoMark(data);
         }
         journal.writtenPhotos = writtenPhotos;
       } catch { /* Photo marks are best effort; intendedPhotos already covers each photo before write. */ }
@@ -970,6 +978,48 @@ async function emptyStartHasNewerData(journal, liveCol, latestPhotos) {
 }
 const COL_KEY = 'mrtictoctalk:collection:v1';
 
+
+async function interruptedImportHasNewerOtherData(journal, latestPhotos) {
+  const intended = journal.intendedKeys && typeof journal.intendedKeys === 'object' && !Array.isArray(journal.intendedKeys)
+    ? journal.intendedKeys : null;
+  const written = journal.writtenKeys && typeof journal.writtenKeys === 'object' && !Array.isArray(journal.writtenKeys)
+    ? journal.writtenKeys : null;
+  const keys = new Set([...snapshotKeys(), ...Object.keys(journal.keys ?? {}), ...Object.keys(intended ?? {}), ...Object.keys(written ?? {})]);
+  for (const key of keys) {
+    if (key === IMPORT_JOURNAL_KEY || key === COL_KEY || key === HISTORY_KEY) continue;
+    let liveVal;
+    try { liveVal = localStorage.getItem(key); } catch { return true; }
+    const snapVal = journal.keys?.[key] ?? null;
+    if (liveVal === snapVal) continue;
+    const liveMark = await valueMark(liveVal, key);
+    const intendedList = Array.isArray(intended?.[key]) ? intended[key] : [];
+    if (intendedList.includes(liveMark)) continue;
+    if (written && key in written) {
+      const w = written[key];
+      if (isDigestMark(w) ? w === liveMark : w === liveVal) continue;
+    }
+    return true;
+  }
+  if (!latestPhotos) return false;
+  try {
+    const nowPhotos = (await photoRecords(await latestPhotos())) ?? {};
+    const snapPhotos = journal.photos && typeof journal.photos === 'object' ? journal.photos : null;
+    const snapIds = new Set(snapPhotos ? Object.keys(snapPhotos) : (journal.photoIds ?? []));
+    const intendedPhotos = journal.intendedPhotos && typeof journal.intendedPhotos === 'object' ? journal.intendedPhotos : {};
+    const writtenPhotos = journal.writtenPhotos && typeof journal.writtenPhotos === 'object' ? journal.writtenPhotos : {};
+    for (const [id, data] of Object.entries(nowPhotos)) {
+      if (snapPhotos && snapPhotos[id] === data) continue;
+      if (!snapPhotos && snapIds.has(id)) continue;
+      const mark = await photoMark(data);
+      const allowed = Array.isArray(intendedPhotos[id]) ? intendedPhotos[id] : [];
+      if (allowed.includes(mark)) continue;
+      if (id in writtenPhotos && writtenPhotos[id] === mark) continue;
+      return true;
+    }
+  } catch { return true; }
+  return false;
+}
+
 export async function recoverInterruptedImport(latestPhotos) {
   recoveryNotice = null;
   recoveryOutcome = null;
@@ -1006,6 +1056,14 @@ export async function recoverInterruptedImport(latestPhotos) {
   // collection that has changed since (including any added watch, removed watch, or in-place edit).
   // Tell the person plainly that part of the interrupted import may remain.
   if (liveCol !== snapCol) {
+    recoveryNotice = PARTIAL_IMPORT_KEPT_MESSAGE;
+    recoveryOutcome = 'kept-newer';
+    await clearJournal();
+    return false;
+  }
+  // v1/v2 journals and v3 journals from a non-empty Vault used to check only the collection.
+  // Newer Wishlist, prefs or photo changes must not be rolled back silently.
+  if (await interruptedImportHasNewerOtherData(journal, latestPhotos)) {
     recoveryNotice = PARTIAL_IMPORT_KEPT_MESSAGE;
     recoveryOutcome = 'kept-newer';
     await clearJournal();
