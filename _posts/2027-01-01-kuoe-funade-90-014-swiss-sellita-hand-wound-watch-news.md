@@ -71,7 +71,7 @@ One honest note: Fratello points out the watches **aren't marked "Swiss Made."**
 
 Kuoe's global store lists the Funade 90-014 at **$1,150 USD** (brand USD price), and Fratello confirms that's the price for **every version, regardless of dial or size**, excluding taxes and duties. It comes on a handmade **Italian leather strap** in black or dark brown with a **Fitwell micro adjust buckle**, so you can fine tune the fit without tools, plus a box, manual, cloth and a **1 year warranty**.
 
-Kuoe says sales open on **January 4, 2027 at 11:00 AM Japan Standard Time**, both online and at Kuoe stores in Japan. For anyone on the East Coast, that's **9:00 PM ET on Saturday, January 3**. As I write this, the global store shows the pieces as out of stock ahead of launch, so set an alarm if you want first pick of the tuxedo dials.
+Kuoe says sales open on **January 4, 2027 at 11:00 AM Japan Standard Time**, both online and at Kuoe stores in Japan. For anyone on the East Coast, that's **9:00 PM ET on Sunday, January 3**. As I write this, the global store shows the pieces as out of stock ahead of launch, so set an alarm if you want first pick of the tuxedo dials.
 
 ## Is the Funade 90-014 Worth $1,150 USD?
 
