@@ -865,7 +865,40 @@ function showInterruptedPhotoNotice() {
   document.body.prepend(box);
 }
 
+async function updateRestoredPhotos(restored) {
+  const sameSealed = (now, before) => Boolean(now && now.sealed && now.iv === before.iv && now.data === before.data);
+  const matching = current => {
+    const byId = new Map(current.map(record => [record.id, record]));
+    return restored.filter(({ before }) => sameSealed(byId.get(before.id), before)).map(({ after }) => after);
+  };
+  let appliedInTransaction = false;
+  const db = await openPhotoDb();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('photos', 'readwrite');
+      const store = tx.objectStore('photos');
+      tx.oncomplete = () => resolve();
+      tx.onerror = tx.onabort = () => reject(tx.error ?? Error('Photo storage unavailable.'));
+      const request = nativePhotos.getAll.call(store);
+      // Runs inside the same readwrite transaction, so no other write can land between the check and the update.
+      request.onsuccess = () => {
+        appliedInTransaction = true;
+        for (const after of matching(request.result || [])) nativePhotos.put.call(store, after);
+      };
+    });
+  } finally { db.close(); }
+  if (!appliedInTransaction) {
+    // Stores whose read request does not report success separately: recheck, then update only matching sealed photos.
+    for (const after of matching(await readRawPhotos())) await writePhotoRecord(after);
+  }
+}
+
 export async function restoreInterruptedPhotos(passphrase) {
+  // Same lock as the other encrypted writes, so a restore cannot interleave with them.
+  return sealedLock(() => restoreInterruptedPhotosUnderLock(passphrase));
+}
+
+async function restoreInterruptedPhotosUnderLock(passphrase) {
   const staging = raw.get(STAGING_KEY);
   if (raw.get(SEALED_KEY) !== null || staging === null || !isAtRestEnvelope(staging)) {
     throw Error('There are no locked photos to restore.');
@@ -873,16 +906,29 @@ export async function restoreInterruptedPhotos(passphrase) {
   let opened;
   try { opened = await unlockAtRest(staging, passphrase); }
   catch (error) { throw error; }
-  const records = await readRawPhotos();
+  const snapshot = (await readRawPhotos()).filter(record => record?.sealed);
   const restored = [];
-  for (const record of records) {
-    restored.push(record?.sealed ? await decryptPhotoRecord(opened.key, record) : record);
-  }
-  await replaceRawPhotos(restored);
+  for (const record of snapshot) restored.push({ before: record, after: await decryptPhotoRecord(opened.key, record) });
+  // Update only the sealed photos that are still exactly as they were read. A photo added meanwhile stays,
+  // and a photo deleted meanwhile is not brought back.
+  if (globalThis.indexedDB && restored.length) await updateRestoredPhotos(restored);
   raw.remove(STAGING_KEY);
   stagingRecovery = null;
   photosLockedPending = false;
   return status();
+}
+
+function keepDamagedSealedCopy(sealed) {
+  // Never overwrite a damaged copy saved by an earlier recovery. Keep each distinct copy.
+  const existing = [];
+  for (const key of raw.keys()) {
+    if (key === DAMAGED_SEALED_KEY || key.startsWith(DAMAGED_SEALED_KEY + ':')) existing.push(key);
+  }
+  if (existing.some(key => raw.get(key) === sealed)) return;
+  if (!existing.includes(DAMAGED_SEALED_KEY)) { raw.set(DAMAGED_SEALED_KEY, sealed); return; }
+  let n = 2;
+  while (existing.includes(DAMAGED_SEALED_KEY + ':' + n)) n++;
+  raw.set(DAMAGED_SEALED_KEY + ':' + n, sealed);
 }
 
 async function openSealedOrStaging(passphrase) {
@@ -896,10 +942,18 @@ async function openSealedOrStaging(passphrase) {
       return { envelope: sealed, opened, recovered: false };
     } catch (error) { sealedError = error; }
   }
-  if (stagingValid && (sealed === null || sealedError || !isAtRestEnvelope(sealed))) {
+  // Staging is used only when the sealed key is missing, or present but damaged or unreadable as an envelope.
+  // If the sealed key is a readable envelope that failed to open, that is a wrong passphrase or changed data,
+  // and an older staging copy must never replace it.
+  let sealedUnreadable = sealed !== null && !isAtRestEnvelope(sealed);
+  if (sealed !== null && !sealedUnreadable) {
+    try { readAtRestHeader(sealed); } catch { sealedUnreadable = true; }
+  }
+  if (sealed !== null && !sealedUnreadable && sealedError) throw sealedError;
+  if (stagingValid && (sealed === null || sealedUnreadable)) {
     try {
       const opened = await unlockAtRest(staging, passphrase);
-      if (sealed !== null && raw.get(DAMAGED_SEALED_KEY) === null) raw.set(DAMAGED_SEALED_KEY, sealed);
+      if (sealed !== null) keepDamagedSealedCopy(sealed);
       raw.set(SEALED_KEY, staging);
       if (raw.get(SEALED_KEY) !== staging) throw Error('The saved Vault did not match after saving.');
       // Keep the staging copy until a later startup proves the saved sealed key itself opens.
@@ -966,6 +1020,11 @@ async function enableEncryptionCore(passphrase) {
 
 async function enableUnderLock(passphrase) {
   if (mode !== 'plain' || raw.get(SEALED_KEY) !== null) throw Error('Passphrase protection is already on.');
+  // Case B: an interrupted setup left sealed photos and the only staging key that can open them.
+  const stagingNow = raw.get(STAGING_KEY);
+  if (stagingNow !== null && isAtRestEnvelope(stagingNow)) {
+    throw Error('Your photos are locked from an interrupted passphrase setup. Restore photos first. Nothing was changed.');
+  }
   // Take the one tab lock before anything is encrypted or written, so a refusal changes nothing.
   const tabLock = await acquireUnlockedTabLock();
   if (!tabLock.ok) throw Object.assign(Error(tabLock.message || VAULT_OPEN_IN_OTHER_TAB), { code: 'VAULT_OPEN_IN_OTHER_TAB' });
@@ -1348,6 +1407,8 @@ async function changePassphraseCore(current, next) {
       JSON.parse(await openAtRest(newKey, committedEnvelope));
       saveEnvelope(committedEnvelope);
       if (raw.get(SEALED_KEY) !== committedEnvelope) throw Error('The saved Vault did not match after saving.');
+      // An older staging copy belongs to the previous passphrase. Remove it so that passphrase cannot bring back an old Vault.
+      try { raw.remove(STAGING_KEY); } catch { /* Checked again below. */ }
     } catch (error) {
       let restored = true;
       try { if (raw.get(SEALED_KEY) === committedEnvelope) saveEnvelope(oldEnvelope); } catch { restored = false; }

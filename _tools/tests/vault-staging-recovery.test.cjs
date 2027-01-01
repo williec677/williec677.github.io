@@ -216,7 +216,7 @@ test('locked startup keeps a valid staging copy until the sealed key opens with 
   assert.equal(storage.m.has(STAGING), false, 'staging removed after the sealed key opened');
 });
 
-test('sealed key that looks valid but will not open, while staging opens, is treated as case A', async () => {
+test('sealed key that looks valid but will not open is kept, because that failure cannot be told apart from a wrong passphrase', async () => {
   const db = installFakeIndexedDB(new Map([['w1', photo('w1')]]));
   const storage = new MemoryStorage();
   globalThis.localStorage = storage;
@@ -232,10 +232,12 @@ test('sealed key that looks valid but will not open, while staging opens, is tre
   storage.m.set(STAGING, good);
   store = await fresh(storage, db);
   assert.equal(storage.m.get(STAGING), good);
-  await store.unlock(PASS);
-  assert.equal(store.status().mode, 'unlocked');
-  assert.equal(storage.m.get(DAMAGED), brokenText);
-  assert.match(storage.getItem(COL), /Speedmaster/);
+  // Claude HOLD: staging is promoted only when the sealed key is damaged or unreadable as an envelope.
+  await assert.rejects(() => store.unlock(PASS), /Wrong passphrase, or the encrypted data was changed/);
+  assert.equal(store.status().mode, 'locked');
+  assert.equal(storage.m.get(SEALED), brokenText, 'sealed key kept');
+  assert.equal(storage.m.get(STAGING), good, 'staging kept');
+  assert.equal(storage.m.has(DAMAGED), false);
 });
 
 test('kill during photo restore can be repeated, and staging is removed only after photos are restored', async () => {
