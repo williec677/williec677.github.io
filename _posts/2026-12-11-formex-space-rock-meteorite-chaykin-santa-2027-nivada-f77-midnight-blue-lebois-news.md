@@ -55,6 +55,8 @@ The dial is a real slice of the Muonionalusta meteorite. Etching brings out its 
 
 **My take:** this is one of the best values in meteorite watches right now. Most meteorite dials sit on watches costing several times as much, and here you get a COSC chronometer with almost three days of power reserve for about $2,350. If you want maximum wrist presence, take the steel bracelet. If you want to forget you are wearing a watch, the 40 gram Leggera is wild. We covered Formex's [Castle Rock edition for Scottish Watches](https://mrtictoctalk.com/formex-scottish-watches-castle-rock-ukiyo-enamel-beaubleu-vol-2-news/) just two weeks ago, so the brand is on a serious run. With 22 mm lugs, our [22 mm strap guide](https://mrtictoctalk.com/lug-width/22mm/) has plenty of swaps.
 
+Want the same genuine Muonionalusta meteorite on a travel watch? The [Traska Venturer GMT Meteorite](https://mrtictoctalk.com/traska-venturer-gmt-meteorite-three-dials-news/) uses dials cut from the same meteorite, offered in natural silver gray, copper and dark finishes, and Traska lists each one at $1,250 USD on its US store.
+
 {% include ebay-shop.html lead="Want a Formex today?" q="formex+essence+meteorite" label="Formex Essence meteorite" q2="formex+essence+leggera" label2="Formex Leggera" %}
 
 ## Konstantin Chaykin Santa 2027 Wristmon
