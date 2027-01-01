@@ -334,6 +334,12 @@ async function writeVerifiedShell({ shellName, verified, homeText, obsText }) {
   }
 }
 
+function bootRetryAlreadySeen() {
+  try { if (sessionStorage.getItem(RETRY_KEY) === '1') return true; } catch { /* Fallback to window.name. */ }
+  try { if (typeof globalThis.name === 'string' && globalThis.name.includes(RETRY_MARK)) return true; } catch { /* Ignore. */ }
+  return false;
+}
+
 function tryAutoReloadOnce() {
   let seen = false;
   try { if (sessionStorage.getItem(RETRY_KEY) === '1') seen = true; } catch { /* Fallback to window.name. */ }
@@ -403,7 +409,10 @@ export function ensureVaultSecurity() {
       pendingLocked = true;
       installLoadGuard();
       hideAppWhileLoading();
-      showSecurityBootError();
+      // Do not flash the error screen when the one automatic reload is still available.
+      // startVaultSecurity shows it if that reload is already used or cannot be stored.
+      // Before startVaultSecurity runs, nobody will reload, so show it here.
+      if (!startOptions || bootRetryAlreadySeen()) showSecurityBootError();
       throw err;
     }
   }).catch(err => { loading = null; throw err; });
@@ -420,7 +429,11 @@ export function startVaultSecurity(options) {
       loadTimer = null;
       if (!realModule && pendingLocked) showSecurityBootError();
     }, BOOT_LOAD_TIMEOUT_MS);
-    ensureVaultSecurity().catch(() => { if (!tryAutoReloadOnce()) showSecurityBootError(); });
+    ensureVaultSecurity().catch(() => {
+      if (!tryAutoReloadOnce()) { showSecurityBootError(); return; }
+      // The one automatic reload is under way. If this page is still here after it should have happened, show the error.
+      setTimeout(() => { if (!realModule && pendingLocked) showSecurityBootError(); }, SHELL_REFRESH_TIMEOUT_MS + 2000);
+    });
   }
 }
 
