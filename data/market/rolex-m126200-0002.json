@@ -15,5 +15,22 @@
     "reference": "126200",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m126200-0002",
+    "product_code": "M126200-0002",
+    "metal": "Oystersteel",
+    "dial": "Silver",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126200-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126200",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 36,
+    "price_usd": 9200
   }
 ]

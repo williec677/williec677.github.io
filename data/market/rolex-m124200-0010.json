@@ -15,5 +15,22 @@
     "reference": "124200",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 34
+  },
+  {
+    "id": "rolex-m124200-0010",
+    "product_code": "M124200-0010",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m124200-0010",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "124200",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 34,
+    "price_usd": 7050
   }
 ]

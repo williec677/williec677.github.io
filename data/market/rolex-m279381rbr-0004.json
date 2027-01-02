@@ -15,5 +15,22 @@
     "reference": "279381RBR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m279381rbr-0004",
+    "product_code": "M279381RBR-0004",
+    "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+    "dial": "Chocolate set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279381rbr-0004",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "279381RBR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 28,
+    "price_usd": 22750
   }
 ]

@@ -15,5 +15,22 @@
     "reference": "126300",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 41
+  },
+  {
+    "id": "rolex-m126300-0029",
+    "product_code": "M126300-0029",
+    "metal": "Oystersteel",
+    "dial": "Bright blue",
+    "bezel": "Smooth",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126300-0029",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126300",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 41,
+    "price_usd": 10100
   }
 ]

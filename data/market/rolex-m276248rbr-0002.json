@@ -15,5 +15,22 @@
     "reference": "276248RBR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m276248rbr-0002",
+    "product_code": "M276248RBR-0002",
+    "metal": "18 kt yellow gold",
+    "dial": "White mother-of-pearl set with diamonds",
+    "bezel": "Set with 44 brilliant-cut diamonds",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276248rbr-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "276248RBR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 28,
+    "price_usd": 36350
   }
 ]

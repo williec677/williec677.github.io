@@ -15,5 +15,22 @@
     "reference": "126233",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m126233-0016",
+    "product_code": "M126233-0016",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Champagne-colour",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126233-0016",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126233",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 36,
+    "price_usd": 15150
   }
 ]

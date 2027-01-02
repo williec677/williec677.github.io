@@ -15,5 +15,22 @@
     "reference": "128239",
     "bracelet": "President, semi-circular three-piece links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128239-0071",
+    "product_code": "M128239-0071",
+    "metal": "18 kt white gold",
+    "dial": "Pink set with diamonds",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128239-0071",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128239",
+    "bracelet": "President, semi-circular three-piece links",
+    "case_size_mm": 36,
+    "price_usd": 54350
   }
 ]

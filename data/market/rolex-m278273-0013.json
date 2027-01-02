@@ -15,5 +15,22 @@
     "reference": "278273",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m278273-0013",
+    "product_code": "M278273-0013",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Champagne-colour",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m278273-0013",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "278273",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 31,
+    "price_usd": 13200
   }
 ]

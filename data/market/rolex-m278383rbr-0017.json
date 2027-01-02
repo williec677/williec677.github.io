@@ -15,5 +15,22 @@
     "reference": "278383RBR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m278383rbr-0017",
+    "product_code": "M278383RBR-0017",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Dark grey set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m278383rbr-0017",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "278383RBR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 31,
+    "price_usd": 23100
   }
 ]
