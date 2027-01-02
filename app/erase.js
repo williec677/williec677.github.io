@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 import { runExclusive } from './vault-exclusive.js';
 import * as backupMod from './backup.js';
 const buildBundle = (...args) => backupMod.buildBundle(...args);
@@ -438,6 +438,10 @@ export function setupErase({ db, latestPhotos, status } = {}) {
     stepTwo.hidden = true;
     if (backupGate) backupGate.hidden = true;
     if (backupFile) backupFile.value = '';
+    const checkFileReset = byId('backup-check-file');
+    if (checkFileReset) checkFileReset.value = '';
+    const checkPreviewReset = byId('backup-check-preview');
+    if (checkPreviewReset) checkPreviewReset.replaceChildren();
     if (verifyStatus) verifyStatus.textContent = '';
     if (noBackupWarning) noBackupWarning.hidden = true;
     continueButton.disabled = false;
@@ -495,6 +499,33 @@ export function setupErase({ db, latestPhotos, status } = {}) {
   };
   if (backupFile) backupFile.addEventListener('change', runVerify);
   if (verifyButton && backupFile) verifyButton.addEventListener('click', runVerify);
+
+  // Audit 5 test 12: check a backup file without changing anything, before any erase step.
+  const checkFile = byId('backup-check-file');
+  const checkButton = byId('backup-check-button');
+  const checkPreview = byId('backup-check-preview');
+  const runCheck = async () => {
+    if (erasing || !checkPreview) return;
+    checkPreview.replaceChildren();
+    const chosen = checkFile?.files?.[0];
+    if (!chosen) { checkPreview.textContent = 'Choose a backup file to check first.'; return; }
+    if (checkButton) checkButton.disabled = true;
+    checkPreview.textContent = 'Checking your backup file…';
+    try {
+      const result = await backupMod.previewBackupFile(chosen, { db, latestPhotos });
+      checkPreview.replaceChildren();
+      for (const line of result.lines ?? [result.message]) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        checkPreview.append(p);
+      }
+    } catch (error) {
+      checkPreview.textContent = (error?.message ?? 'This backup could not be checked.') ;
+    } finally {
+      if (checkButton) checkButton.disabled = false;
+    }
+  };
+  if (checkButton && checkFile) checkButton.addEventListener('click', runCheck);
 
   const snapshotPrivateStorage = () => {
     const snap = new Map();

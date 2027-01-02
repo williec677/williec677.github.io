@@ -15,5 +15,22 @@
     "reference": "53505",
     "bracelet": "Leather strap, matt brown alligator leather",
     "case_size_mm": 39
+  },
+  {
+    "id": "rolex-m53505-0002",
+    "product_code": "M53505-0002",
+    "metal": "18 kt Everose gold",
+    "dial": "Intense white",
+    "bezel": "Domed and fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/padellone/m53505-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "53505",
+    "bracelet": "Leather strap, matt brown alligator leather",
+    "case_size_mm": 39,
+    "price_usd": 59000
   }
 ]

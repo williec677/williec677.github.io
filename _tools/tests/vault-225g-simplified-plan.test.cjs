@@ -28,9 +28,29 @@ function playwrightPath() {
 function findChrome() {
   return [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean).find(file => fs.existsSync(file));
 }
+// Older revisions come from git history when the checkout has it. A shallow or isolated checkout
+// does not, so the same bytes are also committed under _tools/tests/fixtures/vault-older. When git
+// history is present, the committed copy must match it byte for byte.
+const FIXTURE_REFS = {
+  [V53]: path.join(__dirname, 'fixtures/vault-older/v53'),
+  e55841cb1d3e4e7f99a43ec404630534bb2fdcd3: null
+};
+function fixtureFile(ref, file) {
+  const target = ref === 'e55841cb1d3e4e7f99a43ec404630534bb2fdcd3'
+    ? (file === 'watch-search/collection-store.js' ? path.join(__dirname, 'fixtures/vault-older/shared/e55841cb-watch-search-collection-store.js') : null)
+    : (FIXTURE_REFS[ref] ? path.join(FIXTURE_REFS[ref], file) : null);
+  if (!target) return null;
+  try { return fs.readFileSync(target); } catch { return null; }
+}
 function gitFile(ref, file) {
-  try { return execFileSync('git', ['-C', root, 'show', ref + ':' + file], { maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
-  catch { return null; }
+  let fromGit = null;
+  try { fromGit = execFileSync('git', ['-C', root, 'show', ref + ':' + file], { maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
+  catch { fromGit = null; }
+  const fromFixture = fixtureFile(ref, file);
+  if (fromGit && fromFixture && Buffer.compare(fromGit, fromFixture) !== 0) {
+    throw new Error('Committed fixture for ' + ref + ':' + file + ' does not match git history');
+  }
+  return fromGit ?? fromFixture;
 }
 
 function renderFrom(layout, body) {
@@ -662,7 +682,16 @@ test('browser: a normal offline start still opens when the service worker cache 
     await seedSealed(ctx, origin, srv);
     const page = await ctx.newPage();
     await page.goto(origin + '/app/', { waitUntil: 'load' });
-    await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.ready)?.active), null, { timeout: 30000 });
+    // Same 30 second limit and same requirement as before. If the worker never becomes active, record
+    // the registration state so a timeout says whether the worker was missing, installing, or failed.
+    const readyOk = await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.ready)?.active), null, { timeout: 30000 }).then(() => true).catch(() => false);
+    if (!readyOk) {
+      const diag = await page.evaluate(async () => {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        return { regs: regs.map(r => ({ scope: r.scope, installing: r.installing?.state ?? null, waiting: r.waiting?.state ?? null, active: r.active?.state ?? null })), controller: Boolean(navigator.serviceWorker.controller), readyState: document.readyState, bootError: Boolean(document.querySelector('[data-vault-boot-error]')) };
+      }).catch(e => ({ diagError: String(e) }));
+      assert.fail('service worker did not become active within 30 seconds: ' + JSON.stringify(diag));
+    }
     await page.reload({ waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 20000 });
     await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });

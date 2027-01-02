@@ -1,0 +1,433 @@
+---
+layout: vault-app
+permalink: /app/
+sitemap: true
+description: Track your watch collection, compare verified prices with Wishlist targets and back up your Collector's Vault on your device.
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="app-frame" tabindex="-1">
+  <div id="update" class="notice" hidden>
+    <span id="update-status" role="status"></span>
+    <button id="reload" type="button" class="secondary">Reload</button>
+  </div>
+  <p id="offline" class="notice" role="status" hidden>Offline · Your vault stays on this device. Unseen photos may be unavailable.</p>
+  <p id="status" role="status"></p>
+
+  <section id="home" aria-labelledby="home-title">
+    <h1 id="home-title" class="sr-only" tabindex="-1">Home</h1>
+    <div id="onboarding" class="surface onboarding" hidden>
+      <img src="/assets/img/models/silhouette-sport.svg" width="68" height="68" alt="">
+      <p id="onboarding-step" class="label" aria-live="polite"></p>
+      <h2 id="onboarding-title"></h2>
+      <p id="tour-copy"></p>
+      <div class="actions">
+        <button type="button" id="onboarding-next" class="secondary">Next</button>
+        <button type="button" id="onboarding-add" class="primary" hidden>Add my first watch</button>
+        <button type="button" data-install class="secondary" hidden>Install the app</button>
+        <button type="button" id="onboarding-skip" class="secondary">Skip</button>
+      </div>
+    </div>
+    <details class="surface" id="share-card" hidden>
+      <summary>Share Summary</summary>
+      <section id="share-text-section" aria-labelledby="share-text-title">
+        <h3 id="share-text-title">Share collection text</h3>
+        <p class="label">This shares or copies text only. It never includes serial numbers. Money amounts stay off unless you turn them on.</p>
+        <label class="share-option"><input type="checkbox" id="include-values" autocomplete="off"> Include collection value</label>
+        <label class="share-option"><input type="checkbox" id="include-paid" autocomplete="off"> Include purchase price total</label>
+        <p class="label" id="share-preview-label">Preview of the exact text that will be shared:</p>
+        <p id="share-text" aria-labelledby="share-preview-label"></p>
+        <p class="label" id="share-fields">Included fields: watch count, brands, and catalogue progress.</p>
+        <button type="button" class="secondary" id="share-summary">Share collection text</button>
+        <p role="status" id="share-status"></p>
+      </section>
+      <section id="share-image-section" aria-labelledby="share-image-title">
+        <h3 id="share-image-title">Create collection image</h3>
+        <p class="label share-fallback">Share cards are images made in the full Vault. Open the full Vault, choose a share card, and check its preview before you save or share it. In Instagram or in-app browsers, press and hold the image to save. Share cards never show serial numbers, and they show money amounts only if you turn that on.</p>
+        <a class="secondary" href="/collector-vault/" data-full-vault id="create-share-image">Create collection image in the full Vault</a>
+      </section>
+    </details>
+    <div id="collection-progress" hidden></div>
+    <div class="value-summary">
+      <div class="section-heading">
+        <p class="label">Collection value</p>
+        <p id="count" class="count-pill"></p>
+      </div>
+      <p id="total" class="total">No value yet</p>
+      <p id="coverage" hidden></p>
+      <p id="value-change" class="value-change"></p>
+      <div class="chart-wrap">
+        <svg id="value-chart" viewBox="0 0 360 116" role="img" aria-label="Collection value history. Use the arrow keys to explore dates.">
+          <defs><linearGradient id="chart-fill" x2="0" y2="1"><stop stop-color="#f3ca79" stop-opacity=".32"/><stop offset="1" stop-color="#f3ca79" stop-opacity="0"/></linearGradient></defs>
+          <path d="M8 20H352M8 56H352M8 92H352" class="chart-grid"/>
+          <polygon id="chart-area" fill="url(#chart-fill)"/>
+          <polyline id="chart-line" class="chart-line"/>
+          <circle id="chart-marker" r="5" fill="#f3ca79"/>
+        </svg>
+        <p id="chart-readout" class="chart-readout" aria-live="polite"></p>
+      </div>
+      <div id="ranges" class="chips range-chips" aria-label="Chart range">
+        <button type="button" data-days="7">1W</button><button type="button" data-days="30">1M</button>
+        <button type="button" data-days="90" aria-pressed="true">3M</button>
+        <button type="button" data-days="365">1Y</button><button type="button" data-days="Infinity">All</button>
+      </div>
+      <p id="paid-summary" class="paid-summary"></p>
+    </div>
+    <details id="breakdown" class="value-method" hidden><summary>Value by brand</summary>
+      <p>Each total includes only watches with that price. Counts show coverage. Estimates are excluded.</p>
+      <div id="brand-values"></div>
+    </details>
+    <details id="value-method" class="value-method">
+      <summary>How we calculate value</summary>
+      <p>Each watch counts once, in this order: your Personal Estimate first; otherwise the Official Retail (MSRP) for a verified exact variant match; otherwise your Owner Purchase Price. Watches without a value stay out of the total. Gain/loss compares each watch's current value with its Owner Purchase Price, only for watches that have both.</p>
+      <p>Prices reflect dated observations. Asking prices can differ from what buyers pay.</p>
+    </details>
+    <button type="button" id="missing" class="text-button" hidden></button>
+    <div id="empty" class="surface empty" hidden>
+      <img src="/assets/img/models/silhouette-sport.svg" width="76" height="76" alt="">
+      <h2>Your collection starts here</h2>
+      <div class="actions"><button type="button" class="primary" data-open="add">Add a watch</button>
+        <button type="button" data-install class="secondary">Install the app</button></div>
+    </div>
+    <div id="install-banner" class="surface install" hidden></div>
+    <section id="milestones" class="milestones" aria-labelledby="milestones-title" hidden></section>
+    <section id="leaders" class="home-group" aria-labelledby="leaders-title" hidden>
+      <div class="section-heading"><h2 id="leaders-title">Most valuable</h2><button type="button" id="view-all" class="text-button">View all</button></div>
+      <ul id="most-valuable" class="cards compact"></ul>
+    </section>
+    <section class="home-group" aria-labelledby="home-binders-title">
+      <h2 id="home-binders-title">Binders</h2>
+      <div id="home-binders" class="binder-strip"></div>
+    </section>
+    <section id="brand-sets" class="surface brand-progress" aria-labelledby="brand-sets-title" hidden></section>
+    <details class="surface">
+      <summary>About Collector's Vault and FAQs</summary>
+      <p>Build a private watch inventory by searching the catalogue or entering a watch manually. Record purchases, track unique variants and compare your collection with dated price observations.</p>
+      <h3>Where are my watches saved?</h3>
+      <p>This browser stores your collection on this device. To move your entire collection to another device, export an encrypted Full Vault backup. Import that file on your new device and verify your restored collection before removing the original.</p>
+      <p>Individual JSON and CSV exports stay available under More as advanced options. They are not encrypted, so keep them private.</p>
+      <h3>How do Wishlist targets work?</h3>
+      <p>Edit a watch to set a USD target. For an exact match, the Vault flags each qualifying price tier separately. Official Retail (MSRP) uses the brand's official price. Dealer Asking and Completed Sold each use the latest dated median based on at least 3 comparable prices in that category. An asking price does not guarantee a sale.</p>
+    </details>
+  </section>
+
+  <section id="collection" aria-labelledby="collection-title" hidden>
+    <div class="section-heading">
+      <h1 id="collection-title" tabindex="-1">Collection</h1>
+      <button id="layout-toggle" type="button" class="secondary">List view</button>
+    </div>
+    <label for="owned-query" class="sr-only">Search your collection</label>
+    <input id="owned-query" type="search" placeholder="Search your collection" maxlength="180">
+    <div id="binder-chips" class="chips scroll-chips" aria-label="Binders"></div>
+    <div class="collection-controls">
+      <label>Sort <select id="watch-sort">
+        <option value="recent">Recently added</option><option value="high">Value high to low</option>
+        <option value="low">Value low to high</option><option value="brand">Brand A to Z</option>
+        <option value="date">Purchase date</option>
+        <option value="most-worn">Most worn</option><option value="least-worn">Needs wrist time</option>
+      </select></label>
+      <label>Brand <select id="brand-filter"><option value="">All brands</option></select></label>
+    </div>
+    <div class="chips collection-filters">
+      <button id="reset-filters" type="button">All</button>
+      <button id="unvalued" type="button" aria-pressed="false">No value yet</button>
+      <button id="select-watches" type="button" aria-pressed="false">Select</button>
+      <button id="show-archived" type="button" aria-pressed="false" hidden>Archived (0)</button>
+      <button id="start-compare" type="button">Compare</button>
+    </div>
+    <div id="selection-actions" class="actions" hidden>
+      <span id="selected-count"></span>
+      <button id="compare" type="button" class="secondary" disabled>Compare</button>
+      <small id="compare-help">Select 2 or 3 different catalogue variants.</small>
+      <button id="move-selected" type="button" class="secondary">Move</button>
+      <button id="delete-selected" type="button" class="danger">Delete</button>
+    </div>
+    <div id="ownership-notice" class="notice" hidden>
+      <p>Some ownership records have conflicting details. Your collection keeps the saved details, and both versions stay in your JSON backup.</p>
+      <button id="dismiss-ownership" type="button" class="secondary">Dismiss notice</button>
+    </div>
+    <p id="collection-empty" class="surface empty" hidden></p>
+    <ul id="watches" class="cards" aria-label="Saved watches"></ul>
+  </section>
+
+  <section id="add" aria-labelledby="add-title" hidden>
+    <h1 id="add-title" tabindex="-1">Add a watch</h1>
+    <div id="search">
+      <div class="destination" role="group" aria-label="Save to">
+        <button type="button" data-save="collection" aria-pressed="true">Owned</button>
+        <button type="button" data-save="wishlist" aria-pressed="false">Wishlist</button>
+      </div>
+      <p id="add-destination" class="sr-only"></p>
+      <label for="query">Search the watch catalogue</label>
+      <input id="query" type="search" maxlength="180" placeholder="Brand, model, nickname or reference" autocomplete="off" enterkeyhint="search">
+      <div id="facets"></div>
+      <button type="button" id="reset-facets" class="text-button" hidden>Clear filters</button>
+      <div id="brand-progress"></div>
+      <p id="search-status" role="status"></p>
+      <div id="browse" hidden>
+        <section id="recent-adds" class="home-group" hidden><h2>Recently added</h2><ul id="recent-watches" class="cards compact"></ul></section>
+        <h2>Browse brands</h2><div id="brand-tiles" class="brand-tiles"></div>
+      </div>
+      <ul id="results" class="cards" aria-label="Search results"></ul>
+      <button id="more-results" type="button" class="secondary" hidden>Show more watches</button>
+      <button id="manual" type="button" class="secondary">Add a watch manually</button>
+    </div>
+    <form id="add-form" class="surface" autocomplete="off" hidden>
+      <h2 id="confirmation" tabindex="-1"></h2>
+      <div id="identity">
+        <label>Brand <input name="brand" maxlength="120"></label>
+        <label>Model <input name="model" maxlength="120"></label>
+        <label>Reference <input name="reference" maxlength="100"></label>
+      </div>
+      <label>Binder <select name="binder"><option value="">No binder</option></select></label>
+      <label>Owner photo (optional) <input name="photo" type="file" accept="image/*"></label>
+      <label>Purchase price (USD, optional) <input name="price" inputmode="decimal"></label>
+      <label>Purchase date (optional) <input name="date" type="date"></label>
+      <p id="add-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="save-watch" type="submit" class="primary">Add to My Collection</button>
+        <button id="cancel-add" type="button" class="secondary">Back to search</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="wishlist" aria-labelledby="wishlist-title" hidden>
+    <h1 id="wishlist-title" tabindex="-1">Wishlist</h1>
+    <div id="empty-wishlist" class="surface empty" hidden>
+      <h2>What watch are you looking for?</h2>
+      <p>Save a watch you want and set a target price.</p>
+    </div>
+    <p id="wishlist-error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="add-wanted" type="button" class="primary" hidden>Add to Wishlist</button>
+      <button id="manual-wanted" type="button" class="secondary" hidden>Add manually</button>
+    </div>
+    <ul id="wanted-watches" class="cards" aria-label="Wishlist watches"></ul>
+  </section>
+
+  <section id="more" aria-labelledby="more-title" hidden>
+    <h1 id="more-title" tabindex="-1">More</h1>
+    <div id="install-more" class="surface install" hidden></div>
+    <div class="surface">
+      <h2>Backups</h2>
+      <p>Recommended: use Export Encrypted Full Vault Backup below to back up or move your entire collection in one file that only opens with your passphrase.</p>
+      <p>Advanced options: the JSON, spreadsheet (CSV), Wishlist and standard Full Vault Bundle exports are not encrypted. Before any of them downloads, you will see a privacy warning. They may contain serial numbers, purchase information, photos and collection values, and downloaded files sit outside the app, so the app cannot encrypt or delete them.</p>
+      <p>Exporting only collection records, a Wishlist or a spreadsheet does not reset the backup reminder.</p>
+      <p id="backup-reminder" hidden>Your collection is due for a backup.</p>
+      <div id="recommended-backup-anchor"></div>
+      <p id="unencrypted-export-warning" class="privacy-warning" role="note">Privacy warning: the collection records (JSON), spreadsheet (CSV) and Wishlist exports below are not encrypted. They may contain serial numbers, purchase information, photos and collection values. Downloaded files sit outside the app, in your Downloads folder or cloud storage, so the app cannot encrypt or delete them. Keep them private, or use the encrypted Full Vault backup instead.</p>
+      <p id="collection-records-export-warning">This export contains individual collection records and selected supporting information. It does not preserve every Vault setting, archive classification or Wishlist entry. Use a Full Vault backup to transfer your entire collection.</p>
+      <div class="actions">
+        <button id="export-json" type="button" class="secondary" aria-describedby="collection-records-export-warning unencrypted-export-warning">Export Collection Records Only</button>
+        <button id="export-csv" type="button" class="secondary">Export spreadsheet (CSV, unencrypted)</button>
+        <button id="export-wishlist" type="button" class="secondary">Export Wishlist (JSON, unencrypted)</button>
+      </div>
+      <button type="button" class="secondary" id="recovery" hidden aria-describedby="unencrypted-export-warning">Download collection before last replacement (unencrypted)</button>
+      <form id="backup-import">
+        <label>Collection import
+          <select id="restore-mode">
+            <option value="merge">Merge with saved watches</option>
+            <option value="replace">Replace saved watches</option>
+          </select>
+        </label>
+        <label for="backup-file">Restore a JSON backup</label>
+        <p id="backup-help">Imports only run into an empty Vault. To restore a backup when your Vault already has items, save a Full Vault backup of what is here, use Erase All, then import.</p>
+        <input id="backup-file" type="file" accept=".json,application/json" aria-describedby="backup-help" required>
+        <div class="actions">
+          <button id="import-backup" type="submit" class="primary">Import backup</button>
+          <button id="clear-backup-file" type="button" class="secondary" hidden>Clear selection</button>
+        </div>
+      </form>
+      <p id="backup-feedback" role="status" tabindex="-1"></p>
+    </div>
+    <div class="surface erase-data">
+      <h2>Permanently Erase All Data</h2>
+      <p>Remove everything Collector's Vault keeps on this device: saved watches, owner photos, serial numbers, Wrist Check days, Wishlist, value history, binders, settings, recovery copies, conflicting and unreadable legacy records, and the app's offline caches.</p>
+      <p id="erase-downloads-note">Backup files you downloaded (for example Vault JSON or CSV exports) are saved outside the app, in your Downloads folder or cloud storage. The app cannot erase those files; delete them yourself if you no longer need them.</p>
+      <p id="erase-limits-note">The app wipes every record it can access in this browser's storage. It cannot control how the browser or your device's operating system later reclaims the underlying flash storage, so small remnants may remain until the browser overwrites them.</p>
+      <button type="button" id="erase-all" class="danger" aria-describedby="erase-downloads-note erase-limits-note">Permanently Erase All Data</button>
+      <p id="erase-feedback" role="status" tabindex="-1"></p>
+    </div>
+    <div class="surface">
+      <h2>Full Collector's Vault</h2>
+      <p>Log Wrist Check days, make a share card, or create an insurance PDF.</p>
+      <a class="secondary" href="/collector-vault/" data-full-vault>Open the full Vault</a>
+      <p class="vault-offline" data-vault-offline role="status"></p>
+    </div>
+    <div class="surface">
+      <h2>Settings</h2>
+      <label>Collection layout <select id="layout-setting"><option value="grid">Grid</option><option value="list">List</option></select></label>
+      <button type="button" id="clear-history" class="secondary">Clear value history</button>
+    </div>
+    <div class="surface"><h2>About and privacy</h2><p>Your saved collection data, notes, and values stay on this device and are never sent to Google Analytics. Official watch photos load on demand directly from mrtictoctalk.com, hosted on GitHub Pages with no third-party image CDN. This app does not load Google Analytics and sets no analytics cookies.</p><a href="/privacy/">Privacy policy</a></div>
+    <div class="surface" id="partner-shops">
+      <h2>Partner shops</h2>
+      <p>#ad Some links here are affiliate links. If you buy through them or use a coupon code, MrTicTocTalk earns a commission at no extra cost to you. <a href="/affiliate-disclosure/">Details</a>.</p>
+      <div class="tool-links" role="navigation" aria-label="Partner shops">
+      {%- for s in site.data.partner_shops -%}{%- if s.active and s.url and s.url != "" and s.ids_only != true %}
+        <a href="{{ s.url }}" rel="sponsored nofollow noopener noreferrer" target="_blank">{{ s.name }}{% if s.code and s.code != "" %}, code {{ s.code }}{% endif %}</a>
+      {%- endif -%}{%- endfor %}
+        <a href="/shop/">All partner shops</a>
+      </div>
+    </div>
+    {% include tool-links.html %}
+  </section>
+
+  <section id="pushed" aria-labelledby="pushed-title" hidden>
+    <div class="section-heading pushed-heading">
+      <button type="button" id="back-view" class="secondary" aria-label="Back">←</button>
+      <h1 id="pushed-title" tabindex="-1"></h1>
+      <button type="button" id="view-options" class="secondary" aria-label="More actions" aria-expanded="false">⋯</button>
+    </div>
+    <div id="view-menu" class="actions" hidden></div>
+    <div id="view-content"></div>
+  </section>
+  <aside id="snackbars" class="snackbars" aria-label="Recent actions"></aside>
+</main>
+
+<nav class="tab-bar" aria-label="Vault app">
+  <div class="app-frame">
+    <button type="button" data-open="home" aria-controls="home" aria-current="page">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg>
+      Home
+    </button>
+    <button type="button" data-open="collection" aria-controls="collection">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="4"/><path d="M9 6V2h6v4m-6 12v4h6v-4m-3-9v3l2 1m3-2h2"/></svg>
+      Collection
+    </button>
+    <button type="button" data-open="add" aria-controls="add">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+      Add
+    </button>
+    <button type="button" data-open="wishlist" aria-controls="wishlist">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 5.6a4.6 4.6 0 0 0-6.5 0l-2 2-2-2a4.6 4.6 0 0 0-6.5 6.5l8.5 8.5 8.5-8.5a4.6 4.6 0 0 0 0-6.5Z"/></svg>
+      Wishlist
+    </button>
+    <button type="button" data-open="more" aria-controls="more">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      More
+    </button>
+  </div>
+</nav>
+
+<dialog id="erase-dialog" aria-labelledby="erase-title" aria-describedby="erase-explain">
+  <h2 id="erase-title">Permanently Erase All Data?</h2>
+  <p id="erase-explain">This permanently wipes all local watches, owner photos, serial numbers, Wrist Check days, Wishlist entries, value history, binders, settings, backups and recovery copies kept by the app, conflicting or unreadable legacy records, and offline caches on this device. It cannot be undone.</p>
+  <p>Downloaded backup files outside the app cannot be erased automatically. The app wipes all accessible plaintext records, legacy keys, IndexedDB databases and caches; low-level browser or operating system flash storage reclamation is outside app control.</p>
+  <p>Export a backup first if you want to keep your collection.</p>
+  <p>Close other Collector's Vault tabs or windows first, so another open tab cannot save data again.</p>
+  <div id="erase-step-one">
+    <div id="erase-backup-gate" hidden>
+      <p>Before erasing a Vault with saved items, save a Full Vault backup in this session and choose that saved file below so the app can verify every record and photo matches.</p>
+      <label for="erase-backup-file">Choose your saved Full Vault backup to verify</label>
+      <input id="erase-backup-file" type="file" accept=".json,.cvault,application/json">
+      <div class="actions">
+        <button type="button" id="erase-verify-button" class="secondary">Verify backup file</button>
+      </div>
+      <p id="erase-verify-status" role="status"></p>
+      <div class="actions">
+        <button type="button" id="erase-without-backup" class="secondary">Erase without a backup</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="erase-continue" class="danger">Continue</button>
+      <button type="button" id="erase-cancel" class="secondary">Cancel</button>
+    </div>
+  </div>
+  <div id="erase-step-two" hidden>
+    <p id="erase-no-backup-warning" role="alert" hidden>Erase everything without a backup. This cannot be undone.</p>
+    <label for="erase-confirm-text">Type ERASE to confirm</label>
+    <input id="erase-confirm-text" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="actions">
+      <button type="button" id="erase-confirm" class="danger" disabled>Erase everything permanently</button>
+      <button type="button" id="erase-cancel-two" class="secondary">Cancel</button>
+    </div>
+  </div>
+  <p id="erase-dialog-feedback" role="status"></p>
+</dialog>
+<dialog id="comparison" aria-labelledby="compare-title">
+  <div class="section-heading"><h2 id="compare-title">Watch Compare</h2><button type="button" class="secondary" id="close-compare">Close</button></div>
+  <div id="variants"></div>
+  <div id="compare-pick" class="compare-pick" hidden>
+    <label for="compare-query">Compare with another watch from the catalogue</label>
+    <input id="compare-query" type="search" autocomplete="off" placeholder="Brand, model or reference">
+    <p id="compare-status" class="label" role="status"></p>
+    <ul id="compare-results" aria-label="Catalogue matches"></ul>
+  </div>
+</dialog>
+<dialog id="value-dialog" aria-labelledby="value-title">
+  <h2 id="value-title">Edit watch</h2>
+  <p id="value-watch"></p>
+  <form id="value-form" autocomplete="off">
+    <label>Brand <textarea class="wrap-field" name="brand" rows="1" maxlength="120" autofocus></textarea></label>
+    <label>Model <textarea class="wrap-field" name="model" rows="1" maxlength="160"></textarea></label>
+    <label>Reference <input name="reference" maxlength="120"></label>
+    <label>Purchase price (USD) <input name="purchase" inputmode="decimal"></label>
+    <label>Purchase date <input name="date" type="date"></label>
+    <label>Personal estimate (USD) <input name="estimate" inputmode="decimal"></label>
+    <label>Notes <textarea name="notes" rows="3" maxlength="5000"></textarea></label>
+    <div id="quick-edit-fields" hidden>
+      <label>Binder <select name="binder"></select></label>
+      <label>Owner photo <input name="photo" type="file" accept="image/*"></label>
+    </div>
+    <div class="actions">
+      <button type="submit" class="primary">Save changes</button>
+      <button id="cancel-value" type="button" class="secondary">Cancel</button>
+      <button id="delete-watch" type="button" class="secondary">Delete watch</button>
+    </div>
+  </form>
+  <form id="value-delete" hidden>
+    <p>This will remove the watch and its saved details from your collection.</p>
+    <div class="actions">
+      <button id="keep-watch" type="button" class="secondary">Keep watch</button>
+      <button type="submit" class="danger">Delete from collection</button>
+    </div>
+  </form>
+  <p id="value-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="wanted-dialog" aria-labelledby="wanted-title">
+  <h2 id="wanted-title">Add to Wishlist</h2>
+  <form id="wanted-form" autocomplete="off">
+    <label>Brand (optional) <textarea class="wrap-field" name="brand" rows="1" maxlength="120" autofocus></textarea></label>
+    <label>Model <textarea class="wrap-field" name="model" rows="2" maxlength="160" required></textarea></label>
+    <label>Reference (optional) <input name="reference" maxlength="120"></label>
+    <label>Target price (USD, optional) <input name="target" inputmode="decimal"></label>
+    <div class="actions">
+      <button type="submit" class="primary">Save watch</button>
+      <button id="cancel-wanted" type="button" class="secondary">Cancel</button>
+      <button id="remove-wanted" type="button" class="secondary" hidden>Remove watch</button>
+      <button id="move-wanted" type="button" class="secondary" hidden>Move to Collection</button>
+    </div>
+  </form>
+  <form id="wanted-confirm" hidden>
+    <p id="wanted-remove-name"></p>
+    <div class="actions">
+      <button id="keep-wanted" type="button" class="secondary">Keep watch</button>
+      <button type="submit" class="danger">Remove from Wishlist</button>
+    </div>
+  </form>
+  <p id="wanted-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="preview-dialog" class="sheet" aria-labelledby="preview-title">
+  <div class="section-heading">
+    <h2 id="preview-title"></h2>
+    <button type="button" class="text-button" id="close-preview">Close</button>
+  </div>
+  <div id="preview-content"></div>
+</dialog>
+<dialog id="install-dialog" class="sheet" aria-labelledby="install-title">
+  <h2 id="install-title">Install Collector’s Vault</h2>
+  <ol id="install-steps"></ol>
+  <button type="button" id="close-install" class="secondary">Done</button>
+</dialog>
+<dialog id="binder-dialog" aria-labelledby="binder-title">
+  <h2 id="binder-title"></h2>
+  <form id="binder-form">
+    <label id="binder-name-label">Binder name <input name="name" maxlength="60"></label>
+    <label id="binder-target-label">Move to <select name="target"></select></label>
+    <p id="binder-error" role="alert" hidden></p>
+    <div class="actions"><button type="submit" class="primary">Save</button>
+      <button type="button" id="cancel-binder" class="secondary">Cancel</button></div>
+  </form>
+</dialog>

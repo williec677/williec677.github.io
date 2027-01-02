@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 // Collector's Vault encryption helpers. Standard Web Crypto only: AES-256-GCM with PBKDF2-SHA256.
 // The passphrase is never stored anywhere. Keys live only in memory while the Vault is unlocked.
 export const CIPHER = 'AES-256-GCM';

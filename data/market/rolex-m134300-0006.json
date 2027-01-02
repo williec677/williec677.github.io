@@ -15,5 +15,22 @@
     "reference": "134300",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 41
+  },
+  {
+    "id": "rolex-m134300-0006",
+    "product_code": "M134300-0006",
+    "metal": "Oystersteel",
+    "dial": "Pistachio",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m134300-0006",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "134300",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 41,
+    "price_usd": 7700
   }
 ]

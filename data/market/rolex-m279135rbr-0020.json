@@ -15,5 +15,22 @@
     "reference": "279135RBR",
     "bracelet": "President, semi-circular three-piece links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m279135rbr-0020",
+    "product_code": "M279135RBR-0020",
+    "metal": "18 kt Everose gold",
+    "dial": "Aubergine set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279135rbr-0020",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "279135RBR",
+    "bracelet": "President, semi-circular three-piece links",
+    "case_size_mm": 28,
+    "price_usd": 53500
   }
 ]

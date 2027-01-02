@@ -15,5 +15,22 @@
     "reference": "126509",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126509-0003",
+    "product_code": "M126509-0003",
+    "metal": "18 kt white gold",
+    "dial": "Steel and bright black",
+    "bezel": "Fixed, with engraved tachymetric scale, in 18 kt white gold",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126509-0003",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126509",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 40,
+    "price_usd": 59100
   }
 ]

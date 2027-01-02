@@ -15,5 +15,22 @@
     "reference": "128348RBR",
     "bracelet": "Diamond-set President",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128348rbr-0048",
+    "product_code": "M128348RBR-0048",
+    "metal": "18 kt yellow gold",
+    "dial": "White",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128348rbr-0048",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128348RBR",
+    "bracelet": "Diamond-set President",
+    "case_size_mm": 36,
+    "price_usd": 128200
   }
 ]

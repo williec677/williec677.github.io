@@ -15,5 +15,22 @@
     "reference": "278243",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m278243-0003",
+    "product_code": "M278243-0003",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Silver set with diamonds",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m278243-0003",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "278243",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 31,
+    "price_usd": 14750
   }
 ]

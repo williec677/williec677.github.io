@@ -15,5 +15,22 @@
     "reference": "126720VTNR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126720vtnr-0001",
+    "product_code": "M126720VTNR-0001",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Two-colour green and black Cerachrom insert in ceramic",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126720vtnr-0001",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126720VTNR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 40,
+    "price_usd": 13400
   }
 ]

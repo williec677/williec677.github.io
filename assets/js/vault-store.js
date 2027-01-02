@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 /* Local Vault records use integer USD cents. Only explicit exports leave this store. */
 (() => {
   'use strict';

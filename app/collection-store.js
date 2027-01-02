@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 // App-level at-rest encryption for Collector's Vault private data.
 // The shared collection store, Wishlist, Wrist Check, binders and photo store keep using localStorage and
 // IndexedDB as before. When passphrase protection is on, this module sits underneath them: private values are

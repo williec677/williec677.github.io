@@ -15,5 +15,22 @@
     "reference": "126710GRNR",
     "case_size_mm": 40,
     "bracelet": "Oyster, three-piece solid links"
+  },
+  {
+    "id": "rolex-m126710grnr-0004",
+    "product_code": "M126710GRNR-0004",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Two-colour grey and black Cerachrom insert in ceramic",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/gmt-master-ii/m126710grnr-0004",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126710GRNR",
+    "case_size_mm": 40,
+    "bracelet": "Oyster, three-piece solid links",
+    "price_usd": 13000
   }
 ]

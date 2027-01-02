@@ -15,5 +15,22 @@
     "reference": "336934",
     "bracelet": "Jubilee, five-piece links",
     "case_size_mm": 42
+  },
+  {
+    "id": "rolex-m336934-0008",
+    "product_code": "M336934-0008",
+    "metal": "White Rolesor - combination of Oystersteel and white gold",
+    "dial": "Bright black",
+    "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336934-0008",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "336934",
+    "bracelet": "Jubilee, five-piece links",
+    "case_size_mm": 42,
+    "price_usd": 19100
   }
 ]

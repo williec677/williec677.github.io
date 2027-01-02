@@ -15,5 +15,22 @@
     "reference": "279175",
     "bracelet": "Jubilee, five-piece links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m279175-0015",
+    "product_code": "M279175-0015",
+    "metal": "18 kt Everose gold",
+    "dial": "Chocolate",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279175-0015",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "279175",
+    "bracelet": "Jubilee, five-piece links",
+    "case_size_mm": 28,
+    "price_usd": 37300
   }
 ]
