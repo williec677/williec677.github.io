@@ -15,5 +15,22 @@
     "reference": "126284RBR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m126284rbr-0006",
+    "product_code": "M126284RBR-0006",
+    "metal": "White Rolesor - combination of Oystersteel and white gold",
+    "dial": "Silver",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126284rbr-0006",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126284RBR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 36,
+    "price_usd": 18050
   }
 ]

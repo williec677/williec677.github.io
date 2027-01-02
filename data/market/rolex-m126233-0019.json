@@ -15,5 +15,22 @@
     "reference": "126233",
     "bracelet": "Jubilee, five-piece links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m126233-0019",
+    "product_code": "M126233-0019",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "White",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126233-0019",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126233",
+    "bracelet": "Jubilee, five-piece links",
+    "case_size_mm": 36,
+    "price_usd": 16150
   }
 ]

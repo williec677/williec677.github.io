@@ -15,5 +15,22 @@
     "reference": "126538TBR",
     "bracelet": "Oysterflex",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126538tbr-0004",
+    "product_code": "M126538TBR-0004",
+    "metal": "18 kt yellow gold with lugs set with diamonds",
+    "dial": "Golden, bright black counter rings set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126538tbr-0004",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126538TBR",
+    "bracelet": "Oysterflex",
+    "case_size_mm": 40,
+    "price_usd": 147000
   }
 ]

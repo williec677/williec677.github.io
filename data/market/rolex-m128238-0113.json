@@ -15,5 +15,22 @@
     "reference": "128238",
     "bracelet": "President, semi-circular three-piece links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128238-0113",
+    "product_code": "M128238-0113",
+    "metal": "18 kt yellow gold",
+    "dial": "White",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128238-0113",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128238",
+    "bracelet": "President, semi-circular three-piece links",
+    "case_size_mm": 36,
+    "price_usd": 45900
   }
 ]

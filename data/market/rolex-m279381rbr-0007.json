@@ -15,5 +15,22 @@
     "reference": "279381RBR",
     "bracelet": "Jubilee, five-piece links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m279381rbr-0007",
+    "product_code": "M279381RBR-0007",
+    "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+    "dial": "Olive green set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279381rbr-0007",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "279381RBR",
+    "bracelet": "Jubilee, five-piece links",
+    "case_size_mm": 28,
+    "price_usd": 23000
   }
 ]

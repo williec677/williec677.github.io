@@ -15,5 +15,22 @@
     "reference": "52508",
     "bracelet": "Settimo, seven-piece solid links",
     "case_size_mm": 39
+  },
+  {
+    "id": "rolex-m52508-0007",
+    "product_code": "M52508-0007",
+    "metal": "18 kt yellow gold",
+    "dial": "Intense black",
+    "bezel": "Domed and fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/1908/m52508-0007",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "52508",
+    "bracelet": "Settimo, seven-piece solid links",
+    "case_size_mm": 39,
+    "price_usd": 40900
   }
 ]

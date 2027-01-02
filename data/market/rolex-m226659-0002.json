@@ -15,5 +15,22 @@
     "reference": "226659",
     "bracelet": "Oysterflex",
     "case_size_mm": 42
+  },
+  {
+    "id": "rolex-m226659-0002",
+    "product_code": "M226659-0002",
+    "metal": "18 kt white gold",
+    "dial": "Black",
+    "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226659-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "226659",
+    "bracelet": "Oysterflex",
+    "case_size_mm": 42,
+    "price_usd": 40000
   }
 ]

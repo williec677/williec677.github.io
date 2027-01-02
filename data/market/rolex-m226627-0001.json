@@ -15,5 +15,22 @@
     "reference": "226627",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 42
+  },
+  {
+    "id": "rolex-m226627-0001",
+    "product_code": "M226627-0001",
+    "metal": "RLX titanium",
+    "dial": "Intense black",
+    "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m226627-0001",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "226627",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 42,
+    "price_usd": 16700
   }
 ]

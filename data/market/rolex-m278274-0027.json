@@ -15,5 +15,22 @@
     "reference": "278274",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m278274-0027",
+    "product_code": "M278274-0027",
+    "metal": "White Rolesor - combination of Oystersteel and white gold",
+    "dial": "Dark grey set with diamonds",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m278274-0027",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "278274",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 31,
+    "price_usd": 11850
   }
 ]

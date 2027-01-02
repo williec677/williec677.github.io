@@ -15,5 +15,22 @@
     "reference": "128345RBR",
     "bracelet": "Diamond-set President",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128345rbr-0041",
+    "product_code": "M128345RBR-0041",
+    "metal": "18 kt Everose gold",
+    "dial": "Brown ombré set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128345rbr-0041",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128345RBR",
+    "bracelet": "Diamond-set President",
+    "case_size_mm": 36,
+    "price_usd": 135900
   }
 ]

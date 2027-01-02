@@ -15,5 +15,22 @@
     "reference": "278343RBR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m278343rbr-0015",
+    "product_code": "M278343RBR-0015",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Olive green set with diamonds",
+    "bezel": "Domed, set with diamonds",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m278343rbr-0015",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "278343RBR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 31,
+    "price_usd": 18700
   }
 ]

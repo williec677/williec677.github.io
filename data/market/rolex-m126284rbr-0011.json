@@ -15,5 +15,22 @@
     "reference": "126284RBR",
     "bracelet": "Jubilee, five-piece links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m126284rbr-0011",
+    "product_code": "M126284RBR-0011",
+    "metal": "White Rolesor - combination of Oystersteel and white gold",
+    "dial": "White mother-of-pearl set with diamonds",
+    "bezel": "Diamond-set",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m126284rbr-0011",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126284RBR",
+    "bracelet": "Jubilee, five-piece links",
+    "case_size_mm": 36,
+    "price_usd": 21350
   }
 ]

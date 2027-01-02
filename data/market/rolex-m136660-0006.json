@@ -15,5 +15,22 @@
     "reference": "136660",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 44
+  },
+  {
+    "id": "rolex-m136660-0006",
+    "product_code": "M136660-0006",
+    "metal": "Oystersteel",
+    "dial": "Intense black",
+    "bezel": "Unidirectional rotatable 60-minute graduated, scratch-resistant Cerachrom insert in black ceramic, numerals and graduations coated in platinum",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/deepsea/m136660-0006",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "136660",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 44,
+    "price_usd": 16250
   }
 ]
