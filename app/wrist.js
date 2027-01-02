@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 /* Wrist Check per owned watch and Pokemon-style brand progress. Wear days live in the shared
    Wrist Check log (assets/js/vault-wear-log.js), which the main Vault JSON backup already carries. */
 import { make } from '../watch-search/collection-actions.js';

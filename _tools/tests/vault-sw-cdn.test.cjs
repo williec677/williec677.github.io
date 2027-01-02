@@ -64,7 +64,7 @@ function cdnWorker() {
 }
 
 test('Vault service worker is version 34 and app.js is untouched by the CDN photo cache', () => {
-  assert.match(read('app/sw.js'), /const VERSION = 55;/);
+  assert.match(read('app/sw.js'), /const VERSION = 56;/);
   assert.doesNotMatch(read('app/app.js'), /jsdelivr/);
 });
 
@@ -79,7 +79,7 @@ test('Vault worker caches verified jsDelivr watch photos in PHOTOS for offline u
   assert.equal(w.fetched[0].credentials, 'omit');
   const photos = w.stores.get('mrtictoctalk-vault-app-photos-55');
   assert.ok(photos && photos.has(url), 'stored in the v36 PHOTOS cache');
-  assert.equal(w.stores.has('mrtictoctalk-vault-app-shell-55') && w.stores.get('mrtictoctalk-vault-app-shell-55').has(url), false);
+  assert.equal(w.stores.has('mrtictoctalk-vault-app-shell-56') && w.stores.get('mrtictoctalk-vault-app-shell-56').has(url), false);
   const thumb = cdn + sha + '/tudor/black-bay-thumb.webp';
   assert.equal((await w.dispatch(thumb)).status, 200);
   await w.settle();

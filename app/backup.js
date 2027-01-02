@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 import { backupText, collectionNotice, MAX_FILE, openCollection, parseBackup, today, vaultCSV } from '../watch-search/collection-store.js';
 import { openWishlist, readWishlistBackup, wishlistBackup } from './wishlist.mjs';
 
@@ -279,7 +279,7 @@ export function setupBackup({ db, latestPhotos, reload, reloadWishlist, refreshC
 
 // ---------- Full Vault bundle (one file for moving to vault.mrtictoctalk.com) ----------
 const FORMAT_VERSION = 2;
-const APP_VERSION = 'vault-sw-55';
+const APP_VERSION = 'vault-sw-56';
 export const BUNDLE_FORMAT = 'mrtictoctalk-vault-bundle-v1';
 const WISHLIST_KEY = 'mrtictoctalk:app-wishlist:v1';
 const DISMISSED_KEY = 'mrtictoctalk:app-dismissed-ownership:v1';
@@ -2162,4 +2162,125 @@ export async function vaultStillMatchesBackup(bundle, { db, latestPhotos }) {
     const records = verifyRecords({ bundle, before: null, after: live, mode: 'empty' });
     return counts.status === 'PASS' && records.status === 'PASS';
   } catch { return false; }
+}
+
+// ---------- Audit 5 test 12: non-destructive check of a backup file before any Erase All ----------
+// Reads the chosen file and the live Vault and reports what a restore would bring in.
+// It never writes to localStorage, sessionStorage, IndexedDB or caches.
+
+function previewServices(watches) {
+  return list(watches).reduce((sum, w) => sum + (Array.isArray(w?.vault?.services) ? w.vault.services.length : 0), 0);
+}
+
+async function readBackupForPreview(file, ask) {
+  if (!file) throw Error('Choose a backup file to check first.');
+  if (file.size > maxBackupBytes) throw Error('This file is larger than the 96 MB restore limit. Nothing was changed.');
+  let raw = await file.text();
+  let encrypted = false;
+  if (!isEncryptedBackup(raw) && looksLikeEncryptedBackup(raw, file.name)) throw Error(ENCRYPTED_DAMAGED_MESSAGE);
+  if (isEncryptedBackup(raw)) {
+    const passphrase = await ask('Enter the passphrase for this encrypted backup to check it');
+    if (passphrase === null) return { cancelled: true };
+    raw = await decryptBackup(raw, passphrase);
+    encrypted = true;
+  }
+  let bundle;
+  try { bundle = readBundle(raw); }
+  catch (error) {
+    if (error?.message === ENCRYPTED_DAMAGED_MESSAGE) throw error;
+    throw Error('This file is not a backup Collector\'s Vault can read. Nothing was changed.');
+  }
+  if (bundle) return { kind: encrypted ? 'Encrypted Full Vault backup' : 'Full Vault bundle', bundle };
+  const wanted = readWishlistBackup(raw);
+  if (wanted) {
+    return { kind: 'Wishlist backup', bundle: { collection: { watches: [] }, wishlist: wanted, prefs: {} }, wishlistOnly: true };
+  }
+  const { splitPhotos } = await import('../assets/js/vault-photos.js');
+  const { splitBackup } = await import('../assets/js/vault-wear-log.js');
+  let apart;
+  try { apart = splitPhotos(raw); }
+  catch { throw Error('This backup could not be read. Nothing was changed.'); }
+  const { main, extras, portfolio } = splitBackup(apart.rest);
+  let parsed;
+  try { parsed = parseBackup(main); }
+  catch { throw Error('This file is not a backup Collector\'s Vault can read. Nothing was changed.'); }
+  const collection = { ...parsed };
+  if (extras) collection.vault_extras = extras;
+  if (portfolio?.binders) collection.binders = portfolio.binders;
+  if (portfolio?.value_history) collection.value_history = portfolio.value_history;
+  if (apart.photos) collection.vault_photos = { photos: apart.photos };
+  return { kind: 'Collection records backup', bundle: { collection, wishlist: [], prefs: {} }, recordsOnly: true, skippedPhotos: apart.skipped };
+}
+
+export async function previewBackupFile(file, { db, latestPhotos, askPassphrase: ask = askPassphrase }) {
+  const read = await readBackupForPreview(file, ask);
+  if (read.cancelled) return { cancelled: true, message: 'Check cancelled. Nothing was changed.' };
+  const incoming = read.bundle;
+  const ic = obj(incoming.collection);
+  const incomingWatches = list(ic.watches);
+  const incomingIds = new Set(incomingWatches.map(w => w?.id).filter(Boolean));
+  const incomingWishlist = list(incoming.wishlist);
+  const archive = readArchive(incoming.prefs);
+  const incomingArchived = read.recordsOnly ? null : incomingWatches.filter(w => w && Object.hasOwn(archive, w.id)).length;
+  const incomingPhotos = Object.keys(attachedPhotos(ic, incoming.prefs)).length;
+
+  let live = null;
+  let liveError = '';
+  try { live = await buildBundle({ db, latestPhotos }); }
+  catch (error) { liveError = error?.message ?? 'Your Vault could not be read.'; }
+  const lc = obj(live?.collection);
+  const existingWatches = list(lc.watches);
+  const existingIds = new Set(existingWatches.map(w => w?.id).filter(Boolean));
+  const conflicts = [...incomingIds].filter(id => existingIds.has(id)).length;
+  const existingWishlist = list(live?.wishlist);
+  const existingIdsWishlist = new Set(existingWishlist.map(w => w?.id));
+  const newWishlist = incomingWishlist.filter(w => !existingIdsWishlist.has(w?.id)).length;
+  const empty = live ? vaultIsEmpty(live) : false;
+
+  const lines = [];
+  lines.push('Backup check: ' + read.kind + '. Nothing was changed.');
+  lines.push('Incoming watches: ' + incomingWatches.length + '.');
+  lines.push(live ? 'Watches saved in your Vault now: ' + existingWatches.length + '.' : 'Your Vault could not be read: ' + liveError);
+  lines.push('Incoming watches that match a saved watch: ' + conflicts + '.');
+  lines.push('Conflicts stored in the backup: ' + list(ic.conflicts).length + '.');
+  lines.push(incomingArchived === null
+    ? 'Incoming archived watches: not included in a collection records backup.'
+    : 'Incoming archived watches: ' + incomingArchived + '.');
+  lines.push('Incoming photos: ' + incomingPhotos + '.' + (read.skippedPhotos ? ' Photos that cannot be read: ' + read.skippedPhotos + '.' : ''));
+  lines.push('Incoming Wishlist entries: ' + incomingWishlist.length + '.' + (read.recordsOnly ? ' A collection records backup does not include the Wishlist.' : ''));
+  lines.push('Incoming service records: ' + previewServices(incomingWatches) + '.');
+  if (live) {
+    lines.push('Saved photos now: ' + Object.keys(attachedPhotos(lc, live.prefs)).length + '. Saved Wishlist entries now: ' + existingWishlist.length + '. Saved service records now: ' + previewServices(existingWatches) + '.');
+    if (empty) {
+      const total = read.wishlistOnly ? 0 : incomingWatches.length;
+      lines.push('Your Vault is empty, so this backup can be restored. Watches after restore: ' + total + '. Wishlist entries after restore: ' + incomingWishlist.length + '.');
+    } else {
+      lines.push('Your Vault already has items, so this version will not import into it. Your saved data stays as it is.');
+      lines.push('If you erase your Vault first, the watches after restoring this backup would be ' + (read.wishlistOnly ? 0 : incomingWatches.length) + ' and the Wishlist entries would be ' + incomingWishlist.length + '.');
+    }
+  }
+  return {
+    cancelled: false,
+    kind: read.kind,
+    incoming: {
+      watches: incomingWatches.length,
+      archived: incomingArchived,
+      photos: incomingPhotos,
+      wishlist: incomingWishlist.length,
+      serviceRecords: previewServices(incomingWatches),
+      conflicts: list(ic.conflicts).length
+    },
+    existing: live ? {
+      watches: existingWatches.length,
+      photos: Object.keys(attachedPhotos(lc, live.prefs)).length,
+      wishlist: existingWishlist.length,
+      serviceRecords: previewServices(existingWatches),
+      empty
+    } : null,
+    conflicts,
+    newWishlist,
+    totalAfterRestore: read.wishlistOnly ? 0 : incomingWatches.length,
+    lines,
+    message: lines.join(' ')
+  };
 }

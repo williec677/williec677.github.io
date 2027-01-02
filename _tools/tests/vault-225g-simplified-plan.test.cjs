@@ -28,9 +28,29 @@ function playwrightPath() {
 function findChrome() {
   return [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean).find(file => fs.existsSync(file));
 }
+// Older revisions come from git history when the checkout has it. A shallow or isolated checkout
+// does not, so the same bytes are also committed under _tools/tests/fixtures/vault-older. When git
+// history is present, the committed copy must match it byte for byte.
+const FIXTURE_REFS = {
+  [V53]: path.join(__dirname, 'fixtures/vault-older/v53'),
+  e55841cb1d3e4e7f99a43ec404630534bb2fdcd3: null
+};
+function fixtureFile(ref, file) {
+  const target = ref === 'e55841cb1d3e4e7f99a43ec404630534bb2fdcd3'
+    ? (file === 'watch-search/collection-store.js' ? path.join(__dirname, 'fixtures/vault-older/shared/e55841cb-watch-search-collection-store.js') : null)
+    : (FIXTURE_REFS[ref] ? path.join(FIXTURE_REFS[ref], file) : null);
+  if (!target) return null;
+  try { return fs.readFileSync(target); } catch { return null; }
+}
 function gitFile(ref, file) {
-  try { return execFileSync('git', ['-C', root, 'show', ref + ':' + file], { maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
-  catch { return null; }
+  let fromGit = null;
+  try { fromGit = execFileSync('git', ['-C', root, 'show', ref + ':' + file], { maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); }
+  catch { fromGit = null; }
+  const fromFixture = fixtureFile(ref, file);
+  if (fromGit && fromFixture && Buffer.compare(fromGit, fromFixture) !== 0) {
+    throw new Error('Committed fixture for ' + ref + ':' + file + ' does not match git history');
+  }
+  return fromGit ?? fromFixture;
 }
 
 function renderFrom(layout, body) {

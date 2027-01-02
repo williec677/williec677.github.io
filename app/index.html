@@ -223,14 +223,10 @@ description: Track your watch collection, compare verified prices with Wishlist 
       </div>
       <button type="button" class="secondary" id="recovery" hidden aria-describedby="unencrypted-export-warning">Download collection before last replacement (unencrypted)</button>
       <form id="backup-import">
-        <label>Collection import
-          <select id="restore-mode">
-            <option value="merge">Merge with saved watches</option>
-            <option value="replace">Replace saved watches</option>
-          </select>
-        </label>
+        <p id="restore-mode-label">Restore into an empty Vault</p>
+        <input type="hidden" id="restore-mode" value="merge">
         <label for="backup-file">Restore a JSON backup</label>
-        <p id="backup-help">Imports only run into an empty Vault. To restore a backup when your Vault already has items, save a Full Vault backup of what is here, use Erase All, then import.</p>
+        <p id="backup-help">This version supports restoration into an empty collection. Merging with an existing collection and replacing saved records are temporarily unavailable.</p>
         <input id="backup-file" type="file" accept=".json,application/json" aria-describedby="backup-help" required>
         <div class="actions">
           <button id="import-backup" type="submit" class="primary">Import backup</button>
@@ -316,6 +312,15 @@ description: Track your watch collection, compare verified prices with Wishlist 
   <p>Export a backup first if you want to keep your collection.</p>
   <p>Close other Collector's Vault tabs or windows first, so another open tab cannot save data again.</p>
   <div id="erase-step-one">
+    <div id="erase-backup-check">
+      <p id="backup-check-help">Check this backup file before you erase anything. Checking only reads the file and your Vault. Nothing is changed or deleted.</p>
+      <label for="backup-check-file">Choose a backup file to check</label>
+      <input id="backup-check-file" type="file" accept=".json,.cvault,application/json" aria-describedby="backup-check-help">
+      <div class="actions">
+        <button type="button" id="backup-check-button" class="secondary">Check this backup file</button>
+      </div>
+      <div id="backup-check-preview" role="status" aria-live="polite"></div>
+    </div>
     <div id="erase-backup-gate" hidden>
       <p>Before erasing a Vault with saved items, save a Full Vault backup in this session and choose that saved file below so the app can verify every record and photo matches.</p>
       <label for="erase-backup-file">Choose your saved Full Vault backup to verify</label>

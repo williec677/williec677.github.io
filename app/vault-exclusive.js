@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 // One risky Vault action at a time, and only when no other Vault tab or public collection page is open.
 export const VAULT_OPEN_LOCK = 'mrtictoctalk:vault-open';
 export const VAULT_V55_TAB_LOCK = 'mrtictoctalk:vault-v55-tab';

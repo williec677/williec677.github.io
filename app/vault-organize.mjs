@@ -1,4 +1,4 @@
-// vault-app-file-version:55
+// vault-app-file-version:56
 // Phase 2 (Dec 26, 2026): archive records, Wishlist to Collection moves, value categories and status text.
 // Archive state lives in the app preferences (mrtictoctalk:app-prefs:v1, key "archived"), so watch records keep
 // their exact existing shape, and the archive travels inside Full Vault bundles with the other preferences.

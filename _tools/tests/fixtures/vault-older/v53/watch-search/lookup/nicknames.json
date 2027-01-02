@@ -1,0 +1,23 @@
+[
+  {"nickname":"Batman","maker":"Rolex","family":"GMT-Master II","references":["116710BLNR","126710BLNR"],"note":"Batman: blue-and-black GMT-Master II 116710BLNR and 126710BLNR on any bracelet. Batgirl: fan nickname for the Jubilee-bracelet 126710BLNR only.","listed":true},
+  {"nickname":"Batgirl","maker":"Rolex","family":"GMT-Master II","references":["126710BLNR"],"note":"Batman: blue-and-black GMT-Master II 116710BLNR and 126710BLNR on any bracelet. Batgirl: fan nickname for the Jubilee-bracelet 126710BLNR only.","listed":true,"braceletPrefix":"Jubilee"},
+  {"nickname":"Sprite","maker":"Rolex","family":"GMT-Master II","references":["126720VTNR"],"listed":true},
+  {"nickname":"Bruce Wayne","maker":"Rolex","family":"GMT-Master II","references":["126710GRNR"],"listed":true},
+  {"nickname":"Root Beer","maker":"Rolex","family":"GMT-Master II","references":["126711CHNR","126715CHNR"],"listed":true},
+  {"nickname":"Coke","maker":"Rolex","family":"GMT-Master II","references":["16760","16710"],"bezelExclude":["blue","black"],"note":"Applies to black-and-red bezel configurations of 16760 and 16710 (not all 16710 bezels are Coke).","listed":true},
+  {"nickname":"Fat Lady","maker":"Rolex","family":"GMT-Master II","references":["16760"],"listed":true},
+  {"nickname":"Sophia Loren","maker":"Rolex","family":"GMT-Master II","references":["16760"],"listed":true},
+  {"nickname":"Pepsi","maker":"Rolex","family":"GMT-Master II","references":["126710BLRO"],"listed":false},
+  {"nickname":"Kermit","maker":"Rolex","family":"Submariner","references":["16610LV"],"listed":true},
+  {"nickname":"Starbucks","maker":"Rolex","family":"Submariner","references":["126610LV"],"listed":true},
+  {"nickname":"Hulk","maker":"Rolex","family":"Submariner","references":["116610LV"],"listed":true},
+  {"nickname":"Cookie Monster","maker":"Rolex","family":"Submariner","references":["126619LB"],"listed":false},
+  {"nickname":"Smurf","maker":"Rolex","family":"Submariner","references":["116619LB"],"listed":false},
+  {"nickname":"Panda","maker":"Rolex","family":"Cosmograph Daytona","references":["126500LN"],"dialPrefix":"White","listed":true},
+  {"nickname":"Paul Newman","maker":"Rolex","family":"Cosmograph Daytona","references":[],"listed":false},
+  {"nickname":"John Mayer","maker":"Rolex","family":"Cosmograph Daytona","references":["116508"],"dialPrefix":"Green","listed":false},
+  {"nickname":"Wimbledon","maker":"Rolex","family":"Datejust","references":["126234","126333","126334"],"dialPrefix":"Slate","listed":true},
+  {"nickname":"James Cameron","maker":"Rolex","family":"Deepsea","references":["136660"],"dialPrefix":"D-blue","listed":true},
+  {"nickname":"Polar","maker":"Rolex","family":"Explorer II","references":["226570"],"dialPrefix":"White","listed":true},
+  {"nickname":"Snoopy","maker":"Omega","family":"Speedmaster","references":[],"listed":false}
+]
