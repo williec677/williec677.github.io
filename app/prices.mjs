@@ -46,7 +46,7 @@ export function priceIndex(records, rows) {
       entry.groups.push(row);
       // Vault uses only the official quote. Never substitute a market median.
       if (retail(row) && row.count) entry.value = {
-        cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
+        cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true, observed_date: row.observed_date ?? null, brand: row.brand ?? null
       };
     }
     cache.set(record, { compact, entry });
@@ -74,7 +74,7 @@ export function priceIndex(records, rows) {
         entry ??= { groups: [] };
         entry.groups.push(row);
         if (retail(row) && row.count) entry.value = {
-          cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
+          cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true, observed_date: row.observed_date ?? null, brand: row.brand ?? null
         };
       }
     }
@@ -103,7 +103,7 @@ export function priceIndex(records, rows) {
         entry ??= { groups: [] };
         entry.groups.push(row);
         if (retail(row) && row.count) entry.value = {
-          cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true
+          cents: Math.round(row.price_usd*100), label: row.price_type==='msrp'?'Official MSRP':'Retail', tracked:true, observed_date: row.observed_date ?? null, brand: row.brand ?? null
         };
       }
       return entry;

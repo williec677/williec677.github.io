@@ -178,6 +178,18 @@ let unvalued = false, selecting = false, binderOperation;
 const selection = new Set();
 const FALLBACK_LABELS = { 'Personal estimate': 'Personal Estimate', 'Purchase price': 'Owner Purchase Price', 'Official MSRP': 'Official Retail (MSRP)', Retail: 'Official Retail (MSRP)' };
 const sourceLabel = label => valueCategory ? valueCategory(label) : (FALLBACK_LABELS[label] ?? label);
+// Audit 5 interim label (f): a Rolex search result whose retail price was observed before 2027 still shows that
+// price, but says it is the last verified retail price, gives that record's own observation date, and says the
+// 2027 pricing check is pending. Other rows keep their usual label. Owned watch cards are not changed.
+const pendingDateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+function searchPriceLabel(price) {
+  const date = typeof price?.observed_date === 'string' ? price.observed_date : '';
+  if (price?.brand === 'Rolex' && /^\d{4}-\d{2}-\d{2}$/.test(date) && date < '2027-01-01') {
+    const shown = pendingDateFormat.format(new Date(date + 'T00:00:00Z'));
+    if (shown !== 'Invalid Date') return 'Last verified retail price, observed ' + shown + ', 2027 pricing verification pending';
+  }
+  return sourceLabel(price.label);
+}
 const chartElements = {
   chart: byId('value-chart'), line: byId('chart-line'), area: byId('chart-area'),
   marker: byId('chart-marker'), readout: byId('chart-readout'), change: byId('value-change')
@@ -1416,7 +1428,7 @@ function renderResultRows(page, rerender = false) {
       copy.append(make('span', caption(record.product_code), 'reference'));
     }
     const price = prices?.forRecord?.(record)?.value;
-    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + sourceLabel(price.label), 'watch-value'));
+    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + searchPriceLabel(price), 'watch-value'));
     const photoSlot = make('figure', undefined, 'watch-photo');
     const photoImg = make('img');
     photoImg.width = photoImg.height = 160;
