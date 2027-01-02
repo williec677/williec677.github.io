@@ -2176,3 +2176,214 @@ Window checked: ~2026-12-26 8:15 AM ET through ~2026-12-26 12:15 PM ET. Publishe
 | 2026-12-26 | Hodinkee Year In Review #10 (Philippe Dufour workshop visit, 1:00 PM ET); WatchAdvice Breguet Classique 7155 Chinese New Year 2027 Year of the Goat feature (3:01 PM ET, already covered Dec 9; headline cites 28 timepieces, piece count not yet confirmed on breguet.com, follow up stays open); WatchAdvice hands on TAG Heuer Aquaracer Professional 500 Date (existing model review); X trending collector chatter and Tissot PRX holiday campaign in Thailand; no new brand launches, official price lists, or Rolex data breach updates. | RSS, web fetch, web search, X | Skipped: year end recap, already covered model, hands on review of existing model, social chatter with no new confirmed news |
 
 Window checked: ~2026-12-26 12:15 PM ET through ~2026-12-26 6:25 PM ET. Published: none.
+
+## Check run 2026-12-27 ~8:20 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-27 | CHECK RUN: ~8:20 AM ET. Window ~2026-12-26 6:25 PM ET through ~2026-12-27 8:20 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice RSS; WatchPro (403); web search; X (searchNews). | RSS, web search, X | 1 post published |
+| 2026-12-27 | Rolex 2027 Germany price list leak (LEAD, follow up to Dec 24 US rumor): independent dealer Watchvice 43 page list, 1,503 variants, effective Jan 1 2027 (unconfirmed by Rolex); Daytona 126500LN €16,200 to €18,300 (+13.0%), Datejust 36 126200 +14.9% (max), Batman 126710BLNR +12.1%, Sub 124060 +10.8%, Sub Date +9.1%, Sea Dweller 126600 +3.6%; Day Date, 1908 and yellow gold pieces unchanged. 2026 column matched rolex.com DE for 25 watches per Uhren Nerd via WatchRanker; Daytona €16,200 spot checked on rolex.com/de-de. USD conversions at ECB 1.0695 (Dec 24). | Watchvice PDF, Uhren Nerd (Dec 23), Uhrenkosmos (Dec 25), WatchRanker (Dec 27), rolex.com DE | Covered: rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news |
+| 2026-12-27 | aBlogtoWatch Top Brands Of 2026; Fratello Sunday Morning Showdown look back & IWC/Leica Dolomites photo feature; Monochrome Best Dive Watches of 2026; WatchRanker recaps (Rado Captain Cook Discover covered Dec 4, Swiss exports Nov covered Dec 17, W&W 2027 dates, Longines Conquest Chrono Ski Edition); X holiday wrist shot chatter. | RSS, web search, X | Skipped: year end recaps, features, already covered, aggregator recaps of older news |
+| 2026-12-27 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists (confirm or refute WatchPro and Watchvice). | n/a | Open |
+
+Window checked: ~2026-12-26 6:25 PM ET through ~2026-12-27 8:20 AM ET. Published: rolex-2027-germany-price-list-leak-watchvice-steel-up-gold-flat-news (8:30 AM ET).
+
+## Check run 2026-12-27 ~12:15 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-27 | CHECK RUN: ~12:15 PM ET. Window ~2026-12-27 8:15 AM ET through ~2026-12-27 12:15 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement RSS; WatchPro (403); Horas y Minutos; web search; X news. | RSS, web fetch, web search, X | 1 post published |
+| 2026-12-27 | Blancpain Villeret Calendrier Chinois Traditionnel 2027 Year of the Fire Goat (LEAD): ref. 0888 3446B 55B, 45.2 mm x 15.1 mm platinum, coppery brown gradient lacquered dial, calibre 3638 (464 components, 7 day power reserve), 22K red gold goat rotor, 50 pieces, CHF 81,000 official Blancpain price excl. taxes (about $93,660 USD at ECB Dec 24 rates). SJX says same price as last year's Fire Horse. | Blancpain press release PDF (Dec 2026), SJX (Dec 22), Deployant (Dec 26), Horas y Minutos roundup (Dec 27, lead only) | Covered: blancpain-fire-goat-chinese-calendar-2027-benrus-z-branch-wmt-no-war-isotope-dead-money-dritle-news |
+| 2026-12-27 | Benrus Type 1 Z-Branch with David Zaritsky (The Bond Experience): 39.5 mm sandblasted steel, ETA 2892, Old Radium lume, orange seconds hand, GoldenEye coordinates on case back, 50 pieces, $1,995 USD official Benrus preorder price; Benrus says ships end of Q1 2027 (coverage says March or April 2027). | benrus.com, Bond Lifestyle (Dec 22), Gear Patrol (Dec 22), Balance & Bridge | Covered: same roundup |
+| 2026-12-27 | WMT Old Miller "No War" by illustrator Shusaku Takaoka: 25 x 35 mm steel, 7.75 mm, Ronda 1069 quartz, $505 USD official WMT preorder price, delivery early Feb 2027. Dial art (bomber dropping bombs that become birds) confirmed from WMT product photos. | wmtwatches.com product page (published Dec 21), Horas y Minutos (lead only) | Covered: same roundup |
+| 2026-12-27 | Isotope Hydrium Snooty "Dead Money" with Lord Fauntleroy Snooty: 40 mm, La Joux-Perret G101 Soigné, 5 skull dials (Bitcoin, Euro, Rupee, Yen, Pound), 40 pieces each, hand painted straps; $1,621 USD Isotope US store price (£1,490 GBP; £1,240 plus VAT per MrWatchMaster); painted box editions $2,176 USD. | isotopewatches.com product page (Dec 23), MrWatchMaster (Dec 23) | Covered: same roundup |
+| 2026-12-27 | DRITLE (Paderborn, Germany) 1/DRITLE Founders Edition: 39 mm x 9 mm, hand wound Sellita SW261-1 M, brown to green fumé dial, 69 numbered pieces, €2,490 incl. VAT official DRITLE price (about $2,660 USD), delivery Dec 2026 to end of Jan 2027; 12 of 69 numbers available when checked. | dritle.com, Oracle Time (Dec 18), Horas y Minutos (lead only) | Covered: same roundup |
+| 2026-12-27 | Huret Billon first handmade watch: Morteau workshop, prototype 39.6 mm, in house designed movement at 2.5 Hz, first series of 20 (some allocated), no price announced. Logged as skipped portrait on Dec 23; included here as a short roundup section. | Monochrome interview (Dec 23), Horas y Minutos (lead only) | Covered: same roundup (short section) |
+| 2026-12-27 | Horas y Minutos roundup items already covered: Laurent Ferrier Square Auto Jubilé (covered Dec 22), Vanguart Orb White Ceramic Titanium (covered Dec 17). | Horas y Minutos | Skipped: already covered |
+| 2026-12-27 | Hodinkee Year In Review #9 Panerai; Deployant Five Watches That Got the Details Right; Time+Tide 5 best Rolex releases of 2026; Time+Tide Why do we still need tool watches?; Monochrome Recap Best Dive Watches of 2026; Fratello IWC/Leica Dolomites feature. | RSS, web search | Skipped: year end recaps, features and opinion pieces, no new releases |
+| 2026-12-27 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists (confirm or refute WatchPro and Watchvice); Huret Billon price when announced. | n/a | Open |
+
+Window checked: ~2026-12-27 8:15 AM ET through ~2026-12-27 12:15 PM ET. Published: https://mrtictoctalk.com/blancpain-fire-goat-chinese-calendar-2027-benrus-z-branch-wmt-no-war-isotope-dead-money-dritle-news/ (12:10 PM ET).
+
+## Check run 2026-12-27 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-27 | CHECK RUN: ~6:20 PM ET (Sunday evening). Window ~2026-12-27 12:15 PM ET through ~2026-12-27 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, web search), Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, Quill & Pad, G-Central, Deployant RSS; WatchRanker news page; r/Watches, r/MicrobrandWatches & Kickstarter (web search); X (searchNews). | RSS, web fetch, web search, X | 0 posts published (quiet Sunday afternoon/evening; nothing new worth covering) |
+| 2026-12-27 | Hodinkee Year In Review #8 (Making A Tudor video, 1:00 PM ET); WatchAdvice Hermès Slim d'Hermès Sous le Charme d'Orphée (12 pcs, 39.5mm white gold, H1950; already logged and skipped Nov 19, Nov 21 and Nov 27, métiers d'art, no official price) & watch customisation opinion; aBlogtoWatch Weekly Podcast #253 (Seiko, Rolex hack, Swiss scarcity; topics already covered); WatchRanker Dec 27 items (Rolex Germany list covered this morning, W&W 2027, Swiss exports, Rado Captain Cook Discover, Longines Conquest Chrono Ski Edition, all logged at midday); no official Rolex 2027 price lists, new brand launches or data breach updates. | RSS, web fetch, web search, X | Skipped: year end recap, previously skipped métiers d'art piece, opinion/podcast, already covered or logged |
+
+Window checked: ~2026-12-27 12:15 PM ET through ~2026-12-27 6:20 PM ET. Published: none.
+
+
+## Check run 2026-12-28 ~8:25 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-28 | CHECK RUN: ~8:25 AM ET (Monday morning). Window ~2026-12-27 6:20 PM ET through ~2026-12-28 8:25 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement, Horas y Minutos RSS; Uhren Nerd feed; WatchPro and WatchPro USA (403); WatchRanker news page; Horlogerie.no aggregator; r/Watches (web search); X (searchNews). | RSS, web fetch, web search, X | 1 post published |
+| 2026-12-28 | Seiko Astron Nexter "Starry Sky" 2027 limited editions (LEAD): Seiko press release Dec 28 (12:00 JST). Four models, black titanium case and bracelet, glittery dark brown dial with black gradient and pink gold colored accents. HAB013J GPS Solar 5X83 chronograph, 44.1 x 50.0 x 14.4 mm, 110 g, 1,500 pcs worldwide (700 Japan), ¥385,000 incl. tax (about $2,380 USD); HAA001J GPS Solar 3X62, 41.2 x 48.5 x 12.0 mm, 1,200 pcs worldwide (500 Japan), ¥297,000 (about $1,830 USD); HAD004J solar radio 8B63, 43.0 x 47.9 x 11.4 mm, 800 pcs Japan only, ¥231,000 (about $1,430 USD); HAC004J solar radio 7B72, 39.6 x 45.4 x 9.5 mm, 90 g, 700 pcs Japan only, ¥165,000 (about $1,020 USD). JPY conversions at ECB Dec 24 (1 EUR = 1.0695 USD = 173.21 JPY). Seiko: on sale in Japan Jan 9 2027, reservations from Dec 29 2026 noon JST; Fratello hands on says Jan 1, post follows Seiko and notes the difference. Fratello EU prices €2,500 / €3,500. | Seiko press release via PR TIMES/MANTANWEB (Dec 28), seikowatches.com JP product pages, Fratello hands on (Dec 28, 1:00 AM ET), Gizmochina (Dec 28) | Covered: seiko-astron-nexter-starry-sky-2027-omega-bronze-gold-bracelet-atelier-1974-news |
+| 2026-12-28 | Omega Seamaster 300 Bronze Gold on Bronze Gold bracelet, ref. 234.90.41.21.10.001: 41 mm, cal. 8912, 300 m, about 200 g; $32,900 USD official Omega US price (strap version 234.92.41.21.10.001 $15,700 USD); €31,900 Germany. Omega Speedmaster Chronoscope Bronze Gold on bracelet, ref. 329.90.43.51.10.001: 43 mm, hand wound cal. 9908; $36,600 USD official Omega US price (strap version 329.92.43.51.10.001 $19,300 USD); €35,400 Germany. Catalog additions marked "New" on omegawatches.com, no launch date given. | Fratello (Dec 28, 7:00 AM ET), Uhren Nerd (Dec 28), omegawatches.com US product pages | Covered: same roundup |
+| 2026-12-28 | Atelier 1974 (Wetter an der Ruhr, Westphalia), new brand from Tourby founder Erdal Yildiz: Railroad Ref. 1001, Sector 1002A/B/C, Marine Roman 1003A/B, Marine Arabic 1004A/B, One World; 38.5 x 46 x 11.95 mm, 100 m, Swiss automatic Cal. 261-2 (Sellita SW261-2 per Montres de luxe), 62 h; €2,000 net excl. VAT set price (about $2,140 USD); sold by direct contact only. | Montres de luxe (Dec 28), 1974atelier.com | Covered: same roundup |
+| 2026-12-28 | Rolex 2027 prices: no official Jan 1 2027 price lists published; WatchPro USA Dec 23 report unchanged. | web search, WatchPro USA | Skipped: no new confirmed info; follow up stays open |
+| 2026-12-28 | Seagull 1962 Reissue (Uhren Nerd Dec 27, 5:48 PM ET; in Sea Gull shop since Dec 15): 37.3 mm hand wound ST1901-2 chronograph, about €800. | Uhren Nerd | Skipped: older release (on sale since Dec 15), minor, outside window |
+| 2026-12-28 | Mitra MT-P-01 (Europa Star, listed Dec 25): new brand, 88 pcs, €14,500 excl. VAT subscription; presented Nov 26 2026 in Paris. | Europa Star, The Watch Gallery | Skipped: November launch, older news |
+| 2026-12-28 | aBlogtoWatch hands on Jack Mason Pursuit Pro (3:01 AM ET); Fratello "Why I Bought" Blancpain x Swatch Green Abyss (5:00 AM ET); Monochrome Best Pilot and Military Watches of 2026 recap; Time+Tide Pietro's 3 most worn watches of 2026; SJX Year in Review best stories of 2026; Horas y Minutos Patek Philippe Golden Ellipse history; Uhren Nerd top 10 under €1,000 and digital watch guides; X chatter (Rolex dealer waitlist anecdotes, watch glancing debate, year end favorites). | RSS, web search, X | Skipped: hands on or opinion of existing models, year end recaps and guides, social chatter with no new confirmed news |
+| 2026-12-28 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count (xbiao.com, citing Breguet, says 28 pieces numbered 1/28 to 28/28, still not confirmed on breguet.com, which returned 404 for the product page; stays open); Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-27 6:20 PM ET through ~2026-12-28 8:25 AM ET. Published: https://mrtictoctalk.com/seiko-astron-nexter-starry-sky-2027-omega-bronze-gold-bracelet-atelier-1974-news/ (8:40 AM ET).
+
+
+## Check run 2026-12-28 ~12:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-28 | CHECK RUN: ~12:20 PM ET (Monday midday). Window ~2026-12-28 8:22 AM ET through ~2026-12-28 12:40 PM ET. Checked Hodinkee (latest page), Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement, Oracle Time, MrWatchMaster, NeueUhren, Uhrenkosmos RSS; WatchPro and WatchPro USA (403); Horlogerie.no aggregator; Google News searches; r/Watches (403, web search); X (searchNews + searchPostsAll). | RSS, web fetch, web search, X | 1 post published |
+| 2026-12-28 | Traska Venturer GMT Meteorite Ref. 4217 (LEAD): three dial versions, Meteorite Original, Meteorite Copper and Meteorite Dark, each $1,250 USD official Traska price, all showing "In stock and ready to ship". Dials cut from the Muonionalusta meteorite (4.5 billion years old per Traska); Copper and Dark colored by electroplating. 38.5 mm x 46.1 mm x 12.1 mm hardened 316L steel (dimensions from Traska drawing), 150 m, Miyota 9075 traveler GMT, internal rotating 24 hour bezel, 42 h. Enamel dial Venturer GMT $950 USD. Notebookcheck wrote it up Dec 28 at 10:31 AM ET; stupidDOPE says the drop was Sunday Dec 27 at 11:00 AM ET, so the release predates this window but had not been covered or logged before. Notebookcheck's "black anodized bracelet" claim not used: Traska product photos show a steel bracelet. | traskawatch.com product pages and dimension drawing, Notebookcheck (Dec 28), stupidDOPE (drop date, search excerpt) | Covered: traska-venturer-gmt-meteorite-three-dials-news |
+| 2026-12-28 | Orient Kamasu four new sunburst dial colors (stupidDOPE Dec 28, 9:46 AM ET): already covered by It's About Time and Mr Stateless on Dec 23, $580. | stupidDOPE, It's About Time, Mr Stateless | Skipped: older release, delayed writeup |
+| 2026-12-28 | Gear Patrol Omega Speedmaster Moonwatch "reverse panda" (8:15 AM ET): feature on a model released at the start of 2026. | Gear Patrol | Skipped: feature on existing model |
+| 2026-12-28 | Days of Being Wild "Friends for One Minute" watch (Lifestyle Asia, Dec 27 evening ET): 300 piece movie merchandise quartz watch sold by Toys Gallery and UNDONE. Seiko 5 Sports mountain bike limited edition (announced about Dec 23 to 24). | Lifestyle Asia, Google News | Skipped: minor merchandise or older release, outside window |
+| 2026-12-28 | Monochrome Recap Best Integrated Bracelet Sports Watches of 2026 (11:00 AM ET); Time+Tide Andrew's 3 most worn watches of 2026 (9:30 AM ET); Haute Time Watch Anniversaries 2027; Deployant Seiko Astron Starry Sky (8:30 AM ET, covered this morning); Notebookcheck Seiko Astron Starry Sky (12:14 PM ET, covered this morning); Uhrenkosmos Löbner timing history feature. Rolex 2027 prices: no official lists yet. X chatter: Rolex dealer wait anecdotes, watch glancing debate, collections showcases. | RSS, web search, X | Skipped: year end recaps and features, already covered, no new confirmed Rolex price info, social chatter with no new confirmed news |
+| 2026-12-28 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-28 8:22 AM ET through ~2026-12-28 12:40 PM ET. Published: https://mrtictoctalk.com/traska-venturer-gmt-meteorite-three-dials-news/ (12:25 PM ET post time, merged 12:38 PM ET, PR #231).
+
+
+## Check run 2026-12-28 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-28 | CHECK RUN: ~6:20 PM ET (Monday evening). Window ~2026-12-28 12:40 PM ET through ~2026-12-28 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Haute Time, Gear Patrol, Notebookcheck RSS; WatchPro and WatchTime (403), Escapement (DNS error); WatchRanker and Montre24 news pages; web searches incl. r/Watches; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-28 | Hodinkee Year In Review #6 Patek Philippe split seconds wristwatch (1:00 PM ET) & Dispatch: a day in Tokyo with Casio and the G-Shock inventor (3:00 PM ET); WatchAdvice Arnold & Son Perpetual Moon 41.5 Red Gold Year of the Goat (3:00 PM ET, already covered Dec 22); Montre24 Dec 28 writeups of Spinnaker x Peanuts Fleuss 40 SP-5187 (logged Dec 1) and Praesidus Montar Ana-Digi (covered Nov 6); Luxsure French recap of the Rolex Hong Kong data breach (covered Dec 24); X trending collection showcases and an authorized dealer buying experience debate. | RSS, web search, X | Skipped: year end recap, feature, already covered or logged, social chatter with no new confirmed news |
+| 2026-12-28 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-28 12:40 PM ET through ~2026-12-28 6:20 PM ET. Published: none.
+
+| 2026-12-29 | CHECK RUN: ~8:15 AM ET (Tuesday morning). Window ~2026-12-28 6:20 PM ET through ~2026-12-29 8:15 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, Gear Patrol RSS; WatchPro, WatchTime and r/Watches (403), Montre24 feed (404); web searches; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-29 | Fratello "Introducing: The Ultramarine Beluga" (Dec 29): not a new release; the Kenissi 5402 Beluga was reviewed by Deployant on Feb 11 2023, ran a Kickstarter batch (updated Jan 2026), brand page shows €2,475 ex VAT preorders delivering from Oct 2026; Fratello says 250 piece first batch, 80 delivered, second batch summer 2027. Also Monochrome best videos of 2026, Revolution 60 best watches of 2026, aBlogtoWatch weirdest watches of 2026, Time+Tide best 2026 watches $5k to $10k, SJX podcast best complications 2026, Fratello Rolex 5100 Texano hands on and David Tripp Omega story, Gear Patrol Moser Streamliner gear of the year; X chatter on holiday gifts and dealer waitlists. | RSS, web fetch, web search, X | Skipped: existing model with late coverage (possible future buyer's guide idea), year end lists and features, social chatter with no new confirmed news |
+| 2026-12-29 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-28 6:20 PM ET through ~2026-12-29 8:15 AM ET. Published: none.
+
+## Check run 2026-12-29 ~12:15 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-29 | CHECK RUN: ~12:15 PM ET (Tuesday midday). Window ~2026-12-29 8:15 AM ET through ~2026-12-29 12:15 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Quill & Pad, Deployant RSS plus web search for new releases, Rolex 2027 pricing and micro brand launches. | Feeds + web search | Logged |
+| 2026-12-29 | Luminox P-38 Lightning 9520 Series (XA.9523 Open Skies Blue, XA.9526 Sandstorm, XA.9531 Black Stealth; 42mm black IP steel, Ronda 515.24H quartz GMT, 100m, 22mm lugs; SGD 925 before GST per Deployant Dec 29) | Deployant, luminox.com US (XA.9523 listed at $675 USD), Bijoux Eclore listing | Skipped: Singapore market press release for a model already in the Luminox US catalog and at retailers; minor quartz refresh, not enough for a standalone post. Hold for a roundup only if a US relaunch is announced. |
+| 2026-12-29 | Hodinkee Year In Review #5 (Swatch x AP Royal Pop); Monochrome best independent watchmaker watches of 2026; Worn & Wound Pantone 2027 Aqua Splash watches; Fratello top 5 Speedy Tuesday articles of 2026; Time+Tide 9 best watches of 2026; Technobaboy Seiko Transformers (already covered Dec 22) | Feeds | Skipped: year end lists and features, or already covered |
+| 2026-12-29 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-29 8:15 AM ET through ~2026-12-29 12:15 PM ET. Published: none.
+
+## Check run 2026-12-29 ~6:16 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-29 | CHECK RUN: ~6:16 PM ET. Window ~2026-12-29 12:15 PM ET through ~2026-12-29 6:16 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, WatchPro (403 direct, WatchPro USA via web search), Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice RSS; r/Watches (403 direct, web search); microbrand Kickstarter web search; X (searchNews). | RSS, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-29 | Hodinkee Year In Review #4 (VC Overseas Dual Time Cardinal Points, 1:00 PM ET) & Gatherings: Blancpain Carrousel Incline evening on 57th Street (3:00 PM ET, model covered Nov 24); WatchAdvice Longines Master Collection CNY Goat editions (covered Dec 16); W&W Pantone 2027 Aqua Splash watch list; Technobaboy Seiko Transformers 40th (covered Dec 22); WatchPro USA Rolex Jan 1 2027 steel hike story updated Dec 29 with no new official list (rumor covered Dec 24); TOLEM TLM-01 Kickstarter (launched ~Dec 16, campaign already funded; not new in this window); MBWW Santurce Pitirre True GMT review (already logged). | RSS, web search, X | Skipped: year end recap, event recap, already covered, list feature, not new |
+
+Window checked: ~2026-12-29 12:15 PM ET through ~2026-12-29 6:16 PM ET. Published: none.
+
+## Check run 2026-12-30 ~8:30 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-30 | CHECK RUN: ~8:30 AM ET. Window ~2026-12-29 6:16 PM ET through ~2026-12-30 8:30 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, G-Central, WatchAdvice, Quill & Pad, Deployant RSS, montre24, web search. | RSS, montre24, web search | 1 post published |
+| 2026-12-30 | Nodus Deep Random Rob Edition DEEP-RR-V2 (lead): orange dial, 38 mm steel case, 42 mm bezel, 500 m, NH38 no date automatic, crown at 3 o'clock, 100 pieces, $650 USD official Nodus price, in stock | noduswatches.com, montre24, Caseback Chron | Covered: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/ (PR #243, merge 6c37cf0, build 52761333987 passed, live 200) |
+| 2026-12-30 | Citizen Terra Force CA4787-51L blue, plus CA4786-54A white and CA4788-59E black with green bezel ($595 USD each), CA4789-56E gold tone ($650 USD); 42 mm, B620 Eco-Drive, sapphire, 100 m, orderable from Citizen US | citizenwatch.com US, The Gadgeteer, Notebookcheck | Covered: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/ |
+| 2026-12-30 | UNDONE Atlassian Williams F1 Team x Initial D x UNDONE Project D Automatic COL-WIL-IND ($690 USD on undone.com) | undone.com, Watch LIFE NEWS (Oct 7, 2026) | Skipped: older release; went on sale in Japan in October 2026, although the current undone.com listing was published Dec 26, 2026 ET |
+| 2026-12-30 | Favre Leuba Sea Sky Revival Green (Fratello hands on Dec 30; brand launched it Oct 17, 2025), Monochrome Best Accessible Watches of 2026 recap, Fratello Mary Rose diver's Rolex MilSub story, SJX Auguste Grether tourbillon history, aBlogtoWatch year in review, montre24 small items (Nixoid Matrix Red, Oxtak, Watchdives WD1995, Boderry Voyager C72, Prevail Heavy Utility shell), Watchvice/Uhrenkosmos 2027 Rolex list chatter (rumor already covered Dec 24; official lists Jan 1) | RSS, montre24, web search | Skipped: not new / recaps / features / minor or unverified |
+| 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-29 6:16 PM ET through ~2026-12-30 8:30 AM ET. Published: https://mrtictoctalk.com/nodus-deep-random-rob-citizen-terra-force-news/
+
+## Check run 2026-12-30 ~12:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-30 | CHECK RUN: ~12:20 PM ET. Window ~2026-12-30 8:30 AM ET through ~2026-12-30 12:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Quill & Pad, Deployant RSS; WatchPro, WatchTime and r/Watches (403), montre24 feed (404, news page fetched); web search; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-30 | Hodinkee Year In Review #3 (Rexhep Rexhepi RRCHF), Monochrome Best Calendar Watches of 2026 recap; montre24 Dec 30 rewrites: Orient Kamasu four US dial colors (skipped Dec 28), Seiko 5 Sports HDB020K1 Mountain Bike GMT (skipped Dec 28, announced ~Dec 23, Asia only), Casio WS-1900H-2AV (UK GBP 45, launched ~Dec 22), Citizen Collection PC1015-67Y and PR1046-57Y sakura limited editions (announced ~Dec 28, Japan only, JPY 73,700, on sale Jan 14 2027); Rolex 2027 list chatter (rumor already covered Dec 24). | RSS, montre24, stupidDOPE, Gizmochina, web search | Skipped: year end recaps, older releases with delayed writeups, Japan or UK only minor releases, rumor already covered |
+| 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-30 8:30 AM ET through ~2026-12-30 12:20 PM ET. Published: none.
+
+## Check run 2026-12-30 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-30 | CHECK RUN: ~6:20 PM ET. Window ~2026-12-30 12:20 PM ET through ~2026-12-30 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, G-Central, Quill & Pad, Deployant, Horbiter, WatchAdvice RSS; aBlogtoWatch (522), WatchPro and r/Watches (403), montre24 feed (404, news page fetched); web search; X (searchNews). | RSS, web fetch, web search, X | 0 posts published (nothing new worth covering) |
+| 2026-12-30 | Hodinkee Year In Review #2 (Rolex Perpetual Padellone) and essay on the brand of the year; Worn & Wound My Year in Watches; WatchAdvice Blancpain Villeret Calendrier Chinois Year of the Fire Goat (already covered Dec 27); montre24 Dec 30 rewrites: RZE Seeker Archive Black ($299 USD per rzewatches.com, part of the Seeker lineup launched Nov 2026 and logged Nov 19), Enoksen Fly E03/L 38 mm Dirty Dozen ($450 per montre24; listed on Chronoscout by Dec 19, not a new launch); Rolex 2027 list chatter (rumor already covered Dec 24). | RSS, montre24, rzewatches.com, Chronoscout, web search | Skipped: year end recaps/essays, already covered, existing models with delayed writeups, rumor already covered |
+| 2026-12-30 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count; Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed. | n/a | Open |
+
+Window checked: ~2026-12-30 12:20 PM ET through ~2026-12-30 6:20 PM ET. Published: none.
+
+## Check run 2026-12-31 ~8:25 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-31 | CHECK RUN: ~8:25 AM ET. Window ~2026-12-30 6:20 PM ET through ~2026-12-31 8:25 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice, Escapement, Horbiter, Oracle Time, Haute Time, Uhrenkosmos, NeueUhren, MrWatchMaster, Horas y Minutos RSS; WatchPro and r/Watches (web search); montre24, WatchTime and Horlogerie.no news pages; brand pages and web search for brand news; X (searchPostsAll, searchNews, after brief rate limits); YouTube public search (TubeAlfred out of credits). | RSS, web fetch, web search, X, YouTube | 0 posts published (nothing new worth covering) |
+| 2026-12-31 | Monochrome best vintage inspired watches of 2026; Fratello Fernando Rein Loring Vacheron Constantin feature, secondary market in 2026 and watch size discussion; Time+Tide essay on avant garde French watchmaking; SJX best value podcast; aBlogtoWatch most read articles of 2026; WatchTime Rolex facts and Stowa Marine Blue Lume (covered Nov 18) and Chronoswiss ReSec Final Edition (covered Nov 19). | RSS, WatchTime | Skipped: year end recaps, opinion pieces, features, already covered |
+| 2026-12-31 | Rolex 2027 prices: r/Rolex post titled "Confirmed US prices effective January 1" listed unofficial figures, including steel Submariner Date green bezel from $11,900 USD to $13,000 USD and small increases on two two tone models; Haute Time Datejust 2027 price guide uses prices as of Dec 28. Rolex.com still showed the steel Daytona 126500LN at its current $16,900 USD. No official Jan 1 2027 US, German or UK lists found. | Reddit, Haute Time, rolex.com, X | Skipped: unverified anonymous list, continuation of rumor covered Dec 24 and Dec 27; awaiting official lists |
+| 2026-12-31 | montre24 Dec 31 rewrites: Thorn T031-A/T031-B ($219 USD, listed by Thorn Dec 18); Timex Signio TWEG36400/36401/36402 (India only); Borealis Fractal Ice Blue (listed by Borealis Dec 29; one of four colors); Casio AMW-920 and Edifice EFR-SE108D-3A (Malaysia regional writeups); G-Shock DW-5600UE-1JF Consadole Sapporo (Japan football club collaboration, announced earlier in December); Citizen Endeavor Chrono CA4792-01P ($650 USD on Citizen US; reported by Gizmochina before the window); Citizen Terra Force and Seiko Astron HAA001J (covered Dec 30 and Dec 28); Duxot Chamorel DX-2086-11 (listed by Duxot Nov 27). | montre24, brand product pages, Gizmochina | Skipped: older releases with delayed writeups, regional minor releases, minor dial variant, already covered |
+| 2026-12-31 | Haute Time Andersen Genève Rattrapante Mondiale (introduced 2025) and Swiss watch exports November 2026 (covered Dec 17); NeueUhren Moritz Grossmann Corner Stone Jade (covered Dec 16); Horas y Minutos Richard Mille RM 63-01 Dizzy Hands (covered Dec 10). | RSS | Skipped: features, already covered |
+| 2026-12-31 | WatchPro USA (Dec 30) on Rolex preparing its four storey Fifth Avenue flagship in New York, operated by Bucherer; WatchPro Chisholm Hunter sales up 11%; Horlogerie.no autumn 2026 auction retrospective. | WatchPro via web search, Horlogerie.no | Skipped: long known retail project, minor retail sales report, retrospective |
+| 2026-12-31 | X chatter: San Francisco tech workers driving a nearly 90% rise in luxury watch spending on Chrono24 (reported by Axios Dec 30, echoing an earlier Inc. report); Cuban president Miguel Díaz-Canel wearing a Rolex; year end collector favorites. YouTube videos mostly discussed the previously covered Rolex 2027 price rumors and existing models. | X, Axios via web search, YouTube | Skipped: market trend report from before the window, political celebrity style chatter, year end discussion, rumor already covered |
+| 2026-12-31 | Follow ups: official Jan 1 2027 Rolex US/DE/UK price lists; Breguet 7155 Year of the Goat piece count (28 pieces still reported only by third party outlets; official Breguet page shows Limited Edition without a count); Huret Billon price when announced; Seiko Astron Starry Sky US availability and USD price if listed (Seiko US pages for HAA001J1 and HAB013J1 say January 2027 Release and show no USD price). | n/a | Open |
+
+Window checked: ~2026-12-30 6:20 PM ET through ~2026-12-31 8:25 AM ET. Published: none.
+
+| 2026-12-31 | Abingdon Co. EarthLight (Kickstarter live Dec 30 10 AM PT): 24 hour watch with Inspiration4 pilot Dr. Sian Proctor; 36 mm titanium, 63 g with bracelet, Swiss Ronda quartz GMT (Hourstriker: Ronda 515.24H), sapphire, 100 m, dial tilted 51.6 degrees with Dragon capsule at 00, luminous world map (BGW9 on prototype); Kickstarter prices $425 USD early bird (250), $465 USD special, retail $650 USD; goal $35,000 USD, $27,303 from 70 backers on Dec 31; ends Jan 29 2027 1 PM EST; delivery est. Aug 2027; prototype, final will differ | [Kickstarter](https://www.kickstarter.com/projects/abingdonco/earthlight-watch), [Hourstriker](https://www.hourstriker.com/news/abingdon-co-earthlight), X @DrSianProctor / @AbingdonCo | Covered: https://mrtictoctalk.com/abingdon-co-earthlight-sian-proctor-24-hour-titanium-watch-kickstarter-news/ (PR #245, merge 8d119be, Pages run 53011003238 success, live 200) |
+| 2026-12-31 | Midday check: Hodinkee 'Watch I Wore Most In 2026' video and #1 story of 2026 recap; Monochrome best vintage inspired 2026 recap; WatchTime Dec 31 rewrites of Stowa Marine Blue Lume (covered Nov 18), Chronoswiss ReSec Final Edition (covered Nov 19), Bell & Ross BR-05 Moonphase (covered Nov 25); Xeric Volta (old campaign, fulfilling); X year end favorites chatter | RSS, web search, X | Skipped: recaps or already covered |
+
+Window checked: ~2026-12-31 8:25 AM ET through ~12:25 PM ET. Published: Abingdon Co. EarthLight.
+
+
+## Check run 2026-12-31 ~6:25 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2026-12-31 | CHECK RUN: ~6:25 PM ET (New Year's Eve evening). Window ~2026-12-31 12:25 PM ET through ~2026-12-31 6:25 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, Deployant, Quill & Pad, G-Central, WatchAdvice via RSS; WatchPro USA (fetch failed), WatchTime (403), r/Watches (403), web search for new launches and Rolex 2027 pricing. | RSS, web search | CHECKED |
+| 2026-12-31 | Worn & Wound Our Favorite Watches of 2026 (2:00 PM ET, year end list); WatchAdvice first luxury watch buying guide (2:30 PM ET) and A. Lange & Sohne 1815 Rattrapante Perpetual Calendar review (4:07 PM ET, existing model). No new launches, official Rolex 2027 price lists or other news; Watchvice 2027 Germany list leak already covered Dec 27. | worn & wound, watchadvice.com.au | SKIPPED |
+
+Window checked: ~2026-12-31 12:25 PM ET through ~2026-12-31 6:25 PM ET. Published: none.
+
+
+## Check run 2027-01-01 ~8:20 AM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2027-01-01 | CHECK RUN: ~8:20 AM ET (New Year's Day). Window ~2026-12-31 6:25 PM ET through ~2027-01-01 8:20 AM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution (no items), Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Quill & Pad RSS; WatchTime (403); WatchPro USA; web search (incl. r/Watches, YouTube). | RSS, web fetch, web search | 1 post published |
+| 2027-01-01 | Rolex official 2027 US price increase live on rolex.com: Daytona 126500LN $16,900 to $19,100 USD (+13.0%), Submariner 124060 $11,150 USD, 126610LN $12,400, 126610LV $13,000, GMT 126710BLNR Jubilee $13,400 / Oyster $13,000, Datejust 36 126200 Jubilee $9,650 (+15.6%), Datejust 41 Oyster $10,100 / Jubilee $10,550, OP 28/34/36/41 $6,600/$7,050/$7,400/$7,700, Sea Dweller $14,950 (+2.7%); gold and platinum unchanged (228238 $50,400, 126506 $84,600, 126613LB $19,450). Germany Daytona €18,300 and DJ36 €9,250 match Watchvice leak; UK Daytona £15,850. AP Royal Oak up avg 3.4% per WatchPro (not confirmed on AP site). | rolex.com US/DE/UK, WatchPro USA Jan 1, JFJCO Dec 5 list, MK (Korea), Wristler | Covered: rolex-2027-price-increase-official-us-prices-daytona-datejust-news (PR #247, merged f8c1f55, Pages passed, live 200) |
+| 2027-01-01 | Monochrome best high end horology of 2026 recap; Fratello Top 5 of 2026 and Graham Blyth Explorer 1016 story; aBlogtoWatch Nordic Marine Instruments LUNØR giveaway; Time+Tide most worn 2026. | RSS | Skipped: recaps, features, giveaway |
+
+Window checked: ~2026-12-31 6:25 PM ET through ~2027-01-01 8:20 AM ET. Published: Rolex 2027 official US prices.
+
+
+## Check run 2027-01-01 ~12:18 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2027-01-01 | CHECK RUN: ~12:18 PM ET (New Year's Day midday). Window ~2027-01-01 8:20 AM ET through ~2027-01-01 12:18 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Deployant RSS; WatchTime and r/Watches RSS (403); WatchPro USA (fetch error); web search. | RSS, web search | Check |
+| 2027-01-01 | Kuoe Kyoto Funade 90-014: first Kuoe with a Swiss Sellita SW261-1 M hand wound movement; 8 refs (ivory, salmon, tuxedo black, tuxedo brown; 35mm and 39mm, 10.2mm thick, 100m); brand USD price $1,150 each; sales open Jan 4 2027 11:00 AM JST (Jan 3 9 PM ET). | Fratello hands on (Jan 1); kuoe-en.com product page | Covered: /kuoe-funade-90-014-swiss-sellita-hand-wound-watch-news/ (PR #252, merge 45e48c6) |
+| 2027-01-01 | Tudor 2027 price increase: Grey Market Magazine (Luxury Bazaar, Powerfunk) reports CHF list prices up about 3.3% on average, cheapest 1926 CHF 1,950 to 2,100; Tudor removed visible prices from its site. | luxurybazaar.com/grey-market | Held: single source, CHF only; follow up for a second source and US prices before covering |
+| 2027-01-01 | Monochrome team favourite releases of 2026. | RSS | Skipped: recap |
+
+Window checked: ~2027-01-01 8:20 AM ET through ~2027-01-01 12:18 PM ET. Published: Kuoe Funade 90-014.
+
+## Check run 2027-01-01 ~6:20 PM ET
+
+| Date | Story | Sources | Status |
+|---|---|---|---|
+| 2027-01-01 | CHECK RUN: ~6:20 PM ET (New Year's Day evening). Window ~2027-01-01 12:18 PM ET through ~2027-01-01 6:20 PM ET. Checked Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, SJX, aBlogtoWatch, WatchAdvice, G-Central, Deployant RSS; WatchPro (403); montre24 (404); web search. | RSS, web search | 1 post published |
+| 2027-01-01 | Tudor and Audemars Piguet 2027 price increases: Grey Market Magazine reports Tudor Swiss prices up about 3.3% across 216 watches; Italian Watch Spotter reports Tudor Italian prices up 2.1% across 20 models; WatchPro reports Audemars Piguet up 3.4% on average across five US Royal Oaks and 3.0% across six UK watches. Other brands in WatchPro's survey had no confirmed increases. | luxurybazaar.com/grey-market, italianwatchspotter.com, WatchPro US and UK, tudorwatch.com, audemarspiguet.com | Covered: https://mrtictoctalk.com/tudor-audemars-piguet-price-increase-2027-news/ (PR #254, merged e193992, Pages passed, live 200) |
+| 2027-01-01 | Tudor 2027 price increase held follow up from the ~12:18 PM ET check. | luxurybazaar.com/grey-market, italianwatchspotter.com | Resolved: second source found; covered in https://mrtictoctalk.com/tudor-audemars-piguet-price-increase-2027-news/ |
+| 2027-01-01 | Worn & Wound eBay Finds vintage. | Worn & Wound | Skipped: shopping feature |
+| 2027-01-01 | WatchAdvice Seiko Presage Cocktail Time Frozen Banana Daiquiri. | WatchAdvice | Skipped: older 2025 model repost |
+| 2027-01-01 | WatchAdvice Bell & Ross BR-03 Astro Moon. | WatchAdvice | Skipped: covered Dec 10 |
+| 2027-01-01 | SJX Road to Astron Chapter 1. | SJX | Skipped: history feature |
+| 2027-01-01 | Gizmochina Seiko January 2027 watches with turquoise dial 5 Sports (HDB014K1, HDA001K1, Presage HCB013J1, HFK001P1, HFK002P1). | gizmochina.com | Skipped: HDB014, HDA001 and HCB013J1 covered Dec 9 in seiko-presage-japanese-garden-hcb012j1-hcb013j1-seiko-5-sports-snxs-hdb014-hda001-turquoise-news; HFK001P / HFK002P logged Dec 13 as Japan only |
+
+Window checked: ~2027-01-01 12:18 PM ET through ~2027-01-01 6:20 PM ET. Published: Tudor and Audemars Piguet 2027 price increases.
+
+| 2027-01-02 | CHECK RUN: ~8:20 AM ET. Window ~2027-01-01 6:20 PM ET through ~2027-01-02 8:20 AM ET. RSS checked: Hodinkee, Monochrome, Fratello, Worn & Wound, Revolution, Time+Tide, aBlogtoWatch, SJX, WatchAdvice, Deployant (WatchPro 403 and r/Watches 429/403 direct; web search used for WatchPro, X news search). New items: aBlogtoWatch hands on Rudis Sylva RS23 Gold Harmonious Oscillator (existing fixed balance model, CHF 80,000 titanium / CHF 95,000 rose gold per aBtW; RS27 covered Dec 17); Fratello The Watch And The Wearer Andre Laban Tudor Submariner (feature); Monochrome Petrolhead Corner 2027 cars (not watches); Men's Journal Seiko January 2027 lineup (HDB014 / HDA001 / HCB013J1 already covered Dec 9); WatchPro US/UK Rolex and AP 2027 price survey (covered Jan 1). No new launches, price lists or confirmed drama. | RSS, web search, X news | Skipped: hands on of existing model, features, already covered |
+
+Window checked: ~2027-01-01 6:20 PM ET through ~2027-01-02 8:20 AM ET. Published: none.
