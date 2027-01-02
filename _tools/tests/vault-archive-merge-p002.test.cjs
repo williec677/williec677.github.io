@@ -546,7 +546,7 @@ test('Section 18: SW v53 activate deletes v50, v51 and v52 shell and photo cache
     'mrtictoctalk-vault-app-shell-50',
     'mrtictoctalk-vault-app-photos-50',
     'mrtictoctalk-vault-app-shell-56',
-    'mrtictoctalk-vault-app-photos-55',
+    'mrtictoctalk-vault-app-photos-56',
     'unrelated-cache-1'
   ]);
   const listeners = {};
@@ -581,7 +581,7 @@ test('Section 18: SW v53 activate deletes v50, v51 and v52 shell and photo cache
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-50'), false, 'v50 shell deleted so cached v50 split-search.mjs is refreshed');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-50'), false, 'v50 photos deleted');
   assert.equal(cacheNames.has('mrtictoctalk-vault-app-shell-56'), true, 'v53 shell preserved');
-  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-55'), true, 'v53 photos preserved');
+  assert.equal(cacheNames.has('mrtictoctalk-vault-app-photos-56'), true, 'v53 photos preserved');
   assert.equal(cacheNames.has('unrelated-cache-1'), true, 'unrelated cache untouched');
 });
 
