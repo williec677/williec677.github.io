@@ -182,9 +182,9 @@ const sourceLabel = label => valueCategory ? valueCategory(label) : (FALLBACK_LA
 // price, but says it is the last verified retail price, gives that record's own observation date, and says the
 // 2027 pricing check is pending. Other rows keep their usual label. Owned watch cards are not changed.
 const pendingDateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-function searchPriceLabel(price) {
-  const date = typeof price?.observed_date === 'string' ? price.observed_date : '';
-  if (price?.brand === 'Rolex' && /^\d{4}-\d{2}-\d{2}$/.test(date) && date < '2027-01-01') {
+function searchPriceLabel(price, entry = price) {
+  const date = typeof entry?.observed_date === 'string' ? entry.observed_date : '';
+  if (entry?.brand === 'Rolex' && /^\d{4}-\d{2}-\d{2}$/.test(date) && date < '2027-01-01') {
     const shown = pendingDateFormat.format(new Date(date + 'T00:00:00Z'));
     if (shown !== 'Invalid Date') return 'Last verified retail price, observed ' + shown + ', 2027 pricing verification pending';
   }
@@ -1427,8 +1427,9 @@ function renderResultRows(page, rerender = false) {
     if (referenceKey(record.product_code) !== referenceKey(record.reference)) {
       copy.append(make('span', caption(record.product_code), 'reference'));
     }
-    const price = prices?.forRecord?.(record)?.value;
-    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + searchPriceLabel(price), 'watch-value'));
+    const priceEntry = prices?.forRecord?.(record);
+    const price = priceEntry?.value;
+    if (price) copy.append(make('span', formatValue(price.cents) + ' · ' + searchPriceLabel(price, priceEntry), 'watch-value'));
     const photoSlot = make('figure', undefined, 'watch-photo');
     const photoImg = make('img');
     photoImg.width = photoImg.height = 160;

@@ -31,10 +31,12 @@ test('price entries carry the observation date and brand of the matched price ro
   for (const row of rolexRows) {
     const record = records.find(rec => matchesVariant(rec, row));
     if (!record) continue;
-    const value = priceIndex(records, rows).forRecord(record)?.value;
+    const entry = priceIndex(records, rows).forRecord(record);
+    const value = entry?.value;
     if (!value) continue;
-    assert.equal(value.brand, 'Rolex');
-    assert.match(String(value.observed_date), /^\d{4}-\d{2}-\d{2}$/);
+    assert.deepEqual(Object.keys(value).sort(), ['cents', 'label', 'tracked'], 'price value shape is unchanged');
+    assert.equal(entry.brand, 'Rolex');
+    assert.match(String(entry.observed_date), /^\d{4}-\d{2}-\d{2}$/);
     checked++;
     if (checked >= 25) break;
   }
@@ -44,9 +46,9 @@ test('price entries carry the observation date and brand of the matched price ro
 test('search results use the interim Rolex label and the owned watch label map is unchanged', () => {
   const app = read('app/app.js');
   assert.ok(app.includes("const FALLBACK_LABELS = { 'Personal estimate': 'Personal Estimate', 'Purchase price': 'Owner Purchase Price', 'Official MSRP': 'Official Retail (MSRP)', Retail: 'Official Retail (MSRP)' };"), 'label map unchanged');
-  assert.ok(app.includes("formatValue(price.cents) + ' · ' + searchPriceLabel(price)"), 'search result row uses the interim label');
-  const fn = app.slice(app.indexOf('function searchPriceLabel(price)'), app.indexOf('const chartElements'));
-  assert.ok(fn.includes("price?.brand === 'Rolex'"), 'only Rolex rows');
+  assert.ok(app.includes("formatValue(price.cents) + ' · ' + searchPriceLabel(price, priceEntry)"), 'search result row uses the interim label');
+  const fn = app.slice(app.indexOf('function searchPriceLabel(price, entry'), app.indexOf('const chartElements'));
+  assert.ok(fn.includes("entry?.brand === 'Rolex'"), 'only Rolex rows');
   assert.ok(fn.includes("date < '2027-01-01'"), 'only observations before 2027');
   assert.ok(fn.includes("'Last verified retail price, observed ' + shown + ', 2027 pricing verification pending'"), 'audit wording with the record date');
   assert.equal(/Dec 21, 2026/.test(fn), false, 'no hardcoded observation date');

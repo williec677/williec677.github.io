@@ -682,7 +682,16 @@ test('browser: a normal offline start still opens when the service worker cache 
     await seedSealed(ctx, origin, srv);
     const page = await ctx.newPage();
     await page.goto(origin + '/app/', { waitUntil: 'load' });
-    await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.ready)?.active), null, { timeout: 30000 });
+    // Same 30 second limit and same requirement as before. If the worker never becomes active, record
+    // the registration state so a timeout says whether the worker was missing, installing, or failed.
+    const readyOk = await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.ready)?.active), null, { timeout: 30000 }).then(() => true).catch(() => false);
+    if (!readyOk) {
+      const diag = await page.evaluate(async () => {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        return { regs: regs.map(r => ({ scope: r.scope, installing: r.installing?.state ?? null, waiting: r.waiting?.state ?? null, active: r.active?.state ?? null })), controller: Boolean(navigator.serviceWorker.controller), readyState: document.readyState, bootError: Boolean(document.querySelector('[data-vault-boot-error]')) };
+      }).catch(e => ({ diagError: String(e) }));
+      assert.fail('service worker did not become active within 30 seconds: ' + JSON.stringify(diag));
+    }
     await page.reload({ waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 20000 });
     await page.waitForSelector('#vault-lock-screen:not([hidden])', { timeout: 15000 });
