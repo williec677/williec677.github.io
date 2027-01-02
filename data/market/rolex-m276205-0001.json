@@ -15,5 +15,22 @@
     "reference": "276205",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m276205-0001",
+    "product_code": "M276205-0001",
+    "metal": "18 kt Everose gold",
+    "dial": "Black",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m276205-0001",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "276205",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 28,
+    "price_usd": 34400
   }
 ]

@@ -15,5 +15,22 @@
     "reference": "226570",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 42
+  },
+  {
+    "id": "rolex-m226570-0002",
+    "product_code": "M226570-0002",
+    "metal": "Oystersteel",
+    "dial": "Black",
+    "bezel": "Fixed, 24-hour graduated",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/explorer-ii/m226570-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "226570",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 42,
+    "price_usd": 11250
   }
 ]

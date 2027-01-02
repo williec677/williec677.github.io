@@ -41,7 +41,7 @@ test('verified price appears after hydrateRecords mutates the same compact recor
   assert.notEqual(record.compact, true, 'hydrated record is no longer compact');
   const summary = prices.forRecord(record);
   assert.ok(summary && summary.value, 'verified valuation is returned after in-place hydration');
-  assert.equal(summary.value.cents, 1005000);
+  assert.equal(summary.value.cents, Math.round(rows.find(row => row.id === 'rolex-m124060-0001').price_usd * 100));
   // Repeated lookups stay stable, and a record that started hydrated is unaffected.
   assert.equal(prices.forRecord(record), summary);
   const fresh = priceIndex(catalogue.records, rows);

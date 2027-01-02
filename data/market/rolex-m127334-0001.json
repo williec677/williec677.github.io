@@ -15,5 +15,22 @@
     "reference": "127334",
     "bracelet": "Flat Jubilee, five-piece solid links",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m127334-0001",
+    "product_code": "M127334-0001",
+    "metal": "White Rolesor - combination of Oystersteel and white gold",
+    "dial": "Intense white, honeycomb motif",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/land-dweller/m127334-0001",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "127334",
+    "bracelet": "Flat Jubilee, five-piece solid links",
+    "case_size_mm": 40,
+    "price_usd": 17950
   }
 ]

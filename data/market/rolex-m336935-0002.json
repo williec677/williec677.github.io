@@ -15,5 +15,22 @@
     "reference": "336935",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 42
+  },
+  {
+    "id": "rolex-m336935-0002",
+    "product_code": "M336935-0002",
+    "metal": "18 kt Everose gold",
+    "dial": "Chocolate",
+    "bezel": "Fluted, bidirectional rotatable Rolex Ring Command",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/sky-dweller/m336935-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "336935",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 42,
+    "price_usd": 63700
   }
 ]

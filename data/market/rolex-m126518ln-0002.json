@@ -15,5 +15,22 @@
     "reference": "126518LN",
     "bracelet": "Oysterflex",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126518ln-0002",
+    "product_code": "M126518LN-0002",
+    "metal": "18 kt yellow gold",
+    "dial": "White, golden counter rings",
+    "bezel": "Black monobloc Cerachrom bezel in ceramic with moulded tachymetric scale",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126518ln-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126518LN",
+    "bracelet": "Oysterflex",
+    "case_size_mm": 40,
+    "price_usd": 42700
   }
 ]

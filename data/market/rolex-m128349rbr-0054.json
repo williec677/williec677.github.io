@@ -15,5 +15,22 @@
     "reference": "128349RBR",
     "bracelet": "Diamond-set President",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128349rbr-0054",
+    "product_code": "M128349RBR-0054",
+    "metal": "18 kt white gold",
+    "dial": "Pink set with diamonds",
+    "bezel": "Set with diamonds",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128349rbr-0054",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128349RBR",
+    "bracelet": "Diamond-set President",
+    "case_size_mm": 36,
+    "price_usd": 137450
   }
 ]

@@ -15,5 +15,22 @@
     "reference": "128395TBR",
     "bracelet": "President, semi-circular three-piece links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128395tbr-0030",
+    "product_code": "M128395TBR-0030",
+    "metal": "18 kt Everose gold",
+    "dial": "Silver set with diamonds",
+    "bezel": "Set with diamonds",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128395tbr-0030",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128395TBR",
+    "bracelet": "President, semi-circular three-piece links",
+    "case_size_mm": 36,
+    "price_usd": 103350
   }
 ]

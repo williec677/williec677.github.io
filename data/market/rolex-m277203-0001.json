@@ -15,5 +15,22 @@
     "reference": "277203",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m277203-0001",
+    "product_code": "M277203-0001",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Slate",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/oyster-perpetual/m277203-0001",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "277203",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 31,
+    "price_usd": 8250
   }
 ]

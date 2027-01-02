@@ -50,7 +50,7 @@ test('a sibling bracelet, contradictory specs, missing identifiers and loose ref
   const saved = { catalogue_id: id, brand: record.maker, model: record.model, reference: record.reference,
     specs: { size: record.case_size_mm + ' mm', dial: record.dial, metal: record.metal, bezel: record.bezel, bracelet: record.bracelet } };
   assert.equal(prices.forWatch(saved), prices.forRecord(record));
-  assert.equal(prices.forWatch(saved).value.cents, 1180000);
+  assert.equal(prices.forWatch(saved).value.cents, Math.round(quote.price_usd * 100));
   assert.equal(prices.forRecord(sibling), null);
   for (const edit of [{ catalogue_id: sibling.id }, { catalogue_id: null }, { matched_by: 'none' },
     { reference: '126710GRNR' }, { product_code: sibling.product_code }, { specs: {} }, { dial_color: 'Blue' },

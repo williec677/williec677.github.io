@@ -15,5 +15,22 @@
     "reference": "128399TBR",
     "bracelet": "President, semi-circular three-piece links",
     "case_size_mm": 36
+  },
+  {
+    "id": "rolex-m128399tbr-0027",
+    "product_code": "M128399TBR-0027",
+    "metal": "18 kt white gold",
+    "dial": "Bright blue set with diamonds",
+    "bezel": "Set with diamonds",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/day-date/m128399tbr-0027",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "128399TBR",
+    "bracelet": "President, semi-circular three-piece links",
+    "case_size_mm": 36,
+    "price_usd": 103350
   }
 ]

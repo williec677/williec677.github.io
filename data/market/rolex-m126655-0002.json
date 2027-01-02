@@ -15,5 +15,22 @@
     "reference": "126655",
     "bracelet": "Oysterflex",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126655-0002",
+    "product_code": "M126655-0002",
+    "metal": "18 kt Everose gold",
+    "dial": "Intense black",
+    "bezel": "Bidirectional rotatable 60-minute graduated bezel with matt black Cerachrom insert in ceramic, polished raised numerals and graduations",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/yacht-master/m126655-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126655",
+    "bracelet": "Oysterflex",
+    "case_size_mm": 40,
+    "price_usd": 37700
   }
 ]

@@ -15,5 +15,22 @@
     "reference": "126505",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126505-0002",
+    "product_code": "M126505-0002",
+    "metal": "18 kt Everose gold",
+    "dial": "Bright black and Sundust set with diamonds",
+    "bezel": "Fixed, with engraved tachymetric scale, in 18 kt Everose gold",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126505-0002",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126505",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 40,
+    "price_usd": 61200
   }
 ]

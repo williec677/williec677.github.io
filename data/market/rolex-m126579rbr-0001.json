@@ -15,5 +15,22 @@
     "reference": "126579RBR",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126579rbr-0001",
+    "product_code": "M126579RBR-0001",
+    "metal": "18 kt white gold",
+    "dial": "Black and white mother-of-pearl set with diamonds",
+    "bezel": "Set with diamonds",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126579rbr-0001",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126579RBR",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 40,
+    "price_usd": 91650
   }
 ]

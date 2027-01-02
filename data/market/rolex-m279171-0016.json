@@ -15,5 +15,22 @@
     "reference": "279171",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 28
+  },
+  {
+    "id": "rolex-m279171-0016",
+    "product_code": "M279171-0016",
+    "metal": "Everose Rolesor - combination of Oystersteel and Everose gold",
+    "dial": "Aubergine set with diamonds",
+    "bezel": "Fluted",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/lady-datejust/m279171-0016",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "279171",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 28,
+    "price_usd": 14750
   }
 ]

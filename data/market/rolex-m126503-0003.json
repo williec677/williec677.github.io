@@ -15,5 +15,22 @@
     "reference": "126503",
     "bracelet": "Oyster, three-piece solid links",
     "case_size_mm": 40
+  },
+  {
+    "id": "rolex-m126503-0003",
+    "product_code": "M126503-0003",
+    "metal": "Yellow Rolesor - combination of Oystersteel and yellow gold",
+    "dial": "Black, golden counter rings",
+    "bezel": "Fixed, with engraved tachymetric scale, in yellow gold",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/cosmograph-daytona/m126503-0003",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "126503",
+    "bracelet": "Oyster, three-piece solid links",
+    "case_size_mm": 40,
+    "price_usd": 24550
   }
 ]

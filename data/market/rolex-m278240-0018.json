@@ -15,5 +15,22 @@
     "reference": "278240",
     "bracelet": "Jubilee, five-piece links",
     "case_size_mm": 31
+  },
+  {
+    "id": "rolex-m278240-0018",
+    "product_code": "M278240-0018",
+    "metal": "Oystersteel",
+    "dial": "Bright blue",
+    "bezel": "Domed",
+    "source_name": "Rolex US",
+    "source_url": "https://www.rolex.com/en-us/watches/datejust/m278240-0018",
+    "condition": "unworn",
+    "price_type": "msrp",
+    "observed_date": "2027-01-02",
+    "brand": "Rolex",
+    "reference": "278240",
+    "bracelet": "Jubilee, five-piece links",
+    "case_size_mm": 31,
+    "price_usd": 9050
   }
 ]
